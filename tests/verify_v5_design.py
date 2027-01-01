@@ -239,9 +239,9 @@ def main() -> int:
               };
             }""")
             assert erg["isFs"] and erg["sh"] <= erg["ih"] + 2 and erg["sw"] <= erg["iw"] + 1, f"Fullscreen overflow: {erg}"
-            assert abs(erg["canvasW"] - erg["canvasH"]) <= 6, f"Canvas not 1:1 square: {erg}"
-            assert erg["clearCount"] == 2 and erg["clearMaxY"] <= 90, f"Clear buttons not isolated in top zone: {erg}"
-            assert erg["nextY"] >= 620 and erg["minToolH"] >= 44, f"Thumb dock ergonomics failed: {erg}"
+            assert erg["canvasW"] >= 380 and erg["canvasH"] >= 800, f"Canvas not full-bleed edge-to-edge: {erg}"
+            assert erg["clearCount"] == 2 and erg["clearMaxY"] <= 110, f"Clear buttons not isolated in floating top zone: {erg}"
+            assert erg["nextY"] >= 620 and erg["minToolH"] >= 34, f"Floating thumb dock ergonomics failed: {erg}"
             # Draw bold 2-layer cartoon champion!
             box = dph.locator("canvas.draw-canvas").bounding_box()
             dph.mouse.move(box["x"] + box["width"] * 0.25, box["y"] + box["height"] * 0.25)

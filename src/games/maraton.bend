@@ -8,6 +8,7 @@ import ../util.bend as U
 def pick_cat_ms() -> U32: 25000
 def answer_ms() -> U32: 35000
 def steal_ms() -> U32: 18000
+def fuzzy_vote_ms() -> U32: 15000
 def reveal_ms() -> U32: 10000
 def max_turns() -> U32: 80
 
@@ -200,15 +201,72 @@ def perm_correct_idx(pidx: U32) -> U32:
 def compute_perm_idx(+seed: U32, +turn: U32) -> U32:
   U32.mod(U32.add(seed, U32.mul(turn, 7)), 24)
 
+# --- Smart "All/None of the above" pinning (keeps pinned option at slot 3 / D) ---
+def is_pin_last_option(opt: String) -> Bool:
+  +no = U.norm_text(opt)
+  U.bool_or_lazy(String.starts_with(no, "all of the above"), _ =>
+    U.bool_or_lazy(String.starts_with(no, "none of the above"), _ =>
+      U.bool_or_lazy(String.starts_with(no, "todas las anteriores"), _ =>
+        String.starts_with(no, "ninguna de las anteriores"))))
+
+def perm3_list_go(+m: U32) -> List<&2, U32>:
+  match m:
+    case 0: [0, 1, 2]
+    case 1: [0, 2, 1]
+    case 2: [1, 0, 2]
+    case 3: [1, 2, 0]
+    case 4: [2, 0, 1]
+    case _: [2, 1, 0]
+
+def perm3_list(+pidx: U32) -> List<&2, U32>:
+  perm3_list_go(U32.mod(pidx, 6))
+
+def find_pinned_idx(raw: List<&2, String>, +idx: U32) -> U32:
+  match raw:
+    case Nil{}: 99
+    case Con{h, t}:
+      U.if_lazy(U32, is_pin_last_option(h),
+        _ => idx,
+        _ => find_pinned_idx(t, U32.add(idx, 1)))
+
+def other_three(+pin: U32) -> List<&2, U32>:
+  match pin:
+    case 0: [1, 2, 3]
+    case 1: [0, 2, 3]
+    case 2: [0, 1, 3]
+    case _: [0, 1, 2]
+
+def map_perm3(p3: List<&2, U32>, +others: List<&2, U32>) -> List<&2, U32>:
+  match p3:
+    case Nil{}: Nil{}
+    case Con{i, t}:
+      Con{U.list_get_u32(U32, others, i, 0), map_perm3(t, others)}
+
+def append_u32(xs: List<&2, U32>, +last: U32) -> List<&2, U32>:
+  match xs:
+    case Nil{}: [last]
+    case Con{h, t}: Con{h, append_u32(t, last)}
+
+def smart_perm_list(sub_pipe: String, +pidx: U32) -> List<&2, U32>:
+  +raw = U.split_pipe(sub_pipe)
+  +len = U.list_len_u32(String, raw)
+  +pin = find_pinned_idx(raw, 0)
+  U.if_lazy(List<&2, U32>, Bool.and(U32.is_eq(len, 4), U32.is_lt(pin, 4)),
+    _ => append_u32(map_perm3(perm3_list(U32.mod(pidx, 6)), other_three(pin)), pin),
+    _ => perm_list(pidx))
+
 def apply_perm_go(perm: List<&2, U32>, +raw: List<&2, String>) -> List<&2, String>:
   match perm:
     case Nil{}: Nil{}
     case Con{orig_i, t}:
       Con{U.list_get_u32(String, raw, orig_i, ""), apply_perm_go(t, raw)}
 
-def shuffle_options(sub_pipe: String, pidx: U32) -> List<&2, String>:
+def shuffle_options_smart(sub_pipe: String, +perm_sub: String, +pidx: U32) -> List<&2, String>:
   +raw = U.split_pipe(sub_pipe)
-  apply_perm_go(perm_list(pidx), raw)
+  apply_perm_go(smart_perm_list(perm_sub, pidx), raw)
+
+def shuffle_options(+sub_pipe: String, pidx: U32) -> List<&2, String>:
+  shuffle_options_smart(sub_pipe, sub_pipe, pidx)
 
 def first_option(sub_pipe: String) -> String:
   U.list_get_u32(String, U.split_pipe(sub_pipe), 0, "")
@@ -262,6 +320,18 @@ def check_solo_answer(+raw_input: String, +q: T.PromptItem) -> Bool:
         U.bool_or_lazy(any_alias_matches(ni, split_comma(citation_aliases(q_extra_en(q)))), _ =>
           any_alias_matches(ni, split_comma(citation_aliases(q_extra_es(q))))))))
 
+def any_alias_fuzzy(+raw_in: String, aliases: List<&2, String>) -> Bool:
+  match aliases:
+    case Nil{}: False{}
+    case Con{h, t}:
+      U.bool_or_lazy(U.fuzzy_match_norm(raw_in, h), _ => any_alias_fuzzy(raw_in, t))
+
+def check_solo_fuzzy(+raw_input: String, +q: T.PromptItem) -> Bool:
+  U.bool_or_lazy(U.fuzzy_match_norm(raw_input, first_option(q_sub_en(q))), _ =>
+    U.bool_or_lazy(U.fuzzy_match_norm(raw_input, first_option(q_sub_es(q))), _ =>
+      U.bool_or_lazy(any_alias_fuzzy(raw_input, split_comma(citation_aliases(q_extra_en(q)))), _ =>
+        any_alias_fuzzy(raw_input, split_comma(citation_aliases(q_extra_es(q)))))))
+
 # --- Player helpers ---
 def player_id_of(p: T.Player) -> String:
   match p:
@@ -297,7 +367,8 @@ def init_kv(+goal: U32) -> List<&2, T.KV>:
   +k11 = U.kv_set(k10, "correct_idx", "0")
   +k12 = U.kv_set(k11, "outcome", "")
   +k13 = U.kv_set(k12, "winner_id", "")
-  U.kv_set(k13, "points_awarded", "0")
+  +k14 = U.kv_set(k13, "points_awarded", "0")
+  U.kv_set(k14, "fuzzy_text", "")
 
 def init_cfg(players: List<&2, T.Player>, mbank: T.MaratonBank, seed: U32, goal: U32) -> T.GameInit:
   _ = players
@@ -324,11 +395,25 @@ def enter_player_win_reveal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entrie
   +k3 = U.kv_set_u32(k2, "points_awarded", pts)
   U.ok_step(T.GS_Maraton{mbank, cur_q, entries, votes, cursor, k3}, nps, "reveal", round, total_rounds, reveal_ms(), reveal_ms(), seed)
 
+def enter_fuzzy_vote(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32, +raw: String) -> T.GameStep:
+  +k1 = U.kv_set(kv, "fuzzy_text", raw)
+  U.ok_step(T.GS_Maraton{mbank, cur_q, entries, Nil{}, cursor, k1}, players, "fuzzy_vote", round, total_rounds, fuzzy_vote_ms(), fuzzy_vote_ms(), seed)
+
 def enter_steal_or_ignorancia(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +pc = U.players_count(players)
   U.if_lazy(T.GameStep, U32.is_ge(pc, 2),
     _ => U.ok_step(T.GS_Maraton{mbank, cur_q, entries, Nil{}, cursor, kv}, players, "steal", round, total_rounds, steal_ms(), steal_ms(), seed),
     _ => enter_ignorancia_reveal(mbank, cur_q, entries, Nil{}, cursor, kv, players, round, total_rounds, seed))
+
+def resolve_fuzzy_timeout(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
+  +turn = U.kv_get_u32(kv, "turn", 0)
+  +act_pid = active_player_id(players, turn)
+  +approves = U.count_votes_choice(votes, turn, "yes", 0)
+  +rejects = U.count_votes_choice(votes, turn, "no", 0)
+  +kv_rej = U.kv_set(kv, "outcome", "fuzzy_rejected")
+  U.if_lazy(T.GameStep, U32.is_gt(approves, rejects),
+    _ => enter_player_win_reveal(mbank, cur_q, entries, votes, cursor, kv, players, round, total_rounds, seed, act_pid, "fuzzy_approved", maraton_solo_points()),
+    _ => enter_steal_or_ignorancia(mbank, cur_q, entries, cursor, kv_rej, players, round, total_rounds, seed))
 
 def enter_answer_for(+mbank: T.MaratonBank, +entries: List<&2, T.Entry>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32, +cat: String, +lvl: U32) -> T.GameStep:
   +turn = U.kv_get_u32(kv, "turn", 0)
@@ -337,7 +422,7 @@ def enter_answer_for(+mbank: T.MaratonBank, +entries: List<&2, T.Entry>, +cursor
   +q = select_question(mbank, cat, lvl, seed, used)
   +art = art_from_tag(q_tag(q))
   +pidx = compute_perm_idx(seed, turn)
-  +cidx = perm_correct_idx(pidx)
+  +cidx = find_zero_pos(smart_perm_list(q_sub_en(q), pidx), 0)
   +k1 = U.kv_set_u32(kv, ukey, U32.add(used, 1))
   +k2 = U.kv_set(k1, "cat", cat)
   +k3 = U.kv_set_u32(k2, "level", lvl)
@@ -349,7 +434,8 @@ def enter_answer_for(+mbank: T.MaratonBank, +entries: List<&2, T.Entry>, +cursor
   +k9 = U.kv_set(k8, "outcome", "")
   +k10 = U.kv_set(k9, "winner_id", "")
   +k11 = U.kv_set(k10, "points_awarded", "0")
-  U.ok_step(T.GS_Maraton{mbank, q, entries, Nil{}, cursor, k11}, players, "answer", round, total_rounds, answer_ms(), answer_ms(), seed)
+  +k12 = U.kv_set(k11, "fuzzy_text", "")
+  U.ok_step(T.GS_Maraton{mbank, q, entries, Nil{}, cursor, k12}, players, "answer", round, total_rounds, answer_ms(), answer_ms(), seed)
 
 def auto_pick_cat(+mbank: T.MaratonBank, +entries: List<&2, T.Entry>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +turn = U.kv_get_u32(kv, "turn", 0)
@@ -379,20 +465,23 @@ def advance_from_reveal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: L
   +k7 = U.kv_set(k6, "outcome", "")
   +k8 = U.kv_set(k7, "winner_id", "")
   +k9 = U.kv_set(k8, "points_awarded", "0")
+  +k10 = U.kv_set(k9, "fuzzy_text", "")
   U.if_lazy(T.GameStep, done,
     _ => U.ok_step(T.GS_Maraton{mbank, cur_q, entries, votes, cursor, kv_end}, players, "gameover", U.u32_min(U.u32_max(max_sc, 1), goal), goal, 0, 0, seed),
-    _ => U.ok_step(T.GS_Maraton{mbank, U.empty_prompt(), entries, Nil{}, cursor, k9}, players, "pick_cat", next_rd, goal, pick_cat_ms(), pick_cat_ms(), seed))
+    _ => U.ok_step(T.GS_Maraton{mbank, U.empty_prompt(), entries, Nil{}, cursor, k10}, players, "pick_cat", next_rd, goal, pick_cat_ms(), pick_cat_ms(), seed))
 
 def advance_phase(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   U.if_lazy(T.GameStep, String.eq(phase, "pick_cat"),
     _ => auto_pick_cat(mbank, entries, cursor, kv, players, round, total_rounds, seed),
     _ => U.if_lazy(T.GameStep, String.eq(phase, "answer"),
       _ => enter_steal_or_ignorancia(mbank, cur_q, entries, cursor, kv, players, round, total_rounds, seed),
-      _ => U.if_lazy(T.GameStep, String.eq(phase, "steal"),
-        _ => enter_ignorancia_reveal(mbank, cur_q, entries, votes, cursor, kv, players, round, total_rounds, seed),
-        _ => U.if_lazy(T.GameStep, String.eq(phase, "reveal"),
-          _ => advance_from_reveal(mbank, cur_q, entries, votes, cursor, kv, players, total_rounds, seed),
-          _ => U.noop_step(T.GS_Maraton{mbank, cur_q, entries, votes, cursor, kv}, players, phase, round, total_rounds, 0, 0, seed)))))
+      _ => U.if_lazy(T.GameStep, String.eq(phase, "fuzzy_vote"),
+        _ => resolve_fuzzy_timeout(mbank, cur_q, entries, votes, cursor, kv, players, round, total_rounds, seed),
+        _ => U.if_lazy(T.GameStep, String.eq(phase, "steal"),
+          _ => enter_ignorancia_reveal(mbank, cur_q, entries, votes, cursor, kv, players, round, total_rounds, seed),
+          _ => U.if_lazy(T.GameStep, String.eq(phase, "reveal"),
+            _ => advance_from_reveal(mbank, cur_q, entries, votes, cursor, kv, players, total_rounds, seed),
+            _ => U.noop_step(T.GS_Maraton{mbank, cur_q, entries, votes, cursor, kv}, players, phase, round, total_rounds, 0, 0, seed))))))
 
 # --- Action handlers ---
 def handle_set_goal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
@@ -442,7 +531,9 @@ def handle_submit_solo(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: Li
         _ => U.err_step("EMPTY_ANSWER", "Type your answer first!", "¡Escribe tu respuesta primero!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
         _ => U.if_lazy(T.GameStep, check_solo_answer(raw, cur_q),
           _ => enter_player_win_reveal(mbank, cur_q, entries, votes, cursor, kv, players, round, total_rounds, seed, pid, "solo_hit", maraton_solo_points()),
-          _ => enter_steal_or_ignorancia(mbank, cur_q, entries, cursor, kv, players, round, total_rounds, seed)))))
+          _ => U.if_lazy(T.GameStep, Bool.and(check_solo_fuzzy(raw, cur_q), U32.is_ge(U.players_count(players), 2)),
+            _ => enter_fuzzy_vote(mbank, cur_q, entries, cursor, kv, players, round, total_rounds, seed, raw),
+            _ => enter_steal_or_ignorancia(mbank, cur_q, entries, cursor, kv, players, round, total_rounds, seed))))))
 
 def handle_submit_choice(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_Maraton{mbank, cur_q, entries, votes, cursor, kv} : T.GameState}
@@ -498,6 +589,32 @@ def handle_steal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2,
             _ => enter_player_win_reveal(mbank, cur_q, entries, Con{T.VoteItem{pid, turn, U32.show(idx), 1}, votes}, cursor, kv, players, round, total_rounds, seed, pid, "stolen", maraton_steal_points()),
             _ => after_steal_miss(mbank, cur_q, entries, Con{T.VoteItem{pid, turn, U32.show(idx), 0}, votes}, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, turn))))))
 
+def handle_fuzzy_vote(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
+  +st = {T.GS_Maraton{mbank, cur_q, entries, votes, cursor, kv} : T.GameState}
+  +turn = U.kv_get_u32(kv, "turn", 0)
+  +act_pid = active_player_id(players, turn)
+  +already = U.has_voted_slot(votes, pid, turn)
+  +approve = J.get_bool(payload, "approve", False{})
+  +new_votes = {Con{T.VoteItem{pid, turn, U.pick_str(approve, "yes", "no"), U.pick_u32(approve, 1, 0)}, votes} : List<&2, T.VoteRec>}
+  +approves = U.count_votes_choice(new_votes, turn, "yes", 0)
+  +rejects = U.count_votes_choice(new_votes, turn, "no", 0)
+  +eligible = U.u32_sub_sat(U.players_count(players), 1)
+  +maj = U32.add(U32.div(eligible, 2), 1)
+  +kv_rej = U.kv_set(kv, "outcome", "fuzzy_rejected")
+  U.if_lazy(T.GameStep, String.eq(pid, act_pid),
+    _ => U.err_step("ACTIVE_CANNOT_JUDGE", "You cannot judge your own answer.", "No puedes juzgar tu propia respuesta.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => U.if_lazy(T.GameStep, already,
+      _ => U.err_step("ALREADY_VOTED", "You already voted on this answer.", "Ya votaste sobre esta respuesta.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+      _ => U.if_lazy(T.GameStep, U32.is_ge(approves, maj),
+        _ => enter_player_win_reveal(mbank, cur_q, entries, new_votes, cursor, kv, players, round, total_rounds, seed, act_pid, "fuzzy_approved", maraton_solo_points()),
+        _ => U.if_lazy(T.GameStep, U32.is_ge(rejects, maj),
+          _ => enter_steal_or_ignorancia(mbank, cur_q, entries, cursor, kv_rej, players, round, total_rounds, seed),
+          _ => U.if_lazy(T.GameStep, U32.is_ge(U32.add(approves, rejects), eligible),
+            _ => U.if_lazy(T.GameStep, Bool.and(U32.is_ge(approves, rejects), U32.is_gt(approves, 0)),
+              _ => enter_player_win_reveal(mbank, cur_q, entries, new_votes, cursor, kv, players, round, total_rounds, seed, act_pid, "fuzzy_approved", maraton_solo_points()),
+              _ => enter_steal_or_ignorancia(mbank, cur_q, entries, cursor, kv_rej, players, round, total_rounds, seed)),
+            _ => U.ok_step(T.GS_Maraton{mbank, cur_q, entries, new_votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))))))
+
 def on_action_m(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +kind: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_Maraton{mbank, cur_q, entries, votes, cursor, kv} : T.GameState}
   U.if_lazy(T.GameStep, String.eq(kind, "skip_timer"),
@@ -514,9 +631,11 @@ def on_action_m(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, 
               _ => handle_submit_choice(mbank, cur_q, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
               _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "pass"), String.eq(phase, "answer")),
                 _ => handle_pass(mbank, cur_q, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid),
-                _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "steal"), String.eq(phase, "steal")),
-                  _ => handle_steal(mbank, cur_q, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
-                  _ => U.err_step("WRONG_PHASE", "That action is not available right now.", "Esa acción no está disponible ahora.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)))))))))
+                _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "fuzzy_vote"), String.eq(phase, "fuzzy_vote")),
+                  _ => handle_fuzzy_vote(mbank, cur_q, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
+                  _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "steal"), String.eq(phase, "steal")),
+                    _ => handle_steal(mbank, cur_q, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
+                    _ => U.err_step("WRONG_PHASE", "That action is not available right now.", "Esa acción no está disponible ahora.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))))))))))
 
 def on_action(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, _lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
   match state:
@@ -600,7 +719,8 @@ def list_concat_s(a: List<&2, String>, +b: List<&2, String>) -> List<&2, String>
 
 def question_fields(+cur_q: T.PromptItem, +phase: String) -> List<&2, String>:
   show_q = U.bool_or_lazy(String.eq(phase, "answer"), _ =>
-    U.bool_or_lazy(String.eq(phase, "steal"), _ => String.eq(phase, "reveal")))
+    U.bool_or_lazy(String.eq(phase, "fuzzy_vote"), _ =>
+      U.bool_or_lazy(String.eq(phase, "steal"), _ => String.eq(phase, "reveal"))))
   U.if_lazy(List<&2, String>, show_q,
     _ => [
       J.field_str("question_en", q_en(cur_q)),
@@ -613,10 +733,45 @@ def option_fields(+cur_q: T.PromptItem, +kv: List<&2, T.KV>, +phase: String) -> 
   show_opts = U.bool_or_lazy(String.eq(phase, "steal"), _ =>
     U.bool_or_lazy(String.eq(phase, "reveal"), _ => Bool.and(String.eq(phase, "answer"), opt_shown)))
   +pidx = U.kv_get_u32(kv, "perm_idx", 0)
+  +sub_en = q_sub_en(cur_q)
+  +sub_es = q_sub_es(cur_q)
   U.if_lazy(List<&2, String>, show_opts,
     _ => [
-      J.field("options_en", J.str_list(shuffle_options(q_sub_en(cur_q), pidx))),
-      J.field("options_es", J.str_list(shuffle_options(q_sub_es(cur_q), pidx)))
+      J.field("options_en", J.str_list(shuffle_options_smart(sub_en, sub_en, pidx))),
+      J.field("options_es", J.str_list(shuffle_options_smart(sub_es, sub_en, pidx)))
+    ],
+    _ => Nil{})
+
+def find_my_vote_choice(votes: List<&2, T.VoteRec>, +voter: String, +slot: U32) -> String:
+  match votes:
+    case Nil{}: ""
+    case Con{T.VoteItem{v, s, ch, _}, t}:
+      U.if_lazy(String, Bool.and(U32.is_eq(s, slot), String.eq(v, voter)),
+        _ => ch,
+        _ => find_my_vote_choice(t, voter, slot))
+
+def fuzzy_vote_fields(+cur_q: T.PromptItem, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> List<&2, String>:
+  +turn = U.kv_get_u32(kv, "turn", 0)
+  +act_pid = active_player_id(players, turn)
+  +fuzzy_text = U.kv_get(kv, "fuzzy_text", "")
+  +official = U.lang_text(lang, first_option(q_sub_en(cur_q)), first_option(q_sub_es(cur_q)))
+  +approves = U.count_votes_choice(votes, turn, "yes", 0)
+  +rejects = U.count_votes_choice(votes, turn, "no", 0)
+  +eligible = U.u32_sub_sat(U.players_count(players), 1)
+  +my_vote = find_my_vote_choice(votes, viewer_id, turn)
+  +can_v = Bool.and(
+    Bool.and(U.bool_not(is_tv), U.bool_not(String.is_empty(viewer_id))),
+    Bool.and(U.bool_not(String.eq(viewer_id, act_pid)), String.is_empty(my_vote))
+  )
+  U.if_lazy(List<&2, String>, String.eq(phase, "fuzzy_vote"),
+    _ => [
+      J.field_str("fuzzy_text", fuzzy_text),
+      J.field_str("official_answer", official),
+      J.field_u32("approve_count", approves),
+      J.field_u32("reject_count", rejects),
+      J.field_u32("votes_needed", eligible),
+      J.field_bool("can_vote", can_v),
+      J.field_str("my_vote", my_vote)
     ],
     _ => Nil{})
 
@@ -655,7 +810,8 @@ def reveal_fields(+cur_q: T.PromptItem, +kv: List<&2, T.KV>, +players: List<&2, 
 
 def custom_image_fields(+kv: List<&2, T.KV>, +phase: String) -> List<&2, String>:
   +show_img = U.bool_or_lazy(String.eq(phase, "answer"), _ =>
-    U.bool_or_lazy(String.eq(phase, "steal"), _ => String.eq(phase, "reveal")))
+    U.bool_or_lazy(String.eq(phase, "fuzzy_vote"), _ =>
+      U.bool_or_lazy(String.eq(phase, "steal"), _ => String.eq(phase, "reveal"))))
   +art = U.kv_get(kv, "art", "")
   U.if_lazy(List<&2, String>, Bool.and(show_img, String.starts_with(art, "/custom_media/")),
     _ => [J.field_str("custom_image", art)],
@@ -665,9 +821,10 @@ def render_view_m(+cur_q: T.PromptItem, +votes: List<&2, T.VoteRec>, +kv: List<&
   +f_base = base_fields(cur_q, votes, kv, players, phase, total_rounds, is_tv, viewer_id)
   +f_q = question_fields(cur_q, phase)
   +f_opt = option_fields(cur_q, kv, phase)
+  +f_fv = fuzzy_vote_fields(cur_q, votes, kv, players, phase, lang, is_tv, viewer_id)
   +f_img = custom_image_fields(kv, phase)
   +f_rev = reveal_fields(cur_q, kv, players, phase, lang)
-  J.obj(list_concat_s(f_base, list_concat_s(f_q, list_concat_s(f_opt, list_concat_s(f_img, f_rev)))))
+  J.obj(list_concat_s(f_base, list_concat_s(f_q, list_concat_s(f_opt, list_concat_s(f_fv, list_concat_s(f_img, f_rev))))))
 
 def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, _round: U32, total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String) -> String:
   match state:
@@ -679,7 +836,8 @@ def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, 
 # --- Submission badge ---
 def has_submitted_m(+votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +phase: String, +pid: String) -> Bool:
   +turn = U.kv_get_u32(kv, "turn", 0)
-  U.if_lazy(Bool, String.eq(phase, "steal"),
+  +is_vote_p = U.bool_or_lazy(String.eq(phase, "steal"), _ => String.eq(phase, "fuzzy_vote"))
+  U.if_lazy(Bool, is_vote_p,
     _ => U.has_voted_slot(votes, pid, turn),
     _ => False{})
 

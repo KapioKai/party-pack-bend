@@ -297,9 +297,11 @@ export function renderOriginalGame(ctx) {
           : el('li', { class: 'muted', text: t('cbNoGuessesYet') })
       );
       if (isTv) {
+        const cbQuip = buildHostQuipBubble(gid, ph, st.round);
+        if (cbQuip && cbQuip.classList) cbQuip.classList.add('as-enter-quip');
         return el('section', { class: 'card card-accent cb-board cb-board-spiral' },
-          buildClueSpiralWheel(v, st, ctx),
-          buildHostQuipBubble(gid, ph, st.round)
+          el('div', { class: 'as-enter-dial' }, buildClueSpiralWheel(v, st, ctx)),
+          cbQuip
         );
       }
       if (v.is_presenter) {
@@ -382,17 +384,19 @@ export function renderOriginalGame(ctx) {
     }
 
     if (ph === 'reveal') {
+      const cbRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (cbRevQuip && cbRevQuip.classList) cbRevQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-amber center-stage cb-board' },
-        el('span', { class: 'pill pill-amber', text: t('cbSecretWord') }),
-        el('h1', { class: 'brand-display', text: asStr(v.secret_word) }),
-        el('p', { class: 'prompt-headline', text: v.winner_name ? t('cbWinnerIs', { name: asStr(v.winner_name) }) : t('cbNoWinner') }),
-        v.assist_name ? el('div', { class: 'cb-assist-callout' },
+        el('span', { class: 'pill pill-amber as-enter-banner', text: t('cbSecretWord') }),
+        el('h1', { class: 'brand-display as-enter-stamp', text: asStr(v.secret_word) }),
+        el('p', { class: 'prompt-headline as-enter-banner', text: v.winner_name ? t('cbWinnerIs', { name: asStr(v.winner_name) }) : t('cbNoWinner') }),
+        v.assist_name ? el('div', { class: 'cb-assist-callout as-enter-stamp' },
           el('span', { class: 'pill pill-lime' },
             iconLabel('handshake', tr('cbAssistBonus', 'Assist Bonus: {name}', 'Bono de asistencia: {name}', { name: asStr(v.assist_name) }))
           )
         ) : null,
-        el('ul', { class: 'clue-feed', style: { inlineSize: '100%', maxInlineSize: '540px' } }, asArr(v.clues).map((c) => el('li', { class: 'feed-item cb-magnet-clue', text: asStr(c) }))),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        el('ul', { class: 'clue-feed', style: { inlineSize: '100%', maxInlineSize: '540px' } }, asArr(v.clues).map((c, idx) => el('li', { class: 'feed-item cb-magnet-clue as-enter-placard', style: { '--sibling-index': String(idx) }, text: asStr(c) }))),
+        cbRevQuip
       );
     }
   }
@@ -477,18 +481,20 @@ export function renderOriginalGame(ctx) {
     if (ph === 'vote') {
       if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
       const fmVoteCap = capCrowdGrid(asArr(v.items), isTv, 12);
+      const fmVoteQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (fmVoteQuip && fmVoteQuip.classList) fmVoteQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-accent fm-auction' },
-        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
-          el('span', { class: 'pill pill-amber fm-awning-ribbon' }, iconLabel('tag', t('fmAwningUpTo'))),
+        el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
+          el('span', { class: 'pill pill-amber fm-awning-ribbon fm-gavel-tag' }, iconLabel('tag', t('fmAwningUpTo'))),
           isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
             iconLabel('shop', tr('fmDuetHouseNote', 'Duet vs House', 'Dúo vs Casa'))
           ) : null
         ),
-        el('h1', { class: 'prompt-headline', text: t('fmVotePrompt') }),
+        el('h1', { class: 'prompt-headline as-enter-banner', text: t('fmVotePrompt') }),
         el('div', { class: `market-grid ${fmVoteCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: fmVoteCap.isCrowd ? 'true' : undefined } },
           fmVoteCap.visible.map((it, i) => {
             const isMine = v.my_entry_id && it.id === v.my_entry_id;
-            return el('div', { class: 'market-card fm-lot-card' },
+            return el('div', { class: 'market-card fm-lot-card as-enter-placard', style: { '--sibling-index': String(i) } },
               el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
               renderFleaArtWithCustom(it),
               el('h2', { class: 'section-title', text: asStr(it.name) }),
@@ -507,29 +513,34 @@ export function renderOriginalGame(ctx) {
           }),
           fmVoteCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${fmVoteCap.overflow}` }) : null
         ),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        fmVoteQuip
       );
     }
 
     if (ph === 'reveal') {
       const fmRevCap = capCrowdGrid(asArr(v.items), isTv, 12);
+      const fmRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (fmRevQuip && fmRevQuip.classList) fmRevQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-amber fm-auction' },
-        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+        el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
+          el('span', { class: 'pill pill-amber fm-gavel-tag as-enter-stamp' },
+            iconLabel('tag', tr('fmAppraisedBadge', 'APPRAISED!', '¡VALUADO!'))
+          ),
           isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
             iconLabel('shop', tr('fmDuetHouseNote', 'Duet vs House', 'Dúo vs Casa'))
           ) : null
         ),
-        el('h1', { class: 'prompt-headline', text: t('fmRevealTitle') }),
+        el('h1', { class: 'prompt-headline as-enter-banner', text: t('fmRevealTitle') }),
         el('div', { class: `market-grid ${fmRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: fmRevCap.isCrowd ? 'true' : undefined } },
           fmRevCap.visible.map((it, i) => {
             const votes = asNum(it.votes);
             const multVal = asNum(it.mult, votes >= 3 ? 3 : (votes >= 1 ? 2 : 1));
             const twistKey = asStr(it.twist_tag).toLowerCase();
             const twist = TWIST_META[twistKey] || null;
-            return el('div', { class: 'market-card fm-lot-card is-sold' },
+            return el('div', { class: 'market-card fm-lot-card is-sold as-enter-placard', style: { '--sibling-index': String(i) } },
               el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
               el('span', { class: `fm-multiplier-badge fm-mult-ribbon is-x${Math.min(3, Math.max(1, multVal))}`, text: `×${multVal}` }),
-              el('span', { class: 'fm-sold-stamp', text: lang === 'es' ? '¡VENDIDO!' : 'SOLD!' }),
+              el('span', { class: 'fm-sold-stamp as-enter-stamp', text: lang === 'es' ? '¡VENDIDO!' : 'SOLD!' }),
               twist ? el('span', { class: `fm-twist-ribbon is-${twistKey}` }, iconLabel(twist.icon, lang === 'es' ? twist.es : twist.en)) : null,
               renderFleaArtWithCustom(it),
               el('h2', { class: 'section-title', text: asStr(it.name) }),
@@ -541,7 +552,7 @@ export function renderOriginalGame(ctx) {
           }),
           fmRevCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${fmRevCap.overflow}` }) : null
         ),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        fmRevQuip
       );
     }
   }
@@ -558,13 +569,13 @@ export function renderOriginalGame(ctx) {
       if (isTv) {
         return el('section', { class: 'card card-coral center-stage hc-cam' },
           buildHcRecBar(v.episode),
-          el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+          el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
             el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
             isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
               iconLabel('mask', tr('hcDuetNpcNote', 'Duet + Producer NPC', 'Dúo + NPC Productor'))
             ) : null
           ),
-          el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+          el('h1', { class: 'prompt-headline as-enter-banner', text: asStr(v.prompt) }),
           buildWaitingProgress(asNum(v.done_count), asNum(v.total_count, asArr(st.players).length), t('hcEpisode', { e: asNum(v.episode, 1) }), st.players, { gid, ph, round: v.episode ?? st.round })
         );
       }
@@ -608,20 +619,22 @@ export function renderOriginalGame(ctx) {
     if (ph === 'vote') {
       if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
       const hcCap = capCrowdGrid(asArr(v.entries), isTv, 12);
+      const hcVoteQuip = isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null;
+      if (hcVoteQuip && hcVoteQuip.classList) hcVoteQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-coral hc-cam' },
         buildHcRecBar(v.episode),
-        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+        el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
           el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
           isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
             iconLabel('mask', tr('hcDuetNpcNote', 'Duet + NPC', 'Dúo + NPC'))
           ) : null
         ),
-        el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+        el('h1', { class: 'prompt-headline as-enter-banner', text: asStr(v.prompt) }),
         el('div', { class: `options-grid ${hcCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: hcCap.isCrowd ? 'true' : undefined } },
-          hcCap.visible.map((e) => {
+          hcCap.visible.map((e, idx) => {
             const isSelf = app.session && e.player_id === app.session.player_id;
             const entryPortrait = buildHousematePortrait(e.player_id || e.player_name, 'housemate-art-sm');
-            return el('div', { class: 'option-card hc-confessional' },
+            return el('div', { class: 'option-card hc-confessional as-enter-placard', style: { '--sibling-index': String(idx) } },
               el('div', { class: 'housemate-entry-head' },
                 entryPortrait,
                 el('span', { class: 'pill pill-peri', text: asStr(e.player_name) })
@@ -636,7 +649,7 @@ export function renderOriginalGame(ctx) {
           }),
           hcCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${hcCap.overflow}` }) : null
         ),
-        isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null
+        hcVoteQuip
       );
     }
 
@@ -650,33 +663,35 @@ export function renderOriginalGame(ctx) {
         ? v.alliance_names.map(asStr).filter(Boolean).join(' & ')
         : asStr(v.alliance_names).trim();
       const hcRevCap = capCrowdGrid(asArr(v.entries), isTv, 12);
+      const hcRevQuip = isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null;
+      if (hcRevQuip && hcRevQuip.classList) hcRevQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-coral center-stage hc-cam hc-boomerang-card as-boomerang' },
         buildHcRecBar(v.episode),
         isTv ? buildSplashBanner('splash_03_plot_twist') : null,
-        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
-          buildBoomerangCrestSvg(lang),
+        el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
+          el('span', { class: 'hc-rang-badge as-enter-stamp' }, buildBoomerangCrestSvg(lang)),
           el('span', { class: 'pill pill-amber', text: t('hcEpisode', { e: asNum(v.episode, 1) }) })
         ),
-        elimPortrait ? el('div', { class: 'housemate-spotlight as-stamp' }, elimPortrait) : null,
-        el('h1', { class: 'prompt-headline', text: t('hcEliminated', { name: elimName }) }),
-        el('p', { class: 'subtitle', text: `${asStr(v.eliminated_trait)} · ${asStr(v.comeback_title)}` }),
-        allianceLabel ? el('div', { class: 'hc-alliance-banner' },
+        elimPortrait ? el('div', { class: 'housemate-spotlight as-stamp as-enter-stamp' }, elimPortrait) : null,
+        el('h1', { class: 'prompt-headline as-enter-banner', text: t('hcEliminated', { name: elimName }) }),
+        el('p', { class: 'subtitle as-enter-banner', text: `${asStr(v.eliminated_trait)} · ${asStr(v.comeback_title)}` }),
+        allianceLabel ? el('div', { class: 'hc-alliance-banner as-enter-stamp' },
           el('span', { class: 'pill pill-teal' },
             iconLabel('handshake', tr('hcAllianceBonus', 'Mutual Alliance Bonus: {names}', 'Bono de Alianza Mutua: {names}', { names: allianceLabel }))
           )
         ) : null,
-        v.bravo_winner ? el('span', { class: 'pill pill-lime' },
+        v.bravo_winner ? el('span', { class: 'pill pill-lime as-enter-stamp' },
           iconLabel('star', t('hcBravoWinner', { name: asStr(v.bravo_winner) }))
         ) : null,
         el('ol', { class: `${isTv ? 'standings-strip' : 'standings-list'} ${hcRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: hcRevCap.isCrowd ? 'true' : undefined } },
-          hcRevCap.visible.map((e) => el('li', { class: 'standing-row' },
+          hcRevCap.visible.map((e, idx) => el('li', { class: 'standing-row as-enter-placard', style: { '--sibling-index': String(idx) } },
             el('span', { class: 'standing-name', text: asStr(e.player_name) }),
             el('span', { class: 'pill pill-coral', text: asNum(e.votes) === 1 ? t('voteSingle') : t('hcVotesOut', { n: asNum(e.votes) }) }),
             el('span', { class: 'pill pill-amber' }, iconLabel('star', String(asNum(e.bravos))))
           )),
           hcRevCap.overflow > 0 ? el('li', { class: 'crowd-more-pill', text: `+${hcRevCap.overflow}` }) : null
         ),
-        isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null
+        hcRevQuip
       );
     }
   }
@@ -699,46 +714,56 @@ export function renderOriginalGame(ctx) {
           }));
         }
         if (i < placed.length) {
-          trackChildren.push(el('div', { class: 'sort-item sp-crate' }, el('span', { text: `${i + 1}. ${asStr(placed[i].text)}` })));
+          trackChildren.push(el('div', {
+            class: 'sort-item sp-crate so-conveyor-rail as-enter-placard',
+            style: { '--sibling-index': String(i) }
+          }, el('span', { text: `${i + 1}. ${asStr(placed[i].text)}` })));
         }
       }
+      const soPlaceQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (soPlaceQuip && soPlaceQuip.classList) soPlaceQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-teal sp-factory' },
         buildHazardBar(),
-        el('div', { class: 'badge-row' },
+        el('div', { class: 'badge-row as-enter-banner' },
           el('span', { class: 'pill pill-teal', text: t('ssActiveTeam', { team: asStr(v.active_team_name, '?') }) }),
           el('span', { class: 'pill pill-ghost', text: t('ssRemaining', { n: asNum(v.remaining_count) }) }),
-          liveStreak >= 3 ? el('span', { class: 'pill pill-coral sp-streak-badge sp-streak-fire' }, iconLabel('fire', t('ssStreakFire', { n: liveStreak }))) : null
+          liveStreak >= 3 ? el('span', { class: 'pill pill-coral sp-streak-badge sp-streak-fire as-enter-stamp' }, iconLabel('fire', t('ssStreakFire', { n: liveStreak }))) : null
         ),
-        el('h1', { class: 'prompt-headline', text: asStr(v.category) }),
-        el('div', { class: 'card card-amber center-stage sp-crane-card', style: { paddingBlock: '0.9rem' } },
+        el('h1', { class: 'prompt-headline as-enter-banner', text: asStr(v.category) }),
+        el('div', { class: 'card card-amber center-stage sp-crane-card as-enter-stamp', style: { paddingBlock: '0.9rem' } },
           el('span', { class: 'pill pill-amber', text: t('ssCurrentItem') }),
           el('p', { class: 'phone-prompt', text: asStr(v.current_item) })
         ),
         !isTv ? el('p', { class: 'subtitle', style: { textAlign: 'center' }, text: canPlace ? t('ssYourTurn') : t('ssWatchTeam', { team: asStr(v.active_team_name, '?') }) }) : null,
         el('div', { class: 'muted sp-dir-label' }, buildDirectionTriSvg('up'), ' ', asStr(v.low_label)),
-        el('div', { class: 'sort-track sp-belt' }, trackChildren),
+        el('div', { class: 'sort-track sp-belt so-conveyor-rail' }, trackChildren),
         el('div', { class: 'muted sp-dir-label' }, buildDirectionTriSvg('down'), ' ', asStr(v.high_label)),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        soPlaceQuip
       );
     }
     if (ph === 'reveal') {
       const revStreak = asNum(v.longest_streak, 0);
+      const soRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (soRevQuip && soRevQuip.classList) soRevQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-amber sp-factory' },
         buildHazardBar(),
-        el('div', { class: 'badge-row' },
+        el('div', { class: 'badge-row as-enter-banner' },
           el('span', { class: 'pill pill-teal', text: asStr(v.active_team_name) }),
           el('span', { class: 'pill pill-lime', text: t('ssStreak', { n: revStreak }) }),
-          revStreak >= 3 ? el('span', { class: 'pill pill-coral sp-streak-badge sp-streak-fire' }, iconLabel('fire', t('ssStreakFire', { n: revStreak }))) : null,
+          revStreak >= 3 ? el('span', { class: 'pill pill-coral sp-streak-badge sp-streak-fire as-enter-stamp' }, iconLabel('fire', t('ssStreakFire', { n: revStreak }))) : null,
           el('span', { class: 'pill pill-amber', text: t('ssTeamPoints', { n: asNum(v.team_points) }) })
         ),
-        el('h1', { class: 'prompt-headline', text: asStr(v.category) }),
-        el('div', { class: 'sort-track sp-belt' },
-          asArr(v.placed).map((it) => el('div', { class: `sort-item sp-crate ${it.in_order ? 'is-good' : 'is-bad'}` },
+        el('h1', { class: 'prompt-headline as-enter-banner', text: asStr(v.category) }),
+        el('div', { class: 'sort-track sp-belt so-conveyor-rail' },
+          asArr(v.placed).map((it, idx) => el('div', {
+            class: `sort-item sp-crate so-conveyor-rail as-enter-placard ${it.in_order ? 'is-good' : 'is-bad'}`,
+            style: { '--sibling-index': String(idx) }
+          },
             el('span', null, iconLabel(it.in_order ? 'check' : 'cross', asStr(it.text))),
             el('span', { class: 'pill pill-ghost', text: `#${asNum(it.true_rank)}` })
           ))
         ),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        soRevQuip
       );
     }
   }
@@ -750,7 +775,7 @@ export function renderOriginalGame(ctx) {
     const pct = Math.max(0, Math.min(100, (fScore / fGoal) * 100));
     const alarmActive = ph === 'day' && Boolean(v.selfish_alert);
     const buildCheckerBar = () => el('div', { class: 'ch-checker-bar', 'aria-hidden': 'true' });
-    const meterBlock = el('div', { id: 'ch-thermo-wrap', class: `chore-meter-wrap ch-thermo-wrap ${alarmActive ? 'ch-alarm-active' : ''}` },
+    const meterBlock = el('div', { id: 'ch-thermo-wrap', class: `chore-meter-wrap ch-thermo-wrap cfh-alarm-pulse ${alarmActive ? 'ch-alarm-active' : ''}` },
       el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
         el('span', { class: 'pill pill-lime', text: t('cfFamilyMeter') }),
         el('strong', { id: 'ch-family-text', class: 'progress-stat', style: { fontSize: '1.2rem' }, text: `${fScore} / ${fGoal}` }),
@@ -773,9 +798,11 @@ export function renderOriginalGame(ctx) {
       if (isTv) {
         const feedItems = asArr(v.recent_feed);
         const choreTvArt = buildChoreArt(String(asNum(v.day_num, 1)), 'chore-art-tv');
+        const chQuip = buildHostQuipBubble(gid, ph, v.day_num ?? st.round);
+        if (chQuip && chQuip.classList) chQuip.classList.add('as-enter-quip');
         return el('section', { class: 'card card-accent ch-fridge' },
           buildCheckerBar(),
-          el('div', { class: 'chore-day-header' },
+          el('div', { class: 'chore-day-header as-enter-banner' },
             el('div', { class: 'chore-day-meta' },
               el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) })),
               el('h1', { class: 'stage-title', text: gameTitle(gid) })
@@ -783,13 +810,13 @@ export function renderOriginalGame(ctx) {
             choreTvArt
           ),
           meterBlock,
-          el('h2', { class: 'section-title', text: t('cfRecentFeed') }),
+          el('h2', { class: 'section-title as-enter-banner', text: t('cfRecentFeed') }),
           el('ul', { id: 'ch-recent-feed', class: 'clue-feed' },
             feedItems.length
-              ? feedItems.map((it) => el('li', { class: 'feed-item feed-item-warn', text: typeof it === 'string' ? it : asStr(it && (it.text || `${asStr(it.name)} ${asStr(it.kind)}`)) }))
+              ? feedItems.map((it, idx) => el('li', { class: 'feed-item feed-item-warn as-enter-placard', style: { '--sibling-index': String(idx) }, text: typeof it === 'string' ? it : asStr(it && (it.text || `${asStr(it.name)} ${asStr(it.kind)}`)) }))
               : el('li', { class: 'muted', text: t('cfNoFeed') })
           ),
-          buildHostQuipBubble(gid, ph, v.day_num ?? st.round)
+          chQuip
         );
       }
       const task = v.my_task || {};
@@ -891,17 +918,19 @@ export function renderOriginalGame(ctx) {
     }
 
     if (ph === 'day_summary') {
+      const chSumQuip = isTv ? buildHostQuipBubble(gid, ph, v.day_num ?? st.round) : null;
+      if (chSumQuip && chSumQuip.classList) chSumQuip.classList.add('as-enter-quip');
       return el('section', { class: `card ${v.survived ? 'card-teal' : 'card-coral'} center-stage ch-fridge` },
         buildCheckerBar(),
-        el('div', { class: 'big-emoji' }, iconSvg(v.survived ? 'cheer' : 'fire', { size: 52, className: 'big-svg-icon' })),
-        el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) }),
-        el('h1', { class: 'stage-title', text: v.survived ? t('cfSurvived') : t('cfFailed') }),
+        el('div', { class: 'big-emoji as-enter-stamp' }, iconSvg(v.survived ? 'cheer' : 'fire', { size: 52, className: 'big-svg-icon' })),
+        el('span', { class: 'pill pill-amber as-enter-banner', text: t('cfDay', { d: asNum(v.day_num, 1) }) }),
+        el('h1', { class: 'stage-title as-enter-banner', text: v.survived ? t('cfSurvived') : t('cfFailed') }),
         meterBlock,
-        el('div', { class: 'badge-row' },
-          v.mvp_name ? el('span', { class: 'pill pill-lime', text: t('cfMvp', { name: asStr(v.mvp_name) }) }) : null,
-          v.selfish_name ? el('span', { class: 'pill pill-coral', text: t('cfMostSelfish', { name: asStr(v.selfish_name) }) }) : null
+        el('div', { class: 'badge-row as-enter-placard' },
+          v.mvp_name ? el('span', { class: 'pill pill-lime as-enter-stamp', text: t('cfMvp', { name: asStr(v.mvp_name) }) }) : null,
+          v.selfish_name ? el('span', { class: 'pill pill-coral as-enter-stamp', text: t('cfMostSelfish', { name: asStr(v.selfish_name) }) }) : null
         ),
-        isTv ? buildHostQuipBubble(gid, ph, v.day_num ?? st.round) : null
+        chSumQuip
       );
     }
   }
@@ -1004,11 +1033,13 @@ export function renderOriginalGame(ctx) {
     if (ph === 'clue') {
       const deckPill = el('span', { class: 'pill pill-ghost', text: t('drmDeckCount', { n: asNum(v.deck_count) }) });
       if (isTv) {
-        return el('section', { class: 'card card-amber dream-stage-card drm-velvet-stage center-stage' },
-          el('div', { class: 'badge-row', style: { justifyContent: 'center' } }, el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${t('drmStoryteller')}`), deckPill),
-          buildDecorativeFan(),
-          el('h1', { class: 'prompt-headline', text: t('drmWaitClue', { name: asStr(v.storyteller_name, '?') }) }),
-          buildHostQuipBubble(gid, ph, roundNum),
+        const drmClueQuip = buildHostQuipBubble(gid, ph, roundNum);
+        if (drmClueQuip && drmClueQuip.classList) drmClueQuip.classList.add('as-enter-quip');
+        return el('section', { class: 'card card-amber dream-stage-card drm-velvet-stage ddk-constellation center-stage' },
+          el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } }, el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${t('drmStoryteller')}`), deckPill),
+          el('div', { class: 'as-enter-dial' }, buildDecorativeFan()),
+          el('h1', { class: 'prompt-headline as-enter-banner', text: t('drmWaitClue', { name: asStr(v.storyteller_name, '?') }) }),
+          drmClueQuip,
           buildPlayerChips(st.players, false, true)
         );
       }
@@ -1063,11 +1094,13 @@ export function renderOriginalGame(ctx) {
       const subCount = asNum(v.submitted_count);
       const needCount = asNum(v.needed_count);
       if (isTv) {
-        return el('section', { class: 'card card-accent dream-stage-card drm-velvet-stage center-stage' },
-          buildClueBanner(v.clue, v.storyteller_name),
-          el('h1', { class: 'section-title', text: t('drmWaitDecoys') }),
+        const drmDecoyQuip = buildHostQuipBubble(gid, ph, roundNum);
+        if (drmDecoyQuip && drmDecoyQuip.classList) drmDecoyQuip.classList.add('as-enter-quip');
+        return el('section', { class: 'card card-accent dream-stage-card drm-velvet-stage ddk-constellation center-stage' },
+          el('div', { class: 'as-enter-banner' }, buildClueBanner(v.clue, v.storyteller_name)),
+          el('h1', { class: 'section-title as-enter-banner', text: t('drmWaitDecoys') }),
           buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false),
-          buildHostQuipBubble(gid, ph, roundNum),
+          drmDecoyQuip,
           buildPlayerChips(st.players, true, true)
         );
       }
@@ -1119,7 +1152,7 @@ export function renderOriginalGame(ctx) {
           const num = idx + 1;
           const isMine = !isTv && Boolean(card.is_mine);
           const cardInfo = { image: asStr(card.image), num, whisper: '', ownerLabel: isMine ? t('drmYourCard') : '' };
-          return el('div', { class: 'dream-table-slot' },
+          return el('div', { class: 'dream-table-slot as-enter-placard', style: { '--sibling-index': String(idx) } },
             el('div', { class: `dream-card-frame ${isMine ? 'is-mine' : ''}`.trim() },
               buildDreamCardImg(card.image, t('drmCardNum', { n: num }), 'dream-card-img'),
               el('span', { class: 'dream-num-stamp', text: `#${num}` }),
@@ -1138,8 +1171,8 @@ export function renderOriginalGame(ctx) {
         voteCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${voteCap.overflow}` }) : null
       );
       if (isTv) {
-        return el('section', { class: 'card card-accent dream-stage-card dream-tv-board drm-velvet-stage' },
-          buildClueBanner(v.clue, v.storyteller_name, buildProgressInline(voteCount, needCount, 'drmProgressVotes', true)),
+        return el('section', { class: 'card card-accent dream-stage-card dream-tv-board drm-velvet-stage ddk-constellation' },
+          el('div', { class: 'as-enter-banner' }, buildClueBanner(v.clue, v.storyteller_name, buildProgressInline(voteCount, needCount, 'drmProgressVotes', true))),
           gallery
         );
       }
@@ -1180,9 +1213,9 @@ export function renderOriginalGame(ctx) {
           const ownerText = isPh ? t('drmPhantom') : asStr(card.owner_name, '?');
           const voteText = vc === 0 ? t('drmNoVotes') : (vc === 1 ? t('voteSingle') : t('votesCount', { n: vc }));
           const frameCls = ['dream-card-frame'];
-          if (isSt) frameCls.push('is-storyteller-win', 'as-stamp');
+          if (isSt) frameCls.push('is-storyteller-win', 'as-stamp', 'as-enter-stamp');
           if (isPh) frameCls.push('is-phantom');
-          return el('div', { class: 'dream-table-slot dream-reveal-slot' },
+          return el('div', { class: 'dream-table-slot dream-reveal-slot as-enter-placard', style: { '--sibling-index': String(idx) } },
             el('div', { class: frameCls.join(' ') },
               buildDreamCardImg(card.image, t('drmCardNum', { n: num }), 'dream-card-img'),
               el('span', { class: 'dream-num-stamp', text: `#${num}` }),
@@ -1211,11 +1244,11 @@ export function renderOriginalGame(ctx) {
       const deltasCap = capCrowdGrid(deltas, isTv, 12);
       const deltasRow = deltas.length
         ? el('div', { class: `dream-deltas-row ${deltasCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: deltasCap.isCrowd ? 'true' : undefined }, 'aria-label': t('drmRoundPts') },
-          deltasCap.visible.map((d) => {
+          deltasCap.visible.map((d, idx) => {
             const dv = asNum(d.delta);
             const valNode = el('strong', { class: 'dream-delta-val', text: dv > 0 ? `+${dv}` : String(dv) });
             if (isTv && dv > 0) animateScoreTick(valNode, dv, '+');
-            return el('div', { class: `dream-delta-pill ${dv > 0 ? 'is-plus' : ''}` },
+            return el('div', { class: `dream-delta-pill as-enter-placard ${dv > 0 ? 'is-plus' : ''}`, style: { '--sibling-index': String(idx) } },
               buildAvatarDot(d, 'dream-delta-avatar'),
               el('span', { class: 'dream-delta-name', text: asStr(d.name) }),
               valNode
@@ -1224,10 +1257,10 @@ export function renderOriginalGame(ctx) {
           deltasCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${deltasCap.overflow}` }) : null
         )
         : null;
-      return el('section', { class: `card ${out.cls === 'is-sweet' ? 'card-amber' : 'card-coral'} dream-stage-card dream-tv-board drm-velvet-stage` },
-        el('div', { class: 'dream-reveal-head' },
+      return el('section', { class: `card ${out.cls === 'is-sweet' ? 'card-amber' : 'card-coral'} dream-stage-card dream-tv-board drm-velvet-stage ddk-constellation` },
+        el('div', { class: 'dream-reveal-head as-enter-banner' },
           buildClueBanner(v.clue, v.storyteller_name),
-          el('div', { class: `dream-outcome-banner ${out.cls}` },
+          el('div', { class: `dream-outcome-banner as-enter-stamp ${out.cls}` },
             out.svgIcon(),
             el('span', { text: out.label })
           )
@@ -1254,8 +1287,84 @@ export function renderOriginalGame(ctx) {
       : (asArr(v.options_en).length ? asArr(v.options_en) : asArr(v.options_es));
     const elimIdx = v.elim_idx !== undefined && v.elim_idx !== null ? asNum(v.elim_idx, -1) : -1;
 
+    const resolveMaratonOutcome = (outcome, winnerName, pts) => {
+      if (outcome === 'solo_hit') {
+        return {
+          cls: 'is-solo',
+          isIgno: false,
+          iconName: 'check',
+          title: t('maratonOutSolo', { name: winnerName || activeName, pts: pts || 2 })
+        };
+      }
+      if (outcome === 'fuzzy_approved') {
+        return {
+          cls: 'is-solo is-fuzzy-approved',
+          isIgno: false,
+          iconName: 'check',
+          title: tr('mrFuzzyApproved', 'Jury Approved! {name} advances +{pts} km!', '¡El jurado aprobó! ¡{name} avanza +{pts} km!', { name: winnerName || activeName, pts: pts || 2 })
+        };
+      }
+      if (outcome === 'fuzzy_rejected') {
+        return {
+          cls: 'is-ignorancia is-fuzzy-rejected',
+          isIgno: false,
+          iconName: 'cross',
+          title: tr('mrFuzzyRejected', 'Jury Rejected! Close, but no km awarded.', '¡El jurado rechazó! Casi, sin km esta vez.', { name: activeName })
+        };
+      }
+      if (outcome === 'choice_hit') {
+        return {
+          cls: 'is-choice',
+          isIgno: false,
+          iconName: 'check',
+          title: t('maratonOutChoice', { name: winnerName || activeName, pts: pts || 1 })
+        };
+      }
+      if (outcome === 'stolen') {
+        return {
+          cls: 'is-steal',
+          isIgno: false,
+          iconName: 'bolt',
+          title: t('maratonOutSteal', { name: winnerName, pts: pts || 1 })
+        };
+      }
+      return {
+        cls: 'is-ignorancia',
+        isIgno: true,
+        iconName: '',
+        title: t('maratonOutIgnorancia')
+      };
+    };
+
+    const buildFuzzyCompare = (fuzzyText, officialAns) => el('div', { class: 'mr-fuzzy-compare' },
+      el('div', { class: 'mr-fuzzy-plaque is-typed' },
+        el('span', { class: 'mr-fuzzy-plaque-label', text: tr('mrFuzzyTyped', '{name} typed', '{name} escribió', { name: activeName }) }),
+        el('strong', { class: 'mr-fuzzy-plaque-value', text: fuzzyText || '—' })
+      ),
+      el('span', { class: 'mr-fuzzy-vs', 'aria-hidden': 'true' }, iconSvg('eye', { size: 22 })),
+      el('div', { class: 'mr-fuzzy-plaque is-official' },
+        el('span', { class: 'mr-fuzzy-plaque-label', text: tr('mrFuzzyOfficial', 'Official Answer', 'Respuesta oficial') }),
+        el('strong', { class: 'mr-fuzzy-plaque-value', text: officialAns || '—' })
+      )
+    );
+
+    const buildFuzzyTally = (approveCount, rejectCount, votesNeeded) => el('div', { class: 'mr-fuzzy-tally', 'aria-live': 'polite' },
+      el('span', { class: 'pill pill-lime mr-fuzzy-count is-approve' },
+        iconLabel('check', `${tr('mrFuzzyApprove', 'Count It!', '¡Válida!')} · ${approveCount} / ${votesNeeded}`)
+      ),
+      el('span', { class: 'pill pill-coral mr-fuzzy-count is-reject' },
+        iconLabel('cross', `${tr('mrFuzzyReject', 'No Way!', '¡No cuenta!')} · ${rejectCount} / ${votesNeeded}`)
+      )
+    );
+
+    const fuzzyText = asStr(v.fuzzy_text);
+    const officialAns = asStr(v.official_answer) || maratonText(v.answer_en, v.answer_es, lang) || (opts[asNum(v.correct_idx, -1)] ? asStr(opts[asNum(v.correct_idx)]) : '');
+    const approveCount = asNum(v.approve_count, 0);
+    const rejectCount = asNum(v.reject_count, 0);
+    const votesNeeded = Math.max(1, asNum(v.votes_needed, 1));
+
     if (isTv) {
-      const track = el('div', { class: 'maraton-track-wrap' }, buildMaratonTrackSvg(st.players, igno, goal, activePid, lang));
+      const track = el('div', { class: 'maraton-track-wrap as-enter-dial' }, buildMaratonTrackSvg(st.players, igno, goal, activePid, lang));
       const goalPill = el('span', { id: 'maraton-goal-pill', class: 'pill pill-amber', text: `${goal} km` });
       const ignoPill = el('span', { class: 'pill pill-coral maraton-igno-pill' },
         iconLabel('skull', `${t('maratonIgnorancia')}: ${igno} km`)
@@ -1263,20 +1372,20 @@ export function renderOriginalGame(ctx) {
       const thievesTried = asArr(v.thieves_tried);
 
       if (ph === 'pick_cat') {
-        return el('section', { class: 'card maraton-stage maraton-pick-stage' },
-          el('div', { class: 'maraton-head-bar' },
+        return el('section', { class: 'card maraton-stage maraton-pick-stage mr-garland-strip' },
+          el('div', { class: 'maraton-head-bar as-enter-banner' },
             el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-teal', text: t('maratonTurn', { n: turn + 1 }) }), goalPill, ignoPill),
             el('div', { class: 'maraton-active-chip' },
               el('span', { class: 'pill pill-amber' }, iconLabel('runner', t('maratonPickingCat', { name: activeName })))
             )
           ),
           el('div', { class: 'maraton-cat-grid' },
-            MARATON_CATS.map((c) => el('div', { class: 'maraton-cat-card', style: { '--cat-accent': c.color } },
+            MARATON_CATS.map((c, idx) => el('div', { class: 'maraton-cat-card as-enter-placard', style: { '--cat-accent': c.color, '--sibling-index': String(idx) } },
               el('img', { class: 'maraton-cat-icon maraton-cat-img', src: assetUrl(c.art), alt: '', decoding: 'sync', loading: 'eager' }),
               el('span', { class: 'maraton-cat-label maraton-cat-title', text: lang === 'es' ? c.es : c.en })
             ))
           ),
-          el('div', { class: 'maraton-lvl-row maraton-diff-row' },
+          el('div', { class: 'maraton-lvl-row maraton-diff-row as-enter-banner' },
             [1, 2, 3].map((lv) => el('span', { class: `pill pill-ghost maraton-lvl-btn is-lvl-${lv} maraton-diff-pill`, dataset: { level: String(lv) } },
               maratonDifficultyStars(lv), ' ', maratonDiffLabel(lv)
             ))
@@ -1287,9 +1396,9 @@ export function renderOriginalGame(ctx) {
 
       if (ph === 'answer') {
         const optsShown = Boolean(v.options_shown);
-        return el('section', { class: 'card maraton-stage maraton-qa-stage' },
+        return el('section', { class: 'card maraton-stage maraton-qa-stage mr-garland-strip' },
           el('div', { class: 'maraton-qa-split has-art' },
-            el('div', { class: 'maraton-art-col' },
+            el('div', { class: 'maraton-art-col as-enter-placard' },
               el('div', { class: 'maraton-art-card maraton-art-frame', style: { '--cat-accent': catMeta.color } },
                 buildMaratonArt(v.art, catId, v.custom_image, 'maraton-art-img', maratonCatLabel(catId, lang)),
                 el('span', { class: 'maraton-cat-medallion', text: maratonCatLabel(catId, lang) })
@@ -1299,7 +1408,7 @@ export function renderOriginalGame(ctx) {
                 el('span', { class: `pill maraton-pts-pill ${optsShown ? 'is-opts' : 'is-solo'}`, text: optsShown ? t('maratonPtsOptions') : t('maratonPtsSolo') })
               )
             ),
-            el('div', { class: 'maraton-question-card maraton-q-col' },
+            el('div', { class: 'maraton-question-card maraton-q-col as-enter-banner' },
               el('div', { class: 'badge-row' },
                 el('span', { class: 'pill pill-amber' }, iconLabel('runner', activeName)),
                 goalPill,
@@ -1308,7 +1417,7 @@ export function renderOriginalGame(ctx) {
               el('h1', { class: 'maraton-question-text maraton-q-text', text: qText }),
               optsShown && opts.length
                 ? el('div', { class: 'maraton-opts-grid' },
-                  opts.map((opt, idx) => el('div', { class: 'maraton-opt-tile maraton-opt-btn is-readonly' },
+                  opts.map((opt, idx) => el('div', { class: 'maraton-opt-tile maraton-opt-btn is-readonly as-enter-placard', style: { '--sibling-index': String(idx) } },
                     el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
                     el('span', { class: 'maraton-opt-label', text: asStr(opt) })
                   ))
@@ -1320,23 +1429,41 @@ export function renderOriginalGame(ctx) {
         );
       }
 
+      if (ph === 'fuzzy_vote') {
+        return el('section', { class: 'card maraton-stage mr-garland-strip' },
+          el('div', { class: 'mr-fuzzy-jury as-enter-banner' },
+            el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+              el('span', { class: 'pill pill-amber' }, iconLabel('info', tr('mrFuzzyTitle', 'Close Call! Jury Votes!', '¡Casi! ¡Vota el Jurado!'))),
+              el('span', { class: 'pill pill-teal', text: maratonCatLabel(catId, lang) }),
+              goalPill,
+              ignoPill
+            ),
+            el('h1', { class: 'maraton-question-text mr-fuzzy-title', text: tr('mrFuzzyTitle', 'Close Call! You Decide!', '¡Casi! ¡Ustedes deciden!') }),
+            el('p', { class: 'mr-fuzzy-question', text: qText }),
+            buildFuzzyCompare(fuzzyText, officialAns),
+            buildFuzzyTally(approveCount, rejectCount, votesNeeded)
+          ),
+          track
+        );
+      }
+
       if (ph === 'steal') {
-        return el('section', { class: 'card maraton-stage maraton-steal-stage' },
-          el('div', { class: 'maraton-steal-banner' },
+        return el('section', { class: 'card maraton-stage maraton-steal-stage mr-garland-strip' },
+          el('div', { class: 'maraton-steal-banner mr-steal-flash as-enter-stamp' },
             el('span', { class: 'maraton-steal-text', text: t('maratonStealOpen') }),
             el('span', { id: 'maraton-thieves-count', class: 'pill pill-amber', text: t('maratonThievesCount', { n: thievesTried.length }) })
           ),
           el('div', { class: 'maraton-qa-split has-art' },
-            el('div', { class: 'maraton-art-col' },
+            el('div', { class: 'maraton-art-col as-enter-placard' },
               el('div', { class: 'maraton-art-card maraton-art-frame is-compact', style: { '--cat-accent': catMeta.color } },
                 buildMaratonArt(v.art, catId, v.custom_image, 'maraton-art-img', maratonCatLabel(catId, lang)),
                 el('span', { class: 'maraton-cat-medallion', text: maratonCatLabel(catId, lang) })
               )
             ),
-            el('div', { class: 'maraton-question-card maraton-q-col' },
+            el('div', { class: 'maraton-question-card maraton-q-col as-enter-banner' },
               el('h1', { class: 'maraton-question-text maraton-q-text', text: qText }),
               el('div', { class: 'maraton-opts-grid' },
-                opts.map((opt, idx) => el('div', { class: `maraton-opt-tile maraton-opt-btn is-readonly ${idx === elimIdx ? 'is-elim' : ''}`.trim() },
+                opts.map((opt, idx) => el('div', { class: `maraton-opt-tile maraton-opt-btn is-readonly as-enter-placard ${idx === elimIdx ? 'is-elim' : ''}`.trim(), style: { '--sibling-index': String(idx) } },
                   el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
                   el('span', { class: 'maraton-opt-label', text: asStr(opt) })
                 ))
@@ -1349,26 +1476,21 @@ export function renderOriginalGame(ctx) {
 
       if (ph === 'reveal') {
         const outcome = asStr(v.outcome, 'ignorancia');
-        const isIgno = outcome === 'ignorancia';
-        const outcomeCls = outcome === 'solo_hit' ? 'is-solo' : (outcome === 'choice_hit' ? 'is-choice' : (outcome === 'stolen' ? 'is-steal' : 'is-ignorancia'));
         const winnerName = asStr(v.winner_name);
         const pts = asNum(v.points_awarded, 0);
-        const outcomeTitle = outcome === 'solo_hit'
-          ? t('maratonOutSolo', { name: winnerName || activeName, pts: pts || 2 })
-          : (outcome === 'choice_hit'
-            ? t('maratonOutChoice', { name: winnerName || activeName, pts: pts || 1 })
-            : (outcome === 'stolen' ? t('maratonOutSteal', { name: winnerName, pts: pts || 1 }) : t('maratonOutIgnorancia')));
+        const outMeta = resolveMaratonOutcome(outcome, winnerName, pts);
         const ansText = maratonText(v.answer_en, v.answer_es, lang) || (opts[asNum(v.correct_idx, -1)] ? asStr(opts[asNum(v.correct_idx)]) : '');
         const citRaw = maratonText(v.citation_en, v.citation_es, lang);
-        return el('section', { class: 'card maraton-stage maraton-reveal-stage' },
-          el('div', { class: `maraton-outcome-banner ${outcomeCls}` },
-            isIgno ? el('img', { class: 'maraton-igno-mini', src: assetUrl('/maraton_art/ignorancia.svg'), alt: '', decoding: 'sync' }) : null,
-            el('span', { class: 'maraton-outcome-text', text: outcomeTitle })
+        return el('section', { class: 'card maraton-stage maraton-reveal-stage mr-garland-strip' },
+          el('div', { class: `maraton-outcome-banner as-enter-stamp ${outMeta.cls}` },
+            outMeta.isIgno ? el('img', { class: 'maraton-igno-mini', src: assetUrl('/maraton_art/ignorancia.svg'), alt: '', decoding: 'sync' }) : null,
+            !outMeta.isIgno && outMeta.iconName ? iconSvg(outMeta.iconName, { size: 22 }) : null,
+            el('span', { class: 'maraton-outcome-text', text: outMeta.title })
           ),
-          el('div', { class: 'maraton-reveal-body' },
+          el('div', { class: 'maraton-reveal-body as-enter-placard' },
             el('p', { class: 'maraton-reveal-q', text: qText }),
-            el('div', { class: 'maraton-answer-card' }, el('span', { class: 'pill pill-lime', text: t('maratonCorrectAnswer') }), el('strong', { class: 'maraton-answer-text', text: ansText })),
-            citRaw ? el('div', { class: 'maraton-citation-plaque' }, formatMaratonCitation(citRaw)) : null
+            el('div', { class: 'maraton-answer-card as-enter-stamp' }, el('span', { class: 'pill pill-lime', text: t('maratonCorrectAnswer') }), el('strong', { class: 'maraton-answer-text', text: ansText })),
+            citRaw ? el('div', { class: 'maraton-citation-plaque as-enter-banner' }, formatMaratonCitation(citRaw)) : null
           ),
           track
         );
@@ -1516,6 +1638,43 @@ export function renderOriginalGame(ctx) {
       );
     }
 
+    if (ph === 'fuzzy_vote') {
+      const canVote = Boolean(v.can_vote);
+      if (!canVote) {
+        if (!isActive && me && me.submitted) return buildPhoneSubmittedCard();
+        return el('section', { class: 'card center-stage form-stack maraton-phone-shell mr-fuzzy-jury is-phone is-waiting' },
+          el('div', { class: 'big-emoji' }, iconSvg('clock', { size: 52, className: 'big-svg-icon' })),
+          el('h1', { class: 'phone-prompt', text: tr('mrFuzzyWaiting', 'The jury is reviewing your answer…', 'El jurado está revisando tu respuesta…') }),
+          buildFuzzyCompare(fuzzyText, officialAns),
+          buildFuzzyTally(approveCount, rejectCount, votesNeeded),
+          raceMini
+        );
+      }
+      return el('section', { class: 'card form-stack maraton-phone-shell mr-fuzzy-jury is-phone' },
+        el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
+          el('span', { class: 'pill pill-amber' }, iconLabel('info', tr('mrFuzzyTitle', 'Close Call! Jury!', '¡Casi! ¡Jurado!'))),
+          el('span', { class: 'pill pill-teal', text: maratonCatLabel(catId, lang) })
+        ),
+        el('h1', { class: 'phone-prompt mr-fuzzy-title', text: tr('mrFuzzyTitle', 'Close Call! You Decide!', '¡Casi! ¡Ustedes deciden!') }),
+        el('p', { class: 'mr-fuzzy-question', text: qText }),
+        buildFuzzyCompare(fuzzyText, officialAns),
+        buildFuzzyTally(approveCount, rejectCount, votesNeeded),
+        el('div', { class: 'mr-fuzzy-vote-btns btn-row' },
+          el('button', {
+            type: 'button',
+            class: 'btn btn-lime btn-xl btn-block mr-fuzzy-approve-btn as-press',
+            onClick: (e) => sendAction('fuzzy_vote', { approve: true }, { btn: e.currentTarget })
+          }, iconLabel('check', tr('mrFuzzyApprove', 'Count It!', '¡Válida!'))),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-coral btn-xl btn-block mr-fuzzy-reject-btn as-press',
+            onClick: (e) => sendAction('fuzzy_vote', { approve: false }, { btn: e.currentTarget })
+          }, iconLabel('cross', tr('mrFuzzyReject', 'No Way!', '¡No cuenta!')))
+        ),
+        raceMini
+      );
+    }
+
     if (ph === 'steal') {
       if (isActive) {
         return el('section', { class: 'card center-stage form-stack maraton-phone-shell' },
@@ -1555,21 +1714,16 @@ export function renderOriginalGame(ctx) {
 
     if (ph === 'reveal') {
       const outcome = asStr(v.outcome, 'ignorancia');
-      const isIgno = outcome === 'ignorancia';
-      const outcomeCls = outcome === 'solo_hit' ? 'is-solo' : (outcome === 'choice_hit' ? 'is-choice' : (outcome === 'stolen' ? 'is-steal' : 'is-ignorancia'));
       const winnerName = asStr(v.winner_name);
       const pts = asNum(v.points_awarded, 0);
-      const outcomeTitle = outcome === 'solo_hit'
-        ? t('maratonOutSolo', { name: winnerName || activeName, pts: pts || 2 })
-        : (outcome === 'choice_hit'
-          ? t('maratonOutChoice', { name: winnerName || activeName, pts: pts || 1 })
-          : (outcome === 'stolen' ? t('maratonOutSteal', { name: winnerName, pts: pts || 1 }) : t('maratonOutIgnorancia')));
+      const outMeta = resolveMaratonOutcome(outcome, winnerName, pts);
       const ansText = maratonText(v.answer_en, v.answer_es, lang) || (opts[asNum(v.correct_idx, -1)] ? asStr(opts[asNum(v.correct_idx)]) : '');
       const citRaw = maratonText(v.citation_en, v.citation_es, lang);
       return el('section', { class: 'card form-stack maraton-phone-shell maraton-reveal-stage' },
-        el('div', { class: `maraton-outcome-banner is-phone ${outcomeCls}` },
-          isIgno ? el('img', { class: 'maraton-igno-mini', src: assetUrl('/maraton_art/ignorancia.svg'), alt: '', decoding: 'sync' }) : null,
-          el('span', { class: 'maraton-outcome-text', text: outcomeTitle })
+        el('div', { class: `maraton-outcome-banner is-phone ${outMeta.cls}` },
+          outMeta.isIgno ? el('img', { class: 'maraton-igno-mini', src: assetUrl('/maraton_art/ignorancia.svg'), alt: '', decoding: 'sync' }) : null,
+          !outMeta.isIgno && outMeta.iconName ? iconSvg(outMeta.iconName, { size: 20 }) : null,
+          el('span', { class: 'maraton-outcome-text', text: outMeta.title })
         ),
         el('div', { class: 'maraton-answer-card' }, el('span', { class: 'pill pill-lime', text: t('maratonCorrectAnswer') }), el('strong', { class: 'maraton-answer-text', text: ansText })),
         citRaw ? el('div', { class: 'maraton-citation-plaque' }, formatMaratonCitation(citRaw)) : null,

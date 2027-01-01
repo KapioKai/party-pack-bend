@@ -3,6 +3,7 @@ import Base
 import ../types.bend as T
 import ../json.bend as J
 import ../util.bend as U
+import ../ui_scaling.bend as SC
 
 # --- Constants ---
 def t_pick_title() -> U32: 25000
@@ -11,6 +12,73 @@ def t_awards() -> U32: 20000
 def t_scoreboard() -> U32: 6000
 def total_slides_const() -> U32: 3
 def slide_choices_count() -> U32: 4
+def react_cap() -> U32: 200
+def col_start() -> U32: 35
+def col_baseline() -> U32: 20
+def col_floor() -> U32: 5
+def col_cheer_delta() -> U32: 12
+def col_groan_delta() -> U32: 10
+def col_decay_interval() -> U32: 1500
+def col_decay_step() -> U32: 2
+def col_timeline_max() -> U32: 28
+
+# --- CSV & Timeline helpers ---
+def split_csv_go(empty: Bool, s: String) -> List<&2, String>:
+  match empty:
+    case True{}: Nil{}
+    case False{}: String.split(s, Chr{44})
+
+def split_csv(+s: String) -> List<&2, String>:
+  split_csv_go(String.is_empty(s), s)
+
+def join_csv(xs: List<&2, String>) -> String:
+  match xs:
+    case Nil{}: ""
+    case Con{h, Nil{}}: h
+    case Con{h, t}: h ++ "," ++ join_csv(t)
+
+def csv_count(s: String) -> U32:
+  U.list_len_u32(String, split_csv(s))
+
+def timeline_trim(+xs: List<&2, String>, +len: U32) -> List<&2, String>:
+  U.if_lazy(List<&2, String>, U32.is_gt(len, col_timeline_max()),
+    _ => U.list_drop_u32(String, xs, U32.sub(len, col_timeline_max())),
+    _ => xs)
+
+def timeline_append(+tl: String, +val: U32) -> String:
+  +vs = U32.show(val)
+  U.if_lazy(String, String.is_empty(tl),
+    _ => vs,
+    _ =>
+      +next = List.append(&2, String, split_csv(tl), [vs])
+      +len = U.list_len_u32(String, next)
+      join_csv(timeline_trim(next, len)))
+
+def csv_append_u32(+csv: String, +val: U32) -> String:
+  +vs = U32.show(val)
+  U.pick_str(String.is_empty(csv), vs, csv ++ "," ++ vs)
+
+def csv_parse_u32s_step(m: Maybe<&2, U32>, rest: List<&2, String>) -> List<&2, String>:
+  match m:
+    case None{}: rest
+    case Some{n}: Con{U32.show(n), rest}
+
+def csv_parse_u32s(xs: List<&2, String>) -> List<&2, String>:
+  match xs:
+    case Nil{}: Nil{}
+    case Con{h, t}:
+      csv_parse_u32s_step(U32.read(String.trim(h)), csv_parse_u32s(t))
+
+def csv_to_json_arr(+s: String) -> String:
+  J.arr(csv_parse_u32s(split_csv(s)))
+
+def init_column_kv(kv: List<&2, T.KV>) -> List<&2, T.KV>:
+  k1 = U.kv_set_u32(kv, "col_h", col_start())
+  k2 = U.kv_set_u32(k1, "peak_h", col_start())
+  k3 = U.kv_set_u32(k2, "tick_acc", 0)
+  k4 = U.kv_set_u32(k3, "decay_cnt", 0)
+  k5 = U.kv_set(k4, "timeline", U32.show(col_start()))
+  U.kv_set(k5, "slide_marks", "0")
 
 # --- Deck conversion & fallback helpers ---
 def items_to_refs(xs: List<&2, T.PromptItem>, +idx: U32) -> List<&2, T.PromptRef>:
@@ -149,7 +217,8 @@ def setup_round_kv(kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32
   k6 = U.kv_set_u32(k5, "cur_visual_idx", 0)
   k7 = U.kv_set_u32(k6, "cheers", 0)
   k8 = U.kv_set_u32(k7, "groans", 0)
-  U.kv_set_u32(k8, "customized", 0)
+  k9 = U.kv_set_u32(k8, "customized", 0)
+  init_column_kv(k9)
 
 # --- Unpacking helpers for shuffle tuples ---
 def init_step3(+players: List<&2, T.Player>, +titles: List<&2, T.PromptItem>, +slides: List<&2, T.PromptItem>, v_res: U32 & List<&2, T.PromptItem>) -> T.GameInit:
@@ -200,16 +269,26 @@ def score_and_to_scoreboard(prompts: List<&2, T.PromptRef>, entries: List<&2, T.
 def enter_present_start(prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, kv: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +k1 = U.kv_set_u32(kv, "cur_slide_idx", 0)
   +k2 = U.kv_set_u32(k1, "cur_visual_idx", 0)
-  U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, 1, k2}, players, "present", round, total_rounds, t_present(), t_present(), seed)
+  +k3 = U.kv_set_u32(k2, "cheers", 0)
+  +k4 = U.kv_set_u32(k3, "groans", 0)
+  +k5 = init_column_kv(k4)
+  U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, 1, k5}, players, "present", round, total_rounds, t_present(), t_present(), seed)
 
-def advance_from_present(is_last: Bool, prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, kv: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
+def advance_from_present(is_last: Bool, prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   match is_last:
     case True{}:
       U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "awards", round, total_rounds, t_awards(), t_awards(), seed)
     case False{}:
+      +tl = U.kv_get(kv, "timeline", U32.show(col_start()))
+      +col_h = SC.clamp_column_height(U.kv_get_u32(kv, "col_h", col_start()))
+      +mark_idx = U.u32_min(csv_count(tl), U32.sub(col_timeline_max(), 1))
+      +marks = csv_append_u32(U.kv_get(kv, "slide_marks", "0"), mark_idx)
+      +tl2 = timeline_append(tl, col_h)
       +k1 = U.kv_set_u32(kv, "cur_slide_idx", 0)
       +k2 = U.kv_set_u32(k1, "cur_visual_idx", 0)
-      U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, U32.add(cursor, 1), k2}, players, "present", round, total_rounds, t_present(), t_present(), seed)
+      +k3 = U.kv_set(k2, "slide_marks", marks)
+      +k4 = U.kv_set(k3, "timeline", tl2)
+      U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, U32.add(cursor, 1), k4}, players, "present", round, total_rounds, t_present(), t_present(), seed)
 
 def advance_from_scoreboard(more_rounds: Bool, prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   match more_rounds:
@@ -243,7 +322,8 @@ def commit_pick_title(prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>
   +k4 = U.kv_set_u32(k3, "cheers", 0)
   +k5 = U.kv_set_u32(k4, "groans", 0)
   +k6 = U.kv_set_u32(k5, "customized", 0)
-  U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, 1, k6}, players, "present", round, total_rounds, t_present(), t_present(), seed)
+  +k7 = init_column_kv(k6)
+  U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, 1, k7}, players, "present", round, total_rounds, t_present(), t_present(), seed)
 
 def handle_pick_title(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
   +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
@@ -298,17 +378,35 @@ def handle_next_slide(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entr
     _ => advance_from_present(U32.is_ge(cursor, total_slides_const()), prompts, entries, votes, cursor, kv, players, round, total_rounds, seed)
   )
 
-def bump_kv_counter(prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +key: String) -> T.GameStep:
-  +cur = U.kv_get_u32(kv, key, 0)
-  +kv2 = U.kv_set_u32(kv, key, U.u32_min(U32.add(cur, 1), 30))
-  U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, kv2}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed)
+def apply_cheer(prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32) -> T.GameStep:
+  +cheers = U.u32_min(U32.add(U.kv_get_u32(kv, "cheers", 0), 1), react_cap())
+  +cur_h = SC.clamp_column_height(U.kv_get_u32(kv, "col_h", col_start()))
+  +new_h = SC.clamp_column_height(U32.add(cur_h, col_cheer_delta()))
+  +cur_peak = SC.clamp_column_height(U.kv_get_u32(kv, "peak_h", cur_h))
+  +new_peak = U.u32_max(cur_peak, new_h)
+  +new_tl = timeline_append(U.kv_get(kv, "timeline", U32.show(col_start())), new_h)
+  +k1 = U.kv_set_u32(kv, "cheers", cheers)
+  +k2 = U.kv_set_u32(k1, "col_h", new_h)
+  +k3 = U.kv_set_u32(k2, "peak_h", new_peak)
+  +k4 = U.kv_set(k3, "timeline", new_tl)
+  U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, k4}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed)
+
+def apply_groan(prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32) -> T.GameStep:
+  +groans = U.u32_min(U32.add(U.kv_get_u32(kv, "groans", 0), 1), react_cap())
+  +cur_h = SC.clamp_column_height(U.kv_get_u32(kv, "col_h", col_start()))
+  +new_h = U.u32_max(U.u32_sub_sat(cur_h, col_groan_delta()), col_floor())
+  +new_tl = timeline_append(U.kv_get(kv, "timeline", U32.show(col_start())), new_h)
+  +k1 = U.kv_set_u32(kv, "groans", groans)
+  +k2 = U.kv_set_u32(k1, "col_h", new_h)
+  +k3 = U.kv_set(k2, "timeline", new_tl)
+  U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, k3}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed)
 
 def handle_react(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +payload: J.JVal) -> T.GameStep:
   +rkind = String.to_lower(String.trim(J.get_str(payload, "kind", "")))
   U.if_lazy(T.GameStep, String.eq(rkind, "cheer"),
-    _ => bump_kv_counter(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, "cheers"),
+    _ => apply_cheer(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed),
     _ => U.if_lazy(T.GameStep, String.eq(rkind, "groan"),
-      _ => bump_kv_counter(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, "groans"),
+      _ => apply_groan(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed),
       _ => U.err_step("BAD_REACTION", "Choose cheer or groan.", "Elige aplauso o abucheo.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed)
     )
   )
@@ -369,23 +467,53 @@ def on_action(state: T.GameState, players: List<&2, T.Player>, phase: String, ro
       U.noop_step(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
 
 # --- Tick handler ---
-def tick_go(is_active: Bool, hit_zero: Bool, prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, kv: List<&2, T.KV>, players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +next_ms: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
+def apply_decay_step(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +next_ms: U32, +timer_total_ms: U32, +seed: U32, +acc: U32) -> T.GameStep:
+  +steps = U32.div(acc, col_decay_interval())
+  +rem_acc = U32.mod(acc, col_decay_interval())
+  +cur_h = SC.clamp_column_height(U.kv_get_u32(kv, "col_h", col_start()))
+  +decay_amt = U32.mul(col_decay_step(), steps)
+  +new_h = U.pick_u32(U32.is_gt(cur_h, col_baseline()), U.u32_max(U.u32_sub_sat(cur_h, decay_amt), col_baseline()), cur_h)
+  +dropped = U.bool_not(U32.is_eq(new_h, cur_h))
+  +dcnt = U32.add(U.kv_get_u32(kv, "decay_cnt", 0), steps)
+  +did_tl = U32.is_ge(dcnt, 3)
+  +next_dcnt = U.pick_u32(did_tl, U32.mod(dcnt, 3), dcnt)
+  +cur_tl = U.kv_get(kv, "timeline", U32.show(col_start()))
+  +next_tl = U.if_lazy(String, did_tl, _ => timeline_append(cur_tl, new_h), _ => cur_tl)
+  +k1 = U.kv_set_u32(kv, "tick_acc", rem_acc)
+  +k2 = U.kv_set_u32(k1, "decay_cnt", next_dcnt)
+  +k3 = U.kv_set_u32(k2, "col_h", new_h)
+  +k4 = U.kv_set(k3, "timeline", next_tl)
+  +chg = Bool.or(dropped, did_tl)
+  U.if_lazy(T.GameStep, chg,
+    _ => U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, k4}, players, "present", round, total_rounds, next_ms, timer_total_ms, seed),
+    _ => U.noop_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, k4}, players, "present", round, total_rounds, next_ms, timer_total_ms, seed))
+
+def tick_present_decay(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +next_ms: U32, +timer_total_ms: U32, +seed: U32, +dt_ms: U32) -> T.GameStep:
+  +acc = U32.add(U.kv_get_u32(kv, "tick_acc", 0), dt_ms)
+  U.if_lazy(T.GameStep, U32.is_ge(acc, col_decay_interval()),
+    _ => apply_decay_step(prompts, entries, votes, cursor, kv, players, round, total_rounds, next_ms, timer_total_ms, seed, acc),
+    _ => U.noop_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, U.kv_set_u32(kv, "tick_acc", acc)}, players, "present", round, total_rounds, next_ms, timer_total_ms, seed))
+
+def tick_go(is_active: Bool, hit_zero: Bool, +prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +next_ms: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +dt_ms: U32) -> T.GameStep:
   match is_active hit_zero:
     case False{} _:
       U.noop_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
     case True{} True{}:
       advance_phase(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed, lang)
     case True{} False{}:
-      U.noop_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, next_ms, timer_total_ms, seed)
+      U.if_lazy(T.GameStep, String.eq(phase, "present"),
+        _ => tick_present_decay(prompts, entries, votes, cursor, kv, players, round, total_rounds, next_ms, timer_total_ms, seed, dt_ms),
+        _ => U.noop_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, next_ms, timer_total_ms, seed))
 
 def on_tick(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, dt_ms: U32) -> T.GameStep:
   match state:
     case T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}:
       +p = phase
       +tm = timer_ms
+      +dt = dt_ms
       +is_active = Bool.and(U.bool_not(String.eq(p, "gameover")), U32.is_gt(tm, 0))
-      +next_ms = U.u32_sub_sat(tm, dt_ms)
-      tick_go(is_active, U32.is_zero(next_ms), prompts, entries, votes, cursor, kv, players, p, round, total_rounds, next_ms, tm, timer_total_ms, seed, lang)
+      +next_ms = U.u32_sub_sat(tm, dt)
+      tick_go(is_active, U32.is_zero(next_ms), prompts, entries, votes, cursor, kv, players, p, round, total_rounds, next_ms, tm, timer_total_ms, seed, lang, dt)
     case _:
       U.noop_step(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
 
@@ -486,6 +614,10 @@ def render_present(+prompts: List<&2, T.PromptRef>, +cursor: U32, +kv: List<&2, 
     visual_choice_json(prompts, vb, 2, lang),
     visual_choice_json(prompts, vb, 3, lang)
   ])
+  +col_h = SC.clamp_column_height(U.kv_get_u32(kv, "col_h", col_start()))
+  +peak_h = SC.clamp_column_height(U.kv_get_u32(kv, "peak_h", col_h))
+  +tl_arr = csv_to_json_arr(U.kv_get(kv, "timeline", U32.show(col_start())))
+  +marks_arr = csv_to_json_arr(U.kv_get(kv, "slide_marks", "0"))
   J.obj([
     J.field_str("presenter_id", pres_id),
     J.field_str("presenter_name", U.player_name(players, pres_id)),
@@ -500,7 +632,13 @@ def render_present(+prompts: List<&2, T.PromptRef>, +cursor: U32, +kv: List<&2, 
     J.field("slide_choices", s_choices),
     J.field("visual_choices", v_choices),
     J.field_u32("cheers", U.kv_get_u32(kv, "cheers", 0)),
-    J.field_u32("groans", U.kv_get_u32(kv, "groans", 0))
+    J.field_u32("groans", U.kv_get_u32(kv, "groans", 0)),
+    J.field_u32("column_height", col_h),
+    J.field_u32("peak_height", peak_h),
+    J.field_u32("column_tier", SC.slide_column_tier(col_h)),
+    J.field_u32("peak_tier", SC.slide_column_tier(peak_h)),
+    J.field("timeline", tl_arr),
+    J.field("slide_marks", marks_arr)
   ])
 
 def render_awards(+prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +lang: T.Lang, is_tv: Bool, +viewer_id: String) -> String:
@@ -509,12 +647,22 @@ def render_awards(+prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>, 
   +t_idx = U32.mod(U.kv_get_u32(kv, "talk_title_idx", 0), 3)
   +talk_title = title_str_at(prompts, U32.add(title_base(round), t_idx), lang)
   +can_vote = Bool.and(U.bool_not(is_tv), U.bool_not(U.has_voted_slot(votes, viewer_id, round)))
+  +col_h = SC.clamp_column_height(U.kv_get_u32(kv, "col_h", col_start()))
+  +peak_h = SC.clamp_column_height(U.kv_get_u32(kv, "peak_h", col_h))
+  +tl_arr = csv_to_json_arr(U.kv_get(kv, "timeline", U32.show(col_start())))
+  +marks_arr = csv_to_json_arr(U.kv_get(kv, "slide_marks", "0"))
   J.obj([
     J.field_str("presenter_name", U.player_name(players, pres_id)),
     J.field_str("assistant_name", U.player_name(players, asst_id)),
     J.field_str("talk_title", talk_title),
     J.field_u32("cheers", U.kv_get_u32(kv, "cheers", 0)),
     J.field_u32("groans", U.kv_get_u32(kv, "groans", 0)),
+    J.field_u32("column_height", col_h),
+    J.field_u32("peak_height", peak_h),
+    J.field_u32("column_tier", SC.slide_column_tier(col_h)),
+    J.field_u32("peak_tier", SC.slide_column_tier(peak_h)),
+    J.field("timeline", tl_arr),
+    J.field("slide_marks", marks_arr),
     J.field_bool("can_vote", can_vote)
   ])
 

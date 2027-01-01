@@ -466,3 +466,58 @@ def Laws.tv_grid_non_overlapping_all_counts():
 
 def Laws.tv_adaptive_text_bounds():
   {==}
+
+# --- 15. Large-Group Scaling & Slide Sabotage Roman Column Proofs ---
+
+def Laws.scaling_mode_roundtrip():
+  {==}
+
+def Laws.scaling_clamp_and_recommend():
+  {==}
+
+def Laws.scaling_team_balance_2():
+  {==}
+
+def Laws.scaling_team_balance_4():
+  {==}
+
+def Laws.scaling_team_balance_6():
+  {==}
+
+def Laws.scaling_team_idx_oob_zero():
+  {==}
+
+def Laws.scaling_audience_cap_and_sum():
+  {==}
+
+def Laws.scaling_suggest_large_group_rules():
+  {==}
+
+def Laws.slide_column_tier_boundaries():
+  {==}
+
+def Laws.slide_column_clamp_bounds():
+  {==}
+
+def Laws.slide_sabotage_telemetry_fields():
+  {==}
+
+# --- 16. Maratón Accent Folding, Fuzzy Matching, Smart Pinning & Jury Proofs ---
+
+def Laws.maraton_accent_case_norm():
+  {==}
+
+def Laws.maraton_fuzzy_positives():
+  {==}
+
+def Laws.maraton_fuzzy_negatives():
+  {==}
+
+def Laws.maraton_pin_last_option():
+  {==}
+
+def Laws.maraton_smart_perm_pins_slot3():
+  {==}
+
+def Laws.maraton_fuzzy_vote_no_leak():
+  {==}

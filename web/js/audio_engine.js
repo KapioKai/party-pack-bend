@@ -1340,6 +1340,99 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
       case 'undo_blip':
         playTone(out, 580, now, 0.07, 'triangle', 0.16, { attack: 0.002, release: 0.065, slideTo: 320, slideDur: 0.06 });
         break;
+      case 'draw_stroke': {
+        const baseFreq = 1650 + Math.random() * 950;
+        const endFreq = baseFreq * (0.86 + Math.random() * 0.34);
+        const dur = 0.048 + Math.random() * 0.024;
+        playNoiseBurst(out, now, dur, 0.11 + Math.random() * 0.025, {
+          pink: true,
+          filterType: 'bandpass',
+          freq: baseFreq,
+          freqEnd: endFreq,
+          q: 2.2,
+          attack: 0.008
+        });
+        break;
+      }
+      case 'quill_scratch': {
+        const baseFreq = 2500 + Math.random() * 1400;
+        const endFreq = baseFreq * (0.82 + Math.random() * 0.32);
+        const dur = 0.036 + Math.random() * 0.02;
+        playNoiseBurst(out, now, dur, 0.10 + Math.random() * 0.03, {
+          pink: true,
+          filterType: 'bandpass',
+          freq: baseFreq,
+          freqEnd: endFreq,
+          q: 2.8,
+          attack: 0.005
+        });
+        playNoiseBurst(out, now, 0.014, 0.045, {
+          filterType: 'bandpass',
+          freq: 4200 + Math.random() * 800,
+          q: 3.0,
+          attack: 0.002
+        });
+        break;
+      }
+      case 'letter_fold':
+        playNoiseBurst(out, now, 0.056, 0.15, {
+          pink: true,
+          filterType: 'bandpass',
+          freq: 920,
+          freqEnd: 2450,
+          q: 1.8,
+          attack: 0.006
+        });
+        playNoiseBurst(out, now + 0.06, 0.06, 0.13, {
+          pink: true,
+          filterType: 'bandpass',
+          freq: 2250,
+          freqEnd: 1100,
+          q: 2.1,
+          attack: 0.006
+        });
+        break;
+      case 'wax_seal':
+        playTone(out, 148, now, 0.125, 'sine', 0.28, {
+          attack: 0.002,
+          release: 0.115,
+          slideTo: 52,
+          slideDur: 0.085
+        });
+        playTone(out, 340, now + 0.015, 0.055, 'triangle', 0.14, {
+          attack: 0.002,
+          release: 0.05,
+          slideTo: 180,
+          slideDur: 0.04
+        });
+        playNoiseBurst(out, now + 0.012, 0.034, 0.16, {
+          filterType: 'bandpass',
+          freq: 1450,
+          q: 2.6,
+          attack: 0.003
+        });
+        playTone(out, 988, now + 0.048, 0.09, 'sine', 0.065, {
+          attack: 0.004,
+          release: 0.085
+        });
+        break;
+      case 'letter_whoosh':
+        playNoiseBurst(out, now, 0.27, 0.2, {
+          pink: true,
+          filterType: 'bandpass',
+          freq: 420,
+          freqEnd: 3800,
+          q: 1.5,
+          attack: 0.035
+        });
+        playTone(out, 360, now + 0.01, 0.24, 'sine', 0.15, {
+          attack: 0.02,
+          release: 0.22,
+          slideTo: 1560,
+          slideDur: 0.21
+        });
+        playLead(out, now + 0.185, 88, 0.095, 0.24, 'celesta');
+        break;
       case 'medal_gold':
         [72, 76, 79, 84, 88].forEach((m, i) => playLead(out, now + i * 0.05, m, 0.46, 0.42, 'celesta'));
         playChord(out, now + 0.05, [60, 64, 67], 0.42, 0.42, 'brass');

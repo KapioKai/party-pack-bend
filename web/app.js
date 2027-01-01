@@ -45,11 +45,13 @@ import {
   renderDrawingCanvas,
   createDrawingWidget
 } from './js/canvas_studio.js';
-import { createCustomStudio } from './js/custom_studio.js';
+import { createCustomStudio, renderLargeGroupBanner } from './js/custom_studio.js';
 import { renderClassicGame } from './js/renderers_classic.js';
 import { renderOriginalGame } from './js/renderers_original.js';
 import { iconSvg, iconLabel, setButtonIconLabel, buildAvatarFallbackSvg } from './js/icons.js';
 import { updateClueSpiralWheel } from './js/clue_wheel.js';
+import { playStageTransition, cancelActiveTransition } from './js/transitions.js';
+import { updateRomanColumnWidget } from './js/roman_column.js';
 
 void appendChildSafe;
 void MARATON_CATS;
@@ -87,6 +89,15 @@ void createDrawingWidget;
   let tvStage3D = null;
   let resizeRaf = 0;
 
+  const TEAM_META = [
+    { idx: 0, icon: 'team_axolotl', key: 'teamLabel0', color: '#ff5c9e', ink: '#141118', fallbackEn: 'Axolotls', fallbackEs: 'Ajolotes' },
+    { idx: 1, icon: 'team_capybara', key: 'teamLabel1', color: '#f5b041', ink: '#141118', fallbackEn: 'Capybaras', fallbackEs: 'Capibaras' },
+    { idx: 2, icon: 'team_jaguar', key: 'teamLabel2', color: '#2dd4bf', ink: '#0d1a1a', fallbackEn: 'Jaguars', fallbackEs: 'Jaguares' },
+    { idx: 3, icon: 'team_quetzal', key: 'teamLabel3', color: '#a3e635', ink: '#121a09', fallbackEn: 'Quetzals', fallbackEs: 'Quetzales' },
+    { idx: 4, icon: 'team_toucan', key: 'teamLabel4', color: '#fb923c', ink: '#18110c', fallbackEn: 'Toucans', fallbackEs: 'Tucanes' },
+    { idx: 5, icon: 'team_ocelot', key: 'teamLabel5', color: '#a78bfa', ink: '#131020', fallbackEn: 'Ocelots', fallbackEs: 'Ocelotes' }
+  ];
+
   /* ------------------------------------------------------------------ */
   /* 1. Application State                                               */
   /* ------------------------------------------------------------------ */
@@ -101,6 +112,10 @@ void createDrawingWidget;
     lastStingerKey: '',
     lastSceneryKey: '',
     lastCastKey: '',
+    prevTvGame: '',
+    prevTvPhase: '',
+    transitionActive: false,
+    transitionResetTimer: null,
     stingerTimer: null,
     lastCounts: { players: 0, submitted: 0, cheers: 0, groans: 0, selfish: 0 },
     lastUrgentSec: -1,
@@ -780,6 +795,11 @@ void createDrawingWidget;
         app.lang = res.data.lang === 'es' ? 'es' : app.lang;
         app.version = 0;
         app.lastScreenKey = '';
+        app.prevTvGame = '';
+        app.prevTvPhase = '';
+        app.transitionActive = false;
+        if (app.transitionResetTimer) { clearTimeout(app.transitionResetTimer); app.transitionResetTimer = null; }
+        if (typeof cancelActiveTransition === 'function') cancelActiveTransition();
         saveTvRoom(app.room);
         schedulePoll(10);
       } else {
@@ -1169,9 +1189,9 @@ void createDrawingWidget;
 
     if (ph === 'lobby' || gid === 'lobby') {
       const cfg = st.room_config || {};
-      const cfgSig = `${asStr(cfg.custom_pack_id)}:${asStr(cfg.timer_mode)}:${asStr(cfg.quip_finale_mode)}:${cfg.mix_builtin ? 1 : 0}:${asNum(cfg.maraton_goal, 42)}`;
-      if (ROLE === 'tv') return `${app.lang}|tv|lobby`;
-      return `${app.lang}|player|lobby|${me ? (me.is_vip ? 'vip|' + cfgSig : 'mem') : 'unjoined'}`;
+      const cfgSig = `${asStr(cfg.custom_pack_id)}:${asStr(cfg.timer_mode)}:${asStr(cfg.quip_finale_mode)}:${cfg.mix_builtin ? 1 : 0}:${asNum(cfg.maraton_goal, 42)}:${asStr(cfg.group_scaling, 'brackets')}:${asNum(cfg.team_count, 2)}:${asArr(st.players).length >= 9 ? 'lg' : 'sm'}`;
+      if (ROLE === 'tv') return `${app.lang}|tv|lobby|${asStr(cfg.group_scaling, 'brackets')}|${asNum(cfg.team_count, 2)}|${asArr(st.players).length >= 9 ? 'lg' : 'sm'}`;
+      return `${app.lang}|player|lobby|${me ? (me.is_vip ? 'vip|' + cfgSig : (me.is_audience ? 'aud|' + cfgSig : 'mem|' + asStr(cfg.group_scaling, 'brackets'))) : 'unjoined'}`;
     }
 
     let baseKey = '';
@@ -1268,9 +1288,106 @@ void createDrawingWidget;
     return { visible: chosen, overflow: Math.max(0, list.length - chosen.length), isCrowd: true };
   }
 
-  function buildHubPlayerDock(players, newIds = null) {
+  function getScalingMode(st) {
+    const cfg = (st && st.room_config) || {};
+    const m = asStr(cfg.group_scaling, 'brackets').toLowerCase();
+    return (m === 'teams' || m === 'audience') ? m : 'brackets';
+  }
+
+  function getTeamCount(st) {
+    const cfg = (st && st.room_config) || {};
+    return Math.max(2, Math.min(6, asNum(cfg.team_count, 2) | 0));
+  }
+
+  function resolvePlayerTeamIdx(p, fallbackIdx = 0, teamCount = 2) {
+    if (p && p.team_idx !== undefined && p.team_idx !== null && Number.isFinite(Number(p.team_idx))) {
+      return Math.abs(Number(p.team_idx) | 0) % TEAM_META.length;
+    }
+    return Math.abs(fallbackIdx | 0) % Math.max(2, Math.min(6, teamCount | 0));
+  }
+
+  function teamDisplayName(meta) {
+    return tf(meta.key, meta.fallbackEn, meta.fallbackEs);
+  }
+
+  function buildTeamBadge(teamIdx) {
+    const meta = TEAM_META[((Number(teamIdx) | 0) % TEAM_META.length + TEAM_META.length) % TEAM_META.length];
+    return el('span', {
+      class: 'team-badge',
+      dataset: { teamIdx: String(meta.idx) },
+      style: { '--team-color': meta.color, '--team-ink': meta.ink }
+    },
+      iconSvg(meta.icon, { size: 13 }),
+      el('span', { text: teamDisplayName(meta) })
+    );
+  }
+
+  function buildAudienceBlocChip() {
+    return el('span', { class: 'audience-bloc-chip' },
+      iconSvg('audience', { size: 14 }),
+      el('span', { text: tf('studioAudienceBadge', 'Studio Audience', 'Público en Estudio') })
+    );
+  }
+
+  function buildScalingModePill(st) {
+    const mode = getScalingMode(st);
+    const players = asArr(st && st.players);
+    if (mode === 'teams') {
+      const n = getTeamCount(st);
+      return el('span', { class: 'scaling-mode-pill', id: 'live-scaling-mode-pill' },
+        iconSvg('users', { size: 13 }),
+        el('span', { text: tf('scalingTeamsPill', 'Teams: {n}', 'Equipos: {n}', { n }) })
+      );
+    }
+    if (mode === 'audience') {
+      const audCount = players.filter((p) => p.is_audience).length || Math.max(0, players.length - 8);
+      const castCount = Math.max(0, players.length - audCount);
+      return el('span', { class: 'scaling-mode-pill', id: 'live-scaling-mode-pill' },
+        iconSvg('audience', { size: 13 }),
+        el('span', { text: tf('scalingAudiencePill', 'Cast {c} + Audience {a}', 'Elenco {c} + Público {a}', { c: castCount, a: audCount }) })
+      );
+    }
+    return null;
+  }
+
+  function buildTeamStandingsGrid(players, teamCount = 2) {
+    const count = Math.max(2, Math.min(6, asNum(teamCount, 2) | 0));
+    const totals = [];
+    for (let i = 0; i < count; i++) {
+      totals.push({ idx: i, score: 0, members: 0 });
+    }
+    asArr(players).forEach((p, idx) => {
+      if (p && p.is_audience) return;
+      const ti = resolvePlayerTeamIdx(p, idx, count) % count;
+      totals[ti].score += asNum(p && p.score);
+      totals[ti].members += 1;
+    });
+    totals.sort((a, b) => b.score - a.score || a.idx - b.idx);
+    const topScore = totals.length ? totals[0].score : 0;
+    return el('div', { class: 'team-standings-grid', role: 'list', 'aria-label': tf('teamStandingsLabel', 'Team standings', 'Posiciones por equipo') },
+      totals.map((entry, pos) => {
+        const meta = TEAM_META[entry.idx % TEAM_META.length];
+        const isLeader = pos === 0 && topScore > 0;
+        return el('div', {
+          class: `team-standing-card ${isLeader ? 'is-leader' : ''}`.trim(),
+          role: 'listitem',
+          style: { '--team-color': meta.color, '--team-ink': meta.ink }
+        },
+          el('div', { class: 'badge-row', style: { gap: '0.45rem', flexWrap: 'nowrap' } },
+            el('span', { class: 'team-standing-rank', text: `#${pos + 1}` }),
+            buildTeamBadge(entry.idx)
+          ),
+          el('span', { class: 'team-standing-score', text: String(entry.score) })
+        );
+      })
+    );
+  }
+
+  function buildHubPlayerDock(players, newIds = null, st = app.state) {
     const list = asArr(players);
     const density = playerDensity(list.length);
+    const mode = getScalingMode(st);
+    const teamCount = getTeamCount(st);
     if (!list.length) {
       return el('div', { id: 'live-players-grid', class: 'hub-player-list', dataset: { density: 'empty' } },
         el('p', { class: 'hub-player-empty hub-empty-msg', text: t('hubEmptyMsg') })
@@ -1279,7 +1396,7 @@ void createDrawingWidget;
     const isCompact = density === 'medium';
     const isCrowd = density === 'crowd';
     return el('div', { id: 'live-players-grid', class: 'hub-player-list', dataset: { density } },
-      list.map((p) => {
+      list.map((p, idx) => {
         const pid = asStr(p.id || p.name);
         const cls = ['hub-player-chip'];
         if (p.is_vip) cls.push('is-vip');
@@ -1289,6 +1406,8 @@ void createDrawingWidget;
         return el('div', { class: cls.join(' '), dataset: { playerId: pid }, title: asStr(p.name) },
           buildAvatarDot(p, 'hub-chip-avatar'),
           el('span', { class: 'hub-chip-name', text: isCrowd ? shortName(p.name, 8) : asStr(p.name, '?') }),
+          mode === 'teams' && !p.is_audience ? buildTeamBadge(resolvePlayerTeamIdx(p, idx, teamCount)) : null,
+          p.is_audience ? el('span', { class: 'audience-bloc-chip', text: tf('audShort', 'Aud', 'Púb') }) : null,
           p.is_bot ? el('span', { class: 'bot-badge', 'aria-label': 'Bot' }, iconSvg('bot', { size: 14 })) : null,
           p.is_vip ? el('span', { class: 'hub-vip-crown', 'aria-label': t('vipBadge') }, iconSvg('crown', { size: 15 })) : null
         );
@@ -1296,12 +1415,14 @@ void createDrawingWidget;
     );
   }
 
-  function buildPlayerChips(players, showSubmitted = false, showScore = false, isLobby = false, newIds = null) {
+  function buildPlayerChips(players, showSubmitted = false, showScore = false, isLobby = false, newIds = null, st = app.state) {
     const list = asArr(players);
     const density = playerDensity(list.length);
     const isCrowd = density === 'crowd';
+    const mode = getScalingMode(st);
+    const teamCount = getTeamCount(st);
     return el('div', { class: `players-grid ${density !== 'few' ? `is-${density}` : ''}`.trim(), id: 'live-players-grid', dataset: { density } },
-      list.map((p) => {
+      list.map((p, idx) => {
         const cls = ['player-chip'];
         if (showSubmitted && p.submitted) cls.push('is-done');
         if (p.is_vip) cls.push('is-vip');
@@ -1310,6 +1431,8 @@ void createDrawingWidget;
         return el('div', { class: cls.join(' '), dataset: { playerId: asStr(p.id || p.name) } },
           buildAvatarDot(p, '', { inlineSize: isCrowd ? '1.45rem' : '1.9rem', blockSize: isCrowd ? '1.45rem' : '1.9rem', fontSize: isCrowd ? '0.82rem' : '1rem' }),
           el('span', { text: isCrowd ? shortName(p.name, 8) : asStr(p.name, '?') }),
+          mode === 'teams' && !p.is_audience ? buildTeamBadge(resolvePlayerTeamIdx(p, idx, teamCount)) : null,
+          p.is_audience ? el('span', { class: 'audience-bloc-chip', text: tf('audShort', 'Aud', 'Púb') }) : null,
           p.is_bot ? el('span', { class: 'bot-badge', 'aria-label': 'Bot' }, iconSvg('bot', { size: 14 })) : null,
           p.is_vip && !isCrowd ? el('span', { class: 'pill pill-amber', style: { fontSize: '0.68rem', paddingInline: '0.45rem' } }, iconLabel('crown', t('vipBadge'), { size: 12 })) : null,
           p.is_vip && isCrowd ? el('span', { 'aria-label': t('vipBadge') }, iconSvg('crown', { size: 14 })) : null,
@@ -1875,60 +1998,186 @@ void createDrawingWidget;
     return -86 + ((Math.max(minS, Math.min(maxS, asNum(val, minS))) - minS) / span) * 172;
   }
 
-  function updateVibeDialNeedle(svgNode, value, minS, maxS) {
+  function updateVibeDialNeedle(svgNode, value, minS, maxS, opts = null) {
     if (!svgNode) return;
     const angle = vibeAngle(value, minS, maxS);
     const needle = svgNode.querySelector('.vs-dial-needle');
-    if (needle) { needle.setAttribute('transform', `rotate(${angle.toFixed(1)})`); needle.dataset.angle = angle.toFixed(1); }
+    if (needle) {
+      needle.setAttribute('transform', `rotate(${angle.toFixed(1)} 160 152)`);
+      needle.dataset.angle = angle.toFixed(1);
+      if (opts && typeof opts.trembling === 'boolean') {
+        needle.classList.toggle('is-trembling', opts.trembling);
+      }
+    }
   }
 
-  function buildVibeDialSvg(value, minS, maxS, targetVal = null) {
-    const r = 88; const cx = 120; const cy = 116;
-    const polar = (deg) => { const rad = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)]; };
-    const arcPath = (d1, d2) => {
-      const a = Math.max(-88, Math.min(88, d1)); const b = Math.max(-88, Math.min(88, d2));
-      if (b <= a) return '';
-      const [x1, y1] = polar(a); const [x2, y2] = polar(b);
-      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${(b - a) > 180 ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  function buildVibeDialSvg(value, minS, maxS, targetVal = null, opts = null) {
+    const cx = 160;
+    const cy = 152;
+    const r = 114;
+    const polar = (deg, radOverride = r) => {
+      const rad = (deg - 90) * Math.PI / 180;
+      return [cx + radOverride * Math.cos(rad), cy + radOverride * Math.sin(rad)];
     };
+    const arcPath = (d1, d2, radOverride = r) => {
+      const a = Math.max(-88, Math.min(88, d1));
+      const b = Math.max(-88, Math.min(88, d2));
+      if (b <= a) return '';
+      const [x1, y1] = polar(a, radOverride);
+      const [x2, y2] = polar(b, radOverride);
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${radOverride} ${radOverride} 0 ${(b - a) > 180 ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    };
+
     const hasTarget = targetVal !== null && targetVal !== undefined;
     const centerDeg = hasTarget ? vibeAngle(targetVal, minS, maxS) : 0;
-    const zones = [
-      { d1: -88, d2: 88, stroke: 'rgba(255,255,255,0.12)', w: 22 },
-      { d1: centerDeg - 32, d2: centerDeg + 32, stroke: '#f04e23', w: 22 },
-      { d1: centerDeg - 19, d2: centerDeg + 19, stroke: '#f7b731', w: 22 },
-      { d1: centerDeg - 8, d2: centerDeg + 8, stroke: '#22c55e', w: 22 }
-    ];
+    const gradId = `vs-spectrum-${hasTarget ? 't' : 'n'}-${minS}-${maxS}`;
+    const brassGradId = 'vs-brass-pin-grad';
+
+    // Crisp major/minor ticks along the chalk arc
+    const majorCount = maxS === 100 ? 4 : Math.min(9, Math.max(2, maxS - minS));
+    const totalTicks = maxS === 100 ? 20 : majorCount;
     const ticks = [];
-    for (let i = 0; i <= 8; i++) {
-      const rad = (-86 + (i / 8) * 172 - 90) * Math.PI / 180;
+    const labels = [];
+    for (let i = 0; i <= totalTicks; i++) {
+      const frac = i / totalTicks;
+      const deg = -86 + frac * 172;
+      const isMajor = maxS === 100 ? (i % 5 === 0) : (i === 0 || i === totalTicks || i === Math.floor(totalTicks / 2) || totalTicks <= 10);
+      const rIn = isMajor ? r - 20 : r - 13;
+      const rOut = r - 6;
+      const [x1, y1] = polar(deg, rIn);
+      const [x2, y2] = polar(deg, rOut);
       ticks.push(svgEl('line', {
-        x1: (cx + 70 * Math.cos(rad)).toFixed(1), y1: (cy + 70 * Math.sin(rad)).toFixed(1),
-        x2: (cx + 77 * Math.cos(rad)).toFixed(1), y2: (cy + 77 * Math.sin(rad)).toFixed(1),
-        stroke: 'rgba(246,241,231,0.55)', 'stroke-width': i % 2 === 0 ? 2.5 : 1.5, 'stroke-linecap': 'round'
+        x1: x1.toFixed(1), y1: y1.toFixed(1),
+        x2: x2.toFixed(1), y2: y2.toFixed(1),
+        stroke: isMajor ? '#f4f7f2' : 'rgba(244,247,242,0.52)',
+        'stroke-width': isMajor ? 2.8 : 1.5,
+        'stroke-linecap': 'round'
+      }));
+      if (isMajor && (maxS === 100 || i === 0 || i === totalTicks || i === Math.floor(totalTicks / 2) || i % 3 === 0)) {
+        const valLabel = Math.round(minS + frac * (maxS - minS));
+        const [lx, ly] = polar(deg, r - 35);
+        labels.push(svgEl('text', {
+          x: lx.toFixed(1), y: (ly + 4).toFixed(1),
+          'text-anchor': 'middle',
+          fill: 'rgba(244,247,242,0.88)',
+          'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+          'font-size': 12,
+          'font-weight': 800
+        }, String(valLabel)));
+      }
+    }
+
+    const angle = vibeAngle(value, minS, maxS);
+    const isTrembling = Boolean(opts && (opts.trembling || opts.phase === 'guess'));
+    const dialChildren = [
+      svgEl('defs', {},
+        svgEl('linearGradient', { id: gradId, x1: '0%', y1: '50%', x2: '100%', y2: '50%' },
+          svgEl('stop', { offset: '0%', 'stop-color': '#38bdf8' }),
+          svgEl('stop', { offset: '28%', 'stop-color': '#2dd4bf' }),
+          svgEl('stop', { offset: '52%', 'stop-color': '#fde047' }),
+          svgEl('stop', { offset: '78%', 'stop-color': '#fb923c' }),
+          svgEl('stop', { offset: '100%', 'stop-color': '#fb7185' })
+        ),
+        svgEl('radialGradient', { id: brassGradId, cx: '38%', cy: '32%', r: '68%' },
+          svgEl('stop', { offset: '0%', 'stop-color': '#fef08a' }),
+          svgEl('stop', { offset: '58%', 'stop-color': '#d4a24c' }),
+          svgEl('stop', { offset: '100%', 'stop-color': '#7c5317' })
+        )
+      ),
+      // Vivid warm-to-cool spectrum band (box-free floating on chalkboard)
+      svgEl('path', {
+        d: arcPath(-88, 88, r + 4),
+        fill: 'none',
+        stroke: `url(#${gradId})`,
+        'stroke-width': 18,
+        'stroke-linecap': 'round',
+        opacity: 0.92
+      })
+    ];
+
+    if (hasTarget) {
+      const targetZones = [
+        { d1: centerDeg - 30, d2: centerDeg + 30, stroke: '#f04e23', w: 20, op: 0.86 },
+        { d1: centerDeg - 18, d2: centerDeg + 18, stroke: '#f7b731', w: 20, op: 0.94 },
+        { d1: centerDeg - 7.5, d2: centerDeg + 7.5, stroke: '#22c55e', w: 20, op: 1 }
+      ];
+      targetZones.forEach((z) => {
+        const d = arcPath(z.d1, z.d2, r + 4);
+        if (d) {
+          dialChildren.push(svgEl('path', { d, fill: 'none', stroke: z.stroke, 'stroke-width': z.w, 'stroke-linecap': 'butt', opacity: z.op }));
+        }
+      });
+    }
+
+    // Crisp chalk-white semi-circle guide arcs & baseline rule
+    dialChildren.push(
+      svgEl('path', {
+        d: arcPath(-88, 88, r + 15),
+        fill: 'none',
+        stroke: '#f4f7f2',
+        'stroke-width': 2.6,
+        'stroke-linecap': 'round',
+        opacity: 0.94
+      }),
+      svgEl('path', {
+        d: arcPath(-86, 86, r - 6),
+        fill: 'none',
+        stroke: 'rgba(244,247,242,0.58)',
+        'stroke-width': 1.6,
+        'stroke-dasharray': '5 5'
+      }),
+      svgEl('line', {
+        x1: 30, y1: cy, x2: 290, y2: cy,
+        stroke: 'rgba(244,247,242,0.72)',
+        'stroke-width': 2.4,
+        'stroke-linecap': 'round'
+      }),
+      ...ticks,
+      ...labels
+    );
+
+    if (hasTarget) {
+      const [tx, ty] = polar(centerDeg, r + 15);
+      dialChildren.push(svgEl('circle', {
+        cx: tx.toFixed(1), cy: ty.toFixed(1), r: 8,
+        fill: '#d4ff3f', stroke: '#070606', 'stroke-width': 2.5
       }));
     }
-    const angle = vibeAngle(value, minS, maxS);
-    const dialChildren = [
-      svgEl('path', { d: `M ${cx - 104} ${cy} A 104 104 0 0 1 ${cx + 104} ${cy} Z`, fill: '#14191e', stroke: '#070606', 'stroke-width': 4 }),
-      ...zones.map((z) => ({ ...z, d: arcPath(z.d1, z.d2) })).filter((z) => z.d).map((z) => svgEl('path', { d: z.d, fill: 'none', stroke: z.stroke, 'stroke-width': z.w, 'stroke-linecap': 'butt' })),
-      svgEl('path', { d: arcPath(-88, 88), fill: 'none', stroke: '#070606', 'stroke-width': 2.2 }),
-      ...ticks
-    ];
-    if (hasTarget) {
-      const [tx, ty] = polar(centerDeg);
-      dialChildren.push(svgEl('circle', { cx: tx.toFixed(1), cy: ty.toFixed(1), r: 7, fill: '#d4ff3f', stroke: '#070606', 'stroke-width': 2.5 }));
-    }
+
+    // Needle pivoted directly at (160, 152) to match CSS transform-origin: 160px 152px
     dialChildren.push(
-      svgEl('g', { transform: `translate(${cx} ${cy})` },
-        svgEl('g', { class: 'vs-dial-needle', transform: `rotate(${angle.toFixed(1)})`, 'data-angle': angle.toFixed(1) },
-          svgEl('polygon', { points: '-5,0 0,-82 5,0', fill: '#f04e23', stroke: '#070606', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }),
-          svgEl('circle', { cx: 0, cy: 0, r: 12, fill: '#f6f1e7', stroke: '#070606', 'stroke-width': 3.5 }),
-          svgEl('circle', { cx: 0, cy: 0, r: 4.5, fill: '#070606' })
+      svgEl('g', {
+        class: `vs-dial-needle${isTrembling ? ' is-trembling' : ''}`,
+        transform: `rotate(${angle.toFixed(1)} ${cx} ${cy})`,
+        'data-angle': angle.toFixed(1)
+      },
+        svgEl('g', { class: 'vs-dial-needle-body' },
+          svgEl('polygon', {
+            points: `${cx - 5},${cy} ${cx},${cy - 116} ${cx + 5},${cy}`,
+            fill: '#ff5e4d',
+            stroke: '#070606',
+            'stroke-width': 2.2,
+            'stroke-linejoin': 'round'
+          }),
+          svgEl('line', {
+            x1: cx, y1: cy - 16, x2: cx, y2: cy - 104,
+            stroke: '#fff8ea',
+            'stroke-width': 1.4,
+            opacity: 0.78
+          })
         )
-      )
+      ),
+      // Brass pivot pin at (160, 152)
+      svgEl('circle', { cx, cy, r: 13, fill: `url(#${brassGradId})`, stroke: '#070606', 'stroke-width': 3 }),
+      svgEl('circle', { cx, cy, r: 4.5, fill: '#2c1e0a' })
     );
-    return svgEl('svg', { viewBox: '0 0 240 132', class: 'vs-dial-svg', role: 'img', 'aria-label': hasTarget ? `Vibe dial targeting ${asNum(targetVal)} on scale ${minS} to ${maxS}` : `Vibe dial at ${asNum(value)} on scale ${minS} to ${maxS}` }, ...dialChildren);
+
+    return svgEl('svg', {
+      viewBox: '0 0 320 175',
+      class: 'vs-dial-svg',
+      role: 'img',
+      'aria-label': hasTarget ? `Vibe dial targeting ${asNum(targetVal)} on scale ${minS} to ${maxS}` : `Vibe dial at ${asNum(value)} on scale ${minS} to ${maxS}`
+    }, ...dialChildren);
   }
 
   function formatBluffaloPromptNodes(text) {
@@ -2051,6 +2300,7 @@ void createDrawingWidget;
       isGameOver && !ignoWon && winnerName ? el('p', { class: 'prompt-headline', style: { color: '#d4ff3f' }, text: t('winnerBanner', { name: winnerName }) }) : null,
       extraNote ? el('p', { class: 'subtitle', text: extraNote }) : null,
       podiumNodes.length ? el('div', { class: 'podium-wrap' }, podiumNodes) : null,
+      getScalingMode(st) === 'teams' ? buildTeamStandingsGrid(st.players, getTeamCount(st)) : null,
       listNode,
       ...actions
     );
@@ -2102,7 +2352,7 @@ void createDrawingWidget;
           pGrid.querySelectorAll('.hub-player-chip[data-player-id], .player-chip[data-player-id]').forEach((node) => existingIds.add(node.dataset.playerId));
           const newIds = new Set();
           players.forEach((p) => { const pid = asStr(p.id || p.name); if (!existingIds.has(pid)) newIds.add(pid); });
-          pGrid.replaceWith(buildHubPlayerDock(players, newIds));
+          pGrid.replaceWith(buildHubPlayerDock(players, newIds, st));
         }
         const spot = document.getElementById('hub-spotlight');
         if (spot) {
@@ -2122,7 +2372,7 @@ void createDrawingWidget;
           pGrid.querySelectorAll('.player-chip[data-player-id]').forEach((node) => existingIds.add(node.dataset.playerId));
           const newIds = new Set();
           players.forEach((p) => { const pid = asStr(p.id || p.name); if (!existingIds.has(pid)) newIds.add(pid); });
-          pGrid.replaceWith(buildPlayerChips(players, false, false, true, newIds));
+          pGrid.replaceWith(buildPlayerChips(players, false, false, true, newIds, st));
         }
         if (!isVip) {
           const waitCard = document.querySelector('.phone-wait-card');
@@ -2272,6 +2522,10 @@ void createDrawingWidget;
         gr.dataset.count = String(nextGroans);
         if (nextGroans > prevGroans) spawnBurstParticles('groan', fxTarget);
       }
+      const colHost = document.getElementById('ss-live-column-host');
+      if (colHost && typeof updateRomanColumnWidget === 'function') {
+        updateRomanColumnWidget(colHost, v, t);
+      }
     }
 
     if (gid === 'chores_from_hell' && ph === 'day') {
@@ -2343,7 +2597,8 @@ void createDrawingWidget;
       buildVibeDialSvg, updateVibeDialNeedle,
       preloadSlideChoices, resolveSlideVisualIdx, getSlideCardForChoice,
       buildFleaItemArt, getHousemateMeta, buildHousematePortrait, buildChoreArt,
-      buildDreamCardImg, buildDreamZoomBtn
+      buildDreamCardImg, buildDreamZoomBtn,
+      getScalingMode, getTeamCount, buildTeamBadge, buildTeamStandingsGrid, buildAudienceBlocChip
     };
   }
 
@@ -2579,14 +2834,45 @@ void createDrawingWidget;
         rays.push(svgEl('polygon', { points: `640,360 ${x1.toFixed(0)},${y1.toFixed(0)} ${x2.toFixed(0)},${y2.toFixed(0)}`, fill: '#ffffff', opacity: 0.055 }));
       }
       return root([
+        svgEl('defs', {},
+          svgEl('linearGradient', { id: 'dd-beam-l-grad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' },
+            svgEl('stop', { offset: '0%', 'stop-color': '#7dd3fc', 'stop-opacity': '0.52' }),
+            svgEl('stop', { offset: '55%', 'stop-color': '#38bdf8', 'stop-opacity': '0.28' }),
+            svgEl('stop', { offset: '100%', 'stop-color': '#0284c7', 'stop-opacity': '0.06' })
+          ),
+          svgEl('linearGradient', { id: 'dd-beam-r-grad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' },
+            svgEl('stop', { offset: '0%', 'stop-color': '#fda4af', 'stop-opacity': '0.54' }),
+            svgEl('stop', { offset: '55%', 'stop-color': '#fb7185', 'stop-opacity': '0.3' }),
+            svgEl('stop', { offset: '100%', 'stop-color': '#e11d48', 'stop-opacity': '0.06' })
+          ),
+          svgEl('radialGradient', { id: 'dd-pool-l-grad', cx: '50%', cy: '50%', r: '50%' },
+            svgEl('stop', { offset: '0%', 'stop-color': '#7dd3fc', 'stop-opacity': '0.58' }),
+            svgEl('stop', { offset: '52%', 'stop-color': '#38bdf8', 'stop-opacity': '0.26' }),
+            svgEl('stop', { offset: '100%', 'stop-color': '#38bdf8', 'stop-opacity': '0' })
+          ),
+          svgEl('radialGradient', { id: 'dd-pool-r-grad', cx: '50%', cy: '50%', r: '50%' },
+            svgEl('stop', { offset: '0%', 'stop-color': '#fda4af', 'stop-opacity': '0.58' }),
+            svgEl('stop', { offset: '52%', 'stop-color': '#fb7185', 'stop-opacity': '0.26' }),
+            svgEl('stop', { offset: '100%', 'stop-color': '#fb7185', 'stop-opacity': '0' })
+          )
+        ),
         ...rays,
-        // Sweeping cyan & magenta crossed arena spotlights
+        // Sweeping volumetric cyan & magenta crossed arena spotlights with crisp edge contrast
         svgEl('g', { class: 'scenery-spot-l', style: 'transform-origin: 110px 0px;' },
-          svgEl('polygon', { points: '50,-20 170,-20 690,740 310,740', fill: '#38bdf8', opacity: 0.14 })
+          svgEl('polygon', { points: '52,-20 168,-20 710,740 270,740', fill: 'url(#dd-beam-l-grad)' }),
+          svgEl('polygon', { points: '86,-20 134,-20 575,740 405,740', fill: '#bae6fd', opacity: 0.2 }),
+          svgEl('line', { x1: 52, y1: -20, x2: 270, y2: 740, stroke: '#e0f2fe', 'stroke-width': 2.2, opacity: 0.34 }),
+          svgEl('line', { x1: 168, y1: -20, x2: 710, y2: 740, stroke: '#e0f2fe', 'stroke-width': 2.2, opacity: 0.34 })
         ),
         svgEl('g', { class: 'scenery-spot-r', style: 'transform-origin: 1170px 0px;' },
-          svgEl('polygon', { points: '1110,-20 1230,-20 970,740 590,740', fill: '#fb7185', opacity: 0.15 })
+          svgEl('polygon', { points: '1112,-20 1228,-20 1010,740 570,740', fill: 'url(#dd-beam-r-grad)' }),
+          svgEl('polygon', { points: '1146,-20 1194,-20 875,740 705,740', fill: '#fecdd3', opacity: 0.2 }),
+          svgEl('line', { x1: 1112, y1: -20, x2: 570, y2: 740, stroke: '#ffe4e6', 'stroke-width': 2.2, opacity: 0.34 }),
+          svgEl('line', { x1: 1228, y1: -20, x2: 1010, y2: 740, stroke: '#ffe4e6', 'stroke-width': 2.2, opacity: 0.34 })
         ),
+        // Soft glowing animated arena floor spotlight pools
+        svgEl('ellipse', { class: 'scenery-spot-pool-l', cx: 390, cy: 616, rx: 220, ry: 52, fill: 'url(#dd-pool-l-grad)' }),
+        svgEl('ellipse', { class: 'scenery-spot-pool-r', cx: 890, cy: 616, rx: 220, ry: 52, fill: 'url(#dd-pool-r-grad)' }),
         // Wrestling ring turnbuckle ropes along left & right edges
         svgEl('line', { x1: 0, y1: 180, x2: 1280, y2: 180, stroke: '#ffffff', 'stroke-width': 3, opacity: 0.16 }),
         svgEl('line', { x1: 0, y1: 310, x2: 1280, y2: 310, stroke: '#ff2d6f', 'stroke-width': 3, opacity: 0.18 }),
@@ -2994,21 +3280,28 @@ void createDrawingWidget;
     bar.hidden = hide;
     if (hide) { delete bar.dataset.density; app.lastCastKey = ''; replaceChildrenSafe(bar, null); return; }
     const activePid = getActivePlayerId(st);
-    const key = `${activePid}|` + players.map((p) => `${asStr(p.id || p.name)}:${asNum(p.score)}:${p.submitted ? 1 : 0}`).join('|');
+    const mode = getScalingMode(st);
+    const teamCount = getTeamCount(st);
+    const key = `${activePid}|${mode}|${teamCount}|` + players.map((p) => `${asStr(p.id || p.name)}:${asNum(p.score)}:${p.submitted ? 1 : 0}:${p.team_idx ?? ''}:${p.is_audience ? 1 : 0}`).join('|');
     if (key === app.lastCastKey) return;
     app.lastCastKey = key;
     const { density, shown, overflow } = selectCastBarPlayers(players, activePid);
     bar.dataset.density = density;
-    const nodes = shown.map((p) => {
+    const scalingPill = buildScalingModePill(st);
+    const nodes = scalingPill ? [scalingPill] : [];
+    shown.forEach((p, idx) => {
       const pid = asStr(p.id || p.name);
       const isAct = Boolean(activePid && (pid === activePid || asStr(p.id) === activePid));
-      return el('div', { class: `cast-pod ${p.submitted ? 'is-done' : ''} ${isAct ? 'is-active' : ''}`.trim() },
+      const podStyle = mode === 'teams' && !p.is_audience
+        ? { borderColor: TEAM_META[resolvePlayerTeamIdx(p, idx, teamCount) % TEAM_META.length].color }
+        : null;
+      nodes.push(el('div', { class: `cast-pod ${p.submitted ? 'is-done' : ''} ${isAct ? 'is-active' : ''}`.trim(), style: podStyle },
         buildAvatarDot(p, 'cast-avatar'),
         el('span', { class: 'cast-name', text: density === 'crowd' ? shortName(p.name, 9) : asStr(p.name) }),
         p.is_bot ? el('span', { class: 'bot-badge', 'aria-label': 'Bot' }, iconSvg('bot', { size: 12 })) : null,
         el('span', { class: 'cast-score', text: String(asNum(p.score)) }),
         p.submitted ? el('span', { class: 'cast-check', 'aria-label': t('submitted') }, iconSvg('check', { size: 12 })) : null
-      );
+      ));
     });
     if (overflow > 0) nodes.push(el('span', { class: 'cast-more-pill', text: `+${overflow}` }));
     replaceChildrenSafe(bar, nodes);
@@ -3051,13 +3344,15 @@ void createDrawingWidget;
     const gid = asStr(st.game_id);
     const ph = asStr(st.phase);
     const isLobby = ph === 'lobby' || gid === 'lobby';
+    const curGame = isLobby ? 'lobby' : gid;
+    const curPhase = isLobby ? 'lobby' : ph;
     const selGid = GAME_META[st.selected_game] ? st.selected_game : 'quip_clash';
-    document.body.dataset.game = isLobby ? 'lobby' : gid;
-    document.body.dataset.phase = isLobby ? 'lobby' : ph;
+    document.body.dataset.game = curGame;
+    document.body.dataset.phase = curPhase;
     applyBendWorldPalette(isLobby ? 'hub' : gid);
     if (isLobby) document.body.dataset.hubFocus = selGid;
     else delete document.body.dataset.hubFocus;
-    updateTvWorldScenery(isLobby ? 'lobby' : gid, isLobby ? 'lobby' : ph);
+    updateTvWorldScenery(curGame, curPhase);
     updateTvCastBar(st);
     if (topbar) topbar.hidden = isLobby;
     if (!isLobby) {
@@ -3080,74 +3375,129 @@ void createDrawingWidget;
       const rm = document.getElementById('tv-room-mini'); if (rm) rm.textContent = app.room;
       updateTvTopbarControls();
     }
-    triggerStageStinger(gid, ph, st);
 
     const key = computeScreenKey(st);
-    if (key === app.lastScreenKey) { patchLiveAreas(st); return; }
+    if (key === app.lastScreenKey) {
+      if (!app.transitionActive) triggerStageStinger(gid, ph, st);
+      patchLiveAreas(st);
+      return;
+    }
+    const prevGame = app.prevTvGame;
+    const prevPhase = app.prevTvPhase;
+    const phaseChanged = Boolean(prevPhase && prevGame && (prevPhase !== curPhase || prevGame !== curGame));
+    app.prevTvGame = curGame;
+    app.prevTvPhase = curPhase;
     app.lastScreenKey = key;
+
     if (gid === 'doodle_duel' && ph === 'vote') {
       const vv = st.view || {};
       app.ddLastVotes = { c: asNum(vv.live_champ_votes), r: asNum(vv.live_chall_votes) };
     }
 
-    if (isLobby) {
-      const params = new URLSearchParams(window.location.search);
-      const publicBase = sanitizeServerBase(params.get('public'));
-      const proto = window.location.protocol === 'https:' ? 'https:' : 'http:';
-      const joinUrl = publicBase ? `${publicBase}/?room=${app.room}` : `${proto}//${window.location.host}/?room=${app.room}`;
-      const joinUrlDisplay = publicBase ? `${publicBase.replace(/^https?:\/\//, '')}/?room=${app.room}` : `${window.location.host}/?room=${app.room}`;
-      const qr = buildQrSvg(joinUrl, `${t('scanToJoin')} ${joinUrl}`);
-      const muted = AudioEngine.isMuted();
-      const musicMuted = AudioEngine.isMusicMuted();
-      const langBtn = el('button', { type: 'button', id: 'tv-lobby-lang-btn', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
-      const audioBtn = el('button', { type: 'button', id: 'tv-lobby-audio-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': muted ? 'false' : 'true', onClick: toggleAudioMute }, iconLabel(muted ? 'sound_off' : 'sound_on', muted ? t('audioOff') : t('audioOn'), { size: 16 }));
-      const musicBtn = el('button', { type: 'button', id: 'tv-lobby-music-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': musicMuted ? 'false' : 'true', 'aria-label': musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'), onClick: toggleMusicMute }, iconSvg(musicMuted ? 'music_off' : 'music_on', { size: 18 }));
-      const voiceBtn = el('button', { type: 'button', id: 'tv-lobby-voice-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': VOICE.enabled ? 'true' : 'false', onClick: toggleTvVoice }, iconLabel(VOICE.enabled ? 'mic_on' : 'mic_off', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'), { size: 16 }));
-      const studioBtn = el('button', { type: 'button', id: 'tv-lobby-studio-btn', class: 'btn btn-chip mode-chip-studio', onClick: () => CustomStudio.open(asStr(app.state && app.state.selected_game, 'quip_clash')) }, iconLabel('sparkle', tf('studioShort', 'Studio', 'Estudio'), { size: 16 }));
-      const players = asArr(st.players);
-      const density = playerDensity(players.length);
+    let mounted = false;
+    const mountNow = () => {
+      if (mounted) return;
+      mounted = true;
+      app.transitionActive = false;
+      if (app.transitionResetTimer) {
+        clearTimeout(app.transitionResetTimer);
+        app.transitionResetTimer = null;
+      }
+      if (isLobby) {
+        const params = new URLSearchParams(window.location.search);
+        const publicBase = sanitizeServerBase(params.get('public'));
+        const proto = window.location.protocol === 'https:' ? 'https:' : 'http:';
+        const joinUrl = publicBase ? `${publicBase}/?room=${app.room}` : `${proto}//${window.location.host}/?room=${app.room}`;
+        const joinUrlDisplay = publicBase ? `${publicBase.replace(/^https?:\/\//, '')}/?room=${app.room}` : `${window.location.host}/?room=${app.room}`;
+        const qr = buildQrSvg(joinUrl, `${t('scanToJoin')} ${joinUrl}`);
+        const muted = AudioEngine.isMuted();
+        const musicMuted = AudioEngine.isMusicMuted();
+        const langBtn = el('button', { type: 'button', id: 'tv-lobby-lang-btn', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
+        const audioBtn = el('button', { type: 'button', id: 'tv-lobby-audio-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': muted ? 'false' : 'true', onClick: toggleAudioMute }, iconLabel(muted ? 'sound_off' : 'sound_on', muted ? t('audioOff') : t('audioOn'), { size: 16 }));
+        const musicBtn = el('button', { type: 'button', id: 'tv-lobby-music-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': musicMuted ? 'false' : 'true', 'aria-label': musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'), onClick: toggleMusicMute }, iconSvg(musicMuted ? 'music_off' : 'music_on', { size: 18 }));
+        const voiceBtn = el('button', { type: 'button', id: 'tv-lobby-voice-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': VOICE.enabled ? 'true' : 'false', onClick: toggleTvVoice }, iconLabel(VOICE.enabled ? 'mic_on' : 'mic_off', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'), { size: 16 }));
+        const studioBtn = el('button', { type: 'button', id: 'tv-lobby-studio-btn', class: 'btn btn-chip mode-chip-studio', onClick: () => CustomStudio.open(asStr(app.state && app.state.selected_game, 'quip_clash')) }, iconLabel('sparkle', tf('studioShort', 'Studio', 'Estudio'), { size: 16 }));
+        const players = asArr(st.players);
+        const density = playerDensity(players.length);
+        const showLgBanner = players.length >= 9 && getScalingMode(st) === 'brackets' && typeof renderLargeGroupBanner === 'function';
+        const lgBanner = showLgBanner
+          ? renderLargeGroupBanner(st, { isTv: true, isVip: false, sendAction, t, iconSvg })
+          : null;
+        const dockBadges = [partyModeBadge(st), buildScalingModePill(st)].filter(Boolean);
 
-      replaceChildrenSafe(main, el('div', { class: 'hub-shell has-header' },
-        el('div', { class: 'hub-header' },
-          el('div', { class: 'hub-brand-cluster' },
-            el('div', { class: 'hub-pack-crest' }, buildPackCrestSvg(app.lang)),
-            el('span', { class: 'on-air-badge' }, el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }), t('onAir')),
-            el('p', { class: 'hub-tagline', text: t('lobbyTag') })
-          ),
-          el('div', { class: 'tv-lobby-actions' }, studioBtn, langBtn, audioBtn, musicBtn, voiceBtn)
-        ),
-        el('div', { class: 'lobby-hero-grid' },
-          buildHubSpotlight(selGid, st),
-          el('aside', { class: 'hub-join-ticket' },
-            el('div', { class: 'hub-ticket-top' },
-              el('div', { class: 'hub-ticket-code-col hub-ticket-code' },
-                el('span', { class: 'pill pill-teal', text: t('roomCode') }),
-                el('div', { class: 'room-code-giant', text: app.room }),
-                el('p', { class: 'small-note', text: t('scanToJoin') }),
-                el('p', { class: 'join-url-hint', text: joinUrlDisplay })
-              ),
-              el('div', { class: 'qr-frame' }, qr)
+        replaceChildrenSafe(main, el('div', { class: 'hub-shell has-header' },
+          el('div', { class: 'hub-header' },
+            el('div', { class: 'hub-brand-cluster' },
+              el('div', { class: 'hub-pack-crest' }, buildPackCrestSvg(app.lang)),
+              el('span', { class: 'on-air-badge' }, el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }), t('onAir')),
+              el('p', { class: 'hub-tagline', text: t('lobbyTag') })
             ),
-            el('div', { id: 'live-players-dock', class: 'hub-player-dock', dataset: { density } },
-              el('div', { class: 'hub-dock-head' },
-                el('span', { class: 'hub-dock-title', id: 'live-player-count', text: `${t('playersJoined')} (${players.length} / 32)` }),
-                partyModeBadge(st)
+            el('div', { class: 'tv-lobby-actions' }, studioBtn, langBtn, audioBtn, musicBtn, voiceBtn)
+          ),
+          lgBanner,
+          el('div', { class: 'lobby-hero-grid' },
+            buildHubSpotlight(selGid, st),
+            el('aside', { class: 'hub-join-ticket' },
+              el('div', { class: 'hub-ticket-top' },
+                el('div', { class: 'hub-ticket-code-col hub-ticket-code' },
+                  el('span', { class: 'pill pill-teal', text: t('roomCode') }),
+                  el('div', { class: 'room-code-giant', text: app.room }),
+                  el('p', { class: 'small-note', text: t('scanToJoin') }),
+                  el('p', { class: 'join-url-hint', text: joinUrlDisplay })
+                ),
+                el('div', { class: 'qr-frame' }, qr)
               ),
-              buildHubPlayerDock(players)
+              el('div', { id: 'live-players-dock', class: 'hub-player-dock', dataset: { density } },
+                el('div', { class: 'hub-dock-head' },
+                  el('span', { class: 'hub-dock-title', id: 'live-player-count', text: `${t('playersJoined')} (${players.length} / 32)` }),
+                  dockBadges.length ? el('div', { class: 'badge-row', style: { gap: '0.35rem' } }, ...dockBadges) : null
+                ),
+                buildHubPlayerDock(players, null, st)
+              )
             )
-          )
-        ),
-        buildGameCards(st.view && st.view.games, selGid, (id) => sendAction('select_game', { game: id }), false)
-      ));
-      return;
+          ),
+          buildGameCards(st.view && st.view.games, selGid, (id) => sendAction('select_game', { game: id }), false)
+        ));
+        return;
+      }
+
+      const stageNode = renderGameView(st, true);
+      if (stageNode && stageNode.classList && !stageNode.classList.contains('as-stamp') && !stageNode.classList.contains('as-card-rise')) {
+        stageNode.classList.add('as-stage-enter');
+      }
+      replaceChildrenSafe(main, stageNode);
+      syncActiveTvGrids();
+    };
+
+    let playedTransition = false;
+    if (phaseChanged && typeof playStageTransition === 'function') {
+      const transitionGid = isLobby ? (prevGame || 'quip_clash') : gid;
+      app.transitionActive = true;
+      let started = false;
+      try {
+        started = Boolean(playStageTransition(transitionGid, prevPhase, curPhase, st, mountNow));
+      } catch {
+        started = false;
+      }
+      if (started) {
+        playedTransition = true;
+        if (app.transitionResetTimer) clearTimeout(app.transitionResetTimer);
+        app.transitionResetTimer = window.setTimeout(() => {
+          app.transitionResetTimer = null;
+          app.transitionActive = false;
+          if (!mounted) mountNow();
+        }, 1050);
+      } else {
+        app.transitionActive = false;
+        mountNow();
+      }
+    } else {
+      mountNow();
     }
 
-    const stageNode = renderGameView(st, true);
-    if (stageNode && stageNode.classList && !stageNode.classList.contains('as-stamp') && !stageNode.classList.contains('as-card-rise')) {
-      stageNode.classList.add('as-stage-enter');
+    if (!playedTransition) {
+      triggerStageStinger(gid, ph, st);
     }
-    replaceChildrenSafe(main, stageNode);
-    syncActiveTvGrids();
   }
 
   /* ------------------------------------------------------------------ */
@@ -3291,9 +3641,15 @@ void createDrawingWidget;
       const isVip = Boolean(me && me.is_vip);
       const selGid = GAME_META[st.selected_game] ? st.selected_game : 'quip_clash';
       const minNeeded = minPlayersForGame(selGid);
-      const pCount = asArr(st.players).length;
+      const players = asArr(st.players);
+      const pCount = players.length;
       const canStart = pCount >= minNeeded;
       const density = playerDensity(pCount);
+      const showLgBanner = pCount >= 9 && getScalingMode(st) === 'brackets' && typeof renderLargeGroupBanner === 'function';
+      const lgBanner = (isVip && showLgBanner)
+        ? renderLargeGroupBanner(st, { isTv: false, isVip: true, sendAction, t, iconSvg })
+        : null;
+      const dockBadges = [partyModeBadge(st), buildScalingModePill(st)].filter(Boolean);
       if (isVip) {
         replaceChildrenSafe(main,
           el('section', { class: 'card card-amber phone-vip-card' },
@@ -3302,14 +3658,15 @@ void createDrawingWidget;
               el('button', { type: 'button', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }))
             ),
             CustomStudio.buildLobbyControls(st, selGid, true, false),
+            lgBanner,
             el('button', { type: 'button', id: 'phone-start-btn', class: 'btn btn-primary btn-xl btn-block', disabled: !canStart, text: canStart ? `${t('startGame')} · ${gameTitle(selGid)}` : t('needMinPlayers', { n: minNeeded }), onClick: (e) => sendAction('start_game', { game: selGid }, { btn: e.currentTarget }) })
           ),
           el('section', { class: 'card hub-player-dock', dataset: { density } },
             el('div', { class: 'hub-dock-head' },
               el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${pCount} / 32)` }),
-              partyModeBadge(st)
+              dockBadges.length ? el('div', { class: 'badge-row', style: { gap: '0.35rem' } }, ...dockBadges) : null
             ),
-            buildPlayerChips(st.players, false, false, true)
+            buildPlayerChips(players, false, false, true, null, st)
           ),
           el('section', { class: 'card' },
             el('h2', { class: 'section-title', text: t('chooseGame') }),
@@ -3319,6 +3676,7 @@ void createDrawingWidget;
       } else {
         replaceChildrenSafe(main,
           el('section', { class: 'card card-accent center-stage phone-wait-card', dataset: { game: selGid, lang: app.lang, style: GAME_STYLE_MAP[selGid] || 'cartoon' } },
+            me && me.is_audience ? buildAudienceBlocChip() : null,
             el('div', { class: 'big-emoji' }, gameIconSvg(selGid)),
             el('div', { class: 'phone-wait-logo' }, buildGameLogoSvg(selGid, app.lang)),
             el('span', { class: 'pill pill-teal', text: genreTag(selGid) }),
@@ -3327,9 +3685,9 @@ void createDrawingWidget;
           el('section', { class: 'card hub-player-dock', dataset: { density } },
             el('div', { class: 'hub-dock-head' },
               el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${pCount} / 32)` }),
-              partyModeBadge(st)
+              dockBadges.length ? el('div', { class: 'badge-row', style: { gap: '0.35rem' } }, ...dockBadges) : null
             ),
-            buildPlayerChips(st.players, false, false, true)
+            buildPlayerChips(players, false, false, true, null, st)
           )
         );
       }
@@ -3340,7 +3698,11 @@ void createDrawingWidget;
     if (stageNode && stageNode.classList && !stageNode.classList.contains('as-stamp') && !stageNode.classList.contains('as-card-rise')) {
       stageNode.classList.add('as-stage-enter');
     }
-    replaceChildrenSafe(main, stageNode);
+    if (me && me.is_audience && !isDrawFull) {
+      replaceChildrenSafe(main, buildAudienceBlocChip(), stageNode);
+    } else {
+      replaceChildrenSafe(main, stageNode);
+    }
     syncDrawFsTopControls(st);
   }
 
