@@ -179,7 +179,7 @@ class Api:
         return self.get(q)
 
     def action(self, room: str, pl: dict[str, Any], kind: str, payload: dict[str, Any] | None = None, allow_err: bool = False) -> tuple[int, dict[str, Any]]:
-        return self.post(
+        st, res = self.post(
             "/api/action",
             {
                 "room": room,
@@ -190,6 +190,13 @@ class Api:
             },
             allow_err=allow_err,
         )
+        if kind == "start_game" and st == 200 and res.get("ok"):
+            self.post(
+                "/api/action",
+                {"room": room, "player_id": pl["player_id"], "token": pl["token"], "kind": "skip_tutorial", "payload": {}},
+                allow_err=True,
+            )
+        return st, res
 
     def skip(self, room: str, vip: dict[str, Any]) -> None:
         self.action(room, vip, "skip_timer", {})
@@ -571,6 +578,9 @@ def capture_browser_checks_and_screenshots(base: str, api: Api) -> None:
             tv_page = tv_ctx.new_page()
             watch(tv_page, "tv-hub")
             tv_page.goto(f"{base}/tv?room={room}", wait_until="domcontentloaded")
+            tv_page.wait_for_selector("#tv-room-drawer-btn", timeout=8000)
+            if tv_page.evaluate("() => { const d = document.querySelector('.room-float-drawer'); return d && d.classList.contains('is-collapsed'); }"):
+                tv_page.click("#tv-room-drawer-btn")
             tv_page.wait_for_selector(".party-mode-badge", timeout=8000)
 
             bend_diag = tv_page.evaluate("""async () => {

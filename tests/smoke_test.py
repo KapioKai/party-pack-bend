@@ -287,6 +287,8 @@ class ApiClient:
             raise VerificationError(
                 f"action({kind}, player={player_id}, payload={payload}) failed ({status}): {raw}"
             )
+        if kind == "start_game":
+            self.action_raw(room_code, player_id, token, "skip_tutorial", {})
         return data
 
     def skip_timer(self, room_code: str, vip: SimPlayer) -> None:
@@ -1715,7 +1717,8 @@ def drive_maraton(
 
             if "solo_hit" not in seen_outcomes or ("choice_hit" in seen_outcomes and "stolen" in seen_outcomes and "ignorancia" in seen_outcomes):
                 scores_before = player_score_map(tv)
-                api.action(room, ap.player_id, ap.token, "submit_solo", {"text": f"The {correct_en}!"})
+                solo_guess = f"{correct_en}!" if correct_en.lower().startswith("the ") else f"The {correct_en}!"
+                api.action(room, ap.player_id, ap.token, "submit_solo", {"text": solo_guess})
                 tv_after, _ = api.get_state(room, role="tv")
                 if tv_after.get("phase") == "steal":
                     # Rare case if "The " wasn't stripped on numeric/already-normalized answer — retry isn't needed; fall back

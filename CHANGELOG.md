@@ -1,0 +1,73 @@
+# Changelog
+
+All notable changes to **Party Pack Bend** from `v1.0.0` through `v7.0.0`. Entries reflect actual repository history (`git log`).
+
+## [v7.0.0] — Unreleased (`feat/v7-hub-tutorials-antislop-perf`)
+
+- **Anti-Slop Writing Guardrail (`scripts/antislop_text_guard.py`):** Added a zero-dependency validator covering banned EN/ES filler vocabulary, non-Maratón comedy-crutch caps (max 3 hits per deck), triple-exclamation spam, short-string double em-dashes, Unicode emoji rejection, and exact `I18N.en` vs. `I18N.es` key and `{placeholder}` parity. Includes optional `--check-js` / `--strict-js` scanning for inline `tr()`/`tf()` fallbacks.
+- **Anti-Slop Documentation (`docs/ANTISLOP_WRITING_RULES.md`):** Documented the full EN/ES banned lists, comedy-crutch caps, the 7-entry factual allowlist, Mexican Spanish (`es-MX`) voice guide, and pre-commit commands.
+- **Prompt & Copy Cleanup (`web/prompts/*.json`, `web/js/i18n.js`):** Replaced all 68 remaining Unicode emoji tokens in `flea_market.json` (`48`) and `slide_sabotage.json` (`20`) with unique ASCII icon slugs, and rewrote 19 flagged/fluff entries across `flea_market.json`, `housemate_chaos.json`, `sort_sprint.json`, `vibe_scale.json`, `maraton_arts_sports.json`, `maraton_history.json`, `maraton_mexico_latam.json`, and `web/js/i18n.js`.
+- **Expanded Bilingual Dictionary (`web/js/i18n.js`):** Grew from `460` to `524` EN/ES keys (`+64` keys) with full parity for:
+  - Lobby views and floating room drawer (`hubViewWii`, `hubViewShelf`, `hubBackChannels`, `hubRoomDrawerOpen`, `hubRoomDrawerClose`, `hubTapChannel`).
+  - Short tutorials for all 12 games (`tutTitle`, `tutSkip`, `tutAutoSkipped`, `tutPhoneHint`, `tutStepOf`, and `tut_<gid>_1..3`, each 12 words or fewer).
+  - Pause controls and group vote pause (`pauseBtn`, `resumeBtn`, `pauseVoteBtn`, `pausedTitle`, `pausedByVip`, `pausedByVote`, `pauseVoteStatus`).
+  - *Quip Clash* Jinx and upset bonuses (`qcJinxTitle`, `qcJinxDesc`, `qcUpsetBadge`).
+  - *Slide Sabotage* column tier 5 and comedy awards (`ssTier5`, `ssOffChartsStamp`, `ssTopFan`, `ssTopCritic`, `ssSlideMoments`, `ssVoterBreakdown`, `ssPointsAwarded`).
+
+## [v6.0.0] — PR #10 (`758ad63`, `4eb2049`)
+
+- **12 Bespoke Thematic Transitions:** Added game-specific physical transition stingers (curtains, Venetian slats, spotlights, chalkboard wipe, projector shutter, spiral vortex, awning drop, lens whip-pan, conveyor gate, sitcom iris, book flip, papel picado) paired with bilingual stinger keys (`trQuipClash` through `trMaraton`).
+- **Slide Sabotage Roman Column & Approval Graph:** Added live audience-driven marble column with 5 visual tiers (`Cracked` to `Olympian`), gravity decay, and a post-talk SVG approval curve charting cheers, groans, and peak moments.
+- **Large-Group Scaling (9–32 Players):** Added Brackets, Balanced Teams (`2`/`4`/`6` mascot squads: Axolotl, Capybara, Jaguar, Quetzal, Toucan, Ocelot), and Cast + Audience Bloc modes, plus proactive room-size suggestions.
+- **Full-Bleed Canvas & Fuzzy Jury:** Upgraded mobile drawing HUD ergonomics, added *Quip Clash* sealed-letter send feedback, and introduced *Maratón* close-call group verdict voting (`mrFuzzy*`).
+- **Documentation & Verification:** Added `docs/GAME_TASTE_MOTION_AND_SCALING.md`, `tests/verify_v6_motion_scaling.py`, and `tests/record_gameplay_videos.py`.
+
+## [v5.0.0] — PR #9 (`19da420`, `a1f3394`)
+
+- **Clue Babble Descending Spiral Wheel:** Replaced flat clue lists with a deterministic 18-slot Archimedean spiral layout (`src/ui_spiral.bend` + `web/js/clue_wheel.js`).
+- **Zero-Emoji Broadcast SVGs:** Audited and replaced UI emojis across TV and phone surfaces with crisp vector icons (`tests/verify_v5_design.py`).
+- **Ergonomic Fullscreen Mobile Drawing:** Refined two-layer Contour/Fill canvas layout and documented rules in `docs/MOBILE_DRAWING_ERGONOMICS.md`.
+- **Formal Contrast & Layout Proofs:** Added Bend WCAG/APCA palette rules and full-space 10-foot TV layout specifications (`docs/TV_PALETTE_AND_LAYOUT_RULES.md`).
+
+## [v4.0.0] — PR #8 (`95426e3`, `16e8547`)
+
+- **Fidelity Pass & Sync/Rejoin Fixes:** Hardened session recovery, host sync, and state updates across games (`tests/verify_v4_features.py`).
+- **Custom Studio & House Rules:** Added custom deck browsing, creation/editing, JSON import/export, photo uploads, timer pace presets (`Relaxed`/`Normal`/`Turbo`), and deck codes.
+- **Audio Rework:** Rebuilt procedural/Web Audio layering, SFX timing, and music/voice mixing.
+- **Duet/Trio & Dynamic Doodle Duel:** Added 1-3 player mode adaptations (`House Bot`, `House Antique`, `House NPC`) and improved *Doodle Duel* weigh-in, tag-in, and naming flow.
+- **Modular ES & Bend Refactor:** Split large frontend/backend files into cleaner ES modules and Bend game modules.
+
+## [v3.0.0] — PR #7 (`17b6514`, `dc7b3c1`, `f83ffc6`, `2b1cf2e`)
+
+- **Game 12 — Maratón:** Added 42 km trivia race vs. *La Ignorancia* with 1,800 bilingual cited questions (`6` categories x `300` questions, balanced `100`/`100`/`100` by difficulty), solo `+2 km` / 4-choice `+1 km` / steal `+1 km` rules, `8` bilingual host voice clips, SVG category art, and `tests/validate_maraton_decks.py`.
+- **32-Player Scaling & Dynamic Hub:** Expanded lobby capacity to 32 players with dynamic hub layout and expressive offline OFL fonts.
+- **Release Packaging:** Rebuilt `v3.0.0` Linux x64 self-extracting installer with Maratón assets and fonts.
+
+## [v2.0.0] — PR #6 (`8632c98`, `71a0042`)
+
+- **Full-Bleed Broadcast Studio Sets:** Redesigned all 11 games with full-bleed stage environments, offline bundled fonts, and a floating TV HUD.
+
+## [v1.2.0] — PR #5 (`532f32b`, `4d8a832`)
+
+- **Bespoke Game-Show UI Overhaul:** Replaced shared generic cards with tailored stage presentations for all 11 games.
+
+## [v1.1.0] — PR #4 (`1dd0d9a`, `bf43294`, `b9e3050`)
+
+- **Game 11 — Dream Deck:** Added Dixit-style storytelling game with 50 surreal SVGs, 8 bilingual host voice clips, Storyteller/Decoy/Sweet-Spot scoring, duet Mind Sync / Phantom mode, and 49 formal proofs (`tests/visual_proof_dream_cards.py`).
+- **Android Distribution:** Added signed Android APK QR download support.
+
+## [v1.0.2] — PR #3 (`6ba0f6c`, `3648910`, `d136876`, `759b89c`)
+
+- **Ubuntu Installer & Tunnel UX:** Added `install-ubuntu.sh`, `cloudflared` Quick Tunnel documentation, and 10-game + Tauri playtest fixes.
+- **Chores from Hell Art & Proofs:** Redesigned 8 *Chores from Hell* SVGs in Broadcast Print style and reached 42 formal Bend proofs.
+
+## [v1.0.1] — PR #2 (`3ea05ae`, `3d1cbe1`, `00dc26a`, `f04accd`, `00f5b99`, `5fafb8e`, `47fed19`)
+
+- **Broadcast Print Studio & Media Wiring:** Wired `PartyAssets` binary serving, TV/phone visuals, and formal path proofs.
+- **Audio & Visual Assets:** Added 93 generated illustrations (66 slides, 10 stages, 10 cards, 6 flea, lobby), 49 SVGs, 24 hand-inked player avatar SVGs, 132 EN/ES voice clips, 10 SFX, and 5 loopable music tracks with auto-ducking.
+- **UI/Motion Overhaul:** Shipped 5x2 TV lobby grid, bespoke SVG icons, and refreshed Linux x64 installer.
+
+## [v1.0.0] — Initial Release (`bf59056`, `4e7e764`)
+
+- **10-Game LAN Party Suite in Bend 2:** Launched *Quip Clash*, *Bluffalo*, *Doodle Duel*, *Vibe Scale*, *Slide Sabotage*, *Clue Babble*, *Flea Market*, *Housemate Chaos*, *Sort Sprint*, and *Chores from Hell* with formal Bend proofs.
+- **Clients & Packaging:** Shipped Three.js 3D TV stage, Tauri v2 mobile phone app, and self-extracting Linux x64 installer in `releases/`.

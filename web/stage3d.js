@@ -274,18 +274,57 @@ export function initStage3D(canvasEl) {
   let contextLost = false;
   let destroyed = false;
   let rafId = 0;
+  let loopRunning = false;
+  let pageHidden = typeof document !== "undefined" ? Boolean(document.hidden) : false;
   let confettiActive = false;
   let phaseFlash = 0;
+  let settledFrames = 0;
+  let lastRenderMs = 0;
+  const MIN_FRAME_MS = 33;
+
+  const scheduleTick = () => {
+    if (destroyed || pageHidden || contextLost || loopRunning) return;
+    loopRunning = true;
+    rafId = requestAnimationFrame(tick);
+  };
+
+  const stopTick = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    loopRunning = false;
+  };
+
+  const wake = () => {
+    settledFrames = 0;
+    lastRenderMs = 0;
+    scheduleTick();
+  };
 
   const onContextLost = (ev) => {
     ev.preventDefault();
     contextLost = true;
+    stopTick();
   };
   const onContextRestored = () => {
     contextLost = false;
+    wake();
+  };
+  const onVisibilityChange = () => {
+    pageHidden = typeof document !== "undefined" ? Boolean(document.hidden) : false;
+    if (pageHidden) {
+      stopTick();
+    } else {
+      lastMs = performance.now();
+      wake();
+    }
   };
   canvasEl.addEventListener("webglcontextlost", onContextLost, false);
   canvasEl.addEventListener("webglcontextrestored", onContextRestored, false);
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", onVisibilityChange, false);
+  }
 
   const motionQuery =
     typeof window.matchMedia === "function"
@@ -299,6 +338,7 @@ export function initStage3D(canvasEl) {
       confettiActive = false;
       confettiMesh.visible = false;
     }
+    wake();
   };
   if (motionQuery) {
     if (typeof motionQuery.addEventListener === "function") {
@@ -808,6 +848,7 @@ export function initStage3D(canvasEl) {
       p.vry = (Math.random() - 0.5) * 10;
       p.vrz = (Math.random() - 0.5) * 10;
     }
+    wake();
   }
 
   function applyPedestalGeometry(slot, nowSec, idx) {
@@ -860,11 +901,12 @@ export function initStage3D(canvasEl) {
     if (destroyed) return;
     const width = Math.max(1, Math.floor(toNum(w, canvasEl.clientWidth || window.innerWidth || 1280)));
     const height = Math.max(1, Math.floor(toNum(h, canvasEl.clientHeight || window.innerHeight || 720)));
-    const dpr = clamp(window.devicePixelRatio || 1, 1, 2);
+    const dpr = clamp(window.devicePixelRatio || 1, 1, 1.25);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    wake();
   }
 
   function update(sceneState) {
@@ -968,13 +1010,20 @@ export function initStage3D(canvasEl) {
         slot.currentColor.copy(slot.targetColor);
       }
     }
+    wake();
   }
 
   let lastMs = performance.now();
   function tick(nowMs) {
-    if (destroyed) return;
-    rafId = requestAnimationFrame(tick);
-    if (contextLost) return;
+    loopRunning = false;
+    rafId = 0;
+    if (destroyed || pageHidden || contextLost) return;
+
+    if (lastRenderMs > 0 && nowMs - lastRenderMs < MIN_FRAME_MS) {
+      scheduleTick();
+      return;
+    }
+    lastRenderMs = nowMs;
 
     const dt = clamp((nowMs - lastMs) * 0.001, 0, 0.05);
     lastMs = nowMs;
@@ -1123,17 +1172,64 @@ export function initStage3D(canvasEl) {
     } catch {
       // Never leak transient render errors to console/pageerror.
     }
+
+    const eps = 0.008;
+    let settled = phaseFlash === 0 && !confettiActive;
+    if (settled) {
+      const colorDist =
+        Math.abs(primaryColor.r - targetPrimary.r) +
+        Math.abs(primaryColor.g - targetPrimary.g) +
+        Math.abs(primaryColor.b - targetPrimary.b) +
+        Math.abs(accentColor.r - targetAccent.r) +
+        Math.abs(accentColor.g - targetAccent.g) +
+        Math.abs(accentColor.b - targetAccent.b);
+      const camDist = camCurrentPos.distanceTo(camTargetPos);
+      if (colorDist > eps || camDist > eps || Math.abs(currentMood.hemiIntensity - hemiLight.intensity) > eps || Math.abs(currentMood.exposure - renderer.toneMappingExposure) > eps) {
+        settled = false;
+      }
+    }
+    if (settled) {
+      for (let i = 0; i < MAX_PEDESTALS; i += 1) {
+        const slot = pedestals[i];
+        if (!slot.active) continue;
+        if (
+          Math.abs(slot.targetX - slot.currentX) > eps ||
+          Math.abs(slot.targetZ - slot.currentZ) > eps ||
+          Math.abs(slot.targetH - slot.currentH) > eps ||
+          Math.abs(slot.targetR - slot.currentR) > eps
+        ) {
+          settled = false;
+          break;
+        }
+      }
+    }
+    if (settled) {
+      settledFrames += 1;
+      if (settledFrames > 20) {
+        return;
+      }
+    } else {
+      settledFrames = 0;
+    }
+    scheduleTick();
   }
 
   resize(initW, initH);
-  rafId = requestAnimationFrame(tick);
+
+  function triggerConfetti() {
+    if (destroyed || reducedMotion) return;
+    triggerConfettiBurst();
+  }
 
   function destroy() {
     if (destroyed) return;
     destroyed = true;
-    if (rafId) cancelAnimationFrame(rafId);
+    stopTick();
     canvasEl.removeEventListener("webglcontextlost", onContextLost, false);
     canvasEl.removeEventListener("webglcontextrestored", onContextRestored, false);
+    if (typeof document !== "undefined") {
+      document.removeEventListener("visibilitychange", onVisibilityChange, false);
+    }
     if (motionQuery) {
       if (typeof motionQuery.removeEventListener === "function") {
         motionQuery.removeEventListener("change", onMotionChange);
@@ -1154,5 +1250,5 @@ export function initStage3D(canvasEl) {
     }
   }
 
-  return { update, resize, destroy };
+  return { update, setState: update, resize, triggerConfetti, wake, destroy };
 }

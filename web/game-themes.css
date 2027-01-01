@@ -436,10 +436,9 @@ body[data-game="quip_clash"] .qc-arena {
 
 body.role-tv[data-game="quip_clash"] .card.card-accent,
 body.role-tv[data-game="quip_clash"] .card.card-amber {
-  background: rgba(16, 26, 76, 0.56);
+  background: rgba(16, 26, 76, 0.86);
   border: 3px solid #ffd23f;
   box-shadow: 0 6px 0 #070606;
-  backdrop-filter: blur(4px);
 }
 
 /* Slanted gold-outlined comedy marquee */
@@ -869,10 +868,9 @@ body[data-game="bluffalo"] .bf-studio {
 
 body.role-tv[data-game="bluffalo"] .card.card-accent,
 body.role-tv[data-game="bluffalo"] .card.card-teal {
-  background: rgba(43, 22, 10, 0.72);
+  background: rgba(43, 22, 10, 0.9);
   border: 4px solid #eab308;
   box-shadow: 0 8px 0 #070606;
-  backdrop-filter: blur(4px);
 }
 
 /* Retro cream/mustard CRT Studio Marquee Question Board */
@@ -4146,10 +4144,9 @@ body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) .topbar-brand {
   max-inline-size: min(38vw, 410px);
   padding: 4px 10px 4px 6px;
   border-radius: 999px;
-  background: rgba(14, 13, 18, 0.78);
-  border: 1.5px solid rgba(255, 250, 240, 0.24);
+  background: rgba(14, 13, 18, 0.92);
+  border: 1.5px solid rgba(255, 250, 240, 0.28);
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 8px 18px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(8px);
   transform: rotate(-1.5deg);
 }
 
@@ -4269,9 +4266,8 @@ body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) .topbar-controls
   transition: opacity 180ms ease;
   padding: 3px 6px;
   border-radius: 999px;
-  background: rgba(12, 12, 14, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
+  background: rgba(12, 12, 14, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) .topbar-controls:hover,
@@ -4347,11 +4343,10 @@ body.role-tv[data-phase="scoreboard"] #tv-cast-bar {
   gap: 7px;
   padding: 4px 11px 4px 5px;
   border-radius: 999px;
-  background: rgba(16, 14, 18, 0.84);
+  background: rgba(16, 14, 18, 0.94);
   border: 2px solid var(--cast-accent, rgba(255, 255, 255, 0.28));
   color: #fff8ea;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(6px);
   transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
 }
 
@@ -6671,8 +6666,6 @@ body[data-game="housemate_chaos"] .tv-world-scenery::before {
 
 body[data-game="housemate_chaos"].role-player .phone-topbar {
   background: linear-gradient(180deg, rgba(78, 13, 61, 0.94) 0%, rgba(34, 9, 36, 0.96) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border-block-end: 1.5px solid rgba(255, 126, 194, 0.65);
   box-shadow: 0 4px 18px rgba(255, 79, 163, 0.24);
 }
@@ -6719,9 +6712,7 @@ body.role-player[data-game="housemate_chaos"] .phone-prompt {
 }
 
 body.role-player[data-game="housemate_chaos"] form.hc-cam.hc-confessional {
-  background: linear-gradient(170deg, rgba(46, 11, 44, 0.84) 0%, rgba(24, 6, 26, 0.88) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(170deg, rgba(46, 11, 44, 0.94) 0%, rgba(24, 6, 26, 0.96) 100%);
   border: 1px solid rgba(255, 198, 224, 0.34);
   border-block-start: 2.5px solid var(--hc-pink);
   border-radius: 14px;
@@ -6734,9 +6725,7 @@ body.role-player[data-game="housemate_chaos"] form.hc-cam.hc-confessional {
 
 /* Broadcast Reality-TV REC chyron bar */
 body[data-game="housemate_chaos"] .hc-rec-bar {
-  background: linear-gradient(90deg, rgba(31, 8, 33, 0.94) 0%, rgba(56, 14, 52, 0.92) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(90deg, rgba(31, 8, 33, 0.96) 0%, rgba(56, 14, 52, 0.95) 100%);
   border: 2.5px solid #070606;
   border-block-start: 5px solid var(--hc-pink);
   border-radius: 6px;
@@ -6905,9 +6894,7 @@ body[data-game="housemate_chaos"] .hc-boomerang-card .pill-lime {
 }
 
 body[data-game="housemate_chaos"] .hc-boomerang-card .standing-row {
-  background: rgba(31, 8, 33, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(31, 8, 33, 0.95);
   color: var(--hc-cream);
   border: 1px solid rgba(255, 224, 240, 0.34);
   border-radius: 8px;
@@ -8834,11 +8821,10 @@ body.role-tv .topbar-actions,
 body.role-tv .topbar-right,
 body.role-tv .tv-topbar-right,
 body.role-tv .tv-host-dock {
-  background: rgba(12, 11, 16, 0.88);
+  background: rgba(12, 11, 16, 0.94);
   border: 1.5px solid rgba(255, 255, 255, 0.24);
   border-radius: 999px;
   padding: 0.22rem 0.56rem;
-  backdrop-filter: blur(8px);
 }
 
 /* Doodle Duel: keep fight ring firmly above .stage-vignette & fast crisp enter */
@@ -10904,6 +10890,7 @@ body.role-tv[data-game="slide_sabotage"] .ss-present-stage {
 }
 
 .ss-roman-col {
+  contain: layout style;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -11402,12 +11389,13 @@ body.role-tv[data-game="slide_sabotage"] .ss-present-stage {
 .ss-col-tier-row,
 .ss-col-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.32rem 0.5rem;
   inline-size: 100%;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
   color: #f8fafc;
 }
@@ -11734,3 +11722,297 @@ body[data-game="chores_from_hell"] .ch-sticky-chore .secret-code-box {
 }
 
 
+
+/* ================================================================== */
+/* v7.0: Modular Tutorials, Jinx/Upset Stamps & Slide Sabotage Awards */
+/* ================================================================== */
+
+.tut-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+  gap: clamp(0.85rem, 2vw, 1.6rem);
+  align-items: center;
+  inline-size: 100%;
+  max-inline-size: 1120px;
+  margin-inline: auto;
+  padding: clamp(0.9rem, 2vw, 1.5rem);
+  border-radius: 22px;
+  background: rgba(18, 16, 20, 0.94);
+  color: #fffaf0;
+  border: 3px solid var(--hub-accent, #d4ff3f);
+  box-shadow: 0 0 0 3px #070606, 0 14px 34px rgba(0, 0, 0, 0.52);
+}
+
+.tut-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  grid-column: 1 / -1;
+}
+
+.tut-beats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-inline-size: 0;
+}
+
+.tut-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tut-phone-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  inline-size: min(100%, 270px);
+  min-block-size: 360px;
+  margin-inline: auto;
+  padding: 1.25rem 0.95rem 1.1rem;
+  border-radius: 30px;
+  background: #141214;
+  border: 4px solid #f6f1e7;
+  box-shadow: 0 0 0 3px #070606, 0 14px 28px rgba(0, 0, 0, 0.58);
+  overflow: clip;
+}
+
+.tut-tap-cursor {
+  position: absolute;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 50%;
+  background: rgba(212, 255, 63, 0.34);
+  border: 3px solid #d4ff3f;
+  pointer-events: none;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+}
+
+.tut-skip-btn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 720px) {
+  .tut-stage {
+    grid-template-columns: 1fr;
+  }
+  .tut-phone-frame {
+    min-block-size: 260px;
+  }
+}
+
+/* Quip Clash: Jinx Stamp & Upset Badge */
+.qc-jinx-stamp {
+  position: relative;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  align-self: center;
+  inline-size: fit-content;
+  max-inline-size: 92%;
+  margin: 0.1rem auto 0.35rem;
+  gap: 0.45rem;
+  padding: 0.34rem 1.15rem;
+  border-radius: 8px;
+  background: #dc2626;
+  color: #fffaf0;
+  border: 3px solid #070606;
+  box-shadow: 4px 4px 0 #070606;
+  font-family: var(--font-comic, 'Bangers', sans-serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2.5deg);
+}
+
+.qc-upset-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #facc15 0%, #f97316 100%);
+  color: #11100f;
+  border: 2.5px solid #070606;
+  box-shadow: 2px 2px 0 #070606;
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Slide Sabotage: Off-The-Charts Stamp, Voter Bubbles, Strip & Awards */
+.ss-off-charts-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.9rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #11100f;
+  border: 3px solid #070606;
+  box-shadow: 4px 4px 0 #070606;
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+.ss-off-charts-stamp[hidden] {
+  display: none;
+}
+
+.ss-col-voter-bubble {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #11100f;
+  border: 2px solid #070606;
+  box-shadow: 2px 2px 0 #070606;
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.ss-col-voter-bubble.is-groan {
+  background: #fecaca;
+  border-color: #991b1b;
+}
+
+.ss-col-voter-bubble.is-cheer {
+  background: #bbf7d0;
+  border-color: #166534;
+}
+
+.ss-voter-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 2px solid rgba(255, 250, 240, 0.24);
+}
+
+.ss-voter-superlatives,
+.ss-voter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.ss-super-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border: 2px solid #070606;
+  box-shadow: 2px 2px 0 #070606;
+}
+
+.ss-super-badge.is-fan {
+  background: #fde047;
+  color: #11100f;
+}
+
+.ss-super-badge.is-critic {
+  background: #fb7185;
+  color: #1a0710;
+}
+
+.ss-voter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1.5px solid rgba(255, 250, 240, 0.22);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fffaf0;
+}
+
+.ss-voter-pill-plus {
+  color: #4ade80;
+}
+
+.ss-voter-pill-minus {
+  color: #fb7185;
+}
+
+.ss-awards-ceremony {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  inline-size: 100%;
+  max-inline-size: 1040px;
+  margin-inline: auto;
+  padding: clamp(0.8rem, 1.8vw, 1.3rem);
+  border-radius: 18px;
+  background: rgba(20, 17, 38, 0.94);
+  color: #fffaf0;
+  border: 3px solid #facc15;
+  box-shadow: 0 0 0 3px #070606, 0 12px 30px rgba(0, 0, 0, 0.56);
+}
+
+/* Tutorial step indicator badges */
+.tut-step-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.15rem 0.25rem;
+}
+
+.tut-step-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 999px;
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: 0.82rem;
+  font-weight: 900;
+  background: rgba(255, 250, 240, 0.12);
+  color: rgba(255, 250, 240, 0.65);
+  border: 2px solid rgba(255, 250, 240, 0.28);
+}
+
+.tut-step-chip.is-active {
+  background: #facc15;
+  color: #11100f;
+  border-color: #070606;
+  box-shadow: 0 3px 0 #070606;
+  transform: scale(1.08);
+}
+
+.tut-step-chip.is-done {
+  background: #24d17e;
+  color: #072215;
+  border-color: #070606;
+}

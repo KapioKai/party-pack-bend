@@ -249,6 +249,53 @@ def sum_medal_points(votes: List<&2, T.VoteRec>, +slot: U32, +eid: String, +mult
       add_pts = U.pick_u32(hit, last_lash_medal_points(rk, mult), 0)
       sum_medal_points(t, slot, eid, mult, U32.add(acc, add_pts))
 
+def non_bot_entry_if(keep: Bool, e: T.Entry, rest: List<&2, T.Entry>) -> List<&2, T.Entry>:
+  match keep:
+    case True{}: Con{e, rest}
+    case False{}: rest
+
+def non_bot_entries(es: List<&2, T.Entry>) -> List<&2, T.Entry>:
+  match es:
+    case Nil{}: Nil{}
+    case Con{T.EntryRec{id, +ow, s, t1, t2, n, fl}, t}:
+      non_bot_entry_if(U.bool_not(String.eq(ow, "__BOT__")), T.EntryRec{id, ow, s, t1, t2, n, fl}, non_bot_entries(t))
+
+def is_jinx_pair(es: List<&2, T.Entry>) -> Bool:
+  match es:
+    case Con{T.EntryRec{_, _, _, t1, _, _, _}, Con{T.EntryRec{_, _, _, t2, _, _, _}, Nil{}}}:
+      U.text_eq_norm(t1, t2)
+    case _:
+      False{}
+
+def is_jinx_duel(slot_entries: List<&2, T.Entry>) -> Bool:
+  is_jinx_pair(non_bot_entries(slot_entries))
+
+def duel_winner_pair_go(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +slot: U32) -> String:
+  match es:
+    case Con{T.EntryRec{id1, ow1, _, _, _, _, _}, Con{T.EntryRec{id2, ow2, _, _, _, _, _}, Nil{}}}:
+      +v1 = U.count_votes_choice(votes, slot, id1, 0)
+      +v2 = U.count_votes_choice(votes, slot, id2, 0)
+      U.pick_str(U32.is_gt(v1, v2), ow1, U.pick_str(U32.is_gt(v2, v1), ow2, ""))
+    case _:
+      ""
+
+def duel_winner_pair(slot_entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +slot: U32) -> String:
+  duel_winner_pair_go(non_bot_entries(slot_entries), votes, slot)
+
+def max_player_score(ps: List<&2, T.Player>, +acc: U32) -> U32:
+  match ps:
+    case Nil{}: acc
+    case Con{T.PlayerRec{_, _, _, _, _, sc, _}, t}:
+      max_player_score(t, U.u32_max(acc, sc))
+
+def player_score_val(m: Maybe<&2, T.Player>) -> U32:
+  match m:
+    case None{}: 0
+    case Some{T.PlayerRec{_, _, _, _, _, sc, _}}: sc
+
+def player_score_of(ps: List<&2, T.Player>, pid: String) -> U32:
+  player_score_val(U.find_player(ps, pid))
+
 def calc_entry_points(+eid: String, +is_safety: Bool, +votes: List<&2, T.VoteRec>, +slot: U32, +total_votes: U32, +mult: U32, +is_ll: Bool) -> U32:
   +raw = U.if_lazy(U32, is_ll,
     _ => sum_medal_points(votes, slot, eid, mult, 0),
@@ -341,7 +388,8 @@ def enter_vote_from_opt(next_c: Maybe<&2, U32>, +prompts: List<&2, T.PromptRef>,
     case Some{+nc}:
       +slot = pref_idx(current_prompt(prompts, round, nc))
       +es2 = maybe_inject_bot(entries, players, slot, round, seed, lang)
-      +kv2 = U.kv_set_u32(U.kv_set_u32(kv, "round", round), "slot", slot)
+      +kv1 = U.kv_set_u32(U.kv_set_u32(kv, "round", round), "slot", slot)
+      +kv2 = U.kv_set(U.kv_set(kv1, "upset_bonus", "0"), "upset_winner_id", "")
       U.ok_step(T.GS_QuipClash{prompts, es2, votes, nc, kv2}, players, "vote", round, total_rounds, vote_ms(), vote_ms(), seed)
 
 def enter_vote_or_board(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32, +lang: T.Lang, +start_cur: U32) -> T.GameStep:
@@ -354,8 +402,19 @@ def enter_reveal(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +
   +slot_entries = U.entries_for_slot(entries, slot)
   +total_votes = U.count_votes_slot(votes, slot, 0)
   +is_ll = is_last_lash_kv(kv, round)
-  +new_players = apply_slot_scores(slot_entries, votes, slot, total_votes, round_mult(round), is_ll, players)
-  +kv2 = U.kv_set_u32(U.kv_set_u32(kv, "round", round), "slot", slot)
+  +is_jinx = Bool.and(U.bool_not(is_ll), is_jinx_duel(slot_entries))
+  +pre_max_sc = max_player_score(players, 0)
+  +scored_ps = U.if_lazy(List<&2, T.Player>, is_jinx,
+    _ => players,
+    _ => apply_slot_scores(slot_entries, votes, slot, total_votes, round_mult(round), is_ll, players))
+  +check_upset = Bool.and(U.bool_not(is_ll), U.bool_not(is_jinx))
+  +winner_id = U.if_lazy(String, check_upset, _ => duel_winner_pair(slot_entries, votes, slot), _ => "")
+  +has_winner = Bool.and(U.bool_not(String.is_empty(winner_id)), U.bool_not(String.eq(winner_id, "__BOT__")))
+  +win_pre_sc = U.if_lazy(U32, has_winner, _ => player_score_of(players, winner_id), _ => 0)
+  +is_upset = Bool.and(has_winner, Bool.and(U32.is_gt(pre_max_sc, 0), U32.is_lt(win_pre_sc, pre_max_sc)))
+  +new_players = U.if_lazy(List<&2, T.Player>, is_upset, _ => U.add_score(scored_ps, winner_id, 250), _ => scored_ps)
+  +kv1 = U.kv_set_u32(U.kv_set_u32(kv, "round", round), "slot", slot)
+  +kv2 = U.kv_set(U.kv_set(kv1, "upset_bonus", U.pick_str(is_upset, "1", "0")), "upset_winner_id", U.pick_str(is_upset, winner_id, ""))
   U.ok_step(T.GS_QuipClash{prompts, entries, votes, cursor, kv2}, new_players, "reveal", round, total_rounds, reveal_ms(), reveal_ms(), seed)
 
 def advance_from_board(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
@@ -566,7 +625,7 @@ def render_vote_opts_json(es: List<&2, T.Entry>) -> List<&2, String>:
       ])
       Con{item, render_vote_opts_json(t)}
 
-def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +slot: U32, +total_votes: U32, +mult: U32, +is_ll: Bool, +lang: T.Lang) -> List<&2, String>:
+def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +slot: U32, +total_votes: U32, +mult: U32, +is_ll: Bool, +is_jinx: Bool, +lang: T.Lang) -> List<&2, String>:
   match es:
     case Nil{}: Nil{}
     case Con{T.EntryRec{+id, owner, _, txt, txt2, _, +is_safety}, t}:
@@ -574,7 +633,7 @@ def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, 
       +gv = count_rank_votes(votes, slot, id, 3, 0)
       +sv = count_rank_votes(votes, slot, id, 2, 0)
       +bv = count_rank_votes(votes, slot, id, 1, 0)
-      +pts = calc_entry_points(id, is_safety, votes, slot, total_votes, mult, is_ll)
+      +pts = U.if_lazy(U32, is_jinx, _ => 0, _ => calc_entry_points(id, is_safety, votes, slot, total_votes, mult, is_ll))
       item = J.obj([
         J.field_str("id", id),
         J.field_str("text", txt),
@@ -587,7 +646,7 @@ def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, 
         J.field_bool("is_safety", is_safety),
         J.field_u32("points", pts)
       ])
-      Con{item, render_reveal_opts_json(t, votes, players, slot, total_votes, mult, is_ll, lang)}
+      Con{item, render_reveal_opts_json(t, votes, players, slot, total_votes, mult, is_ll, is_jinx, lang)}
 
 def any_sweep(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +slot: U32, +total_votes: U32) -> Bool:
   match es:
@@ -627,19 +686,21 @@ def render_vote_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entr
   +shuffled = unwrap_shuffled_entries(U.shuffle_entries(raw_es, U32.add(slot, 7919)))
   +can_v = U.if_lazy(Bool, is_tv, _ => False{}, _ => Bool.and(is_voter_eligible(players, p, raw_es, viewer_id), U.bool_not(U.has_voted_slot(votes, viewer_id, slot))))
   +is_ll = Bool.and(String.eq(fmode, "last_lash"), U32.is_eq(round, 3))
+  +is_jinx = Bool.and(U.bool_not(is_ll), is_jinx_duel(raw_es))
   J.obj([
     J.field_u32("round_mult", round_mult(round)),
     J.field_str("finale_mode", fmode),
     J.field_bool("is_duet", is_duet),
     J.field_bool("is_last_lash", is_ll),
     J.field_bool("is_triple", U32.is_eq(round, 3)),
+    J.field_bool("is_jinx", is_jinx),
     J.field_u32("cursor", cursor),
     J.field_str("prompt", U.prompt_text(p, lang)),
     J.field_bool("can_vote", can_v),
     J.field("options", J.arr(render_vote_opts_json(shuffled)))
   ])
 
-def render_reveal_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +round: U32, +cursor: U32, +fmode: String, +is_duet: Bool, +lang: T.Lang) -> String:
+def render_reveal_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +cursor: U32, +fmode: String, +is_duet: Bool, +lang: T.Lang) -> String:
   +p = U.list_get_u32(T.PromptRef, rprompts, cursor, T.PRef{0, "", "", "", "", "", "", "", "", ""})
   +slot = pref_idx(p)
   +raw_es = U.entries_for_slot(entries, slot)
@@ -647,17 +708,23 @@ def render_reveal_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.En
   +total_votes = U.count_votes_slot(votes, slot, 0)
   +mult = round_mult(round)
   +is_ll = Bool.and(String.eq(fmode, "last_lash"), U32.is_eq(round, 3))
-  +sw = U.if_lazy(Bool, is_ll, _ => False{}, _ => any_sweep(shuffled, votes, slot, total_votes))
+  +is_jinx = Bool.and(U.bool_not(is_ll), is_jinx_duel(raw_es))
+  +sw = U.if_lazy(Bool, Bool.or(is_ll, is_jinx), _ => False{}, _ => any_sweep(shuffled, votes, slot, total_votes))
+  +upset_b = Bool.and(U.bool_not(is_jinx), String.eq(U.kv_get(kv, "upset_bonus", "0"), "1"))
+  +upset_wid = U.pick_str(upset_b, U.kv_get(kv, "upset_winner_id", ""), "")
   J.obj([
     J.field_u32("round_mult", mult),
     J.field_str("finale_mode", fmode),
     J.field_bool("is_duet", is_duet),
     J.field_bool("is_last_lash", is_ll),
     J.field_bool("is_triple", U32.is_eq(round, 3)),
+    J.field_bool("is_jinx", is_jinx),
+    J.field_bool("upset_bonus", upset_b),
+    J.field_str("upset_winner_id", upset_wid),
     J.field_u32("cursor", cursor),
     J.field_str("prompt", U.prompt_text(p, lang)),
     J.field_bool("is_sweep", sw),
-    J.field("options", J.arr(render_reveal_opts_json(shuffled, votes, players, slot, total_votes, mult, is_ll, lang)))
+    J.field("options", J.arr(render_reveal_opts_json(shuffled, votes, players, slot, total_votes, mult, is_ll, is_jinx, lang)))
   ])
 
 def render_view_qc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
@@ -669,7 +736,7 @@ def render_view_qc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>,
     _ => U.if_lazy(String, String.eq(phase, "vote"),
       _ => render_vote_view(rprompts, entries, votes, players, round, cursor, fmode, is_duet, lang, is_tv, viewer_id),
       _ => U.if_lazy(String, String.eq(phase, "reveal"),
-        _ => render_reveal_view(rprompts, entries, votes, players, round, cursor, fmode, is_duet, lang),
+        _ => render_reveal_view(rprompts, entries, votes, kv, players, round, cursor, fmode, is_duet, lang),
         _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Final Standings", "Posiciones Finales"), U.lang_text(lang, "Round " ++ U32.show(round) ++ " Standings", "Posiciones Ronda " ++ U32.show(round))), U.lang_text(lang, "Quip Clash", "Duelo de Ingenio")))))
 
 def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, _total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String) -> String:

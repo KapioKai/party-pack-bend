@@ -4346,7 +4346,11 @@ function $json_str_list(_items_0) {
 }
 
 function $types_default_room_config() {
-  return {$: "RConfig", "custom_pack_id": "", "timer_mode": "normal", "quip_finale_mode": "thriplash", "mix_builtin": true, "maraton_goal": 42, "group_scaling": "brackets", "team_count": 2};
+  return {$: "RConfig", "custom_pack_id": "", "timer_mode": "normal", "quip_finale_mode": "thriplash", "mix_builtin": true, "maraton_goal": 42, "group_scaling": "brackets", "team_count": 2, "skip_tutorials": false};
+}
+
+function $types_default_room_meta() {
+  return {$: "RMeta", "played_mask": 0, "tutorial_active": false, "tutorial_ms": 0, "paused": false, "pause_votes": {$: "Nil"}};
 }
 
 function $types_lang_to_str(_lang_0) {
@@ -8762,11 +8766,11 @@ function $ui_scaling_suggest_large_group(_player_count_0, _mode_id_0) {
 }
 
 function $ui_scaling_clamp_column_height(_h_0) {
-  return $util_u32_min(_h_0, 100);
+  return $util_u32_min(_h_0, 140);
 }
 
 function $ui_scaling_slide_column_tier(_height_0) {
-  return $util_pick_u32((_height_0 < 20), 0, $$util_pick_u32((_height_0 < 45), 1, $$util_pick_u32((_height_0 < 70), 2, $$util_pick_u32((_height_0 < 90), 3, 4))));
+  return $util_pick_u32((_height_0 < 20), 0, $$util_pick_u32((_height_0 < 45), 1, $$util_pick_u32((_height_0 < 70), 2, $$util_pick_u32((_height_0 < 90), 3, $$util_pick_u32((_height_0 <= 100), 4, 5)))));
 }
 
 function $layout_css_vars(_is_tv_0, _vw_0, _vh_0) {
@@ -10658,6 +10662,7 @@ const TAB_6 = [0, 50, 144, 296, 513, 782, 1169, 1620, 2159, 2789, 3515, 4342, 52
   "json:quote_list": run_lib((a0) => run_loop($json_quote_list(a0)), 1),
   "json:str_list": run_lib((a0) => str_out(run_loop($json_str_list(a0))), 1),
   "types:default_room_config": run_lib(() => run_loop($types_default_room_config()), 0),
+  "types:default_room_meta": run_lib(() => run_loop($types_default_room_meta()), 0),
   "types:lang_to_str": run_lib((a0) => str_out(run_loop($types_lang_to_str(a0))), 1),
   "types:lang_from_bool": run_lib((a0) => run_loop($types_lang_from_bool(a0)), 1),
   "types:lang_from_str": run_lib((a0) => run_loop($types_lang_from_str(str_in(a0))), 1),

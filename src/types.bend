@@ -156,7 +156,17 @@ type RoomConfig is Data:
     mix_builtin: Bool,
     maraton_goal: U32,
     group_scaling: String,
-    team_count: U32
+    team_count: U32,
+    skip_tutorials: Bool
+  }
+
+type RoomMeta is Data:
+  RMeta{
+    played_mask: U32,
+    tutorial_active: Bool,
+    tutorial_ms: U32,
+    paused: Bool,
+    pause_votes: List<&2, String>
   }
 
 type CustomPack is Data:
@@ -190,7 +200,8 @@ type Room is Data:
     gstate: GameState,
     seed: U32,
     next_pid: U32,
-    config: RoomConfig
+    config: RoomConfig,
+    meta: RoomMeta
   }
 
 type ServerState is Data:
@@ -202,7 +213,10 @@ type ServerState is Data:
   }
 
 def default_room_config() -> RoomConfig:
-  RConfig{"", "normal", "thriplash", True{}, 42, "brackets", 2}
+  RConfig{"", "normal", "thriplash", True{}, 42, "brackets", 2, False{}}
+
+def default_room_meta() -> RoomMeta:
+  RMeta{0, False{}, 0, False{}, Nil{}}
 
 def lang_to_str(lang: Lang) -> String:
   match lang:

@@ -318,8 +318,9 @@ def build_resp(status: String, content_type: String, extra_headers: String, +bod
 def resp_json(status: String, body: String) -> String:
   build_resp(status, "application/json; charset=utf-8", "Cache-Control: no-store\r\n", body)
 
-def resp_static(content_type: String, body: String) -> String:
-  build_resp(status_ok(), content_type, "Cache-Control: no-cache\r\n", body)
+def resp_static(+content_type: String, body: String) -> String:
+  cc = U.pick_str(String.starts_with(content_type, "application/javascript"), "Cache-Control: no-cache\r\n", "Cache-Control: public, max-age=300\r\n")
+  build_resp(status_ok(), content_type, cc, body)
 
 def resp_asset_text(+content_type: String, body: String) -> String:
   cc = U.pick_str(String.starts_with(content_type, "application/javascript"), "Cache-Control: no-cache\r\n", "Cache-Control: public, max-age=86400\r\n")
@@ -576,3 +577,83 @@ def load_static(path: String) -> IO(Maybe<&2, T.KV>):
 
 def load_text_file_mime(fpath: String, mime: String) -> IO(Maybe<&2, T.KV>):
   load_static_entry(Some{T.KVPair{fpath, mime}})
+
+# --- In-RAM preloaded static HTTP response cache (zero disk I/O on hit) ---
+def cache_lookup_if(v: String, rest: Unit -> Maybe<&2, String>, eq: Bool) -> Maybe<&2, String>:
+  match eq:
+    case True{}: Some{v}
+    case False{}: rest(Unit{})
+
+def cache_lookup(cache: List<&2, T.KV>, +path: String) -> Maybe<&2, String>:
+  match cache:
+    case Nil{}: None{}
+    case Con{T.KVPair{k, v}, t}:
+      cache_lookup_if(v, _ => cache_lookup(t, path), String.eq(k, path))
+
+def prepend_cached_static(path: String, m: Maybe<&2, T.KV>, acc: List<&2, T.KV>) -> List<&2, T.KV>:
+  match m:
+    case None{}: acc
+    case Some{T.KVPair{mime, content}}:
+      Con{T.KVPair{path, resp_static(mime, content)}, acc}
+
+def prepend_cached_asset(path: String, m: Maybe<&2, T.KV>, acc: List<&2, T.KV>) -> List<&2, T.KV>:
+  match m:
+    case None{}: acc
+    case Some{T.KVPair{mime, content}}:
+      Con{T.KVPair{path, resp_asset_text(mime, content)}, acc}
+
+def preload_static_paths(paths: List<&2, String>, acc: List<&2, T.KV>) -> IO(List<&2, T.KV>):
+  match paths:
+    case Nil{}:
+      IO.pure(List<&2, T.KV>, acc)
+    case Con{+p, t}:
+      do IO<List<&2, T.KV>>:
+        ms : Maybe<&2, T.KV> <- load_static(p)
+        preload_static_paths(t, prepend_cached_static(p, ms, acc))
+
+def preload_js_files(files: List<&2, String>, acc: List<&2, T.KV>) -> IO(List<&2, T.KV>):
+  match files:
+    case Nil{}:
+      IO.pure(List<&2, T.KV>, acc)
+    case Con{+name, t}:
+      +fpath = "web/js/" ++ name
+      +route = "/js/" ++ name
+      do IO<List<&2, T.KV>>:
+        ms : Maybe<&2, T.KV> <- load_text_file_mime(fpath, "application/javascript; charset=utf-8")
+        preload_js_files(t, prepend_cached_asset(route, ms, acc))
+
+def core_static_routes() -> List<&2, String>:
+  [
+    "/",
+    "/phone",
+    "/tv",
+    "/style.css",
+    "/game-themes.css",
+    "/antislop-motion.css",
+    "/fonts.css",
+    "/app.js",
+    "/ui_bend.mjs",
+    "/stage3d.js"
+  ]
+
+def core_js_files() -> List<&2, String>:
+  [
+    "audio_engine.js",
+    "canvas_studio.js",
+    "clue_wheel.js",
+    "custom_studio.js",
+    "dom.js",
+    "i18n.js",
+    "icons.js",
+    "qr.js",
+    "renderers_classic.js",
+    "renderers_original.js",
+    "roman_column.js",
+    "svg_art.js",
+    "transitions.js"
+  ]
+
+def preload_static_cache() -> IO(List<&2, T.KV>):
+  do IO<List<&2, T.KV>>:
+    c1 : List<&2, T.KV> <- preload_static_paths(core_static_routes(), Nil{})
+    preload_js_files(core_js_files(), c1)
