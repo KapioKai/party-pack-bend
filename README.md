@@ -26,6 +26,13 @@ When exposing your host through an HTTPS tunnel (for example `https://pablo-part
   ./run.sh --public-url https://pablo-party.nimblr.me
   ```
   Passing `--public-url` (or `--tunnel`, or setting `PARTY_PUBLIC_URL`) opens/prints the local TV URL with `?public=...` so the QR code on your TV points phones directly to the HTTPS tunnel.
+- **Start your own tunnel on a separate Ubuntu PC (zero-login Cloudflare Quick Tunnel):**
+  ```bash
+  cloudflared tunnel --url http://127.0.0.1:8080
+  # then pass the printed URL into:
+  ./run.sh --open --public-url https://<printed-subdomain>.trycloudflare.com
+  ```
+  If you already own a named Cloudflare tunnel configured in `~/.cloudflared/config.yaml`, run `cloudflared tunnel run <tunnel-name>` instead (never commit tunnel credentials to the repo).
 
 ---
 
