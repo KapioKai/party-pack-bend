@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="sg1" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#7b2cbf"/>
+      <stop offset="100%" stop-color="#140b2e"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sg1)"/>
+  <polygon points="640,360 1540,360 1518,556" fill="#ff9f1c" opacity="0.16"/>
+  <polygon points="640,360 1419,810 1302,969" fill="#2ec4b6" opacity="0.16"/>
+  <polygon points="640,360 1089,1139 909,1218" fill="#ff9f1c" opacity="0.16"/>
+  <polygon points="640,360 640,1259 444,1238" fill="#2ec4b6" opacity="0.16"/>
+  <polygon points="640,360 190,1139 31,1022" fill="#ff9f1c" opacity="0.16"/>
+  <polygon points="640,360 -139,809 -218,629" fill="#2ec4b6" opacity="0.16"/>
+  <polygon points="640,360 -259,360 -238,164" fill="#ff9f1c" opacity="0.16"/>
+  <polygon points="640,360 -139,-90 -22,-249" fill="#2ec4b6" opacity="0.16"/>
+  <polygon points="640,360 191,-419 371,-498" fill="#ff9f1c" opacity="0.16"/>
+  <polygon points="640,360 640,-539 836,-518" fill="#2ec4b6" opacity="0.16"/>
+  <polygon points="640,360 1090,-419 1249,-302" fill="#ff9f1c" opacity="0.16"/>
+  <polygon points="640,360 1419,-89 1498,91" fill="#2ec4b6" opacity="0.16"/>
+  <ellipse cx="640" cy="360" rx="420" ry="210" fill="#140b2e" opacity="0.72" stroke="#ff9f1c" stroke-width="14"/>
+  <circle cx="110" cy="90" r="10" fill="#ff9f1c" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="247" cy="179" r="16" fill="#2ec4b6" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="795" cy="535" r="22" fill="#2ec4b6" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="932" cy="624" r="10" fill="#7b2cbf" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="1069" cy="73" r="16" fill="#ffffff" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="1206" cy="162" r="22" fill="#ff9f1c" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="143" cy="251" r="10" fill="#2ec4b6" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="280" cy="340" r="16" fill="#7b2cbf" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="691" cy="607" r="16" fill="#2ec4b6" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="828" cy="56" r="22" fill="#7b2cbf" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="965" cy="145" r="10" fill="#ffffff" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="1102" cy="234" r="16" fill="#ff9f1c" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="1239" cy="323" r="22" fill="#2ec4b6" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="176" cy="412" r="10" fill="#7b2cbf" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="313" cy="501" r="16" fill="#ffffff" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="450" cy="590" r="22" fill="#ff9f1c" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="587" cy="679" r="10" fill="#2ec4b6" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="724" cy="128" r="16" fill="#7b2cbf" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="998" cy="306" r="10" fill="#ff9f1c" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="1135" cy="395" r="16" fill="#2ec4b6" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="72" cy="484" r="22" fill="#7b2cbf" stroke="#140b2e" stroke-width="4"/>
+  <circle cx="209" cy="573" r="10" fill="#ffffff" stroke="#140b2e" stroke-width="4"/>
+  <rect x="20" y="20" width="1240" height="680" rx="34" fill="none" stroke="#2ec4b6" stroke-width="14"/>
+</svg>
