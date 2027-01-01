@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "counts": {
     "total_visuals": 142,
     "nano_banana_jpg": 93,
@@ -9,6 +9,7 @@
     "voices_es": 66,
     "voices_en": 66,
     "sfx": 10,
+    "music": 5,
     "slides": 66,
     "flea_items": 6,
     "avatars": 24,
@@ -1163,5 +1164,12 @@
     "times_up_buzzer": "sfx/times_up_buzzer.mp3",
     "victory_fanfare": "sfx/victory_fanfare.mp3",
     "vote_ding": "sfx/vote_ding.mp3"
+  },
+  "music": {
+    "comedy_showdown": "music/comedy_showdown.mp3",
+    "lobby_lounge": "music/lobby_lounge.mp3",
+    "thinking_groove": "music/thinking_groove.mp3",
+    "victory_party": "music/victory_party.mp3",
+    "voting_tension": "music/voting_tension.mp3"
   }
 }

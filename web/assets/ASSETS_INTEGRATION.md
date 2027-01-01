@@ -15,7 +15,8 @@ All visual, voice, and SFX assets live in `web/assets/` and are indexed in `web/
 - `images/splashes/*.svg` (5, pop-art SVG): 16:9 TV reveal splashes (`splash_01_unanimous`, `splash_02_tie_breaker`, `splash_03_plot_twist`, `splash_04_final_round`, `splash_05_champion`).
 - `audio/es/*.mp3` (66) & `audio/en/*.mp3` (66): bilingual neural host + co-host voice lines (`es-MX` and `en-US`).
 - `sfx/*.mp3` (10): `player_join`, `button_pop`, `timer_tick`, `timer_urgent`, `times_up_buzzer`, `reveal_sting`, `vote_ding`, `round_start`, `victory_fanfare`, `sad_trombone`.
-- `audio_helper.js`: drop-in `window.PartyAssets` browser module.
+- `music/*.mp3` (5 seamless stereo loops, -18 LUFS): `lobby_lounge`, `thinking_groove`, `voting_tension`, `comedy_showdown`, `victory_party`.
+- `audio_helper.js`: drop-in `window.PartyAssets` browser module (with automatic music ducking while `playVoice` speaks).
 
 ## Important Bend 2 Server Note (`src/http.bend` / `src/main.bend`)
 

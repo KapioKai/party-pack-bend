@@ -1,10 +1,13 @@
-// Drop-in browser helper for Party Pack 200-image pack, bilingual voices, and SFX.
+// Drop-in browser helper for Party Pack images, bilingual voices, SFX, and ducking loop music.
 // Serve /assets/* from web/assets/ and call: await PartyAssets.init('/assets')
 window.PartyAssets = (() => {
   let manifest = null;
   let currentVoice = null;
-  const sfxPool = new Map();
+  let currentMusic = null;
+  let currentMusicKey = null;
+  let musicVolume = 0.28;
   let muted = false;
+  let musicMuted = false;
 
   async function init(basePath = "/assets") {
     const res = await fetch(`${basePath}/assets_manifest.json`);
@@ -17,11 +20,55 @@ window.PartyAssets = (() => {
     return manifest && rel ? `${manifest._base}/${rel}` : "";
   }
 
+  function applyMusicVol(ducked = false) {
+    if (!currentMusic) return;
+    if (muted || musicMuted) {
+      currentMusic.volume = 0;
+    } else {
+      currentMusic.volume = ducked ? musicVolume * 0.25 : musicVolume;
+    }
+  }
+
   function setMuted(flag) {
     muted = Boolean(flag);
     if (muted && currentVoice) {
       currentVoice.pause();
       currentVoice = null;
+    }
+    applyMusicVol(false);
+  }
+
+  function setMusicMuted(flag) {
+    musicMuted = Boolean(flag);
+    applyMusicVol(Boolean(currentVoice && !currentVoice.paused));
+  }
+
+  function playMusic(key = "lobby_lounge", volume = 0.28) {
+    if (!manifest) return null;
+    musicVolume = volume;
+    const rel = manifest.music && manifest.music[key];
+    if (!rel) return null;
+    if (currentMusic && currentMusicKey === key) {
+      applyMusicVol(Boolean(currentVoice && !currentVoice.paused));
+      if (currentMusic.paused) currentMusic.play().catch(() => {});
+      return currentMusic;
+    }
+    stopMusic();
+    const audio = new Audio(url(rel));
+    audio.loop = true;
+    currentMusic = audio;
+    currentMusicKey = key;
+    applyMusicVol(Boolean(currentVoice && !currentVoice.paused));
+    audio.play().catch(() => {});
+    return audio;
+  }
+
+  function stopMusic() {
+    if (currentMusic) {
+      currentMusic.pause();
+      currentMusic.currentTime = 0;
+      currentMusic = null;
+      currentMusicKey = null;
     }
   }
 
@@ -36,7 +83,16 @@ window.PartyAssets = (() => {
     }
     const audio = new Audio(url(rel));
     currentVoice = audio;
-    audio.play().catch(() => {});
+    applyMusicVol(true);
+    const restore = () => {
+      if (currentVoice === audio) {
+        currentVoice = null;
+        applyMusicVol(false);
+      }
+    };
+    audio.addEventListener("ended", restore, { once: true });
+    audio.addEventListener("error", restore, { once: true });
+    audio.play().catch(restore);
     return audio;
   }
 
@@ -45,29 +101,20 @@ window.PartyAssets = (() => {
     const rel = manifest.sfx && manifest.sfx[key];
     if (!rel) return null;
     const audio = new Audio(url(rel));
-    sfxPool.set(key, audio);
     audio.play().catch(() => {});
     return audio;
   }
 
-  function lobbyBanner() {
-    return manifest ? url(manifest.lobby_banner) : "";
-  }
-
+  function lobbyBanner() { return manifest ? url(manifest.lobby_banner) : ""; }
   function gameCard(gameId) {
     const g = manifest && manifest.games.find((x) => x.id === gameId);
     return g ? url(g.card_image) : "";
   }
-
   function stageBg(gameId) {
     const g = manifest && manifest.games.find((x) => x.id === gameId);
     return g ? url(g.stage_image) : lobbyBanner();
   }
-
-  function mapImages(list) {
-    return (list || []).map((x) => ({ ...x, url: url(x.image) }));
-  }
-
+  function mapImages(list) { return (list || []).map((x) => ({ ...x, url: url(x.image) })); }
   function slideCards() { return manifest ? mapImages(manifest.slide_cards) : []; }
   function fleaItems() { return manifest ? mapImages(manifest.flea_items) : []; }
   function avatars() { return manifest ? mapImages(manifest.avatars) : []; }
@@ -81,6 +128,9 @@ window.PartyAssets = (() => {
   return {
     init,
     setMuted,
+    setMusicMuted,
+    playMusic,
+    stopMusic,
     playVoice,
     playSfx,
     lobbyBanner,
