@@ -424,6 +424,7 @@ def render_reveal_items(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, 
       item = J.obj([
         J.field_str("id", id),
         J.field_str("name", name),
+        J.field_str("desc", U.prompt_text(p, lang)),
         J.field_str("owner_name", U.player_name(players, owner)),
         J.field_str("emoji", U.prompt_sub(p, lang)),
         J.field_u32("base_price", base_price),

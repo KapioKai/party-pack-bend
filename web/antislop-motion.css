@@ -118,9 +118,82 @@
   74% { transform: translateX(-4px); }
 }
 
-@keyframes as-tally-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.42; }
+@keyframes as-stage-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes as-podium-rise {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes as-score-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(4px);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.08) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes as-chip-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes as-timer-urgent {
+  0% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes as-svg-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 /* Opt-in Anti-Slop Motion Utility Classes (default UI stays static!) */
@@ -140,53 +213,120 @@
   transform: translateY(3px);
 }
 
-.as-stamp {
-  animation: as-stamp-in var(--dur-reveal) var(--ease-snap) both;
+.as-press:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  transform: translateY(-1px);
 }
 
-.as-card-rise {
-  animation: as-card-rise 180ms var(--ease-out) both;
+.as-podium-rise {
+  transform-origin: bottom center;
 }
 
-.as-card-rise:nth-child(2) { animation-delay: 25ms; }
-.as-card-rise:nth-child(3) { animation-delay: 50ms; }
-.as-card-rise:nth-child(4) { animation-delay: 75ms; }
-.as-card-rise:nth-child(5) { animation-delay: 100ms; }
-.as-card-rise:nth-child(6) { animation-delay: 125ms; }
-
-.as-shake {
-  animation: as-shake-x 260ms var(--ease-out) both;
+.as-svg-burst {
+  transform-origin: center center;
 }
 
-/* Live studio tally badge (ON AIR / EN VIVO) */
+@media (prefers-reduced-motion: no-preference) {
+  .as-stamp {
+    animation: as-stamp-in var(--dur-reveal) var(--ease-snap) both;
+  }
+
+  .as-card-rise {
+    animation: as-card-rise 180ms var(--ease-out) both;
+  }
+
+  .as-card-rise:nth-child(2) { animation-delay: 25ms; }
+  .as-card-rise:nth-child(3) { animation-delay: 50ms; }
+  .as-card-rise:nth-child(4) { animation-delay: 75ms; }
+  .as-card-rise:nth-child(5) { animation-delay: 100ms; }
+  .as-card-rise:nth-child(6) { animation-delay: 125ms; }
+
+  .as-shake {
+    animation: as-shake-x 240ms var(--ease-out) both;
+  }
+
+  .as-stage-enter {
+    animation: as-stage-enter 200ms var(--ease-out) both;
+  }
+
+  .as-podium-rise {
+    animation: as-podium-rise 220ms var(--ease-snap) both;
+  }
+
+  .as-podium-rise:nth-child(1) { animation-delay: 0ms; }
+  .as-podium-rise:nth-child(2) { animation-delay: 60ms; }
+  .as-podium-rise:nth-child(3) { animation-delay: 120ms; }
+
+  .as-podium-rise.as-podium-1,
+  .podium-1 .as-podium-rise { animation-delay: 0ms; }
+  .as-podium-rise.as-podium-2,
+  .podium-2 .as-podium-rise { animation-delay: 60ms; }
+  .as-podium-rise.as-podium-3,
+  .podium-3 .as-podium-rise { animation-delay: 120ms; }
+
+  .as-score-pop {
+    animation: as-score-pop 220ms var(--ease-out) both;
+  }
+
+  .as-chip-in {
+    animation: as-chip-in 160ms var(--ease-snap) both;
+  }
+
+  .as-timer-urgent {
+    animation: as-timer-urgent 220ms var(--ease-snap) both;
+  }
+
+  .as-svg-burst {
+    animation: as-svg-burst 240ms var(--ease-snap) both;
+  }
+}
+
+/* Broadcast Station Stamp (ON AIR / EN VIVO) — static, crisp print plate */
 .on-air-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.28rem 0.62rem;
+  gap: 0.44rem;
+  padding: 0.3rem 0.6rem;
   border: 2px solid var(--border-ink);
-  border-radius: var(--radius-sm);
+  border-radius: 2px;
   background: var(--accent-vermilion);
   color: #ffffff;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 0.09em;
+  font-stretch: condensed;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   box-shadow: 2px 2px 0 var(--border-ink);
   white-space: nowrap;
 }
 
 .as-live-dot {
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  border-radius: 999px;
-  background: #ffffff;
-  animation: as-tally-blink 1.6s ease-in-out infinite;
+  display: inline-block;
+  flex: 0 0 auto;
+  inline-size: 0.48rem;
+  block-size: 0.48rem;
+  border-radius: 1px;
+  background: #fff;
 }
 
 /* Mandatory WCAG 2.3.3 Reduced Motion Floor */
 @media (prefers-reduced-motion: reduce) {
+  .as-svg-burst {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .as-press:hover:not(:disabled),
+  .as-press:active:not(:disabled),
+  .as-press:focus-visible {
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {

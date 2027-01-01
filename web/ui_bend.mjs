@@ -6725,7 +6725,9 @@ function $host_speech(_state_json_0) {
   const _is_es_0 = $$String_starts_with($$String_to_lower(_lang_0), "es");
   const _v_0 = $$json_get_obj(_root_0, "view");
   const _winner_0 = $$json_get_str(_v_0, "winner_name", "");
-  const _line_0 = $$first_nonempty($$json_get_str(_v_0, "prompt", ""), $$first_nonempty($$json_get_str(_v_0, "title", ""), $$json_get_str(_v_0, "secret_word", "")));
+  const _is_rev_0 = $$String_eq(_phase_0, "reveal");
+  const _secret_fb_0 = $$util_pick_str(_is_rev_0, $$json_get_str(_v_0, "secret_word", ""), "");
+  const _line_0 = $$first_nonempty($$json_get_str(_v_0, "prompt", ""), $$first_nonempty($$json_get_str(_v_0, "title", ""), _secret_fb_0));
   return $speech_for_phase(_phase_0, _is_es_0, _winner_0, _line_0);
 }
 

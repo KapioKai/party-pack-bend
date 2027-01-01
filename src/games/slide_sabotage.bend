@@ -298,7 +298,7 @@ def handle_next_slide(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entr
 
 def bump_kv_counter(prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +key: String) -> T.GameStep:
   +cur = U.kv_get_u32(kv, key, 0)
-  +kv2 = U.kv_set_u32(kv, key, U.u32_min(U32.add(cur, 1), 999))
+  +kv2 = U.kv_set_u32(kv, key, U.u32_min(U32.add(cur, 1), 30))
   U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, kv2}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed)
 
 def handle_react(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +payload: J.JVal) -> T.GameStep:

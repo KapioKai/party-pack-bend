@@ -121,6 +121,12 @@ def prev_player_of(+players: List<&2, T.Player>, +pid: String) -> T.Player:
   pidx = safe_mod(U32.sub(U32.add(idx, n), 1), n)
   U.list_get_u32(T.Player, players, pidx, U.empty_player())
 
+def has_player_id(players: List<&2, T.Player>, +pid: String) -> Bool:
+  match players:
+    case Nil{}: False{}
+    case Con{T.PlayerRec{id, _, _, _, _, _, _}, t}:
+      U.bool_or_lazy(String.eq(id, pid), _ => has_player_id(t, pid))
+
 def player_id_of(p: T.Player) -> String:
   match p:
     case T.PlayerRec{id, _, _, _, _, _, _}: id
@@ -540,7 +546,7 @@ def handle_complete_check(
         _ => U.err_step("WRONG_CODE", "Code doesn't match — check carefully!", "¡El código no coincide — revísalo bien!", T.GS_ChoresFromHell{prompts, entries, votes, 0, kv}, players, "day", round, total_rounds, timer_ms, timer_total_ms, seed)
       )
 
-def handle_do_selfish(
+def handle_do_selfish_apply(
   prompts: List<&2, T.PromptRef>,
   entries: List<&2, T.Entry>,
   votes: List<&2, T.VoteRec>,
@@ -552,7 +558,9 @@ def handle_do_selfish(
   timer_total_ms: U32,
   seed: U32,
   +lang: T.Lang,
-  +pid: String
+  +pid: String,
+  my_sc_key: String,
+  my_sc: U32
 ) -> T.GameStep:
   +scount = U32.add(U.kv_get_u32(kv, "scount", 0), 1)
   +drained = U32.is_ge(scount, 2)
@@ -568,7 +576,8 @@ def handle_do_selfish(
   slot = player_idx_go(players, pid, 0)
   new_se = build_self_entry(c_self, ns, round, sq, pid, slot)
   next_entries = replace_player_entry(entries, pid, True{}, new_se)
-  k1 = U.kv_set_u32(kv, "scount", scount)
+  k0 = U.kv_set_u32(kv, my_sc_key, U32.add(my_sc, 1))
+  k1 = U.kv_set_u32(k0, "scount", scount)
   k2 = U.kv_set_u32(k1, "fscore", new_fscore)
   k3 = U.kv_set_u32(k2, "sp_" ++ pid, sp_val)
   k4 = U.kv_set_u32(k3, "next_self", U32.add(ns, 1))
@@ -576,6 +585,30 @@ def handle_do_selfish(
   k6 = push_feed(k5, U.lang_text(lang, msg_en, msg_es))
   ps2 = U.add_score(players, pid, selfish_pts())
   U.ok_step(T.GS_ChoresFromHell{prompts, next_entries, votes, 0, k6}, ps2, "day", round, total_rounds, timer_ms, timer_total_ms, U.lcg_next(seed))
+
+def handle_do_selfish(
+  +prompts: List<&2, T.PromptRef>,
+  +entries: List<&2, T.Entry>,
+  +votes: List<&2, T.VoteRec>,
+  +kv: List<&2, T.KV>,
+  +players: List<&2, T.Player>,
+  +round: U32,
+  +total_rounds: U32,
+  +timer_ms: U32,
+  +timer_total_ms: U32,
+  +seed: U32,
+  +lang: T.Lang,
+  +pid: String
+) -> T.GameStep:
+  +my_sc_key = "sc_" ++ U32.show(round) ++ "_" ++ pid
+  +my_sc = U.kv_get_u32(kv, my_sc_key, 0)
+  +st = {T.GS_ChoresFromHell{prompts, entries, votes, 0, kv} : T.GameState}
+  U.if_lazy(
+    T.GameStep,
+    U32.is_ge(my_sc, 2),
+    _ => U.err_step("SELFISH_LIMIT", "You already grabbed enough bonuses today!", "Ya agarraste suficientes bonos hoy.", st, players, "day", round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => handle_do_selfish_apply(prompts, entries, votes, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, my_sc_key, my_sc)
+  )
 
 def on_action_go(
   +prompts: List<&2, T.PromptRef>,
@@ -674,9 +707,9 @@ def render_coop_task_json(me: Maybe<&2, T.Entry>, prompts: List<&2, T.PromptRef>
     case Some{T.EntryRec{id, _, _, +kind, +payload_s, +cidx, _}}:
       +pr = unwrap_coop_ref(U.find_prompt_idx(prompts, cidx), cidx)
       +is_seq = String.eq(kind, "tap_seq")
-      is_ho = String.eq(kind, "partner_handoff")
+      +is_ho = String.eq(kind, "partner_handoff")
       seq_json = U.pick_str(is_seq, seq_csv_to_json(payload_s), "[]")
-      code_val = U.pick_str(is_seq, "", payload_s)
+      code_val = U.pick_str(Bool.or(is_seq, is_ho), "", payload_s)
       target_nm = U.pick_str(is_ho, player_name_of_rec(partner_of(players, pid)), "")
       J.obj([
         J.field_str("id", id),
@@ -744,6 +777,12 @@ def render_day_phone(
   +prev_p = prev_player_of(ps, vid)
   prev_id = player_id_of(prev_p)
   prev_nm = player_name_of_rec(prev_p)
+  clue_json = U.if_lazy(
+    String,
+    has_player_id(ps, vid),
+    _ => render_partner_clue_json(find_player_entry(es, prev_id, False{}), prev_nm),
+    _ => J.null_s()
+  )
   J.obj([
     J.field_u32("day_num", round),
     J.field_u32("family_score", fscore),
@@ -752,7 +791,7 @@ def render_day_phone(
     J.field_bool("selfish_alert", U32.is_ge(scount, 2)),
     J.field("my_task", render_coop_task_json(find_player_entry(es, vid, False{}), prs, ps, vid, lang)),
     J.field("selfish_task", render_selfish_task_json(find_player_entry(es, vid, True{}), prs, lang)),
-    J.field("partner_clue", render_partner_clue_json(find_player_entry(es, prev_id, False{}), prev_nm)),
+    J.field("partner_clue", clue_json),
     J.field("recent_feed", J.str_list(get_feed_list(k)))
   ])
 

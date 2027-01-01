@@ -1,6 +1,31 @@
 # Party Pack Bend
 
-A self-hosted, bilingual (**English** / **Español `es-MX`**) living-room party game pack powered by [Bend 2](https://bend-lang.com/) on **both** the native HTTP game server and the shared browser UI/3D stage logic, paired with an offline Three.js 3D TV stage and an optional Tauri v2 mobile controller app. Put `/tv` on a big screen and have 2–8 players join from their phones over your home Wi-Fi—no accounts, no internet, and no frontend bundler required.
+A self-hosted, bilingual (**English** / **Español `es-MX`**) living-room party game pack powered by [Bend 2](https://bend-lang.com/) on **both** the native HTTP game server and the shared browser UI/3D stage logic, paired with an offline Three.js 3D TV stage, bundled artwork/audio assets, and an optional Tauri v2 mobile controller app. Put `/tv` on a big screen and have 2–8 players join from their phones over your home Wi-Fi or HTTPS tunnel—no accounts and no frontend bundler required.
+
+---
+
+## Ubuntu Quick Install (From GitHub)
+
+### 1. Source install (recommended)
+```bash
+git clone https://github.com/KapioKai/party-pack-bend.git && cd party-pack-bend && ./install-ubuntu.sh && ./run.sh --open
+```
+`install-ubuntu.sh` (wrapper for `install-linux.sh`) automatically installs any missing Debian/Ubuntu packages (`clang`, `curl`, `ca-certificates`, `tar`, `gzip`), downloads and SHA-256 verifies Bend 2.0.40 into `~/.bend/bin/bend`, symlinks `~/.local/bin/bend`, compiles `web/ui_bend.mjs` and `party-server` (including when `src/**/*.bend` changes), runs `bend PROOF.bend`, installs the `~/.local/bin/party-pack-bend` CLI launcher, and writes a desktop entry at `~/.local/share/applications/party-pack-bend.desktop`.
+
+### 2. Prebuilt Linux x64 self-extracting installer
+```bash
+curl -fsSL https://raw.githubusercontent.com/KapioKai/party-pack-bend/main/releases/party-pack-bend-linux-x64-installer.sh -o party-pack-bend-installer.sh && bash party-pack-bend-installer.sh --run
+```
+
+### 3. Tunnel / Remote Play
+When exposing your host through an HTTPS tunnel (for example `https://pablo-party.nimblr.me`):
+- **TV stage:** `https://pablo-party.nimblr.me/tv`
+- **Phones:** `https://pablo-party.nimblr.me/`
+- **Local TV with tunnel QR code:**
+  ```bash
+  ./run.sh --public-url https://pablo-party.nimblr.me
+  ```
+  Passing `--public-url` (or `--tunnel`, or setting `PARTY_PUBLIC_URL`) opens/prints the local TV URL with `?public=...` so the QR code on your TV points phones directly to the HTTPS tunnel.
 
 ---
 
@@ -8,18 +33,19 @@ A self-hosted, bilingual (**English** / **Español `es-MX`**) living-room party 
 
 ### 1. Run directly from source (Linux)
 ```bash
-./run.sh          # defaults to port 8080
-./run.sh 9000     # custom port
+./run.sh                                          # defaults to LAN port 8080
+./run.sh 9000                                     # custom port (backward-compatible)
+./run.sh --port 9000 --open                       # custom port + open TV browser
+./run.sh --public-url https://pablo-party.nimblr.me --open
 ```
-`run.sh` automatically compiles `web/ui_bend.mjs` and `party-server` with Bend if missing or stale, prints the LAN URLs for the TV and phones, and starts the server.
+`run.sh` automatically compiles `web/ui_bend.mjs` and `party-server` with Bend if missing or stale, prints the LAN (and optional tunnel) URLs for the TV and phones, optionally launches `xdg-open` on the TV URL once the server responds, and starts the server.
 
 ### 2. First-time Linux setup
-If Bend 2.0.40 is not installed yet:
+If Bend 2.0.40 or build tools are not installed yet:
 ```bash
-./install-linux.sh
-./run.sh
+./install-ubuntu.sh   # or ./install-linux.sh
+./run.sh --open
 ```
-`install-linux.sh` verifies `clang`, downloads Bend 2.0.40 for Linux `x86_64` or `arm64` with SHA-256 verification, compiles `web/ui_bend.mjs` and `party-server`, checks `web/`, and runs `bend PROOF.bend`.
 
 ### 3. Build & use the self-extracting Linux installer
 ```bash
@@ -29,7 +55,7 @@ Produces:
 - `dist/party-pack-bend-linux-x64.tar.gz`
 - `dist/party-pack-bend-linux-x64-installer.sh`
 
-Includes `party-server`, `src/`, `web/` (incl. `ui_bend.mjs`, `stage3d.js`, `vendor/`), `tests/`, `LAWS.bend`, `PROOF.bend`, `mobile-tauri/` (without `node_modules`/`target`), `run.sh`, `install-linux.sh`, and `README.md`.
+Includes `party-server`, `src/`, `web/` (incl. `ui_bend.mjs`, `stage3d.js`, `assets/`, `vendor/`, `antislop-motion.css`), `tests/`, `LAWS.bend`, `PROOF.bend`, `mobile-tauri/` (without `node_modules`/`target`), `run.sh`, `install-linux.sh`, `install-ubuntu.sh`, and `README.md`.
 
 On another Linux x64 machine:
 ```bash
@@ -41,7 +67,7 @@ bash party-pack-bend-linux-x64-installer.sh --run    # extracts and starts ./run
 
 ## How to Play (TV + Phones)
 
-1. Start the server with `./run.sh`.
+1. Start the server with `./run.sh` (or `./run.sh --open` to launch the TV browser automatically, or `party-pack-bend` after running `./install-ubuntu.sh`).
 2. Open the printed **TV stage URL** (`http://<LAN_IP>:8080/tv`) on a TV, projector, or laptop.
 3. Click **Create Room** on the TV to get a 4-letter room code and scannable inline QR code.
 4. Players scan the QR code or open `http://<LAN_IP>:8080/` on their phones, enter the room code and a name (up to 8 players).
@@ -96,15 +122,17 @@ Everything runs from one Bend 2 codebase:
   - `src/types.bend` — Pure `Data` types for rooms, players, prompts, and the 5-function game contract.
   - `src/json.bend` — Wrapper around `ezjson` plus UTF-8-safe JSON escaping and serializers.
   - `src/util.bend` — Shared pure helpers for LCG PRNG/shuffling, accent-folding text normalization, exact UTF-8 byte length, scoring, and scoreboards.
-  - `src/http.bend` — HTTP/1.1 reader (handles split header/body packets), case-insensitive `Content-Length`, UTF-8-aware URL query decoding, CORS response builders, and strictly whitelisted chunked static/file IO (up to 4 MB, incl. `/ui_bend.mjs`, `/stage3d.js`, `/vendor/three.module.min.js`).
+  - `src/asset_path.bend` — Safe path validation, traversal blocking, and MIME-type mapping for static assets under `web/assets/`.
+  - `src/http.bend` — HTTP/1.1 reader (handles split header/body packets), case-insensitive `Content-Length`, UTF-8-aware URL query decoding, CORS response builders, and strictly whitelisted chunked static/file IO (incl. `/ui_bend.mjs`, `/stage3d.js`, `/antislop-motion.css`, `/vendor/three.module.min.js`, and `/assets/*`).
   - `src/prompts.bend` — Loads bilingual prompt JSON banks from `web/prompts/<slug>.json`.
   - `src/engine.bend` — Pure room manager, API router, VIP/token auth, reconnection, 10-game dispatch, and version-gated polling ticks.
   - `src/main.bend` — `TCP.listen` server and 100 ms `TCP.try_accept` loop that ticks active rooms synchronously with zero data races.
   - `src/games/*.bend` — 10 pure, self-contained game state machines.
 - **Shared Bend UI (`web/ui_bend.mjs`)**
   - `src/ui_layout.bend`, `src/ui_scene3d.bend`, `src/ui_client.bend` — Compiled to ES module for viewport CSS geometry, 3D stage state, anti-reset screen keys, SFX/speech cues, HTML escaping, and drawing size checks.
-- **Offline Web & 3D Clients (`web/`)**
-  - `tv.html`, `phone.html`, `app.js`, `style.css`, `stage3d.js`, `vendor/three.module.min.js`, and `prompts/*.json`.
+- **Offline Web, Assets & 3D Clients (`web/`)**
+  - `tv.html`, `phone.html`, `app.js`, `style.css`, `antislop-motion.css`, `stage3d.js`, `vendor/three.module.min.js`, and `prompts/*.json`.
+  - `web/assets/` — Bundled manifest (`assets_manifest.json`), `audio_helper.js`, game artwork & backdrops, 66 Slide Sabotage cards, 24 SVG avatars, SFX, looping music tracks, and bilingual (`en`/`es`) host voice MP3s.
 - **Native Mobile Controller (`mobile-tauri/`)**
   - Optional Tauri v2 wrapper packaging the phone client for Android, iOS, or desktop.
 

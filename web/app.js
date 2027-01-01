@@ -16,6 +16,7 @@ import BendUI from './ui_bend.mjs';
     window.location.protocol === 'file:' ||
     window.location.hostname === 'tauri.localhost'
   );
+  const DEFAULT_TUNNEL_URL = 'https://pablo-party.nimblr.me';
   const POLL_MS = 400;
   const MAX_DRAWING_BYTES = 7750; // Strictly under 7800 B / 8 KB server cap
   const DRAW_LOGICAL_SIZE = 320;
@@ -55,9 +56,9 @@ import BendUI from './ui_bend.mjs';
       invalidName: 'Enter a nickname (1–16 characters).',
       roomExpired: 'That room expired. Enter a new code from the TV.',
       connectionLost: 'Connection hiccup — retrying…',
-      serverSettings: 'LAN Server URL',
+      serverSettings: 'Game Server URL',
       serverUrlLabel: 'Game server address',
-      serverUrlPlaceholder: 'http://192.168.1.100:8080',
+      serverUrlPlaceholder: 'https://pablo-party.nimblr.me',
       serverSave: 'Save Server',
       serverSaved: 'Server saved!',
       leaveRoom: 'Leave room',
@@ -227,8 +228,9 @@ import BendUI from './ui_bend.mjs';
       cfCodeInput: 'Enter code',
       cfComplete: 'Complete Chore',
       cfSeqHint: 'Tap in order ({done}/{total})',
-      cfPartnerClue: 'Clue from {name}:',
-      cfRelayHint: 'Tell {name} this code:',
+      cfPartnerClue: 'Tell {name} this code:',
+      cfRelayHint: 'Ask {name} for your code!',
+      finaleBadge: 'FINALE',
       cfWrongStep: 'Oops — wrong order! Start from the first step.',
       cfSurvived: 'The house SURVIVED!',
       cfFailed: 'Total household meltdown!',
@@ -263,9 +265,9 @@ import BendUI from './ui_bend.mjs';
       invalidName: 'Escribe un apodo (1–16 caracteres).',
       roomExpired: 'Esa sala expiró. Usa el nuevo código de la TV.',
       connectionLost: 'Sin conexión — reintentando…',
-      serverSettings: 'Servidor LAN',
+      serverSettings: 'Servidor del Juego',
       serverUrlLabel: 'Dirección del servidor',
-      serverUrlPlaceholder: 'http://192.168.1.100:8080',
+      serverUrlPlaceholder: 'https://pablo-party.nimblr.me',
       serverSave: 'Guardar Servidor',
       serverSaved: '¡Servidor guardado!',
       leaveRoom: 'Salir de la sala',
@@ -435,8 +437,9 @@ import BendUI from './ui_bend.mjs';
       cfCodeInput: 'Escribe el código',
       cfComplete: 'Terminar Tarea',
       cfSeqHint: 'Toca en orden ({done}/{total})',
-      cfPartnerClue: 'Pista de {name}:',
-      cfRelayHint: 'Dile a {name} este código:',
+      cfPartnerClue: 'Dile a {name} este código:',
+      cfRelayHint: '¡Pídele tu código a {name}!',
+      finaleBadge: 'FINAL',
       cfWrongStep: '¡Ups — orden incorrecto! Empieza de nuevo.',
       cfSurvived: '¡La casa SOBREVIVIÓ!',
       cfFailed: '¡Caos total en la casa!',
@@ -971,6 +974,23 @@ import BendUI from './ui_bend.mjs';
     const stride = n >= 4 && (n % 13 !== 0) ? 13 : 1;
     const idx = (roomSeed + (Math.max(0, choiceIdx | 0) * stride)) % n;
     return cards[idx] || null;
+  }
+
+  const preloadedSlideUrls = new Set();
+
+  function preloadSlideChoices(st, v) {
+    const choices = asArr(v && v.visual_choices);
+    const indices = choices.length
+      ? choices.map((vc, idxPos) => (vc && vc.idx !== undefined ? asNum(vc.idx, idxPos) : idxPos))
+      : [0, 1, 2, 3];
+    for (const choiceIdx of indices) {
+      const card = getSlideCardForChoice(st, v, choiceIdx);
+      if (card && card.url && !preloadedSlideUrls.has(card.url)) {
+        preloadedSlideUrls.add(card.url);
+        const img = new Image();
+        img.src = card.url;
+      }
+    }
   }
 
   function buildFleaItemArt(item, sizeClass = '') {
@@ -1542,6 +1562,8 @@ import BendUI from './ui_bend.mjs';
     lastPhaseEventKey: '',
     lastCounts: { players: 0, submitted: 0, cheers: 0, groans: 0, selfish: 0 },
     lastTickSec: -1,
+    lastUrgentSec: -1,
+    wasTimerUrgent: false,
     prevTimerSecs: -1,
     lastTimerPhaseToken: '',
     firedTimerAlerts: Object.create(null),
@@ -1584,7 +1606,7 @@ import BendUI from './ui_bend.mjs';
       const saved = sanitizeServerBase(localStorage.getItem(SERVER_URL_KEY));
       if (saved) return saved;
     } catch {}
-    return '';
+    return IS_TAURI ? DEFAULT_TUNNEL_URL : '';
   }
 
   function saveServerBase(base) {
@@ -1990,6 +2012,24 @@ import BendUI from './ui_bend.mjs';
     return '';
   }
 
+  function applyTimerUrgentClass(txt, isUrgent, secs) {
+    if (!txt) return;
+    if (isUrgent) {
+      txt.classList.add('is-urgent');
+      if (!app.wasTimerUrgent || secs !== app.lastUrgentSec) {
+        txt.classList.remove('as-timer-urgent');
+        void txt.offsetWidth;
+        txt.classList.add('as-timer-urgent');
+        app.lastUrgentSec = secs;
+      }
+      app.wasTimerUrgent = true;
+    } else {
+      txt.classList.remove('is-urgent', 'as-timer-urgent');
+      app.wasTimerUrgent = false;
+      app.lastUrgentSec = -1;
+    }
+  }
+
   function updateTimerInPlace(st) {
     const ms = Math.max(0, asNum(st.timer_ms));
     const total = Math.max(0, asNum(st.timer_total_ms));
@@ -2004,7 +2044,10 @@ import BendUI from './ui_bend.mjs';
         fill.style.inlineSize = `${pct}%`;
         fill.classList.toggle('is-urgent', isUrgent);
       }
-      if (txt) txt.textContent = total > 0 ? `${secs}s` : '—';
+      if (txt) {
+        txt.textContent = total > 0 ? `${secs}s` : '—';
+        applyTimerUrgentClass(txt, isUrgent, secs);
+      }
 
       const v = st.view || {};
       const timerToken = `${asStr(st.game_id)}|${asStr(st.phase)}|${asNum(st.round)}|${asStr(v.cursor)}|${asStr(v.slide_num)}`;
@@ -2049,7 +2092,10 @@ import BendUI from './ui_bend.mjs';
         fill.style.inlineSize = `${pct}%`;
         fill.classList.toggle('is-urgent', isUrgent);
       }
-      if (txt) txt.textContent = total > 0 ? `${secs}s` : '—';
+      if (txt) {
+        txt.textContent = total > 0 ? `${secs}s` : '—';
+        applyTimerUrgentClass(txt, isUrgent, secs);
+      }
     }
   }
 
@@ -2204,13 +2250,14 @@ import BendUI from './ui_bend.mjs';
   /* ------------------------------------------------------------------ */
   /* 10. Shared UI Components                                           */
   /* ------------------------------------------------------------------ */
-  function buildPlayerChips(players, showSubmitted = false, showScore = false) {
+  function buildPlayerChips(players, showSubmitted = false, showScore = false, isLobby = false, newIds = null) {
     return el('div', { class: 'players-grid', id: 'live-players-grid' },
       asArr(players).map((p) => {
         const cls = ['player-chip'];
         if (showSubmitted && p.submitted) cls.push('is-done');
         if (p.is_vip) cls.push('is-vip');
-        return el('div', { class: cls.join(' ') },
+        if (isLobby && (!newIds || newIds.has(asStr(p.id || p.name)))) cls.push('as-chip-in');
+        return el('div', { class: cls.join(' '), dataset: { playerId: asStr(p.id || p.name) } },
           buildAvatarDot(p, '', { inlineSize: '1.9rem', blockSize: '1.9rem', fontSize: '1rem' }),
           el('span', { text: asStr(p.name, '?') }),
           p.is_vip ? el('span', { class: 'pill pill-amber', style: { fontSize: '0.68rem', paddingInline: '0.45rem' }, text: t('vipBadge') }) : null,
@@ -2334,10 +2381,224 @@ import BendUI from './ui_bend.mjs';
     );
   }
 
+  function buildPodiumEmblemSvg(rank) {
+    const base = {
+      viewBox: '0 0 64 64',
+      class: 'podium-emblem-svg',
+      'aria-hidden': 'true'
+    };
+    if (rank === 1) {
+      // Bold geometric Gold/Marigold Crown on dark ink contour
+      return svgEl('svg', base,
+        svgEl('polygon', {
+          points: '10,48 6,20 22,32 32,12 42,32 58,20 54,48',
+          fill: '#f6f1e7',
+          stroke: '#070606',
+          'stroke-width': 4.5,
+          'stroke-linejoin': 'round'
+        }),
+        svgEl('rect', {
+          x: 11, y: 42, width: 42, height: 10, rx: 2,
+          fill: '#070606'
+        }),
+        svgEl('rect', {
+          x: 15, y: 45, width: 34, height: 4, rx: 1,
+          fill: '#f7b731'
+        }),
+        svgEl('polygon', {
+          points: '32,23 37,31 32,39 27,31',
+          fill: '#d4ff3f',
+          stroke: '#070606',
+          'stroke-width': 2.5,
+          'stroke-linejoin': 'round'
+        }),
+        svgEl('circle', { cx: 18, cy: 33, r: 3.5, fill: '#f04e23', stroke: '#070606', 'stroke-width': 2 }),
+        svgEl('circle', { cx: 46, cy: 33, r: 3.5, fill: '#f04e23', stroke: '#070606', 'stroke-width': 2 }),
+        svgEl('circle', { cx: 32, cy: 11, r: 4, fill: '#f7b731', stroke: '#070606', 'stroke-width': 2.5 }),
+        svgEl('circle', { cx: 6, cy: 19, r: 3.5, fill: '#f7b731', stroke: '#070606', 'stroke-width': 2.5 }),
+        svgEl('circle', { cx: 58, cy: 19, r: 3.5, fill: '#f7b731', stroke: '#070606', 'stroke-width': 2.5 })
+      );
+    }
+    if (rank === 2) {
+      // Crisp Bone-Cream/Silver Star-Ribbon Emblem inside a dark ink disc (high contrast on #d4ff3f)
+      return svgEl('svg', base,
+        svgEl('polygon', {
+          points: '22,38 14,58 24,53 28,59 32,42',
+          fill: '#070606'
+        }),
+        svgEl('polygon', {
+          points: '42,38 50,58 40,53 36,59 32,42',
+          fill: '#070606'
+        }),
+        svgEl('polygon', {
+          points: '23,41 18,53 24,50 26,54 30,42',
+          fill: '#e4ddd0'
+        }),
+        svgEl('polygon', {
+          points: '41,41 46,53 40,50 38,54 34,42',
+          fill: '#e4ddd0'
+        }),
+        svgEl('circle', {
+          cx: 32, cy: 26, r: 19,
+          fill: '#070606',
+          stroke: '#f6f1e7',
+          'stroke-width': 3
+        }),
+        svgEl('circle', {
+          cx: 32, cy: 26, r: 14,
+          fill: 'none',
+          stroke: '#8c8273',
+          'stroke-width': 1.5
+        }),
+        svgEl('polygon', {
+          points: '32,12 35.6,21.1 45.3,21.7 37.8,28 40.2,37.4 32,32.1 23.8,37.4 26.2,28 18.7,21.7 28.4,21.1',
+          fill: '#f6f1e7',
+          stroke: '#070606',
+          'stroke-width': 1.5,
+          'stroke-linejoin': 'round'
+        }),
+        svgEl('circle', { cx: 32, cy: 26, r: 3.6, fill: '#070606' })
+      );
+    }
+    // Rank 3: Bold Bronze/Bone Shield Emblem (high contrast on #f04e23)
+    return svgEl('svg', base,
+      svgEl('path', {
+        d: 'M32 6L52 13v19c0 12.5-8.4 21.8-20 26-11.6-4.2-20-13.5-20-26V13L32 6z',
+        fill: '#070606',
+        stroke: '#f6f1e7',
+        'stroke-width': 2.5,
+        'stroke-linejoin': 'round'
+      }),
+      svgEl('path', {
+        d: 'M32 11.5L47 16.8v14.8c0 9.6-6.2 17-15 20.4-8.8-3.4-15-10.8-15-20.4V16.8L32 11.5z',
+        fill: '#c97a3a'
+      }),
+      svgEl('path', {
+        d: 'M17 20h30v14H17z',
+        fill: '#f6f1e7'
+      }),
+      svgEl('polygon', {
+        points: '32,37 39,42 32,49 25,42',
+        fill: '#f6f1e7',
+        stroke: '#070606',
+        'stroke-width': 2,
+        'stroke-linejoin': 'round'
+      }),
+      svgEl('text', {
+        x: 32, y: 31.8,
+        'text-anchor': 'middle',
+        fill: '#070606',
+        'font-family': 'Arial Black, Helvetica Neue, sans-serif',
+        'font-size': 14,
+        'font-weight': 900
+      }, '3')
+    );
+  }
+
+  function buildWaitingStampSvg() {
+    // Editorial ink-pen / broadcast signal badge
+    return svgEl('svg', {
+      viewBox: '0 0 64 64',
+      class: 'broadcast-stamp-svg',
+      'aria-hidden': 'true'
+    },
+      svgEl('rect', { x: 10, y: 10, width: 48, height: 48, rx: 8, fill: '#070606' }),
+      svgEl('rect', {
+        x: 6, y: 6, width: 48, height: 48, rx: 8,
+        fill: '#f6f1e7',
+        stroke: '#070606',
+        'stroke-width': 3.5
+      }),
+      svgEl('rect', { x: 11, y: 11, width: 38, height: 38, rx: 4, fill: '#1b1917' }),
+      // Signal arcs top-left
+      svgEl('path', {
+        d: 'M16 24a8 8 0 0 1 8-8',
+        fill: 'none', stroke: '#d4ff3f', 'stroke-width': 3, 'stroke-linecap': 'round'
+      }),
+      svgEl('path', {
+        d: 'M16 30a14 14 0 0 1 14-14',
+        fill: 'none', stroke: '#f7b731', 'stroke-width': 2.5, 'stroke-linecap': 'round'
+      }),
+      // Baseline ink stroke
+      svgEl('path', {
+        d: 'M16 42h16',
+        fill: 'none', stroke: '#d4ff3f', 'stroke-width': 3.5, 'stroke-linecap': 'round'
+      }),
+      // Editorial nib pen
+      svgEl('polygon', {
+        points: '23,41 26,31 41,16 48,23 33,38',
+        fill: '#f04e23',
+        stroke: '#f6f1e7',
+        'stroke-width': 2.2,
+        'stroke-linejoin': 'round'
+      }),
+      svgEl('line', { x1: 37, y1: 20, x2: 44, y2: 27, stroke: '#070606', 'stroke-width': 2.5 })
+    );
+  }
+
+  function buildSubmittedStampSvg() {
+    // Bold broadcast-stamped checkmark seal
+    return svgEl('svg', {
+      viewBox: '0 0 64 64',
+      class: 'broadcast-stamp-svg',
+      'aria-hidden': 'true'
+    },
+      svgEl('polygon', {
+        points: '22,9 46,9 59,22 59,46 46,59 22,59 9,46 9,22',
+        fill: '#070606'
+      }),
+      svgEl('polygon', {
+        points: '19,6 43,6 56,19 56,43 43,56 19,56 6,43 6,19',
+        fill: '#d4ff3f',
+        stroke: '#070606',
+        'stroke-width': 3.5,
+        'stroke-linejoin': 'round'
+      }),
+      svgEl('polygon', {
+        points: '21,11 41,11 51,21 51,41 41,51 21,51 11,41 11,21',
+        fill: 'none',
+        stroke: '#070606',
+        'stroke-width': 2,
+        'stroke-dasharray': '4 3'
+      }),
+      svgEl('polyline', {
+        points: '19,31 28,40 44,22',
+        fill: 'none',
+        stroke: '#070606',
+        'stroke-width': 7,
+        'stroke-linecap': 'square',
+        'stroke-linejoin': 'miter'
+      })
+    );
+  }
+
+  function buildCornerBurstSvg(posClass, primaryFill, accentFill) {
+    return svgEl('svg', {
+      viewBox: '0 0 80 80',
+      class: `gameover-burst as-svg-burst ${posClass}`,
+      'aria-hidden': 'true'
+    },
+      svgEl('polygon', {
+        points: '40,4 47,26 69,14 55,33 76,40 55,47 69,66 47,54 40,76 33,54 11,66 25,47 4,40 25,33 11,14 33,26',
+        fill: primaryFill,
+        stroke: '#070606',
+        'stroke-width': 3,
+        'stroke-linejoin': 'round'
+      }),
+      svgEl('polygon', {
+        points: '40,25 49,40 40,55 31,40',
+        fill: accentFill,
+        stroke: '#070606',
+        'stroke-width': 2.5,
+        'stroke-linejoin': 'round'
+      })
+    );
+  }
+
   function buildWaitingProgress(done, total, subtitleText, players) {
     const pct = total > 0 ? Math.max(0, Math.min(100, (done / total) * 100)) : 0;
     return el('section', { class: 'card card-accent center-stage' },
-      el('div', { class: 'big-emoji', 'aria-hidden': 'true', text: '✍️' }),
+      el('div', { class: 'broadcast-stamp-wrap', 'aria-hidden': 'true' }, buildWaitingStampSvg()),
       el('h2', { class: 'stage-title', text: subtitleText }),
       el('div', { class: 'progress-bar-lg', role: 'progressbar', 'aria-valuenow': done, 'aria-valuemin': 0, 'aria-valuemax': total },
         el('div', { class: 'progress-bar-fill', id: 'live-wait-fill', style: { inlineSize: `${pct}%` } })
@@ -2364,13 +2625,14 @@ import BendUI from './ui_bend.mjs';
       const ranks = standings.length >= 3 ? [2, 1, 3] : [2, 1];
       order.forEach((p, idx) => {
         const rk = ranks[idx];
-        const medal = rk === 1 ? '👑' : rk === 2 ? '🥈' : '🥉';
         podiumNodes.push(
           el('div', { class: `podium-col podium-${rk}` },
             buildAvatarDot(p, 'avatar-dot-lg'),
             el('div', { class: 'podium-name', text: asStr(p.name) }),
             el('div', { class: 'podium-score', text: String(asNum(p.score)) }),
-            el('div', { class: 'podium-pillar', text: medal })
+            el('div', { class: `podium-pillar as-podium-rise as-podium-${rk}`, 'aria-label': t('rankNum', { r: rk }) },
+              buildPodiumEmblemSvg(rk)
+            )
           )
         );
       });
@@ -2388,10 +2650,12 @@ import BendUI from './ui_bend.mjs';
       actions.push(el('button', { type: 'button', class: 'btn btn-amber', text: `${t('skip')} ▶`, onClick: () => sendAction('skip_timer', {}) }));
     }
 
-    return el('section', { class: `card ${isGameOver ? 'card-amber as-stamp' : 'card-accent as-card-rise'} center-stage` },
+    return el('section', { class: `card scoreboard-card ${isGameOver ? 'card-amber as-stamp is-gameover' : 'card-accent as-card-rise'} center-stage` },
+      isGameOver ? buildCornerBurstSvg('is-top-left', '#d4ff3f', '#f04e23') : null,
+      isGameOver ? buildCornerBurstSvg('is-top-right', '#f7b731', '#f6f1e7') : null,
       isGameOver ? buildSplashBanner('splash_05_champion') : null,
       el('div', { class: 'badge-row' },
-        el('span', { class: 'pill pill-amber', text: isGameOver ? '🏆 FINALE' : '📊 ' + t('scoreboardTitle') })
+        el('span', { class: 'pill pill-amber', text: isGameOver ? t('finaleBadge') : '📊 ' + t('scoreboardTitle') })
       ),
       el('h1', { class: 'stage-title', text: title }),
       isGameOver && winnerName ? el('p', { class: 'prompt-headline', style: { color: '#d4ff3f' }, text: t('winnerBanner', { name: winnerName }) }) : null,
@@ -2412,8 +2676,8 @@ import BendUI from './ui_bend.mjs';
   }
 
   function buildPhoneSubmittedCard(subtitle = t('watchTv')) {
-    return el('section', { class: 'card card-teal center-stage' },
-      el('div', { class: 'big-emoji', 'aria-hidden': 'true', text: '✅' }),
+    return el('section', { class: 'card card-teal center-stage as-stage-enter' },
+      el('div', { class: 'broadcast-stamp-wrap as-stamp', 'aria-hidden': 'true' }, buildSubmittedStampSvg()),
       el('h2', { class: 'stage-title', text: t('submitted') }),
       el('p', { class: 'subtitle', text: subtitle })
     );
@@ -2431,7 +2695,16 @@ import BendUI from './ui_bend.mjs';
     if (ph === 'lobby' || gid === 'lobby') {
       const pGrid = document.getElementById('live-players-grid');
       if (pGrid) {
-        const fresh = buildPlayerChips(st.players, false, false);
+        const existingIds = new Set();
+        pGrid.querySelectorAll('.player-chip[data-player-id]').forEach((node) => {
+          existingIds.add(node.dataset.playerId);
+        });
+        const newIds = new Set();
+        asArr(st.players).forEach((p) => {
+          const pid = asStr(p.id || p.name);
+          if (!existingIds.has(pid)) newIds.add(pid);
+        });
+        const fresh = buildPlayerChips(st.players, false, false, true, newIds);
         pGrid.replaceWith(fresh);
       }
       const pCount = document.getElementById('live-player-count');
@@ -2559,7 +2832,7 @@ import BendUI from './ui_bend.mjs';
       const sc = document.getElementById('ch-selfish-count');
       if (sc) sc.textContent = t('cfSelfishCount', { n: asNum(v.selfish_count) });
       const banner = document.getElementById('ch-selfish-banner');
-      if (banner) banner.hidden = !(v.selfish_alert || asNum(v.selfish_count) > 0);
+      if (banner) banner.hidden = !Boolean(v.selfish_alert);
       const clueBox = document.getElementById('ch-partner-clue-box');
       if (clueBox && v.partner_clue && v.partner_clue.code) {
         clueBox.hidden = false;
@@ -2771,12 +3044,13 @@ import BendUI from './ui_bend.mjs';
       }
       if (ph === 'vote') {
         const opts = asArr(v.options);
+        const balancedCls = (opts.length === 5 || opts.length === 3) ? 'options-grid options-grid-balanced' : 'options-grid';
         if (isTv) {
           return el('section', { class: 'card card-accent' },
             isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
             v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
             el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
-            el('div', { class: 'options-grid' },
+            el('div', { class: balancedCls },
               opts.map((o) => el('div', { class: 'option-card' },
                 el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') })
               ))
@@ -2819,12 +3093,13 @@ import BendUI from './ui_bend.mjs';
       }
       if (ph === 'reveal') {
         const opts = asArr(v.options);
+        const balancedCls = (opts.length === 5 || opts.length === 3) ? 'options-grid options-grid-balanced' : 'options-grid';
         return el('section', { class: 'card card-teal' },
           el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
           el('div', { class: 'badge-row' },
             el('span', { class: 'pill pill-lime', text: `${t('bfTruthBadge')}: ${asStr(v.truth_text)}${v.truth_text2 ? ' / ' + asStr(v.truth_text2) : ''}` })
           ),
-          el('div', { class: 'options-grid' },
+          el('div', { class: balancedCls },
             opts.map((o) => el('div', { class: `option-card ${o.is_truth ? 'is-truth as-stamp' : 'as-card-rise'}` },
               el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') }),
               el('div', { class: 'badge-row' },
@@ -2835,7 +3110,7 @@ import BendUI from './ui_bend.mjs';
                 el('span', { class: 'pill pill-amber', text: `+${asNum(o.points)}` })
               ),
               asArr(o.fooled_names).length
-                ? el('p', { class: 'small-note', text: t(o.is_truth ? 'bfFoundBy' : 'bfFooled', { names: asArr(o.fooled_names).join(', ') }) })
+                ? el('p', { class: 'small-note bf-meta-note', text: t(o.is_truth ? 'bfFoundBy' : 'bfFooled', { names: asArr(o.fooled_names).join(', ') }) })
                 : null
             ))
           )
@@ -2936,13 +3211,13 @@ import BendUI from './ui_bend.mjs';
               el('span', { class: 'pill pill-teal', text: `${t('ddChampRole')} · +${asNum(ch.points)}` }),
               el('h2', { class: 'section-title', text: asStr(ch.name) }),
               renderDrawingCanvas(ch.drawing, asStr(ch.name)),
-              el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(ch.artist, '?') })} · ${t('votesCount', { n: asNum(ch.votes) })}` })
+              el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(ch.artist, '?') })} · ${asNum(ch.votes) === 1 ? t('voteSingle') : t('votesCount', { n: asNum(ch.votes) })}` })
             ),
             el('div', { class: `option-card ${!cWin ? 'is-winner' : ''}` },
               el('span', { class: 'pill pill-coral', text: `${t('ddChallengerRole')} · +${asNum(cr.points)}` }),
               el('h2', { class: 'section-title', text: asStr(cr.name) }),
               renderDrawingCanvas(cr.drawing, asStr(cr.name)),
-              el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(cr.artist, '?') })} · ${t('votesCount', { n: asNum(cr.votes) })}` })
+              el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(cr.artist, '?') })} · ${asNum(cr.votes) === 1 ? t('voteSingle') : t('votesCount', { n: asNum(cr.votes) })}` })
             )
           )
         );
@@ -2975,7 +3250,7 @@ import BendUI from './ui_bend.mjs';
             el('div', { class: 'target-dial-num', text: `${asNum(v.target)}${maxS === 100 ? '%' : ` / ${maxS}`}` })
           ),
           el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
-          el('div', { class: 'vibe-ends' }, el('span', { text: `◀ ${asStr(v.low_label)}` }), el('span', { text: `${asStr(v.high_label)} ▶` })),
+          el('div', { class: 'vibe-ends' }, el('span', { text: `◀\u00A0${asStr(v.low_label)}` }), el('span', { text: `${asStr(v.high_label)}\u00A0▶` })),
           isDraw ? draw.el : el('div', { class: 'field' }, el('label', { for: 'vs-clue-in', text: t('vsWriteClue') }), textIn),
           btn
         );
@@ -2998,7 +3273,7 @@ import BendUI from './ui_bend.mjs';
             el('span', { class: 'pill pill-teal', text: t('vsAuthorBy', { name: asStr(v.author_name, '?') }) }),
             el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
             clueNode,
-            el('div', { class: 'vibe-ends' }, el('span', { text: `◀ ${asStr(v.low_label)} (${minS})` }), el('span', { text: `${asStr(v.high_label)} (${maxS}) ▶` }))
+            el('div', { class: 'vibe-ends' }, el('span', { text: `◀\u00A0${asStr(v.low_label)} (${minS})` }), el('span', { text: `${asStr(v.high_label)} (${maxS})\u00A0▶` }))
           );
         }
         if (me && me.submitted) return buildPhoneSubmittedCard();
@@ -3038,23 +3313,43 @@ import BendUI from './ui_bend.mjs';
         const span = Math.max(1, maxS - minS);
         const toPct = (val) => 4 + (Math.max(minS, Math.min(maxS, val)) - minS) / span * 92;
         const guesses = asArr(v.guesses);
+        const targetVal = asNum(v.target);
+        const targetPct = toPct(targetVal);
+        const targetEdge = targetPct <= 14 ? ' pin-edge-left' : (targetPct >= 86 ? ' pin-edge-right' : '');
+        const minGap = isTv ? 20 : 34;
+        const rowLastPct = [];
+        const placedGuesses = guesses
+          .map((g) => ({ g, pct: toPct(asNum(g.value)) }))
+          .sort((a, b) => a.pct - b.pct)
+          .map(({ g, pct }) => {
+            let row = rowLastPct.findIndex((last) => pct - last >= minGap);
+            if (row === -1) {
+              row = rowLastPct.length;
+              rowLastPct.push(pct);
+            } else {
+              rowLastPct[row] = pct;
+            }
+            const edgeCls = pct <= 14 ? ' pin-edge-left' : (pct >= 86 ? ' pin-edge-right' : '');
+            return { g, pct, row, edgeCls };
+          });
+        const rowCount = Math.max(1, rowLastPct.length);
         return el('section', { class: 'card card-amber' },
           el('div', { class: 'badge-row' },
-            el('span', { class: 'pill pill-amber', text: t('vsTargetWas', { n: `${asNum(v.target)}${maxS === 100 ? '%' : ''}` }) }),
+            el('span', { class: 'pill pill-amber', text: t('vsTargetWas', { n: `${targetVal}${maxS === 100 ? '%' : ''}` }) }),
             el('span', { class: 'pill pill-teal', text: t('vsAuthorBonus', { n: asNum(v.author_bonus) }) })
           ),
           el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
           v.mode === 'draw' ? renderDrawingCanvas(v.clue_drawing, asStr(v.prompt)) : el('p', { class: 'section-title', text: `“${asStr(v.clue_text)}”` }),
-          el('div', { class: 'spectrum-wrap' },
+          el('div', { class: 'spectrum-wrap', style: { paddingBlockEnd: `${2.4 + rowCount * 2.15}rem` } },
             el('div', { class: 'spectrum-track' },
-              el('div', { class: 'spectrum-pin spectrum-pin-target', style: { insetInlineStart: `${toPct(asNum(v.target))}%` } },
-                el('span', { class: 'pin-tag', text: `★ ${asNum(v.target)}` }),
+              el('div', { class: `spectrum-pin spectrum-pin-target${targetEdge}`, style: { insetInlineStart: `${targetPct}%` } },
+                el('span', { class: 'pin-tag', text: `★ ${targetVal}` }),
                 el('span', { class: 'pin-dot' })
               ),
-              ...guesses.map((g, idx) =>
-                el('div', { class: 'spectrum-pin spectrum-pin-guess', style: { insetInlineStart: `${toPct(asNum(g.value))}%` } },
+              ...placedGuesses.map(({ g, pct, row, edgeCls }) =>
+                el('div', { class: `spectrum-pin spectrum-pin-guess${edgeCls}`, style: { insetInlineStart: `${pct}%` } },
                   el('span', { class: 'pin-dot' }),
-                  el('span', { class: 'pin-tag', style: { transform: `translateY(${2.1 + (idx % 2) * 1.45}rem)` }, text: `${asStr(g.player_name)} (${asNum(g.value)})` })
+                  el('span', { class: 'pin-tag', style: { transform: `translateY(${2.05 + row * 2.15}rem)` }, text: `${asStr(g.player_name)} (${asNum(g.value)})` })
                 )
               )
             )
@@ -3095,6 +3390,7 @@ import BendUI from './ui_bend.mjs';
       }
       if (ph === 'present') {
         const cs = v.current_slide || {};
+        preloadSlideChoices(st, v);
         const activeVisualIdx = resolveSlideVisualIdx(v);
         const activeSlideCard = getSlideCardForChoice(st, v, activeVisualIdx);
         const hasSlideImg = Boolean(activeSlideCard && activeSlideCard.url);
@@ -3104,7 +3400,7 @@ import BendUI from './ui_bend.mjs';
         const deckCard = el('div', { class: `slide-deck ${hasSlideImg ? 'has-slide-art' : ''}` },
           el('div', { id: 'ss-slide-motif', style: { position: 'absolute', inset: '0' } }, buildMotifSvg(cs.motif)),
           el('div', { class: 'badge-row', style: { position: 'relative', zIndex: '1', justifyContent: 'space-between' } },
-            el('span', { class: 'pill pill-amber', text: asStr(v.talk_title) }),
+            el('span', { class: 'pill pill-amber pill-wrap', text: asStr(v.talk_title) }),
             el('span', { class: 'pill pill-ghost', text: t('ssSlideNum', { n: asNum(v.slide_num, 1), t: asNum(v.total_slides, 3) }) })
           ),
           el('div', { class: 'slide-content' },
@@ -3115,7 +3411,7 @@ import BendUI from './ui_bend.mjs';
                 src: hasSlideImg ? activeSlideCard.url : false,
                 alt: slideAlt,
                 fetchpriority: 'high',
-                decoding: 'async',
+                decoding: 'sync',
                 hidden: !hasSlideImg
               })
             ),
@@ -3168,7 +3464,7 @@ import BendUI from './ui_bend.mjs';
                     onClick: () => sendAction('pick_visual', { idx: choiceIdx })
                   },
                     card && card.url
-                      ? el('img', { class: 'slide-choice-thumb', src: card.url, alt: '', decoding: 'async' })
+                      ? el('img', { class: 'slide-choice-thumb', src: card.url, alt: '', decoding: 'sync' })
                       : el('span', { class: 'slide-choice-emoji', 'aria-hidden': 'true', text: asStr(vc.emoji, '🖼️') }),
                     el('span', { class: 'slide-choice-label', text: `${asStr(vc.emoji)} ${labelText}`.trim() })
                   );
@@ -3410,7 +3706,7 @@ import BendUI from './ui_bend.mjs';
               el('span', { class: 'pill pill-teal', text: asStr(it.owner_name, '?') }),
               el('p', { class: 'small-note', text: `${t('fmBasePrice', { n: asNum(it.base_price) })} → ${t('fmValue', { n: asNum(it.final_value) })}` }),
               el('span', { class: 'price-tag', text: t('fmProfit', { n: `${asNum(it.profit) >= 0 ? '+' : ''}${asNum(it.profit)}` }) }),
-              el('span', { class: 'pill pill-ghost', text: t('votesCount', { n: asNum(it.votes) }) })
+              el('span', { class: 'pill pill-ghost', text: asNum(it.votes) === 1 ? t('voteSingle') : t('votesCount', { n: asNum(it.votes) }) })
             ))
           )
         );
@@ -3446,9 +3742,9 @@ import BendUI from './ui_bend.mjs';
             el('div', { class: 'housemate-trait-info' },
               el('div', { class: 'badge-row' },
                 el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
-                hmMeta ? el('span', { class: 'pill pill-ghost', text: app.lang === 'es' ? asStr(hmMeta.role_es) : asStr(hmMeta.role_en) }) : null
+                hmMeta ? el('span', { class: 'pill pill-ghost pill-wrap', text: app.lang === 'es' ? asStr(hmMeta.role_es) : asStr(hmMeta.role_en) }) : null
               ),
-              el('span', { class: 'pill pill-amber', text: `${t('hcYourTrait')}: ${asStr(v.my_trait)}` }),
+              el('span', { class: 'pill pill-amber pill-wrap', text: `${t('hcYourTrait')}: ${asStr(v.my_trait)}` }),
               v.my_trait_rule ? el('p', { class: 'feed-item feed-item-warn', text: asStr(v.my_trait_rule) }) : null,
               v.my_comeback ? el('p', { class: 'small-note', text: `${t('hcComeback')}: ${asStr(v.my_comeback)}` }) : null
             )
@@ -3500,7 +3796,7 @@ import BendUI from './ui_bend.mjs';
           el('ol', { class: ROLE === 'tv' ? 'standings-strip' : 'standings-list' },
             asArr(v.entries).map((e) => el('li', { class: 'standing-row' },
               el('span', { class: 'standing-name', text: asStr(e.player_name) }),
-              el('span', { class: 'pill pill-coral', text: t('hcVotesOut', { n: asNum(e.votes) }) }),
+              el('span', { class: 'pill pill-coral', text: asNum(e.votes) === 1 ? t('voteSingle') : t('hcVotesOut', { n: asNum(e.votes) }) }),
               el('span', { class: 'pill pill-amber', text: `★ ${asNum(e.bravos)}` })
             ))
           )
@@ -3576,7 +3872,7 @@ import BendUI from './ui_bend.mjs';
         el('div', { class: 'progress-bar-lg', style: { maxInlineSize: '100%' } },
           el('div', { id: 'ch-family-fill', class: `progress-bar-fill ${pct >= 100 ? 'is-success' : 'is-warn'}`, style: { inlineSize: `${pct}%` } })
         ),
-        el('div', { id: 'ch-selfish-banner', class: 'selfish-banner', role: 'alert', hidden: !(v.selfish_alert || asNum(v.selfish_count) > 0), text: t('cfSelfishAlert') })
+        el('div', { id: 'ch-selfish-banner', class: 'selfish-banner', role: 'alert', hidden: !(ph === 'day' && Boolean(v.selfish_alert)), text: t('cfSelfishAlert') })
       );
 
       if (ph === 'day') {
@@ -3676,8 +3972,8 @@ import BendUI from './ui_bend.mjs';
             };
             bindImeEnter(codeIn, submit);
             taskWidget = el('form', { class: 'form-stack', onSubmit: (e) => { e.preventDefault(); submit(); } },
-              task.kind === 'partner_handoff' && task.target_name && task.code
-                ? el('div', { class: 'feed-item feed-item-warn' }, el('strong', { text: `${t('cfRelayHint', { name: asStr(task.target_name) })} ${asStr(task.code)}` }))
+              task.kind === 'partner_handoff' && task.target_name
+                ? el('div', { class: 'feed-item feed-item-warn' }, el('strong', { text: t('cfRelayHint', { name: asStr(task.target_name) }) }))
                 : null,
               task.kind === 'word_code' && task.code ? el('div', { class: 'secret-code-box', text: asStr(task.code) }) : null,
               task.hint ? el('p', { class: 'small-note', text: asStr(task.hint) }) : null,
@@ -3767,7 +4063,10 @@ import BendUI from './ui_bend.mjs';
       lobbyVoiceBtn.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false');
     }
     const skipBtn = document.getElementById('tv-skip-btn');
-    if (skipBtn) skipBtn.textContent = t('skip');
+    if (skipBtn) {
+      skipBtn.textContent = t('skip');
+      skipBtn.hidden = Boolean(app.state && app.state.phase === 'gameover');
+    }
     const lobbyBtn = document.getElementById('tv-lobby-btn');
     if (lobbyBtn) lobbyBtn.textContent = t('lobby');
   }
@@ -3841,8 +4140,15 @@ import BendUI from './ui_bend.mjs';
     app.lastScreenKey = key;
 
     if (isLobby) {
+      const params = new URLSearchParams(window.location.search);
+      const publicBase = sanitizeServerBase(params.get('public'));
       const proto = window.location.protocol === 'https:' ? 'https:' : 'http:';
-      const joinUrl = `${proto}//${window.location.host}/?room=${app.room}`;
+      const joinUrl = publicBase
+        ? `${publicBase}/?room=${app.room}`
+        : `${proto}//${window.location.host}/?room=${app.room}`;
+      const joinUrlDisplay = publicBase
+        ? `${publicBase.replace(/^https?:\/\//, '')}/?room=${app.room}`
+        : `${window.location.host}/?room=${app.room}`;
       const qr = buildQrSvg(joinUrl, `${t('scanToJoin')} ${joinUrl}`);
       const langBtn = el('button', {
         type: 'button',
@@ -3885,13 +4191,13 @@ import BendUI from './ui_bend.mjs';
             el('div', { class: 'room-code-giant', text: app.room }),
             el('div', { class: 'qr-frame' }, qr),
             el('p', { class: 'small-note', text: t('scanToJoin') }),
-            el('p', { class: 'join-url-hint', text: `${window.location.host}/?room=${app.room}` })
+            el('p', { class: 'join-url-hint', text: joinUrlDisplay })
           ),
           el('div', { class: 'form-stack tv-lobby-right' },
             el('section', { class: 'card' },
               el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
               asArr(st.players).length
-                ? buildPlayerChips(st.players, false, false)
+                ? buildPlayerChips(st.players, false, false, true)
                 : el('div', { id: 'live-players-grid', class: 'players-grid' }, el('p', { class: 'muted', text: t('waitingPlayers') }))
             ),
             el('section', { class: 'card' },
@@ -3905,7 +4211,11 @@ import BendUI from './ui_bend.mjs';
       return;
     }
 
-    replaceChildrenSafe(main, renderGameView(st, true));
+    const stageNode = renderGameView(st, true);
+    if (stageNode && stageNode.classList && !stageNode.classList.contains('as-stamp') && !stageNode.classList.contains('as-card-rise')) {
+      stageNode.classList.add('as-stage-enter');
+    }
+    replaceChildrenSafe(main, stageNode);
   }
 
   /* ------------------------------------------------------------------ */
@@ -4045,51 +4355,54 @@ import BendUI from './ui_bend.mjs';
       joinBtn
     );
 
-    const serverIn = el('input', {
-      type: 'text',
-      id: 'server-url-input',
-      name: 'server_url',
-      autocomplete: 'off',
-      autocorrect: 'off',
-      autocapitalize: 'none',
-      spellcheck: 'false',
-      placeholder: t('serverUrlPlaceholder'),
-      value: app.serverBase || ''
-    });
-    const serverStatus = el('p', { class: 'small-note', text: app.serverBase ? `→ ${app.serverBase}` : '' });
-    const serverForm = el('form', {
-      class: 'form-stack',
-      onSubmit: (e) => {
-        e.preventDefault();
-        const raw = serverIn.value.trim();
-        if (!raw) {
-          saveServerBase('');
-          serverStatus.textContent = '';
+    let serverBox = null;
+    if (IS_TAURI || Boolean(app.serverBase)) {
+      const serverIn = el('input', {
+        type: 'text',
+        id: 'server-url-input',
+        name: 'server_url',
+        autocomplete: 'off',
+        autocorrect: 'off',
+        autocapitalize: 'none',
+        spellcheck: 'false',
+        placeholder: t('serverUrlPlaceholder'),
+        value: app.serverBase || ''
+      });
+      const serverStatus = el('p', { class: 'small-note', text: app.serverBase ? `→ ${app.serverBase}` : '' });
+      const serverForm = el('form', {
+        class: 'form-stack',
+        onSubmit: (e) => {
+          e.preventDefault();
+          const raw = serverIn.value.trim();
+          if (!raw) {
+            saveServerBase('');
+            serverStatus.textContent = '';
+            showToast(t('serverSaved'), 'ok');
+            initPartyAssets();
+            return;
+          }
+          const cleaned = saveServerBase(raw);
+          if (!cleaned) {
+            serverStatus.textContent = t('serverUrlPlaceholder');
+            serverIn.setAttribute('aria-invalid', 'true');
+            return;
+          }
+          serverIn.removeAttribute('aria-invalid');
+          serverIn.value = cleaned;
+          serverStatus.textContent = `→ ${cleaned}`;
           showToast(t('serverSaved'), 'ok');
-          if (!app.assetsReady) initPartyAssets();
-          return;
+          initPartyAssets();
         }
-        const cleaned = saveServerBase(raw);
-        if (!cleaned) {
-          serverStatus.textContent = t('serverUrlPlaceholder');
-          serverIn.setAttribute('aria-invalid', 'true');
-          return;
-        }
-        serverIn.removeAttribute('aria-invalid');
-        serverIn.value = cleaned;
-        serverStatus.textContent = `→ ${cleaned}`;
-        showToast(t('serverSaved'), 'ok');
-        if (!app.assetsReady) initPartyAssets();
-      }
-    },
-      el('div', { class: 'field' }, el('label', { for: 'server-url-input', text: t('serverUrlLabel') }), serverIn),
-      el('button', { type: 'submit', class: 'btn btn-secondary btn-block', text: t('serverSave') }),
-      serverStatus
-    );
-    const serverBox = el('details', { class: 'server-details', open: IS_TAURI || Boolean(app.serverBase) },
-      el('summary', { text: t('serverSettings') }),
-      serverForm
-    );
+      },
+        el('div', { class: 'field' }, el('label', { for: 'server-url-input', text: t('serverUrlLabel') }), serverIn),
+        el('button', { type: 'submit', class: 'btn btn-secondary btn-block', text: t('serverSave') }),
+        serverStatus
+      );
+      serverBox = el('details', { class: 'server-details', open: true },
+        el('summary', { text: t('serverSettings') }),
+        serverForm
+      );
+    }
 
     const langToggle = el('button', {
       type: 'button',
@@ -4113,6 +4426,7 @@ import BendUI from './ui_bend.mjs';
       return;
     }
     app.lastScreenKey = key;
+    try { window.scrollTo(0, 0); } catch {}
 
     const isLobby = st.phase === 'lobby' || st.game_id === 'lobby';
     if (isLobby) {
@@ -4142,7 +4456,7 @@ import BendUI from './ui_bend.mjs';
           ),
           el('section', { class: 'card' },
             el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
-            buildPlayerChips(st.players, false, false)
+            buildPlayerChips(st.players, false, false, true)
           ),
           el('section', { class: 'card' },
             el('h2', { class: 'section-title', text: t('chooseGame') }),
@@ -4158,14 +4472,18 @@ import BendUI from './ui_bend.mjs';
           ),
           el('section', { class: 'card' },
             el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
-            buildPlayerChips(st.players, false, false)
+            buildPlayerChips(st.players, false, false, true)
           )
         );
       }
       return;
     }
 
-    replaceChildrenSafe(main, renderGameView(st, false));
+    const stageNode = renderGameView(st, false);
+    if (stageNode && stageNode.classList && !stageNode.classList.contains('as-stamp') && !stageNode.classList.contains('as-card-rise')) {
+      stageNode.classList.add('as-stage-enter');
+    }
+    replaceChildrenSafe(main, stageNode);
   }
 
   /* ------------------------------------------------------------------ */
