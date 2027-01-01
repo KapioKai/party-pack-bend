@@ -96,7 +96,7 @@ img, svg, canvas {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  opacity: 0.34;
+  opacity: 0.54;
   filter: saturate(0.88) contrast(1.04);
   transition: opacity 280ms var(--ease-out);
 }
@@ -108,16 +108,17 @@ img, svg, canvas {
 .stage-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(17, 16, 15, 0.72) 0%, rgba(17, 16, 15, 0.56) 50%, rgba(17, 16, 15, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(17, 16, 15, 0.52) 0%, rgba(17, 16, 15, 0.38) 50%, rgba(17, 16, 15, 0.66) 100%);
 }
 
 .stage-grid {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(246, 241, 231, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(246, 241, 231, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.055;
+  pointer-events: none;
 }
 
 .stage-vignette {
@@ -143,7 +144,7 @@ img, svg, canvas {
 }
 
 .role-tv .card {
-  background: rgba(24, 22, 20, 0.88);
+  background: rgba(20, 18, 16, 0.93);
   border-color: rgba(246, 241, 231, 0.22);
 }
 
@@ -207,7 +208,8 @@ img, svg, canvas {
 
 .topbar[hidden],
 .phone-topbar[hidden],
-.phone-timer-wrap[hidden] {
+.phone-timer-wrap[hidden],
+.btn[hidden] {
   display: none;
 }
 
@@ -265,6 +267,10 @@ img, svg, canvas {
   min-inline-size: 2.8ch;
   text-align: end;
   color: var(--amber);
+}
+
+.timer-text.is-urgent {
+  color: var(--accent-vermilion);
 }
 
 .timer-text-sm {
@@ -460,12 +466,30 @@ img, svg, canvas {
   white-space: nowrap;
 }
 
+.pill-wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  line-height: 1.22;
+  max-inline-size: 100%;
+  border-radius: var(--radius-md);
+}
+
 .pill-accent { background: var(--accent-vermilion); color: #fff; border: 1.5px solid var(--border-ink); }
+.pill-coral { background: var(--coral); color: #fff; border: 1.5px solid var(--border-ink); }
 .pill-teal { background: var(--teal); color: var(--text-dark); }
 .pill-amber { background: var(--amber); color: var(--text-dark); }
 .pill-peri { background: var(--periwinkle); color: var(--text-dark); border: 1.5px solid var(--border-ink); }
 .pill-lime { background: var(--lime); color: var(--text-dark); }
 .pill-ghost { background: rgba(255, 255, 255, 0.12); color: var(--text-secondary); }
+
+.form-stack > .pill,
+.card:not(.center-stage) > .pill,
+.option-card > .pill,
+.market-card > .pill,
+.housemate-trait-info > .pill {
+  align-self: flex-start;
+}
 
 .badge-row {
   display: flex;
@@ -524,7 +548,7 @@ img, svg, canvas {
 
 .btn:active:not(:disabled) {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 0 var(--border-ink);
 }
 
 .btn:disabled,
@@ -538,35 +562,35 @@ img, svg, canvas {
   background: var(--accent-signal);
   border-color: var(--border-ink);
   color: var(--text-dark);
-  box-shadow: 0 4px 0 var(--accent-signal-deep);
+  box-shadow: 0 4px 0 var(--border-ink);
 }
 
 .btn-coral {
   background: var(--coral);
   border-color: var(--border-ink);
   color: #fff;
-  box-shadow: 0 5px 0 var(--coral-deep);
+  box-shadow: 0 4px 0 var(--border-ink);
 }
 
 .btn-teal {
   background: var(--teal);
   border-color: var(--border-ink);
   color: var(--text-dark);
-  box-shadow: 0 5px 0 var(--teal-deep);
+  box-shadow: 0 4px 0 var(--border-ink);
 }
 
 .btn-amber {
   background: var(--amber);
   border-color: var(--border-ink);
   color: var(--text-dark);
-  box-shadow: 0 5px 0 var(--amber-deep);
+  box-shadow: 0 4px 0 var(--border-ink);
 }
 
 .btn-peri {
   background: var(--periwinkle);
   border-color: var(--border-ink);
   color: var(--text-dark);
-  box-shadow: 0 5px 0 var(--periwinkle-deep);
+  box-shadow: 0 4px 0 var(--border-ink);
 }
 
 .btn-secondary {
@@ -933,6 +957,26 @@ textarea::placeholder {
   gap: 0.85rem;
 }
 
+.options-grid.options-grid-balanced {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-inline-size: 960px;
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+.options-grid.options-grid-balanced > .option-card {
+  flex: 0 1 280px;
+  min-inline-size: min(100%, 240px);
+}
+
+.bf-meta-note {
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
 .options-stack {
   display: flex;
   flex-direction: column;
@@ -1041,7 +1085,89 @@ textarea::placeholder {
   font-weight: 900;
   border: 3px solid rgba(255, 255, 255, 0.3);
   color: var(--text-dark);
-  animation: as-stamp-in 240ms var(--ease-snap) both;
+}
+
+.podium-emblem-svg {
+  inline-size: 52px;
+  block-size: 52px;
+  flex-shrink: 0;
+}
+
+.podium-2 .podium-emblem-svg {
+  inline-size: 46px;
+  block-size: 46px;
+}
+
+.podium-3 .podium-emblem-svg {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.role-tv .podium-1 .podium-emblem-svg {
+  inline-size: 50px;
+  block-size: 50px;
+}
+
+.role-tv .podium-2 .podium-emblem-svg {
+  inline-size: 44px;
+  block-size: 44px;
+}
+
+.role-tv .podium-3 .podium-emblem-svg {
+  inline-size: 38px;
+  block-size: 38px;
+}
+
+.broadcast-stamp-wrap {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.broadcast-stamp-svg {
+  inline-size: clamp(54px, 46px + 1.8vw, 72px);
+  block-size: clamp(54px, 46px + 1.8vw, 72px);
+}
+
+.scoreboard-card {
+  position: relative;
+  overflow: clip;
+}
+
+.scoreboard-card > *:not(.gameover-burst) {
+  position: relative;
+  z-index: 1;
+}
+
+.gameover-burst {
+  position: absolute;
+  inset-block-start: 0.7rem;
+  inline-size: clamp(40px, 5vw, 60px);
+  block-size: clamp(40px, 5vw, 60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gameover-burst.is-top-left {
+  inset-inline-start: 0.75rem;
+}
+
+.gameover-burst.is-top-right {
+  inset-inline-end: 0.75rem;
+}
+
+@media (max-width: 520px) {
+  .gameover-burst {
+    inline-size: 36px;
+    block-size: 36px;
+    inset-block-start: 0.5rem;
+  }
+  .gameover-burst.is-top-left {
+    inset-inline-start: 0.5rem;
+  }
+  .gameover-burst.is-top-right {
+    inset-inline-end: 0.5rem;
+  }
 }
 
 .podium-1 .podium-pillar {
@@ -1145,6 +1271,10 @@ canvas.draw-view {
   box-shadow: var(--shadow-soft);
 }
 
+.role-tv .draw-view-frame {
+  max-inline-size: 244px;
+}
+
 .draw-view-empty {
   inline-size: 100%;
   block-size: 100%;
@@ -1170,6 +1300,10 @@ canvas.draw-view {
   gap: 0.45rem;
 }
 
+.swatch-row {
+  gap: 0.55rem;
+}
+
 .swatch-btn {
   inline-size: 44px;
   block-size: 44px;
@@ -1182,7 +1316,7 @@ canvas.draw-view {
 
 .swatch-btn[aria-pressed="true"] {
   border-color: var(--amber);
-  box-shadow: 0 0 0 3px var(--bg-stage), 0 0 0 6px var(--amber);
+  box-shadow: 0 0 0 2px var(--bg-stage), 0 0 0 4px var(--amber);
   transform: scale(1.08);
 }
 
@@ -1332,6 +1466,14 @@ canvas.draw-view {
   font-weight: 850;
 }
 
+.spectrum-pin.pin-edge-left .pin-tag {
+  inset-inline-start: 0;
+}
+
+.spectrum-pin.pin-edge-right .pin-tag {
+  inset-inline-end: 0;
+}
+
 /* Slide Sabotage */
 .slide-deck {
   position: relative;
@@ -1346,6 +1488,15 @@ canvas.draw-view {
   gap: 1rem;
   overflow: clip;
   box-shadow: var(--shadow-card);
+}
+
+.slide-deck .badge-row {
+  min-inline-size: 0;
+  align-items: flex-start;
+}
+
+.slide-deck .pill-wrap {
+  flex: 0 1 auto;
 }
 
 .slide-motif {
@@ -1454,7 +1605,7 @@ canvas.draw-view {
 /* Flea Market */
 .market-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 0.85rem;
 }
 
@@ -1526,7 +1677,7 @@ canvas.draw-view {
   gap: 0.4rem;
 }
 
-.native-meter {
+.native-meter:not(.visually-hidden) {
   inline-size: 100%;
   block-size: 24px;
   accent-color: var(--lime);
@@ -1754,9 +1905,27 @@ dialog.confirm-dialog::backdrop {
 }
 
 .join-panel {
+  position: relative;
   justify-content: space-between;
   border-color: var(--accent-signal);
   gap: 0.65rem;
+}
+
+.join-panel::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--accent-signal), var(--accent-signal)) top left / 14px 2px no-repeat,
+    linear-gradient(var(--accent-signal), var(--accent-signal)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--accent-signal), var(--accent-signal)) top right / 14px 2px no-repeat,
+    linear-gradient(var(--accent-signal), var(--accent-signal)) top right / 2px 14px no-repeat,
+    linear-gradient(var(--accent-signal), var(--accent-signal)) bottom left / 14px 2px no-repeat,
+    linear-gradient(var(--accent-signal), var(--accent-signal)) bottom left / 2px 14px no-repeat,
+    linear-gradient(var(--accent-signal), var(--accent-signal)) bottom right / 14px 2px no-repeat,
+    linear-gradient(var(--accent-signal), var(--accent-signal)) bottom right / 2px 14px no-repeat;
+  opacity: 0.72;
 }
 
 .room-code-giant {
@@ -1929,6 +2098,18 @@ dialog.confirm-dialog::backdrop {
   min-block-size: 62px;
 }
 
+.role-tv .podium-1 .podium-pillar {
+  min-block-size: 92px;
+}
+
+.role-tv .podium-2 .podium-pillar {
+  min-block-size: 72px;
+}
+
+.role-tv .podium-3 .podium-pillar {
+  min-block-size: 54px;
+}
+
 .standings-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -2019,13 +2200,19 @@ dialog.confirm-dialog::backdrop {
 
 .game-index-overlay {
   position: absolute;
-  inset-block-start: 0.26rem;
-  inset-inline-end: 0.26rem;
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.25rem;
   background: rgba(17, 16, 15, 0.88);
   color: var(--text-primary);
   border: 1.5px solid var(--border-ink);
   box-shadow: 2px 2px 0 var(--border-ink);
   line-height: 1;
+}
+
+.games-grid-phone .game-index-overlay {
+  font-size: 0.62rem;
+  padding: 0.1rem 0.26rem;
+  letter-spacing: 0.03em;
 }
 
 .game-card.is-selected .game-index-overlay {
@@ -2323,9 +2510,9 @@ dialog.confirm-dialog::backdrop {
 
 .chore-art-phone {
   inline-size: 100%;
-  max-inline-size: 300px;
+  max-inline-size: 256px;
   aspect-ratio: 16 / 9;
-  max-block-size: 146px;
+  block-size: auto;
   margin-inline: auto;
 }
 
@@ -2335,14 +2522,16 @@ dialog.confirm-dialog::backdrop {
   object-fit: cover;
 }
 
-/* Editorial TV Reveal Splash Banners (compact <= 84px) */
+/* Editorial TV Reveal Splash Banners (compact <= 84px, zero pillarbox bars) */
 .splash-banner {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: min(100%, 460px);
-  max-block-size: 84px;
+  gap: 0.75rem;
+  inline-size: fit-content;
+  max-inline-size: min(100%, 460px);
+  padding: 0.25rem 0.9rem 0.25rem 0.25rem;
   margin-inline: auto;
   border-radius: var(--radius-md);
   border: 2.5px solid var(--border-ink);
@@ -2352,26 +2541,38 @@ dialog.confirm-dialog::backdrop {
 }
 
 .splash-banner-img {
-  inline-size: 100%;
-  block-size: 84px;
-  max-block-size: 84px;
+  flex: 0 0 auto;
+  inline-size: auto;
+  block-size: 64px;
+  max-block-size: 64px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-ink);
+}
+
+.role-tv .splash-banner {
+  max-block-size: 68px;
+}
+
+.role-tv .splash-banner-img {
+  block-size: 54px;
+  max-block-size: 54px;
 }
 
 .splash-banner-title {
-  position: absolute;
-  inset-inline: 0.65rem;
-  text-align: center;
+  position: static;
+  text-align: start;
   font-family: var(--font-display);
-  font-size: clamp(0.95rem, 0.85rem + 0.7vw, 1.28rem);
+  font-size: clamp(0.95rem, 0.85rem + 0.6vw, 1.25rem);
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 2px 2px 0 #070606, 0 0 12px rgba(7, 6, 6, 0.9);
-  padding: 0.16rem 0.6rem;
+  color: var(--accent-signal);
+  text-shadow: 2px 2px 0 #070606;
+  padding: 0.1rem 0.25rem;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
   background: rgba(17, 16, 15, 0.64);
   border: 1.5px solid rgba(246, 241, 231, 0.32);
   pointer-events: none;

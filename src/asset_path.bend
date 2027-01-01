@@ -43,6 +43,20 @@ def rel_starts_bad(s: String) -> Bool:
     case SCon{Chr{+c}, _}:
       Bool.or(U32.is_eq(c, 46), U32.is_eq(c, 47))
 
+def has_dot_before_slash_go(s: String, +seen_dot: Bool) -> Bool:
+  match s:
+    case SNil{}:
+      False{}
+    case SCon{Chr{+c}, +t}:
+      is_slash = U32.is_eq(c, 47)
+      is_dot = U32.is_eq(c, 46)
+      U.if_lazy(Bool, is_slash,
+        _ => U.if_lazy(Bool, seen_dot, _ => True{}, _ => has_dot_before_slash_go(t, False{})),
+        _ => has_dot_before_slash_go(t, Bool.or(seen_dot, is_dot)))
+
+def has_dot_before_slash(s: String) -> Bool:
+  has_dot_before_slash_go(s, False{})
+
 def is_safe_asset_rel(+rel: String) -> Bool:
   bad_head = rel_starts_bad(rel)
   U.if_lazy(Bool, bad_head,
@@ -53,7 +67,9 @@ def is_safe_asset_rel(+rel: String) -> Bool:
         _ => False{},
         _ => U.if_lazy(Bool, has_char_pair(rel, 47, 47),
           _ => False{},
-          _ => U.bool_not(has_char_pair(rel, 47, 46))))))
+          _ => U.if_lazy(Bool, has_char_pair(rel, 47, 46),
+            _ => False{},
+            _ => U.bool_not(has_dot_before_slash(rel)))))))
 
 def str_ends_with(s: String, sfx: String) -> Bool:
   String.starts_with(String.reverse(s), String.reverse(sfx))

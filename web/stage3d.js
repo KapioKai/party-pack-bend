@@ -14,20 +14,148 @@ const MAX_PEDESTALS = 8;
 const CONFETTI_COUNT = 180;
 const DUST_COUNT = 96;
 
+const TOKENS = Object.freeze({
+  carbon: 0x11100f,
+  surface: 0x1b1917,
+  elevated: 0x262320,
+  cream: 0xf6f1e7,
+  signal: 0xd4ff3f,
+  vermilion: 0xf04e23,
+  marigold: 0xf7b731,
+  emerald: 0x24d17e,
+});
+
 const DEFAULT_COLORS = Object.freeze({
-  bg: "#11100f",
   primary: "#d4ff3f",
   accent: "#f04e23",
 });
 
 const CONFETTI_PALETTE = [
-  0xf04e23,
-  0xf04e23,
-  0xf7b731,
-  0xd4ff3f,
-  0x4be88d,
-  0xf8f7ff,
+  TOKENS.vermilion,
+  TOKENS.vermilion,
+  TOKENS.marigold,
+  TOKENS.signal,
+  TOKENS.emerald,
+  TOKENS.cream,
 ];
+
+const PHASE_MOODS = Object.freeze({
+  lobby: Object.freeze({
+    hemiIntensity: 0.85,
+    ambientIntensity: 0.42,
+    keyIntensity: 20,
+    rimColor: TOKENS.cream,
+    rimIntensity: 1.05,
+    spotMult: 0.92,
+    beamOpacity: 0.036,
+    ringOpacity: 0.62,
+    haloSpeed: 0.14,
+    swayAmp: 0.85,
+    exposure: 1.05,
+    dustColor: TOKENS.cream,
+    dustOpacity: 0.34,
+    primaryOverride: TOKENS.signal,
+    accentOverride: TOKENS.vermilion,
+    primaryMix: 0,
+    accentMix: 0,
+  }),
+  vote: Object.freeze({
+    hemiIntensity: 0.56,
+    ambientIntensity: 0.28,
+    keyIntensity: 14,
+    rimColor: TOKENS.vermilion,
+    rimIntensity: 1.75,
+    spotMult: 1.32,
+    beamOpacity: 0.068,
+    ringOpacity: 0.9,
+    haloSpeed: 0.34,
+    swayAmp: 1.9,
+    exposure: 1.12,
+    dustColor: TOKENS.marigold,
+    dustOpacity: 0.44,
+    primaryOverride: TOKENS.marigold,
+    accentOverride: TOKENS.vermilion,
+    primaryMix: 0.38,
+    accentMix: 0.58,
+  }),
+  reveal: Object.freeze({
+    hemiIntensity: 0.94,
+    ambientIntensity: 0.44,
+    keyIntensity: 28,
+    rimColor: TOKENS.signal,
+    rimIntensity: 1.95,
+    spotMult: 1.56,
+    beamOpacity: 0.084,
+    ringOpacity: 0.96,
+    haloSpeed: 0.44,
+    swayAmp: 1.15,
+    exposure: 1.18,
+    dustColor: TOKENS.signal,
+    dustOpacity: 0.52,
+    primaryOverride: TOKENS.signal,
+    accentOverride: TOKENS.marigold,
+    primaryMix: 0.55,
+    accentMix: 0.48,
+  }),
+  scoreboard: Object.freeze({
+    hemiIntensity: 1.02,
+    ambientIntensity: 0.48,
+    keyIntensity: 30,
+    rimColor: TOKENS.marigold,
+    rimIntensity: 1.85,
+    spotMult: 1.4,
+    beamOpacity: 0.072,
+    ringOpacity: 0.94,
+    haloSpeed: 0.26,
+    swayAmp: 1.1,
+    exposure: 1.16,
+    dustColor: TOKENS.marigold,
+    dustOpacity: 0.5,
+    primaryOverride: TOKENS.signal,
+    accentOverride: TOKENS.marigold,
+    primaryMix: 0.35,
+    accentMix: 0.65,
+  }),
+  active: Object.freeze({
+    hemiIntensity: 0.78,
+    ambientIntensity: 0.36,
+    keyIntensity: 22,
+    rimColor: TOKENS.cream,
+    rimIntensity: 1.2,
+    spotMult: 1.06,
+    beamOpacity: 0.046,
+    ringOpacity: 0.74,
+    haloSpeed: 0.22,
+    swayAmp: 1.3,
+    exposure: 1.08,
+    dustColor: TOKENS.cream,
+    dustOpacity: 0.38,
+    primaryOverride: TOKENS.signal,
+    accentOverride: TOKENS.vermilion,
+    primaryMix: 0,
+    accentMix: 0,
+  }),
+});
+
+function getPhaseMood(phase) {
+  const p = typeof phase === "string" ? phase.toLowerCase() : "";
+  if (!p || p === "lobby") return PHASE_MOODS.lobby;
+  if (p === "scoreboard" || p === "gameover" || p === "podium") {
+    return PHASE_MOODS.scoreboard;
+  }
+  if (p === "reveal" || p === "boomerang" || p.includes("reveal")) {
+    return PHASE_MOODS.reveal;
+  }
+  if (
+    p === "vote" ||
+    p === "guess" ||
+    p.includes("vote") ||
+    p.includes("guess")
+  ) {
+    return PHASE_MOODS.vote;
+  }
+  return PHASE_MOODS.active;
+}
 
 function toNum(value, fallback) {
   if (typeof value === "number" && Number.isFinite(value)) return value;
@@ -77,7 +205,8 @@ function clamp(v, lo, hi) {
 
 function acquireWebGLContext(canvasEl) {
   const opts = {
-    alpha: false,
+    alpha: true,
+    premultipliedAlpha: true,
     antialias: true,
     depth: true,
     stencil: false,
@@ -121,7 +250,8 @@ export function initStage3D(canvasEl) {
       canvas: canvasEl,
       context: gl,
       antialias: true,
-      alpha: false,
+      alpha: true,
+      premultipliedAlpha: true,
       powerPreference: "high-performance",
     });
   } catch {
@@ -144,6 +274,8 @@ export function initStage3D(canvasEl) {
   let contextLost = false;
   let destroyed = false;
   let rafId = 0;
+  let confettiActive = false;
+  let phaseFlash = 0;
 
   const onContextLost = (ev) => {
     ev.preventDefault();
@@ -162,6 +294,11 @@ export function initStage3D(canvasEl) {
   let reducedMotion = Boolean(motionQuery && motionQuery.matches);
   const onMotionChange = (ev) => {
     reducedMotion = Boolean(ev.matches);
+    if (reducedMotion) {
+      phaseFlash = 0;
+      confettiActive = false;
+      confettiMesh.visible = false;
+    }
   };
   if (motionQuery) {
     if (typeof motionQuery.addEventListener === "function") {
@@ -171,10 +308,12 @@ export function initStage3D(canvasEl) {
     }
   }
 
-  // Renderer defaults
+  // Renderer defaults — strictly transparent so #tv-stage-backdrop shows cleanly behind the 3D stage
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
+  renderer.toneMappingExposure = PHASE_MOODS.lobby.exposure;
+  renderer.setClearColor(0x000000, 0);
+  renderer.setClearAlpha(0);
   renderer.shadowMap.enabled = false;
 
   const initW = Math.max(
@@ -186,18 +325,22 @@ export function initStage3D(canvasEl) {
     Math.floor(canvasEl.clientHeight || window.innerHeight || 720),
   );
 
-  // Scene & atmospheric stage fog
+  // Scene with transparent background and no opaque fog so photographic backdrops shine cleanly
   const scene = new THREE.Scene();
-  const bgColor = parseColor(DEFAULT_COLORS.bg, DEFAULT_COLORS.bg);
-  const targetBg = bgColor.clone();
+  scene.background = null;
+  scene.fog = null;
+
   const primaryColor = parseColor(DEFAULT_COLORS.primary, DEFAULT_COLORS.primary);
   const targetPrimary = primaryColor.clone();
+  const baseTargetPrimary = primaryColor.clone();
   const accentColor = parseColor(DEFAULT_COLORS.accent, DEFAULT_COLORS.accent);
   const targetAccent = accentColor.clone();
-
-  scene.background = bgColor;
-  const fog = new THREE.FogExp2(bgColor.getHex(), 0.042);
-  scene.fog = fog;
+  const baseTargetAccent = accentColor.clone();
+  const moodRimColor = new THREE.Color(PHASE_MOODS.lobby.rimColor);
+  const targetRimColor = moodRimColor.clone();
+  const moodDustColor = new THREE.Color(PHASE_MOODS.lobby.dustColor);
+  const targetDustColor = moodDustColor.clone();
+  const tempMoodColor = new THREE.Color();
 
   // Camera
   const camera = new THREE.PerspectiveCamera(44, initW / initH, 0.1, 80);
@@ -207,23 +350,42 @@ export function initStage3D(canvasEl) {
   camera.position.copy(camCurrentPos);
   camera.lookAt(camLookAt);
 
-  // Lighting
-  const hemiLight = new THREE.HemisphereLight(0x9b8dff, 0x160f38, 0.95);
+  // Broadcast Print Studio lighting (warm bone-cream key, carbon bounce, crisp rear rim)
+  const hemiLight = new THREE.HemisphereLight(
+    TOKENS.cream,
+    TOKENS.surface,
+    PHASE_MOODS.lobby.hemiIntensity,
+  );
   scene.add(hemiLight);
 
-  const ambientLight = new THREE.AmbientLight(0x3a2f70, 0.55);
+  const ambientLight = new THREE.AmbientLight(
+    TOKENS.elevated,
+    PHASE_MOODS.lobby.ambientIntensity,
+  );
   scene.add(ambientLight);
 
-  const centerKeyLight = new THREE.PointLight(0xffffff, 24, 24, 1.4);
-  centerKeyLight.position.set(0, 6.8, 2.2);
+  const centerKeyLight = new THREE.PointLight(
+    TOKENS.cream,
+    PHASE_MOODS.lobby.keyIntensity,
+    26,
+    1.4,
+  );
+  centerKeyLight.position.set(0, 6.8, 2.6);
   scene.add(centerKeyLight);
+
+  const rearRimLight = new THREE.DirectionalLight(
+    PHASE_MOODS.lobby.rimColor,
+    PHASE_MOODS.lobby.rimIntensity,
+  );
+  rearRimLight.position.set(0, 5.4, -8.5);
+  scene.add(rearRimLight);
 
   const leftSpot = new THREE.SpotLight(
     primaryColor.getHex(),
-    72,
+    66,
     34,
-    Math.PI * 0.24,
-    0.65,
+    Math.PI * 0.23,
+    0.62,
     1.2,
   );
   leftSpot.position.set(-7.5, 8.2, 4.2);
@@ -232,10 +394,10 @@ export function initStage3D(canvasEl) {
 
   const rightSpot = new THREE.SpotLight(
     accentColor.getHex(),
-    72,
+    66,
     34,
-    Math.PI * 0.24,
-    0.65,
+    Math.PI * 0.23,
+    0.62,
     1.2,
   );
   rightSpot.position.set(7.5, 8.2, 4.2);
@@ -243,13 +405,13 @@ export function initStage3D(canvasEl) {
   scene.add(rightSpot, rightSpot.target);
 
   // Subtle volumetric light cones matching left/right spotlights
-  const beamGeo = trackGeo(new THREE.ConeGeometry(2.6, 11.5, 24, 1, true));
-  beamGeo.translate(0, -5.75, 0);
+  const beamGeo = trackGeo(new THREE.ConeGeometry(2.5, 11.4, 24, 1, true));
+  beamGeo.translate(0, -5.7, 0);
   const leftBeamMat = trackMat(
     new THREE.MeshBasicMaterial({
       color: primaryColor.getHex(),
       transparent: true,
-      opacity: 0.06,
+      opacity: PHASE_MOODS.lobby.beamOpacity,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -259,7 +421,7 @@ export function initStage3D(canvasEl) {
     new THREE.MeshBasicMaterial({
       color: accentColor.getHex(),
       transparent: true,
-      opacity: 0.06,
+      opacity: PHASE_MOODS.lobby.beamOpacity,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -277,43 +439,49 @@ export function initStage3D(canvasEl) {
   rightBeam.rotation.x = 0.25;
   scene.add(rightBeam);
 
-  // Neon studio floor & concentric glowing grid rings
+  // Broadcast Print Studio translucent floor & concentric registration rings
   const floorGroup = new THREE.Group();
   scene.add(floorGroup);
 
-  const floorGeo = trackGeo(new THREE.CircleGeometry(24, 64));
+  const floorGeo = trackGeo(new THREE.CircleGeometry(15.5, 64));
   const floorMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x110d2b,
-      roughness: 0.26,
-      metalness: 0.65,
+      color: TOKENS.carbon,
+      roughness: 0.36,
+      metalness: 0.45,
+      transparent: true,
+      opacity: 0.28,
+      depthWrite: false,
     }),
   );
   const floorMesh = new THREE.Mesh(floorGeo, floorMat);
   floorMesh.rotation.x = -Math.PI / 2;
   floorGroup.add(floorMesh);
 
-  // Subtle studio grid
-  const floorGrid = new THREE.GridHelper(26, 26, 0x3b3180, 0x1e1848);
+  // Subtle print-registration studio grid
+  const floorGrid = new THREE.GridHelper(22, 22, TOKENS.cream, 0x5c554c);
   floorGrid.position.y = 0.008;
   const gridMats = Array.isArray(floorGrid.material)
     ? floorGrid.material
     : [floorGrid.material];
   for (let i = 0; i < gridMats.length; i += 1) {
     gridMats[i].transparent = true;
-    gridMats[i].opacity = 0.42;
+    gridMats[i].opacity = 0.16;
+    gridMats[i].depthWrite = false;
     trackMat(gridMats[i]);
   }
   trackGeo(floorGrid.geometry);
   floorGroup.add(floorGrid);
 
-  // Elevated studio dais
+  // Elevated studio dais (warm carbon, slightly translucent to sit naturally over backdrop)
   const daisGeo = trackGeo(new THREE.CylinderGeometry(6.1, 6.6, 0.14, 64));
   const daisMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x191440,
-      roughness: 0.28,
-      metalness: 0.55,
+      color: TOKENS.surface,
+      roughness: 0.32,
+      metalness: 0.48,
+      transparent: true,
+      opacity: 0.72,
     }),
   );
   const dais = new THREE.Mesh(daisGeo, daisMat);
@@ -321,7 +489,7 @@ export function initStage3D(canvasEl) {
   floorGroup.add(dais);
 
   // Glowing floor ring halos
-  const makeFloorRing = (radius, tube, colorHex, y, opacity = 0.85) => {
+  const makeFloorRing = (radius, tube, colorHex, y, opacity = 0.78) => {
     const g = trackGeo(new THREE.TorusGeometry(radius, tube, 10, 80));
     const m = trackMat(
       new THREE.MeshBasicMaterial({
@@ -337,25 +505,25 @@ export function initStage3D(canvasEl) {
     return { mesh, mat: m };
   };
 
-  const innerFloorRing = makeFloorRing(3.4, 0.035, primaryColor.getHex(), 0.146, 0.65);
-  const daisRimRing = makeFloorRing(6.12, 0.055, accentColor.getHex(), 0.142, 0.9);
-  const outerFloorRing = makeFloorRing(8.9, 0.03, primaryColor.getHex(), 0.02, 0.45);
+  const innerFloorRing = makeFloorRing(3.4, 0.032, primaryColor.getHex(), 0.146, 0.58);
+  const daisRimRing = makeFloorRing(6.12, 0.052, accentColor.getHex(), 0.142, 0.85);
+  const outerFloorRing = makeFloorRing(8.9, 0.026, TOKENS.cream, 0.02, 0.32);
 
-  // Cyclorama back arc neon pillars for studio depth
+  // Cyclorama back arc accent pillars framing the photographic backdrop
   const pillarCount = 12;
-  const pillarGeo = trackGeo(new THREE.CylinderGeometry(0.05, 0.05, 7.6, 8));
+  const pillarGeo = trackGeo(new THREE.CylinderGeometry(0.042, 0.042, 7.6, 8));
   const pillarPrimaryMat = trackMat(
     new THREE.MeshBasicMaterial({
       color: primaryColor.getHex(),
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.34,
     }),
   );
   const pillarAccentMat = trackMat(
     new THREE.MeshBasicMaterial({
       color: accentColor.getHex(),
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.3,
     }),
   );
   for (let i = 0; i < pillarCount; i += 1) {
@@ -370,50 +538,50 @@ export function initStage3D(canvasEl) {
     scene.add(pillar);
   }
 
-  // Overhead rotating holographic truss / ring halo
+  // Overhead rotating broadcast truss / ring halo
   const haloGroup = new THREE.Group();
   haloGroup.position.set(0, 5.7, -1.2);
   scene.add(haloGroup);
 
-  const trussGeo = trackGeo(new THREE.TorusGeometry(5.6, 0.12, 12, 64));
+  const trussGeo = trackGeo(new THREE.TorusGeometry(5.6, 0.11, 12, 64));
   const trussMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x262052,
-      roughness: 0.35,
-      metalness: 0.85,
+      color: TOKENS.elevated,
+      roughness: 0.34,
+      metalness: 0.78,
     }),
   );
   const trussRing = new THREE.Mesh(trussGeo, trussMat);
   trussRing.rotation.x = Math.PI / 2;
   haloGroup.add(trussRing);
 
-  const neonHaloGeo = trackGeo(new THREE.TorusGeometry(5.28, 0.055, 10, 72));
+  const neonHaloGeo = trackGeo(new THREE.TorusGeometry(5.28, 0.052, 10, 72));
   const neonHaloMat = trackMat(
     new THREE.MeshBasicMaterial({
       color: accentColor.getHex(),
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.85,
     }),
   );
   const neonHalo = new THREE.Mesh(neonHaloGeo, neonHaloMat);
   neonHalo.rotation.x = Math.PI / 2;
   haloGroup.add(neonHalo);
 
-  const holoGyroGeo = trackGeo(new THREE.TorusGeometry(4.4, 0.032, 8, 64));
+  const holoGyroGeo = trackGeo(new THREE.TorusGeometry(4.4, 0.03, 8, 64));
   const holoGyroMat = trackMat(
     new THREE.MeshBasicMaterial({
       color: primaryColor.getHex(),
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.52,
     }),
   );
   const holoGyro = new THREE.Mesh(holoGyroGeo, holoGyroMat);
   holoGyro.rotation.x = Math.PI * 0.42;
   haloGroup.add(holoGyro);
 
-  const beaconGeo = trackGeo(new THREE.OctahedronGeometry(0.14, 0));
+  const beaconGeo = trackGeo(new THREE.OctahedronGeometry(0.13, 0));
   const beaconMat = trackMat(
-    new THREE.MeshBasicMaterial({ color: accentColor.getHex() }),
+    new THREE.MeshBasicMaterial({ color: TOKENS.marigold }),
   );
   for (let i = 0; i < 8; i += 1) {
     const a = (i / 8) * Math.PI * 2;
@@ -441,9 +609,9 @@ export function initStage3D(canvasEl) {
 
     const bodyMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0x1d174a,
+        color: TOKENS.surface,
         roughness: 0.34,
-        metalness: 0.62,
+        metalness: 0.56,
       }),
     );
     const baseMesh = new THREE.Mesh(baseGeo, bodyMat);
@@ -452,11 +620,11 @@ export function initStage3D(canvasEl) {
 
     const shaftMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0x261f5e,
-        emissive: 0x110c32,
-        emissiveIntensity: 0.45,
-        roughness: 0.3,
-        metalness: 0.55,
+        color: TOKENS.elevated,
+        emissive: TOKENS.carbon,
+        emissiveIntensity: 0.35,
+        roughness: 0.28,
+        metalness: 0.52,
       }),
     );
     const shaftMesh = new THREE.Mesh(shaftGeo, shaftMat);
@@ -464,8 +632,8 @@ export function initStage3D(canvasEl) {
 
     const capMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0xd4ff3f,
-        emissive: 0xd4ff3f,
+        color: TOKENS.signal,
+        emissive: TOKENS.signal,
         emissiveIntensity: 0.25,
         roughness: 0.24,
         metalness: 0.45,
@@ -476,7 +644,7 @@ export function initStage3D(canvasEl) {
 
     const rimMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xf04e23,
+        color: TOKENS.vermilion,
         transparent: true,
         opacity: 0.85,
       }),
@@ -487,7 +655,7 @@ export function initStage3D(canvasEl) {
 
     const floorHaloMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xd4ff3f,
+        color: TOKENS.signal,
         transparent: true,
         opacity: 0.26,
         side: THREE.DoubleSide,
@@ -501,9 +669,9 @@ export function initStage3D(canvasEl) {
 
     const crownMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xf7b731,
+        color: TOKENS.marigold,
         transparent: true,
-        opacity: 0.95,
+        opacity: 0.96,
       }),
     );
     const crown = new THREE.Mesh(crownGeo, crownMat);
@@ -539,7 +707,7 @@ export function initStage3D(canvasEl) {
     });
   }
 
-  // Ambient floating dust motes
+  // Ambient floating studio dust motes
   const dustPositions = new Float32Array(DUST_COUNT * 3);
   const dustSpeeds = new Float32Array(DUST_COUNT);
   for (let i = 0; i < DUST_COUNT; i += 1) {
@@ -554,10 +722,10 @@ export function initStage3D(canvasEl) {
   dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
   const dustMat = trackMat(
     new THREE.PointsMaterial({
-      color: 0xd4cff0,
-      size: 0.065,
+      color: PHASE_MOODS.lobby.dustColor,
+      size: 0.06,
       transparent: true,
-      opacity: 0.48,
+      opacity: PHASE_MOODS.lobby.dustOpacity,
       depthWrite: false,
     }),
   );
@@ -568,7 +736,7 @@ export function initStage3D(canvasEl) {
   const confettiGeo = trackGeo(new THREE.PlaneGeometry(0.18, 0.095));
   const confettiMat = trackMat(
     new THREE.MeshBasicMaterial({
-      color: 0xffffff,
+      color: TOKENS.cream,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.95,
@@ -609,10 +777,13 @@ export function initStage3D(canvasEl) {
     confettiMesh.instanceColor.needsUpdate = true;
   }
 
-  let confettiActive = false;
   let confettiAge = 0;
   let prevConfettiFlag = false;
   let prevPhase = "";
+  let currentMood = PHASE_MOODS.lobby;
+  let animSec = 0;
+  let haloAngle = 0;
+  let gyroAngle = 0;
   let spotlightIntensity = 1.0;
   let isPodium = false;
 
@@ -664,7 +835,7 @@ export function initStage3D(canvasEl) {
     slot.shaftMat.emissiveIntensity = slot.submitted ? 0.42 : 0.14;
 
     if (slot.submitted) {
-      slot.rimMat.color.setHex(0xffffff).lerp(slot.currentColor, 0.35);
+      slot.rimMat.color.setHex(TOKENS.cream).lerp(slot.currentColor, 0.32);
       slot.rimMat.opacity = 0.92 + pulse * 0.08;
       slot.floorHaloMat.opacity = 0.48 + pulse * 0.2;
     } else {
@@ -701,9 +872,25 @@ export function initStage3D(canvasEl) {
     const s = parseScene(sceneState);
     if (!s) return;
 
-    targetBg.copy(parseColor(s.bg, DEFAULT_COLORS.bg));
-    targetPrimary.copy(parseColor(s.primary, DEFAULT_COLORS.primary));
-    targetAccent.copy(parseColor(s.accent, DEFAULT_COLORS.accent));
+    const phase = typeof s.phase === "string" ? s.phase : "";
+    const nextMood = getPhaseMood(phase);
+    const phaseChanged = phase !== prevPhase;
+    currentMood = nextMood;
+
+    baseTargetPrimary.copy(parseColor(s.primary, DEFAULT_COLORS.primary));
+    baseTargetAccent.copy(parseColor(s.accent, DEFAULT_COLORS.accent));
+    targetPrimary.copy(baseTargetPrimary);
+    if (nextMood.primaryMix > 0) {
+      tempMoodColor.setHex(nextMood.primaryOverride);
+      targetPrimary.lerp(tempMoodColor, nextMood.primaryMix);
+    }
+    targetAccent.copy(baseTargetAccent);
+    if (nextMood.accentMix > 0) {
+      tempMoodColor.setHex(nextMood.accentOverride);
+      targetAccent.lerp(tempMoodColor, nextMood.accentMix);
+    }
+    targetRimColor.setHex(nextMood.rimColor);
+    targetDustColor.setHex(nextMood.dustColor);
 
     if (s.camera && typeof s.camera === "object") {
       camTargetPos.set(
@@ -723,9 +910,16 @@ export function initStage3D(canvasEl) {
     spotlightIntensity = clamp(toNum(s.spotlight, 1.0), 0.25, 2.5);
     isPodium = Boolean(s.is_podium);
 
-    const phase = typeof s.phase === "string" ? s.phase : "";
+    if (phaseChanged && prevPhase !== "" && !reducedMotion) {
+      if (nextMood === PHASE_MOODS.reveal || nextMood === PHASE_MOODS.scoreboard) {
+        phaseFlash = 1.0;
+      } else if (nextMood === PHASE_MOODS.vote) {
+        phaseFlash = 0.55;
+      }
+    }
+
     const wantConfetti = Boolean(s.confetti);
-    if (wantConfetti && (!prevConfettiFlag || phase !== prevPhase)) {
+    if (wantConfetti && (!prevConfettiFlag || phaseChanged)) {
       if (!reducedMotion) {
         triggerConfettiBurst();
       }
@@ -784,42 +978,67 @@ export function initStage3D(canvasEl) {
 
     const dt = clamp((nowMs - lastMs) * 0.001, 0, 0.05);
     lastMs = nowMs;
-    const nowSec = nowMs * 0.001;
-    const lerpAmt = reducedMotion ? 1 : clamp(dt * 4.5, 0, 1);
+    if (!reducedMotion) {
+      animSec += dt;
+      phaseFlash = Math.max(0, phaseFlash - dt * 2.1);
+    } else {
+      phaseFlash = 0;
+    }
 
-    // Smooth color transitions
-    bgColor.lerp(targetBg, lerpAmt * 0.8);
-    fog.color.copy(bgColor);
+    const lerpAmt = reducedMotion ? 1 : clamp(dt * 5.2, 0, 1);
+    const moodLerp = reducedMotion ? 1 : clamp(dt * 4.0, 0, 1);
+
+    // Smooth Broadcast Print Studio color & phase mood transitions
     primaryColor.lerp(targetPrimary, lerpAmt);
     accentColor.lerp(targetAccent, lerpAmt);
+    moodRimColor.lerp(targetRimColor, moodLerp);
+    moodDustColor.lerp(targetDustColor, moodLerp);
 
+    const flashBoost = reducedMotion ? 0 : phaseFlash * 0.45;
+    hemiLight.intensity += (currentMood.hemiIntensity + flashBoost * 0.3 - hemiLight.intensity) * moodLerp;
+    ambientLight.intensity += (currentMood.ambientIntensity - ambientLight.intensity) * moodLerp;
+    centerKeyLight.intensity += (currentMood.keyIntensity + flashBoost * 10 - centerKeyLight.intensity) * moodLerp;
+    rearRimLight.color.copy(moodRimColor);
+    rearRimLight.intensity += (currentMood.rimIntensity + flashBoost * 0.9 - rearRimLight.intensity) * moodLerp;
+    renderer.toneMappingExposure += (currentMood.exposure + flashBoost * 0.14 - renderer.toneMappingExposure) * moodLerp;
+
+    const effectiveSpot = spotlightIntensity * currentMood.spotMult + flashBoost * 0.35;
     leftSpot.color.copy(primaryColor);
     rightSpot.color.copy(accentColor);
-    leftSpot.intensity = 62 * spotlightIntensity;
-    rightSpot.intensity = 62 * spotlightIntensity;
+    leftSpot.intensity = 62 * effectiveSpot;
+    rightSpot.intensity = 62 * effectiveSpot;
     leftBeamMat.color.copy(primaryColor);
     rightBeamMat.color.copy(accentColor);
-    leftBeamMat.opacity = 0.045 * spotlightIntensity;
-    rightBeamMat.opacity = 0.045 * spotlightIntensity;
+    leftBeamMat.opacity = clamp(currentMood.beamOpacity * spotlightIntensity + flashBoost * 0.025, 0.02, 0.13);
+    rightBeamMat.opacity = clamp(currentMood.beamOpacity * spotlightIntensity + flashBoost * 0.025, 0.02, 0.13);
 
     innerFloorRing.mat.color.copy(primaryColor);
+    innerFloorRing.mat.opacity += (currentMood.ringOpacity * 0.88 - innerFloorRing.mat.opacity) * moodLerp;
     daisRimRing.mat.color.copy(accentColor);
-    outerFloorRing.mat.color.copy(primaryColor);
+    daisRimRing.mat.opacity += (currentMood.ringOpacity + flashBoost * 0.12 - daisRimRing.mat.opacity) * moodLerp;
+    outerFloorRing.mat.color.copy(moodRimColor);
+    outerFloorRing.mat.opacity += (currentMood.ringOpacity * 0.52 - outerFloorRing.mat.opacity) * moodLerp;
     pillarPrimaryMat.color.copy(primaryColor);
     pillarAccentMat.color.copy(accentColor);
     neonHaloMat.color.copy(accentColor);
+    neonHaloMat.opacity = clamp(currentMood.ringOpacity + flashBoost * 0.12, 0.45, 0.98);
     holoGyroMat.color.copy(primaryColor);
-    beaconMat.color.copy(accentColor);
+    holoGyroMat.opacity = clamp(currentMood.ringOpacity * 0.72, 0.3, 0.82);
+    beaconMat.color.copy(moodRimColor);
+    dustMat.color.copy(moodDustColor);
+    dustMat.opacity += (currentMood.dustOpacity - dustMat.opacity) * moodLerp;
 
-    // Overhead holographic ring & spotlight sweep
+    // Overhead broadcast ring & spotlight sweep (frozen under reduced motion)
     if (!reducedMotion) {
-      haloGroup.rotation.y = nowSec * 0.22;
-      holoGyro.rotation.z = nowSec * 0.35;
-      holoGyro.rotation.x = Math.PI * 0.42 + Math.sin(nowSec * 0.5) * 0.14;
+      haloAngle += dt * currentMood.haloSpeed;
+      gyroAngle += dt * (currentMood.haloSpeed * 1.55);
+      haloGroup.rotation.y = haloAngle;
+      holoGyro.rotation.z = gyroAngle;
+      holoGyro.rotation.x = Math.PI * 0.42 + Math.sin(animSec * 0.5) * 0.14;
 
-      const sway = Math.sin(nowSec * 0.48) * 1.4;
-      leftSpot.target.position.set(-1.1 + sway * 0.45, 0.4, -0.5 + Math.cos(nowSec * 0.35) * 0.6);
-      rightSpot.target.position.set(1.1 - sway * 0.45, 0.4, -0.5 + Math.sin(nowSec * 0.38) * 0.6);
+      const sway = Math.sin(animSec * 0.52) * currentMood.swayAmp;
+      leftSpot.target.position.set(-1.1 + sway * 0.45, 0.4, -0.5 + Math.cos(animSec * 0.35) * 0.6);
+      rightSpot.target.position.set(1.1 - sway * 0.45, 0.4, -0.5 + Math.sin(animSec * 0.38) * 0.6);
       leftBeam.rotation.z = -0.52 + sway * 0.06;
       rightBeam.rotation.z = 0.52 - sway * 0.06;
     }
@@ -830,9 +1049,9 @@ export function initStage3D(canvasEl) {
       camera.position.copy(camCurrentPos);
     } else {
       camera.position.set(
-        camCurrentPos.x + Math.sin(nowSec * 0.24) * 0.65,
-        camCurrentPos.y + Math.sin(nowSec * 0.36) * 0.14,
-        camCurrentPos.z + Math.cos(nowSec * 0.2) * 0.32,
+        camCurrentPos.x + Math.sin(animSec * 0.24) * 0.6,
+        camCurrentPos.y + Math.sin(animSec * 0.36) * 0.12,
+        camCurrentPos.z + Math.cos(animSec * 0.2) * 0.3,
       );
     }
     camera.lookAt(camLookAt);
@@ -846,10 +1065,10 @@ export function initStage3D(canvasEl) {
       slot.currentH += (slot.targetH - slot.currentH) * lerpAmt;
       slot.currentR += (slot.targetR - slot.currentR) * lerpAmt;
       slot.currentColor.lerp(slot.targetColor, lerpAmt);
-      applyPedestalGeometry(slot, nowSec, i);
+      applyPedestalGeometry(slot, animSec, i);
     }
 
-    // Ambient floating dust motes
+    // Ambient floating dust motes (frozen under reduced motion)
     if (!reducedMotion) {
       const posAttr = dustGeo.getAttribute("position");
       const arr = posAttr.array;
@@ -863,8 +1082,8 @@ export function initStage3D(canvasEl) {
       posAttr.needsUpdate = true;
     }
 
-    // 3D Confetti burst update
-    if (confettiActive) {
+    // 3D Confetti burst update (cleared immediately under reduced motion)
+    if (confettiActive && !reducedMotion) {
       confettiAge += dt;
       let anyVisible = false;
       for (let i = 0; i < CONFETTI_COUNT; i += 1) {
@@ -872,7 +1091,7 @@ export function initStage3D(canvasEl) {
         p.vy -= 4.2 * dt;
         p.vx *= 1 - 0.65 * dt;
         p.vz *= 1 - 0.65 * dt;
-        p.x += (p.vx + Math.sin(nowSec * 3.8 + p.phase) * 0.55) * dt;
+        p.x += (p.vx + Math.sin(animSec * 3.8 + p.phase) * 0.55) * dt;
         p.y += p.vy * dt;
         p.z += p.vz * dt;
         p.rx += p.vrx * dt;

@@ -299,3 +299,39 @@ def Laws.asset_dotdot_prefix_rejected(rest):
 
 def Laws.asset_double_slash_prefix_rejected(rest):
   {==}
+
+# --- 8. Expanded Viewport, Asset, Privacy, Team & Bounds Proofs ---
+
+def Laws.phone_412x890_valid():
+  {==}
+
+def Laws.tv_3840x2160_valid():
+  {==}
+
+def Laws.asset_route_rejects_backslash_and_null():
+  {==}
+
+def Laws.asset_route_rejects_dot_in_dir():
+  {==}
+
+def Laws.doodle_duel_challenger_hides_champ_drawing():
+  {==}
+
+def Laws.housemate_write_hides_other_traits():
+  {==}
+
+def Laws.chores_handoff_hides_owner_code():
+  {==}
+
+def Laws.chores_unknown_viewer_hides_partner_clue():
+  {==}
+
+def Laws.sort_sprint_team_assignment():
+  {==}
+
+def Laws.vibe_scale_clamp_bounds():
+  {==}
+
+def Laws.pedestal_height_bounded():
+  {==}
+

@@ -1727,6 +1727,27 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
 
             assert_layout_geometry(tv_page, "tv-lobby-1280x720")
 
+            fold_diag = tv_page.evaluate(
+                """() => {
+                    const cards = Array.from(document.querySelectorAll('.game-card'));
+                    const bottoms = cards.map((el) => el.getBoundingClientRect().bottom);
+                    const maxBottom = bottoms.length ? Math.max(...bottoms) : 0;
+                    return {
+                        count: cards.length,
+                        maxBottom,
+                        bottoms,
+                        innerHeight: window.innerHeight,
+                    };
+                }"""
+            )
+            if fold_diag["count"] != 10 or fold_diag["maxBottom"] > 720:
+                raise VerificationError(
+                    f"/tv game cards do not all fit above the 720px fold: "
+                    f"count={fold_diag['count']} (expected 10), "
+                    f"maxBottom={fold_diag['maxBottom']:.1f}px (limit 720px), "
+                    f"bottoms={[round(b, 1) for b in fold_diag['bottoms']]}"
+                )
+
             before_text = tv_page.locator("body").inner_text()
             lang_before = tv_state.get("lang", "en")
             lang_btn = tv_page.locator(
@@ -1759,8 +1780,46 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
             assert_layout_geometry(tv_page, "tv-lobby-after-lang-1280x720")
             log(
                 f"PASS /tv lobby (room={tv_room_code}, qr={box['width']:.0f}x{box['height']:.0f}, "
-                f"art=10/10, lang {lang_before}->{lang_after})"
+                f"art=10/10, fold={fold_diag['maxBottom']:.0f}px, lang {lang_before}->{lang_after})"
             )
+
+            # 1b. TV public/tunnel URL override check
+            log("Browser test: /tv?public=https://pablo-party.nimblr.me...")
+            pub_tv_page = tv_ctx.new_page()
+            attach_error_listeners(pub_tv_page, "tv-public")
+            pub_tv_page.goto(
+                f"{base_url}/tv?public=https://pablo-party.nimblr.me",
+                wait_until="domcontentloaded",
+            )
+            pub_room_loc = pub_tv_page.locator(".room-code-giant").first
+            pub_room_loc.wait_for(state="visible", timeout=10000)
+            pub_tv_page.wait_for_function(
+                r"""() => {
+                    const el = document.querySelector('.room-code-giant');
+                    if (!el) return false;
+                    return /^[A-HJ-NP-Z2-9]{4}$/.test(el.textContent.trim());
+                }""",
+                timeout=10000,
+            )
+            pub_hint_loc = pub_tv_page.locator(".join-url-hint").first
+            pub_hint_loc.wait_for(state="visible", timeout=5000)
+            pub_hint_text = pub_hint_loc.inner_text().strip()
+            if "pablo-party.nimblr.me/?room=" not in pub_hint_text:
+                raise VerificationError(
+                    f"/tv?public=... .join-url-hint missing expected tunnel URL: {pub_hint_text!r}"
+                )
+            pub_svg_loc = pub_tv_page.locator(".qr-frame svg").first
+            pub_svg_loc.wait_for(state="visible", timeout=5000)
+            pub_box = pub_svg_loc.bounding_box()
+            if not pub_box or pub_box["width"] < 40 or pub_box["height"] < 40:
+                raise VerificationError(
+                    f"/tv?public=... inline QR <svg> has invalid bounding box: {pub_box}"
+                )
+            log(
+                f"PASS /tv?public override (hint={pub_hint_text!r}, "
+                f"qr={pub_box['width']:.0f}x{pub_box['height']:.0f})"
+            )
+            pub_tv_page.close()
             tv_ctx.close()
 
             # 2. Mobile phone / at 390x844 + anti-reset polling check
@@ -1784,6 +1843,15 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
             attach_error_listeners(ph_page, "phone")
             ph_page.goto(f"{base_url}/", wait_until="domcontentloaded")
 
+            ph_page.locator("#room-input").wait_for(state="visible", timeout=8000)
+            if ph_page.locator("#server-url-input").count() != 0:
+                raise VerificationError(
+                    "/ mobile join screen should not render #server-url-input in web browsers"
+                )
+            if ph_page.locator(".server-details").count() != 0:
+                raise VerificationError(
+                    "/ mobile join screen should not render .server-details in web browsers"
+                )
             assert_layout_geometry(ph_page, "phone-join-390x844")
             ph_page.locator("#room-input").fill(room)
             ph_page.locator("#name-input").fill("Ana")
@@ -1884,6 +1952,117 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
             if not ana_submitted:
                 raise VerificationError("Canvas fighter submit did not register Ana as submitted")
             log("PASS / mobile drawing canvas stroke + submit")
+
+            # 4. Slide Sabotage browser check (Phone 390x844 + TV 1280x720 during 'present')
+            log("Browser test: slide_sabotage present on Phone (390x844) + TV (1280x720)...")
+            api.action(room, beto.player_id, beto.token, "back_to_lobby", {})
+            api.action(room, beto.player_id, beto.token, "select_game", {"game": "slide_sabotage"})
+            api.action(room, beto.player_id, beto.token, "start_game", {"game": "slide_sabotage"})
+            ss_tv_st, _ = api.get_state(room, role="tv")
+            if ss_tv_st.get("phase") == "pick_title":
+                beto_ss, _ = api.get_state(room, role="player", player_id=beto.player_id)
+                if beto_ss.get("view", {}).get("is_presenter"):
+                    api.action(room, beto.player_id, beto.token, "pick_title", {"title_idx": 0})
+                else:
+                    api.skip_timer(room, beto)
+            ss_tv_st, _ = api.get_state(room, role="tv")
+            if ss_tv_st.get("phase") != "present":
+                raise VerificationError(
+                    f"slide_sabotage did not enter 'present' phase (got {ss_tv_st.get('phase')!r})"
+                )
+
+            def assert_ss_slide_art(page: Any, label: str) -> None:
+                page.locator("#ss-slide-art").wait_for(state="visible", timeout=8000)
+                try:
+                    page.wait_for_function(
+                        """() => {
+                            const img = document.getElementById('ss-slide-art');
+                            return Boolean(img && img.complete && img.naturalWidth > 0);
+                        }""",
+                        timeout=8000,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    diag = page.evaluate(
+                        """() => {
+                            const img = document.getElementById('ss-slide-art');
+                            if (!img) return null;
+                            return {
+                                src: img.getAttribute('src'),
+                                decoding: img.decoding,
+                                complete: img.complete,
+                                naturalWidth: img.naturalWidth,
+                                hidden: img.hidden,
+                            };
+                        }"""
+                    )
+                    raise VerificationError(
+                        f"[{label}] #ss-slide-art failed to load (diag={diag}): {exc}"
+                    ) from exc
+                art_info = page.evaluate(
+                    """() => {
+                        const img = document.getElementById('ss-slide-art');
+                        if (!img) return null;
+                        return {
+                            decoding: img.decoding,
+                            complete: img.complete,
+                            naturalWidth: img.naturalWidth,
+                        };
+                    }"""
+                )
+                if not art_info or art_info["decoding"] != "sync":
+                    raise VerificationError(
+                        f"[{label}] #ss-slide-art expected decoding='sync', got {art_info}"
+                    )
+                if not art_info["complete"] or art_info["naturalWidth"] <= 0:
+                    raise VerificationError(
+                        f"[{label}] #ss-slide-art not loaded cleanly: {art_info}"
+                    )
+
+            assert_ss_slide_art(ph_page, "phone-slide-sabotage-present-390x844")
+            pill_diag = ph_page.evaluate(
+                """() => {
+                    const deck = document.querySelector('.slide-deck');
+                    if (!deck) return { ok: false, reason: 'missing .slide-deck', pills: [] };
+                    const deckRect = deck.getBoundingClientRect();
+                    const pills = Array.from(document.querySelectorAll('.slide-deck .pill-wrap'));
+                    const overflow = pills
+                        .map((el) => {
+                            const r = el.getBoundingClientRect();
+                            return {
+                                text: (el.textContent || '').trim().slice(0, 48),
+                                pillRight: r.right,
+                                deckRight: deckRect.right,
+                            };
+                        })
+                        .filter((item) => item.pillRight > item.deckRight + 1.5);
+                    return {
+                        ok: pills.length > 0 && overflow.length === 0,
+                        pillCount: pills.length,
+                        deckRight: deckRect.right,
+                        overflow,
+                    };
+                }"""
+            )
+            if not pill_diag["ok"]:
+                raise VerificationError(
+                    f"[phone-slide-sabotage-present-390x844] .slide-deck .pill-wrap bounds check failed: {pill_diag}"
+                )
+            assert_layout_geometry(ph_page, "phone-slide-sabotage-present-390x844")
+            log(
+                f"PASS / mobile slide_sabotage present (pills={pill_diag['pillCount']}, decoding=sync)"
+            )
+
+            ss_tv_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+            ss_tv_page = ss_tv_ctx.new_page()
+            attach_error_listeners(ss_tv_page, "tv-slide-sabotage")
+            try:
+                ss_tv_page.goto(f"{base_url}/tv?room={room}", wait_until="domcontentloaded")
+                assert_ss_slide_art(ss_tv_page, "tv-slide-sabotage-present-1280x720")
+                assert_layout_geometry(ss_tv_page, "tv-slide-sabotage-present-1280x720")
+                log("PASS /tv slide_sabotage present (decoding=sync)")
+            finally:
+                ss_tv_ctx.close()
+
             ph_ctx.close()
         finally:
             browser.close()

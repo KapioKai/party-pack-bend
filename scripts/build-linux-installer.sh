@@ -85,9 +85,10 @@ if [ -d "$ROOT_DIR/mobile-tauri" ]; then
 fi
 cp -a "$ROOT_DIR/run.sh" "$PKG_DIR/run.sh"
 cp -a "$ROOT_DIR/install-linux.sh" "$PKG_DIR/install-linux.sh"
+cp -a "$ROOT_DIR/install-ubuntu.sh" "$PKG_DIR/install-ubuntu.sh"
 cp -a "$ROOT_DIR/README.md" "$PKG_DIR/README.md"
 
-chmod +x "$PKG_DIR/party-server" "$PKG_DIR/run.sh" "$PKG_DIR/install-linux.sh"
+chmod +x "$PKG_DIR/party-server" "$PKG_DIR/run.sh" "$PKG_DIR/install-linux.sh" "$PKG_DIR/install-ubuntu.sh"
 
 echo "Creating $TARBALL..."
 tar -czf "$TARBALL" -C "$STAGE_DIR" party-pack-bend
@@ -137,13 +138,13 @@ echo "Extracting Party Pack Bend into ${TARGET_PARENT}/party-pack-bend ..."
 tail -n +"$ARCHIVE_LINE" "$0" | tar -xzf - -C "$TARGET_PARENT"
 
 DEST="${TARGET_PARENT}/party-pack-bend"
-chmod +x "$DEST/party-server" "$DEST/run.sh" "$DEST/install-linux.sh"
+chmod +x "$DEST/party-server" "$DEST/run.sh" "$DEST/install-linux.sh" "$DEST/install-ubuntu.sh"
 
 if command -v ldd >/dev/null 2>&1; then
   if ldd "$DEST/party-server" 2>&1 | grep -q "not found"; then
     echo "Warning: some shared libraries required by party-server were not found:" >&2
     ldd "$DEST/party-server" | grep "not found" >&2 || true
-    echo "You can rebuild locally via: cd \"$DEST\" && ./install-linux.sh" >&2
+    echo "You can rebuild locally via: cd \"$DEST\" && ./install-ubuntu.sh" >&2
   fi
 fi
 

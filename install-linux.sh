@@ -34,14 +34,59 @@ case "$ARCH" in
     ;;
 esac
 
-if ! command -v clang >/dev/null 2>&1; then
-  echo "Error: 'clang' is required to compile Bend binaries to native code." >&2
-  echo "Install it via your package manager (e.g., sudo apt-get install -y clang) and re-run." >&2
+if [ ! -d "$SCRIPT_DIR/web" ]; then
+  echo "Error: missing '$SCRIPT_DIR/web/' directory. Run this script from the repository root." >&2
   exit 1
 fi
 
-if [ ! -d "$SCRIPT_DIR/web" ]; then
-  echo "Error: missing '$SCRIPT_DIR/web/' directory. Run this script from the repository root." >&2
+ensure_system_deps() {
+  local missing_pkgs=()
+  if ! command -v clang >/dev/null 2>&1; then
+    missing_pkgs+=("clang")
+  fi
+  if ! command -v curl >/dev/null 2>&1; then
+    missing_pkgs+=("curl")
+  fi
+  if ! command -v tar >/dev/null 2>&1; then
+    missing_pkgs+=("tar")
+  fi
+  if ! command -v gzip >/dev/null 2>&1; then
+    missing_pkgs+=("gzip")
+  fi
+  if [ ! -s /etc/ssl/certs/ca-certificates.crt ]; then
+    missing_pkgs+=("ca-certificates")
+  fi
+
+  if [ "${#missing_pkgs[@]}" -eq 0 ]; then
+    return 0
+  fi
+
+  if command -v apt-get >/dev/null 2>&1; then
+    echo "Installing missing system packages: ${missing_pkgs[*]}..."
+    if [ "$(id -u)" -eq 0 ]; then
+      DEBIAN_FRONTEND=noninteractive apt-get update -qq
+      DEBIAN_FRONTEND=noninteractive apt-get install -y "${missing_pkgs[@]}"
+    elif command -v sudo >/dev/null 2>&1; then
+      sudo apt-get update -qq
+      sudo apt-get install -y "${missing_pkgs[@]}"
+    else
+      echo "Error: missing required packages (${missing_pkgs[*]}) and 'sudo' is not available." >&2
+      echo "Run as root or install them manually:" >&2
+      echo "  apt-get update && apt-get install -y clang curl ca-certificates tar gzip" >&2
+      exit 1
+    fi
+  elif ! command -v clang >/dev/null 2>&1; then
+    echo "Error: 'clang' is required to compile Bend binaries to native code." >&2
+    echo "Install it via your package manager (e.g., sudo apt-get install -y clang) and re-run." >&2
+    exit 1
+  fi
+}
+
+ensure_system_deps
+
+if ! command -v clang >/dev/null 2>&1; then
+  echo "Error: 'clang' is required to compile Bend binaries to native code." >&2
+  echo "Install it via your package manager (e.g., sudo apt-get install -y clang) and re-run." >&2
   exit 1
 fi
 
@@ -107,6 +152,11 @@ else
   echo "Found bend at: $(command -v bend)"
 fi
 
+if [ -x "$HOME/.bend/bin/bend" ]; then
+  mkdir -p "$HOME/.local/bin"
+  ln -sf "$HOME/.bend/bin/bend" "$HOME/.local/bin/bend"
+fi
+
 if [ -f "$SCRIPT_DIR/src/ui_client.bend" ]; then
   UI_MJS="$SCRIPT_DIR/web/ui_bend.mjs"
   need_ui=0
@@ -126,7 +176,14 @@ if [ -f "$SCRIPT_DIR/src/ui_client.bend" ]; then
   fi
 fi
 
+need_server=0
 if [ ! -x "$SCRIPT_DIR/party-server" ]; then
+  need_server=1
+elif [ -n "$(find "$SCRIPT_DIR/src" -name '*.bend' -newer "$SCRIPT_DIR/party-server" -print -quit 2>/dev/null || true)" ]; then
+  need_server=1
+fi
+
+if [ "$need_server" -eq 1 ]; then
   echo "Compiling party-server..."
   BEND_NO_TELEMETRY=1 bend src/main.bend -o "$SCRIPT_DIR/party-server"
 fi
@@ -140,6 +197,43 @@ if [ -f "$SCRIPT_DIR/PROOF.bend" ]; then
   fi
 fi
 
-echo "Install complete!"
-echo "Start the server with: ./run.sh [port]"
-echo "Default port is 8080. Open /tv on your TV and / on each phone."
+mkdir -p "$HOME/.local/bin"
+LAUNCHER="$HOME/.local/bin/party-pack-bend"
+{
+  printf '#!/usr/bin/env bash\n'
+  printf 'exec %q "$@"\n' "$SCRIPT_DIR/run.sh"
+} > "$LAUNCHER"
+chmod +x "$LAUNCHER"
+
+APPS_DIR="$HOME/.local/share/applications"
+if mkdir -p "$APPS_DIR" 2>/dev/null; then
+  DESKTOP_EXEC_PATH="${SCRIPT_DIR//\\/\\\\}"
+  DESKTOP_EXEC_PATH="${DESKTOP_EXEC_PATH//\"/\\\"}"
+  DESKTOP_EXEC_PATH="${DESKTOP_EXEC_PATH//\$/\\\$}"
+  DESKTOP_EXEC_PATH="${DESKTOP_EXEC_PATH//\`/\\\`}"
+  cat > "$APPS_DIR/party-pack-bend.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Party Pack Bend
+Comment=Self-hosted bilingual party game pack (TV + phones)
+Exec="${DESKTOP_EXEC_PATH}/run.sh" --open
+Terminal=true
+Categories=Game;
+EOF
+fi
+
+echo ""
+echo "============================================================"
+echo "  Party Pack Bend install complete!"
+echo "============================================================"
+echo "  CLI launcher:    $LAUNCHER"
+echo "  Desktop entry:   $APPS_DIR/party-pack-bend.desktop"
+echo ""
+echo "  Next steps on Ubuntu:"
+echo "    ./run.sh                                          # LAN server (port 8080)"
+echo "    ./run.sh --open                                   # Start & open TV browser"
+echo "    ./run.sh --public-url https://pablo-party.nimblr.me  # Link TV QR to HTTPS tunnel"
+echo "    sudo ufw allow 8080/tcp                           # Allow phones on home Wi-Fi"
+echo ""
+echo "  Open /tv on your TV and / on each phone."
+echo "============================================================"

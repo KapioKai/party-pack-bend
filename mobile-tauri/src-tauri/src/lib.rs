@@ -54,7 +54,7 @@ fn extract_host_port(raw_url: &str) -> Result<String, String> {
 
 #[tauri::command]
 fn get_default_server_url() -> String {
-    "http://192.168.1.100:8080".to_string()
+    "https://pablo-party.nimblr.me".to_string()
 }
 
 #[tauri::command]

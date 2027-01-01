@@ -8,6 +8,10 @@ import ./src/ui_client.bend as C
 import ./src/games/bluffalo.bend as GB
 import ./src/games/vibe_scale.bend as GV
 import ./src/games/clue_babble.bend as GC
+import ./src/games/doodle_duel.bend as GD
+import ./src/games/housemate_chaos.bend as GH
+import ./src/games/chores_from_hell.bend as GCF
+import ./src/games/sort_sprint.bend as GSS
 import ./src/asset_path.bend as AP
 
 # --- 1. Viewport & Non-Overlapping UI (src/ui_layout.bend) ---
@@ -258,3 +262,132 @@ law asset_dotdot_prefix_rejected:
 law asset_double_slash_prefix_rejected:
   for rest: String
   {asset_route_is_none(AP.resolve_asset_route("/assets//" ++ rest)) == True{} : Bool}
+
+# --- 8. Expanded Viewport, Asset, Privacy, Team & Bounds Laws ---
+
+law phone_412x890_valid:
+  {L.layout_all_valid(L.compute_phone_layout(412, 890)) == True{} : Bool}
+
+law tv_3840x2160_valid:
+  {L.layout_all_valid(L.compute_tv_layout(3840, 2160)) == True{} : Bool}
+
+def asset_backslash_path() -> String:
+  "/assets/" ++ SCon{Chr{97}, SCon{Chr{92}, SCon{Chr{98}, ".jpg"}}}
+
+def asset_null_path() -> String:
+  "/assets/" ++ SCon{Chr{97}, SCon{Chr{0}, ".jpg"}}
+
+law asset_route_rejects_backslash_and_null:
+  {Bool.and(
+    asset_route_is_none(AP.resolve_asset_route(asset_backslash_path())),
+    Bool.and(
+      asset_route_is_none(AP.resolve_asset_route(asset_null_path())),
+      asset_route_is_none(AP.resolve_asset_route("/assets/images/"))
+    )
+  ) == True{} : Bool}
+
+law asset_route_rejects_dot_in_dir:
+  {Bool.and(
+    asset_route_is_none(AP.resolve_asset_route("/assets/foo.bar/a.jpg")),
+    asset_route_is_none(AP.resolve_asset_route("/assets/foo./a.jpg"))
+  ) == True{} : Bool}
+
+def sample_doodle_state() -> T.GameState:
+  T.GS_DoodleDuel{
+    [T.PRef{0, "p1", "p2", "Toast Champion", "Campeón del Pan", "Crisp", "Crujiente", "", "", "title"}],
+    [T.EntryRec{"c_0", "p1", 0, "SecretChamp", "77,88,199,211", 1, False{}}],
+    Nil{}, 0, Nil{}
+  }
+
+law doodle_duel_challenger_hides_champ_drawing:
+  {Bool.or(
+    String.contains(GD.render_view(sample_doodle_state(), sample_players_2(), "draw_challenger", 1, 2, T.LangEN{}, False{}, "p2"), "77,88,199,211"),
+    Bool.or(
+      String.contains(GD.render_view(sample_doodle_state(), sample_players_2(), "draw_challenger", 1, 2, T.LangEN{}, True{}, ""), "77,88,199,211"),
+      String.contains(GD.render_view(sample_doodle_state(), sample_players_2(), "draw_challenger", 1, 2, T.LangEN{}, False{}, "p2"), "SecretChamp")
+    )
+  ) == False{} : Bool}
+
+def sample_housemate_state() -> T.GameState:
+  T.GS_HousemateChaos{
+    [
+      T.PRef{1, "", "", "Who ate the pie?", "¿Quién comió el pay?", "", "", "", "", "prompt"},
+      T.PRef{100, "p1", "", "SecretSnackSpy", "EspíaDeBotanas", "Hoard chips.", "Esconde papitas.", "", "", "trait"},
+      T.PRef{101, "p2", "", "CouchDetective", "DetectiveSofá", "Blame the cat.", "Culpa al gato.", "", "", "trait"}
+    ],
+    Nil{}, Nil{}, 0, [T.KVPair{"round", "1"}]
+  }
+
+law housemate_write_hides_other_traits:
+  {Bool.or(
+    String.contains(GH.render_view(sample_housemate_state(), sample_players_2(), "write", 1, 2, T.LangEN{}, False{}, "p2"), "SecretSnackSpy"),
+    Bool.or(
+      String.contains(GH.render_view(sample_housemate_state(), sample_players_2(), "write", 1, 2, T.LangEN{}, True{}, ""), "SecretSnackSpy"),
+      String.contains(GH.render_view(sample_housemate_state(), sample_players_2(), "write", 1, 2, T.LangEN{}, False{}, "p1"), "CouchDetective")
+    )
+  ) == False{} : Bool}
+
+def sample_chores_state() -> T.GameState:
+  T.GS_ChoresFromHell{
+    [T.PRef{1000, "", "", "Relay spare key", "Pasa la clave", "Ask buddy", "Pregunta", "partner_handoff", "partner_handoff", "coop"}],
+    [T.EntryRec{"ct_1_0_1", "p1", 0, "partner_handoff", "TACO", 1000, False{}}],
+    Nil{}, 0, [T.KVPair{"fscore", "0"}, T.KVPair{"scount", "0"}]
+  }
+
+law chores_handoff_hides_owner_code:
+  {Bool.and(
+    Bool.not(String.contains(GCF.render_view(sample_chores_state(), sample_players_2(), "day", 1, 3, T.LangEN{}, False{}, "p1"), "TACO")),
+    String.contains(GCF.render_view(sample_chores_state(), sample_players_2(), "day", 1, 3, T.LangEN{}, False{}, "p2"), "TACO")
+  ) == True{} : Bool}
+
+law chores_unknown_viewer_hides_partner_clue:
+  {Bool.and(
+    Bool.not(String.contains(GCF.render_view(sample_chores_state(), sample_players_2(), "day", 1, 3, T.LangEN{}, False{}, "ghost"), "TACO")),
+    String.contains(GCF.render_view(sample_chores_state(), sample_players_2(), "day", 1, 3, T.LangEN{}, False{}, "ghost"), "\"partner_clue\":null")
+  ) == True{} : Bool}
+
+law sort_sprint_team_assignment:
+  {Bool.and(
+    String.eq(GSS.player_team(sample_players_2(), "p1"), "0"),
+    Bool.and(
+      String.eq(GSS.player_team(sample_players_2(), "p2"), "1"),
+      String.eq(GSS.player_team(sample_players_2(), "ghost"), "")
+    )
+  ) == True{} : Bool}
+
+law vibe_scale_clamp_bounds:
+  {Bool.and(
+    U32.is_eq(U.u32_clamp(0, 1, GV.round_max_scale(1)), 1),
+    Bool.and(
+      U32.is_eq(U.u32_clamp(99, 1, GV.round_max_scale(1)), 10),
+      Bool.and(
+        U32.is_eq(U.u32_clamp(5, 1, GV.round_max_scale(2)), 5),
+        Bool.and(
+          U32.is_eq(U.u32_clamp(0, 0, GV.round_max_scale(3)), 0),
+          U32.is_eq(U.u32_clamp(250, 0, GV.round_max_scale(3)), 100)
+        )
+      )
+    )
+  ) == True{} : Bool}
+
+def ped_h_in_bounds(+h: U32) -> Bool:
+  Bool.and(U32.is_ge(h, 60), U32.is_le(h, 240))
+
+law pedestal_height_bounded:
+  {Bool.and(
+    ped_h_in_bounds(S3.pedestal_height_cm(False{}, 0, 100, False{})),
+    Bool.and(
+      ped_h_in_bounds(S3.pedestal_height_cm(False{}, 500, 100, True{})),
+      Bool.and(
+        ped_h_in_bounds(S3.pedestal_height_cm(True{}, 0, 1000, False{})),
+        Bool.and(
+          ped_h_in_bounds(S3.pedestal_height_cm(True{}, 500, 1000, True{})),
+          Bool.and(
+            ped_h_in_bounds(S3.pedestal_height_cm(True{}, 1000, 1000, True{})),
+            ped_h_in_bounds(S3.pedestal_height_cm(True{}, 9999999, 1000000, True{}))
+          )
+        )
+      )
+    )
+  ) == True{} : Bool}
+

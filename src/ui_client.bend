@@ -218,16 +218,18 @@ def speech_for_phase(+phase: String, +is_es: Bool, +winner: String, +line: Strin
 
 def host_speech(state_json: String) -> String:
   +root = J.parse(state_json)
-  phase = J.get_str(root, "phase", "lobby")
+  +phase = J.get_str(root, "phase", "lobby")
   lang = J.get_str(root, "lang", "en")
   is_es = String.starts_with(String.to_lower(lang), "es")
   +v = J.get_obj(root, "view")
   winner = J.get_str(v, "winner_name", "")
+  is_rev = String.eq(phase, "reveal")
+  secret_fb = U.pick_str(is_rev, J.get_str(v, "secret_word", ""), "")
   line = first_nonempty(
     J.get_str(v, "prompt", ""),
     first_nonempty(
       J.get_str(v, "title", ""),
-      J.get_str(v, "secret_word", "")
+      secret_fb
     )
   )
   speech_for_phase(phase, is_es, winner, line)
