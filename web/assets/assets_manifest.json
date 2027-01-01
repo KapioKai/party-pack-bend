@@ -1,8 +1,8 @@
 {
   "version": 3,
   "counts": {
-    "total_visuals": 142,
-    "nano_banana_jpg": 93,
+    "total_visuals": 144,
+    "nano_banana_jpg": 95,
     "vector_svg": 49,
     "catalog_target": 200,
     "pending_after_quota_reset": 58,
@@ -168,6 +168,36 @@
         "chores_from_hell_intro",
         "chores_from_hell_rules",
         "tut_chores_from_hell"
+      ]
+    },
+    {
+      "id": "dream_deck",
+      "name_es": "Baraja de Sueños",
+      "name_en": "Dream Deck",
+      "wave": 2,
+      "card_image": "images/games/dream_deck.jpg",
+      "stage_image": "",
+      "voices": [
+        "dream_deck_clue",
+        "dream_deck_intro",
+        "dream_deck_rules",
+        "dream_deck_vote",
+        "tut_dream_deck"
+      ]
+    },
+    {
+      "id": "maraton",
+      "name_es": "Maratón",
+      "name_en": "Maratón",
+      "wave": 2,
+      "card_image": "images/games/maraton.jpg",
+      "stage_image": "",
+      "voices": [
+        "maraton_ignorancia",
+        "maraton_intro",
+        "maraton_rules",
+        "maraton_steal",
+        "tut_maraton"
       ]
     }
   ],
