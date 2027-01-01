@@ -617,7 +617,7 @@ def voter_badge_of(mp: Maybe<&2, T.Player>, +fallback_id: String) -> String:
       J.obj([
         J.field_str("id", fallback_id),
         J.field_str("name", fallback_id),
-        J.field_str("avatar", "😀"),
+        J.field_str("avatar", "star"),
         J.field_str("color", "#f7b731")
       ])
     case Some{T.PlayerRec{id, nm, _, av, col, _, _}}:

@@ -326,7 +326,7 @@ def maybe_inject_bot(+entries: List<&2, T.Entry>, +players: List<&2, T.Player>, 
 
 def qc_owner_label(+players: List<&2, T.Player>, +owner: String, +lang: T.Lang) -> String:
   U.if_lazy(String, String.eq(owner, "__BOT__"),
-    _ => U.lang_text(lang, "🤖 House Bot", "🤖 Bot Comediante"),
+    _ => U.lang_text(lang, "House Bot", "Bot de Casa"),
     _ => U.player_name(players, owner))
 
 # --- Phase transitions ---

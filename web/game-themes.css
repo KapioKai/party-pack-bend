@@ -2030,15 +2030,17 @@ body[data-game="slide_sabotage"] .ss-audience-paddles {
 body[data-game="slide_sabotage"] .ss-audience-paddles > .btn,
 body[data-game="slide_sabotage"] .ss-audience-paddles > button {
   min-block-size: 74px;
-  border: 4px solid #070606;
-  border-radius: 14px;
-  box-shadow: 0 7px 0 #070606;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.34), inset 0 -4px 0 rgba(7, 6, 6, 0.28);
+  filter: drop-shadow(0 5px 0 #070606);
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  transition: transform 90ms var(--ease-out), box-shadow 90ms var(--ease-out), filter 120ms var(--ease-out);
+  transition: transform 90ms var(--ease-out), filter 90ms var(--ease-out);
 }
 
 body[data-game="slide_sabotage"] .ss-audience-paddles > :first-child {
@@ -2053,8 +2055,8 @@ body[data-game="slide_sabotage"] .ss-audience-paddles > :last-child {
 
 body[data-game="slide_sabotage"] .ss-audience-paddles > .btn:active:not(:disabled),
 body[data-game="slide_sabotage"] .ss-audience-paddles > button:active:not(:disabled) {
-  transform: translateY(5px);
-  box-shadow: 0 2px 0 #070606;
+  transform: translateY(3px);
+  filter: drop-shadow(0 2px 0 #070606);
 }
 
 /* =====================================================================
@@ -4276,20 +4278,20 @@ body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) .topbar-controls
 body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) .topbar-controls .btn-chip {
   min-block-size: 28px;
   padding: 0.2rem 0.5rem;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--font-clay);
   font-size: 0.72rem;
   font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: none;
+  border: 2px solid #070606;
+  box-shadow: 2px 2px 0 #070606;
 }
 
 body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) .topbar-controls .room-mini-chip {
   font-family: var(--font-clock);
   font-size: 0.7rem;
   padding: 0.18rem 0.52rem;
-  border-radius: 999px;
-  border-width: 1px;
+  border-radius: 0;
+  border-width: 1.5px;
   box-shadow: none;
 }
 
@@ -5639,39 +5641,51 @@ body.role-player[data-game="slide_sabotage"] .phone-topbar {
   font-family: var(--font-broadcast);
 }
 
-/* Physical buzzer submit depth across Worlds 1–5 phones (WCAG >= 4.5:1) */
+/* Physical buzzer submit depth across Worlds 1–5 phones (WCAG >= 4.5:1, zero rounded squares) */
 body.role-player[data-game="quip_clash"] .btn-primary,
 body.role-player[data-game="quip_clash"] .btn-peri {
   font-family: var(--font-clay);
   font-weight: 700;
-  border: 2.5px solid #1b286b;
-  border-radius: 16px;
+  border: 0;
+  border-radius: 0;
   background: #ffd23f;
   color: #102057;
-  box-shadow: 0 6px 0 #1b286b, 0 10px 18px rgba(6, 10, 34, 0.36);
-  transition: transform 90ms var(--ease-out), box-shadow 90ms var(--ease-out);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.42), inset 0 -4px 0 rgba(27, 40, 107, 0.3);
+  filter: drop-shadow(0 5px 0 #1b286b);
+  transition: transform 90ms var(--ease-out), filter 90ms var(--ease-out);
 }
 
 body.role-player[data-game="quip_clash"] .btn-peri {
   background: #fff9ef;
   color: #171c3a;
+  clip-path: none;
+  border: 3px solid #1b286b;
+  box-shadow: 4px 4px 0 #1b286b;
+  filter: none;
 }
 
 body.role-player[data-game="bluffalo"] .btn-primary,
 body.role-player[data-game="bluffalo"] .btn-peri {
   font-family: var(--font-clay);
   font-weight: 700;
-  border: 2.5px solid #6b4514;
-  border-radius: 10px;
+  border: 0;
+  border-radius: 0;
   background: #eab308;
   color: #24150c;
-  box-shadow: 0 6px 0 #3f260b, 0 10px 16px rgba(0, 0, 0, 0.35);
-  transition: transform 90ms var(--ease-out), box-shadow 90ms var(--ease-out);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.36), inset 0 -4px 0 rgba(63, 38, 11, 0.32);
+  filter: drop-shadow(0 5px 0 #3f260b);
+  transition: transform 90ms var(--ease-out), filter 90ms var(--ease-out);
 }
 
 body.role-player[data-game="bluffalo"] .btn-peri {
   background: #fbf3de;
   color: #24150c;
+  clip-path: none;
+  border: 3px solid #6b4514;
+  box-shadow: 4px 4px 0 #3f260b;
+  filter: none;
 }
 
 body.role-player[data-game="doodle_duel"] .btn-teal,
@@ -5680,9 +5694,12 @@ body.role-player[data-game="doodle_duel"] .btn-primary {
   font-family: var(--font-comic);
   font-weight: 400;
   letter-spacing: 0.06em;
-  border: 3px solid #070606;
-  box-shadow: 0 6px 0 #070606;
-  transition: transform 90ms var(--ease-out), box-shadow 90ms var(--ease-out);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.34), inset 0 -4px 0 rgba(7, 6, 6, 0.28);
+  filter: drop-shadow(0 5px 0 #070606);
+  transition: transform 90ms var(--ease-out), filter 90ms var(--ease-out);
 }
 
 body.role-player[data-game="doodle_duel"] .btn-teal {
@@ -5701,10 +5718,12 @@ body.role-player[data-game="vibe_scale"] .btn-teal {
   font-size: 1.18rem;
   background: #22d3ee;
   color: #08242b;
-  border: 2.5px solid #08242b;
-  border-radius: 12px;
-  box-shadow: 0 6px 0 #08242b;
-  transition: transform 90ms var(--ease-out), box-shadow 90ms var(--ease-out);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 0 rgba(8, 36, 43, 0.3);
+  filter: drop-shadow(0 5px 0 #08242b);
+  transition: transform 90ms var(--ease-out), filter 90ms var(--ease-out);
 }
 
 body.role-player[data-game="slide_sabotage"] .btn-amber,
@@ -5713,9 +5732,12 @@ body.role-player[data-game="slide_sabotage"] .ss-audience-paddles > :last-child 
   font-family: var(--font-broadcast);
   font-weight: 400;
   letter-spacing: 0.04em;
-  border: 3px solid #0b0e14;
-  box-shadow: 0 6px 0 #0b0e14;
-  transition: transform 90ms var(--ease-out), box-shadow 90ms var(--ease-out);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.34), inset 0 -4px 0 rgba(11, 14, 20, 0.28);
+  filter: drop-shadow(0 5px 0 #0b0e14);
+  transition: transform 90ms var(--ease-out), filter 90ms var(--ease-out);
 }
 
 body.role-player[data-game="slide_sabotage"] .ss-audience-paddles > :first-child {
@@ -5729,17 +5751,21 @@ body.role-player[data-game="slide_sabotage"] .ss-audience-paddles > :last-child 
 }
 
 body.role-player[data-game="quip_clash"] .btn-primary:active:not(:disabled),
-body.role-player[data-game="quip_clash"] .btn-peri:active:not(:disabled),
 body.role-player[data-game="bluffalo"] .btn-primary:active:not(:disabled),
-body.role-player[data-game="bluffalo"] .btn-peri:active:not(:disabled),
 body.role-player[data-game="doodle_duel"] .btn-teal:active:not(:disabled),
 body.role-player[data-game="doodle_duel"] .btn-coral:active:not(:disabled),
 body.role-player[data-game="vibe_scale"] .btn-primary:active:not(:disabled),
 body.role-player[data-game="vibe_scale"] .btn-teal:active:not(:disabled),
 body.role-player[data-game="slide_sabotage"] .btn-amber:active:not(:disabled),
 body.role-player[data-game="slide_sabotage"] .ss-audience-paddles > button:active:not(:disabled) {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 rgba(7, 6, 6, 0.85);
+  transform: translateY(3px);
+  filter: drop-shadow(0 2px 0 rgba(7, 6, 6, 0.9));
+}
+
+body.role-player[data-game="quip_clash"] .btn-peri:active:not(:disabled),
+body.role-player[data-game="bluffalo"] .btn-peri:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #070606;
 }
 /* =====================================================================
  * PARTY PACK BEND v2.0.0 — Broadcast Studio UI Overhaul (Part B)
@@ -9696,3 +9722,988 @@ body.role-player[data-game="vibe_scale"] .phone-topbar {
 body.role-player[data-game="slide_sabotage"] .phone-topbar {
   background: #14171f;
 }
+
+/* =====================================================================
+ * PARTY PACK BEND v5.0 — Game-World Button Silhouettes,
+ * Clue Babble Descending Spiral Wheel & Fullscreen Draw Theme Harmony
+ * ===================================================================== */
+
+/* 1. Doodle Duel: angled comic parallelograms for vote/CTA buttons */
+body[data-game="doodle_duel"] .btn-primary,
+body[data-game="doodle_duel"] .btn-teal,
+body[data-game="doodle_duel"] .btn-coral,
+body[data-game="doodle_duel"] .dd-next-name-btn,
+body[data-game="doodle_duel"] .dd-lock-btn {
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -4px 0 rgba(7, 6, 6, 0.28);
+  filter: drop-shadow(0 4px 0 #070606);
+  transition: transform 90ms var(--ease-out), filter 90ms var(--ease-out);
+}
+
+body[data-game="doodle_duel"] .btn-primary:active:not(:disabled),
+body[data-game="doodle_duel"] .btn-teal:active:not(:disabled),
+body[data-game="doodle_duel"] .btn-coral:active:not(:disabled),
+body[data-game="doodle_duel"] .dd-next-name-btn:active:not(:disabled),
+body[data-game="doodle_duel"] .dd-lock-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  filter: drop-shadow(0 1px 0 #070606);
+}
+
+body[data-game="doodle_duel"] .dd-rand-name-btn,
+body[data-game="doodle_duel"] .dd-back-draw-btn {
+  border-radius: 0;
+  border: 3px solid #070606;
+  box-shadow: 3px 3px 0 #070606;
+}
+
+/* 2. Flea Market: notched antique ticket silhouettes for action buttons */
+body[data-game="flea_market"] .btn-primary,
+body[data-game="flea_market"] .btn-amber,
+body[data-game="flea_market"] .btn-teal,
+body[data-game="flea_market"] .btn-coral,
+body[data-game="flea_market"] .btn-xl {
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(
+    9px 0,
+    calc(100% - 9px) 0,
+    calc(100% - 9px) 5px,
+    calc(100% - 5px) 9px,
+    100% 9px,
+    100% calc(100% - 9px),
+    calc(100% - 5px) calc(100% - 9px),
+    calc(100% - 9px) calc(100% - 5px),
+    calc(100% - 9px) 100%,
+    9px 100%,
+    9px calc(100% - 5px),
+    5px calc(100% - 9px),
+    0 calc(100% - 9px),
+    0 9px,
+    5px 9px,
+    9px 5px
+  );
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 248, 220, 0.35),
+    inset 0 -4px 0 rgba(36, 20, 12, 0.32);
+  filter: drop-shadow(0 4px 0 #070606);
+}
+
+body[data-game="flea_market"] .btn-secondary,
+body[data-game="flea_market"] .btn-ghost {
+  border-radius: 0;
+  border: 3px solid #070606;
+  box-shadow: 4px 4px 0 #070606;
+}
+
+/* 3. Clue Babble: bold beveled magnetic tiles for phone word bank */
+body[data-game="clue_babble"] .cb-phone-magnets .word-pill,
+body[data-game="clue_babble"] .word-pill {
+  border-radius: 0;
+  border: 2.5px solid #070606;
+  box-shadow:
+    0 4px 0 #070606,
+    inset 0 3px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 0 rgba(15, 35, 41, 0.18);
+  transition:
+    transform var(--dur-press, 90ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-press, 90ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+body[data-game="clue_babble"] .cb-phone-magnets .word-pill.is-template,
+body[data-game="clue_babble"] .word-pill.is-template {
+  box-shadow:
+    0 4px 0 #6c4f00,
+    inset 0 3px 0 #fffbe6,
+    inset 0 -3px 0 rgba(108, 79, 0, 0.25);
+}
+
+body[data-game="clue_babble"] .word-pill:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #070606;
+}
+
+/* 4. Maratón: crisp octagonal buzzers */
+body[data-game="maraton"] .maraton-lvl-btn,
+body[data-game="maraton"] .maraton-opt-btn,
+body[data-game="maraton"] .maraton-btn-options,
+body[data-game="maraton"] .maraton-btn-pass,
+body[data-game="maraton"] .maraton-goal-btn {
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -4px 0 rgba(4, 23, 17, 0.32);
+  filter: drop-shadow(0 4px 0 #041711);
+  transition:
+    transform 100ms var(--ease-out),
+    filter 100ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
+body[data-game="maraton"] .maraton-lvl-btn:hover:not(:disabled),
+body[data-game="maraton"] .maraton-opt-btn:hover:not(:disabled),
+body[data-game="maraton"] .maraton-btn-options:hover:not(:disabled),
+body[data-game="maraton"] .maraton-btn-pass:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06) drop-shadow(0 6px 0 #041711);
+}
+
+body[data-game="maraton"] .maraton-lvl-btn:active:not(:disabled),
+body[data-game="maraton"] .maraton-opt-btn:active:not(:disabled),
+body[data-game="maraton"] .maraton-btn-options:active:not(:disabled),
+body[data-game="maraton"] .maraton-btn-pass:active:not(:disabled) {
+  transform: translateY(3px);
+  filter: drop-shadow(0 1px 0 #041711);
+}
+
+body[data-game="maraton"] .maraton-opt-btn .opt-letter {
+  border-radius: 0;
+}
+
+body[data-game="maraton"] .maraton-goal-btn {
+  clip-path: polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+  filter: drop-shadow(0 3px 0 #041711);
+}
+
+/* =====================================================================
+ * 5. Clue Babble Descending Spiral Wheel (TV Stage)
+ * ===================================================================== */
+body.role-tv[data-game="clue_babble"] .cb-board.cb-board-spiral,
+body[data-game="clue_babble"] .cb-board-spiral {
+  max-inline-size: 1180px;
+  inline-size: 100%;
+  margin-inline: auto;
+  padding: 0;
+  background: transparent;
+  background-image: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 0.45rem;
+}
+
+body.role-tv[data-game="clue_babble"] .cb-board-spiral::before,
+body[data-game="clue_babble"] .cb-board-spiral::before {
+  display: none;
+}
+
+.cb-wheel-stage {
+  position: relative;
+  inline-size: 100%;
+  block-size: clamp(410px, 66dvh, 515px);
+  overflow: hidden;
+  border-radius: 0;
+  background:
+    radial-gradient(rgba(253, 224, 71, 0.08) 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(ellipse 68% 62% at 50% 42%, #2c2130 0%, #1b1726 54%, #100f18 100%);
+  border-block: 4px solid #d9a841;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 243, 199, 0.42),
+    inset 0 -2px 0 rgba(255, 243, 199, 0.35),
+    0 6px 0 #070606;
+}
+
+.cb-spiral-wheel {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.cb-wheel-svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+/* Central Presenter Medallion Hub */
+.cb-wheel-hub {
+  position: absolute;
+  left: 50%;
+  top: 39%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-inline-size: 158px;
+  max-inline-size: 210px;
+  padding: 0.65rem 0.9rem;
+  text-align: center;
+  color: #fff8e6;
+  background: linear-gradient(165deg, #2b223b 0%, #161224 100%);
+  border: 3.5px solid #d9a841;
+  border-radius: 0;
+  clip-path: polygon(
+    18px 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0 calc(100% - 18px),
+    0 18px
+  );
+  filter: drop-shadow(0 6px 0 #070606);
+}
+
+.cb-hub-avatar-slot {
+  display: grid;
+  place-items: center;
+}
+
+.cb-hub-avatar,
+.cb-hub-avatar-svg {
+  inline-size: 46px;
+  block-size: 46px;
+  border: 3px solid #fde047;
+  box-shadow: 0 3px 0 #070606;
+}
+
+.cb-hub-name {
+  font-family: var(--font-broadcast);
+  font-size: 1.02rem;
+  line-height: 1.1;
+  color: #ffffff;
+  max-inline-size: 17ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cb-hub-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.14rem 0.5rem;
+  background: #fde047;
+  color: #181330;
+  border: 2px solid #070606;
+  font-family: var(--font-clock);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cb-hub-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-start: 0.1rem;
+}
+
+.cb-hub-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #99f6e4;
+}
+
+.cb-hub-ico {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Spiral Items Layer */
+.cb-spiral-items {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.cb-spiral-node {
+  position: absolute;
+  left: var(--sx, 50%);
+  top: var(--sy, 50%);
+  transform: translate(-50%, -50%) rotate(var(--srot, 0deg)) scale(var(--sscale, 1));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  border-radius: 0;
+  will-change: transform;
+  overflow-wrap: anywhere;
+}
+
+.cb-spiral-node.is-empty {
+  opacity: 0.44;
+  border-style: dashed;
+}
+
+.cb-spiral-node.is-clue {
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  max-inline-size: 215px;
+  padding: 0.34rem 0.66rem;
+  background: #fff3cc;
+  color: #181330;
+  border: 3px solid #070606;
+  box-shadow: 4px 4px 0 #070606;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(0.84rem, 0.76rem + 0.32vw, 1rem);
+  line-height: 1.18;
+}
+
+.cb-spiral-node.is-clue[data-ring="2"] {
+  background: #f5f0e1;
+  font-size: clamp(0.78rem, 0.7rem + 0.25vw, 0.92rem);
+}
+
+.cb-spiral-node.is-hero {
+  z-index: 30;
+  max-inline-size: 560px;
+  padding: 0.56rem 1.15rem;
+  background: linear-gradient(180deg, #fff5bf 0%, #f5cd47 100%);
+  color: #181330;
+  border: 3px solid #070606;
+  box-shadow: 5px 5px 0 #070606;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 0.92rem + 0.58vw, 1.38rem);
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+}
+
+.cb-clue-ico {
+  display: inline-flex;
+  align-items: center;
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+.cb-spiral-node.is-guess {
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  max-inline-size: 195px;
+  padding: 0.32rem 0.62rem;
+  background: #ffe4e6;
+  color: #181330;
+  border: 3px solid #070606;
+  box-shadow: 4px 4px 0 #070606;
+  line-height: 1.16;
+}
+
+.cb-spiral-node.is-guess:nth-of-type(3n + 2) {
+  background: #d1fae5;
+}
+
+.cb-spiral-node.is-guess:nth-of-type(3n + 3) {
+  background: #ede9fe;
+}
+
+.cb-guess-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--font-clock);
+  font-size: 0.64rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #312e81;
+}
+
+.cb-guess-dot {
+  inline-size: 9px;
+  block-size: 9px;
+  border: 1.5px solid #070606;
+  flex-shrink: 0;
+}
+
+.cb-guess-player {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-inline-size: 14ch;
+}
+
+.cb-guess-text {
+  font-weight: 850;
+  font-size: clamp(0.78rem, 0.72rem + 0.25vw, 0.92rem);
+  color: #181330;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cb-spiral-dash-drift {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -48; }
+  }
+
+  @keyframes cb-hub-pulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; }
+  }
+
+  .cb-wheel-svg .cb-spiral-dash {
+    animation: cb-spiral-dash-drift 6s linear infinite;
+  }
+
+  .cb-wheel-svg .cb-wheel-wedges {
+    animation: cb-hub-pulse 4.5s ease-in-out infinite;
+  }
+}
+
+/* 6. Full-Screen Draw Theme Harmony (Doodle Duel & Vibe Scale) */
+body.is-draw-fullscreen[data-game="doodle_duel"] .draw-canvas-wrap {
+  border: 4px solid #ffd23f;
+  outline: 2px solid #070606;
+  box-shadow: 4px 4px 0 #070606;
+  border-radius: 0;
+}
+
+body.is-draw-fullscreen[data-game="vibe_scale"] .draw-canvas-wrap {
+  border: 4px solid #22d3ee;
+  outline: 2px solid #070606;
+  box-shadow: 4px 4px 0 #070606;
+  border-radius: 0;
+}
+
+body.is-draw-fullscreen[data-game="doodle_duel"] .draw-fs-shell {
+  background: #11132e;
+}
+
+body.is-draw-fullscreen[data-game="vibe_scale"] .draw-fs-shell {
+  background: #0b2c34;
+}
+
+/* === v5.0.0 Bend-Verified World Palettes, Reading Fonts & Full-Space TV Utilization === */
+
+/* 0. Global TV Topbar Contrast Guard (all 12 worlds + busy backdrops) */
+body.role-tv[data-game] .topbar {
+  background: linear-gradient(180deg, rgba(14, 18, 34, 0.94) 0%, rgba(14, 18, 34, 0.72) 100%);
+  border-block-end: 2px solid rgba(244, 241, 234, 0.16);
+}
+
+body.role-tv[data-game] .topbar-controls .btn-ghost,
+body.role-tv[data-game] .topbar-controls .btn-secondary {
+  background: #1a2138;
+  color: var(--bend-topbar-ink, #f4f1ea);
+  border: 2px solid rgba(244, 241, 234, 0.42);
+  box-shadow: 2px 2px 0 #070606;
+  opacity: 1;
+}
+
+body.role-tv[data-game] .topbar-controls .btn-chip[aria-pressed="true"] {
+  background: #233052;
+  color: var(--bend-topbar-ink, #f4f1ea);
+  border-color: #facc15;
+}
+
+body.role-tv[data-game] .topbar-controls .btn-chip[aria-pressed="false"] {
+  background: #181c2e;
+  color: #cbd5e1;
+  border-color: rgba(203, 213, 225, 0.35);
+}
+
+/* 1. QUIP CLASH — Open-counter Fredoka reading font + AAA cream/navy contrast + full TV duel stage */
+body.role-tv[data-game="quip_clash"] .qc-arena {
+  max-inline-size: var(--bend-stage-w, 1216px);
+  block-size: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.65rem, 1.4dvh, 1.1rem);
+  padding: 0.35rem 0;
+}
+
+body[data-game="quip_clash"] .qc-prompt-banner {
+  background: var(--bend-prompt-bg, #101942);
+  color: var(--bend-prompt-ink, #fbf8f1);
+  border: 4px solid var(--bend-accent-bg, #facc15);
+  border-radius: 0;
+  inline-size: min(100%, 1080px);
+  padding: clamp(0.75rem, 1.8dvh, 1.25rem) clamp(1.2rem, 2.8vw, 2.4rem);
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-weight: 700;
+  font-size: var(--bend-tv-prompt-px, 30px);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-shadow: none;
+  transform: none;
+}
+
+body[data-game="quip_clash"] .qc-prompt-banner .prompt-headline,
+body[data-game="quip_clash"] .qc-prompt-banner h1,
+body[data-game="quip_clash"] .qc-prompt-banner h2 {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-weight: 700;
+  font-size: var(--bend-tv-prompt-px, 30px);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--bend-prompt-ink, #fbf8f1);
+  text-shadow: none;
+  transform: none;
+}
+
+body.role-tv[data-game="quip_clash"] .qc-duel-row {
+  flex: 1 1 auto;
+  min-block-size: clamp(220px, 44dvh, 300px);
+  max-block-size: 360px;
+  margin-block: auto;
+  align-items: stretch;
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+
+body[data-game="quip_clash"] .qc-placard {
+  background: var(--bend-plaque-bg, #fbf8f1);
+  color: var(--bend-plaque-ink, #141126);
+  border: 4px solid #070606;
+  border-radius: 0;
+  box-shadow: 7px 7px 0 #070606;
+  padding: clamp(1.1rem, 2.5vh, 1.8rem) clamp(1.2rem, 2.4vw, 2rem);
+  justify-content: center;
+  gap: 0.9rem;
+  transform: rotate(0deg);
+}
+
+body[data-game="quip_clash"] .qc-placard::after {
+  background: var(--bend-plaque-bg, #fbf8f1);
+}
+
+body[data-game="quip_clash"] .qc-placard.is-winner {
+  background: #fde047;
+  color: #141126;
+}
+
+body[data-game="quip_clash"] .qc-placard.is-winner::after {
+  background: #fde047;
+}
+
+body[data-game="quip_clash"] .qc-placard .option-text {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.65rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--bend-plaque-ink, #141126);
+  text-align: center;
+}
+
+body[data-game="quip_clash"] .qc-placard .muted,
+body[data-game="quip_clash"] .qc-placard .small-note {
+  color: var(--bend-muted-ink, #443e60);
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+}
+
+/* Quip Clash phone: crisp Fredoka prompt sentences + high-contrast Safety Quip & Disabled Submit */
+body.role-player[data-game="quip_clash"] .qc-phone-bubble .phone-prompt,
+body.role-player[data-game="quip_clash"] .qc-phone-bubble h1,
+body.role-player[data-game="quip_clash"] .qc-phone-bubble h2,
+body.role-player[data-game="quip_clash"] .phone-prompt {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.role-player[data-game="quip_clash"] .qc-phone-bubble {
+  background: var(--bend-plaque-bg, #fbf8f1);
+  color: var(--bend-plaque-ink, #141126);
+  border-radius: 0;
+}
+
+body.role-player[data-game="quip_clash"] .qc-phone-bubble .btn-amber,
+body.role-player[data-game="quip_clash"] .btn-safety-quip {
+  background: var(--bend-accent-bg, #facc15);
+  color: var(--bend-accent-ink, #141126);
+}
+
+body.role-player[data-game="quip_clash"] .btn-amber .ui-icon,
+body.role-player[data-game="quip_clash"] .btn-safety-quip .ui-icon {
+  color: var(--bend-accent-ink, #141126);
+}
+
+body.role-player[data-game="quip_clash"] .btn:disabled {
+  background: var(--bend-disabled-bg, #2b3248);
+  color: var(--bend-disabled-ink, #e2e8f0);
+  opacity: 0.94;
+}
+
+/* 2. BLUFFALO — Bend 3x2 Non-Overlapping Full-Space Grid & High-Contrast Cream Tiles */
+body.role-tv[data-game="bluffalo"] .bf-studio {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: clamp(0.75rem, 1.8dvh, 1.2rem) clamp(1rem, 2vw, 1.6rem);
+}
+
+body.role-tv[data-game="bluffalo"] .bf-monitor {
+  background: var(--bend-prompt-bg, #2b160c);
+  color: var(--bend-prompt-ink, #fff9ec);
+  padding: clamp(0.65rem, 1.5dvh, 1rem) clamp(1rem, 2vw, 1.8rem);
+}
+
+body.role-tv[data-game="bluffalo"] .bf-monitor .prompt-headline {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-weight: 700;
+  font-size: var(--bend-tv-prompt-px, 30px);
+  line-height: 1.22;
+  color: var(--bend-prompt-ink, #fff9ec);
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bend-grid-cols, 3), minmax(0, 1fr));
+  gap: var(--bend-grid-gap, 14px);
+  flex: 1 1 auto;
+  align-content: stretch;
+  align-items: stretch;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile {
+  background: var(--bend-plaque-bg, #fff9ec);
+  color: var(--bend-plaque-ink, #1a120b);
+  border: 3px solid #1a120b;
+  border-radius: 0;
+  box-shadow: 5px 5px 0 #070606;
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: clamp(110px, 19dvh, 180px);
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .option-text,
+body.role-tv[data-game="bluffalo"] .bf-tile strong {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.25rem, var(--bend-grid-font-px, 26px), 1.85rem);
+  line-height: 1.18;
+  color: var(--bend-plaque-ink, #1a120b);
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .bf-meta-note,
+body.role-tv[data-game="bluffalo"] .bf-tile .small-note {
+  font-size: max(14px, var(--bend-tv-meta-px, 15px));
+  color: var(--bend-muted-ink, #4f3a25);
+}
+
+/* 3. DOODLE DUEL — Full-Height Arena Ring */
+body.role-tv[data-game="doodle_duel"] .dd-ring {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-matchup {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  align-items: stretch;
+}
+
+/* 4. VIBE SCALE — Full-Height Chalkboard & Bright Readable Endpoints */
+body.role-tv[data-game="vibe_scale"] .vs-lab {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(0.75rem, 1.8dvh, 1.25rem) clamp(1rem, 2.2vw, 1.8rem);
+}
+
+body.role-tv[data-game="vibe_scale"] .vs-lab > .prompt-headline {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-weight: 700;
+  font-size: var(--bend-tv-prompt-px, 30px);
+  color: var(--bend-prompt-ink, #f4f1ea);
+}
+
+body.role-tv[data-game="vibe_scale"] .vibe-ends {
+  font-size: max(18px, var(--bend-tv-body-px, 20px));
+  color: var(--bend-prompt-ink, #f4f1ea);
+  font-weight: 700;
+}
+
+/* 5. SLIDE SABOTAGE — Full-Stage Broadcast Keynote Deck */
+body.role-tv[data-game="slide_sabotage"] .ss-stage-card {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 6. CLUE BABBLE — Full-Height Descending Spiral Wheel Stage */
+body.role-tv[data-game="clue_babble"][data-phase="describe"] .tv-world-scenery {
+  opacity: 0;
+}
+
+body.role-tv[data-game="clue_babble"] .cb-board.cb-board-spiral::before,
+body.role-tv[data-game="clue_babble"] .cb-board.cb-board-spiral::after {
+  content: none;
+  display: none;
+}
+
+body.role-tv[data-game="clue_babble"] .cb-board.cb-board-spiral {
+  flex: 1 1 auto;
+  block-size: 100%;
+  max-inline-size: var(--bend-stage-w, 1216px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+}
+
+body.role-tv[data-game="clue_babble"] .cb-wheel-stage {
+  block-size: calc(var(--bend-main-h, 598px) - 24px);
+  max-block-size: 100%;
+  background: linear-gradient(180deg, #131829 0%, #0d1221 100%);
+  border: 3px solid #facc15;
+  box-shadow: 0 6px 0 #070606;
+}
+
+/* 7. FLEA MARKET — Full-Height 4-Lot Big-Top Showcase */
+body.role-tv[data-game="flea_market"] .fm-auction {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+body.role-tv[data-game="flea_market"] .fm-auction .market-grid {
+  flex: 1 1 auto;
+  align-items: stretch;
+  gap: var(--bend-grid-gap, 14px);
+}
+
+body.role-tv[data-game="flea_market"] .fm-lot-card {
+  background: var(--bend-plaque-bg, #fffbeb);
+  color: var(--bend-plaque-ink, #1f160d);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.role-tv[data-game="flea_market"] .fm-lot-card .section-title {
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.65rem);
+  color: var(--bend-plaque-ink, #1f160d);
+}
+
+body.role-tv[data-game="flea_market"] .fm-lot-card .small-note,
+body.role-tv[data-game="flea_market"] .fm-lot-card .muted,
+body.role-tv[data-game="flea_market"] .fm-lot-card .feed-item {
+  font-size: max(15px, var(--bend-tv-meta-px, 16px));
+  color: var(--bend-muted-ink, #4d3820);
+}
+
+/* 8. HOUSEMATE CHAOS — Full-Height Confessionals & High-Contrast Quips */
+body.role-tv[data-game="housemate_chaos"] .hc-cam {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.role-tv[data-game="housemate_chaos"] .hc-cam .options-grid {
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+
+body.role-tv[data-game="housemate_chaos"] .hc-confessional {
+  background: var(--bend-prompt-bg, #1f103d);
+  color: var(--bend-prompt-ink, #f8fafc);
+  border: 3px solid #f472b6;
+  border-radius: 0;
+  box-shadow: 5px 5px 0 #070606;
+  font-size: max(18px, var(--bend-tv-body-px, 20px));
+}
+
+body.role-tv[data-game="housemate_chaos"] .hc-confessional .option-text,
+body.role-tv[data-game="housemate_chaos"] .hc-confessional p,
+body.role-tv[data-game="housemate_chaos"] .hc-confessional strong {
+  color: var(--bend-prompt-ink, #f8fafc);
+}
+
+/* 9. SORT SPRINT — Replace Hollow Bungee Shade with Solid High-Contrast Display & Full-Height Belt */
+body.role-tv[data-game="sort_sprint"] .sp-factory {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+body[data-game="sort_sprint"] .sp-factory .prompt-headline,
+body[data-game="sort_sprint"] .sp-crane-card .phone-prompt,
+body[data-game="sort_sprint"] .sort-active-item,
+body[data-game="sort_sprint"] .sp-active-crate {
+  font-family: var(--font-broadcast, 'Archivo Black', sans-serif);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  text-shadow: none;
+}
+
+body.role-tv[data-game="sort_sprint"] .sp-factory .prompt-headline {
+  color: var(--bend-prompt-ink, #f4f1ea);
+  font-size: var(--bend-tv-title-px, 36px);
+  line-height: 1.15;
+}
+
+body.role-tv[data-game="sort_sprint"] .sp-factory .card-amber,
+body.role-tv[data-game="sort_sprint"] .sp-factory .sort-hero,
+body.role-tv[data-game="sort_sprint"] .sp-factory .sp-drop-hero {
+  background: var(--bend-accent-bg, #facc15);
+  color: var(--bend-accent-ink, #11100f);
+  border: 4px solid #070606;
+  border-radius: 0;
+}
+
+body.role-tv[data-game="sort_sprint"] .sp-factory .card-amber::before {
+  display: none;
+}
+
+body.role-tv[data-game="sort_sprint"] .sp-factory .card-amber *:not(.pill),
+body.role-tv[data-game="sort_sprint"] .sp-factory .sort-hero *:not(.pill),
+body.role-tv[data-game="sort_sprint"] .sp-factory .sp-drop-hero *:not(.pill) {
+  font-family: var(--font-broadcast, 'Archivo Black', sans-serif);
+  color: var(--bend-accent-ink, #11100f);
+  text-shadow: none;
+}
+
+body.role-tv[data-game="sort_sprint"] .sp-factory .card-amber .pill {
+  background: #141720;
+  color: #f8fafc;
+  border: 2px solid #070606;
+  border-radius: 0;
+}
+
+body.role-tv[data-game="sort_sprint"] .sp-factory .card-amber .prompt-headline,
+body.role-tv[data-game="sort_sprint"] .sp-factory .card-amber .stage-title,
+body.role-tv[data-game="sort_sprint"] .sp-factory .card-amber strong {
+  font-size: var(--bend-tv-title-px, 36px);
+  line-height: 1.15;
+}
+
+body.role-tv[data-game="sort_sprint"] .sp-belt {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+body.role-tv[data-game="sort_sprint"] .sp-crate {
+  background: var(--bend-plaque-bg, #f8fafc);
+  color: var(--bend-plaque-ink, #11100f);
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-weight: 700;
+  font-size: max(20px, var(--bend-tv-body-px, 22px));
+  padding: 0.7rem 1.2rem;
+  border-radius: 0;
+}
+
+/* 10. CHORES FROM HELL — Full-Height Live Chaos & High-Contrast Meter */
+body.role-tv[data-game="chores_from_hell"] .ch-board,
+body.role-tv[data-game="chores_from_hell"] .ch-kitchen {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body[data-game="chores_from_hell"] #ch-family-text,
+body[data-game="chores_from_hell"] .progress-stat {
+  color: #11100f;
+  font-weight: 900;
+}
+
+body.role-tv[data-game="chores_from_hell"] #ch-recent-feed .feed-item {
+  font-size: max(18px, var(--bend-tv-body-px, 20px));
+}
+
+/* 11. DREAM DECK — Full-Height Storybook Gallery */
+body.role-tv[data-game="dream_deck"] .dream-salon {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.role-tv[data-game="dream_deck"] .dream-table-grid {
+  flex: 1 1 auto;
+  align-items: center;
+}
+
+/* 12. MARATÓN — Full-Height Track, Category Grid & Large Readable Trivia Card */
+body.role-tv[data-game="maraton"] .maraton-board,
+body.role-tv[data-game="maraton"] .maraton-arena {
+  flex: 1 1 auto;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.role-tv[data-game="maraton"] .maraton-q-text,
+body.role-tv[data-game="maraton"] .maraton-question {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.35rem, var(--bend-tv-prompt-px, 28px), 2.15rem);
+  line-height: 1.24;
+}
+
+/* Catch-all: ensure TV reading body stays >= 18px on living-room screens */
+body.role-tv[data-game]:not([data-phase="lobby"]) .prompt-headline {
+  font-size: clamp(1.45rem, var(--bend-tv-prompt-px, 30px), 2.8rem);
+}
+
+/* Crisp sharp comic plaques for secondary menus across worlds */
+body[data-game] .card,
+body[data-game] .option-card:not(.dd-corner-champ):not(.dd-corner-challenger) {
+  border-radius: 0;
+}
+

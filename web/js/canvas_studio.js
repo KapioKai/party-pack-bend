@@ -1,5 +1,6 @@
 /* Party Pack Bend — 2-Layer Fill + Contour Drawing Studio (Champ'd Up style) */
 import { asArr, el } from './dom.js';
+import { iconSvg } from './icons.js';
 
 export const MAX_DRAWING_BYTES = 9800;
 export const DRAW_LOGICAL_SIZE = 320;
@@ -153,7 +154,7 @@ export function renderDrawingCanvas(drawingJson, label, t, getBendUI, opts = {})
   return frame;
 }
 
-export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, transparent = false } = {}) {
+export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, transparent = false, fullscreen = false } = {}) {
   const translate = typeof t === 'function' ? t : (k, vars) => {
     if (k === 'canvasBudget' && vars) return `${vars.used} / ${vars.max} KB`;
     return k;
@@ -163,6 +164,16 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       try { onSfx(name); } catch {}
     }
   };
+  const shortWord = (str) => {
+    const parts = String(str || '').trim().split(/\s+/);
+    return parts.length > 1 ? parts[parts.length - 1] : parts[0];
+  };
+  const buildIconBtnChildren = (iconName, labelText, iconSize = 16, hideLabelInFs = false) => [
+    iconSvg(iconName, { size: iconSize, className: 'draw-btn-ico' }),
+    hideLabelInFs
+      ? el('span', { class: 'draw-btn-label draw-btn-label-fs', text: labelText })
+      : el('span', { class: 'draw-btn-label', text: labelText })
+  ];
 
   const store = draftsMap && typeof draftsMap === 'object' ? draftsMap : null;
   const existing = store && draftKey ? store[draftKey] : null;
@@ -199,6 +210,16 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
     return JSON.stringify(payload);
   };
 
+  const paintPreview = (targetCanvas) => {
+    if (!targetCanvas) return;
+    paintDrawing(
+      targetCanvas,
+      { w: DRAW_LOGICAL_SIZE, h: DRAW_LOGICAL_SIZE, bg: bgStrokes, s: fgStrokes },
+      getBendUI,
+      { transparent: true }
+    );
+  };
+
   const isEmpty = () => bgStrokes.length === 0 && fgStrokes.length === 0;
 
   const saveDraft = () => {
@@ -215,14 +236,16 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
   });
 
   const budgetFill = el('span', { class: 'draw-budget-fill' });
-  const budgetBar = el('div', { class: 'draw-budget-bar', 'aria-hidden': 'true' }, budgetFill);
+  const budgetBar = el('div', { class: `draw-budget-bar${fullscreen ? ' is-slim' : ''}`, 'aria-hidden': 'true' }, budgetFill);
   const budgetText = el('span', { class: 'small-note draw-budget-text', text: '' });
   const hintMsg = transparent
     ? `${translate('canvasLayerHint')} ${translate('canvasTransparentHint')}`
     : translate('canvasLayerHint');
   const layerHint = el('div', { class: 'draw-layer-hint small-note', text: hintMsg });
 
-  const canvasWrap = el('div', { class: `draw-canvas-wrap is-layer-s${transparent ? ' is-transparent-studio' : ''}` }, canvas);
+  const canvasWrap = el('div', {
+    class: `draw-canvas-wrap is-layer-s${transparent ? ' is-transparent-studio' : ''}${fullscreen ? ' is-fullscreen' : ''}`
+  }, canvas);
 
   const previewDotFor = (isContour, idx) => {
     const logical = getBrushWidth(isContour, idx, getBendUI);
@@ -288,21 +311,21 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
 
   const fillBtn = el('button', {
     type: 'button',
-    class: 'btn btn-chip draw-layer-btn is-fill',
+    class: `btn btn-chip draw-layer-btn is-fill${fullscreen ? ' is-fs-btn' : ''}`,
     dataset: { layer: 'bg' },
     'aria-pressed': activeLayer === 'bg' ? 'true' : 'false',
-    text: `🖍️ ${translate('canvasLayerFill')}`,
+    'aria-label': translate('canvasLayerFill'),
     onClick: () => switchLayer('bg')
-  });
+  }, buildIconBtnChildren('brush_fill', translate('canvasLayerFill'), fullscreen ? 16 : 16));
 
   const contourBtn = el('button', {
     type: 'button',
-    class: 'btn btn-chip draw-layer-btn is-contour',
+    class: `btn btn-chip draw-layer-btn is-contour${fullscreen ? ' is-fs-btn' : ''}`,
     dataset: { layer: 's' },
     'aria-pressed': activeLayer === 's' ? 'true' : 'false',
-    text: `🖊️ ${translate('canvasLayerContour')}`,
+    'aria-label': translate('canvasLayerContour'),
     onClick: () => switchLayer('s')
-  });
+  }, buildIconBtnChildren('pen_contour', translate('canvasLayerContour'), fullscreen ? 16 : 16));
 
   const layerRow = el('div', {
     class: 'draw-layer-row',
@@ -412,8 +435,8 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
 
   const flipBtn = el('button', {
     type: 'button',
-    class: 'btn btn-secondary btn-chip draw-flip-btn',
-    text: `↔️ ${translate('canvasFlip')}`,
+    class: `btn btn-secondary btn-chip draw-flip-btn${fullscreen ? ' is-fs-btn' : ''}`,
+    'aria-label': translate('canvasFlip'),
     onClick: () => {
       if (isEmpty()) return;
       mirrorLayer(bgStrokes);
@@ -421,12 +444,12 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       refresh();
       playSfx('layer_flip');
     }
-  });
+  }, buildIconBtnChildren('flip', translate('canvasFlip'), 16, fullscreen));
 
   const undoBtn = el('button', {
     type: 'button',
-    class: 'btn btn-secondary btn-chip',
-    text: `↶ ${translate('canvasUndo')}`,
+    class: `btn btn-secondary btn-chip draw-undo-btn${fullscreen ? ' is-fs-btn' : ''}`,
+    'aria-label': translate('canvasUndo'),
     onClick: () => {
       if (!history.length) return;
       const layer = history.pop();
@@ -437,12 +460,13 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       refresh();
       playSfx('undo_blip');
     }
-  });
+  }, buildIconBtnChildren('undo', translate('canvasUndo'), 16, fullscreen));
 
+  const clearLayerLabel = fullscreen ? shortWord(translate('canvasClearLayer')) : translate('canvasClearLayer');
   const clearLayerBtn = el('button', {
     type: 'button',
-    class: 'btn btn-ghost btn-chip',
-    text: translate('canvasClearLayer'),
+    class: `btn btn-ghost btn-chip draw-clear-layer-btn${fullscreen ? ' is-fs-btn is-destructive' : ''}`,
+    'aria-label': translate('canvasClearLayer'),
     onClick: () => {
       const targetLayer = activeLayer;
       if (targetLayer === 'bg') bgStrokes.length = 0;
@@ -453,12 +477,13 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       refresh();
       playSfx('undo_blip');
     }
-  });
+  }, buildIconBtnChildren('layers', clearLayerLabel, 15, fullscreen));
 
+  const clearAllLabel = fullscreen ? shortWord(translate('canvasClearAll')) : translate('canvasClearAll');
   const clearAllBtn = el('button', {
     type: 'button',
-    class: 'btn btn-ghost btn-chip',
-    text: `🗑 ${translate('canvasClearAll')}`,
+    class: `btn btn-ghost btn-chip draw-clear-all-btn${fullscreen ? ' is-fs-btn is-destructive' : ''}`,
+    'aria-label': translate('canvasClearAll'),
     onClick: () => {
       bgStrokes.length = 0;
       fgStrokes.length = 0;
@@ -466,24 +491,56 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       refresh();
       playSfx('undo_blip');
     }
-  });
+  }, buildIconBtnChildren('trash', clearAllLabel, 15, fullscreen));
 
-  const widget = el('div', { class: 'draw-widget draw-studio-v2' },
-    layerRow,
-    layerHint,
-    canvasWrap,
-    el('div', { class: 'draw-toolbar' },
-      el('div', { class: 'swatch-row', role: 'group', 'aria-label': translate('canvasColors') }, swatchBtns),
-      el('div', { class: 'width-row', role: 'group', 'aria-label': translate('canvasBrushSize') }, widthBtns, flipBtn, undoBtn, clearLayerBtn, clearAllBtn),
-      el('div', { class: 'draw-budget-wrap' }, budgetBar, budgetText)
-    )
+  const swatchRow = el('div', { class: 'swatch-row', role: 'group', 'aria-label': translate('canvasColors') }, swatchBtns);
+  const widthRow = el('div', { class: 'width-row', role: 'group', 'aria-label': translate('canvasBrushSize') },
+    widthBtns,
+    fullscreen ? null : flipBtn,
+    fullscreen ? null : undoBtn,
+    fullscreen ? null : clearLayerBtn,
+    fullscreen ? null : clearAllBtn
   );
+
+  const widget = fullscreen
+    ? el('div', { class: 'draw-widget draw-studio-v2 is-fullscreen' },
+      canvasWrap,
+      budgetBar,
+      budgetText
+    )
+    : el('div', { class: 'draw-widget draw-studio-v2' },
+      layerRow,
+      layerHint,
+      canvasWrap,
+      el('div', { class: 'draw-toolbar' },
+        swatchRow,
+        widthRow,
+        el('div', { class: 'draw-budget-wrap' }, budgetBar, budgetText)
+      )
+    );
 
   updateLayerUi();
   refresh();
 
   return {
     root: widget,
+    canvasWrap,
+    canvas,
+    controls: {
+      layerRow,
+      fillBtn,
+      contourBtn,
+      swatchRow,
+      widthBtns,
+      flipBtn,
+      undoBtn,
+      clearLayerBtn,
+      clearAllBtn,
+      budgetBar,
+      budgetFill,
+      budgetText,
+      widthRow
+    },
     getValue: () => serialize(),
     isEmpty,
     isFull: () => inkFull,
@@ -492,6 +549,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       fgStrokes.length = 0;
       history.length = 0;
       refresh();
-    }
+    },
+    paintPreview
   };
 }

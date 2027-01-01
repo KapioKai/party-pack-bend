@@ -2160,6 +2160,7 @@ def assert_layout_geometry(page: Any, label: str) -> None:
                     const r = el.getBoundingClientRect();
                     if (r.width <= 0 || r.height <= 0) continue;
                     boxes.push({
+                        el,
                         tag,
                         id: el.id || '',
                         left: r.left,
@@ -2171,6 +2172,7 @@ def assert_layout_geometry(page: Any, label: str) -> None:
                     });
                 }
             }
+            const strip = (b) => ({ tag: b.tag, id: b.id, left: b.left, top: b.top, right: b.right, bottom: b.bottom, width: b.width, height: b.height });
             const overlaps = [];
             const eps = 0.5;
             for (let i = 0; i < boxes.length; i++) {
@@ -2178,17 +2180,18 @@ def assert_layout_geometry(page: Any, label: str) -> None:
                     const a = boxes[i];
                     const b = boxes[j];
                     if (a.tag === b.tag) continue;
+                    if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
                     const disjoint =
                         a.right <= b.left + eps ||
                         b.right <= a.left + eps ||
                         a.bottom <= b.top + eps ||
                         b.bottom <= a.top + eps;
                     if (!disjoint) {
-                        overlaps.push({ a, b });
+                        overlaps.push({ a: strip(a), b: strip(b) });
                     }
                 }
             }
-            return { overflow, scrollW, innerW, boxes, overlaps };
+            return { overflow, scrollW, innerW, boxes: boxes.map(strip), overlaps };
         }"""
     )
     if report["overflow"]:
@@ -2514,10 +2517,20 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
             if after_data_url == before_data_url:
                 raise VerificationError("Drawing canvas did not change after pointer drag strokes")
 
+            fs_diag = ph_page.evaluate(
+                "() => ({ sh: document.documentElement.scrollHeight, ih: window.innerHeight, fs: document.body.classList.contains('is-draw-fullscreen') })"
+            )
+            if not fs_diag["fs"] or fs_diag["sh"] > fs_diag["ih"] + 2:
+                raise VerificationError(f"Drawing board not zero-scroll fullscreen: {fs_diag}")
+
+            next_btn = ph_page.locator(".dd-next-name-btn").first
+            if next_btn.count() > 0:
+                next_btn.click()
             name_input = ph_page.locator("#dd-name-in").first
+            name_input.wait_for(state="visible", timeout=5000)
             name_input.fill("Capitan Garabato")
             submit_btn = ph_page.locator(
-                "button[type='submit'], button:has-text('Submit'), button:has-text('Enviar'), button:has-text('Send')"
+                ".dd-name-sheet button[type='submit'], button[type='submit'], button:has-text('Submit'), button:has-text('Enviar'), button:has-text('Send')"
             ).first
             submit_btn.click()
 
