@@ -496,6 +496,33 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gs-spot-sway {
+    0%, 100% { transform: rotate(-4deg); opacity: 0.72; }
+    50% { transform: rotate(4deg); opacity: 0.92; }
+  }
+
+  @keyframes gs-firefly {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.35; }
+    50% { transform: translate3d(8px, -14px, 0) scale(1.15); opacity: 0.95; }
+  }
+
+  @keyframes gs-cast-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+
+  @keyframes gs-roller-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes gs-clock-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+}
+
 /* =====================================================================
  * Opt-in Anti-Slop & Game-Show Motion Utility Classes (default static!)
  * ===================================================================== */
