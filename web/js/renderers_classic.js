@@ -537,6 +537,9 @@ export function renderClassicGame(ctx) {
             ) : null
           ),
           el('h1', { class: 'prompt-headline qc-prompt-banner as-enter-banner', text: asStr(v.prompt) }),
+          v.is_jinx ? el('div', { class: 'qc-jinx-stamp as-enter-stamp', role: 'status' },
+            iconLabel('bolt', tr('qcJinxStamp', 'JINX! — Same answer, 0 pts', '¡JINX! — Misma respuesta, 0 pts'))
+          ) : null,
           el('div', { class: `${isDuel ? 'options-grid qc-duel-row' : 'options-grid'} ${qcCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: qcCap.isCrowd ? 'true' : undefined } }, cards),
           quipNode
         );
@@ -689,6 +692,9 @@ export function renderClassicGame(ctx) {
           style: { '--sibling-index': String(idx) }
         },
           v.is_sweep && isWin ? el('span', { class: 'qc-sweep-stamp as-enter-stamp', text: lang === 'es' ? '¡ARRASA!' : 'SWEEP!' }) : null,
+          v.upset_bonus && isWin ? el('span', { class: 'qc-upset-badge as-enter-stamp' },
+            iconLabel('trophy', tr('qcUpsetBadge', 'UPSET +250', 'BATACAZO +250'))
+          ) : null,
           o.is_safety ? el('span', { class: 'pill pill-ghost qc-safety-pill' },
             iconLabel('bolt', tr('qcSafetyBadge', 'Safety Quip', 'Rápida'))
           ) : null,
@@ -725,6 +731,9 @@ export function renderClassicGame(ctx) {
           v.is_sweep ? el('span', { class: 'pill pill-accent as-enter-stamp' }, iconLabel('fire', t('qcSweep'))) : null
         ),
         el('h1', { class: 'prompt-headline qc-prompt-banner as-enter-banner', text: asStr(v.prompt) }),
+        v.is_jinx ? el('div', { class: 'qc-jinx-stamp as-enter-stamp', role: 'status' },
+          iconLabel('bolt', tr('qcJinxStamp', 'JINX! — Same answer, 0 pts', '¡JINX! — Misma respuesta, 0 pts'))
+        ) : null,
         el('div', { class: `${isDuel ? 'options-grid qc-duel-row' : 'options-grid'} ${qcRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: qcRevCap.isCrowd ? 'true' : undefined } }, cards),
         qcQuip
       );
@@ -1175,7 +1184,7 @@ export function renderClassicGame(ctx) {
       const submit = () => {
         const fighterName = nameIn.value.trim();
         if (!fighterName) {
-          nameErr.textContent = tr('ddNameRequired', 'Give your fighter an epic name first!', '¡Ponle un nombre épico a tu luchador primero!');
+          nameErr.textContent = tr('ddNameRequired', 'Give your fighter a bold name first!', '¡Ponle un buen nombre a tu luchador primero!');
           nameErr.hidden = false;
           nameIn.setAttribute('aria-invalid', 'true');
           nameCard.classList.remove('is-shaking');
@@ -1654,7 +1663,18 @@ export function renderClassicGame(ctx) {
 
       if (isTv) {
         deckCard.classList.add('as-enter-placard');
-        const colWidget = buildRomanColumnWidget(v, t);
+        const pName = asStr(v.presenter_name).trim();
+        const pId = asStr(v.presenter_id).trim();
+        const presenterPlayer = asArr(st.players).find((p) =>
+          (pId && asStr(p.id) === pId) || (pName && asStr(p.name) === pName)
+        );
+        const presenterAvatarNode = (typeof ctx.buildAvatarDot === 'function' && presenterPlayer)
+          ? ctx.buildAvatarDot(presenterPlayer, 'ss-col-avatar-dot')
+          : (presenterPlayer ? buildAvatarFallbackSvg(presenterPlayer.avatar, presenterPlayer.color || '#f59e0b') : null);
+        const colWidget = buildRomanColumnWidget(v, t, {
+          presenterName: pName || (presenterPlayer ? asStr(presenterPlayer.name) : ''),
+          presenterAvatarNode
+        });
         if (colWidget && colWidget.classList) colWidget.classList.add('as-enter-dial');
         const ssQuip = buildHostQuipBubble(gid, ph, st.round);
         if (ssQuip && ssQuip.classList) ssQuip.classList.add('as-enter-quip');
@@ -1756,7 +1776,10 @@ export function renderClassicGame(ctx) {
           el('span', { class: 'reaction-pill' }, iconLabel('cheer', String(asNum(v.cheers)))),
           el('span', { class: 'reaction-pill' }, iconLabel('groan', String(asNum(v.groans))))
         ),
-        isTv ? buildReactionGraphCard(v, t) : null,
+        isTv ? buildReactionGraphCard(v, t, {
+          presenterName: asStr(v.presenter_name),
+          assistantName: asStr(v.assistant_name)
+        }) : null,
         el('h2', { class: 'section-title as-enter-banner', text: t('ssAwardPrompt') }),
         !isTv && v.can_vote !== false ? el('div', { class: 'btn-row ss-audience-paddles', style: { inlineSize: '100%' } },
           el('button', { type: 'button', class: 'btn btn-teal btn-xl', text: t('ssVotePresenter', { name: asStr(v.presenter_name, '?') }), onClick: (e) => sendAction('vote_award', { choice: 'presenter' }, { btn: e.currentTarget }) }),

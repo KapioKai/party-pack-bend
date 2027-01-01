@@ -94,6 +94,7 @@ def make_room(base: str, count: int = 4, lang: str = "en") -> tuple[str, list[di
         j = api_post(base, "/api/room/join", {"room": room, "name": nm, "avatar": i % 12})
         players.append({"id": j["player_id"], "token": j["token"], "name": nm})
     act(base, room, players[0]["id"], players[0]["token"], "set_lang", {"lang": lang})
+    act(base, room, players[0]["id"], players[0]["token"], "set_room_config", {"skip_tutorials": True})
     return room, players
 
 
@@ -287,7 +288,7 @@ def main() -> int:
             for _ in range(9):
                 act(base, room_ss, aud[0]["id"], aud[0]["token"], "react", {"kind": "cheer"})
             st_hi = get_state(base, room_ss)
-            assert st_hi["view"]["column_tier"] == 4, f"Expected tier 4 after cheers, got {st_hi['view']}"
+            assert st_hi["view"]["column_tier"] >= 4, f"Expected tier >= 4 after cheers, got {st_hi['view']}"
             assert len(st_hi["view"]["timeline"]) >= 10, f"Timeline too short: {st_hi['view']['timeline']}"
             page.goto(f"{base}/tv?room={room_ss}", wait_until="domcontentloaded")
             page.wait_for_selector("#ss-live-column-host", timeout=10000)
@@ -296,7 +297,7 @@ def main() -> int:
               const el = document.getElementById('ss-live-column-host');
               return { tier: el.getAttribute('data-tier'), h: el.getAttribute('data-height'), svg: !!el.querySelector('svg') };
             }""")
-            assert ss_col["tier"] == "4" and ss_col["svg"], f"Roman column DOM invalid: {ss_col}"
+            assert int(ss_col["tier"]) >= 4 and ss_col["svg"], f"Roman column DOM invalid: {ss_col}"
             check_tv_overflow(page, "slide_sabotage_present")
             # Advance to awards and verify post-talk SVG approval graph
             for _ in range(10):
@@ -309,13 +310,16 @@ def main() -> int:
             page.wait_for_function("() => !!document.querySelector('svg.ss-graph-svg')", timeout=10000)
             page.wait_for_timeout(1100)
             check_tv_overflow(page, "slide_sabotage_awards")
-            print(f"PASS: Slide Sabotage 3D Roman column (tier 0->4, timeline len={len(st_hi['view']['timeline'])}) & awards SVG chart")
+            print(f"PASS: Slide Sabotage 3D Roman column (tier 0->{ss_col['tier']}, timeline len={len(st_hi['view']['timeline'])}) & awards SVG chart")
 
             # 6. Large-Group Scaling (10 players -> auto-suggest -> Teams 4 -> Cast 8 + Audience 2)
             room_lg, ps_lg = make_room(base, 10, "en")
             st_lg = get_state(base, room_lg)
             assert st_lg["room_config"]["suggest_large_group"] is True, f"Expected suggest_large_group=True: {st_lg['room_config']}"
             page.goto(f"{base}/tv?room={room_lg}", wait_until="domcontentloaded")
+            page.wait_for_selector("#tv-room-drawer-btn", timeout=10000)
+            if page.evaluate("() => { const d = document.querySelector('.room-float-drawer'); return d && d.classList.contains('is-collapsed'); }"):
+                page.click("#tv-room-drawer-btn")
             page.wait_for_selector(".large-group-banner", timeout=10000)
             check_tv_overflow(page, "large_group_suggest_tv")
             # Switch to Teams (4)

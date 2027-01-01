@@ -521,3 +521,29 @@ def Laws.maraton_smart_perm_pins_slot3():
 
 def Laws.maraton_fuzzy_vote_no_leak():
   {==}
+
+# --- 17. v7 Tutorials, Auto-Skip, Whole-Game Pause, Quip Jinx/Upset & Slide Off-The-Charts Proofs ---
+
+def Laws.pause_majority_threshold():
+  {==}
+
+def Laws.tutorial_autoskip_rules():
+  {==}
+
+def Laws.game_bit_distinct():
+  {==}
+
+def Laws.quip_clash_jinx_norm():
+  {==}
+
+def Laws.quip_clash_upset_bonus_flag():
+  {==}
+
+def Laws.slide_column_off_the_charts_tier5():
+  {==}
+
+def Laws.slide_column_clamp_140():
+  {==}
+
+def Laws.slide_sabotage_off_the_charts_telemetry():
+  {==}

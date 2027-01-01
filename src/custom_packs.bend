@@ -561,7 +561,7 @@ def resolve_prompts_with_pack(+mp: Maybe<&2, T.CustomPack>, +gid: String, +built
 
 def resolve_game_prompts(+packs: List<&2, T.CustomPack>, +g: T.GameId, +builtin: List<&2, T.PromptItem>, +cfg: T.RoomConfig) -> List<&2, T.PromptItem>:
   match cfg:
-    case T.RConfig{cpid, _, _, mb, _, _, _}:
+    case T.RConfig{cpid, _, _, mb, _, _, _, _}:
       resolve_prompts_with_pack(find_pack(packs, cpid), T.game_id_to_str(g), builtin, mb)
 
 def filter_maraton_cat_items(xs: List<&2, T.PromptItem>, +cat: String, +is_default: Bool) -> List<&2, T.PromptItem>:
@@ -602,5 +602,5 @@ def resolve_maraton_with_pack(mp: Maybe<&2, T.CustomPack>, +hist: List<&2, T.Pro
 
 def resolve_maraton_bank(+mbank: T.MaratonBank, +packs: List<&2, T.CustomPack>, +cfg: T.RoomConfig) -> T.MaratonBank:
   match mbank cfg:
-    case T.MBank{hist, geo, sci, arts, gen, mx} T.RConfig{cpid, _, _, mb, _, _, _}:
+    case T.MBank{hist, geo, sci, arts, gen, mx} T.RConfig{cpid, _, _, mb, _, _, _, _}:
       resolve_maraton_with_pack(find_pack(packs, cpid), hist, geo, sci, arts, gen, mx, mb)

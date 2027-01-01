@@ -1027,13 +1027,16 @@ law slide_column_tier_boundaries:
    L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(70), 3), _ =>
    L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(89), 3), _ =>
    L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(90), 4), _ =>
-   U32.is_eq(SC.slide_column_tier(100), 4)))))))))) == True{} : Bool}
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(100), 4), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(101), 5), _ =>
+   U32.is_eq(SC.slide_column_tier(140), 5)))))))))))) == True{} : Bool}
 
 law slide_column_clamp_bounds:
-  {L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(150), 100), _ =>
+  {L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(150), 140), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(140), 140), _ =>
    L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(100), 100), _ =>
    L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(35), 35), _ =>
-   U32.is_eq(SC.clamp_column_height(0), 0)))) == True{} : Bool}
+   U32.is_eq(SC.clamp_column_height(0), 0))))) == True{} : Bool}
 
 def sample_slide_sab_state() -> T.GameState:
   T.GS_SlideSabotage{
@@ -1061,9 +1064,12 @@ def slide_sab_telemetry_ok() -> Bool:
   L.bool_and_lazy(String.contains(pres, "\"column_tier\":3"), _ =>
   L.bool_and_lazy(String.contains(pres, "\"timeline\":[35,47,59,72]"), _ =>
   L.bool_and_lazy(String.contains(pres, "\"slide_marks\":[0,2]"), _ =>
+  L.bool_and_lazy(String.contains(pres, "\"off_the_charts\":false"), _ =>
   L.bool_and_lazy(String.contains(awd, "\"column_height\":72"), _ =>
   L.bool_and_lazy(String.contains(awd, "\"peak_tier\":3"), _ =>
-  String.contains(awd, "\"slide_marks\":[0,2]"))))))))
+  L.bool_and_lazy(String.contains(awd, "\"slide_marks\":[0,2]"), _ =>
+  L.bool_and_lazy(String.contains(awd, "\"voter_stats\":[]"), _ =>
+  String.contains(awd, "\"presenter_pts\":400")))))))))))
 
 law slide_sabotage_telemetry_fields:
   {slide_sab_telemetry_ok() == True{} : Bool}
@@ -1110,3 +1116,141 @@ law maraton_smart_perm_pins_slot3:
 law maraton_fuzzy_vote_no_leak:
   {L.bool_and_lazy(Bool.not(GM.maraton_can_reveal_answer("fuzzy_vote")), _ =>
    Bool.not(maraton_view_leaks(GM.render_view(sample_maraton_state(), sample_players_2(), "fuzzy_vote", 1, 10, T.LangEN{}, False{}, "p2")))) == True{} : Bool}
+
+# --- 17. v7 Tutorials, Auto-Skip, Whole-Game Pause, Quip Jinx/Upset & Slide Off-The-Charts Laws ---
+
+law pause_majority_threshold:
+  {L.bool_and_lazy(U32.is_eq(Eng.pause_majority_needed(0), 1), _ =>
+   L.bool_and_lazy(U32.is_eq(Eng.pause_majority_needed(1), 1), _ =>
+   L.bool_and_lazy(U32.is_eq(Eng.pause_majority_needed(2), 2), _ =>
+   L.bool_and_lazy(U32.is_eq(Eng.pause_majority_needed(3), 2), _ =>
+   L.bool_and_lazy(U32.is_eq(Eng.pause_majority_needed(4), 3), _ =>
+   L.bool_and_lazy(U32.is_eq(Eng.pause_majority_needed(5), 3), _ =>
+   U32.is_eq(Eng.pause_majority_needed(8), 5))))))) == True{} : Bool}
+
+law tutorial_autoskip_rules:
+  {L.bool_and_lazy(Eng.should_show_tutorial(0, T.G_QuipClash{}, False{}), _ =>
+   L.bool_and_lazy(Bool.not(Eng.should_show_tutorial(0, T.G_QuipClash{}, True{})), _ =>
+   L.bool_and_lazy(Bool.not(Eng.should_show_tutorial(1, T.G_QuipClash{}, False{})), _ =>
+   L.bool_and_lazy(Eng.should_show_tutorial(1, T.G_Bluffalo{}, False{}), _ =>
+   Bool.not(Eng.should_show_tutorial(2048, T.G_Maraton{}, False{})))))) == True{} : Bool}
+
+def game_bit_distinct_ok() -> Bool:
+  +b_all = U32.or(Eng.game_bit(T.G_QuipClash{}),
+    U32.or(Eng.game_bit(T.G_Bluffalo{}),
+    U32.or(Eng.game_bit(T.G_DoodleDuel{}),
+    U32.or(Eng.game_bit(T.G_VibeScale{}),
+    U32.or(Eng.game_bit(T.G_SlideSabotage{}),
+    U32.or(Eng.game_bit(T.G_ClueBabble{}),
+    U32.or(Eng.game_bit(T.G_FleaMarket{}),
+    U32.or(Eng.game_bit(T.G_HousemateChaos{}),
+    U32.or(Eng.game_bit(T.G_SortSprint{}),
+    U32.or(Eng.game_bit(T.G_ChoresFromHell{}),
+    U32.or(Eng.game_bit(T.G_DreamDeck{}),
+    Eng.game_bit(T.G_Maraton{}))))))))))))
+  L.bool_and_lazy(U32.is_eq(b_all, 4095), _ =>
+  L.bool_and_lazy(U32.is_eq(Eng.game_bit(T.G_Lobby{}), 0), _ =>
+  U32.is_eq(U32.and(Eng.game_bit(T.G_QuipClash{}), Eng.game_bit(T.G_Maraton{})), 0)))
+
+law game_bit_distinct:
+  {game_bit_distinct_ok() == True{} : Bool}
+
+def sample_qc_jinx_state() -> T.GameState:
+  T.GS_QuipClash{
+    [T.PRef{0, "p1", "p2", "Best pizza topping", "Mejor ingrediente", "", "", "", "", "r1"}],
+    [
+      T.EntryRec{"e0_p1", "p1", 0, "¡Piña!", "", 1, False{}},
+      T.EntryRec{"e0_p2", "p2", 0, "pina", "", 1, False{}}
+    ],
+    [T.VoteItem{"p3", 0, "e0_p1", 0}],
+    0,
+    [T.KVPair{"round", "1"}, T.KVPair{"slot", "0"}]
+  }
+
+def quip_clash_jinx_ok() -> Bool:
+  +v = GQC.render_view(sample_qc_jinx_state(), sample_players_2(), "reveal", 1, 3, T.LangEN{}, True{}, "")
+  L.bool_and_lazy(GQC.is_jinx_duel([
+    T.EntryRec{"a", "p1", 0, "¡Piña!", "", 1, False{}},
+    T.EntryRec{"b", "p2", 0, "  pina  ", "", 1, False{}}
+  ]), _ =>
+  L.bool_and_lazy(Bool.not(GQC.is_jinx_duel([
+    T.EntryRec{"a", "p1", 0, "tacos", "", 1, False{}},
+    T.EntryRec{"b", "p2", 0, "pizza", "", 1, False{}}
+  ])), _ =>
+  L.bool_and_lazy(String.contains(v, "\"is_jinx\":true"), _ =>
+  String.contains(v, "\"points\":0"))))
+
+law quip_clash_jinx_norm:
+  {quip_clash_jinx_ok() == True{} : Bool}
+
+def sample_qc_upset_state() -> T.GameState:
+  T.GS_QuipClash{
+    [T.PRef{0, "p1", "p2", "Prompt", "Pregunta", "", "", "", "", "r1"}],
+    [
+      T.EntryRec{"e0_p1", "p1", 0, "A", "", 1, False{}},
+      T.EntryRec{"e0_p2", "p2", 0, "B", "", 1, False{}}
+    ],
+    [T.VoteItem{"p3", 0, "e0_p2", 0}],
+    0,
+    [T.KVPair{"round", "1"}, T.KVPair{"slot", "0"}, T.KVPair{"upset_bonus", "1"}, T.KVPair{"upset_winner_id", "p2"}]
+  }
+
+def quip_clash_upset_ok() -> Bool:
+  +rv = GQC.render_view(sample_qc_upset_state(), sample_players_2(), "reveal", 1, 3, T.LangEN{}, True{}, "")
+  L.bool_and_lazy(String.contains(rv, "\"upset_bonus\":true"), _ =>
+  L.bool_and_lazy(String.contains(rv, "\"upset_winner_id\":\"p2\""), _ =>
+  String.contains(rv, "\"is_jinx\":false")))
+
+law quip_clash_upset_bonus_flag:
+  {quip_clash_upset_ok() == True{} : Bool}
+
+law slide_column_off_the_charts_tier5:
+  {L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(100), 4), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(101), 5), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(125), 5), _ =>
+   U32.is_eq(SC.slide_column_tier(140), 5)))) == True{} : Bool}
+
+law slide_column_clamp_140:
+  {L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(999), 140), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(141), 140), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(140), 140), _ =>
+   U32.is_eq(SC.clamp_column_height(112), 112)))) == True{} : Bool}
+
+def sample_slide_sab_otc_state() -> T.GameState:
+  T.GS_SlideSabotage{
+    Nil{},
+    Nil{},
+    Nil{},
+    2,
+    [
+      T.KVPair{"presenter_id", "p1"},
+      T.KVPair{"assistant_id", "p2"},
+      T.KVPair{"cheers", "9"},
+      T.KVPair{"groans", "2"},
+      T.KVPair{"col_h", "128"},
+      T.KVPair{"peak_h", "134"},
+      T.KVPair{"timeline", "35,75,112,128"},
+      T.KVPair{"slide_marks", "0,2"},
+      T.KVPair{"slide_cap_0", "Slide One"},
+      T.KVPair{"slide_cap_1", "Slide Two"},
+      T.KVPair{"slide_cap_2", ""},
+      T.KVPair{"vstat_p1_c", "6"},
+      T.KVPair{"vstat_p1_g", "0"},
+      T.KVPair{"vstat_p2_c", "3"},
+      T.KVPair{"vstat_p2_g", "2"},
+      T.KVPair{"last_react", "p2|Leo|groan|11"}
+    ]
+  }
+
+def slide_sab_otc_ok() -> Bool:
+  +awd = GSSab.render_view(sample_slide_sab_otc_state(), sample_players_2(), "awards", 1, 2, T.LangEN{}, True{}, "")
+  L.bool_and_lazy(String.contains(awd, "\"column_tier\":5"), _ =>
+  L.bool_and_lazy(String.contains(awd, "\"peak_tier\":5"), _ =>
+  L.bool_and_lazy(String.contains(awd, "\"off_the_charts\":true"), _ =>
+  L.bool_and_lazy(String.contains(awd, "\"slide_captions\":[\"Slide One\",\"Slide Two\",\"\"]"), _ =>
+  L.bool_and_lazy(String.contains(awd, "\"top_fan_name\":\"Ana\""), _ =>
+  L.bool_and_lazy(String.contains(awd, "\"top_critic_name\":\"Leo\""), _ =>
+  String.contains(awd, "\"seq\":11")))))))
+
+law slide_sabotage_off_the_charts_telemetry:
+  {slide_sab_otc_ok() == True{} : Bool}

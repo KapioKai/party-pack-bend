@@ -4736,8 +4736,10 @@ body.role-tv .tv-lobby-actions .btn {
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  line-height: 1.15;
-  white-space: nowrap;
+  max-inline-size: 100%;
+  line-height: 1.22;
+  white-space: normal;
+  text-align: center;
   border: 2px solid var(--border-ink);
   box-shadow: 2px 2px 0 var(--border-ink);
 }
@@ -6140,3 +6142,569 @@ body.role-tv:not([data-phase="lobby"]) .tv-main > div {
   min-block-size: 36px;
 }
 
+
+/* ================================================================== */
+/* v7.0: Containment, Wii 4x3 Channels, Stage Shelf & Floating Drawer */
+/* ================================================================== */
+
+.game-card,
+.wii-channel-tile,
+.option-card {
+  contain: layout style;
+}
+
+/* Hub Shell v7: Full-width stage so 12 channels breathe above the fold */
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-wii,
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: 100%;
+}
+
+/* View A: Nintendo Wii Channels 4x3 Big-Thumbnail Grid */
+.game-grid.wii-channels-grid,
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: 100%;
+  padding-block: 2px;
+}
+
+.game-grid.wii-channels-grid .game-card.wii-channel-tile,
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: none;
+  aspect-ratio: auto;
+  border-radius: 16px;
+  border: 3px solid rgba(246, 241, 231, 0.3);
+  background: #151311;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  box-shadow: 0 5px 0 #070606, 0 10px 20px rgba(0, 0, 0, 0.42);
+  transition:
+    transform 140ms var(--ease-snap, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color 160ms var(--ease-out, ease-out),
+    box-shadow 160ms var(--ease-out, ease-out);
+}
+
+.game-grid.wii-channels-grid .game-card.wii-channel-tile:hover,
+.game-grid.wii-channels-grid .game-card.wii-channel-tile:focus-visible {
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--hub-accent, var(--accent-signal));
+  z-index: 4;
+}
+
+.game-grid.wii-channels-grid .game-card.wii-channel-tile.is-selected,
+.game-grid.wii-channels-grid .game-card.wii-channel-tile.selected {
+  border-color: var(--hub-accent, var(--accent-signal));
+  box-shadow:
+    0 0 0 3px var(--hub-accent, var(--accent-signal)),
+    0 0 22px var(--hub-glow, rgba(212, 255, 63, 0.48)),
+    0 6px 0 #070606;
+  transform: translateY(-2px);
+  animation: none;
+  z-index: 5;
+}
+
+.wii-channel-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 8px 10px 0;
+  pointer-events: none;
+}
+
+.wii-channel-tile .wii-channel-plaque,
+.shelf-tile .wii-channel-plaque {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.36rem 0.68rem 0.46rem;
+  background: linear-gradient(180deg, rgba(12, 11, 14, 0) 0%, rgba(12, 11, 14, 0.88) 42%, rgba(12, 11, 14, 0.96) 100%);
+  border-block-start: 1px solid rgba(255, 250, 240, 0.14);
+}
+
+.game-grid.wii-channels-grid .game-card.wii-channel-tile .game-card-title {
+  padding: 0;
+  font-size: clamp(0.92rem, 0.72rem + 1.1cqi, 1.2rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: #fffaf0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wii-channel-tile .game-card-badge,
+.shelf-tile .game-card-badge {
+  position: static;
+}
+
+/* Wii Channel Preview Modal */
+.wii-channel-modal {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  inline-size: min(92vw, 880px);
+  max-inline-size: 880px;
+  max-block-size: min(88vh, 560px);
+  margin: auto;
+  overflow: visible;
+  color: #fffaf0;
+}
+
+.wii-channel-modal::backdrop {
+  background: rgba(8, 7, 10, 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.wii-modal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: min(74vh, 470px);
+  border-radius: 24px;
+  overflow: clip;
+  background: #141210;
+  border: 4px solid var(--hub-accent, var(--accent-signal));
+  box-shadow:
+    0 0 0 3px #070606,
+    0 22px 54px rgba(0, 0, 0, 0.72);
+}
+
+.wii-modal-art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.wii-modal-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(92deg, rgba(10, 9, 12, 0.88) 0%, rgba(10, 9, 12, 0.56) 54%, rgba(10, 9, 12, 0.16) 100%),
+    linear-gradient(180deg, rgba(10, 9, 12, 0.18) 0%, rgba(10, 9, 12, 0.92) 100%);
+}
+
+.wii-modal-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2.15rem);
+  max-inline-size: min(92%, 640px);
+}
+
+.wii-modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.wii-modal-logo .game-logo-svg {
+  inline-size: min(100%, 440px);
+  max-block-size: 112px;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.82));
+}
+
+.wii-modal-pitch {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-size: clamp(1rem, 0.85rem + 0.65vw, 1.24rem);
+  line-height: 1.32;
+  color: #f6f1e7;
+  max-inline-size: 52ch;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.88);
+}
+
+.wii-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 0.25rem;
+}
+
+.wii-modal-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 900;
+}
+
+/* View B: Broadcast Stage Carousel (Shelf) */
+.shelf-shell {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: 100%;
+}
+
+.shelf-hero {
+  display: flex;
+  min-block-size: 0;
+  block-size: 100%;
+}
+
+.shelf-hero > .hub-spotlight {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 240px;
+}
+
+.shelf-rail-wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.shelf-nav-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 86px;
+  padding: 0;
+  border-radius: 12px;
+  border: 2.5px solid #070606;
+  box-shadow: 0 4px 0 #070606;
+  flex: 0 0 42px;
+}
+
+.game-grid.shelf-rail,
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: clip;
+  scroll-snap-type: x proximity;
+  padding-block: 6px 8px;
+  padding-inline: 2px;
+  scrollbar-width: thin;
+}
+
+.game-grid.shelf-rail .game-card.shelf-tile,
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail .game-card.shelf-tile {
+  flex: 0 0 clamp(148px, 14vw, 186px);
+  aspect-ratio: 16 / 9;
+  min-block-size: 92px;
+  max-block-size: 112px;
+  scroll-snap-align: center;
+  border-radius: 12px;
+  justify-content: space-between;
+}
+
+.game-grid.shelf-rail .game-card.shelf-tile.is-selected,
+.game-grid.shelf-rail .game-card.shelf-tile.selected {
+  animation: none;
+}
+
+/* Shared Floating Collapsible Room Code & Players Drawer */
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-wii > .hub-header,
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf > .hub-header {
+  padding-inline-end: 238px;
+}
+
+.room-float-drawer {
+  position: fixed;
+  inset-block-start: 14px;
+  inset-inline-end: 18px;
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  inline-size: min(410px, calc(100vw - 36px));
+  max-block-size: calc(100vh - 32px);
+  pointer-events: none;
+}
+
+.room-drawer-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 5px 7px 5px 12px;
+  border-radius: 999px;
+  background: rgba(18, 16, 15, 0.96);
+  color: #fffaf0;
+  border: 2.5px solid var(--hub-accent, var(--accent-signal));
+  box-shadow: 0 4px 0 #070606, 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.room-drawer-dot {
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: #24d17e;
+  flex: 0 0 9px;
+}
+
+.room-drawer-summary {
+  font-family: var(--font-clock, monospace);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.room-drawer-toggle {
+  border-radius: 999px;
+  min-block-size: 30px;
+  padding-inline: 0.72rem;
+  font-size: 0.74rem;
+}
+
+.room-drawer-body.hub-join-ticket {
+  pointer-events: auto;
+  inline-size: 100%;
+  max-block-size: calc(100vh - 134px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(180deg, rgba(255, 253, 245, 0.97) 0%, rgba(245, 235, 209, 0.97) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 160ms var(--ease-out, ease-out), transform 180ms var(--ease-out, ease-out);
+  transform-origin: top right;
+}
+
+.room-float-drawer.is-collapsed .room-drawer-body {
+  display: none;
+}
+
+/* Adaptive Players Wall inside Floating Drawer (1-8 spacious, 9-32 compact multi-col) */
+.room-float-drawer .hub-player-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-block-size: 330px;
+  overflow-y: auto;
+  overflow-x: clip;
+  gap: 0.42rem;
+}
+
+.room-float-drawer .hub-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.room-float-drawer .hub-player-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.42rem;
+  inline-size: 100%;
+}
+
+.room-float-drawer .hub-player-list[data-density="empty"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 54px;
+}
+
+.room-float-drawer .hub-player-list[data-density="medium"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.28rem;
+}
+
+.room-float-drawer .hub-player-list[data-density="crowd"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.22rem;
+}
+
+.room-float-drawer .hub-player-list[data-density="medium"] .hub-player-chip,
+.room-float-drawer .hub-player-list[data-density="crowd"] .hub-player-chip {
+  min-inline-size: 0;
+  padding: 2px 5px 2px 2px;
+  font-size: 0.68rem;
+  gap: 0.2rem;
+  overflow: hidden;
+}
+
+.room-float-drawer .hub-player-list[data-density="crowd"] .hub-chip-avatar {
+  inline-size: 18px;
+  block-size: 18px;
+  min-inline-size: 18px;
+}
+
+.room-float-drawer .hub-player-list .hub-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-inline-size: 0;
+}
+
+/* Whole-Game Pause Overlay & Buttons */
+.phone-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 32px;
+  padding-inline: 0.52rem;
+  font-size: 0.72rem;
+}
+
+#tv-pause-btn.is-paused,
+#phone-pause-btn.is-paused {
+  background: var(--accent-signal, #d4ff3f);
+  color: #11100f;
+  border-color: #070606;
+}
+
+.pause-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(10, 9, 12, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.pause-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  inline-size: min(92vw, 440px);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border-radius: 20px;
+  background: #1b1917;
+  color: #fffaf0;
+  border: 4px solid #f7b731;
+  box-shadow: 0 0 0 3px #070606, 0 18px 46px rgba(0, 0, 0, 0.72);
+  text-align: center;
+}
+
+.pause-icon-badge {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: 50%;
+  background: #f7b731;
+  color: #11100f;
+  border: 3px solid #070606;
+  box-shadow: 0 4px 0 #070606;
+}
+
+.pause-title {
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.4rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.pause-meta {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-size: 0.96rem;
+  color: rgba(246, 241, 231, 0.86);
+  margin: 0;
+}
+
+.pause-votes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  inline-size: 100%;
+}
+
+.pause-votes-track {
+  inline-size: 100%;
+  block-size: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px solid #070606;
+  overflow: clip;
+}
+
+.pause-votes-fill {
+  block-size: 100%;
+  background: linear-gradient(90deg, #f7b731 0%, #d4ff3f 100%);
+  transition: transform 180ms var(--ease-out, ease-out), inline-size 180ms var(--ease-out, ease-out);
+}
+
+.pause-votes-text {
+  font-family: var(--font-clock, monospace);
+  font-size: 0.78rem;
+  color: #fef08a;
+  font-variant-numeric: tabular-nums;
+}
+
+.pause-actions {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+  margin-block-start: 0.25rem;
+}
+
+.pause-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+
+@media (max-width: 900px) {
+  .game-grid.wii-channels-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .game-grid.wii-channels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .room-float-drawer {
+    inset-block-start: 56px;
+    inset-inline-end: 10px;
+    inline-size: calc(100vw - 20px);
+  }
+}

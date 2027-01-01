@@ -90,13 +90,22 @@ class Api:
         return self.post("/api/room/join", {"room": room, "name": name})
 
     def action(self, room: str, player: dict, kind: str, payload: dict | None = None) -> dict:
-        return self.post("/api/action", {
+        res = self.post("/api/action", {
             "room": room,
             "player_id": player["player_id"],
             "token": player["token"],
             "kind": kind,
             "payload": payload or {},
         })
+        if kind == "start_game" and res.get("ok"):
+            self.post("/api/action", {
+                "room": room,
+                "player_id": player["player_id"],
+                "token": player["token"],
+                "kind": "skip_tutorial",
+                "payload": {},
+            })
+        return res
 
     def state(self, room: str, role: str = "tv", player: dict | None = None) -> dict:
         q = f"/api/state?room={room}&role={role}&ver=0"

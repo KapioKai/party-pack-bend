@@ -205,8 +205,8 @@
     "es": "Ordena grupos musicales por integrantes",
     "sub_en": "Smallest|Largest",
     "sub_es": "Más pequeño|Más grande",
-    "extra_en": "Soloist|Duet|Trio|String quartet|Rock quintet|Symphony orchestra",
-    "extra_es": "Solista|Dúo|Trío|Cuarteto de cuerdas|Quinteto|Orquesta sinfónica",
+    "extra_en": "Soloist|Duet|Trio|String quartet|Rock quintet|Full orchestra",
+    "extra_es": "Solista|Dúo|Trío|Cuarteto de cuerdas|Quinteto|Orquesta completa",
     "tag": "sort"
   },
   {

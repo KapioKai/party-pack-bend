@@ -94,7 +94,7 @@ class Api:
         return self.get(q)
 
     def action(self, room: str, pl: dict[str, Any], kind: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
-        return self.post(
+        res = self.post(
             "/api/action",
             {
                 "room": room,
@@ -104,6 +104,12 @@ class Api:
                 "payload": payload or {},
             },
         )
+        if kind == "start_game" and res.get("ok"):
+            self.post(
+                "/api/action",
+                {"room": room, "player_id": pl["player_id"], "token": pl["token"], "kind": "skip_tutorial", "payload": {}},
+            )
+        return res
 
 
 def wait_phase(page, gid: str, ph: str, timeout_ms: int = 16000) -> None:
@@ -362,7 +368,7 @@ def main() -> int:
             api.action(room1, ana, "set_lang", {"lang": "es"})
             api.action(room1, ana, "select_game", {"game": "maraton"})
             tv1.wait_for_function(
-                "() => document.body.dataset.hubFocus === 'maraton' && document.body.innerText.includes('CARRERA')",
+                "() => document.body.dataset.hubFocus === 'maraton' && document.body.innerText.includes('NUEVO') && document.body.innerText.includes('FIESTA PACK')",
                 timeout=8000,
             )
             tv1.wait_for_timeout(450)

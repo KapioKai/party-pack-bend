@@ -68,13 +68,14 @@ def suggest_large_group(+player_count: U32, +mode_id: U32) -> U32:
   hit = Bool.and(U32.is_ge(player_count, 9), U32.is_eq(mode_id, 0))
   U.pick_u32(hit, 1, 0)
 
-# Slide Sabotage live Roman column height clamp (0..100)
+# Slide Sabotage live Roman column height clamp (0..140)
 def clamp_column_height(+h: U32) -> U32:
-  U.u32_min(h, 100)
+  U.u32_min(h, 140)
 
-# Column tiers: 0=Cracked(<20), 1=Marble(<45), 2=Laurel(<70), 3=Golden(<90), 4=Olympian(>=90)
+# Column tiers: 0=Cracked(<20), 1=Marble(<45), 2=Laurel(<70), 3=Golden(<90), 4=Olympian(<=100), 5=OffTheCharts(>100)
 def slide_column_tier(+height: U32) -> U32:
   U.pick_u32(U32.is_lt(height, 20), 0,
     U.pick_u32(U32.is_lt(height, 45), 1,
       U.pick_u32(U32.is_lt(height, 70), 2,
-        U.pick_u32(U32.is_lt(height, 90), 3, 4))))
+        U.pick_u32(U32.is_lt(height, 90), 3,
+          U.pick_u32(U32.is_le(height, 100), 4, 5)))))

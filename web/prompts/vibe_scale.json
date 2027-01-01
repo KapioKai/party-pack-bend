@@ -203,8 +203,8 @@
     "id": "vs_21",
     "en": "Draw a face reacting to food",
     "es": "Dibuja una cara probando comida",
-    "sub_en": "Chef's masterpiece|Never eating again",
-    "sub_es": "Obra maestra del chef|Jamás vuelvo a comer",
+    "sub_en": "Michelin perfection|Never eating again",
+    "sub_es": "Platillo de estrella Michelin|Jamás vuelvo a comer",
     "extra_en": "",
     "extra_es": "",
     "tag": "draw10"
@@ -381,8 +381,8 @@
   },
   {
     "id": "vs_39",
-    "en": "How epic is a weekend plan?",
-    "es": "Qué tan épico es un plan de fin de semana",
+    "en": "How ambitious is a weekend plan?",
+    "es": "Qué tan ambicioso es un plan de fin de semana",
     "sub_en": "0% Folding laundry|100% World tour debut",
     "sub_es": "0% Doblar ropa|100% Gira mundial histórica",
     "extra_en": "",
@@ -403,8 +403,8 @@
     "id": "vs_41",
     "en": "Draw a battery meter metaphor",
     "es": "Dibuja una metáfora de energía",
-    "sub_en": "0% Completely flat|100% Supercharged lightning",
-    "sub_es": "0% Totalmente agotado|100% Rayo supercargado",
+    "sub_en": "0% Completely flat|100% Fully charged lightning",
+    "sub_es": "0% Totalmente agotado|100% Rayo a tope",
     "extra_en": "",
     "extra_es": "",
     "tag": "draw100"

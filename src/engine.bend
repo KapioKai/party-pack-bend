@@ -40,23 +40,96 @@ def party_mode_for_count(+cnt: U32) -> String:
 # --- Room config & timer scaling helpers ---
 def cfg_timer_mode(cfg: T.RoomConfig) -> String:
   match cfg:
-    case T.RConfig{_, tm, _, _, _, _, _}: tm
+    case T.RConfig{_, tm, _, _, _, _, _, _}: tm
 
 def cfg_finale_mode(cfg: T.RoomConfig) -> String:
   match cfg:
-    case T.RConfig{_, _, qf, _, _, _, _}: qf
+    case T.RConfig{_, _, qf, _, _, _, _, _}: qf
 
 def cfg_maraton_goal(cfg: T.RoomConfig) -> U32:
   match cfg:
-    case T.RConfig{_, _, _, _, mg, _, _}: mg
+    case T.RConfig{_, _, _, _, mg, _, _, _}: mg
 
 def cfg_group_scaling(cfg: T.RoomConfig) -> String:
   match cfg:
-    case T.RConfig{_, _, _, _, _, gs, _}: SC.normalize_scaling_mode(gs, "brackets")
+    case T.RConfig{_, _, _, _, _, gs, _, _}: SC.normalize_scaling_mode(gs, "brackets")
 
 def cfg_team_count(cfg: T.RoomConfig) -> U32:
   match cfg:
-    case T.RConfig{_, _, _, _, _, _, tc}: SC.clamp_team_count(tc)
+    case T.RConfig{_, _, _, _, _, _, tc, _}: SC.clamp_team_count(tc)
+
+def cfg_skip_tutorials(cfg: T.RoomConfig) -> Bool:
+  match cfg:
+    case T.RConfig{_, _, _, _, _, _, _, st}: st
+
+# --- Engine-level tutorials, auto-skip & whole-game pause helpers ---
+def tutorial_total_ms_const() -> U32: 12000
+
+def game_bit(g: T.GameId) -> U32:
+  match g:
+    case T.G_QuipClash{}: 1
+    case T.G_Bluffalo{}: 2
+    case T.G_DoodleDuel{}: 4
+    case T.G_VibeScale{}: 8
+    case T.G_SlideSabotage{}: 16
+    case T.G_ClueBabble{}: 32
+    case T.G_FleaMarket{}: 64
+    case T.G_HousemateChaos{}: 128
+    case T.G_SortSprint{}: 256
+    case T.G_ChoresFromHell{}: 512
+    case T.G_DreamDeck{}: 1024
+    case T.G_Maraton{}: 2048
+    case T.G_Lobby{}: 0
+
+def should_show_tutorial(+played_mask: U32, g: T.GameId, skip_cfg: Bool) -> Bool:
+  U.if_lazy(Bool, skip_cfg,
+    _ => False{},
+    _ => U32.is_zero(U32.and(played_mask, game_bit(g))))
+
+def pause_majority_needed(+player_count: U32) -> U32:
+  U.u32_max(U32.add(U32.div(player_count, 2), 1), 1)
+
+def meta_played_mask(m: T.RoomMeta) -> U32:
+  match m:
+    case T.RMeta{pm, _, _, _, _}: pm
+
+def meta_tutorial_active(m: T.RoomMeta) -> Bool:
+  match m:
+    case T.RMeta{_, ta, _, _, _}: ta
+
+def meta_tutorial_ms(m: T.RoomMeta) -> U32:
+  match m:
+    case T.RMeta{_, _, tms, _, _}: tms
+
+def meta_paused(m: T.RoomMeta) -> Bool:
+  match m:
+    case T.RMeta{_, _, _, pz, _}: pz
+
+def meta_pause_votes(m: T.RoomMeta) -> List<&2, String>:
+  match m:
+    case T.RMeta{_, _, _, _, pv}: pv
+
+def list_contains_str(xs: List<&2, String>, +target: String) -> Bool:
+  match xs:
+    case Nil{}: False{}
+    case Con{h, t}:
+      U.bool_or_lazy(String.eq(h, target), _ => list_contains_str(t, target))
+
+def list_remove_str_if(+h: String, rest: List<&2, String>, eq: Bool) -> List<&2, String>:
+  match eq:
+    case True{}: rest
+    case False{}: Con{h, rest}
+
+def list_remove_str(xs: List<&2, String>, +target: String) -> List<&2, String>:
+  match xs:
+    case Nil{}: Nil{}
+    case Con{+h, t}:
+      list_remove_str_if(h, list_remove_str(t, target), String.eq(h, target))
+
+def toggle_str_vote(+xs: List<&2, String>, +pid: String) -> List<&2, String>:
+  U.if_lazy(List<&2, String>, list_contains_str(xs, pid),
+    _ => list_remove_str(xs, pid),
+    _ => Con{pid, xs})
 
 def pack_title_or_empty(mp: Maybe<&2, T.CustomPack>, lang: T.Lang) -> String:
   match mp:
@@ -65,7 +138,7 @@ def pack_title_or_empty(mp: Maybe<&2, T.CustomPack>, lang: T.Lang) -> String:
 
 def room_config_json(cfg: T.RoomConfig, cpacks: List<&2, T.CustomPack>, lang: T.Lang, +player_cnt: U32) -> String:
   match cfg:
-    case T.RConfig{+cpid, tm, qf, mb, mg, gs, tc}:
+    case T.RConfig{+cpid, tm, qf, mb, mg, gs, tc, st}:
       title = pack_title_or_empty(CP.find_pack(cpacks, cpid), lang)
       +gs_norm = SC.normalize_scaling_mode(gs, "brackets")
       +mid = SC.scaling_mode_id(gs_norm)
@@ -79,6 +152,7 @@ def room_config_json(cfg: T.RoomConfig, cpacks: List<&2, T.CustomPack>, lang: T.
         J.field_u32("maraton_goal", mg),
         J.field_str("group_scaling", gs_norm),
         J.field_u32("team_count", tc_clamped),
+        J.field_bool("skip_tutorials", st),
         J.field_bool("suggest_large_group", U32.is_eq(SC.suggest_large_group(player_cnt, mid), 1)),
         J.field_u32("recommended_team_count", SC.recommended_team_count(player_cnt)),
         J.field_u32("active_cast_count", SC.active_cast_count(player_cnt, mid)),
@@ -393,8 +467,8 @@ def find_room(rooms: List<&2, T.Room>, +code: String) -> Maybe<&2, T.Room>:
   match rooms:
     case Nil{}:
       None{}
-    case Con{T.RoomRec{+rc, ver, ln, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg}, t}:
-      find_room_if(T.RoomRec{rc, ver, ln, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg}, _ => find_room(t, code), String.eq(rc, code))
+    case Con{T.RoomRec{+rc, ver, ln, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta}, t}:
+      find_room_if(T.RoomRec{rc, ver, ln, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta}, _ => find_room(t, code), String.eq(rc, code))
 
 def room_exists_of(m: Maybe<&2, T.Room>) -> Bool:
   match m:
@@ -413,8 +487,8 @@ def replace_room(rooms: List<&2, T.Room>, +code: String, +new_r: T.Room) -> List
   match rooms:
     case Nil{}:
       [new_r]
-    case Con{T.RoomRec{+rc, ver, ln, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg}, +t}:
-      replace_room_if(T.RoomRec{rc, ver, ln, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg}, new_r, t, _ => replace_room(t, code, new_r), String.eq(rc, code))
+    case Con{T.RoomRec{+rc, ver, ln, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta}, +t}:
+      replace_room_if(T.RoomRec{rc, ver, ln, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta}, new_r, t, _ => replace_room(t, code, new_r), String.eq(rc, code))
 
 def gen_unique_code(fuel: Nat, +rooms: List<&2, T.Room>, seed: U32) -> U32 & String:
   match fuel:
@@ -500,12 +574,21 @@ def players_json_go(players: List<&2, T.Player>, +g: T.GameId, +gs: T.GameState,
       is_aud = U32.is_zero(SC.is_active_cast(idx, mode_id))
       Con{player_json_scaled(T.PlayerRec{id, nm, tok, av, col, sc, vip}, sub, tidx, is_aud), players_json_go(t, g, gs, ph, U32.add(idx, 1), mode_id, team_cnt)}
 
+def pause_votes_json(vs: List<&2, String>) -> String:
+  J.str_list(vs)
+
 def state_full_json(r: T.Room, is_tv: Bool, viewer_id: String, +cpacks: List<&2, T.CustomPack>) -> String:
   match r:
-    case T.RoomRec{code, ver, +lang, +sg, +ag, +ph, +rd, +tr, tm, tt, +ps, +gs, _, _, +cfg}:
+    case T.RoomRec{code, ver, +lang, +sg, +ag, +ph, +rd, +tr, tm, tt, +ps, +gs, _, _, +cfg, +meta}:
       +pcnt = U.players_count(ps)
       +mid = SC.scaling_mode_id(cfg_group_scaling(cfg))
       +tc = SC.clamp_team_count(cfg_team_count(cfg))
+      +pm = meta_played_mask(meta)
+      +tut_on = meta_tutorial_active(meta)
+      +tut_ms = meta_tutorial_ms(meta)
+      +pz = meta_paused(meta)
+      +pvs = meta_pause_votes(meta)
+      +pneed = pause_majority_needed(pcnt)
       view = dispatch_render_view(ag, gs, ps, ph, rd, tr, lang, is_tv, viewer_id, sg, cpacks)
       J.obj([
         J.field_bool("ok", True{}),
@@ -521,18 +604,27 @@ def state_full_json(r: T.Room, is_tv: Bool, viewer_id: String, +cpacks: List<&2,
         J.field_u32("total_rounds", tr),
         J.field_u32("timer_ms", tm),
         J.field_u32("timer_total_ms", tt),
+        J.field_bool("tutorial_active", tut_on),
+        J.field_u32("tutorial_ms", tut_ms),
+        J.field_u32("tutorial_total_ms", tutorial_total_ms_const()),
+        J.field_bool("paused", pz),
+        J.field("pause_votes", pause_votes_json(pvs)),
+        J.field_u32("pause_votes_needed", pneed),
+        J.field_u32("played_mask", pm),
         J.field("room_config", room_config_json(cfg, cpacks, lang, pcnt)),
         J.field("players", J.arr(players_json_go(ps, ag, gs, ph, 0, mid, tc))),
         J.field("view", view)
       ])
 
-def state_unchanged_json(ver: U32, tm: U32, tt: U32) -> String:
+def state_unchanged_json(ver: U32, tm: U32, tt: U32, tut_ms: U32, paused: Bool) -> String:
   J.obj([
     J.field_bool("ok", True{}),
     J.field_bool("unchanged", True{}),
     J.field_u32("version", ver),
     J.field_u32("timer_ms", tm),
-    J.field_u32("timer_total_ms", tt)
+    J.field_u32("timer_total_ms", tt),
+    J.field_u32("tutorial_ms", tut_ms),
+    J.field_bool("paused", paused)
   ])
 
 # --- Auth helpers ---
@@ -550,27 +642,27 @@ def not_lobby(g: T.GameId) -> Bool:
     case _: True{}
 
 # --- Apply GameStep back onto Room (scales timer on entering a new timed phase) ---
-def apply_game_step_ok(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, old_ph: String, old_tt: U32, np: U32, +cfg: T.RoomConfig, ngs: T.GameState, nps: List<&2, T.Player>, +nph: String, nrd: U32, ntr: U32, +ntm: U32, +ntt: U32, nsd: U32, chg: Bool) -> T.ServerState & String:
+def apply_game_step_ok(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, old_ph: String, old_tt: U32, np: U32, +cfg: T.RoomConfig, meta: T.RoomMeta, ngs: T.GameState, nps: List<&2, T.Player>, +nph: String, nrd: U32, ntr: U32, +ntm: U32, +ntt: U32, nsd: U32, chg: Bool) -> T.ServerState & String:
   +nver = U.pick_u32(chg, U32.add(ver, 1), ver)
   +do_scale = should_scale_phase(old_ph, nph, old_tt, ntt)
   +tmode = cfg_timer_mode(cfg)
   +ftm = U.if_lazy(U32, do_scale, _ => CP.scale_timer(ntm, tmode), _ => ntm)
   +ftt = U.if_lazy(U32, do_scale, _ => CP.scale_timer(ntt, tmode), _ => ntt)
-  nr = {T.RoomRec{code, nver, lang, sg, ag, nph, nrd, ntr, ftm, ftt, nps, ngs, nsd, np, cfg} : T.Room}
+  nr = {T.RoomRec{code, nver, lang, sg, ag, nph, nrd, ntr, ftm, ftt, nps, ngs, nsd, np, cfg, meta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
 def apply_game_step(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, room: T.Room, step: T.GameStep) -> T.ServerState & String:
   match room step:
-    case T.RoomRec{code, ver, +lang, sg, ag, ph, _, _, _, tt, _, _, _, np, cfg} T.GStep{ok, ecode, men, mes, ngs, nps, nph, nrd, ntr, ntm, ntt, nsd, chg}:
+    case T.RoomRec{code, ver, +lang, sg, ag, ph, _, _, _, tt, _, _, _, np, cfg, meta} T.GStep{ok, ecode, men, mes, ngs, nps, nph, nrd, ntr, ntm, ntt, nsd, chg}:
       U.if_lazy(T.ServerState & String, ok,
-        _ => apply_game_step_ok(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, tt, np, cfg, ngs, nps, nph, nrd, ntr, ntm, ntt, nsd, chg),
+        _ => apply_game_step_ok(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, tt, np, cfg, meta, ngs, nps, nph, nrd, ntr, ntm, ntt, nsd, chg),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("400 Bad Request", err_json(ecode, U.lang_text(lang, men, mes)))))
 
 # --- POST /api/room/create ---
 def create_room_finish(rooms: List<&2, T.Room>, bank: T.PromptBank, cpacks: List<&2, T.CustomPack>, +lang: T.Lang, pair: U32 & String) -> T.ServerState & String:
   (s1, +code) = pair
   +rseed = U.lcg_next(s1)
-  nr = {T.RoomRec{code, 1, lang, T.G_QuipClash{}, T.G_Lobby{}, "lobby", 0, 0, 0, 0, Nil{}, T.GS_Lobby{}, rseed, 1, T.default_room_config()} : T.Room}
+  nr = {T.RoomRec{code, 1, lang, T.G_QuipClash{}, T.G_Lobby{}, "lobby", 0, 0, 0, 0, Nil{}, T.GS_Lobby{}, rseed, 1, T.default_room_config(), T.default_room_meta()} : T.Room}
   kept = U.list_take_u32(T.Room, rooms, 63)
   body = J.obj([
     J.field_bool("ok", True{}),
@@ -590,7 +682,7 @@ def api_create_room(state: T.ServerState, raw_body: String, entropy: U32) -> T.S
       create_room_go(rooms, bank, rng, cpacks, J.parse(raw_body), entropy)
 
 # --- POST /api/room/join ---
-def join_create_player(rooms: List<&2, T.Room>, bank: T.PromptBank, cpacks: List<&2, T.CustomPack>, +code: String, ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, +np: U32, cfg: T.RoomConfig, +cnt: U32, nm: String, pair: U32 & String) -> T.ServerState & String:
+def join_create_player(rooms: List<&2, T.Room>, bank: T.PromptBank, cpacks: List<&2, T.CustomPack>, +code: String, ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, +np: U32, cfg: T.RoomConfig, meta: T.RoomMeta, +cnt: U32, nm: String, pair: U32 & String) -> T.ServerState & String:
   (s1, tok) = pair
   pid = "p" ++ U32.show(np)
   +idx = U32.sub(np, 1)
@@ -599,22 +691,22 @@ def join_create_player(rooms: List<&2, T.Room>, bank: T.PromptBank, cpacks: List
   vip = U32.is_zero(cnt)
   +np_rec = {T.PlayerRec{pid, String.take(nm, 20n), tok, av, col, 0, vip} : T.Player}
   nps = List.append(&2, T.Player, ps, [np_rec])
-  nr = {T.RoomRec{code, U32.add(ver, 1), lang, sg, ag, ph, rd, tr, tm, tt, nps, gs, sd, U32.add(np, 1), cfg} : T.Room}
+  nr = {T.RoomRec{code, U32.add(ver, 1), lang, sg, ag, ph, rd, tr, tm, tt, nps, gs, sd, U32.add(np, 1), cfg, meta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, s1, cpacks}, H.resp_json(H.status_ok(), join_ok_json(code, np_rec, False{})))
 
 def join_new_player(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, +nm: String, entropy: U32) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, ver, +lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg}:
+    case T.RoomRec{code, ver, +lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, meta}:
       +cnt = U.players_count(ps)
       U.if_lazy(T.ServerState & String, String.is_empty(nm),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("400 Bad Request", err_json("empty_name", U.lang_text(lang, "Please enter your name.", "Escribe tu nombre.")))),
         _ => U.if_lazy(T.ServerState & String, U.bool_not(room_can_join(cnt)),
           _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("400 Bad Request", err_json("room_full", U.lang_text(lang, "Room is full (max 32 players).", "La sala está llena (máx. 32 jugadores).")))),
-          _ => join_create_player(rooms, bank, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, cnt, nm, gen_token(U.lcg_next(U32.xor(rng, entropy))))))
+          _ => join_create_player(rooms, bank, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, cnt, nm, gen_token(U.lcg_next(U32.xor(rng, entropy))))))
 
 def join_check_reconnect(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, r: T.Room, nm: String, m_existing: Maybe<&2, T.Player>, entropy: U32) -> T.ServerState & String:
   match r m_existing:
-    case T.RoomRec{code, _, _, _, _, _, _, _, _, _, _, _, _, _, _} Some{p}:
+    case T.RoomRec{code, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _} Some{p}:
       (T.SState{rooms, bank, rng, cpacks}, H.resp_json(H.status_ok(), join_ok_json(code, p, True{})))
     case rr None{}:
       join_new_player(rooms, bank, rng, cpacks, rr, nm, entropy)
@@ -623,12 +715,12 @@ def join_with_room(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks
   match mr:
     case None{}:
       (T.SState{rooms, bank, rng, cpacks}, H.resp_json("404 Not Found", err_json("room_not_found", "Room not found.")))
-    case Some{T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg}}:
+    case Some{T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, meta}}:
       m_tok = U.if_lazy(Maybe<&2, T.Player>, String.is_empty(tok),
         _ => None{},
         _ => find_player_by_token(ps, tok))
       m_ex = join_resolve_existing(m_tok, ps, nm)
-      join_check_reconnect(rooms, bank, rng, cpacks, T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg}, nm, m_ex, entropy)
+      join_check_reconnect(rooms, bank, rng, cpacks, T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta}, nm, m_ex, entropy)
 
 def join_parsed_ok(+rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +j: J.JVal, entropy: U32) -> T.ServerState & String:
   code = json_room_code(j)
@@ -651,11 +743,13 @@ def state_for_room(mr: Maybe<&2, T.Room>, +ver: U32, is_tv: Bool, viewer_id: Str
   match mr:
     case None{}:
       H.resp_json("404 Not Found", err_json("room_not_found", "Room not found."))
-    case Some{T.RoomRec{code, +rver, lang, sg, ag, ph, rd, tr, +tm, +tt, ps, gs, sd, np, cfg}}:
+    case Some{T.RoomRec{code, +rver, lang, sg, ag, ph, rd, tr, +tm, +tt, ps, gs, sd, np, cfg, +meta}}:
       unchanged = Bool.and(U32.is_gt(ver, 0), U32.is_eq(ver, rver))
+      +tut_ms = meta_tutorial_ms(meta)
+      +pz = meta_paused(meta)
       U.if_lazy(String, unchanged,
-        _ => H.resp_json(H.status_ok(), state_unchanged_json(rver, tm, tt)),
-        _ => H.resp_json(H.status_ok(), state_full_json(T.RoomRec{code, rver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg}, is_tv, viewer_id, cpacks)))
+        _ => H.resp_json(H.status_ok(), state_unchanged_json(rver, tm, tt, tut_ms, pz)),
+        _ => H.resp_json(H.status_ok(), state_full_json(T.RoomRec{code, rver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta}, is_tv, viewer_id, cpacks)))
 
 def api_get_state(state: T.ServerState, +qs: List<&2, T.KV>) -> T.ServerState & String:
   match state:
@@ -707,42 +801,46 @@ def pick_start_game(+sg: T.GameId, payload: J.JVal) -> T.GameId:
     _ => pg,
     _ => U.if_lazy(T.GameId, not_lobby(sg), _ => sg, _ => T.G_QuipClash{}))
 
-def finish_start_game(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, ver: U32, lang: T.Lang, +target: T.GameId, reset_ps: List<&2, T.Player>, np: U32, cfg: T.RoomConfig, gi: T.GameInit) -> T.ServerState & String:
+def finish_start_game(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, ver: U32, lang: T.Lang, +target: T.GameId, reset_ps: List<&2, T.Player>, np: U32, +cfg: T.RoomConfig, +played_mask: U32, gi: T.GameInit) -> T.ServerState & String:
   match gi:
     case T.GInit{ngs, nph, nrd, ntr, ntm, ntt, nsd}:
       +nver = U32.add(ver, 1)
-      nr = {T.RoomRec{code, nver, lang, target, target, nph, nrd, ntr, ntm, ntt, reset_ps, ngs, nsd, np, cfg} : T.Room}
+      +show_tut = should_show_tutorial(played_mask, target, cfg_skip_tutorials(cfg))
+      +new_mask = U32.or(played_mask, game_bit(target))
+      +tut_ms = U.pick_u32(show_tut, tutorial_total_ms_const(), 0)
+      +nmeta = {T.RMeta{new_mask, show_tut, tut_ms, False{}, Nil{}} : T.RoomMeta}
+      nr = {T.RoomRec{code, nver, lang, target, target, nph, nrd, ntr, ntm, ntt, reset_ps, ngs, nsd, np, cfg, nmeta} : T.Room}
       (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
-def apply_select_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, +lang: T.Lang, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, payload: J.JVal) -> T.ServerState & String:
+def apply_select_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, +lang: T.Lang, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, meta: T.RoomMeta, payload: J.JVal) -> T.ServerState & String:
   +ng = T.game_id_from_str(J.get_str(payload, "game", ""))
   U.if_lazy(T.ServerState & String, not_lobby(ng),
-    _ => (T.SState{replace_room(rooms, code, T.RoomRec{code, U32.add(ver, 1), lang, ng, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg}), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(U32.add(ver, 1)))),
+    _ => (T.SState{replace_room(rooms, code, T.RoomRec{code, U32.add(ver, 1), lang, ng, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta}), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(U32.add(ver, 1)))),
     _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("400 Bad Request", err_json("invalid_game", U.lang_text(lang, "Unknown game.", "Juego desconocido.")))))
 
 def action_select_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, pid: String, tok: String, payload: J.JVal) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, ver, +lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg}:
+    case T.RoomRec{code, ver, +lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, meta}:
       U.if_lazy(T.ServerState & String, is_vip_or_tv(ps, pid, tok, True{}),
-        _ => apply_select_game(rooms, bank, rng, cpacks, code, ver, lang, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, payload),
+        _ => apply_select_game(rooms, bank, rng, cpacks, code, ver, lang, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, payload),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Only the VIP or TV can select a game.", "Solo el VIP o la TV pueden elegir juego.")))))
 
-def apply_set_lang(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, payload: J.JVal) -> T.ServerState & String:
+def apply_set_lang(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, meta: T.RoomMeta, payload: J.JVal) -> T.ServerState & String:
   nlang = T.lang_from_str(J.get_str(payload, "lang", "en"))
   +nver = U32.add(ver, 1)
-  nr = {T.RoomRec{code, nver, nlang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg} : T.Room}
+  nr = {T.RoomRec{code, nver, nlang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
 def action_set_lang(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, pid: String, tok: String, payload: J.JVal) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, ver, +lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg}:
+    case T.RoomRec{code, ver, +lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, meta}:
       U.if_lazy(T.ServerState & String, is_vip_or_tv(ps, pid, tok, True{}),
-        _ => apply_set_lang(rooms, bank, rng, cpacks, code, ver, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, payload),
+        _ => apply_set_lang(rooms, bank, rng, cpacks, code, ver, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, payload),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Only the VIP or TV can change language.", "Solo el VIP o la TV pueden cambiar idioma.")))))
 
 def merge_room_config(cfg: T.RoomConfig, +payload: J.JVal) -> T.RoomConfig:
   match cfg:
-    case T.RConfig{+cpid, +tm, +qf, +mb, +mg, +gs, +tc}:
+    case T.RConfig{+cpid, +tm, +qf, +mb, +mg, +gs, +tc, +st}:
       ncpid = U.if_lazy(String, J.has(payload, "custom_pack_id"),
         _ => String.trim(J.get_str(payload, "custom_pack_id", "")),
         _ => cpid)
@@ -767,69 +865,125 @@ def merge_room_config(cfg: T.RoomConfig, +payload: J.JVal) -> T.RoomConfig:
       ntc = U.if_lazy(U32, U32.is_gt(raw_tc, 0),
         _ => SC.clamp_team_count(raw_tc),
         _ => tc)
-      T.RConfig{ncpid, ntm, nqf, nmb, nmg, ngs, ntc}
+      nst = U.if_lazy(Bool, J.has(payload, "skip_tutorials"),
+        _ => J.get_bool(payload, "skip_tutorials", st),
+        _ => st)
+      T.RConfig{ncpid, ntm, nqf, nmb, nmg, ngs, ntc, nst}
 
-def apply_set_room_config(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, payload: J.JVal) -> T.ServerState & String:
+def apply_set_room_config(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, meta: T.RoomMeta, payload: J.JVal) -> T.ServerState & String:
   ncfg = merge_room_config(cfg, payload)
   +nver = U32.add(ver, 1)
-  nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, ncfg} : T.Room}
+  nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, ncfg, meta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
 def action_set_room_config(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, pid: String, tok: String, payload: J.JVal) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, ver, +lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg}:
+    case T.RoomRec{code, ver, +lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, meta}:
       U.if_lazy(T.ServerState & String, is_vip_or_tv(ps, pid, tok, True{}),
-        _ => apply_set_room_config(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, payload),
+        _ => apply_set_room_config(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, payload),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Only the VIP or TV can update room settings.", "Solo el VIP o la TV pueden cambiar la configuración.")))))
 
-def run_start_game(rooms: List<&2, T.Room>, +bank: T.PromptBank, rng: U32, +cpacks: List<&2, T.CustomPack>, code: String, ver: U32, lang: T.Lang, sg: T.GameId, ps: List<&2, T.Player>, sd: U32, np: U32, +cfg: T.RoomConfig, payload: J.JVal, entropy: U32) -> T.ServerState & String:
+def run_start_game(rooms: List<&2, T.Room>, +bank: T.PromptBank, rng: U32, +cpacks: List<&2, T.CustomPack>, code: String, ver: U32, lang: T.Lang, sg: T.GameId, ps: List<&2, T.Player>, sd: U32, np: U32, cfg: T.RoomConfig, meta: T.RoomMeta, +payload: J.JVal, entropy: U32) -> T.ServerState & String:
   +target = pick_start_game(sg, payload)
+  +ncfg = merge_room_config(cfg, payload)
   +reset_ps = U.reset_scores(ps)
   +nseed = U.lcg_next(U32.xor(U32.xor(sd, rng), entropy))
-  gi = dispatch_init(target, reset_ps, bank, cpacks, cfg, nseed)
-  finish_start_game(rooms, bank, nseed, cpacks, code, ver, lang, target, reset_ps, np, cfg, gi)
+  +pm = meta_played_mask(meta)
+  gi = dispatch_init(target, reset_ps, bank, cpacks, ncfg, nseed)
+  finish_start_game(rooms, bank, nseed, cpacks, code, ver, lang, target, reset_ps, np, ncfg, pm, gi)
 
 def action_start_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, pid: String, tok: String, +payload: J.JVal, entropy: U32) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, ver, +lang, +sg, _, _, _, _, _, _, +ps, _, sd, np, cfg}:
+    case T.RoomRec{code, ver, +lang, +sg, _, _, _, _, _, _, +ps, _, sd, np, cfg, meta}:
       +min_p = min_players_for(pick_start_game(sg, payload))
       U.if_lazy(T.ServerState & String, is_vip_or_tv(ps, pid, tok, False{}),
         _ => U.if_lazy(T.ServerState & String, U32.is_ge(U.players_count(ps), min_p),
-          _ => run_start_game(rooms, bank, rng, cpacks, code, ver, lang, sg, ps, sd, np, cfg, payload, entropy),
+          _ => run_start_game(rooms, bank, rng, cpacks, code, ver, lang, sg, ps, sd, np, cfg, meta, payload, entropy),
           _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("400 Bad Request", err_json("need_players", U.lang_text(lang, "At least 2 players are required.", "Se necesitan al menos 2 jugadores."))))),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Only the VIP can start the game.", "Solo el VIP puede iniciar el juego.")))))
 
-def apply_back_lobby(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ps: List<&2, T.Player>, sd: U32, np: U32, cfg: T.RoomConfig) -> T.ServerState & String:
+def apply_back_lobby(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ps: List<&2, T.Player>, sd: U32, np: U32, cfg: T.RoomConfig, meta: T.RoomMeta) -> T.ServerState & String:
   +nver = U32.add(ver, 1)
-  nr = {T.RoomRec{code, nver, lang, sg, T.G_Lobby{}, "lobby", 0, 0, 0, 0, ps, T.GS_Lobby{}, sd, np, cfg} : T.Room}
+  +nmeta = {T.RMeta{meta_played_mask(meta), False{}, 0, False{}, Nil{}} : T.RoomMeta}
+  nr = {T.RoomRec{code, nver, lang, sg, T.G_Lobby{}, "lobby", 0, 0, 0, 0, ps, T.GS_Lobby{}, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
 def action_back_lobby(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, pid: String, tok: String) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, ver, +lang, sg, _, _, _, _, _, _, +ps, _, sd, np, cfg}:
+    case T.RoomRec{code, ver, +lang, sg, _, _, _, _, _, _, +ps, _, sd, np, cfg, meta}:
       U.if_lazy(T.ServerState & String, is_vip_or_tv(ps, pid, tok, False{}),
-        _ => apply_back_lobby(rooms, bank, rng, cpacks, code, ver, lang, sg, ps, sd, np, cfg),
+        _ => apply_back_lobby(rooms, bank, rng, cpacks, code, ver, lang, sg, ps, sd, np, cfg, meta),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Only the VIP can return to lobby.", "Solo el VIP puede volver a la sala.")))))
 
-def run_game_action(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, +lang: T.Lang, +sg: T.GameId, +ag: T.GameId, +ph: String, +rd: U32, +tr: U32, +tm: U32, +tt: U32, +ps: List<&2, T.Player>, +gs: T.GameState, +sd: U32, +np: U32, +cfg: T.RoomConfig, pid: String, kind: String, payload: J.JVal) -> T.ServerState & String:
+def run_game_action(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, +lang: T.Lang, +sg: T.GameId, +ag: T.GameId, +ph: String, +rd: U32, +tr: U32, +tm: U32, +tt: U32, +ps: List<&2, T.Player>, +gs: T.GameState, +sd: U32, +np: U32, +cfg: T.RoomConfig, +meta: T.RoomMeta, pid: String, kind: String, payload: J.JVal) -> T.ServerState & String:
   step = dispatch_on_action(ag, gs, ps, ph, rd, tr, tm, tt, sd, lang, pid, kind, payload)
-  apply_game_step(rooms, bank, rng, cpacks, T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg}, step)
+  apply_game_step(rooms, bank, rng, cpacks, T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta}, step)
+
+def apply_clear_tutorial(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta) -> T.ServerState & String:
+  +nver = U32.add(ver, 1)
+  +nmeta = {T.RMeta{meta_played_mask(meta), False{}, 0, meta_paused(meta), meta_pause_votes(meta)} : T.RoomMeta}
+  nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
+  (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
+
+def action_skip_tutorial(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, +pid: String, tok: String) -> T.ServerState & String:
+  match r:
+    case T.RoomRec{code, +ver, +lang, sg, ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, +meta}:
+      +auth_ok = Bool.or(String.eq(pid, "tv"), U.player_token_ok(ps, pid, tok))
+      U.if_lazy(T.ServerState & String, auth_ok,
+        _ => U.if_lazy(T.ServerState & String, meta_tutorial_active(meta),
+          _ => apply_clear_tutorial(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta),
+          _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(ver)))),
+        _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Invalid player token.", "Token de jugador inválido.")))))
+
+def apply_toggle_pause_immediate(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta) -> T.ServerState & String:
+  +nver = U32.add(ver, 1)
+  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), U.bool_not(meta_paused(meta)), Nil{}} : T.RoomMeta}
+  nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
+  (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
+
+def apply_toggle_pause_vote(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, +ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta, +pid: String) -> T.ServerState & String:
+  +nver = U32.add(ver, 1)
+  +votes_next = toggle_str_vote(meta_pause_votes(meta), pid)
+  +need = pause_majority_needed(U.players_count(ps))
+  +reached = U32.is_ge(U.list_len_u32(String, votes_next), need)
+  +cur_pz = meta_paused(meta)
+  +next_pz = U.pick_a(Bool, reached, U.bool_not(cur_pz), cur_pz)
+  +next_vs = U.pick_a(List<&2, String>, reached, Nil{}, votes_next)
+  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), next_pz, next_vs} : T.RoomMeta}
+  nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
+  (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
+
+def action_toggle_pause(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, +pid: String, +tok: String) -> T.ServerState & String:
+  match r:
+    case T.RoomRec{+code, +ver, +lang, +sg, +ag, +ph, +rd, +tr, +tm, +tt, +ps, +gs, +sd, +np, +cfg, +meta}:
+      +in_active = Bool.and(not_lobby(ag), U.bool_not(String.eq(ph, "gameover")))
+      +is_priv = is_vip_or_tv(ps, pid, tok, True{})
+      +is_auth = U.player_token_ok(ps, pid, tok)
+      U.if_lazy(T.ServerState & String, in_active,
+        _ => U.if_lazy(T.ServerState & String, is_priv,
+          _ => apply_toggle_pause_immediate(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta),
+          _ => U.if_lazy(T.ServerState & String, is_auth,
+            _ => apply_toggle_pause_vote(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, pid),
+            _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Invalid player token.", "Token de jugador inválido.")))))),
+        _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("400 Bad Request", err_json("not_in_game", U.lang_text(lang, "No active game.", "No hay juego activo.")))))
 
 def action_skip_timer(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, +pid: String, tok: String, payload: J.JVal) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, ver, +lang, sg, +ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg}:
+    case T.RoomRec{+code, +ver, +lang, +sg, +ag, +ph, +rd, +tr, +tm, +tt, +ps, +gs, +sd, +np, +cfg, +meta}:
       U.if_lazy(T.ServerState & String, is_vip_or_tv(ps, pid, tok, True{}),
         _ => U.if_lazy(T.ServerState & String, not_lobby(ag),
-          _ => run_game_action(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, pid, "skip_timer", payload),
+          _ => U.if_lazy(T.ServerState & String, meta_tutorial_active(meta),
+            _ => apply_clear_tutorial(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta),
+            _ => run_game_action(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, pid, "skip_timer", payload)),
           _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("400 Bad Request", err_json("not_in_game", U.lang_text(lang, "No active game.", "No hay juego activo."))))),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Only the VIP or TV can skip the timer.", "Solo el VIP o la TV pueden saltar el reloj.")))))
 
 def action_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, +pid: String, tok: String, kind: String, payload: J.JVal) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, ver, +lang, sg, +ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg}:
+    case T.RoomRec{code, ver, +lang, sg, +ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, meta}:
       U.if_lazy(T.ServerState & String, not_lobby(ag),
         _ => U.if_lazy(T.ServerState & String, U.player_token_ok(ps, pid, tok),
-          _ => run_game_action(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, pid, kind, payload),
+          _ => run_game_action(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, pid, kind, payload),
           _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Invalid player token.", "Token de jugador inválido."))))),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("400 Bad Request", err_json("not_in_game", U.lang_text(lang, "No active game.", "No hay juego activo.")))))
 
@@ -867,19 +1021,19 @@ def ensure_vip(+players: List<&2, T.Player>) -> List<&2, T.Player>:
 def leave_player_from_lobby(players: List<&2, T.Player>, pid: String) -> List<&2, T.Player>:
   ensure_vip(remove_player_by_id(players, pid))
 
-def apply_leave_lobby(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, pid: String) -> T.ServerState & String:
+def apply_leave_lobby(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, meta: T.RoomMeta, pid: String) -> T.ServerState & String:
   +nver = U32.add(ver, 1)
   nps = leave_player_from_lobby(ps, pid)
-  nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, nps, gs, sd, np, cfg} : T.Room}
+  nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, nps, gs, sd, np, cfg, meta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
 def action_leave_room(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, r: T.Room, +pid: String, tok: String) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, +ver, +lang, sg, +ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg}:
+    case T.RoomRec{code, +ver, +lang, sg, +ag, ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, meta}:
       U.if_lazy(T.ServerState & String, U.player_token_ok(ps, pid, tok),
         _ => U.if_lazy(T.ServerState & String, not_lobby(ag),
           _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json(H.status_ok(), ok_ver_json(ver))),
-          _ => apply_leave_lobby(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, pid)),
+          _ => apply_leave_lobby(rooms, bank, rng, cpacks, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, pid)),
         _ => (T.SState{rooms, bank, rng, cpacks}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Invalid player token.", "Token de jugador inválido.")))))
 
 def action_dispatch(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, mr: Maybe<&2, T.Room>, +pid: String, +tok: String, +kind: String, +payload: J.JVal, +entropy: U32) -> T.ServerState & String:
@@ -899,9 +1053,13 @@ def action_dispatch(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +c
                 _ => action_back_lobby(rooms, bank, rng, cpacks, r, pid, tok),
                 _ => U.if_lazy(T.ServerState & String, String.eq(kind, "leave_room"),
                   _ => action_leave_room(rooms, bank, rng, cpacks, r, pid, tok),
-                  _ => U.if_lazy(T.ServerState & String, String.eq(kind, "skip_timer"),
-                    _ => action_skip_timer(rooms, bank, rng, cpacks, r, pid, tok, payload),
-                    _ => action_game(rooms, bank, rng, cpacks, r, pid, tok, kind, payload))))))))
+                  _ => U.if_lazy(T.ServerState & String, String.eq(kind, "skip_tutorial"),
+                    _ => action_skip_tutorial(rooms, bank, rng, cpacks, r, pid, tok),
+                    _ => U.if_lazy(T.ServerState & String, String.eq(kind, "toggle_pause"),
+                      _ => action_toggle_pause(rooms, bank, rng, cpacks, r, pid, tok),
+                      _ => U.if_lazy(T.ServerState & String, String.eq(kind, "skip_timer"),
+                        _ => action_skip_timer(rooms, bank, rng, cpacks, r, pid, tok, payload),
+                        _ => action_game(rooms, bank, rng, cpacks, r, pid, tok, kind, payload))))))))))
 
 def action_parsed_ok(+rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +j: J.JVal, entropy: U32) -> T.ServerState & String:
   code = json_room_code(j)
@@ -954,31 +1112,44 @@ def handle_request(+state: T.ServerState, req: H.HttpReq, entropy: U32) -> T.Ser
         _ => (state, H.resp_json("400 Bad Request", err_json("bad_request", "Malformed HTTP request."))))
 
 # --- Timer tick across all active rooms (scales timer on entering a new timed phase) ---
-def apply_tick_step_ok(code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, old_ph: String, old_tt: U32, np: U32, +cfg: T.RoomConfig, ngs: T.GameState, nps: List<&2, T.Player>, +nph: String, nrd: U32, ntr: U32, +ntm: U32, +ntt: U32, nsd: U32, chg: Bool) -> T.Room:
+def apply_tick_step_ok(code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, old_ph: String, old_tt: U32, np: U32, +cfg: T.RoomConfig, meta: T.RoomMeta, ngs: T.GameState, nps: List<&2, T.Player>, +nph: String, nrd: U32, ntr: U32, +ntm: U32, +ntt: U32, nsd: U32, chg: Bool) -> T.Room:
   +do_scale = should_scale_phase(old_ph, nph, old_tt, ntt)
   +tmode = cfg_timer_mode(cfg)
   +ftm = U.if_lazy(U32, do_scale, _ => CP.scale_timer(ntm, tmode), _ => ntm)
   +ftt = U.if_lazy(U32, do_scale, _ => CP.scale_timer(ntt, tmode), _ => ntt)
-  T.RoomRec{code, U.pick_u32(chg, U32.add(ver, 1), ver), lang, sg, ag, nph, nrd, ntr, ftm, ftt, nps, ngs, nsd, np, cfg}
+  T.RoomRec{code, U.pick_u32(chg, U32.add(ver, 1), ver), lang, sg, ag, nph, nrd, ntr, ftm, ftt, nps, ngs, nsd, np, cfg, meta}
 
 def apply_tick_step(+r: T.Room, step: T.GameStep) -> T.Room:
   match r step:
-    case T.RoomRec{code, ver, lang, sg, ag, ph, _, _, _, tt, _, _, _, np, cfg} T.GStep{ok, _, _, _, ngs, nps, nph, nrd, ntr, ntm, ntt, nsd, chg}:
+    case T.RoomRec{code, ver, lang, sg, ag, ph, _, _, _, tt, _, _, _, np, cfg, meta} T.GStep{ok, _, _, _, ngs, nps, nph, nrd, ntr, ntm, ntt, nsd, chg}:
       U.if_lazy(T.Room, ok,
-        _ => apply_tick_step_ok(code, ver, lang, sg, ag, ph, tt, np, cfg, ngs, nps, nph, nrd, ntr, ntm, ntt, nsd, chg),
+        _ => apply_tick_step_ok(code, ver, lang, sg, ag, ph, tt, np, cfg, meta, ngs, nps, nph, nrd, ntr, ntm, ntt, nsd, chg),
         _ => r)
 
-def tick_room_active(+code: String, +ver: U32, +lang: T.Lang, +sg: T.GameId, +ag: T.GameId, +ph: String, +rd: U32, +tr: U32, +tm: U32, +tt: U32, +ps: List<&2, T.Player>, +gs: T.GameState, +sd: U32, +np: U32, +cfg: T.RoomConfig, dt_ms: U32) -> T.Room:
+def tick_room_active(+code: String, +ver: U32, +lang: T.Lang, +sg: T.GameId, +ag: T.GameId, +ph: String, +rd: U32, +tr: U32, +tm: U32, +tt: U32, +ps: List<&2, T.Player>, +gs: T.GameState, +sd: U32, +np: U32, +cfg: T.RoomConfig, +meta: T.RoomMeta, dt_ms: U32) -> T.Room:
   step = dispatch_on_tick(ag, gs, ps, ph, rd, tr, tm, tt, sd, lang, dt_ms)
-  apply_tick_step(T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg}, step)
+  apply_tick_step(T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta}, step)
 
-def tick_room(r: T.Room, dt_ms: U32) -> T.Room:
+def tick_room_tutorial(code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta, +dt_ms: U32) -> T.Room:
+  +ntms = U.u32_sub_sat(meta_tutorial_ms(meta), dt_ms)
+  +done = U32.is_zero(ntms)
+  +nver = U.pick_u32(done, U32.add(ver, 1), ver)
+  +nmeta = {T.RMeta{meta_played_mask(meta), U.bool_not(done), ntms, meta_paused(meta), meta_pause_votes(meta)} : T.RoomMeta}
+  T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta}
+
+def tick_room(r: T.Room, +dt_ms: U32) -> T.Room:
   match r:
-    case T.RoomRec{+code, +ver, +lang, +sg, +ag, +ph, +rd, +tr, +tm, +tt, +ps, +gs, +sd, +np, +cfg}:
-      active = Bool.and(not_lobby(ag), U.bool_not(String.eq(ph, "gameover")))
+    case T.RoomRec{+code, +ver, +lang, +sg, +ag, +ph, +rd, +tr, +tm, +tt, +ps, +gs, +sd, +np, +cfg, +meta}:
+      +active = Bool.and(not_lobby(ag), U.bool_not(String.eq(ph, "gameover")))
+      +pz = meta_paused(meta)
+      +tut = meta_tutorial_active(meta)
       U.if_lazy(T.Room, active,
-        _ => tick_room_active(code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, dt_ms),
-        _ => T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg})
+        _ => U.if_lazy(T.Room, pz,
+          _ => T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta},
+          _ => U.if_lazy(T.Room, tut,
+            _ => tick_room_tutorial(code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, dt_ms),
+            _ => tick_room_active(code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, dt_ms))),
+        _ => T.RoomRec{code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta})
 
 def tick_rooms(rooms: List<&2, T.Room>, +dt_ms: U32) -> List<&2, T.Room>:
   match rooms:
