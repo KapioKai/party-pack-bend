@@ -445,7 +445,8 @@ def render_present(+prompts: List<&2, T.PromptRef>, +cursor: U32, +kv: List<&2, 
   cur_slide = J.obj([
     J.field_str("caption", cur_cap),
     J.field_str("emoji", cur_emoji),
-    J.field_str("motif", cur_motif)
+    J.field_str("motif", cur_motif),
+    J.field_u32("visual_idx", cv_idx)
   ])
   s_choices = J.arr([
     slide_choice_json(prompts, sb, 0, lang),

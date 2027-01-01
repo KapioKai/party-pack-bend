@@ -304,21 +304,25 @@ def cors_headers() -> String:
 def status_ok() -> String:
   "200 OK"
 
-def build_resp(status: String, content_type: String, extra_headers: String, +body: String) -> String:
-  blen = U32.show(U.utf8_byte_len(body))
+def build_headers(status: String, content_type: String, byte_len: U32, extra_headers: String) -> String:
   "HTTP/1.1 " ++ status ++ "\r\n"
     ++ "Content-Type: " ++ content_type ++ "\r\n"
-    ++ "Content-Length: " ++ blen ++ "\r\n"
+    ++ "Content-Length: " ++ U32.show(byte_len) ++ "\r\n"
     ++ cors_headers()
     ++ extra_headers
     ++ "Connection: close\r\n\r\n"
-    ++ body
+
+def build_resp(status: String, content_type: String, extra_headers: String, +body: String) -> String:
+  build_headers(status, content_type, U.utf8_byte_len(body), extra_headers) ++ body
 
 def resp_json(status: String, body: String) -> String:
   build_resp(status, "application/json; charset=utf-8", "Cache-Control: no-store\r\n", body)
 
 def resp_static(content_type: String, body: String) -> String:
   build_resp(status_ok(), content_type, "Cache-Control: no-cache\r\n", body)
+
+def resp_asset_text(content_type: String, body: String) -> String:
+  build_resp(status_ok(), content_type, "Cache-Control: public, max-age=86400\r\n", body)
 
 def resp_text(status: String, body: String) -> String:
   build_resp(status, "text/plain; charset=utf-8", "Cache-Control: no-store\r\n", body)
@@ -382,6 +386,93 @@ def read_file_text(path: String, max_chunks: Nat) -> IO(Bool & String):
     r : Result<&1, &1, U32 & String, File> <- File.open(path, "r")
     read_file_open_handle(max_chunks, r)
 
+# --- Raw Binary File Streamer (File.open 'r' + File.size + File.read_bytes + TCP.send_bytes) ---
+def close_sock_after_send(sr: Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>) -> IO(Unit):
+  (sock2, _) = sr
+  Socket.close(sock2)
+
+def send_not_found_close(sock: Socket) -> IO(Unit):
+  do IO<Unit>:
+    sr : Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit> <- TCP.send(sock, resp_text("404 Not Found", "Not Found"))
+    close_sock_after_send(sr)
+
+def stream_bin_after_send(f: File, sr: Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, k: Socket -> File -> IO(Socket & File)) -> IO(Socket & File):
+  (sock2, res) = sr
+  match res:
+    case Fail{_}:
+      IO.pure(Socket & File, (sock2, f))
+    case Done{_}:
+      k(sock2, f)
+
+def stream_bin_chunk(sock: Socket, f: File, bytes: List<&2, U32>, k: Socket -> File -> IO(Socket & File)) -> IO(Socket & File):
+  match bytes:
+    case Nil{}:
+      IO.pure(Socket & File, (sock, f))
+    case Con{h, t}:
+      do IO<Socket & File>:
+        sr : Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit> <- TCP.send_bytes(sock, Con{h, t})
+        stream_bin_after_send(f, sr, k)
+
+def stream_bin_read_handle(sock: Socket, r: File & Result<&1, &1, U32 & String, List<&2, U32>>, k: Socket -> File -> IO(Socket & File)) -> IO(Socket & File):
+  (f2, res) = r
+  match res:
+    case Fail{_}:
+      IO.pure(Socket & File, (sock, f2))
+    case Done{bytes}:
+      stream_bin_chunk(sock, f2, bytes, k)
+
+def stream_bin_chunks(fuel: Nat, sock: Socket, f: File) -> IO(Socket & File):
+  match fuel:
+    case 0n:
+      IO.pure(Socket & File, (sock, f))
+    case 1n+p:
+      do IO<Socket & File>:
+        r : File & Result<&1, &1, U32 & String, List<&2, U32>> <- File.read_bytes(f, 65536)
+        stream_bin_read_handle(sock, r, s => f2 => stream_bin_chunks(p, s, f2))
+
+def close_sock_and_file(pair: Socket & File) -> IO(Unit):
+  (sock2, f2) = pair
+  do IO<Unit>:
+    _ : Unit <- File.close(f2)
+    Socket.close(sock2)
+
+def stream_bin_after_hdr(f: File, sr: Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>) -> IO(Unit):
+  (sock2, res) = sr
+  match res:
+    case Fail{_}:
+      close_sock_and_file((sock2, f))
+    case Done{_}:
+      do IO<Unit>:
+        pair : Socket & File <- stream_bin_chunks(128n, sock2, f)
+        close_sock_and_file(pair)
+
+def stream_bin_size_handle(sock: Socket, mime: String, r: File & Result<&1, &1, U32 & String, U32>) -> IO(Unit):
+  (f2, res) = r
+  match res:
+    case Fail{_}:
+      do IO<Unit>:
+        _ : Unit <- File.close(f2)
+        send_not_found_close(sock)
+    case Done{sz}:
+      do IO<Unit>:
+        hdr : String <- IO.pure(String, build_headers(status_ok(), mime, sz, "Cache-Control: public, max-age=86400\r\n"))
+        sr : Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit> <- TCP.send(sock, hdr)
+        stream_bin_after_hdr(f2, sr)
+
+def stream_bin_open_handle(sock: Socket, mime: String, r: Result<&1, &1, U32 & String, File>) -> IO(Unit):
+  match r:
+    case Fail{_}:
+      send_not_found_close(sock)
+    case Done{f}:
+      do IO<Unit>:
+        szr : File & Result<&1, &1, U32 & String, U32> <- File.size(f)
+        stream_bin_size_handle(sock, mime, szr)
+
+def send_file_binary(sock: Socket, fpath: String, mime: String) -> IO(Unit):
+  do IO<Unit>:
+    r : Result<&1, &1, U32 & String, File> <- File.open(fpath, "r")
+    stream_bin_open_handle(sock, mime, r)
+
 # --- Strictly whitelisted static routes ---
 def static_route(+path: String) -> Maybe<&2, T.KV>:
   m_tcore = U.if_lazy(Maybe<&2, T.KV>, String.eq(path, "/vendor/three.core.min.js"),
@@ -429,3 +520,6 @@ def load_static_entry(m: Maybe<&2, T.KV>) -> IO(Maybe<&2, T.KV>):
 
 def load_static(path: String) -> IO(Maybe<&2, T.KV>):
   load_static_entry(static_route(path))
+
+def load_text_file_mime(fpath: String, mime: String) -> IO(Maybe<&2, T.KV>):
+  load_static_entry(Some{T.KVPair{fpath, mime}})

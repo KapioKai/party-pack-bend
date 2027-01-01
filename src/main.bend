@@ -3,6 +3,7 @@ import Base
 import ./types.bend as T
 import ./util.bend as U
 import ./http.bend as H
+import ./asset_path.bend as AP
 import ./prompts.bend as P
 import ./engine.bend as E
 
@@ -35,6 +36,13 @@ def finish_static_resp(m: Maybe<&2, T.KV>) -> String:
     case Some{T.KVPair{mime, content}}:
       H.resp_static(mime, content)
 
+def finish_asset_text_resp(m: Maybe<&2, T.KV>) -> String:
+  match m:
+    case None{}:
+      H.resp_text("404 Not Found", "Not Found")
+    case Some{T.KVPair{mime, content}}:
+      H.resp_asset_text(mime, content)
+
 def maybe_tick(+state: T.ServerState, +burst: U32) -> T.ServerState & U32:
   U.if_lazy(T.ServerState & U32, U32.is_ge(burst, 5),
     _ => (E.tick(state, 100), 0),
@@ -44,6 +52,22 @@ def dispatch_http_static(sock: Socket, state: T.ServerState, path: String, burst
   do IO<T.ServerState & U32>:
     ms : Maybe<&2, T.KV> <- H.load_static(path)
     _ : Unit <- send_and_close(sock, finish_static_resp(ms))
+    return maybe_tick(state, U32.add(burst, 1))
+
+def dispatch_asset_text(sock: Socket, state: T.ServerState, fpath: String, mime: String, burst: U32) -> IO(T.ServerState & U32):
+  do IO<T.ServerState & U32>:
+    ms : Maybe<&2, T.KV> <- H.load_text_file_mime(fpath, mime)
+    _ : Unit <- send_and_close(sock, finish_asset_text_resp(ms))
+    return maybe_tick(state, U32.add(burst, 1))
+
+def dispatch_asset_bin(sock: Socket, state: T.ServerState, fpath: String, mime: String, burst: U32) -> IO(T.ServerState & U32):
+  do IO<T.ServerState & U32>:
+    _ : Unit <- H.send_file_binary(sock, fpath, mime)
+    return maybe_tick(state, U32.add(burst, 1))
+
+def dispatch_not_found(sock: Socket, state: T.ServerState, burst: U32) -> IO(T.ServerState & U32):
+  do IO<T.ServerState & U32>:
+    _ : Unit <- send_and_close(sock, H.resp_text("404 Not Found", "Not Found"))
     return maybe_tick(state, U32.add(burst, 1))
 
 def finish_api_send(sock: Socket, res: T.ServerState & String, burst: U32) -> IO(T.ServerState & U32):
@@ -58,19 +82,32 @@ def dispatch_http_api(sock: Socket, state: T.ServerState, req: H.HttpReq, burst:
     res : T.ServerState & String <- IO.pure(T.ServerState & String, E.handle_request(state, req, unwrap_rand(rr)))
     finish_api_send(sock, res, burst)
 
-def match_static_or_api(sock: Socket, state: T.ServerState, req: H.HttpReq, m_static: Maybe<&2, T.KV>, burst: U32) -> IO(T.ServerState & U32):
+def match_asset_or_api(sock: Socket, state: T.ServerState, req: H.HttpReq, ar: AP.AssetRoute, is_asset_prefix: Bool, burst: U32) -> IO(T.ServerState & U32):
+  match ar is_asset_prefix:
+    case AP.AR_Bin{fpath, mime} _:
+      dispatch_asset_bin(sock, state, fpath, mime, burst)
+    case AP.AR_Text{fpath, mime} _:
+      dispatch_asset_text(sock, state, fpath, mime, burst)
+    case AP.AR_None{} True{}:
+      dispatch_not_found(sock, state, burst)
+    case AP.AR_None{} False{}:
+      dispatch_http_api(sock, state, req, burst)
+
+def match_static_or_api(sock: Socket, state: T.ServerState, req: H.HttpReq, m_static: Maybe<&2, T.KV>, ar: AP.AssetRoute, is_asset_prefix: Bool, burst: U32) -> IO(T.ServerState & U32):
   match req m_static:
     case H.Req{_, path, _, _, _} Some{_}:
       dispatch_http_static(sock, state, path, burst)
     case r None{}:
-      dispatch_http_api(sock, state, r, burst)
+      match_asset_or_api(sock, state, r, ar, is_asset_prefix, burst)
 
 def handle_req_route(sock: Socket, state: T.ServerState, req: H.HttpReq, burst: U32) -> IO(T.ServerState & U32):
   match req:
     case H.Req{+method, +path, qs, body, +ok}:
-      is_get = Bool.and(ok, String.eq(method, "GET"))
+      +is_get = Bool.and(ok, String.eq(method, "GET"))
       m_static = U.if_lazy(Maybe<&2, T.KV>, is_get, _ => H.static_route(path), _ => None{})
-      match_static_or_api(sock, state, H.Req{method, path, qs, body, ok}, m_static, burst)
+      ar = U.if_lazy(AP.AssetRoute, is_get, _ => AP.resolve_asset_route(path), _ => AP.AR_None{})
+      is_ap = Bool.and(is_get, String.starts_with(path, "/assets/"))
+      match_static_or_api(sock, state, H.Req{method, path, qs, body, ok}, m_static, ar, is_ap, burst)
 
 def handle_conn_pair(pair: Socket & H.HttpReq, state: T.ServerState, burst: U32) -> IO(T.ServerState & U32):
   (sock2, req) = pair

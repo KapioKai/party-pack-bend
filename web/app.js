@@ -872,8 +872,211 @@ import BendUI from './ui_bend.mjs';
   }
 
   /* ------------------------------------------------------------------ */
-  /* 4. Web Audio API SFX Synth & Host Speech Announcer                 */
+  /* 4. Audio (PartyAssets MP3 SFX / Voices / Music + Web Audio fallback)*/
   /* ------------------------------------------------------------------ */
+  const SFX_MAP = {
+    join: 'player_join',
+    submit: 'button_pop',
+    tick: 'timer_tick',
+    urgent: 'timer_urgent',
+    buzzer: 'times_up_buzzer',
+    reveal: 'reveal_sting',
+    vote: 'vote_ding',
+    cheer: 'vote_ding',
+    start: 'round_start',
+    fanfare: 'victory_fanfare',
+    groan: 'sad_trombone'
+  };
+
+  function hasPartyAssets() {
+    return Boolean(app.assetsReady && window.PartyAssets);
+  }
+
+  function stableHash(str) {
+    const s = asStr(str);
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function playerAssetIndex(playerOrId, mod) {
+    if (!mod || mod <= 0) return 0;
+    const rawId = typeof playerOrId === 'string'
+      ? playerOrId
+      : asStr(playerOrId && (playerOrId.id || playerOrId.player_id || playerOrId.name || playerOrId.player_name));
+    const m = /^p(\d+)$/i.exec(rawId.trim());
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (n > 0) return (n - 1) % mod;
+    }
+    return stableHash(rawId || 'player') % mod;
+  }
+
+  function getPlayerAvatarUrl(player) {
+    if (!hasPartyAssets() || !player) return '';
+    const list = window.PartyAssets.avatars();
+    if (!list || !list.length) return '';
+    const idx = playerAssetIndex(player, list.length);
+    return list[idx] && list[idx].url ? list[idx].url : '';
+  }
+
+  function buildAvatarDot(player, extraClass = '', inlineStyle = null) {
+    const cls = ['avatar-dot'];
+    if (extraClass) cls.push(extraClass);
+    const style = Object.assign(
+      { backgroundColor: asStr(player && player.color, '#f04e23') },
+      inlineStyle || {}
+    );
+    const url = getPlayerAvatarUrl(player);
+    if (url) {
+      cls.push('has-avatar-img');
+      return el('span', { class: cls.join(' '), style, 'aria-hidden': 'true' },
+        el('img', { class: 'avatar-img', src: url, alt: '', decoding: 'async' })
+      );
+    }
+    return el('span', {
+      class: cls.join(' '),
+      style,
+      'aria-hidden': 'true',
+      text: asStr(player && player.avatar, '😀')
+    });
+  }
+
+  function resolveSlideVisualIdx(v) {
+    const cs = (v && v.current_slide) || {};
+    if (cs.visual_idx !== undefined && cs.visual_idx !== null && Number.isFinite(Number(cs.visual_idx))) {
+      return Math.max(0, Number(cs.visual_idx) | 0);
+    }
+    const choices = asArr(v && v.visual_choices);
+    if (cs.emoji !== undefined) {
+      const found = choices.find((vc) => asStr(vc.emoji) === asStr(cs.emoji));
+      if (found && found.idx !== undefined) return Math.max(0, Number(found.idx) | 0);
+      const foundPos = choices.findIndex((vc) => asStr(vc.emoji) === asStr(cs.emoji));
+      if (foundPos >= 0) return foundPos;
+    }
+    return 0;
+  }
+
+  function getSlideCardForChoice(st, v, choiceIdx) {
+    if (!hasPartyAssets()) return null;
+    const cards = window.PartyAssets.slideCards();
+    if (!cards || !cards.length) return null;
+    const n = cards.length;
+    const round = asNum(st && st.round, 1);
+    const slideNum = asNum(v && v.slide_num, 1);
+    const roomSeed = stableHash(`${asStr(app.room, 'ROOM')}|r${round}|s${slideNum}`);
+    const stride = n >= 4 && (n % 13 !== 0) ? 13 : 1;
+    const idx = (roomSeed + (Math.max(0, choiceIdx | 0) * stride)) % n;
+    return cards[idx] || null;
+  }
+
+  function buildFleaItemArt(item, sizeClass = '') {
+    const emoji = asStr(item && item.emoji, '📦');
+    if (!hasPartyAssets()) {
+      return el('div', { class: 'market-emoji', 'aria-hidden': 'true', text: emoji });
+    }
+    const items = window.PartyAssets.fleaItems();
+    if (!items || !items.length) {
+      return el('div', { class: 'market-emoji', 'aria-hidden': 'true', text: emoji });
+    }
+    const key = asStr((item && (item.desc || item.name)) || emoji);
+    const chosen = items[stableHash(key) % items.length];
+    if (!chosen || !chosen.url) {
+      return el('div', { class: 'market-emoji', 'aria-hidden': 'true', text: emoji });
+    }
+    const alt = app.lang === 'es' ? asStr(chosen.hint_es) : asStr(chosen.hint_en);
+    return el('div', { class: `market-art-frame ${sizeClass}`.trim() },
+      el('img', { class: 'market-art-img', src: chosen.url, alt, decoding: 'async' }),
+      el('span', { class: 'market-art-badge', 'aria-hidden': 'true', text: emoji })
+    );
+  }
+
+  function getHousemateMeta(playerOrId) {
+    if (!hasPartyAssets() || !playerOrId) return null;
+    const list = window.PartyAssets.housemates();
+    if (!list || !list.length) return null;
+    return list[playerAssetIndex(playerOrId, list.length)] || null;
+  }
+
+  function buildHousematePortrait(playerOrId, sizeClass = '') {
+    const hm = getHousemateMeta(playerOrId);
+    if (!hm || !hm.url) return null;
+    const alt = app.lang === 'es' ? asStr(hm.role_es) : asStr(hm.role_en);
+    return el('img', {
+      class: `housemate-art-img ${sizeClass}`.trim(),
+      src: hm.url,
+      alt,
+      decoding: 'async'
+    });
+  }
+
+  function buildChoreArt(seedKey, extraClass = '') {
+    if (!hasPartyAssets()) return null;
+    const list = window.PartyAssets.chores();
+    if (!list || !list.length) return null;
+    const chosen = list[stableHash(asStr(seedKey, '1')) % list.length];
+    if (!chosen || !chosen.url) return null;
+    const alt = app.lang === 'es' ? asStr(chosen.title_es) : asStr(chosen.title_en);
+    return el('div', { class: `chore-art-wrap ${extraClass}`.trim() },
+      el('img', { class: 'chore-art-img', src: chosen.url, alt, decoding: 'async' })
+    );
+  }
+
+  function buildSplashBanner(splashId) {
+    if (ROLE !== 'tv' || !hasPartyAssets() || !splashId) return null;
+    const sp = window.PartyAssets.splash(splashId);
+    if (!sp || !sp.url) return null;
+    const title = app.lang === 'es' ? asStr(sp.title_es) : asStr(sp.title_en);
+    return el('div', { class: 'splash-banner as-stamp' },
+      el('img', { class: 'splash-banner-img', src: sp.url, alt: title, decoding: 'async' }),
+      title ? el('span', { class: 'splash-banner-title', text: title }) : null
+    );
+  }
+
+  function updateTvBackdrop(st) {
+    if (ROLE !== 'tv') return;
+    const img = document.getElementById('tv-stage-backdrop');
+    if (!img || !hasPartyAssets()) return;
+    const isLobby = !st || st.phase === 'lobby' || st.game_id === 'lobby';
+    const nextUrl = isLobby
+      ? asStr(window.PartyAssets.lobbyBanner())
+      : asStr(window.PartyAssets.stageBg(asStr(st.game_id)));
+    if (nextUrl) {
+      if (img.getAttribute('src') !== nextUrl) {
+        img.setAttribute('src', nextUrl);
+      }
+      img.hidden = false;
+    } else {
+      img.hidden = true;
+    }
+  }
+
+  function musicForPhase(st) {
+    const ph = asStr(st && st.phase, 'lobby');
+    const gid = asStr(st && st.game_id, 'lobby');
+    if (ph === 'lobby' || gid === 'lobby') return { key: 'lobby_lounge', vol: 0.24 };
+    if (ph === 'scoreboard' || ph === 'gameover') return { key: 'victory_party', vol: 0.28 };
+    if (ph === 'vote' || ph === 'guess' || ph === 'awards' || ph === 'bid' || ph === 'assign') {
+      return { key: 'voting_tension', vol: 0.26 };
+    }
+    if (ph === 'reveal' || ph === 'present' || ph === 'boomerang' || ph === 'day_summary') {
+      return { key: 'comedy_showdown', vol: 0.26 };
+    }
+    return { key: 'thinking_groove', vol: 0.24 };
+  }
+
+  function updateTvMusic(st) {
+    if (ROLE !== 'tv' || !hasPartyAssets()) return;
+    const spec = musicForPhase(st);
+    try {
+      window.PartyAssets.playMusic(spec.key, spec.vol);
+      app.lastMusicKey = spec.key;
+    } catch {}
+  }
+
   const SFX = {
     ctx: null,
     muted: (() => {
@@ -905,7 +1108,17 @@ import BendUI from './ui_bend.mjs';
       osc.stop(now + dur + 0.02);
     },
     play(name) {
-      if (this.muted || !this.ctx) return;
+      if (this.muted) return;
+      if (ROLE === 'tv' && hasPartyAssets()) {
+        const mapped = SFX_MAP[name];
+        if (mapped) {
+          try {
+            const audio = window.PartyAssets.playSfx(mapped);
+            if (audio) return;
+          } catch {}
+        }
+      }
+      if (!this.ctx) return;
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       switch (name) {
         case 'join':
@@ -913,11 +1126,20 @@ import BendUI from './ui_bend.mjs';
           this.tone(659, 0.14, 'triangle', 0.14, 0.07);
           this.tone(784, 0.18, 'triangle', 0.12, 0.14);
           break;
+        case 'start':
+          this.tone(440, 0.1, 'triangle', 0.14, 0);
+          this.tone(554, 0.12, 'triangle', 0.14, 0.08);
+          this.tone(659, 0.2, 'triangle', 0.15, 0.16);
+          break;
         case 'submit':
           this.tone(440, 0.09, 'sine', 0.12, 0, 620);
           break;
         case 'tick':
           this.tone(880, 0.06, 'square', 0.055, 0);
+          break;
+        case 'urgent':
+          this.tone(1046, 0.055, 'square', 0.075, 0);
+          this.tone(1175, 0.07, 'square', 0.075, 0.07);
           break;
         case 'buzzer':
           this.tone(155, 0.28, 'sawtooth', 0.11, 0, 120);
@@ -934,6 +1156,7 @@ import BendUI from './ui_bend.mjs';
           this.tone(784, 0.15, 'triangle', 0.16, 0.22);
           this.tone(1046, 0.48, 'triangle', 0.18, 0.34);
           break;
+        case 'vote':
         case 'cheer':
           this.tone(587, 0.1, 'sine', 0.1, 0, 880);
           this.tone(784, 0.14, 'triangle', 0.1, 0.06, 1175);
@@ -950,8 +1173,33 @@ import BendUI from './ui_bend.mjs';
   const VOICE = {
     enabled: false,
     lastSpoken: '',
+    lastClipKey: '',
+    playClip(voiceKey, dedupToken, fallbackText = '', lang = app.lang) {
+      if (ROLE !== 'tv' || !this.enabled || SFX.muted) return false;
+      const token = dedupToken || `${lang}|${voiceKey}`;
+      if (token && token === this.lastClipKey) return false;
+      if (voiceKey && hasPartyAssets()) {
+        try {
+          const audio = window.PartyAssets.playVoice(voiceKey, lang === 'es' ? 'es' : 'en');
+          if (audio) {
+            this.lastClipKey = token;
+            this.lastSpoken = '';
+            if ('speechSynthesis' in window) {
+              try { window.speechSynthesis.cancel(); } catch {}
+            }
+            return true;
+          }
+        } catch {}
+      }
+      if (fallbackText) {
+        this.lastClipKey = token;
+        this.speak(fallbackText, lang);
+        return true;
+      }
+      return false;
+    },
     speak(text, lang) {
-      if (!this.enabled || !text || !('speechSynthesis' in window)) return;
+      if (!this.enabled || SFX.muted || !text || !('speechSynthesis' in window)) return;
       const clean = String(text).trim();
       if (!clean || clean === this.lastSpoken) return;
       this.lastSpoken = clean;
@@ -968,6 +1216,13 @@ import BendUI from './ui_bend.mjs';
     },
     stop() {
       this.lastSpoken = '';
+      this.lastClipKey = '';
+      if (ROLE === 'tv' && hasPartyAssets()) {
+        try {
+          window.PartyAssets.setMuted(true);
+          if (!SFX.muted) window.PartyAssets.setMuted(false);
+        } catch {}
+      }
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch {}
       }
@@ -975,8 +1230,14 @@ import BendUI from './ui_bend.mjs';
   };
 
   if (ROLE === 'tv') {
-    document.addEventListener('pointerdown', () => SFX.unlock(), { once: false, passive: true });
-    document.addEventListener('keydown', () => SFX.unlock(), { once: false, passive: true });
+    const unlockTvAudio = () => {
+      SFX.unlock();
+      if (hasPartyAssets() && !SFX.muted) {
+        updateTvMusic(app.state);
+      }
+    };
+    document.addEventListener('pointerdown', unlockTvAudio, { once: false, passive: true });
+    document.addEventListener('keydown', unlockTvAudio, { once: false, passive: true });
   }
 
   /* ------------------------------------------------------------------ */
@@ -1281,6 +1542,12 @@ import BendUI from './ui_bend.mjs';
     lastPhaseEventKey: '',
     lastCounts: { players: 0, submitted: 0, cheers: 0, groans: 0, selfish: 0 },
     lastTickSec: -1,
+    prevTimerSecs: -1,
+    lastTimerPhaseToken: '',
+    firedTimerAlerts: Object.create(null),
+    assetsReady: false,
+    lastMusicKey: '',
+    lastVoiceGameIntro: '',
     pollTimer: null,
     toastTimer: null,
     drafts: Object.create(null),
@@ -1519,6 +1786,10 @@ import BendUI from './ui_bend.mjs';
   }
 
   function schedulePoll(ms = POLL_MS) {
+    if (app.pollInFlight && ms < POLL_MS) {
+      app.pollUrgent = true;
+      return;
+    }
     clearTimeout(app.pollTimer);
     app.pollTimer = setTimeout(pollOnce, ms);
   }
@@ -1526,6 +1797,12 @@ import BendUI from './ui_bend.mjs';
   async function pollOnce() {
     if (!app.room) return;
     if (ROLE === 'player' && !app.session) return;
+    if (app.pollInFlight) {
+      app.pollUrgent = true;
+      return;
+    }
+    app.pollInFlight = true;
+    app.pollUrgent = false;
     const pid = ROLE === 'tv' ? '' : app.session.player_id;
     const roleParam = ROLE === 'tv' ? 'tv' : 'player';
     const qs = new URLSearchParams({
@@ -1535,9 +1812,12 @@ import BendUI from './ui_bend.mjs';
     });
     if (pid) qs.set('player', pid);
 
+    let nextDelay = POLL_MS;
+    let shouldReschedule = true;
     try {
       const resp = await fetch(apiUrl(`/api/state?${qs.toString()}`), { cache: 'no-store' });
       if (resp.status === 404) {
+        shouldReschedule = false;
         if (ROLE === 'tv') {
           saveTvRoom('');
           app.room = '';
@@ -1555,17 +1835,17 @@ import BendUI from './ui_bend.mjs';
         return;
       }
       if (!resp.ok) {
-        schedulePoll(900);
+        nextDelay = 900;
         return;
       }
       const rawText = await resp.text();
       let data = null;
       try { data = JSON.parse(rawText); } catch {
-        schedulePoll(800);
+        nextDelay = 800;
         return;
       }
       if (!data || data.ok === false) {
-        schedulePoll(800);
+        nextDelay = 800;
         return;
       }
       if (data.unchanged) {
@@ -1575,7 +1855,6 @@ import BendUI from './ui_bend.mjs';
           app.state.timer_total_ms = asNum(data.timer_total_ms, app.state.timer_total_ms);
           updateTimerInPlace(app.state);
         }
-        schedulePoll(POLL_MS);
         return;
       }
       app.version = asNum(data.version, app.version);
@@ -1598,13 +1877,119 @@ import BendUI from './ui_bend.mjs';
       }
     } catch {
       // Quiet retry on transient LAN blip
+    } finally {
+      app.pollInFlight = false;
+      if (shouldReschedule) {
+        const urgent = Boolean(app.pollUrgent);
+        app.pollUrgent = false;
+        schedulePoll(urgent ? 30 : nextDelay);
+      }
     }
-    schedulePoll(POLL_MS);
   }
 
   /* ------------------------------------------------------------------ */
   /* 8. Timer, SFX & Voice Transition Logic                             */
   /* ------------------------------------------------------------------ */
+  function isTimedInteractivePhase(ph) {
+    return ph !== 'lobby' && ph !== 'gameover' && ph !== 'scoreboard' &&
+      ph !== 'reveal' && ph !== 'boomerang' && ph !== 'day_summary';
+  }
+
+  function isQuipClashTie(v) {
+    const opts = asArr(v && v.options);
+    if (opts.length < 2) return false;
+    const maxV = Math.max(0, ...opts.map((o) => asNum(o.votes)));
+    return opts.filter((o) => asNum(o.votes) === maxV).length >= 2;
+  }
+
+  function isDoodleDuelTie(v) {
+    const ch = (v && v.champ) || {};
+    const cr = (v && v.challenger) || {};
+    return asNum(ch.votes) === asNum(cr.votes);
+  }
+
+  function resolveVoiceKey(prev, st, allowGameIntro = true) {
+    const gid = asStr(st && st.game_id, 'lobby');
+    const ph = asStr(st && st.phase, 'lobby');
+    const v = (st && st.view) || {};
+    const round = asNum(st && st.round, 1);
+    const totalRounds = asNum(st && st.total_rounds, 0);
+    const isFinalRound = totalRounds >= 2 && round === totalRounds;
+
+    if (ph === 'lobby' || gid === 'lobby') return 'lobby_welcome';
+    if (ph === 'gameover') return 'winner_fanfare';
+    if (ph === 'scoreboard') return 'scoreboard';
+
+    const introToken = `${app.room}|${gid}`;
+    const isEnteringGame = allowGameIntro && app.lastVoiceGameIntro !== introToken &&
+      (!prev || prev.phase === 'lobby' || prev.game_id === 'lobby' || prev.game_id !== gid);
+    if (isEnteringGame && GAME_META[gid]) {
+      app.lastVoiceGameIntro = introToken;
+      return `${gid}_intro`;
+    }
+
+    switch (gid) {
+      case 'quip_clash':
+        if (ph === 'write') return isFinalRound ? 'quip_clash_finale' : 'quip_clash_prompt';
+        if (ph === 'vote') return 'vote_now';
+        if (ph === 'reveal') {
+          if (v.is_sweep) return 'unanimous_win';
+          if (isQuipClashTie(v)) return 'tie_vote';
+          return 'reveal_time';
+        }
+        break;
+      case 'bluffalo':
+        if (ph === 'write') return (v.is_double || isFinalRound) ? 'final_round' : 'bluffalo_write';
+        if (ph === 'vote') return 'bluffalo_guess';
+        if (ph === 'reveal') return 'reveal_time';
+        break;
+      case 'doodle_duel':
+        if (ph === 'draw_champ' || ph === 'draw_challenger') return 'doodle_duel_draw';
+        if (ph === 'vote') return 'doodle_duel_match';
+        if (ph === 'reveal') return isDoodleDuelTie(v) ? 'tie_vote' : 'reveal_time';
+        break;
+      case 'vibe_scale':
+        if (ph === 'create') return 'vibe_scale_clue';
+        if (ph === 'guess') return 'vibe_scale_guess';
+        if (ph === 'reveal') return 'reveal_time';
+        break;
+      case 'slide_sabotage':
+        if (ph === 'pick_title') return 'slide_sabotage_intro';
+        if (ph === 'present') return asNum(v.slide_num, 1) === 1 ? 'slide_sabotage_stage' : '';
+        if (ph === 'awards') return 'slide_sabotage_done';
+        break;
+      case 'clue_babble':
+        if (ph === 'describe') return 'clue_babble_go';
+        if (ph === 'reveal') return v.winner_name ? 'clue_babble_solved' : 'reveal_time';
+        break;
+      case 'flea_market':
+        if (ph === 'shop') return 'flea_market_shop';
+        if (ph === 'pitch') return 'flea_market_pitch';
+        if (ph === 'vote') return 'vote_now';
+        if (ph === 'reveal') return 'reveal_time';
+        break;
+      case 'housemate_chaos':
+        if (ph === 'write') return 'housemate_chaos_prompt';
+        if (ph === 'vote') return 'vote_now';
+        if (ph === 'boomerang') return 'housemate_chaos_elim';
+        break;
+      case 'sort_sprint':
+        if (ph === 'place') return 'sort_sprint_go';
+        if (ph === 'reveal') return asNum(v.longest_streak) >= 3 ? 'sort_sprint_streak' : 'reveal_time';
+        break;
+      case 'chores_from_hell':
+        if (ph === 'day') return 'chores_from_hell_day';
+        if (ph === 'day_summary') return 'chores_from_hell_end';
+        break;
+      default:
+        break;
+    }
+
+    if (ph === 'vote' || ph === 'guess' || ph === 'awards') return 'vote_now';
+    if (ph === 'reveal' || ph === 'boomerang' || ph === 'day_summary') return 'reveal_time';
+    return '';
+  }
+
   function updateTimerInPlace(st) {
     const ms = Math.max(0, asNum(st.timer_ms));
     const total = Math.max(0, asNum(st.timer_total_ms));
@@ -1620,12 +2005,41 @@ import BendUI from './ui_bend.mjs';
         fill.classList.toggle('is-urgent', isUrgent);
       }
       if (txt) txt.textContent = total > 0 ? `${secs}s` : '—';
-      if (st.phase !== 'lobby' && st.phase !== 'gameover' && total > 0 && secs > 0 && secs <= 5 && secs !== app.lastTickSec) {
-        app.lastTickSec = secs;
-        SFX.play('tick');
-      } else if (secs > 5 || total === 0) {
+
+      const v = st.view || {};
+      const timerToken = `${asStr(st.game_id)}|${asStr(st.phase)}|${asNum(st.round)}|${asStr(v.cursor)}|${asStr(v.slide_num)}`;
+      if (timerToken !== app.lastTimerPhaseToken) {
+        app.lastTimerPhaseToken = timerToken;
+        app.firedTimerAlerts = Object.create(null);
+        app.lastTickSec = -1;
+        app.prevTimerSecs = secs;
+      }
+
+      if (st.phase !== 'lobby' && st.phase !== 'gameover' && total > 0) {
+        if (secs > 0 && secs <= 5 && secs !== app.lastTickSec) {
+          app.lastTickSec = secs;
+          SFX.play(secs <= 3 ? 'urgent' : 'tick');
+        } else if (secs > 5) {
+          app.lastTickSec = -1;
+        }
+
+        if (isTimedInteractivePhase(asStr(st.phase))) {
+          if (total >= 40000 && secs <= 30 && secs >= 27 && !app.firedTimerAlerts.t30) {
+            app.firedTimerAlerts.t30 = true;
+            VOICE.playClip('timer_30s', `${timerToken}|timer_30s`, '', app.lang);
+          } else if (total >= 18000 && secs <= 10 && secs >= 7 && !app.firedTimerAlerts.t10) {
+            app.firedTimerAlerts.t10 = true;
+            VOICE.playClip('timer_10s', `${timerToken}|timer_10s`, '', app.lang);
+          } else if (ms === 0 && app.prevTimerSecs > 0 && !app.firedTimerAlerts.t0) {
+            app.firedTimerAlerts.t0 = true;
+            SFX.play('buzzer');
+            VOICE.playClip('times_up', `${timerToken}|times_up`, '', app.lang);
+          }
+        }
+      } else {
         app.lastTickSec = -1;
       }
+      app.prevTimerSecs = secs;
     } else {
       const wrap = document.getElementById('phone-timer-wrap');
       const fill = document.getElementById('phone-timer-fill');
@@ -1643,39 +2057,78 @@ import BendUI from './ui_bend.mjs';
     const playersCount = asArr(st.players).length;
     const submittedCount = asArr(st.players).filter((p) => p.submitted).length;
     const v = st.view || {};
+    const ph = asStr(st.phase);
+    const gid = asStr(st.game_id);
+
+    if (ph === 'lobby' || gid === 'lobby') {
+      app.lastVoiceGameIntro = '';
+    }
+
+    updateTvMusic(st);
 
     let bendCue = '';
+    let playedStartSfx = false;
+    let playedVoteSfx = false;
     if (prev) {
+      const prevPh = asStr(prev.phase);
+      const phaseChanged = prevPh !== ph || asStr(prev.game_id) !== gid;
       try {
-        bendCue = asStr(BendUI.sfx_cue(asStr(prev.phase), asStr(st.phase), app.lastCounts.players, playersCount));
+        bendCue = asStr(BendUI.sfx_cue(prevPh, ph, app.lastCounts.players, playersCount));
       } catch {}
-      if (bendCue) SFX.play(bendCue);
-      else if (submittedCount > app.lastCounts.submitted && st.phase !== 'lobby') SFX.play('submit');
+
+      if (phaseChanged && (prevPh === 'lobby' || asStr(prev.game_id) === 'lobby') && ph !== 'lobby' && gid !== 'lobby') {
+        SFX.play('start');
+        playedStartSfx = true;
+      } else if (phaseChanged && (ph === 'vote' || ph === 'guess' || ph === 'awards')) {
+        SFX.play('vote');
+        playedVoteSfx = true;
+      } else if (bendCue) {
+        SFX.play(bendCue);
+      } else if (submittedCount > app.lastCounts.submitted && ph !== 'lobby') {
+        SFX.play((ph === 'vote' || ph === 'guess' || ph === 'awards') ? 'vote' : 'submit');
+      }
+
+      if (playersCount > app.lastCounts.players) {
+        if (bendCue !== 'join' && !playedStartSfx && !playedVoteSfx) SFX.play('join');
+        if (ph === 'lobby' || gid === 'lobby') {
+          const joinIdx = ((playersCount - 1) % 3) + 1;
+          VOICE.playClip(`player_joined_${joinIdx}`, `join|${app.room}|${playersCount}|${app.lang}`, '', app.lang);
+        }
+      }
       if (asNum(v.cheers) > app.lastCounts.cheers) SFX.play('cheer');
       if (asNum(v.groans) > app.lastCounts.groans) SFX.play('groan');
       if (asNum(v.selfish_count) > app.lastCounts.selfish && bendCue !== 'buzzer') SFX.play('buzzer');
     }
 
-    const phaseKey = `${st.game_id}|${st.phase}|${st.round}|${v.cursor ?? ''}|${v.slide_num ?? ''}`;
+    const phaseKey = `${gid}|${ph}|${st.round}|${v.cursor ?? ''}|${v.slide_num ?? ''}`;
     if (phaseKey !== app.lastPhaseEventKey) {
       app.lastPhaseEventKey = phaseKey;
       let speech = '';
       if (app.rawStateJson) {
         try { speech = asStr(BendUI.host_speech(app.rawStateJson)); } catch {}
       }
-      if (st.phase === 'gameover') {
+      const voiceKey = resolveVoiceKey(prev, st, true);
+      const dedupToken = `${app.room}|${phaseKey}|${voiceKey}|${app.lang}`;
+
+      if (ph === 'gameover') {
+        app.lastVoiceGameIntro = '';
         if (bendCue !== 'fanfare') SFX.play('fanfare');
         const winner = asStr(v.winner_name);
-        VOICE.speak(speech || (winner ? t('winnerBanner', { name: winner }) : t('gameOverTitle')), app.lang);
-      } else if (st.phase === 'reveal' || st.phase === 'boomerang' || st.phase === 'day_summary') {
+        const fallback = speech || (winner ? t('winnerBanner', { name: winner }) : t('gameOverTitle'));
+        VOICE.playClip(voiceKey || 'winner_fanfare', dedupToken, fallback, app.lang);
+      } else if (ph === 'reveal' || ph === 'boomerang' || ph === 'day_summary') {
         if (bendCue !== 'reveal') SFX.play('reveal');
-        VOICE.speak(speech || asStr(v.prompt || v.title || v.secret_word || ''), app.lang);
+        const fallback = speech || asStr(v.prompt || v.title || v.secret_word || '');
+        VOICE.playClip(voiceKey || 'reveal_time', dedupToken, fallback, app.lang);
+      } else if (voiceKey) {
+        const fallback = speech || asStr(v.prompt || v.title || '');
+        VOICE.playClip(voiceKey, dedupToken, fallback, app.lang);
       } else if (speech) {
-        VOICE.speak(speech, app.lang);
-      } else if (st.phase === 'vote' || st.phase === 'guess') {
-        VOICE.speak(asStr(v.prompt || v.title || t('watchTv')), app.lang);
-      } else if (st.phase === 'write' && v.prompt) {
-        VOICE.speak(asStr(v.prompt), app.lang);
+        VOICE.playClip('', dedupToken, speech, app.lang);
+      } else if (ph === 'vote' || ph === 'guess') {
+        VOICE.playClip('vote_now', dedupToken, asStr(v.prompt || v.title || t('watchTv')), app.lang);
+      } else if (ph === 'write' && v.prompt) {
+        VOICE.playClip('', dedupToken, asStr(v.prompt), app.lang);
       }
     }
 
@@ -1758,12 +2211,7 @@ import BendUI from './ui_bend.mjs';
         if (showSubmitted && p.submitted) cls.push('is-done');
         if (p.is_vip) cls.push('is-vip');
         return el('div', { class: cls.join(' ') },
-          el('span', {
-            class: 'avatar-dot',
-            style: { backgroundColor: asStr(p.color, '#f04e23'), inlineSize: '1.9rem', blockSize: '1.9rem', fontSize: '1rem' },
-            'aria-hidden': 'true',
-            text: asStr(p.avatar, '😀')
-          }),
+          buildAvatarDot(p, '', { inlineSize: '1.9rem', blockSize: '1.9rem', fontSize: '1rem' }),
           el('span', { text: asStr(p.name, '?') }),
           p.is_vip ? el('span', { class: 'pill pill-amber', style: { fontSize: '0.68rem', paddingInline: '0.45rem' }, text: t('vipBadge') }) : null,
           showSubmitted && p.submitted ? el('span', { 'aria-label': t('submitted'), text: '✅' }) : null,
@@ -1840,6 +2288,32 @@ import BendUI from './ui_bend.mjs';
         const title = app.lang === 'es' ? asStr(g.title_es, meta.title_es || id) : asStr(g.title_en, meta.title_en || id);
         const desc = app.lang === 'es' ? meta.desc_es : meta.desc_en;
         const num = String(i + 1).padStart(2, '0');
+        const cardUrl = hasPartyAssets() ? asStr(window.PartyAssets.gameCard(id)) : '';
+        const descText = compactPhone ? `${desc} · ${t('minPlayers', { n: asNum(g.min_players, meta.min) })}` : desc;
+        if (cardUrl) {
+          return el('button', {
+            type: 'button',
+            class: `game-card as-press has-art ${isSel ? 'is-selected' : ''}`,
+            dataset: { gameId: id },
+            'aria-pressed': isSel ? 'true' : 'false',
+            onClick: () => onSelect(id)
+          },
+            el('div', { class: 'game-card-media' },
+              el('img', {
+                class: 'game-card-art',
+                src: cardUrl,
+                alt: '',
+                decoding: 'async',
+                loading: compactPhone ? 'lazy' : false
+              }),
+              el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: isSel ? '● ' + num : num })
+            ),
+            el('div', { class: 'game-card-body' },
+              el('div', { class: 'game-card-title', text: title }),
+              el('div', { class: 'game-card-desc', text: descText })
+            )
+          );
+        }
         return el('button', {
           type: 'button',
           class: `game-card as-press ${isSel ? 'is-selected' : ''}`,
@@ -1849,10 +2323,12 @@ import BendUI from './ui_bend.mjs';
         },
           el('div', { class: 'game-card-head' },
             el('span', { class: 'game-card-icon-box', 'aria-hidden': 'true' }, gameIconSvg(id)),
-            el('span', { class: 'game-index-tag', text: isSel ? '● ' + num : num })
+            el('span', { class: 'game-index-tag', dataset: { num }, text: isSel ? '● ' + num : num })
           ),
-          el('div', { class: 'game-card-title', text: title }),
-          el('div', { class: 'game-card-desc', text: compactPhone ? `${desc} · ${t('minPlayers', { n: asNum(g.min_players, meta.min) })}` : desc })
+          el('div', { class: 'game-card-body' },
+            el('div', { class: 'game-card-title', text: title }),
+            el('div', { class: 'game-card-desc', text: descText })
+          )
         );
       })
     );
@@ -1891,7 +2367,7 @@ import BendUI from './ui_bend.mjs';
         const medal = rk === 1 ? '👑' : rk === 2 ? '🥈' : '🥉';
         podiumNodes.push(
           el('div', { class: `podium-col podium-${rk}` },
-            el('span', { class: 'avatar-dot avatar-dot-lg', style: { backgroundColor: asStr(p.color, '#f04e23') }, 'aria-hidden': 'true', text: asStr(p.avatar, '😀') }),
+            buildAvatarDot(p, 'avatar-dot-lg'),
             el('div', { class: 'podium-name', text: asStr(p.name) }),
             el('div', { class: 'podium-score', text: String(asNum(p.score)) }),
             el('div', { class: 'podium-pillar', text: medal })
@@ -1913,6 +2389,7 @@ import BendUI from './ui_bend.mjs';
     }
 
     return el('section', { class: `card ${isGameOver ? 'card-amber as-stamp' : 'card-accent as-card-rise'} center-stage` },
+      isGameOver ? buildSplashBanner('splash_05_champion') : null,
       el('div', { class: 'badge-row' },
         el('span', { class: 'pill pill-amber', text: isGameOver ? '🏆 FINALE' : '📊 ' + t('scoreboardTitle') })
       ),
@@ -1924,7 +2401,7 @@ import BendUI from './ui_bend.mjs';
         standings.map((p, i) =>
           el('li', { class: 'standing-row' },
             el('span', { class: 'standing-rank', text: t('rankNum', { r: asNum(p.rank, i + 1) }) }),
-            el('span', { class: 'avatar-dot', style: { backgroundColor: asStr(p.color, '#f04e23') }, 'aria-hidden': 'true', text: asStr(p.avatar, '😀') }),
+            buildAvatarDot(p),
             el('span', { class: 'standing-name', text: asStr(p.name) }),
             el('span', { class: 'standing-score', text: t('pts', { n: asNum(p.score) }) })
           )
@@ -1965,6 +2442,10 @@ import BendUI from './ui_bend.mjs';
           const isSel = btn.dataset.gameId === st.selected_game;
           btn.classList.toggle('is-selected', isSel);
           btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          const idxTag = btn.querySelector('.game-index-tag');
+          if (idxTag && idxTag.dataset.num) {
+            idxTag.textContent = isSel ? `● ${idxTag.dataset.num}` : idxTag.dataset.num;
+          }
           const pill = btn.querySelector('.pill');
           if (pill) {
             pill.className = `pill ${isSel ? 'pill-amber' : 'pill-ghost'}`;
@@ -2017,16 +2498,43 @@ import BendUI from './ui_bend.mjs';
       }
     }
 
-    // Slide Sabotage live slide & cheer/groan counters
+    // Slide Sabotage live slide art, caption, motif & cheer/groan counters
     if (gid === 'slide_sabotage' && ph === 'present') {
       const cs = v.current_slide || {};
+      const activeVisualIdx = resolveSlideVisualIdx(v);
+      const slideCard = getSlideCardForChoice(st, v, activeVisualIdx);
+      const artFrame = document.getElementById('ss-slide-art-frame');
+      const artImg = document.getElementById('ss-slide-art');
       const emo = document.getElementById('ss-slide-emoji');
+      if (artImg) {
+        if (slideCard && slideCard.url) {
+          if (artImg.getAttribute('src') !== slideCard.url) {
+            artImg.setAttribute('src', slideCard.url);
+          }
+          artImg.alt = app.lang === 'es' ? asStr(slideCard.caption_es) : asStr(slideCard.caption_en);
+          artImg.hidden = false;
+          if (artFrame) artFrame.hidden = false;
+          if (emo) emo.hidden = true;
+        } else {
+          artImg.hidden = true;
+          if (artFrame) artFrame.hidden = true;
+          if (emo) emo.hidden = false;
+        }
+      }
       if (emo && cs.emoji !== undefined) emo.textContent = asStr(cs.emoji, '📊');
       const cap = document.getElementById('ss-slide-caption');
       if (cap && cs.caption !== undefined) cap.textContent = asStr(cs.caption);
       const motifWrap = document.getElementById('ss-slide-motif');
       if (motifWrap && cs.motif !== undefined) {
         replaceChildrenSafe(motifWrap, buildMotifSvg(cs.motif));
+      }
+      const vcWrap = document.getElementById('ss-visual-choices');
+      if (vcWrap) {
+        vcWrap.querySelectorAll('.slide-choice-card').forEach((btn) => {
+          const isSel = Number(btn.dataset.visualIdx) === activeVisualIdx;
+          btn.classList.toggle('is-selected', isSel);
+          btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+        });
       }
       const ch = document.getElementById('ss-cheers');
       if (ch) ch.textContent = `🎉 ${asNum(v.cheers)}`;
@@ -2085,8 +2593,14 @@ import BendUI from './ui_bend.mjs';
     /* ---- 1. QUIP CLASH ---- */
     if (gid === 'quip_clash') {
       const mult = asNum(v.round_mult, Math.min(3, asNum(st.round, 1)));
+      const isFinalRound = asNum(st.total_rounds) >= 2 && asNum(st.round) === asNum(st.total_rounds);
       if (ph === 'write') {
-        if (isTv) return buildWaitingProgress(asNum(v.submitted_count), asNum(v.total_expected, asArr(st.players).length), `${t('qcWriteTitle')} · ${t('qcMultBadge', { m: mult })}`, st.players);
+        if (isTv) {
+          const waitCard = buildWaitingProgress(asNum(v.submitted_count), asNum(v.total_expected, asArr(st.players).length), `${t('qcWriteTitle')} · ${t('qcMultBadge', { m: mult })}`, st.players);
+          return isFinalRound
+            ? el('div', { class: 'form-stack' }, buildSplashBanner('splash_04_final_round'), waitCard)
+            : waitCard;
+        }
         const prompts = asArr(v.prompts);
         if ((me && me.submitted) || !prompts.length) return buildPhoneSubmittedCard();
         return el('section', { class: 'form-stack' },
@@ -2130,6 +2644,7 @@ import BendUI from './ui_bend.mjs';
         const opts = asArr(v.options);
         if (isTv) {
           return el('section', { class: 'card card-accent' },
+            isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
             el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) })),
             el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
             el('div', { class: 'options-grid' },
@@ -2157,7 +2672,12 @@ import BendUI from './ui_bend.mjs';
       if (ph === 'reveal') {
         const opts = asArr(v.options);
         const maxVotes = Math.max(0, ...opts.map((o) => asNum(o.votes)));
+        const isTie = !v.is_sweep && isQuipClashTie(v);
+        const qcSplash = isTv
+          ? (v.is_sweep ? buildSplashBanner('splash_01_unanimous') : (isTie ? buildSplashBanner('splash_02_tie_breaker') : null))
+          : null;
         return el('section', { class: 'card card-amber' },
+          qcSplash,
           el('div', { class: 'badge-row' },
             el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) }),
             v.is_sweep ? el('span', { class: 'pill pill-accent', text: `🔥 ${t('qcSweep')}` }) : null
@@ -2180,9 +2700,11 @@ import BendUI from './ui_bend.mjs';
 
     /* ---- 2. BLUFFALO ---- */
     if (gid === 'bluffalo') {
+      const isFinalRound = asNum(st.total_rounds) >= 2 && asNum(st.round) === asNum(st.total_rounds);
       if (ph === 'write') {
         if (isTv) {
           return el('section', { class: 'card card-accent center-stage' },
+            isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
             v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
             el('h1', { class: 'prompt-headline', text: asStr(v.prompt, t('bfWriteTitle')) }),
             buildWaitingProgress(asArr(st.players).filter((p) => p.submitted).length, asArr(st.players).length, t('bfWriteTitle'), st.players)
@@ -2251,6 +2773,7 @@ import BendUI from './ui_bend.mjs';
         const opts = asArr(v.options);
         if (isTv) {
           return el('section', { class: 'card card-accent' },
+            isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
             v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
             el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
             el('div', { class: 'options-grid' },
@@ -2398,7 +2921,12 @@ import BendUI from './ui_bend.mjs';
         const ch = v.champ || {};
         const cr = v.challenger || {};
         const cWin = asNum(ch.votes) >= asNum(cr.votes);
+        const isTie = isDoodleDuelTie(v);
+        const ddSplash = isTv
+          ? (v.underdog_won ? buildSplashBanner('splash_03_plot_twist') : (isTie ? buildSplashBanner('splash_02_tie_breaker') : null))
+          : null;
         return el('section', { class: 'card card-amber' },
+          ddSplash,
           el('div', { class: 'badge-row' },
             v.underdog_won ? el('span', { class: 'pill pill-coral', text: `🔥 ${t('ddUnderdog')}` }) : null
           ),
@@ -2567,14 +3095,31 @@ import BendUI from './ui_bend.mjs';
       }
       if (ph === 'present') {
         const cs = v.current_slide || {};
-        const deckCard = el('div', { class: 'slide-deck' },
+        const activeVisualIdx = resolveSlideVisualIdx(v);
+        const activeSlideCard = getSlideCardForChoice(st, v, activeVisualIdx);
+        const hasSlideImg = Boolean(activeSlideCard && activeSlideCard.url);
+        const slideAlt = activeSlideCard
+          ? (app.lang === 'es' ? asStr(activeSlideCard.caption_es) : asStr(activeSlideCard.caption_en))
+          : '';
+        const deckCard = el('div', { class: `slide-deck ${hasSlideImg ? 'has-slide-art' : ''}` },
           el('div', { id: 'ss-slide-motif', style: { position: 'absolute', inset: '0' } }, buildMotifSvg(cs.motif)),
           el('div', { class: 'badge-row', style: { position: 'relative', zIndex: '1', justifyContent: 'space-between' } },
             el('span', { class: 'pill pill-amber', text: asStr(v.talk_title) }),
             el('span', { class: 'pill pill-ghost', text: t('ssSlideNum', { n: asNum(v.slide_num, 1), t: asNum(v.total_slides, 3) }) })
           ),
           el('div', { class: 'slide-content' },
-            el('div', { class: 'slide-emoji', id: 'ss-slide-emoji', text: asStr(cs.emoji, '📊') }),
+            el('div', { class: 'slide-art-frame', id: 'ss-slide-art-frame', hidden: !hasSlideImg },
+              el('img', {
+                id: 'ss-slide-art',
+                class: 'slide-art-img',
+                src: hasSlideImg ? activeSlideCard.url : false,
+                alt: slideAlt,
+                fetchpriority: 'high',
+                decoding: 'async',
+                hidden: !hasSlideImg
+              })
+            ),
+            el('div', { class: 'slide-emoji', id: 'ss-slide-emoji', hidden: hasSlideImg, text: asStr(cs.emoji, '📊') }),
             el('div', { class: 'slide-caption', id: 'ss-slide-caption', text: asStr(cs.caption) })
           ),
           el('div', { class: 'reaction-strip', style: { position: 'relative', zIndex: '1' } },
@@ -2607,13 +3152,27 @@ import BendUI from './ui_bend.mjs';
                 }))
               ),
               el('h2', { class: 'section-title', text: t('ssNextVisual') }),
-              el('div', { class: 'btn-row' },
-                asArr(v.visual_choices).map((vc) => el('button', {
-                  type: 'button',
-                  class: 'btn btn-ghost',
-                  text: `${asStr(vc.emoji)} ${asStr(vc.label)}`,
-                  onClick: () => sendAction('pick_visual', { idx: vc.idx })
-                }))
+              el('div', { class: 'slide-choices-grid', id: 'ss-visual-choices' },
+                asArr(v.visual_choices).map((vc, idxPos) => {
+                  const choiceIdx = vc.idx !== undefined ? asNum(vc.idx, idxPos) : idxPos;
+                  const card = getSlideCardForChoice(st, v, choiceIdx);
+                  const isSel = choiceIdx === activeVisualIdx;
+                  const labelText = card
+                    ? (app.lang === 'es' ? asStr(card.caption_es, asStr(vc.label)) : asStr(card.caption_en, asStr(vc.label)))
+                    : asStr(vc.label);
+                  return el('button', {
+                    type: 'button',
+                    class: `slide-choice-card as-press ${isSel ? 'is-selected' : ''}`,
+                    dataset: { visualIdx: String(choiceIdx) },
+                    'aria-pressed': isSel ? 'true' : 'false',
+                    onClick: () => sendAction('pick_visual', { idx: choiceIdx })
+                  },
+                    card && card.url
+                      ? el('img', { class: 'slide-choice-thumb', src: card.url, alt: '', decoding: 'async' })
+                      : el('span', { class: 'slide-choice-emoji', 'aria-hidden': 'true', text: asStr(vc.emoji, '🖼️') }),
+                    el('span', { class: 'slide-choice-label', text: `${asStr(vc.emoji)} ${labelText}`.trim() })
+                  );
+                })
               ),
               el('button', { type: 'button', class: 'btn btn-amber btn-xl btn-block', text: t('ssNextSlideBtn'), onClick: (e) => sendAction('next_slide', {}, { btn: e.currentTarget }) })
             )
@@ -2774,7 +3333,7 @@ import BendUI from './ui_bend.mjs';
           ),
           el('div', { class: 'market-grid' },
             asArr(v.items).map((it) => el('div', { class: 'market-card' },
-              el('div', { class: 'market-emoji', text: asStr(it.emoji, '📦') }),
+              buildFleaItemArt(it),
               el('p', { class: 'phone-prompt', text: asStr(it.desc) }),
               el('span', { class: 'price-tag', text: `$${asNum(it.price)}` }),
               el('div', { class: 'btn-row' },
@@ -2800,10 +3359,12 @@ import BendUI from './ui_bend.mjs';
             btn, onSuccess: () => { delete app.drafts[dkN]; delete app.drafts[dk1]; delete app.drafts[dk2]; }
           });
         } },
-          el('div', { class: 'market-card' },
-            el('div', { class: 'market-emoji', text: asStr(mi.emoji, '📦') }),
-            el('p', { class: 'phone-prompt', text: asStr(mi.desc) }),
-            el('span', { class: 'price-tag', text: `$${asNum(mi.price)}` })
+          el('div', { class: 'market-card market-card-inline' },
+            buildFleaItemArt(mi, 'market-art-sm'),
+            el('div', { class: 'market-card-meta' },
+              el('p', { class: 'phone-prompt', text: asStr(mi.desc) }),
+              el('span', { class: 'price-tag', text: `$${asNum(mi.price)}` })
+            )
           ),
           el('h1', { class: 'section-title', text: t('fmPitchTitle') }),
           el('div', { class: 'field' }, el('label', { for: 'fm-name', text: t('fmItemName') }), inN),
@@ -2821,7 +3382,7 @@ import BendUI from './ui_bend.mjs';
             asArr(v.items).map((it) => {
               const isMine = v.my_entry_id && it.id === v.my_entry_id;
               return el('div', { class: 'market-card' },
-                el('div', { class: 'market-emoji', text: asStr(it.emoji, '🏷️') }),
+                buildFleaItemArt(it),
                 el('h2', { class: 'section-title', text: asStr(it.name) }),
                 el('p', { class: 'small-note', text: asStr(it.desc) }),
                 it.fact1 ? el('p', { class: 'feed-item', text: asStr(it.fact1) }) : null,
@@ -2844,7 +3405,7 @@ import BendUI from './ui_bend.mjs';
           el('h1', { class: 'prompt-headline', text: t('fmRevealTitle') }),
           el('div', { class: 'market-grid' },
             asArr(v.items).map((it) => el('div', { class: 'market-card' },
-              el('div', { class: 'market-emoji', text: asStr(it.emoji, '💰') }),
+              buildFleaItemArt(it),
               el('h2', { class: 'section-title', text: asStr(it.name) }),
               el('span', { class: 'pill pill-teal', text: asStr(it.owner_name, '?') }),
               el('p', { class: 'small-note', text: `${t('fmBasePrice', { n: asNum(it.base_price) })} → ${t('fmValue', { n: asNum(it.final_value) })}` }),
@@ -2876,13 +3437,22 @@ import BendUI from './ui_bend.mjs';
           sendAction('submit', { text: val }, { btn, onSuccess: () => { delete app.drafts[dk]; } });
         };
         bindImeEnter(ta, submit);
+        const hmIdentity = me || (app.session && app.session.player_id);
+        const hmPortrait = buildHousematePortrait(hmIdentity);
+        const hmMeta = getHousemateMeta(hmIdentity);
         return el('form', { class: 'card form-stack', onSubmit: (e) => { e.preventDefault(); submit(); } },
-          el('div', { class: 'badge-row' },
-            el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
-            el('span', { class: 'pill pill-amber', text: `${t('hcYourTrait')}: ${asStr(v.my_trait)}` })
+          el('div', { class: 'housemate-trait-card' },
+            hmPortrait,
+            el('div', { class: 'housemate-trait-info' },
+              el('div', { class: 'badge-row' },
+                el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+                hmMeta ? el('span', { class: 'pill pill-ghost', text: app.lang === 'es' ? asStr(hmMeta.role_es) : asStr(hmMeta.role_en) }) : null
+              ),
+              el('span', { class: 'pill pill-amber', text: `${t('hcYourTrait')}: ${asStr(v.my_trait)}` }),
+              v.my_trait_rule ? el('p', { class: 'feed-item feed-item-warn', text: asStr(v.my_trait_rule) }) : null,
+              v.my_comeback ? el('p', { class: 'small-note', text: `${t('hcComeback')}: ${asStr(v.my_comeback)}` }) : null
+            )
           ),
-          v.my_trait_rule ? el('p', { class: 'feed-item feed-item-warn', text: asStr(v.my_trait_rule) }) : null,
-          v.my_comeback ? el('p', { class: 'small-note', text: `${t('hcComeback')}: ${asStr(v.my_comeback)}` }) : null,
           el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
           el('label', { for: 'hc-text', text: t('hcWriteLabel') }),
           ta,
@@ -2897,8 +3467,12 @@ import BendUI from './ui_bend.mjs';
           el('div', { class: 'options-grid' },
             asArr(v.entries).map((e) => {
               const isSelf = app.session && e.player_id === app.session.player_id;
+              const entryPortrait = buildHousematePortrait(e.player_id || e.player_name, 'housemate-art-sm');
               return el('div', { class: 'option-card' },
-                el('span', { class: 'pill pill-peri', text: asStr(e.player_name) }),
+                el('div', { class: 'housemate-entry-head' },
+                  entryPortrait,
+                  el('span', { class: 'pill pill-peri', text: asStr(e.player_name) })
+                ),
                 el('p', { class: 'option-text', text: asStr(e.text) }),
                 e.comeback ? el('p', { class: 'small-note', text: `“${asStr(e.comeback)}”` }) : null,
                 !isTv && !isSelf ? el('div', { class: 'btn-row' },
@@ -2911,12 +3485,19 @@ import BendUI from './ui_bend.mjs';
         );
       }
       if (ph === 'boomerang') {
+        const elimName = asStr(v.eliminated_name, '?');
+        const elimPlayer = asArr(st.players).find((p) => asStr(p.name) === elimName);
+        const elimPortrait = elimName && elimName !== '—' && elimName !== '?'
+          ? buildHousematePortrait(elimPlayer || elimName, 'housemate-art-lg')
+          : null;
         return el('section', { class: 'card card-coral center-stage' },
+          isTv ? buildSplashBanner('splash_03_plot_twist') : null,
           el('span', { class: 'pill pill-amber', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
-          el('h1', { class: 'prompt-headline', text: t('hcEliminated', { name: asStr(v.eliminated_name, '?') }) }),
+          elimPortrait ? el('div', { class: 'housemate-spotlight as-stamp' }, elimPortrait) : null,
+          el('h1', { class: 'prompt-headline', text: t('hcEliminated', { name: elimName }) }),
           el('p', { class: 'subtitle', text: `${asStr(v.eliminated_trait)} · ${asStr(v.comeback_title)}` }),
           v.bravo_winner ? el('span', { class: 'pill pill-lime', text: `★ ${t('hcBravoWinner', { name: asStr(v.bravo_winner) })}` }) : null,
-          el('ol', { class: 'standings-list' },
+          el('ol', { class: ROLE === 'tv' ? 'standings-strip' : 'standings-list' },
             asArr(v.entries).map((e) => el('li', { class: 'standing-row' },
               el('span', { class: 'standing-name', text: asStr(e.player_name) }),
               el('span', { class: 'pill pill-coral', text: t('hcVotesOut', { n: asNum(e.votes) }) }),
@@ -3001,8 +3582,15 @@ import BendUI from './ui_bend.mjs';
       if (ph === 'day') {
         if (isTv) {
           const feedItems = asArr(v.recent_feed);
+          const choreTvArt = buildChoreArt(String(asNum(v.day_num, 1)), 'chore-art-tv');
           return el('section', { class: 'card card-accent' },
-            el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) })),
+            el('div', { class: 'chore-day-header' },
+              el('div', { class: 'chore-day-meta' },
+                el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) })),
+                el('h1', { class: 'stage-title', text: gameTitle(gid) })
+              ),
+              choreTvArt
+            ),
             meterBlock,
             el('h2', { class: 'section-title', text: t('cfRecentFeed') }),
             el('ul', { id: 'ch-recent-feed', class: 'clue-feed' },
@@ -3103,6 +3691,7 @@ import BendUI from './ui_bend.mjs';
         const clueBox = el('div', { id: 'ch-partner-clue-box', class: 'feed-item', hidden: !(pclue && pclue.code) },
           el('strong', { id: 'ch-partner-clue-text', text: pclue && pclue.code ? `${t('cfPartnerClue', { name: asStr(pclue.from_name, '?') })} ${asStr(pclue.code)}` : '' })
         );
+        const chorePhoneArt = buildChoreArt(asStr(task.id || task.title || asNum(v.day_num, 1)), 'chore-art-phone');
 
         return el('section', { class: 'form-stack' },
           el('div', { class: 'card' },
@@ -3111,6 +3700,7 @@ import BendUI from './ui_bend.mjs';
           ),
           el('div', { class: 'card card-teal' },
             el('span', { class: 'pill pill-teal', text: t('cfYourChore') }),
+            chorePhoneArt,
             el('h1', { class: 'phone-prompt', text: asStr(task.title, t('waitingOthers')) }),
             clueBox,
             taskWidget
@@ -3166,16 +3756,67 @@ import BendUI from './ui_bend.mjs';
       voiceBtn.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false');
       voiceBtn.setAttribute('aria-label', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'));
     }
+    const lobbyAudioBtn = document.getElementById('tv-lobby-audio-btn');
+    if (lobbyAudioBtn) {
+      lobbyAudioBtn.textContent = SFX.muted ? `🔇 ${t('audioOff')}` : `🔊 ${t('audioOn')}`;
+      lobbyAudioBtn.setAttribute('aria-pressed', SFX.muted ? 'false' : 'true');
+    }
+    const lobbyVoiceBtn = document.getElementById('tv-lobby-voice-btn');
+    if (lobbyVoiceBtn) {
+      lobbyVoiceBtn.textContent = VOICE.enabled ? `🎙️ ${t('hostVoiceOn')}` : `🔕 ${t('hostVoiceOff')}`;
+      lobbyVoiceBtn.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false');
+    }
     const skipBtn = document.getElementById('tv-skip-btn');
     if (skipBtn) skipBtn.textContent = t('skip');
     const lobbyBtn = document.getElementById('tv-lobby-btn');
     if (lobbyBtn) lobbyBtn.textContent = t('lobby');
   }
 
+  function toggleTvAudio() {
+    SFX.unlock();
+    SFX.muted = !SFX.muted;
+    try { localStorage.setItem(AUDIO_MUTE_KEY, SFX.muted ? '1' : '0'); } catch {}
+    if (hasPartyAssets()) {
+      try {
+        window.PartyAssets.setMuted(SFX.muted);
+        if (!SFX.muted) updateTvMusic(app.state);
+      } catch {}
+    }
+    if (SFX.muted) {
+      VOICE.stop();
+    }
+    updateTvTopbarControls();
+    if (!SFX.muted) SFX.play('join');
+  }
+
+  function toggleTvVoice() {
+    SFX.unlock();
+    VOICE.enabled = !VOICE.enabled;
+    if (!VOICE.enabled) {
+      VOICE.stop();
+    } else if (!SFX.muted) {
+      const st = app.state;
+      const isLobby = !st || st.phase === 'lobby' || st.game_id === 'lobby';
+      if (isLobby) {
+        const fallback = `${t('appTitle')}. ${t('roomCode')} ${app.room.split('').join(' ')}`;
+        VOICE.playClip('lobby_welcome', `toggle|lobby|${app.lang}|${Date.now()}`, fallback, app.lang);
+      } else {
+        const voiceKey = resolveVoiceKey(null, st, false);
+        let speech = '';
+        if (app.rawStateJson) {
+          try { speech = asStr(BendUI.host_speech(app.rawStateJson)); } catch {}
+        }
+        VOICE.playClip(voiceKey, `toggle|${app.lastPhaseEventKey}|${app.lang}|${Date.now()}`, speech, app.lang);
+      }
+    }
+    updateTvTopbarControls();
+  }
+
   function renderTV(st) {
     const topbar = document.getElementById('tv-topbar');
     const main = document.getElementById('stage-main');
     if (!main) return;
+    updateTvBackdrop(st);
     const isLobby = st.phase === 'lobby' || st.game_id === 'lobby';
     if (topbar) topbar.hidden = isLobby;
     if (!isLobby) {
@@ -3211,30 +3852,19 @@ import BendUI from './ui_bend.mjs';
       });
       const audioBtn = el('button', {
         type: 'button',
+        id: 'tv-lobby-audio-btn',
         class: 'btn btn-chip btn-secondary',
         'aria-pressed': SFX.muted ? 'false' : 'true',
         text: SFX.muted ? `🔇 ${t('audioOff')}` : `🔊 ${t('audioOn')}`,
-        onClick: (e) => {
-          SFX.unlock();
-          SFX.muted = !SFX.muted;
-          try { localStorage.setItem(AUDIO_MUTE_KEY, SFX.muted ? '1' : '0'); } catch {}
-          e.currentTarget.textContent = SFX.muted ? `🔇 ${t('audioOff')}` : `🔊 ${t('audioOn')}`;
-          e.currentTarget.setAttribute('aria-pressed', SFX.muted ? 'false' : 'true');
-          if (!SFX.muted) SFX.play('join');
-        }
+        onClick: toggleTvAudio
       });
       const voiceBtn = el('button', {
         type: 'button',
+        id: 'tv-lobby-voice-btn',
         class: 'btn btn-chip btn-secondary',
         'aria-pressed': VOICE.enabled ? 'true' : 'false',
         text: VOICE.enabled ? `🎙️ ${t('hostVoiceOn')}` : `🔕 ${t('hostVoiceOff')}`,
-        onClick: (e) => {
-          VOICE.enabled = !VOICE.enabled;
-          if (!VOICE.enabled) VOICE.stop();
-          e.currentTarget.textContent = VOICE.enabled ? `🎙️ ${t('hostVoiceOn')}` : `🔕 ${t('hostVoiceOff')}`;
-          e.currentTarget.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false');
-          if (VOICE.enabled) VOICE.speak(`${t('appTitle')}. ${t('roomCode')} ${app.room.split('').join(' ')}`, app.lang);
-        }
+        onClick: toggleTvVoice
       });
 
       const content = el('div', { class: 'tv-lobby-shell' },
@@ -3257,7 +3887,7 @@ import BendUI from './ui_bend.mjs';
             el('p', { class: 'small-note', text: t('scanToJoin') }),
             el('p', { class: 'join-url-hint', text: `${window.location.host}/?room=${app.room}` })
           ),
-          el('div', { class: 'form-stack' },
+          el('div', { class: 'form-stack tv-lobby-right' },
             el('section', { class: 'card' },
               el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
               asArr(st.players).length
@@ -3281,6 +3911,34 @@ import BendUI from './ui_bend.mjs';
   /* ------------------------------------------------------------------ */
   /* 14. Phone Controller Renderer                                      */
   /* ------------------------------------------------------------------ */
+  function updatePhoneTopbar(st) {
+    const topbar = document.getElementById('phone-topbar');
+    if (!topbar || !st) return;
+    const me = getMe(st);
+    topbar.hidden = false;
+    const av = document.getElementById('phone-player-avatar');
+    if (av && me) {
+      av.style.backgroundColor = asStr(me.color, '#f04e23');
+      const avatarUrl = getPlayerAvatarUrl(me);
+      if (avatarUrl) {
+        av.classList.add('has-avatar-img');
+        const existingImg = av.querySelector('img.avatar-img');
+        if (!existingImg || existingImg.getAttribute('src') !== avatarUrl) {
+          replaceChildrenSafe(av, el('img', { class: 'avatar-img', src: avatarUrl, alt: '', decoding: 'async' }));
+        }
+      } else {
+        av.classList.remove('has-avatar-img');
+        av.textContent = asStr(me.avatar, '😀');
+      }
+    }
+    const nm = document.getElementById('phone-player-name');
+    if (nm && me) nm.textContent = asStr(me.name);
+    const mt = document.getElementById('phone-player-meta');
+    if (mt) mt.textContent = `${app.room} · ${me && me.is_vip ? t('vipBadge') + ' · ' : ''}${gameTitle(st.game_id)}`;
+    const sc = document.getElementById('phone-score-badge');
+    if (sc && me) sc.textContent = String(asNum(me.score));
+  }
+
   function renderPhoneJoin() {
     const topbar = document.getElementById('phone-topbar');
     if (topbar) topbar.hidden = true;
@@ -3408,6 +4066,7 @@ import BendUI from './ui_bend.mjs';
           saveServerBase('');
           serverStatus.textContent = '';
           showToast(t('serverSaved'), 'ok');
+          if (!app.assetsReady) initPartyAssets();
           return;
         }
         const cleaned = saveServerBase(raw);
@@ -3420,6 +4079,7 @@ import BendUI from './ui_bend.mjs';
         serverIn.value = cleaned;
         serverStatus.textContent = `→ ${cleaned}`;
         showToast(t('serverSaved'), 'ok');
+        if (!app.assetsReady) initPartyAssets();
       }
     },
       el('div', { class: 'field' }, el('label', { for: 'server-url-input', text: t('serverUrlLabel') }), serverIn),
@@ -3442,21 +4102,10 @@ import BendUI from './ui_bend.mjs';
   }
 
   function renderPhone(st) {
-    const topbar = document.getElementById('phone-topbar');
     const main = document.getElementById('phone-main');
     if (!main) return;
     const me = getMe(st);
-    if (topbar) {
-      topbar.hidden = false;
-      const av = document.getElementById('phone-player-avatar');
-      if (av && me) { av.textContent = asStr(me.avatar, '😀'); av.style.backgroundColor = asStr(me.color, '#f04e23'); }
-      const nm = document.getElementById('phone-player-name');
-      if (nm && me) nm.textContent = asStr(me.name);
-      const mt = document.getElementById('phone-player-meta');
-      if (mt) mt.textContent = `${app.room} · ${me && me.is_vip ? t('vipBadge') + ' · ' : ''}${gameTitle(st.game_id)}`;
-      const sc = document.getElementById('phone-score-badge');
-      if (sc && me) sc.textContent = String(asNum(me.score));
-    }
+    updatePhoneTopbar(st);
 
     const key = computeScreenKey(st);
     if (key === app.lastScreenKey) {
@@ -3520,25 +4169,48 @@ import BendUI from './ui_bend.mjs';
   }
 
   /* ------------------------------------------------------------------ */
-  /* 15. Boot & Host Controls Wiring                                    */
+  /* 15. Boot, Asset Manifest Loader & Host Controls Wiring             */
   /* ------------------------------------------------------------------ */
+  async function initPartyAssets() {
+    if (!window.PartyAssets || typeof window.PartyAssets.init !== 'function') return;
+    try {
+      await window.PartyAssets.init(apiUrl('/assets'));
+      app.assetsReady = true;
+      if (ROLE === 'tv') {
+        try { window.PartyAssets.setMuted(SFX.muted); } catch {}
+        updateTvBackdrop(app.state);
+        updateTvMusic(app.state);
+        if (app.state) {
+          app.lastScreenKey = '';
+          renderTV(app.state);
+        }
+      } else {
+        if (app.state) {
+          updatePhoneTopbar(app.state);
+          const isLobby = app.state.phase === 'lobby' || app.state.game_id === 'lobby';
+          if (isLobby) {
+            app.lastScreenKey = '';
+            renderPhone(app.state);
+          }
+        } else if (!app.session) {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
+            renderPhoneJoin();
+          }
+        }
+      }
+    } catch {
+      app.assetsReady = false;
+    }
+  }
+
   function initTv() {
     const langBtn = document.getElementById('tv-lang-btn');
     if (langBtn) langBtn.addEventListener('click', () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }));
     const audioBtn = document.getElementById('tv-audio-btn');
-    if (audioBtn) audioBtn.addEventListener('click', () => {
-      SFX.unlock();
-      SFX.muted = !SFX.muted;
-      try { localStorage.setItem(AUDIO_MUTE_KEY, SFX.muted ? '1' : '0'); } catch {}
-      updateTvTopbarControls();
-      if (!SFX.muted) SFX.play('join');
-    });
+    if (audioBtn) audioBtn.addEventListener('click', toggleTvAudio);
     const voiceBtn = document.getElementById('tv-voice-btn');
-    if (voiceBtn) voiceBtn.addEventListener('click', () => {
-      VOICE.enabled = !VOICE.enabled;
-      if (!VOICE.enabled) VOICE.stop();
-      updateTvTopbarControls();
-    });
+    if (voiceBtn) voiceBtn.addEventListener('click', toggleTvVoice);
     const skipBtn = document.getElementById('tv-skip-btn');
     if (skipBtn) skipBtn.addEventListener('click', () => sendAction('skip_timer', {}));
     const lobbyBtn = document.getElementById('tv-lobby-btn');
@@ -3602,6 +4274,8 @@ import BendUI from './ui_bend.mjs';
     cancelAnimationFrame(resizeRaf);
     resizeRaf = requestAnimationFrame(applyBendLayout);
   }, { passive: true });
+
+  initPartyAssets();
 
   if (ROLE === 'tv') {
     bootStage3D();

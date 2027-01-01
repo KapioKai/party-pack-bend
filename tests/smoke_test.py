@@ -17,6 +17,7 @@ Supports:
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import re
 import socket
@@ -1386,9 +1387,16 @@ STATIC_JS_ASSETS = [
     "/vendor/three.module.min.js",
 ]
 
+STATIC_CSS_ASSETS = [
+    "/antislop-motion.css",
+]
+
 
 def verify_static_assets(base_url: str) -> None:
-    for path in STATIC_JS_ASSETS:
+    checks = [(path, "javascript") for path in STATIC_JS_ASSETS] + [
+        (path, "text/css") for path in STATIC_CSS_ASSETS
+    ]
+    for path, expected_ct in checks:
         url = f"{base_url}{path}"
         req = urllib.request.Request(url, method="GET")
         try:
@@ -1406,11 +1414,167 @@ def verify_static_assets(base_url: str) -> None:
             raise VerificationError(f"Static asset {path} returned HTTP {status}")
         if not body:
             raise VerificationError(f"Static asset {path} returned empty body")
-        if "javascript" not in content_type.lower():
+        if expected_ct not in content_type.lower():
             raise VerificationError(
-                f"Static asset {path} has non-JS Content-Type: {content_type!r}"
+                f"Static asset {path} has unexpected Content-Type {content_type!r} "
+                f"(expected {expected_ct!r})"
             )
         log(f"Asset OK: {path} (HTTP 200, {len(body)} B, {content_type})")
+
+
+def _fetch_http_raw(
+    base_url: str, path: str, timeout: float = 10.0
+) -> tuple[int, http.client.HTTPMessage, bytes]:
+    """Issue a raw HTTP/1.1 GET preserving the exact request target (including '..' and '//')."""
+    parsed = urllib.parse.urlsplit(base_url)
+    host = parsed.hostname or "127.0.0.1"
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    conn = http.client.HTTPConnection(host, port, timeout=timeout)
+    try:
+        conn.request("GET", path, headers={"Connection": "close"})
+        resp = conn.getresponse()
+        body = resp.read()
+        return int(resp.status), resp.headers, body
+    except Exception as exc:  # noqa: BLE001
+        raise VerificationError(f"HTTP GET {path} failed: {exc}") from exc
+    finally:
+        conn.close()
+
+
+def _is_valid_mp3_header(body: bytes) -> bool:
+    return body.startswith(b"ID3") or (
+        len(body) >= 2 and body[0] == 0xFF and (body[1] & 0xE0) == 0xE0
+    )
+
+
+def verify_party_assets(base_url: str) -> None:
+    def fetch_and_check_disk(
+        req_path: str,
+        rel_disk_path: str,
+        expected_ct: str,
+        require_cache_max_age: bool = False,
+    ) -> tuple[http.client.HTTPMessage, bytes]:
+        disk_path = ROOT_DIR / rel_disk_path
+        if not disk_path.is_file():
+            raise VerificationError(f"Missing expected asset on disk: {disk_path}")
+        expected_size = disk_path.stat().st_size
+
+        status, headers, body = _fetch_http_raw(base_url, req_path)
+        if status != 200:
+            raise VerificationError(
+                f"Party asset {req_path} returned HTTP {status} (expected 200)"
+            )
+        content_type = str(headers.get("Content-Type", ""))
+        if expected_ct not in content_type.lower():
+            raise VerificationError(
+                f"Party asset {req_path} has unexpected Content-Type {content_type!r} "
+                f"(expected {expected_ct!r})"
+            )
+        if require_cache_max_age:
+            cache_control = str(headers.get("Cache-Control", ""))
+            if "max-age=86400" not in cache_control.lower():
+                raise VerificationError(
+                    f"Party asset {req_path} missing Cache-Control max-age=86400: {cache_control!r}"
+                )
+        if len(body) != expected_size:
+            raise VerificationError(
+                f"Party asset {req_path} byte length mismatch: "
+                f"HTTP returned {len(body)} B, disk {rel_disk_path} has {expected_size} B"
+            )
+        log(f"Party asset OK: {req_path} (HTTP 200, {len(body)} B, {content_type})")
+        return headers, body
+
+    # 1. Manifest JSON
+    _, manifest_bytes = fetch_and_check_disk(
+        "/assets/assets_manifest.json",
+        "web/assets/assets_manifest.json",
+        "application/json",
+        require_cache_max_age=True,
+    )
+    try:
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise VerificationError(f"/assets/assets_manifest.json invalid JSON: {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise VerificationError("/assets/assets_manifest.json root must be a JSON object")
+
+    for key, expected_count in (("games", 10), ("slide_cards", 66), ("avatars", 24)):
+        val = manifest.get(key)
+        if not isinstance(val, list) or len(val) != expected_count:
+            actual = len(val) if isinstance(val, list) else type(val).__name__
+            raise VerificationError(
+                f"assets_manifest.json[{key!r}] expected list of {expected_count}, got {actual}"
+            )
+    for key in ("audio", "sfx", "music"):
+        val = manifest.get(key)
+        if not isinstance(val, dict) or not val:
+            raise VerificationError(
+                f"assets_manifest.json[{key!r}] missing or empty object"
+            )
+
+    # 2. Audio helper JS (+ query string stripping)
+    fetch_and_check_disk(
+        "/assets/audio_helper.js",
+        "web/assets/audio_helper.js",
+        "javascript",
+    )
+    fetch_and_check_disk(
+        "/assets/audio_helper.js?v=1",
+        "web/assets/audio_helper.js",
+        "javascript",
+    )
+
+    # 3. JPEG artwork (exact byte length + FFD8FF magic header)
+    for req_path, disk_rel in (
+        ("/assets/images/lobby_banner.jpg", "web/assets/images/lobby_banner.jpg"),
+        ("/assets/images/games/quip_clash.jpg", "web/assets/images/games/quip_clash.jpg"),
+    ):
+        _, jpg_bytes = fetch_and_check_disk(req_path, disk_rel, "image/jpeg")
+        if not jpg_bytes.startswith(b"\xff\xd8\xff"):
+            raise VerificationError(
+                f"JPEG asset {req_path} has invalid magic header: {jpg_bytes[:8].hex()}"
+            )
+
+    # 4. SVG avatar
+    _, svg_bytes = fetch_and_check_disk(
+        "/assets/images/avatars/avatar_01_axolotl.svg",
+        "web/assets/images/avatars/avatar_01_axolotl.svg",
+        "image/svg+xml",
+    )
+    if b"<svg" not in svg_bytes:
+        raise VerificationError(
+            "SVG asset /assets/images/avatars/avatar_01_axolotl.svg missing '<svg' tag"
+        )
+
+    # 5. MP3 audio files (SFX, music, and voice — ID3 or MPEG sync frame)
+    for req_path, disk_rel in (
+        ("/assets/sfx/reveal_sting.mp3", "web/assets/sfx/reveal_sting.mp3"),
+        ("/assets/music/lobby_lounge.mp3", "web/assets/music/lobby_lounge.mp3"),
+        ("/assets/audio/es/lobby_welcome.mp3", "web/assets/audio/es/lobby_welcome.mp3"),
+    ):
+        _, mp3_bytes = fetch_and_check_disk(req_path, disk_rel, "audio/mpeg")
+        if not _is_valid_mp3_header(mp3_bytes):
+            raise VerificationError(
+                f"MP3 asset {req_path} has invalid magic header: {mp3_bytes[:8].hex()}"
+            )
+
+    # 6. Path traversal & invalid asset routes MUST return 404 (sent verbatim on wire)
+    invalid_asset_paths = (
+        "/assets/../src/main.bend",
+        "/assets/images/../../README.md",
+        "/assets/.hidden.json",
+        "/assets//images/lobby_banner.jpg",
+        "/assets/nonexistent.jpg",
+    )
+    for bad_path in invalid_asset_paths:
+        status, _, _ = _fetch_http_raw(base_url, bad_path)
+        if status != 404:
+            raise VerificationError(
+                f"Invalid/traversal asset route {bad_path!r} returned HTTP {status} (expected 404)"
+            )
+    log(
+        f"Party asset security OK ({len(invalid_asset_paths)} invalid/traversal routes returned 404)"
+    )
 
 
 def assert_layout_geometry(page: Any, label: str) -> None:
@@ -1532,6 +1696,35 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
             if not box or box["width"] < 40 or box["height"] < 40:
                 raise VerificationError(f"/tv inline QR <svg> has invalid bounding box: {box}")
 
+            has_party_assets = bool(
+                tv_page.evaluate(
+                    "() => typeof window.PartyAssets !== 'undefined' && window.PartyAssets !== null"
+                )
+            )
+            if not has_party_assets:
+                raise VerificationError("/tv window.PartyAssets is not defined")
+
+            try:
+                tv_page.wait_for_function(
+                    """() => {
+                        const imgs = Array.from(document.querySelectorAll('img.game-card-art'));
+                        return imgs.length === 10 && imgs.every(img => img.complete && img.naturalWidth > 0);
+                    }""",
+                    timeout=5000,
+                )
+            except Exception as exc:  # noqa: BLE001
+                art_diag = tv_page.evaluate(
+                    """() => Array.from(document.querySelectorAll('img.game-card-art')).map(img => ({
+                        src: img.getAttribute('src'),
+                        complete: img.complete,
+                        naturalWidth: img.naturalWidth,
+                    }))"""
+                )
+                raise VerificationError(
+                    f"/tv game card artwork failed to load (expected 10 loaded img.game-card-art, "
+                    f"got {len(art_diag)}: {art_diag}): {exc}"
+                ) from exc
+
             assert_layout_geometry(tv_page, "tv-lobby-1280x720")
 
             before_text = tv_page.locator("body").inner_text()
@@ -1553,12 +1746,21 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
             if lang_after == lang_before:
                 raise VerificationError(f"/tv language toggle did not flip state.lang from {lang_before!r}")
 
-            tv_page.wait_for_timeout(500)
-            after_text = tv_page.locator("body").inner_text()
-            if after_text == before_text:
-                raise VerificationError("/tv visible text did not change after toggling ES/EN")
+            try:
+                tv_page.wait_for_function(
+                    "(prev) => document.body && document.body.innerText !== prev",
+                    arg=before_text,
+                    timeout=4000,
+                )
+            except Exception as exc:  # noqa: BLE001
+                raise VerificationError(
+                    "/tv visible text did not change after toggling ES/EN"
+                ) from exc
             assert_layout_geometry(tv_page, "tv-lobby-after-lang-1280x720")
-            log(f"PASS /tv lobby (room={tv_room_code}, qr={box['width']:.0f}x{box['height']:.0f}, lang {lang_before}->{lang_after})")
+            log(
+                f"PASS /tv lobby (room={tv_room_code}, qr={box['width']:.0f}x{box['height']:.0f}, "
+                f"art=10/10, lang {lang_before}->{lang_after})"
+            )
             tv_ctx.close()
 
             # 2. Mobile phone / at 390x844 + anti-reset polling check
@@ -1756,6 +1958,7 @@ def main() -> int:
         api = ApiClient(base_url)
 
         verify_static_assets(base_url)
+        verify_party_assets(base_url)
 
         for game_id in games:
             run_game_match(api, game_id, decks)
