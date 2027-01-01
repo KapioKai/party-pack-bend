@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "m_geo_1_001",
+    "en": "Which continent contains the Sahara Desert?",
+    "es": "¿En qué continente se encuentra el desierto del Sahara?",
+    "sub_en": "Africa|Asia|Australia|South America",
+    "sub_es": "África|Asia|Australia|Sudamérica",
+    "extra_en": "African continent || Source: Encyclopædia Britannica — Sahara",
+    "extra_es": "Continente africano || Fuente: Encyclopædia Britannica — Desierto del Sahara",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_002",
+    "en": "Which is the largest and deepest ocean on Earth?",
+    "es": "¿Cuál es el océano más grande y profundo de la Tierra?",
+    "sub_en": "Pacific Ocean|Atlantic Ocean|Indian Ocean|Arctic Ocean",
+    "sub_es": "Océano Pacífico|Océano Atlántico|Océano Índico|Océano Ártico",
+    "extra_en": "Pacific || Source: NOAA — How big is the Pacific Ocean?",
+    "extra_es": "Pacífico || Fuente: NOAA — Tamaño del océano Pacífico",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_003",
+    "en": "What is the capital of France?",
+    "es": "¿Cuál es la capital de Francia?",
+    "sub_en": "Paris|Lyon|Marseille|Nice",
+    "sub_es": "París|Lyon|Marsella|Niza",
+    "extra_en": "City of Light || Source: CIA World Factbook — France",
+    "extra_es": "Ciudad de la Luz || Fuente: CIA World Factbook — Francia",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_004",
+    "en": "Which is the largest continent by land area?",
+    "es": "¿Cuál es el continente más grande en superficie terrestre?",
+    "sub_en": "Asia|Africa|North America|Europe",
+    "sub_es": "Asia|África|Norteamérica|Europa",
+    "extra_en": "Asian continent || Source: National Geographic — Asia",
+    "extra_es": "Continente asiático || Fuente: National Geographic — Asia",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_005",
+    "en": "Which ocean lies between the Americas and Europe/Africa?",
+    "es": "¿Qué océano se extiende entre América y Europa y África?",
+    "sub_en": "Atlantic Ocean|Pacific Ocean|Indian Ocean|Southern Ocean",
+    "sub_es": "Océano Atlántico|Océano Pacífico|Océano Índico|Océano Antártico",
+    "extra_en": "Atlantic || Source: NOAA — Atlantic Ocean",
+    "extra_es": "Atlántico || Fuente: NOAA — Océano Atlántico",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_006",
+    "en": "What is the capital of Japan?",
+    "es": "¿Cuál es la capital de Japón?",
+    "sub_en": "Tokyo|Kyoto|Osaka|Hiroshima",
+    "sub_es": "Tokio|Kioto|Osaka|Hiroshima",
+    "extra_en": "Tokyo Metropolis || Source: CIA World Factbook — Japan",
+    "extra_es": "Tokio || Fuente: CIA World Factbook — Japón",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_007",
+    "en": "Which is the smallest continent by land area?",
+    "es": "¿Cuál es el continente más pequeño en superficie terrestre?",
+    "sub_en": "Australia|Europe|South America|Antarctica",
+    "sub_es": "Australia|Europa|Sudamérica|Antártida",
+    "extra_en": "Australia continent, Oceania || Source: Encyclopædia Britannica — Australia",
+    "extra_es": "Oceanía, continente australiano || Fuente: Encyclopædia Britannica — Australia",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_008",
+    "en": "Which is the smallest and shallowest of Earth's five oceans?",
+    "es": "¿Cuál es el océano más pequeño y menos profundo del planeta?",
+    "sub_en": "Arctic Ocean|Indian Ocean|Southern Ocean|Atlantic Ocean",
+    "sub_es": "Océano Ártico|Océano Índico|Océano Antártico|Océano Atlántico",
+    "extra_en": "Arctic || Source: NOAA — Arctic Ocean",
+    "extra_es": "Ártico || Fuente: NOAA — Océano Ártico",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_009",
+    "en": "What is the capital of Italy?",
+    "es": "¿Cuál es la capital de Italia?",
+    "sub_en": "Rome|Milan|Venice|Florence",
+    "sub_es": "Roma|Milán|Venecia|Florencia",
+    "extra_en": "Roma, the Eternal City || Source: CIA World Factbook — Italy",
+    "extra_es": "La Ciudad Eterna || Fuente: CIA World Factbook — Italia",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_010",
+    "en": "Which imaginary line divides Earth into Northern and Southern Hemispheres?",
+    "es": "¿Qué línea imaginaria divide a la Tierra en hemisferios norte y sur?",
+    "sub_en": "Equator|Prime Meridian|Tropic of Cancer|Arctic Circle",
+    "sub_es": "Ecuador|Meridiano de Greenwich|Trópico de Cáncer|Círculo polar ártico",
+    "extra_en": "0 degrees latitude, the Equator || Source: NOAA — Latitude and Longitude",
+    "extra_es": "Línea ecuatorial, paralelo 0 || Fuente: NOAA — Latitud y longitud",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_011",
+    "en": "Which mountain is the tallest above sea level on Earth?",
+    "es": "¿Cuál es la montaña más alta del planeta sobre el nivel del mar?",
+    "sub_en": "Mount Everest|K2|Kilimanjaro|Aconcagua",
+    "sub_es": "Monte Everest|K2|Kilimanjaro|Aconcagua",
+    "extra_en": "Everest, Chomolungma, Sagarmatha || Source: National Geographic — Mount Everest",
+    "extra_es": "Everest, Chomolungma, Sagarmatha || Fuente: National Geographic — Monte Everest",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_012",
+    "en": "What is the capital of Spain?",
+    "es": "¿Cuál es la capital de España?",
+    "sub_en": "Madrid|Barcelona|Seville|Valencia",
+    "sub_es": "Madrid|Barcelona|Sevilla|Valencia",
+    "extra_en": "Villa de Madrid || Source: CIA World Factbook — Spain",
+    "extra_es": "Madrid || Fuente: CIA World Factbook — España",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_013",
+    "en": "Which country is famous for being shaped like a boot?",
+    "es": "¿Qué país europeo es famoso por tener forma de bota?",
+    "sub_en": "Italy|Spain|Greece|Portugal",
+    "sub_es": "Italia|España|Grecia|Portugal",
+    "extra_en": "Italian Republic || Source: National Geographic — Italy",
+    "extra_es": "República Italiana || Fuente: National Geographic — Italia",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_014",
+    "en": "Which famous river flows northward through Egypt into the Mediterranean Sea?",
+    "es": "¿Qué famoso río fluye hacia el norte por Egipto hasta el mar Mediterráneo?",
+    "sub_en": "Nile|Amazon|Danube|Congo",
+    "sub_es": "Nilo|Amazonas|Danubio|Congo",
+    "extra_en": "Nile River || Source: Encyclopædia Britannica — Nile River",
+    "extra_es": "Río Nilo || Fuente: Encyclopædia Britannica — Río Nilo",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_015",
+    "en": "What is the capital of Argentina?",
+    "es": "¿Cuál es la capital de Argentina?",
+    "sub_en": "Buenos Aires|Córdoba|Rosario|Mendoza",
+    "sub_es": "Buenos Aires|Córdoba|Rosario|Mendoza",
+    "extra_en": "CABA || Source: CIA World Factbook — Argentina",
+    "extra_es": "Ciudad Autónoma de Buenos Aires || Fuente: CIA World Factbook — Argentina",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_016",
+    "en": "Which is the largest country in the world by total area?",
+    "es": "¿Cuál es el país más grande del mundo por superficie total?",
+    "sub_en": "Russia|Canada|China|United States",
+    "sub_es": "Rusia|Canadá|China|Estados Unidos",
+    "extra_en": "Russian Federation || Source: CIA World Factbook — Russia",
+    "extra_es": "Federación Rusa || Fuente: CIA World Factbook — Rusia",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_017",
+    "en": "Which South American river carries the largest volume of water on Earth?",
+    "es": "¿Qué río sudamericano es el más caudaloso de la Tierra?",
+    "sub_en": "Amazon|Nile|Paraná|Orinoco",
+    "sub_es": "Amazonas|Nilo|Paraná|Orinoco",
+    "extra_en": "Amazon River || Source: National Geographic — Amazon River",
+    "extra_es": "Río Amazonas || Fuente: National Geographic — Río Amazonas",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_018",
+    "en": "What is the capital of Canada?",
+    "es": "¿Cuál es la capital de Canadá?",
+    "sub_en": "Ottawa|Toronto|Montreal|Vancouver",
+    "sub_es": "Ottawa|Toronto|Montreal|Vancouver",
+    "extra_en": "Ottawa, Ontario || Source: CIA World Factbook — Canada",
+    "extra_es": "Ottawa || Fuente: CIA World Factbook — Canadá",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_019",
+    "en": "Which is the smallest independent country in the world by area?",
+    "es": "¿Cuál es el país independiente más pequeño del mundo en superficie?",
+    "sub_en": "Vatican City|Monaco|San Marino|Malta",
+    "sub_es": "Ciudad del Vaticano|Mónaco|San Marino|Malta",
+    "extra_en": "Vatican, Holy See || Source: CIA World Factbook — Holy See",
+    "extra_es": "Vaticano, Santa Sede || Fuente: CIA World Factbook — Santa Sede",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_020",
+    "en": "Which mountain range runs along the western edge of South America?",
+    "es": "¿Qué cordillera recorre todo el borde occidental de Sudamérica?",
+    "sub_en": "Andes|Rockies|Alps|Himalayas",
+    "sub_es": "Andes|Montañas Rocosas|Alpes|Himalaya",
+    "extra_en": "Andes Mountains || Source: Encyclopædia Britannica — Andes Mountains",
+    "extra_es": "Cordillera de los Andes || Fuente: Encyclopædia Britannica — Cordillera de los Andes",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_021",
+    "en": "What is the capital of Australia?",
+    "es": "¿Cuál es la capital de Australia?",
+    "sub_en": "Canberra|Sydney|Melbourne|Brisbane",
+    "sub_es": "Canberra|Sídney|Melbourne|Brisbane",
+    "extra_en": "Canberra, ACT || Source: CIA World Factbook — Australia",
+    "extra_es": "Canberra || Fuente: CIA World Factbook — Australia",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_022",
+    "en": "Which country borders Mexico to the north?",
+    "es": "¿Qué país limita con México al norte?",
+    "sub_en": "United States|Canada|Guatemala|Belize",
+    "sub_es": "Estados Unidos|Canadá|Guatemala|Belice",
+    "extra_en": "USA, U.S., United States of America || Source: INEGI — Límites territoriales de México",
+    "extra_es": "EE. UU., EUA, Estados Unidos de América || Fuente: INEGI — Límites territoriales de México",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_023",
+    "en": "Which mountain range contains Mount Everest?",
+    "es": "¿En qué cordillera se encuentra el monte Everest?",
+    "sub_en": "Himalayas|Andes|Alps|Urals",
+    "sub_es": "Himalaya|Andes|Alpes|Urales",
+    "extra_en": "Himalaya Mountains || Source: USGS — Himalayas Tectonics",
+    "extra_es": "Cordillera del Himalaya || Fuente: USGS — Tectónica del Himalaya",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_024",
+    "en": "What is the capital of Brazil?",
+    "es": "¿Cuál es la capital de Brasil?",
+    "sub_en": "Brasília|Rio de Janeiro|São Paulo|Salvador",
+    "sub_es": "Brasilia|Río de Janeiro|São Paulo|Salvador",
+    "extra_en": "Brasilia || Source: CIA World Factbook — Brazil",
+    "extra_es": "Brasília || Fuente: CIA World Factbook — Brasil",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_025",
+    "en": "Which two countries border Mexico to the southeast?",
+    "es": "¿Qué dos países limitan con México al sureste?",
+    "sub_en": "Guatemala and Belize|Guatemala and Honduras|Belize and El Salvador|Honduras and Nicaragua",
+    "sub_es": "Guatemala y Belice|Guatemala y Honduras|Belice y El Salvador|Honduras y Nicaragua",
+    "extra_en": "Belize and Guatemala || Source: INEGI — Frontera sur de México",
+    "extra_es": "Belice y Guatemala || Fuente: INEGI — Frontera sur de México",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_026",
+    "en": "Which ocean surrounds Antarctica?",
+    "es": "¿Qué océano rodea completamente a la Antártida?",
+    "sub_en": "Southern Ocean|Indian Ocean|Arctic Ocean|Atlantic Ocean",
+    "sub_es": "Océano Antártico|Océano Índico|Océano Ártico|Océano Atlántico",
+    "extra_en": "Antarctic Ocean || Source: NOAA — Southern Ocean",
+    "extra_es": "Océano Austral, océano Glacial Antártico || Fuente: NOAA — Océano Antártico",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_027",
+    "en": "What is the capital of Egypt?",
+    "es": "¿Cuál es la capital de Egipto?",
+    "sub_en": "Cairo|Alexandria|Luxor|Giza",
+    "sub_es": "El Cairo|Alejandría|Luxor|Guiza",
+    "extra_en": "Al-Qahirah, El Cairo || Source: CIA World Factbook — Egypt",
+    "extra_es": "Cairo, Al-Qahirah || Fuente: CIA World Factbook — Egipto",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_028",
+    "en": "Which country is known as the Land of the Rising Sun?",
+    "es": "¿Qué país es conocido como la Tierra del Sol Naciente?",
+    "sub_en": "Japan|South Korea|China|Thailand",
+    "sub_es": "Japón|Corea del Sur|China|Tailandia",
+    "extra_en": "Nippon, Nihon || Source: Encyclopædia Britannica — Japan",
+    "extra_es": "Nipón || Fuente: Encyclopædia Britannica — Japón",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_029",
+    "en": "Which famous waterfalls sit on the border between Canada and the United States?",
+    "es": "¿Qué famosas cataratas están en la frontera entre Canadá y Estados Unidos?",
+    "sub_en": "Niagara Falls|Iguazu Falls|Victoria Falls|Angel Falls",
+    "sub_es": "Cataratas del Niágara|Cataratas del Iguazú|Cataratas Victoria|Salto Ángel",
+    "extra_en": "Niagara || Source: National Geographic — Niagara Falls",
+    "extra_es": "Niágara || Fuente: National Geographic — Cataratas del Niágara",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_030",
+    "en": "What is the capital of Colombia?",
+    "es": "¿Cuál es la capital de Colombia?",
+    "sub_en": "Bogotá|Medellín|Cali|Cartagena",
+    "sub_es": "Bogotá|Medellín|Cali|Cartagena",
+    "extra_en": "Bogota, Santa Fe de Bogotá || Source: CIA World Factbook — Colombia",
+    "extra_es": "Bogotá D. C. || Fuente: CIA World Factbook — Colombia",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_031",
+    "en": "Which European peninsula is shared by Spain and Portugal?",
+    "es": "¿Qué península europea comparten España y Portugal?",
+    "sub_en": "Iberian Peninsula|Italian Peninsula|Balkan Peninsula|Scandinavian Peninsula",
+    "sub_es": "Península ibérica|Península itálica|Península balcánica|Península escandinava",
+    "extra_en": "Iberia || Source: Encyclopædia Britannica — Iberian Peninsula",
+    "extra_es": "Iberia || Fuente: Encyclopædia Britannica — Península ibérica",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_032",
+    "en": "Which coral reef system off northeastern Australia is the largest on Earth?",
+    "es": "¿Qué sistema de arrecifes frente al noreste de Australia es el más grande del mundo?",
+    "sub_en": "Great Barrier Reef|Mesoamerican Reef|Red Sea Coral Reef|Belize Barrier Reef",
+    "sub_es": "Gran Barrera de Coral|Arrecife Mesoamericano|Arrecife del mar Rojo|Barrera de Coral de Belice",
+    "extra_en": "Great Barrier Reef Marine Park || Source: UNESCO World Heritage Centre — Great Barrier Reef",
+    "extra_es": "La Gran Barrera || Fuente: UNESCO — Gran Barrera de Coral",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_033",
+    "en": "Which Spanish city is home to Antoni Gaudí's Sagrada Família basilica?",
+    "es": "¿En qué ciudad española se encuentra la basílica de la Sagrada Familia de Gaudí?",
+    "sub_en": "Barcelona|Madrid|Valencia|Bilbao",
+    "sub_es": "Barcelona|Madrid|Valencia|Bilbao",
+    "extra_en": "Barcelona, Spain || Source: UNESCO World Heritage Centre — Works of Antoni Gaudí",
+    "extra_es": "Barcelona, España || Fuente: UNESCO — Obras de Antoni Gaudí en Barcelona",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_034",
+    "en": "Which continent is the coldest and windiest on Earth?",
+    "es": "¿Cuál es el continente más frío y ventoso de la Tierra?",
+    "sub_en": "Antarctica|Europe|Asia|North America",
+    "sub_es": "Antártida|Europa|Asia|Norteamérica",
+    "extra_en": "Antarctic continent || Source: NOAA — Antarctica Climate Facts",
+    "extra_es": "Continente antártico || Fuente: NOAA — Datos climáticos de la Antártida",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_035",
+    "en": "What is the highest mountain in Africa?",
+    "es": "¿Cuál es la montaña más alta de África?",
+    "sub_en": "Mount Kilimanjaro|Mount Kenya|Atlas Peak|Table Mountain",
+    "sub_es": "Monte Kilimanjaro|Monte Kenia|Monte Toubkal|Montaña de la Mesa",
+    "extra_en": "Kilimanjaro || Source: Encyclopædia Britannica — Kilimanjaro",
+    "extra_es": "Kilimanjaro || Fuente: Encyclopædia Britannica — Kilimanjaro",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_036",
+    "en": "Which country's flag features a single red maple leaf on a white square?",
+    "es": "¿La bandera de qué país tiene una hoja roja de maple al centro?",
+    "sub_en": "Canada|Switzerland|Austria|Denmark",
+    "sub_es": "Canadá|Suiza|Austria|Dinamarca",
+    "extra_en": "Maple Leaf flag || Source: Government of Canada — National Flag",
+    "extra_es": "Hoja de arce, bandera canadiense || Fuente: Gobierno de Canadá — Bandera nacional",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_037",
+    "en": "On a standard compass, which direction lies opposite east?",
+    "es": "En una brújula estándar, ¿qué punto cardinal está opuesto al este?",
+    "sub_en": "West|North|South|Northwest",
+    "sub_es": "Oeste|Norte|Sur|Noroeste",
+    "extra_en": "W, due west || Source: National Geographic — Cardinal Directions",
+    "extra_es": "Occidente, poniente || Fuente: National Geographic — Puntos cardinales",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_038",
+    "en": "Which river runs through Paris, France?",
+    "es": "¿Qué río atraviesa la ciudad de París, en Francia?",
+    "sub_en": "Seine|Thames|Rhine|Danube",
+    "sub_es": "Sena|Támesis|Rin|Danubio",
+    "extra_en": "Seine River, La Seine || Source: Encyclopædia Britannica — Seine River",
+    "extra_es": "Río Sena || Fuente: Encyclopædia Britannica — Río Sena",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_039",
+    "en": "Which country is home to the ancient stone citadel of Machu Picchu?",
+    "es": "¿En qué país se encuentra la ciudadela inca de Machu Picchu?",
+    "sub_en": "Peru|Bolivia|Ecuador|Chile",
+    "sub_es": "Perú|Bolivia|Ecuador|Chile",
+    "extra_en": "Republic of Peru || Source: UNESCO World Heritage Centre — Machu Picchu",
+    "extra_es": "República del Perú || Fuente: UNESCO — Santuario histórico de Machu Picchu",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_040",
+    "en": "Which large island lies directly north of Canada's eastern coast and is part of Denmark?",
+    "es": "¿Qué enorme isla pertenece al Reino de Dinamarca y está al noreste de Canadá?",
+    "sub_en": "Greenland|Iceland|Baffin Island|Newfoundland",
+    "sub_es": "Groenlandia|Islandia|Isla de Baffin|Terranova",
+    "extra_en": "Kalaallit Nunaat || Source: CIA World Factbook — Greenland",
+    "extra_es": "Kalaallit Nunaat || Fuente: CIA World Factbook — Groenlandia",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_041",
+    "en": "Which river flows through London, England?",
+    "es": "¿Qué río atraviesa la ciudad de Londres, en Inglaterra?",
+    "sub_en": "Thames|Seine|Shannon|Danube",
+    "sub_es": "Támesis|Sena|Shannon|Danubio",
+    "extra_en": "River Thames || Source: Encyclopædia Britannica — River Thames",
+    "extra_es": "Río Támesis || Fuente: Encyclopædia Britannica — Río Támesis",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_042",
+    "en": "In which country does the Taj Mahal stand?",
+    "es": "¿En qué país se encuentra el Taj Mahal?",
+    "sub_en": "India|Pakistan|Bangladesh|Iran",
+    "sub_es": "India|Pakistán|Bangladés|Irán",
+    "extra_en": "Agra, India || Source: UNESCO World Heritage Centre — Taj Mahal",
+    "extra_es": "Agra, India || Fuente: UNESCO — Taj Mahal",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_043",
+    "en": "Which is the largest country in South America by area?",
+    "es": "¿Cuál es el país más grande de Sudamérica por superficie?",
+    "sub_en": "Brazil|Argentina|Peru|Colombia",
+    "sub_es": "Brasil|Argentina|Perú|Colombia",
+    "extra_en": "Federative Republic of Brazil || Source: CIA World Factbook — Brazil",
+    "extra_es": "República Federativa del Brasil || Fuente: CIA World Factbook — Brasil",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_044",
+    "en": "Which sea lies between southern Europe and northern Africa?",
+    "es": "¿Qué mar se encuentra entre el sur de Europa y el norte de África?",
+    "sub_en": "Mediterranean Sea|Black Sea|Red Sea|Baltic Sea",
+    "sub_es": "Mar Mediterráneo|Mar Negro|Mar Rojo|Mar Báltico",
+    "extra_en": "Mediterranean || Source: Encyclopædia Britannica — Mediterranean Sea",
+    "extra_es": "Mediterráneo || Fuente: Encyclopædia Britannica — Mar Mediterráneo",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_045",
+    "en": "Which country's national flag features a large red circle on a white background?",
+    "es": "¿La bandera de qué país consiste en un círculo rojo sobre fondo blanco?",
+    "sub_en": "Japan|South Korea|Bangladesh|Poland",
+    "sub_es": "Japón|Corea del Sur|Bangladés|Polonia",
+    "extra_en": "Hinomaru || Source: Encyclopædia Britannica — Flag of Japan",
+    "extra_es": "Hinomaru, bandera japonesa || Fuente: Encyclopædia Britannica — Bandera de Japón",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_046",
+    "en": "Which European country is famous for having a huge network of islands in the Aegean Sea?",
+    "es": "¿Qué país europeo es famoso por sus miles de islas en el mar Egeo?",
+    "sub_en": "Greece|Norway|Ireland|Poland",
+    "sub_es": "Grecia|Noruega|Irlanda|Polonia",
+    "extra_en": "Hellenic Republic || Source: Encyclopædia Britannica — Greece",
+    "extra_es": "República Helénica || Fuente: Encyclopædia Britannica — Grecia",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_047",
+    "en": "Which famous Japanese volcano has a nearly symmetrical snow-capped cone?",
+    "es": "¿Qué famoso volcán japonés destaca por su cono casi simétrico cubierto de nieve?",
+    "sub_en": "Mount Fuji|Mount Aso|Mount Etna|Krakatoa",
+    "sub_es": "Monte Fuji|Monte Aso|Monte Etna|Krakatoa",
+    "extra_en": "Fujiyama, Fujisan || Source: UNESCO World Heritage Centre — Fujisan",
+    "extra_es": "Fuji, Fujisan || Fuente: UNESCO — Monte Fuji",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_048",
+    "en": "Which historic Japanese city is famous for its wooden temples and golden Kinkaku-ji pavilion?",
+    "es": "¿Qué histórica ciudad japonesa destaca por sus templos de madera y el pabellón dorado Kinkaku-ji?",
+    "sub_en": "Kyoto|Tokyo|Osaka|Nagoya",
+    "sub_es": "Kioto|Tokio|Osaka|Nagoya",
+    "extra_en": "Kyoto, Japan || Source: UNESCO World Heritage Centre — Historic Monuments of Ancient Kyoto",
+    "extra_es": "Kioto, Japón || Fuente: UNESCO — Monumentos históricos de la antigua Kioto",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_049",
+    "en": "Which narrow body of water separates Spain from Morocco?",
+    "es": "¿Qué estrecho separa a España de Marruecos?",
+    "sub_en": "Strait of Gibraltar|Strait of Hormuz|Bering Strait|English Channel",
+    "sub_es": "Estrecho de Gibraltar|Estrecho de Ormuz|Estrecho de Bering|Canal de la Mancha",
+    "extra_en": "Gibraltar Strait || Source: Encyclopædia Britannica — Strait of Gibraltar",
+    "extra_es": "Gibraltar || Fuente: Encyclopædia Britannica — Estrecho de Gibraltar",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_050",
+    "en": "Which famous volcano near Naples buried Pompeii in 79 CE?",
+    "es": "¿Qué volcán cercano a Nápoles sepultó a Pompeya en el año 79 d. C.?",
+    "sub_en": "Mount Vesuvius|Mount Etna|Stromboli|Santorini",
+    "sub_es": "Monte Vesubio|Monte Etna|Estrómboli|Santorini",
+    "extra_en": "Vesuvius || Source: Smithsonian Global Volcanism Program — Vesuvius",
+    "extra_es": "Vesubio || Fuente: Smithsonian Global Volcanism Program — Vesubio",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_051",
+    "en": "Which U.S. city is nicknamed the 'Big Apple'?",
+    "es": "¿Qué ciudad estadounidense es conocida como 'la Gran Manzana'?",
+    "sub_en": "New York City|Chicago|Los Angeles|Boston",
+    "sub_es": "Nueva York|Chicago|Los Ángeles|Boston",
+    "extra_en": "NYC, New York || Source: Encyclopædia Britannica — New York City",
+    "extra_es": "Ciudad de Nueva York || Fuente: Encyclopædia Britannica — Nueva York",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_052",
+    "en": "Which body of water separates England from northern France?",
+    "es": "¿Qué brazo de mar separa a Inglaterra del norte de Francia?",
+    "sub_en": "English Channel|Irish Sea|North Sea|Strait of Dover",
+    "sub_es": "Canal de la Mancha|Mar de Irlanda|Mar del Norte|Estrecho de Gibraltar",
+    "extra_en": "La Manche, the Channel || Source: Encyclopædia Britannica — English Channel",
+    "extra_es": "La Mancha || Fuente: Encyclopædia Britannica — Canal de la Mancha",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_053",
+    "en": "Which salty body of water between Jordan and Israel is famous for easy floating?",
+    "es": "¿Qué lago hipersalino entre Jordania e Israel es famoso porque casi no te hundes al flotar?",
+    "sub_en": "Dead Sea|Red Sea|Caspian Sea|Aral Sea",
+    "sub_es": "Mar Muerto|Mar Rojo|Mar Caspio|Mar de Aral",
+    "extra_en": "Salt Sea || Source: Encyclopædia Britannica — Dead Sea",
+    "extra_es": "El mar Muerto || Fuente: Encyclopædia Britannica — Mar Muerto",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_054",
+    "en": "Which famous Maya pyramid sits at Chichén Itzá in Yucatán, Mexico?",
+    "es": "¿Cómo se llama la pirámide maya más famosa de Chichén Itzá, en Yucatán?",
+    "sub_en": "Temple of Kukulcán|Pyramid of the Sun|Temple of the Inscriptions|Pyramid of the Moon",
+    "sub_es": "Templo de Kukulkán|Pirámide del Sol|Templo de las Inscripciones|Pirámide de la Luna",
+    "extra_en": "El Castillo, Kukulkan Pyramid || Source: UNESCO World Heritage Centre — Pre-Hispanic City of Chichen-Itza",
+    "extra_es": "El Castillo, pirámide de Kukulkán || Fuente: UNESCO — Ciudad prehispánica de Chichén Itzá",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_055",
+    "en": "Which continent contains Peru, Chile, and Colombia?",
+    "es": "¿En qué continente se encuentran Perú, Chile y Colombia?",
+    "sub_en": "South America|North America|Europe|Africa",
+    "sub_es": "Sudamérica|Norteamérica|Europa|África",
+    "extra_en": "South American continent || Source: UN Geospatial — South America Region",
+    "extra_es": "América del Sur || Fuente: UN Geospatial — Región de Sudamérica",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_056",
+    "en": "Which ocean lies south of Asia and east of Africa?",
+    "es": "¿Qué océano se encuentra al sur de Asia y al este de África?",
+    "sub_en": "Indian Ocean|Pacific Ocean|Atlantic Ocean|Arctic Ocean",
+    "sub_es": "Océano Índico|Océano Pacífico|Océano Atlántico|Océano Ártico",
+    "extra_en": "Indian || Source: NOAA — Indian Ocean",
+    "extra_es": "Índico || Fuente: NOAA — Océano Índico",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_057",
+    "en": "In which country are the Great Pyramids of Giza located?",
+    "es": "¿En qué país se encuentran las Grandes Pirámides de Guiza?",
+    "sub_en": "Egypt|Sudan|Mexico|Iraq",
+    "sub_es": "Egipto|Sudán|México|Irak",
+    "extra_en": "Arab Republic of Egypt || Source: UNESCO World Heritage Centre — Memphis and its Necropolis",
+    "extra_es": "Egipto || Fuente: UNESCO — Menfis y su necrópolis en Guiza",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_058",
+    "en": "Which long Mexican peninsula lies west of the Sea of Cortez?",
+    "es": "¿Qué larga península mexicana se extiende al oeste del mar de Cortés?",
+    "sub_en": "Baja California Peninsula|Yucatán Peninsula|Florida Peninsula|Olympic Peninsula",
+    "sub_es": "Península de Baja California|Península de Yucatán|Península de Florida|Península de Alaska",
+    "extra_en": "Baja California || Source: INEGI — Geografía de México",
+    "extra_es": "Baja California || Fuente: INEGI — Geografía de México",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_059",
+    "en": "Which towering canyon in Arizona was carved by the Colorado River?",
+    "es": "¿Qué inmenso cañón en Arizona fue excavado por el río Colorado?",
+    "sub_en": "Grand Canyon|Copper Canyon|Colca Canyon|Antelope Canyon",
+    "sub_es": "Gran Cañón|Barrancas del Cobre|Cañón del Colca|Cañón del Antílope",
+    "extra_en": "Grand Canyon of Arizona || Source: USGS — Grand Canyon National Park",
+    "extra_es": "Gran Cañón del Colorado || Fuente: USGS — Parque Nacional del Gran Cañón",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_060",
+    "en": "Which country's flag is red and white with a crisp white cross centered on a square?",
+    "es": "¿Qué país tiene una bandera cuadrada roja con una cruz blanca al centro?",
+    "sub_en": "Switzerland|Denmark|Norway|Austria",
+    "sub_es": "Suiza|Dinamarca|Noruega|Austria",
+    "extra_en": "Swiss Confederation || Source: Encyclopædia Britannica — Flag of Switzerland",
+    "extra_es": "Confederación Suiza || Fuente: Encyclopædia Britannica — Bandera de Suiza",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_061",
+    "en": "Which Mexican peninsula juts north between the Gulf of Mexico and the Caribbean Sea?",
+    "es": "¿Qué península mexicana sobresale entre el golfo de México y el mar Caribe?",
+    "sub_en": "Yucatán Peninsula|Baja California Peninsula|Iberian Peninsula|Arabian Peninsula",
+    "sub_es": "Península de Yucatán|Península de Baja California|Península ibérica|Península arábiga",
+    "extra_en": "Yucatán, Yucatan || Source: INEGI — Geografía de México",
+    "extra_es": "Yucatán || Fuente: INEGI — Geografía de México",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_062",
+    "en": "What is the highest mountain in Mexico?",
+    "es": "¿Cuál es la montaña más alta de México?",
+    "sub_en": "Pico de Orizaba|Popocatépetl|Iztaccíhuatl|Nevado de Toluca",
+    "sub_es": "Pico de Orizaba|Popocatépetl|Iztaccíhuatl|Nevado de Toluca",
+    "extra_en": "Citlaltépetl || Source: INEGI — Elevaciones principales de México",
+    "extra_es": "Citlaltépetl || Fuente: INEGI — Elevaciones principales de México",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_063",
+    "en": "Which Italian city is famous for its canals and gondolas?",
+    "es": "¿Qué ciudad italiana es famosa por sus canales y góndolas?",
+    "sub_en": "Venice|Milan|Turin|Bologna",
+    "sub_es": "Venecia|Milán|Turín|Bolonia",
+    "extra_en": "Venezia || Source: UNESCO World Heritage Centre — Venice and its Lagoon",
+    "extra_es": "Venezia || Fuente: UNESCO — Venecia y su laguna",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_064",
+    "en": "Which artificial waterway lets ships cross directly between the Atlantic and Pacific in Central America?",
+    "es": "¿Qué canal artificial conecta el Atlántico y el Pacífico en Centroamérica?",
+    "sub_en": "Panama Canal|Suez Canal|Erie Canal|Kiel Canal",
+    "sub_es": "Canal de Panamá|Canal de Suez|Canal de Erie|Canal de Kiel",
+    "extra_en": "Canal of Panama || Source: Encyclopædia Britannica — Panama Canal",
+    "extra_es": "Canal interoceánico de Panamá || Fuente: Encyclopædia Britannica — Canal de Panamá",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_065",
+    "en": "What is the name of the famous active volcano near Mexico City whose name means 'Smoking Mountain'?",
+    "es": "¿Cómo se llama el famoso volcán activo cerca de la Ciudad de México cuyo nombre significa 'cerro que humea'?",
+    "sub_en": "Popocatépetl|Iztaccíhuatl|Parícutin|Volcán de Colima",
+    "sub_es": "Popocatépetl|Iztaccíhuatl|Parícutin|Volcán de Colima",
+    "extra_en": "El Popo || Source: CENAPRED — Volcán Popocatépetl",
+    "extra_es": "El Popo, Don Goyo || Fuente: CENAPRED — Volcán Popocatépetl",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_066",
+    "en": "Which city is famous for the Christ the Redeemer statue overlooking its bay?",
+    "es": "¿En qué ciudad se levanta el Cristo Redentor frente a la bahía?",
+    "sub_en": "Rio de Janeiro|São Paulo|Lisbon|Buenos Aires",
+    "sub_es": "Río de Janeiro|São Paulo|Lisboa|Buenos Aires",
+    "extra_en": "Rio || Source: UNESCO World Heritage Centre — Rio de Janeiro",
+    "extra_es": "Río || Fuente: UNESCO — Río de Janeiro",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_067",
+    "en": "Which country is located directly east of Portugal?",
+    "es": "¿Qué país se encuentra directamente al este de Portugal?",
+    "sub_en": "Spain|France|Italy|Morocco",
+    "sub_es": "España|Francia|Italia|Marruecos",
+    "extra_en": "Kingdom of Spain || Source: CIA World Factbook — Portugal",
+    "extra_es": "Reino de España || Fuente: CIA World Factbook — Portugal",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_068",
+    "en": "Which major river forms much of the border between Texas and Mexico?",
+    "es": "¿Qué río importante forma gran parte de la frontera entre México y Estados Unidos en Texas?",
+    "sub_en": "Rio Grande|Colorado River|Mississippi River|Grijalva River",
+    "sub_es": "Río Bravo|Río Colorado|Río Misisipi|Río Grijalva",
+    "extra_en": "Río Bravo, Rio Bravo del Norte || Source: INEGI — Hidrografía fronteriza",
+    "extra_es": "Río Grande, río Bravo del Norte || Fuente: INEGI — Hidrografía fronteriza",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_069",
+    "en": "Which country contains the ancient fortress-palace complex of the Alhambra?",
+    "es": "¿En qué país se encuentra la Alhambra de Granada?",
+    "sub_en": "Spain|Portugal|Morocco|Tunisia",
+    "sub_es": "España|Portugal|Marruecos|Túnez",
+    "extra_en": "Granada, Spain || Source: UNESCO World Heritage Centre — Alhambra",
+    "extra_es": "Granada, España || Fuente: UNESCO — La Alhambra, Granada",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_070",
+    "en": "Which island country lies just south of India?",
+    "es": "¿Qué país insular se encuentra justo al sur de la India?",
+    "sub_en": "Sri Lanka|Madagascar|Taiwan|Singapore",
+    "sub_es": "Sri Lanka|Madagascar|Taiwán|Singapur",
+    "extra_en": "Ceylon (former name) || Source: CIA World Factbook — Sri Lanka",
+    "extra_es": "Ceilán (nombre anterior) || Fuente: CIA World Factbook — Sri Lanka",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_071",
+    "en": "Which European mountain range forms a natural wall across Switzerland, Austria, and northern Italy?",
+    "es": "¿Qué cordillera europea se extiende por Suiza, Austria y el norte de Italia?",
+    "sub_en": "Alps|Pyrenees|Carpathians|Apennines",
+    "sub_es": "Alpes|Pirineos|Cárpatos|Apeninos",
+    "extra_en": "European Alps || Source: Encyclopædia Britannica — Alps",
+    "extra_es": "Los Alpes || Fuente: Encyclopædia Britannica — Los Alpes",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_072",
+    "en": "Which colossal copper monument gifted by France stands in New York Harbor?",
+    "es": "¿Qué colosal monumento de cobre regalado por Francia se alza en la bahía de Nueva York?",
+    "sub_en": "Statue of Liberty|Lincoln Memorial|Mount Rushmore|Space Needle",
+    "sub_es": "Estatua de la Libertad|Monumento a Lincoln|Monte Rushmore|Aguja Espacial",
+    "extra_en": "Liberty Enlightening the World || Source: UNESCO World Heritage Centre — Statue of Liberty",
+    "extra_es": "La Libertad iluminando al mundo || Fuente: UNESCO — Estatua de la Libertad",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_073",
+    "en": "Which continent lies directly north of the Mediterranean Sea?",
+    "es": "¿Qué continente se ubica directamente al norte del mar Mediterráneo?",
+    "sub_en": "Europe|Asia|Africa|North America",
+    "sub_es": "Europa|Asia|África|Norteamérica",
+    "extra_en": "European continent || Source: National Geographic — Europe",
+    "extra_es": "Continente europeo || Fuente: National Geographic — Europa",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_074",
+    "en": "Which mountain range separates Spain from France?",
+    "es": "¿Qué cordillera separa a España de Francia?",
+    "sub_en": "Pyrenees|Alps|Andes|Ural Mountains",
+    "sub_es": "Pirineos|Alpes|Andes|Montes Urales",
+    "extra_en": "Pyrenees Mountains || Source: Encyclopædia Britannica — Pyrenees",
+    "extra_es": "Los Pirineos || Fuente: Encyclopædia Britannica — Pirineos",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_075",
+    "en": "What is the demonym for a person from the Netherlands?",
+    "es": "¿Cómo se le llama comúnmente a una persona originaria de Países Bajos?",
+    "sub_en": "Dutch|Danish|Deutsch|Flemish",
+    "sub_es": "Neerlandés|Danés|Alemán|Belga",
+    "extra_en": "Netherlander || Source: CIA World Factbook — Netherlands",
+    "extra_es": "Holandés, neerlandesa || Fuente: CIA World Factbook — Países Bajos",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_076",
+    "en": "Which two continents make up the giant landmass called Eurasia?",
+    "es": "¿Qué dos continentes forman la gran masa terrestre llamada Eurasia?",
+    "sub_en": "Europe and Asia|Europe and Africa|Asia and Australia|North and South America",
+    "sub_es": "Europa y Asia|Europa y África|Asia y Australia|Norteamérica y Sudamérica",
+    "extra_en": "Asia and Europe || Source: National Geographic — Eurasia",
+    "extra_es": "Asia y Europa || Fuente: National Geographic — Eurasia",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_077",
+    "en": "Which famous waterfall system sits on the border between Argentina and Brazil?",
+    "es": "¿Qué espectaculares cataratas comparten Argentina y Brasil?",
+    "sub_en": "Iguazu Falls|Niagara Falls|Victoria Falls|Angel Falls",
+    "sub_es": "Cataratas del Iguazú|Cataratas del Niágara|Cataratas Victoria|Salto Ángel",
+    "extra_en": "Iguassu Falls, Iguaçu || Source: UNESCO World Heritage Centre — Iguazu National Park",
+    "extra_es": "Iguazú, Cataratas del Iguaçu || Fuente: UNESCO — Parque Nacional del Iguazú",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_078",
+    "en": "What is the demonym for a person from Ireland?",
+    "es": "¿Cuál es el gentilicio de una persona originaria de Irlanda?",
+    "sub_en": "Irish|Icelandic|Scottish|Welsh",
+    "sub_es": "Irlandés|Islandés|Escocés|Galés",
+    "extra_en": "Irish person || Source: CIA World Factbook — Ireland",
+    "extra_es": "Irlandesa || Fuente: CIA World Factbook — Irlanda",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_079",
+    "en": "Which large island lies off the southeast coast of mainland Africa?",
+    "es": "¿Qué gran isla se encuentra frente a la costa sureste de África?",
+    "sub_en": "Madagascar|Tasmania|Borneo|Sicily",
+    "sub_es": "Madagascar|Tasmania|Borneo|Sicilia",
+    "extra_en": "Republic of Madagascar || Source: Encyclopædia Britannica — Madagascar",
+    "extra_es": "República de Madagascar || Fuente: Encyclopædia Britannica — Madagascar",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_080",
+    "en": "Which major U.S. river flows southward past New Orleans into the Gulf of Mexico?",
+    "es": "¿Qué gran río estadounidense fluye hacia el sur por Nueva Orleans rumbo al golfo de México?",
+    "sub_en": "Mississippi River|Colorado River|Ohio River|Hudson River",
+    "sub_es": "Río Misisipi|Río Colorado|Río Ohio|Río Hudson",
+    "extra_en": "Mississippi || Source: USGS — Mississippi River",
+    "extra_es": "Misisipi || Fuente: USGS — Río Misisipi",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_081",
+    "en": "Which iconic tower leans noticeably in northern Italy?",
+    "es": "¿En qué ciudad italiana se encuentra la famosa torre inclinada?",
+    "sub_en": "Pisa|Rome|Milan|Verona",
+    "sub_es": "Pisa|Roma|Milán|Verona",
+    "extra_en": "Leaning Tower of Pisa || Source: UNESCO World Heritage Centre — Piazza del Duomo, Pisa",
+    "extra_es": "Torre de Pisa || Fuente: UNESCO — Piazza del Duomo en Pisa",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_082",
+    "en": "What do cartographers call a book or collection of maps?",
+    "es": "¿Cómo se llama un libro o colección organizada de mapas?",
+    "sub_en": "Atlas|Almanac|Compass|Globe",
+    "sub_es": "Atlas|Almanaque|Brújula|Globo terráqueo",
+    "extra_en": "Map book || Source: Encyclopædia Britannica — Atlas",
+    "extra_es": "Libro de mapas || Fuente: Encyclopædia Britannica — Atlas",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_083",
+    "en": "What are the massive slabs that make up Earth's outer shell and slowly move called?",
+    "es": "¿Cómo se llaman las grandes losas rígidas de la corteza terrestre que se desplazan lentamente?",
+    "sub_en": "Tectonic plates|Jet streams|Trade winds|Glacial drifts",
+    "sub_es": "Placas tectónicas|Corrientes en chorro|Vientos alisios|Morrenas glaciares",
+    "extra_en": "Lithospheric plates || Source: USGS — This Dynamic Earth: Plate Tectonics",
+    "extra_es": "Placas litosféricas || Fuente: USGS — Tectónica de placas",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_084",
+    "en": "Which city's Opera House is famous for its white sail-like shells?",
+    "es": "¿En qué ciudad se ubica la famosa Ópera con techos en forma de velas?",
+    "sub_en": "Sydney|Melbourne|Auckland|Singapore",
+    "sub_es": "Sídney|Melbourne|Auckland|Singapur",
+    "extra_en": "Sydney, Australia || Source: UNESCO World Heritage Centre — Sydney Opera House",
+    "extra_es": "Sídney, Australia || Fuente: UNESCO — Ópera de Sídney",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_085",
+    "en": "Which continent has the largest number of countries?",
+    "es": "¿Qué continente tiene la mayor cantidad de países soberanos?",
+    "sub_en": "Africa|Asia|Europe|South America",
+    "sub_es": "África|Asia|Europa|Sudamérica",
+    "extra_en": "African continent (54 countries) || Source: UN Geospatial — Member States by Region",
+    "extra_es": "África (54 países) || Fuente: UN Geospatial — Estados miembros por región",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_086",
+    "en": "Which is the largest of North America's five Great Lakes by surface area?",
+    "es": "¿Cuál es el más grande de los cinco Grandes Lagos de Norteamérica por superficie?",
+    "sub_en": "Lake Superior|Lake Michigan|Lake Huron|Lake Erie",
+    "sub_es": "Lago Superior|Lago Míchigan|Lago Hurón|Lago Erie",
+    "extra_en": "Superior || Source: NOAA — Great Lakes Facts",
+    "extra_es": "Superior || Fuente: NOAA — Datos de los Grandes Lagos",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_087",
+    "en": "Which famous clock tower bell stands beside the British Parliament in London?",
+    "es": "¿Cómo se conoce popularmente al reloj de la torre del Parlamento en Londres?",
+    "sub_en": "Big Ben|Tower Bridge|Buckingham Bell|Abbey Chime",
+    "sub_es": "Big Ben|Puente de la Torre|Reloj de Greenwich|Campana de Oxford",
+    "extra_en": "Elizabeth Tower, Great Bell || Source: UK Parliament — Elizabeth Tower & Big Ben",
+    "extra_es": "Torre de Isabel || Fuente: Parlamento del Reino Unido — Big Ben",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_088",
+    "en": "From which cardinal direction does the sun generally appear to rise?",
+    "es": "¿Por qué punto cardinal sale generalmente el Sol cada mañana?",
+    "sub_en": "East|West|North|South",
+    "sub_es": "Este|Oeste|Norte|Sur",
+    "extra_en": "Due east || Source: NOAA — Sunrise and Sunset",
+    "extra_es": "Oriente, naciente || Fuente: NOAA — Amanecer y atardecer",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_089",
+    "en": "What type of huge slow-moving river of ice forms on mountains and polar lands?",
+    "es": "¿Cómo se llama una gran masa de hielo que se desplaza lentamente por montañas o zonas polares?",
+    "sub_en": "Glacier|Tundra|Geyser|Fjord",
+    "sub_es": "Glaciar|Tundra|Géiser|Fiordo",
+    "extra_en": "Ice sheet, alpine glacier || Source: NSIDC — What is a Glacier?",
+    "extra_es": "Glaciar alpino, masa glaciar || Fuente: NSIDC — ¿Qué es un glaciar?",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_090",
+    "en": "Which ancient city in Greece is crowned by the Parthenon on its Acropolis?",
+    "es": "¿En qué ciudad griega se levanta el Partenón sobre la Acrópolis?",
+    "sub_en": "Athens|Sparta|Thessaloniki|Delphi",
+    "sub_es": "Atenas|Esparta|Salónica|Delfos",
+    "extra_en": "Athens, Greece || Source: UNESCO World Heritage Centre — Acropolis, Athens",
+    "extra_es": "Atenas, Grecia || Fuente: UNESCO — Acrópolis de Atenas",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_091",
+    "en": "What is the 0-degree longitude line passing through London called?",
+    "es": "¿Cómo se llama la línea de longitud 0° que pasa por Londres?",
+    "sub_en": "Prime Meridian|Equator|International Date Line|Tropic of Capricorn",
+    "sub_es": "Meridiano de Greenwich|Ecuador|Línea internacional de cambio de fecha|Trópico de Capricornio",
+    "extra_en": "Greenwich Meridian || Source: Royal Observatory Greenwich — Prime Meridian",
+    "extra_es": "Meridiano cero, meridiano principal || Fuente: Observatorio Real de Greenwich — Meridiano cero",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_092",
+    "en": "What is the world's largest tropical rainforest?",
+    "es": "¿Cuál es la selva tropical más grande del mundo?",
+    "sub_en": "Amazon Rainforest|Congo Basin|Daintree Rainforest|Sundarbans",
+    "sub_es": "Selva amazónica|Selva del Congo|Selva Daintree|Sundarbans",
+    "extra_en": "Amazonia, Amazon jungle || Source: National Geographic — Amazon Rainforest",
+    "extra_es": "Amazonía, la Amazonia || Fuente: National Geographic — Selva amazónica",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_093",
+    "en": "Which country's flag features a golden eagle perched on a cactus holding a snake?",
+    "es": "¿En qué bandera nacional aparece un águila parada sobre un nopal devorando una serpiente?",
+    "sub_en": "Mexico|Guatemala|Peru|Colombia",
+    "sub_es": "México|Guatemala|Perú|Colombia",
+    "extra_en": "Mexican flag || Source: Gobierno de México — Símbolos Patrios",
+    "extra_es": "Bandera mexicana || Fuente: Gobierno de México — Símbolos Patrios",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_094",
+    "en": "Which country contains both the Yucatán Peninsula and the Sonoran Desert?",
+    "es": "¿Qué país alberga tanto la península de Yucatán como el desierto de Sonora?",
+    "sub_en": "Mexico|United States|Brazil|Chile",
+    "sub_es": "México|Estados Unidos|Brasil|Chile",
+    "extra_en": "United Mexican States || Source: INEGI — Regiones naturales de México",
+    "extra_es": "Estados Unidos Mexicanos || Fuente: INEGI — Regiones naturales de México",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_095",
+    "en": "Which Mexican lake in Jalisco is the largest natural lake in Mexico?",
+    "es": "¿Qué lago ubicado en Jalisco es el lago natural más grande de México?",
+    "sub_en": "Lake Chapala|Lake Pátzcuaro|Lake Cuitzeo|Lake Bacalar",
+    "sub_es": "Lago de Chapala|Lago de Pátzcuaro|Lago de Cuitzeo|Laguna de Bacalar",
+    "extra_en": "Chapala || Source: INEGI — Hidrografía de México",
+    "extra_es": "Chapala || Fuente: INEGI — Hidrografía de México",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_096",
+    "en": "What is the official name of the historic central square in Mexico City?",
+    "es": "¿Cómo se conoce popularmente a la gran plaza central de la Ciudad de México?",
+    "sub_en": "Zócalo|Plaza Mayor|Alameda|Paseo de la Reforma",
+    "sub_es": "Zócalo|Plaza Garibaldi|Alameda Central|Paseo de la Reforma",
+    "extra_en": "Plaza de la Constitución || Source: UNESCO World Heritage Centre — Historic Centre of Mexico City",
+    "extra_es": "Plaza de la Constitución || Fuente: UNESCO — Centro histórico de la Ciudad de México",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_097",
+    "en": "What is the imaginary circle at the far northern edge of Earth where the midnight sun appears?",
+    "es": "¿Qué círculo imaginario rodea el norte del planeta y marca el fenómeno del sol de medianoche?",
+    "sub_en": "Arctic Circle|Antarctic Circle|Tropic of Cancer|Equator",
+    "sub_es": "Círculo polar ártico|Círculo polar antártico|Trópico de Cáncer|Ecuador",
+    "extra_en": "Northern Polar Circle || Source: NOAA — Arctic Circle",
+    "extra_es": "Círculo Ártico || Fuente: NOAA — Círculo polar ártico",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_1_098",
+    "en": "Which narrow sea between northeastern Africa and the Arabian Peninsula connects toward the Suez Canal?",
+    "es": "¿Qué mar entre el noreste de África y la península arábiga lleva hacia el canal de Suez?",
+    "sub_en": "Red Sea|Black Sea|Arabian Sea|Adriatic Sea",
+    "sub_es": "Mar Rojo|Mar Negro|Mar Arábigo|Mar Adriático",
+    "extra_en": "Red Sea basin || Source: Encyclopædia Britannica — Red Sea",
+    "extra_es": "Mar Rojo || Fuente: Encyclopædia Britannica — Mar Rojo",
+    "tag": "l1:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_1_099",
+    "en": "Which large red sandstone clock and fortress complex sits in central Moscow?",
+    "es": "¿Cómo se llama la plaza histórica situada junto al Kremlin en Moscú?",
+    "sub_en": "Red Square|St. Peter's Square|Trafalgar Square|Grand Place",
+    "sub_es": "Plaza Roja|Plaza de San Pedro|Plaza Trafalgar|Plaza Mayor",
+    "extra_en": "Krasnaya Ploshchad || Source: UNESCO World Heritage Centre — Kremlin and Red Square",
+    "extra_es": "Krásnaya Plóshchad || Fuente: UNESCO — Kremlin y Plaza Roja de Moscú",
+    "tag": "l1:art_capitals"
+  },
+  {
+    "id": "m_geo_1_100",
+    "en": "Which island country lies just east of Australia across the Tasman Sea?",
+    "es": "¿Qué país insular se ubica al sureste de Australia, cruzando el mar de Tasmania?",
+    "sub_en": "New Zealand|Fiji|Papua New Guinea|Philippines",
+    "sub_es": "Nueva Zelanda|Fiyi|Papúa Nueva Guinea|Filipinas",
+    "extra_en": "Aotearoa || Source: CIA World Factbook — New Zealand",
+    "extra_es": "Aotearoa || Fuente: CIA World Factbook — Nueva Zelanda",
+    "tag": "l1:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_001",
+    "en": "Which South American country is the only one completely landlocked besides Bolivia?",
+    "es": "¿Qué país sudamericano carece de salida al mar además de Bolivia?",
+    "sub_en": "Paraguay|Uruguay|Ecuador|Suriname",
+    "sub_es": "Paraguay|Uruguay|Ecuador|Surinam",
+    "extra_en": "Republic of Paraguay || Source: CIA World Factbook — Paraguay",
+    "extra_es": "República del Paraguay || Fuente: CIA World Factbook — Paraguay",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_002",
+    "en": "Which is the deepest ocean trench on Earth?",
+    "es": "¿Cuál es la fosa oceánica más profunda de la Tierra?",
+    "sub_en": "Mariana Trench|Tonga Trench|Puerto Rico Trench|Java Trench",
+    "sub_es": "Fosa de las Marianas|Fosa de Tonga|Fosa de Puerto Rico|Fosa de Java",
+    "extra_en": "Challenger Deep, Marianas || Source: NOAA — How deep is the ocean?",
+    "extra_es": "Abismo de Challenger || Fuente: NOAA — Profundidad de los océanos",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_003",
+    "en": "What is the capital of Morocco?",
+    "es": "¿Cuál es la capital de Marruecos?",
+    "sub_en": "Rabat|Casablanca|Marrakesh|Tangier",
+    "sub_es": "Rabat|Casablanca|Marrakech|Tánger",
+    "extra_en": "Rabat, Morocco || Source: CIA World Factbook — Morocco",
+    "extra_es": "Rabat || Fuente: CIA World Factbook — Marruecos",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_004",
+    "en": "Which cold desert spans northern China and southern Mongolia?",
+    "es": "¿Qué desierto frío se extiende entre el norte de China y el sur de Mongolia?",
+    "sub_en": "Gobi|Taklamakan|Kalahari|Atacama",
+    "sub_es": "Gobi|Taklamakán|Kalahari|Atacama",
+    "extra_en": "Gobi Desert || Source: Encyclopædia Britannica — Gobi",
+    "extra_es": "Desierto de Gobi || Fuente: Encyclopædia Britannica — Desierto de Gobi",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_005",
+    "en": "What is the highest mountain in South America?",
+    "es": "¿Cuál es la montaña más alta de Sudamérica?",
+    "sub_en": "Aconcagua|Huascarán|Chimborazo|Ojos del Salado",
+    "sub_es": "Aconcagua|Huascarán|Chimborazo|Ojos del Salado",
+    "extra_en": "Cerro Aconcagua || Source: Encyclopædia Britannica — Aconcagua",
+    "extra_es": "Cerro Aconcagua || Fuente: Encyclopædia Britannica — Aconcagua",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_006",
+    "en": "What is the capital of Thailand?",
+    "es": "¿Cuál es la capital de Tailandia?",
+    "sub_en": "Bangkok|Chiang Mai|Phuket|Pattaya",
+    "sub_es": "Bangkok|Chiang Mai|Phuket|Pattaya",
+    "extra_en": "Krung Thep Maha Nakhon || Source: CIA World Factbook — Thailand",
+    "extra_es": "Krung Thep Maha Nakhon || Fuente: CIA World Factbook — Tailandia",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_007",
+    "en": "Which desert in northern Chile is the driest non-polar desert on Earth?",
+    "es": "¿Qué desierto del norte de Chile es el desierto no polar más seco de la Tierra?",
+    "sub_en": "Atacama|Mojave|Namib|Sonoran",
+    "sub_es": "Atacama|Mojave|Namib|Sonora",
+    "extra_en": "Atacama Desert || Source: NASA Earth Observatory — Atacama Desert",
+    "extra_es": "Desierto de Atacama || Fuente: NASA Earth Observatory — Desierto de Atacama",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_008",
+    "en": "What is the highest mountain peak in North America?",
+    "es": "¿Cuál es la montaña más alta de Norteamérica?",
+    "sub_en": "Denali (Mount McKinley)|Mount Logan|Pico de Orizaba|Mount Whitney",
+    "sub_es": "Denali (Monte McKinley)|Monte Logan|Pico de Orizaba|Monte Whitney",
+    "extra_en": "Denali, Mount McKinley || Source: USGS — Mount McKinley / Denali",
+    "extra_es": "Denali, Monte McKinley || Fuente: USGS — Denali / Monte McKinley",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_009",
+    "en": "What is the capital of Turkey?",
+    "es": "¿Cuál es la capital de Turquía?",
+    "sub_en": "Ankara|Istanbul|İzmir|Antalya",
+    "sub_es": "Ankara|Estambul|Esmirna|Antalya",
+    "extra_en": "Ankara, Türkiye || Source: CIA World Factbook — Turkey",
+    "extra_es": "Ankara || Fuente: CIA World Factbook — Turquía",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_010",
+    "en": "Which narrow waterway separates Alaska from Russia?",
+    "es": "¿Qué estrecho separa a Alaska de Rusia?",
+    "sub_en": "Bering Strait|Davis Strait|Strait of Magellan|Denmark Strait",
+    "sub_es": "Estrecho de Bering|Estrecho de Davis|Estrecho de Magallanes|Estrecho de Dinamarca",
+    "extra_en": "Bering || Source: Encyclopædia Britannica — Bering Strait",
+    "extra_es": "Bering || Fuente: Encyclopædia Britannica — Estrecho de Bering",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_011",
+    "en": "Which river is the longest in Europe?",
+    "es": "¿Cuál es el río más largo de Europa?",
+    "sub_en": "Volga|Danube|Rhine|Ural",
+    "sub_es": "Volga|Danubio|Rin|Ural",
+    "extra_en": "Volga River || Source: Encyclopædia Britannica — Volga River",
+    "extra_es": "Río Volga || Fuente: Encyclopædia Britannica — Río Volga",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_012",
+    "en": "What is the capital of South Korea?",
+    "es": "¿Cuál es la capital de Corea del Sur?",
+    "sub_en": "Seoul|Busan|Incheon|Daegu",
+    "sub_es": "Seúl|Busan|Incheon|Daegu",
+    "extra_en": "Seoul Special City || Source: CIA World Factbook — South Korea",
+    "extra_es": "Seúl || Fuente: CIA World Factbook — Corea del Sur",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_013",
+    "en": "Which East Asian peninsula is divided near the 38th parallel into two countries?",
+    "es": "¿Qué península de Asia Oriental está dividida cerca del paralelo 38 en dos países?",
+    "sub_en": "Korean Peninsula|Malay Peninsula|Kamchatka Peninsula|Indochinese Peninsula",
+    "sub_es": "Península de Corea|Península malaya|Península de Kamchatka|Península de Indochina",
+    "extra_en": "Korea || Source: Encyclopædia Britannica — Korean Peninsula",
+    "extra_es": "Corea || Fuente: Encyclopædia Britannica — Península de Corea",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_014",
+    "en": "Which European river flows through or borders 10 countries, more than any other river?",
+    "es": "¿Qué río europeo cruza o limita con 10 países, más que cualquier otro río del mundo?",
+    "sub_en": "Danube|Rhine|Volga|Elbe",
+    "sub_es": "Danubio|Rin|Volga|Elba",
+    "extra_en": "Danube River || Source: Encyclopædia Britannica — Danube River",
+    "extra_es": "Río Danubio || Fuente: Encyclopædia Britannica — Río Danubio",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_015",
+    "en": "What is the capital of Kenya?",
+    "es": "¿Cuál es la capital de Kenia?",
+    "sub_en": "Nairobi|Mombasa|Kisumu|Kampala",
+    "sub_es": "Nairobi|Mombasa|Kisumu|Kampala",
+    "extra_en": "Nairobi, Kenya || Source: CIA World Factbook — Kenya",
+    "extra_es": "Nairobi || Fuente: CIA World Factbook — Kenia",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_016",
+    "en": "Which is the world's second-largest island, located directly north of Australia?",
+    "es": "¿Cuál es la segunda isla más grande del mundo, situada justo al norte de Australia?",
+    "sub_en": "New Guinea|Borneo|Madagascar|Sumatra",
+    "sub_es": "Nueva Guinea|Borneo|Madagascar|Sumatra",
+    "extra_en": "Papua / New Guinea || Source: National Geographic — Largest Islands",
+    "extra_es": "Nueva Guinea || Fuente: National Geographic — Islas más grandes",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_017",
+    "en": "Which is the longest river in Asia?",
+    "es": "¿Cuál es el río más largo de Asia?",
+    "sub_en": "Yangtze|Yellow River|Mekong|Ganges",
+    "sub_es": "Yangtsé|Río Amarillo|Mekong|Ganges",
+    "extra_en": "Chang Jiang || Source: Encyclopædia Britannica — Yangtze River",
+    "extra_es": "Chang Jiang, río Azul || Fuente: Encyclopædia Britannica — Río Yangtsé",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_018",
+    "en": "What is the capital of Switzerland (its de facto federal city)?",
+    "es": "¿Cuál es la capital federal de facto de Suiza?",
+    "sub_en": "Bern|Zurich|Geneva|Basel",
+    "sub_es": "Berna|Zúrich|Ginebra|Basilea",
+    "extra_en": "Berne, Bundesstadt || Source: CIA World Factbook — Switzerland",
+    "extra_es": "Berna || Fuente: CIA World Factbook — Suiza",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_019",
+    "en": "Which island is the world's largest archipelago nation by number of islands?",
+    "es": "¿Qué país asiático forma el archipiélago más grande del mundo en población y extensión?",
+    "sub_en": "Indonesia|Philippines|Japan|Maldives",
+    "sub_es": "Indonesia|Filipinas|Japón|Maldivas",
+    "extra_en": "Republic of Indonesia || Source: CIA World Factbook — Indonesia",
+    "extra_es": "República de Indonesia || Fuente: CIA World Factbook — Indonesia",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_020",
+    "en": "Which massive lake in Siberia is the world's deepest freshwater lake?",
+    "es": "¿Qué lago siberiano es el lago de agua dulce más profundo del mundo?",
+    "sub_en": "Lake Baikal|Lake Tanganyika|Lake Superior|Lake Vostok",
+    "sub_es": "Lago Baikal|Lago Tanganica|Lago Superior|Lago Vostok",
+    "extra_en": "Baikal || Source: UNESCO World Heritage Centre — Lake Baikal",
+    "extra_es": "Baikal || Fuente: UNESCO — Lago Baikal",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_021",
+    "en": "What is the capital of Vietnam?",
+    "es": "¿Cuál es la capital de Vietnam?",
+    "sub_en": "Hanoi|Ho Chi Minh City|Da Nang|Huế",
+    "sub_es": "Hanói|Ciudad Ho Chi Minh|Da Nang|Hué",
+    "extra_en": "Ha Noi || Source: CIA World Factbook — Vietnam",
+    "extra_es": "Ha Noi || Fuente: CIA World Factbook — Vietnam",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_022",
+    "en": "Which strait separates the southern tip of mainland South America from Tierra del Fuego?",
+    "es": "¿Qué estrecho separa al continente sudamericano de Tierra del Fuego?",
+    "sub_en": "Strait of Magellan|Drake Passage|Beagle Channel|Strait of Gibraltar",
+    "sub_es": "Estrecho de Magallanes|Pasaje de Drake|Canal de Beagle|Estrecho de Gibraltar",
+    "extra_en": "Magellan Strait || Source: Encyclopædia Britannica — Strait of Magellan",
+    "extra_es": "Magallanes || Fuente: Encyclopædia Britannica — Estrecho de Magallanes",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_023",
+    "en": "Which is the world's largest inland body of water by surface area?",
+    "es": "¿Cuál es el cuerpo de agua interior más grande del mundo por superficie?",
+    "sub_en": "Caspian Sea|Lake Superior|Lake Victoria|Aral Sea",
+    "sub_es": "Mar Caspio|Lago Superior|Lago Victoria|Mar de Aral",
+    "extra_en": "Caspian || Source: Encyclopædia Britannica — Caspian Sea",
+    "extra_es": "Caspio || Fuente: Encyclopædia Britannica — Mar Caspio",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_024",
+    "en": "What is the capital of Poland?",
+    "es": "¿Cuál es la capital de Polonia?",
+    "sub_en": "Warsaw|Kraków|Gdańsk|Wrocław",
+    "sub_es": "Varsovia|Cracovia|Gdansk|Breslavia",
+    "extra_en": "Warszawa || Source: CIA World Factbook — Poland",
+    "extra_es": "Warszawa || Fuente: CIA World Factbook — Polonia",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_025",
+    "en": "Which line of latitude lies at roughly 23.5° north of the Equator?",
+    "es": "¿Qué paralelo se ubica aproximadamente a 23.5° de latitud norte?",
+    "sub_en": "Tropic of Cancer|Tropic of Capricorn|Arctic Circle|Horse Latitudes",
+    "sub_es": "Trópico de Cáncer|Trópico de Capricornio|Círculo polar ártico|Ecuador",
+    "extra_en": "Northern Tropic || Source: NOAA — Tropics of Cancer and Capricorn",
+    "extra_es": "Trópico septentrional || Fuente: NOAA — Trópicos de Cáncer y Capricornio",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_026",
+    "en": "Which is the highest uninterrupted waterfall in the world?",
+    "es": "¿Cuál es la cascada ininterrumpida más alta del mundo?",
+    "sub_en": "Angel Falls|Tugela Falls|Victoria Falls|Iguazu Falls",
+    "sub_es": "Salto Ángel|Cataratas del Tugela|Cataratas Victoria|Cataratas del Iguazú",
+    "extra_en": "Salto Ángel, Kerepakupai Merú || Source: UNESCO World Heritage Centre — Canaima National Park",
+    "extra_es": "Kerepakupai Merú || Fuente: UNESCO — Parque Nacional Canaima",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_027",
+    "en": "Which city spans both Europe and Asia across the Bosphorus Strait?",
+    "es": "¿Qué famosa ciudad se divide entre Europa y Asia a ambos lados del estrecho del Bósforo?",
+    "sub_en": "Istanbul|Athens|Cairo|Baku",
+    "sub_es": "Estambul|Atenas|El Cairo|Bakú",
+    "extra_en": "Constantinople (historic) || Source: Encyclopædia Britannica — Istanbul",
+    "extra_es": "Constantinopla (nombre histórico) || Fuente: Encyclopædia Britannica — Estambul",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_028",
+    "en": "Which volcanic archipelago in the North Atlantic belongs to Portugal and lies west of Lisbon?",
+    "es": "¿Qué archipiélago volcánico del Atlántico Norte pertenece a Portugal y está al oeste de Lisboa?",
+    "sub_en": "Azores|Madeira|Canary Islands|Balearic Islands",
+    "sub_es": "Azores|Madeira|Islas Canarias|Islas Baleares",
+    "extra_en": "Açores || Source: Encyclopædia Britannica — Azores",
+    "extra_es": "Islas Azores || Fuente: Encyclopædia Britannica — Islas Azores",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_029",
+    "en": "Which mighty waterfall lies on the Zambezi River between Zambia and Zimbabwe?",
+    "es": "¿Qué imponentes cataratas del río Zambeze están entre Zambia y Zimbabue?",
+    "sub_en": "Victoria Falls|Iguazu Falls|Angel Falls|Niagara Falls",
+    "sub_es": "Cataratas Victoria|Cataratas del Iguazú|Salto Ángel|Cataratas del Niágara",
+    "extra_en": "Mosi-oa-Tunya || Source: UNESCO World Heritage Centre — Victoria Falls",
+    "extra_es": "Mosi-oa-Tunya || Fuente: UNESCO — Cataratas Victoria",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_030",
+    "en": "Which city is the world's southernmost capital of a sovereign nation?",
+    "es": "¿Cuál es la capital nacional más austral (al sur) del mundo?",
+    "sub_en": "Wellington|Buenos Aires|Canberra|Santiago",
+    "sub_es": "Wellington|Buenos Aires|Canberra|Santiago",
+    "extra_en": "Wellington, New Zealand || Source: Royal Geographical Society — World Capitals",
+    "extra_es": "Wellington, Nueva Zelanda || Fuente: Royal Geographical Society — Capitales del mundo",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_031",
+    "en": "Which country is split across Europe and Asia with the Bosphorus Strait running through its largest city?",
+    "es": "¿Qué país se extiende entre Europa y Asia con el estrecho del Bósforo cruzando su mayor ciudad?",
+    "sub_en": "Turkey|Greece|Egypt|Ukraine",
+    "sub_es": "Turquía|Grecia|Egipto|Ucrania",
+    "extra_en": "Türkiye || Source: CIA World Factbook — Turkey (Turkiye)",
+    "extra_es": "Türkiye || Fuente: CIA World Factbook — Turquía",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_032",
+    "en": "Which lake shared by Peru and Bolivia is the highest navigable lake for large vessels?",
+    "es": "¿Qué lago entre Perú y Bolivia es el lago navegable más alto del mundo para grandes embarcaciones?",
+    "sub_en": "Lake Titicaca|Lake Poopó|Lake Maracaibo|Lake Nahuel Huapi",
+    "sub_es": "Lago Titicaca|Lago Poopó|Lago de Maracaibo|Lago Nahuel Huapi",
+    "extra_en": "Titicaca || Source: Encyclopædia Britannica — Lake Titicaca",
+    "extra_es": "Titicaca || Fuente: Encyclopædia Britannica — Lago Titicaca",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_033",
+    "en": "Which city is the northernmost capital of an independent country?",
+    "es": "¿Cuál es la capital más septentrional (al norte) de un país independiente?",
+    "sub_en": "Reykjavík|Oslo|Helsinki|Stockholm",
+    "sub_es": "Reikiavik|Oslo|Helsinki|Estocolmo",
+    "extra_en": "Reykjavik, Iceland || Source: Encyclopædia Britannica — Reykjavík",
+    "extra_es": "Reykjavík, Islandia || Fuente: Encyclopædia Britannica — Reikiavik",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_034",
+    "en": "Which African country completely surrounds the Kingdom of Lesotho?",
+    "es": "¿Qué país africano rodea por completo al Reino de Lesoto?",
+    "sub_en": "South Africa|Botswana|Namibia|Zimbabwe",
+    "sub_es": "Sudáfrica|Botsuana|Namibia|Zimbabue",
+    "extra_en": "Republic of South Africa || Source: CIA World Factbook — Lesotho",
+    "extra_es": "República de Sudáfrica || Fuente: CIA World Factbook — Lesoto",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_035",
+    "en": "Which major mountain range stretches from British Columbia in Canada down to New Mexico?",
+    "es": "¿Qué gran cordillera de Norteamérica se extiende desde Canadá hasta Nuevo México?",
+    "sub_en": "Rocky Mountains|Appalachian Mountains|Sierra Nevada|Cascade Range",
+    "sub_es": "Montañas Rocosas|Montes Apalaches|Sierra Nevada|Cordillera de las Cascadas",
+    "extra_en": "Rockies || Source: USGS — Rocky Mountains",
+    "extra_es": "Las Rocosas, Rocallosas || Fuente: USGS — Montañas Rocosas",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_036",
+    "en": "Which country's flag is the only non-rectangular national flag in the world?",
+    "es": "¿Qué país posee la única bandera nacional no rectangular del mundo?",
+    "sub_en": "Nepal|Bhutan|Switzerland|Sri Lanka",
+    "sub_es": "Nepal|Bután|Suiza|Sri Lanka",
+    "extra_en": "Double-pennant flag of Nepal || Source: Encyclopædia Britannica — Flag of Nepal",
+    "extra_es": "Bandera de doble triángulo || Fuente: Encyclopædia Britannica — Bandera de Nepal",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_037",
+    "en": "Which country occupies the vast majority of the Arabian Peninsula?",
+    "es": "¿Qué país ocupa la mayor parte de la península arábiga?",
+    "sub_en": "Saudi Arabia|Oman|Yemen|Jordan",
+    "sub_es": "Arabia Saudita|Omán|Yemen|Jordania",
+    "extra_en": "Kingdom of Saudi Arabia || Source: CIA World Factbook — Saudi Arabia",
+    "extra_es": "Reino de Arabia Saudita || Fuente: CIA World Factbook — Arabia Saudita",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_038",
+    "en": "What is the highest mountain in Europe?",
+    "es": "¿Cuál es la montaña más alta de Europa?",
+    "sub_en": "Mount Elbrus|Mont Blanc|Matterhorn|Mount Olympus",
+    "sub_es": "Monte Elbrús|Mont Blanc|Cervino|Monte Olimpo",
+    "extra_en": "Elbrus (Caucasus Mountains) || Source: Encyclopædia Britannica — Mount Elbrus",
+    "extra_es": "Elbrus (cáucaso) || Fuente: Encyclopædia Britannica — Monte Elbrús",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_039",
+    "en": "Which ancient rose-red rock-cut city is a UNESCO landmark in southern Jordan?",
+    "es": "¿Qué antigua ciudad tallada en roca rosada se ubica en el sur de Jordania?",
+    "sub_en": "Petra|Palmyra|Jerash|Luxor",
+    "sub_es": "Petra|Palmira|Gerasa|Luxor",
+    "extra_en": "Rose City || Source: UNESCO World Heritage Centre — Petra",
+    "extra_es": "La Ciudad Rosa || Fuente: UNESCO — Petra",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_040",
+    "en": "Which country controls both sides of the Suez Canal?",
+    "es": "¿Qué país controla el canal de Suez en toda su extensión?",
+    "sub_en": "Egypt|Israel|Jordan|Saudi Arabia",
+    "sub_es": "Egipto|Israel|Jordania|Arabia Saudita",
+    "extra_en": "Arab Republic of Egypt || Source: Encyclopædia Britannica — Suez Canal",
+    "extra_es": "República Árabe de Egipto || Fuente: Encyclopædia Britannica — Canal de Suez",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_041",
+    "en": "Which horseshoe-shaped Pacific zone contains most of Earth's active volcanoes and earthquakes?",
+    "es": "¿Cómo se llama la zona en forma de herradura del Pacífico que concentra la mayoría de los volcanes activos?",
+    "sub_en": "Ring of Fire|Mid-Atlantic Ridge|Mariana Arc|Rift Valley",
+    "sub_es": "Cinturón de Fuego del Pacífico|Dorsal mesoatlántica|Valle del Rift|Arco de las Marianas",
+    "extra_en": "Pacific Ring of Fire || Source: USGS — Ring of Fire",
+    "extra_es": "Anillo de Fuego del Pacífico || Fuente: USGS — Cinturón de Fuego",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_042",
+    "en": "Which immense Buddhist and Hindu temple complex in Cambodia is the world's largest religious monument?",
+    "es": "¿Qué monumental complejo de templos en Camboya es el monumento religioso más grande del mundo?",
+    "sub_en": "Angkor Wat|Borobudur|Bagan|Shwedagon Pagoda",
+    "sub_es": "Angkor Wat|Borobudur|Bagan|Pagoda Shwedagon",
+    "extra_en": "Angkor Archaeological Park || Source: UNESCO World Heritage Centre — Angkor",
+    "extra_es": "Parque arqueológico de Angkor || Fuente: UNESCO — Angkor Wat",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_043",
+    "en": "Which is the largest landlocked country in the world by area?",
+    "es": "¿Cuál es el país sin salida al mar más grande del mundo por superficie?",
+    "sub_en": "Kazakhstan|Mongolia|Chad|Bolivia",
+    "sub_es": "Kazajistán|Mongolia|Chad|Bolivia",
+    "extra_en": "Republic of Kazakhstan || Source: CIA World Factbook — Kazakhstan",
+    "extra_es": "República de Kazajistán || Fuente: CIA World Factbook — Kazajistán",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_044",
+    "en": "Which warm Atlantic ocean current keeps Western Europe milder than similar latitudes in Canada?",
+    "es": "¿Qué cálida corriente del Atlántico suaviza el clima de Europa occidental?",
+    "sub_en": "Gulf Stream|Humboldt Current|Labrador Current|Canary Current",
+    "sub_es": "Corriente del Golfo|Corriente de Humboldt|Corriente del Labrador|Corriente de Canarias",
+    "extra_en": "North Atlantic Drift || Source: NOAA — What is the Gulf Stream?",
+    "extra_es": "Corriente del Atlántico Norte || Fuente: NOAA — ¿Qué es la corriente del Golfo?",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_045",
+    "en": "Which inland planned city replaced coastal Belize City as Belize's capital after Hurricane Hattie?",
+    "es": "¿Qué ciudad planificada del interior reemplazó a Ciudad de Belice como capital tras un huracán?",
+    "sub_en": "Belmopan|San Ignacio|Dangriga|Orange Walk",
+    "sub_es": "Belmopán|San Ignacio|Dangriga|Orange Walk",
+    "extra_en": "Belmopan, Belize || Source: CIA World Factbook — Belize",
+    "extra_es": "Belmopan || Fuente: CIA World Factbook — Belice",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_046",
+    "en": "Which line of longitude at roughly 180° serves as the basis for changing calendar dates?",
+    "es": "¿Qué línea imaginaria cercana al meridiano 180° marca el cambio oficial de fecha?",
+    "sub_en": "International Date Line|Prime Meridian|Tropic of Capricorn|Antarctic Circle",
+    "sub_es": "Línea internacional de cambio de fecha|Meridiano de Greenwich|Trópico de Capricornio|Círculo polar antártico",
+    "extra_en": "IDL || Source: NOAA — International Date Line",
+    "extra_es": "Línea de cambio de fecha || Fuente: NOAA — Línea internacional de cambio de fecha",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_047",
+    "en": "Which is the largest lake in Africa by surface area?",
+    "es": "¿Cuál es el lago más grande de África por superficie?",
+    "sub_en": "Lake Victoria|Lake Tanganyika|Lake Malawi|Lake Chad",
+    "sub_es": "Lago Victoria|Lago Tanganica|Lago Malaui|Lago Chad",
+    "extra_en": "Victoria Nyanza || Source: Encyclopædia Britannica — Lake Victoria",
+    "extra_es": "Victoria Nyanza || Fuente: Encyclopædia Britannica — Lago Victoria",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_048",
+    "en": "Which European capital is known as the 'City of a Hundred Spires'?",
+    "es": "¿Qué capital europea es conocida como 'la Ciudad de las Cien Torres'?",
+    "sub_en": "Prague|Vienna|Budapest|Lisbon",
+    "sub_es": "Praga|Viena|Budapest|Lisboa",
+    "extra_en": "Praha, Czechia || Source: Encyclopædia Britannica — Prague",
+    "extra_es": "Praha, Chequia || Fuente: Encyclopædia Britannica — Praga",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_049",
+    "en": "Which Scandinavian country is famous for its long coastline carved into deep fjords?",
+    "es": "¿Qué país escandinavo es célebre por sus extensas costas repletas de fiordos?",
+    "sub_en": "Norway|Denmark|Finland|Poland",
+    "sub_es": "Noruega|Dinamarca|Finlandia|Polonia",
+    "extra_en": "Kingdom of Norway || Source: UNESCO World Heritage Centre — West Norwegian Fjords",
+    "extra_es": "Reino de Noruega || Fuente: UNESCO — Fiordos del oeste de Noruega",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_050",
+    "en": "Which mountain range traditionally separates European Russia from Asian Russia?",
+    "es": "¿Qué cordillera sirve tradicionalmente de límite entre la Rusia europea y la asiática?",
+    "sub_en": "Ural Mountains|Caucasus Mountains|Carpathian Mountains|Altai Mountains",
+    "sub_es": "Montes Urales|Cáucaso|Cárpatos|Montes Altái",
+    "extra_en": "Urals || Source: National Geographic — Ural Mountains",
+    "extra_es": "Urales || Fuente: National Geographic — Montes Urales",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_051",
+    "en": "Which city along the Danube was formed by uniting Buda, Óbuda, and Pest in 1873?",
+    "es": "¿Qué capital europea nació en 1873 al unir las ciudades de Buda, Óbuda y Pest?",
+    "sub_en": "Budapest|Belgrade|Bratislava|Vienna",
+    "sub_es": "Budapest|Belgrado|Bratislava|Viena",
+    "extra_en": "Budapest, Hungary || Source: Encyclopædia Britannica — Budapest",
+    "extra_es": "Budapest, Hungría || Fuente: Encyclopædia Britannica — Budapest",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_052",
+    "en": "Which country has the longest coastline in the world?",
+    "es": "¿Qué país posee la línea costera más larga del mundo?",
+    "sub_en": "Canada|Indonesia|Russia|Australia",
+    "sub_es": "Canadá|Indonesia|Rusia|Australia",
+    "extra_en": "Canada (202,080 km) || Source: CIA World Factbook — Coastline Comparison",
+    "extra_es": "Canadá (202,080 km) || Fuente: CIA World Factbook — Comparativa de costas",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_053",
+    "en": "Which sea separates Italy from the Balkan Peninsula?",
+    "es": "¿Qué mar separa a Italia de la península balcánica?",
+    "sub_en": "Adriatic Sea|Aegean Sea|Tyrrhenian Sea|Ionian Sea",
+    "sub_es": "Mar Adriático|Mar Egeo|Mar Tirreno|Mar Jónico",
+    "extra_en": "Adriatic || Source: Encyclopædia Britannica — Adriatic Sea",
+    "extra_es": "Adriático || Fuente: Encyclopædia Britannica — Mar Adriático",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_054",
+    "en": "Which South African city serves as the country's legislative capital?",
+    "es": "¿Qué ciudad sudafricana es la capital legislativa del país?",
+    "sub_en": "Cape Town|Pretoria|Bloemfontein|Johannesburg",
+    "sub_es": "Ciudad del Cabo|Pretoria|Bloemfontein|Johannesburgo",
+    "extra_en": "Parliament seat of South Africa || Source: CIA World Factbook — South Africa",
+    "extra_es": "Sede del Parlamento sudafricano || Fuente: CIA World Factbook — Sudáfrica",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_055",
+    "en": "Which country sits directly between Thailand, Laos, and Vietnam in Southeast Asia?",
+    "es": "¿Qué país del Sudeste Asiático limita con Tailandia, Laos y Vietnam?",
+    "sub_en": "Cambodia|Myanmar|Malaysia|Bangladesh",
+    "sub_es": "Camboya|Birmania|Malasia|Bangladés",
+    "extra_en": "Kingdom of Cambodia || Source: CIA World Factbook — Cambodia",
+    "extra_es": "Reino de Camboya || Fuente: CIA World Factbook — Camboya",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_056",
+    "en": "Which river is the only major one in the world to cross the Equator twice?",
+    "es": "¿Qué gran río africano es famoso por cruzar el ecuador dos veces?",
+    "sub_en": "Congo River|Nile River|Niger River|Zambezi River",
+    "sub_es": "Río Congo|Río Nilo|Río Níger|Río Zambeze",
+    "extra_en": "Zaire River || Source: National Geographic — Congo River",
+    "extra_es": "Congo || Fuente: National Geographic — Río Congo",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_057",
+    "en": "Which South African city serves as the country's executive/administrative capital?",
+    "es": "¿Qué ciudad sudafricana funciona como capital administrativa o ejecutiva?",
+    "sub_en": "Pretoria|Cape Town|Bloemfontein|Durban",
+    "sub_es": "Pretoria|Ciudad del Cabo|Bloemfontein|Durban",
+    "extra_en": "Tshwane || Source: CIA World Factbook — South Africa",
+    "extra_es": "Tshwane || Fuente: CIA World Factbook — Sudáfrica",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_058",
+    "en": "Which is the most famous map projection that preserves angles for navigation but enlarges Greenland?",
+    "es": "¿Qué proyección cartográfica clásica conserva los ángulos para navegar, pero exagera el tamaño de Groenlandia?",
+    "sub_en": "Mercator projection|Robinson projection|Mollweide projection|Azimuthal projection",
+    "sub_es": "Proyección de Mercator|Proyección de Robinson|Proyección de Mollweide|Proyección cónica",
+    "extra_en": "Mercator || Source: USGS — Map Projections",
+    "extra_es": "Mercator || Fuente: USGS — Proyecciones cartográficas",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_059",
+    "en": "Which major river flows out of the Tibetan Plateau through Southeast Asia to the South China Sea?",
+    "es": "¿Qué gran río nace en la meseta del Tíbet y cruza el Sudeste Asiático hacia el mar de China Meridional?",
+    "sub_en": "Mekong|Irrawaddy|Indus|Ganges",
+    "sub_es": "Mekong|Irawadi|Indo|Ganges",
+    "extra_en": "Mekong River || Source: Encyclopædia Britannica — Mekong River",
+    "extra_es": "Río Mekong || Fuente: Encyclopædia Britannica — Río Mekong",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_060",
+    "en": "Which major city in northern Morocco gives its name to the coastal Atlantic economic hub?",
+    "es": "¿Cuál es la ciudad más poblada de Marruecos, famosa por su puerto atlántico y mezquita?",
+    "sub_en": "Casablanca|Rabat|Fez|Agadir",
+    "sub_es": "Casablanca|Rabat|Fez|Agadir",
+    "extra_en": "Dar el-Beida || Source: Encyclopædia Britannica — Casablanca",
+    "extra_es": "Dar el-Beida || Fuente: Encyclopædia Britannica — Casablanca",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_061",
+    "en": "Which single time zone is used nationwide across all of China?",
+    "es": "¿Qué huso horario único usa oficialmente toda China?",
+    "sub_en": "UTC+8 (Beijing Time)|UTC+9 (Tokyo Time)|UTC+6 (Central Asia)|UTC+7 (Indochina)",
+    "sub_es": "UTC+8 (hora de Pekín)|UTC+9 (hora de Tokio)|UTC+6|UTC+7",
+    "extra_en": "CST, China Standard Time || Source: CIA World Factbook — China Time Zones",
+    "extra_es": "Hora estándar de China || Fuente: CIA World Factbook — Husos horarios de China",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_062",
+    "en": "Which sea sits north of Turkey and receives water from the Danube River?",
+    "es": "¿Qué mar se ubica al norte de Turquía y recibe las aguas del río Danubio?",
+    "sub_en": "Black Sea|Caspian Sea|Aegean Sea|Baltic Sea",
+    "sub_es": "Mar Negro|Mar Caspio|Mar Egeo|Mar Báltico",
+    "extra_en": "Euxine Sea || Source: Encyclopædia Britannica — Black Sea",
+    "extra_es": "Mar Euxino || Fuente: Encyclopædia Britannica — Mar Negro",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_063",
+    "en": "Which iconic historic city sits in a desert oasis of Uzbekistan along the Silk Road?",
+    "es": "¿Qué legendaria ciudad uzbeka de cúpulas turquesa fue clave en la Ruta de la Seda?",
+    "sub_en": "Samarkand|Ashgabat|Bishkek|Almaty",
+    "sub_es": "Samarcanda|Asjabad|Biskek|Almaty",
+    "extra_en": "Samarqand || Source: UNESCO World Heritage Centre — Samarkand",
+    "extra_es": "Samarcanda || Fuente: UNESCO — Samarcanda, encrucijada de culturas",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_064",
+    "en": "Which island sits in the Mediterranean Sea and is divided into a southern republic and a northern territory?",
+    "es": "¿Qué isla del mar Mediterráneo oriental está dividida entre una república al sur y una zona controlada en el norte?",
+    "sub_en": "Cyprus|Crete|Malta|Sicily",
+    "sub_es": "Chipre|Creta|Malta|Sicilia",
+    "extra_en": "Republic of Cyprus || Source: CIA World Factbook — Cyprus",
+    "extra_es": "República de Chipre || Fuente: CIA World Factbook — Chipre",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_065",
+    "en": "Which active volcano on Sicily is Europe's tallest active volcano?",
+    "es": "¿Qué volcán situado en la isla de Sicilia es el volcán activo más alto de Europa?",
+    "sub_en": "Mount Etna|Mount Vesuvius|Stromboli|Eyjafjallajökull",
+    "sub_es": "Monte Etna|Monte Vesubio|Estrómboli|Eyjafjallajökull",
+    "extra_en": "Etna || Source: UNESCO World Heritage Centre — Mount Etna",
+    "extra_es": "Etna || Fuente: UNESCO — Monte Etna",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_066",
+    "en": "Which pre-Hispanic city near Mexico City holds the Pyramids of the Sun and the Moon?",
+    "es": "¿Qué antigua ciudad cercana a la Ciudad de México alberga las pirámides del Sol y de la Luna?",
+    "sub_en": "Teotihuacán|Monte Albán|Palenque|Tulum",
+    "sub_es": "Teotihuacán|Monte Albán|Palenque|Tulum",
+    "extra_en": "Teotihuacan || Source: UNESCO World Heritage Centre — Pre-Hispanic City of Teotihuacan",
+    "extra_es": "Teotihuacan || Fuente: UNESCO — Ciudad prehispánica de Teotihuacán",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_067",
+    "en": "Which narrow sea strait connects the Persian Gulf to the Gulf of Oman?",
+    "es": "¿Qué estrecho estratégico conecta el golfo Pérsico con el golfo de Omán?",
+    "sub_en": "Strait of Hormuz|Bab-el-Mandeb|Malacca Strait|Bosporus",
+    "sub_es": "Estrecho de Ormuz|Estrecho de Bab el-Mandeb|Estrecho de Malaca|Estrecho del Bósforo",
+    "extra_en": "Hormuz || Source: Encyclopædia Britannica — Strait of Hormuz",
+    "extra_es": "Ormuz || Fuente: Encyclopædia Britannica — Estrecho de Ormuz",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_068",
+    "en": "Which ocean trench lies in the western Atlantic and marks its deepest point?",
+    "es": "¿Qué fosa alberga el punto más profundo del océano Atlántico?",
+    "sub_en": "Puerto Rico Trench|Mariana Trench|Romanche Trench|Cayman Trench",
+    "sub_es": "Fosa de Puerto Rico|Fosa de las Marianas|Fosa de Romanche|Fosa de las Caimán",
+    "extra_en": "Milwaukee Deep || Source: NOAA — Puerto Rico Trench",
+    "extra_es": "Abismo de Milwaukee || Fuente: NOAA — Fosa de Puerto Rico",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_069",
+    "en": "Which historic Mexican city shares a UNESCO site listing with the Zapotec ruins of Monte Albán?",
+    "es": "¿Qué ciudad histórica de México comparte declaratoria UNESCO con las ruinas zapotecas de Monte Albán?",
+    "sub_en": "Oaxaca de Juárez|Puebla|Morelia|Guanajuato",
+    "sub_es": "Oaxaca de Juárez|Puebla|Morelia|Guanajuato",
+    "extra_en": "Oaxaca || Source: UNESCO World Heritage Centre — Oaxaca and Monte Albán",
+    "extra_es": "Oaxaca || Fuente: UNESCO — Centro histórico de Oaxaca y Monte Albán",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_070",
+    "en": "Which ancient fog-fed desert along southwestern Africa's Skeleton Coast has towering red dunes?",
+    "es": "¿Qué antiguo desierto costero del suroeste de África destaca por sus altísimas dunas rojas?",
+    "sub_en": "Namib Desert|Kalahari Desert|Sahara Desert|Danakil Desert",
+    "sub_es": "Desierto del Namib|Desierto del Kalahari|Desierto del Sahara|Desierto de Danakil",
+    "extra_en": "Namib || Source: UNESCO World Heritage Centre — Namib Sand Sea",
+    "extra_es": "Namib || Fuente: UNESCO — Mar de arena del Namib",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_071",
+    "en": "Which Indonesian volcano between Java and Sumatra produced one of history's loudest eruptions in 1883?",
+    "es": "¿Qué volcán indonesio entre Java y Sumatra protagonizó una de las erupciones más potentes en 1883?",
+    "sub_en": "Krakatoa|Mount Merapi|Mount Tambora|Mount Agung",
+    "sub_es": "Krakatoa|Monte Merapi|Monte Tambora|Monte Agung",
+    "extra_en": "Krakatau || Source: Smithsonian Global Volcanism Program — Krakatau",
+    "extra_es": "Krakatau || Fuente: Smithsonian Global Volcanism Program — Krakatoa",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_072",
+    "en": "Which colorful Chilean port city hosts the seat of the National Congress?",
+    "es": "¿Qué ciudad portuaria de Chile alberga la sede del Congreso Nacional?",
+    "sub_en": "Valparaíso|Santiago|Concepción|Antofagasta",
+    "sub_es": "Valparaíso|Santiago|Concepción|Antofagasta",
+    "extra_en": "Valparaiso || Source: UNESCO World Heritage Centre — Historic Quarter of Valparaíso",
+    "extra_es": "Valpo || Fuente: UNESCO — Barrio histórico de Valparaíso",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_073",
+    "en": "Which continent is the only one through which the Equator and both Tropics pass?",
+    "es": "¿Qué continente es el único atravesado por el ecuador y ambos trópicos?",
+    "sub_en": "Africa|South America|Asia|Australia",
+    "sub_es": "África|Sudamérica|Asia|Australia",
+    "extra_en": "African continent || Source: National Geographic — Africa Physical Geography",
+    "extra_es": "Continente africano || Fuente: National Geographic — Geografía física de África",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_074",
+    "en": "Which Hawaiian volcano is the tallest mountain on Earth measured from base to summit?",
+    "es": "¿Qué volcán de Hawái es la montaña más alta del mundo medida desde su base submarina hasta la cima?",
+    "sub_en": "Mauna Kea|Mauna Loa|Kīlauea|Haleakalā",
+    "sub_es": "Mauna Kea|Mauna Loa|Kīlauea|Haleakalā",
+    "extra_en": "Mauna Kea (~10,200 m) || Source: USGS — Highest Mountain in the World",
+    "extra_es": "Mauna Kea (~10,200 m) || Fuente: USGS — La montaña más alta desde su base",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_075",
+    "en": "What is the demonym for a resident of Rio de Janeiro?",
+    "es": "¿Cuál es el gentilicio de una persona originaria de Río de Janeiro?",
+    "sub_en": "Carioca|Paulistano|Fluminense|Baiano",
+    "sub_es": "Carioca|Paulista|Fluminense|Bahiano",
+    "extra_en": "Carioca || Source: Encyclopædia Britannica — Rio de Janeiro",
+    "extra_es": "Carioca || Fuente: Encyclopædia Britannica — Río de Janeiro",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_076",
+    "en": "Which country is home to the island of Tasmania?",
+    "es": "¿A qué país pertenece la isla de Tasmania?",
+    "sub_en": "Australia|New Zealand|Indonesia|Papua New Guinea",
+    "sub_es": "Australia|Nueva Zelanda|Indonesia|Papúa Nueva Guinea",
+    "extra_en": "Commonwealth of Australia || Source: Geoscience Australia — States and Territories",
+    "extra_es": "Australia || Fuente: Geoscience Australia — Estados y territorios",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_077",
+    "en": "Which mountain in Ecuador has the summit farthest from Earth's center due to the equatorial bulge?",
+    "es": "¿Qué volcán ecuatoriano tiene su cima más alejada del centro de la Tierra que el Everest?",
+    "sub_en": "Chimborazo|Cotopaxi|Cayambe|Aconcagua",
+    "sub_es": "Chimborazo|Cotopaxi|Cayambe|Aconcagua",
+    "extra_en": "Mount Chimborazo || Source: NOAA — What is the highest point on Earth?",
+    "extra_es": "Volcán Chimborazo || Fuente: NOAA — Punto más lejano del centro terrestre",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_078",
+    "en": "What is the demonym for someone from the capital city of Buenos Aires?",
+    "es": "¿Qué gentilicio distingue tradicionalmente a los habitantes de la ciudad de Buenos Aires?",
+    "sub_en": "Porteño|Bonaerense|Tucumano|Patagón",
+    "sub_es": "Porteño|Bonaerense|Mendocino|Rosarino",
+    "extra_en": "Porteno || Source: RAE — Diccionario de la lengua española",
+    "extra_es": "Porteña || Fuente: RAE — Gentilicio de Buenos Aires",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_079",
+    "en": "Which two countries share the world's longest international land border?",
+    "es": "¿Qué dos países comparten la frontera terrestre internacional más larga del mundo?",
+    "sub_en": "Canada and United States|Russia and Kazakhstan|Argentina and Chile|China and Mongolia",
+    "sub_es": "Canadá y Estados Unidos|Rusia y Kazajistán|Argentina y Chile|China y Mongolia",
+    "extra_en": "USA-Canada border || Source: CIA World Factbook — Land Boundaries",
+    "extra_es": "Frontera entre Canadá y EE. UU. || Fuente: CIA World Factbook — Fronteras terrestres",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_080",
+    "en": "Which cold ocean current flows northward along the western coast of Peru and Chile?",
+    "es": "¿Qué corriente oceánica fría recorre hacia el norte las costas de Chile y Perú?",
+    "sub_en": "Humboldt Current|Gulf Stream|Kuroshio Current|Agulhas Current",
+    "sub_es": "Corriente de Humboldt|Corriente del Golfo|Corriente de Kuroshio|Corriente de Agulhas",
+    "extra_en": "Peru Current || Source: NOAA — Humboldt Current",
+    "extra_es": "Corriente del Perú || Fuente: NOAA — Corriente de Humboldt",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_081",
+    "en": "What is the demonym for a person born in Aguascalientes, Mexico?",
+    "es": "¿Cuál es el gentilicio tradicional de alguien nacido en Aguascalientes, México?",
+    "sub_en": "Hidrocálido|Tapatío|Regiomontano|Jarocho",
+    "sub_es": "Hidrocálido|Tapatío|Regiomontano|Jarocho",
+    "extra_en": "Aguascalentense || Source: RAE — Diccionario de la lengua española",
+    "extra_es": "Hidrocálida, aguascalentense || Fuente: RAE — Gentilicio de Aguascalientes",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_082",
+    "en": "Which country south of Egypt faces Saudi Arabia across the Red Sea?",
+    "es": "¿Qué país al sur de Egipto se encuentra frente a Arabia Saudita cruzando el mar Rojo?",
+    "sub_en": "Sudan|Nigeria|Kenya|Algeria",
+    "sub_es": "Sudán|Nigeria|Kenia|Argelia",
+    "extra_en": "Republic of the Sudan || Source: UN Geospatial — Red Sea Region",
+    "extra_es": "República de Sudán || Fuente: UN Geospatial — Región del mar Rojo",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_083",
+    "en": "Which famous turquoise lagoon in Quintana Roo, Mexico is called the 'Lagoon of Seven Colors'?",
+    "es": "¿Cómo se llama la famosa laguna en Quintana Roo conocida como la 'Laguna de los Siete Colores'?",
+    "sub_en": "Laguna de Bacalar|Lago de Chapala|Laguna de Catemaco|Laguna de Términos",
+    "sub_es": "Laguna de Bacalar|Lago de Chapala|Laguna de Catemaco|Laguna de Términos",
+    "extra_en": "Bacalar Lagoon || Source: SECTUR / INEGI — Bacalar, Quintana Roo",
+    "extra_es": "Bacalar || Fuente: SECTUR / INEGI — Bacalar, Quintana Roo",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_084",
+    "en": "Which Portuguese port city sits at the mouth of the Douro River and names a famous wine?",
+    "es": "¿Qué ciudad portuaria de Portugal está en la desembocadura del río Duero y da nombre a un vino?",
+    "sub_en": "Porto|Lisbon|Faro|Coimbra",
+    "sub_es": "Oporto|Lisboa|Faro|Coímbra",
+    "extra_en": "Oporto || Source: UNESCO World Heritage Centre — Historic Centre of Oporto",
+    "extra_es": "Porto || Fuente: UNESCO — Centro histórico de Oporto",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_085",
+    "en": "Which European microstate sits high in the Pyrenees between Spain and France?",
+    "es": "¿Qué microestado europeo se ubica en los Pirineos entre España y Francia?",
+    "sub_en": "Andorra|Liechtenstein|Luxembourg|San Marino",
+    "sub_es": "Andorra|Liechtenstein|Luxemburgo|San Marino",
+    "extra_en": "Principality of Andorra || Source: CIA World Factbook — Andorra",
+    "extra_es": "Principado de Andorra || Fuente: CIA World Factbook — Andorra",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_086",
+    "en": "What type of deep, narrow, glacier-carved coastal inlet is common in Norway and New Zealand?",
+    "es": "¿Cómo se llama un valle costero estrecho y profundo excavado por glaciares e inundado por el mar?",
+    "sub_en": "Fjord|Atoll|Delta|Estuary",
+    "sub_es": "Fiordo|Atolón|Delta|Estuario",
+    "extra_en": "Fiord || Source: National Geographic — Fjord",
+    "extra_es": "Fiordo glaciar || Fuente: National Geographic — Fiordo",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_087",
+    "en": "Which Indonesian island hosts the vast 9th-century Buddhist monument Borobudur?",
+    "es": "¿En qué isla de Indonesia se encuentra el gran templo budista de Borobudur?",
+    "sub_en": "Java|Bali|Sumatra|Sulawesi",
+    "sub_es": "Java|Bali|Sumatra|Célebes",
+    "extra_en": "Central Java || Source: UNESCO World Heritage Centre — Borobudur Temple Compounds",
+    "extra_es": "Java Central || Fuente: UNESCO — Conjunto de Borobudur",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_088",
+    "en": "Which country contains the vast majority of the Kalahari Desert alongside Namibia and South Africa?",
+    "es": "¿En qué país del sur de África se concentra la mayor parte del desierto del Kalahari?",
+    "sub_en": "Botswana|Zimbabwe|Zambia|Mozambique",
+    "sub_es": "Botsuana|Zimbabue|Zambia|Mozambique",
+    "extra_en": "Republic of Botswana || Source: Encyclopædia Britannica — Kalahari Desert",
+    "extra_es": "República de Botsuana || Fuente: Encyclopædia Britannica — Desierto del Kalahari",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_089",
+    "en": "What is the ring-shaped coral island enclosing a central lagoon called?",
+    "es": "¿Cómo se llama una isla coralina en forma de anillo que rodea una laguna central?",
+    "sub_en": "Atoll|Archipelago|Peninsula|Isthmus",
+    "sub_es": "Atolón|Archipiélago|Península|Istmo",
+    "extra_en": "Coral atoll || Source: NOAA — What is an atoll?",
+    "extra_es": "Atolón de coral || Fuente: NOAA — ¿Qué es un atolón?",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_090",
+    "en": "Which country's flag features a bright blue field with a golden sun and a soaring steppe eagle?",
+    "es": "¿La bandera de qué país asiático es azul cielo con un sol dorado y un águila esteparia?",
+    "sub_en": "Kazakhstan|Mongolia|Kyrgyzstan|Uzbekistan",
+    "sub_es": "Kazajistán|Mongolia|Kirguistán|Uzbekistán",
+    "extra_en": "Republic of Kazakhstan || Source: Encyclopædia Britannica — Flag of Kazakhstan",
+    "extra_es": "Kazajistán || Fuente: Encyclopædia Britannica — Bandera de Kazajistán",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_091",
+    "en": "Which South American country sits on the Equator and shares its name with the Spanish word for it?",
+    "es": "¿Qué país sudamericano lleva el nombre en español de la línea imaginaria que lo atraviesa?",
+    "sub_en": "Ecuador|Colombia|Peru|Venezuela",
+    "sub_es": "Ecuador|Colombia|Perú|Venezuela",
+    "extra_en": "Republic of Ecuador || Source: Encyclopædia Britannica — Ecuador",
+    "extra_es": "República del Ecuador || Fuente: Encyclopædia Britannica — Ecuador",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_092",
+    "en": "Which massive river system drains into the northern Atlantic from northern South America through Venezuela?",
+    "es": "¿Qué gran río nace en Sudamérica y forma un enorme delta al desembocar en Venezuela?",
+    "sub_en": "Orinoco|Magdalena|São Francisco|Paraguay",
+    "sub_es": "Orinoco|Magdalena|São Francisco|Paraguay",
+    "extra_en": "Orinoco River || Source: Encyclopædia Britannica — Orinoco River",
+    "extra_es": "Río Orinoco || Fuente: Encyclopædia Britannica — Río Orinoco",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_093",
+    "en": "Which historic Moroccan city is famous for its medieval walled medina and blue leather dye vats?",
+    "es": "¿Qué ciudad imperial de Marruecos es célebre por su medina medieval y sus curtidurías?",
+    "sub_en": "Fez|Agadir|Ouarzazate|Chefchaouen",
+    "sub_es": "Fez|Agadir|Ouarzazate|Chefchaouen",
+    "extra_en": "Fes || Source: UNESCO World Heritage Centre — Medina of Fez",
+    "extra_es": "Fes || Fuente: UNESCO — Medina de Fez",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_094",
+    "en": "Which small South American country borders Argentina, Brazil, and the Atlantic Ocean?",
+    "es": "¿Qué pequeño país sudamericano limita con Argentina al oeste, Brasil al norte y el Atlántico al sur?",
+    "sub_en": "Uruguay|Paraguay|Suriname|Guyana",
+    "sub_es": "Uruguay|Paraguay|Surinam|Guyana",
+    "extra_en": "Oriental Republic of Uruguay || Source: CIA World Factbook — Uruguay",
+    "extra_es": "República Oriental del Uruguay || Fuente: CIA World Factbook — Uruguay",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_095",
+    "en": "Which river is the world's second-longest in South America after the Amazon?",
+    "es": "¿Qué río sudamericano es el segundo más largo del subcontinente después del Amazonas?",
+    "sub_en": "Paraná|Orinoco|Magdalena|Uruguay",
+    "sub_es": "Paraná|Orinoco|Magdalena|Uruguay",
+    "extra_en": "Paraná River || Source: Encyclopædia Britannica — Paraná River",
+    "extra_es": "Río Paraná || Fuente: Encyclopædia Britannica — Río Paraná",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_096",
+    "en": "Which Belgian city is home to the medieval canals and Belfry known as the 'Venice of the North'?",
+    "es": "¿Qué ciudad belga destaca por sus canales medievales y suele llamarse 'la Venecia del Norte'?",
+    "sub_en": "Bruges|Antwerp|Ghent|Liege",
+    "sub_es": "Brujas|Amberes|Gante|Lieja",
+    "extra_en": "Brugge || Source: UNESCO World Heritage Centre — Historic Centre of Brugge",
+    "extra_es": "Brugge || Fuente: UNESCO — Centro histórico de Brujas",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_097",
+    "en": "How many states make up the United Mexican States, plus Mexico City?",
+    "es": "¿Cuántos estados integran México además de la Ciudad de México?",
+    "sub_en": "31 states|30 states|28 states|32 states",
+    "sub_es": "31 estados|30 estados|28 estados|32 estados",
+    "extra_en": "31 || Source: INEGI — División política de México",
+    "extra_es": "31 || Fuente: INEGI — División política de México",
+    "tag": "l2:art_maps_earth"
+  },
+  {
+    "id": "m_geo_2_098",
+    "en": "Which brackish inland sea separates Sweden from Finland, Estonia, and Poland?",
+    "es": "¿Qué mar interior de agua salobre separa a Suecia de Finlandia, Estonia y Polonia?",
+    "sub_en": "Baltic Sea|North Sea|Norwegian Sea|Black Sea",
+    "sub_es": "Mar Báltico|Mar del Norte|Mar de Noruega|Mar Negro",
+    "extra_en": "Baltic || Source: Encyclopædia Britannica — Baltic Sea",
+    "extra_es": "Báltico || Fuente: Encyclopædia Britannica — Mar Báltico",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_2_099",
+    "en": "Which Spanish city sits on the Guadalquivir River and houses the iconic Giralda tower?",
+    "es": "¿Qué ciudad española a orillas del río Guadalquivir alberga la famosa torre de la Giralda?",
+    "sub_en": "Seville|Córdoba|Málaga|Toledo",
+    "sub_es": "Sevilla|Córdoba|Málaga|Toledo",
+    "extra_en": "Sevilla || Source: UNESCO World Heritage Centre — Cathedral, Alcázar and Archivo de Indias in Seville",
+    "extra_es": "Sevilla || Fuente: UNESCO — Catedral, Alcázar y Archivo de Indias en Sevilla",
+    "tag": "l2:art_capitals"
+  },
+  {
+    "id": "m_geo_2_100",
+    "en": "Which volcanic island in Mexico emerged suddenly in a Michoacán cornfield in 1943?",
+    "es": "¿Qué volcán mexicano nació de forma repentina en un campo de maíz en Michoacán en 1943?",
+    "sub_en": "Parícutin|Jorullo|Popocatépetl|Nevado de Colima",
+    "sub_es": "Parícutin|Jorullo|Popocatépetl|Nevado de Colima",
+    "extra_en": "Paricutin volcano || Source: Smithsonian Global Volcanism Program — Parícutin",
+    "extra_es": "Volcán Parícutin || Fuente: Smithsonian Global Volcanism Program — Parícutin",
+    "tag": "l2:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_001",
+    "en": "Which two countries are the only doubly landlocked sovereign states in the world?",
+    "es": "¿Cuáles son los dos únicos países doblemente sin salida al mar del mundo?",
+    "sub_en": "Liechtenstein and Uzbekistan|Andorra and Mongolia|Luxembourg and Kazakhstan|Bolivia and Paraguay",
+    "sub_es": "Liechtenstein y Uzbekistán|Andorra y Mongolia|Luxemburgo y Kazajistán|Bolivia y Paraguay",
+    "extra_en": "Uzbekistan and Liechtenstein || Source: Encyclopædia Britannica — Doubly Landlocked Countries",
+    "extra_es": "Uzbekistán y Liechtenstein || Fuente: Encyclopædia Britannica — Países doblemente sin salida al mar",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_002",
+    "en": "Which is the deepest lake in Africa and the second-deepest in the world?",
+    "es": "¿Cuál es el lago más profundo de África y el segundo más profundo del mundo?",
+    "sub_en": "Lake Tanganyika|Lake Malawi|Lake Victoria|Lake Turkana",
+    "sub_es": "Lago Tanganica|Lago Malaui|Lago Victoria|Lago Turkana",
+    "extra_en": "Tanganyika (~1,470 m) || Source: Encyclopædia Britannica — Lake Tanganyika",
+    "extra_es": "Tanganica (~1,470 m) || Fuente: Encyclopædia Britannica — Lago Tanganica",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_003",
+    "en": "Which city is the world's highest administrative capital / seat of government?",
+    "es": "¿Qué ciudad es la capital administrativa o sede de gobierno más alta del mundo?",
+    "sub_en": "La Paz|Quito|Bogotá|Thimphu",
+    "sub_es": "La Paz|Quito|Bogotá|Timbu",
+    "extra_en": "Nuestra Señora de La Paz || Source: Encyclopædia Britannica — La Paz",
+    "extra_es": "La Paz, Bolivia (~3,640 m) || Fuente: Encyclopædia Britannica — La Paz",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_004",
+    "en": "Including its overseas territories, which country spans the most time zones in the world (12, or 13 with Antarctica)?",
+    "es": "Incluyendo sus territorios de ultramar, ¿qué país abarca más husos horarios del mundo (12)?",
+    "sub_en": "France|Russia|United States|United Kingdom",
+    "sub_es": "Francia|Rusia|Estados Unidos|Reino Unido",
+    "extra_en": "French Republic || Source: Guinness World Records / UN — Time Zones by Country",
+    "extra_es": "República Francesa || Fuente: Guinness World Records — País con más husos horarios",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_005",
+    "en": "Which is the highest peak in Antarctica?",
+    "es": "¿Cuál es el pico más alto de la Antártida?",
+    "sub_en": "Vinson Massif|Mount Erebus|Mount Kirkpatrick|Mount Sidley",
+    "sub_es": "Macizo Vinson|Monte Erebus|Monte Kirkpatrick|Monte Sidley",
+    "extra_en": "Mount Vinson || Source: USGS — Vinson Massif",
+    "extra_es": "Monte Vinson || Fuente: USGS — Macizo Vinson",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_006",
+    "en": "Which city is the world's highest constitutional capital (ignoring La Paz's administrative status)?",
+    "es": "¿Qué ciudad es la capital constitucional más alta del mundo?",
+    "sub_en": "Quito|Sucre|Bogotá|Addis Ababa",
+    "sub_es": "Quito|Sucre|Bogotá|Adís Abeba",
+    "extra_en": "San Francisco de Quito || Source: Encyclopædia Britannica — Quito",
+    "extra_es": "Quito, Ecuador (~2,850 m) || Fuente: Encyclopædia Britannica — Quito",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_007",
+    "en": "Which two countries tie for the most international land borders, with 14 neighbors each?",
+    "es": "¿Qué dos países empatan con la mayor cantidad de fronteras terrestres internacionales (14 vecinos)?",
+    "sub_en": "China and Russia|Brazil and Germany|India and Russia|China and Kazakhstan",
+    "sub_es": "China y Rusia|Brasil y Alemania|India y Rusia|China y Kazajistán",
+    "extra_en": "Russia and China || Source: CIA World Factbook — Land Boundaries",
+    "extra_es": "Rusia y China || Fuente: CIA World Factbook — Fronteras terrestres",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_008",
+    "en": "Which peak in Indonesian Papua is the highest mountain in Oceania on the Seven Summits list?",
+    "es": "¿Qué cumbre en la isla de Nueva Guinea es el pico más alto de Oceanía?",
+    "sub_en": "Puncak Jaya|Mount Kosciuszko|Aoraki / Mount Cook|Mount Wilhelm",
+    "sub_es": "Puncak Jaya|Monte Kosciuszko|Monte Cook|Monte Wilhelm",
+    "extra_en": "Carstensz Pyramid || Source: Encyclopædia Britannica — Puncak Jaya",
+    "extra_es": "Pirámide de Carstensz || Fuente: Encyclopædia Britannica — Puncak Jaya",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_009",
+    "en": "Which city sits 28 meters below sea level on the Caspian Sea, making it the lowest national capital?",
+    "es": "¿Qué capital nacional junto al mar Caspio está a 28 metros bajo el nivel del mar, la más baja del mundo?",
+    "sub_en": "Baku|Amsterdam|Ashgabat|Manama",
+    "sub_es": "Bakú|Ámsterdam|Asjabad|Manama",
+    "extra_en": "Baku, Azerbaijan || Source: Encyclopædia Britannica — Baku",
+    "extra_es": "Bakú, Azerbaiyán || Fuente: Encyclopædia Britannica — Bakú",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_010",
+    "en": "Which three sovereign states are complete enclaves surrounded by a single country?",
+    "es": "¿Qué tres países soberanos son enclaves totales rodeados por un solo país?",
+    "sub_en": "Lesotho, San Marino, Vatican|Lesotho, Eswatini, Monaco|Andorra, Monaco, Vatican|Bhutan, San Marino, Lesotho",
+    "sub_es": "Lesoto, San Marino y Vaticano|Lesoto, Esuatini y Mónaco|Andorra, Mónaco y Vaticano|Bután, San Marino y Lesoto",
+    "extra_en": "Lesotho, San Marino, Vatican City || Source: UN Geospatial — Enclaved Sovereign States",
+    "extra_es": "Lesoto, San Marino y Ciudad del Vaticano || Fuente: UN Geospatial — Estados soberanos enclavados",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_011",
+    "en": "Which sea in the North Atlantic has NO land boundaries and is defined entirely by ocean currents?",
+    "es": "¿Qué mar del Atlántico Norte no tiene costas terrestres y queda delimitado solo por corrientes marinas?",
+    "sub_en": "Sargasso Sea|Labrador Sea|Celtic Sea|Alboran Sea",
+    "sub_es": "Mar de los Sargazos|Mar del Labrador|Mar Celta|Mar de Alborán",
+    "extra_en": "Sargasso || Source: NOAA — What is the Sargasso Sea?",
+    "extra_es": "Sargazos || Fuente: NOAA — ¿Qué es el mar de los Sargazos?",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_012",
+    "en": "What is the constitutional and judicial capital of Bolivia?",
+    "es": "¿Cuál es la capital constitucional y judicial oficial de Bolivia?",
+    "sub_en": "Sucre|La Paz|Santa Cruz|Cochabamba",
+    "sub_es": "Sucre|La Paz|Santa Cruz|Cochabamba",
+    "extra_en": "Sucre, Bolivia || Source: CIA World Factbook — Bolivia",
+    "extra_es": "Sucre || Fuente: CIA World Factbook — Bolivia",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_013",
+    "en": "Which tiny river island between Spain and France swaps sovereignty every six months?",
+    "es": "¿Qué pequeña isla fluvial entre España y Francia alterna su soberanía cada seis meses?",
+    "sub_en": "Pheasant Island|Isla de León|Île d'Oléron|Sardinia",
+    "sub_es": "Isla de los Faisanes|Isla de León|Isla de Oléron|Isla de Tabarca",
+    "extra_en": "Île des Faisans, Konpantzia || Source: Encyclopædia Britannica — Treaty of the Pyrenees",
+    "extra_es": "Île des Faisans, Konpantzia || Fuente: Encyclopædia Britannica — Tratado de los Pirineos",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_014",
+    "en": "What is the deepest point in the Indian Ocean?",
+    "es": "¿Qué fosa alberga el punto más profundo del océano Índico?",
+    "sub_en": "Java Trench (Sunda Trench)|Diamantina Deep|Tonga Trench|Kermadec Trench",
+    "sub_es": "Fosa de Java (Sonda)|Fosa de Diamantina|Fosa de Tonga|Fosa de Kermadec",
+    "extra_en": "Sunda Trench || Source: NOAA — Ocean Trenches",
+    "extra_es": "Fosa de la Sonda || Fuente: NOAA — Fosas oceánicas",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_015",
+    "en": "Which city is the judicial capital of South Africa?",
+    "es": "¿Qué ciudad alberga la capital judicial de Sudáfrica?",
+    "sub_en": "Bloemfontein|Pretoria|Cape Town|Durban",
+    "sub_es": "Bloemfontein|Pretoria|Ciudad del Cabo|Durban",
+    "extra_en": "Mangaung || Source: CIA World Factbook — South Africa",
+    "extra_es": "Bloemfontein || Fuente: CIA World Factbook — Sudáfrica",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_016",
+    "en": "What is the narrow northeastern panhandle of Namibia that reaches the Zambezi River called?",
+    "es": "¿Cómo se llama el estrecho corredor al noreste de Namibia que llega hasta el río Zambeze?",
+    "sub_en": "Caprivi Strip|Wakhan Corridor|Siliguri Corridor|Suwalki Gap",
+    "sub_es": "Franja de Caprivi|Corredor de Wakhan|Corredor de Siliguri|Brecha de Suwalki",
+    "extra_en": "Zambezi Region || Source: Encyclopædia Britannica — Caprivi Strip",
+    "extra_es": "Región de Zambeze || Fuente: Encyclopædia Britannica — Franja de Caprivi",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_017",
+    "en": "Which massive subglacial lake lies buried nearly 4 km beneath East Antarctica's ice sheet?",
+    "es": "¿Qué inmenso lago subglacial permanece sellado bajo casi 4 km de hielo en la Antártida Oriental?",
+    "sub_en": "Lake Vostok|Lake Ellsworth|Lake Whillans|Lake Mercer",
+    "sub_es": "Lago Vostok|Lago Ellsworth|Lago Whillans|Lago Mercer",
+    "extra_en": "Vostok || Source: NASA Earth Observatory — Lake Vostok",
+    "extra_es": "Vostok || Fuente: NASA Earth Observatory — Lago Vostok",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_018",
+    "en": "What is the capital of Kazakhstan (name restored in 2022)?",
+    "es": "¿Cuál es el nombre actual de la capital de Kazajistán (restaurado en 2022)?",
+    "sub_en": "Astana|Nur-Sultan|Almaty|Shymkent",
+    "sub_es": "Astaná|Nursultán|Almaty|Shymkent",
+    "extra_en": "Astana (formerly Nur-Sultan) || Source: CIA World Factbook — Kazakhstan",
+    "extra_es": "Astaná || Fuente: CIA World Factbook — Kazajistán",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_019",
+    "en": "Which narrow Afghan corridor separates Tajikistan from Pakistan and connects Afghanistan to China?",
+    "es": "¿Qué estrecho corredor afgano separa a Tayikistán de Pakistán y une a Afganistán con China?",
+    "sub_en": "Wakhan Corridor|Khyber Pass|Caprivi Strip|Durand Line",
+    "sub_es": "Corredor de Wakhan|Paso Jáiber|Franja de Caprivi|Línea Durand",
+    "extra_en": "Wakhan || Source: National Geographic — Wakhan Corridor",
+    "extra_es": "Wakhan || Fuente: National Geographic — Corredor de Wakhan",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_020",
+    "en": "Which major Siberian river rises near Lake Baikal and empties into the Laptev Sea?",
+    "es": "¿Qué gran río siberiano nace cerca del lago Baikal y desemboca en el mar de Láptev?",
+    "sub_en": "Lena River|Ob River|Yenisei River|Amur River",
+    "sub_es": "Río Lena|Río Obi|Río Yeniséi|Río Amur",
+    "extra_en": "Lena || Source: Encyclopædia Britannica — Lena River",
+    "extra_es": "Lena || Fuente: Encyclopædia Britannica — Río Lena",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_021",
+    "en": "What is the designated future political capital of Indonesia on Borneo, though Jakarta remains legal capital until decree?",
+    "es": "¿Cómo se llama la futura capital política de Indonesia en Borneo que busca relevar a Yakarta?",
+    "sub_en": "Nusantara|Bandung|Surabaya|Makassar",
+    "sub_es": "Nusantara|Bandung|Surabaya|Macasar",
+    "extra_en": "Ibu Kota Nusantara (IKN) || Source: Encyclopædia Britannica — Nusantara",
+    "extra_es": "IKN Nusantara || Fuente: Encyclopædia Britannica — Nusantara",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_022",
+    "en": "What is the name of the remote South Pacific point farthest from any landmass?",
+    "es": "¿Cómo se llama el punto del Pacífico Sur más alejado de cualquier masa terrestre?",
+    "sub_en": "Point Nemo|Cape Horn|Null Island|Tristan da Cunha",
+    "sub_es": "Punto Nemo|Cabo de Hornos|Isla Nula|Tristán de Acuña",
+    "extra_en": "Oceanic pole of inaccessibility || Source: NOAA — Where is Point Nemo?",
+    "extra_es": "Polo oceánico de inaccesibilidad || Fuente: NOAA — ¿Dónde está el Punto Nemo?",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_023",
+    "en": "Which river flows into the Persian Gulf after forming the Shatt al-Arab confluence?",
+    "es": "¿Qué par de ríos históricos se unen para formar el Shatt al-Arab antes de llegar al golfo Pérsico?",
+    "sub_en": "Tigris and Euphrates|Indus and Ganges|Amu Darya and Syr Darya|Jordan and Litani",
+    "sub_es": "Tigris y Éufrates|Indo y Ganges|Amu Daria y Sir Daria|Jordán y Orontes",
+    "extra_en": "Euphrates and Tigris || Source: Encyclopædia Britannica — Shatt al-Arab",
+    "extra_es": "Éufrates y Tigris || Fuente: Encyclopædia Britannica — Shatt al-Arab",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_024",
+    "en": "What is the capital of Myanmar (moved inland from Yangon in 2005–2006)?",
+    "es": "¿Cuál es la capital planificada de Birmania (Myanmar) desde 2005?",
+    "sub_en": "Naypyidaw|Yangon|Mandalay|Bago",
+    "sub_es": "Naipyidó|Rangún|Mandalay|Bago",
+    "extra_en": "Nay Pyi Taw || Source: CIA World Factbook — Burma (Myanmar)",
+    "extra_es": "Naypyidaw || Fuente: CIA World Factbook — Birmania",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_025",
+    "en": "Which country borders BOTH the Baltic Sea and the Russian exclave of Kaliningrad alongside Poland?",
+    "es": "¿Qué país báltico comparte frontera con el exclave ruso de Kaliningrado junto con Polonia?",
+    "sub_en": "Lithuania|Latvia|Estonia|Belarus",
+    "sub_es": "Lituania|Letonia|Estonia|Bielorrusia",
+    "extra_en": "Republic of Lithuania || Source: CIA World Factbook — Kaliningrad / Lithuania",
+    "extra_es": "República de Lituania || Fuente: CIA World Factbook — Lituania",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_026",
+    "en": "Which river in Botswana never reaches the sea, spreading instead into a vast inland delta?",
+    "es": "¿Qué río africano no llega al océano y forma un inmenso delta interior en Botsuana?",
+    "sub_en": "Okavango|Zambezi|Limpopo|Orange",
+    "sub_es": "Okavango|Zambeze|Limpopo|Orange",
+    "extra_en": "Okavango Delta || Source: UNESCO World Heritage Centre — Okavango Delta",
+    "extra_es": "Delta del Okavango || Fuente: UNESCO — Delta del Okavango",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_027",
+    "en": "Which planned city replaced Lagos as Nigeria's official capital in 1991?",
+    "es": "¿Qué ciudad planificada reemplazó a Lagos como capital oficial de Nigeria en 1991?",
+    "sub_en": "Abuja|Kano|Ibadan|Port Harcourt",
+    "sub_es": "Abuya|Kano|Ibadán|Port Harcourt",
+    "extra_en": "Abuja, FCT || Source: CIA World Factbook — Nigeria",
+    "extra_es": "Abuja || Fuente: CIA World Factbook — Nigeria",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_028",
+    "en": "Which ocean contains the intersection of 0° latitude and 0° longitude?",
+    "es": "¿En qué océano se encuentra el punto 0° de latitud y 0° de longitud?",
+    "sub_en": "Atlantic Ocean (Gulf of Guinea)|Indian Ocean|Pacific Ocean|Mediterranean Sea",
+    "sub_es": "Océano Atlántico (golfo de Guinea)|Océano Índico|Océano Pacífico|Mar Mediterráneo",
+    "extra_en": "Null Island, Gulf of Guinea || Source: NOAA — Null Island Coordinates",
+    "extra_es": "Isla Nula, golfo de Guinea || Fuente: NOAA — Coordenadas de la Isla Nula",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_029",
+    "en": "Which volcano on Ross Island is the southernmost active volcano on Earth?",
+    "es": "¿Cuál es el volcán activo más austral (al sur) del planeta, en la Antártida?",
+    "sub_en": "Mount Erebus|Deception Island|Mount Melbourne|Mount Sidley",
+    "sub_es": "Monte Erebus|Isla Decepción|Monte Melbourne|Monte Sidley",
+    "extra_en": "Erebus || Source: Smithsonian Global Volcanism Program — Erebus",
+    "extra_es": "Erebus || Fuente: Smithsonian Global Volcanism Program — Monte Erebus",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_030",
+    "en": "Which planned city became Ivory Coast's official political capital in 1983, replacing Abidjan?",
+    "es": "¿Qué ciudad reemplazó a Abiyán como capital política oficial de Costa de Marfil en 1983?",
+    "sub_en": "Yamoussoukro|Bouaké|San-Pédro|Daloa",
+    "sub_es": "Yamusukro|Bouaké|San-Pédro|Daloa",
+    "extra_en": "Yamoussoukro || Source: CIA World Factbook — Côte d'Ivoire",
+    "extra_es": "Yamoussoukro || Fuente: CIA World Factbook — Costa de Marfil",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_031",
+    "en": "Which straight-line desert border area between Egypt and Sudan is claimed by NEITHER country?",
+    "es": "¿Qué zona desértica entre Egipto y Sudán no es reclamada por ninguno de los dos países?",
+    "sub_en": "Bir Tawil|Hala'ib Triangle|Sinaí|Wadi Halfa",
+    "sub_es": "Bir Tawil|Triángulo de Hala'ib|Sinaí|Wadi Halfa",
+    "extra_en": "Bi'r Tawīl || Source: National Geographic — Terra Nullius: Bir Tawil",
+    "extra_es": "Bir Tawil || Fuente: National Geographic — Bir Tawil",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_032",
+    "en": "What is the world's largest salt flat, located in southwestern Bolivia?",
+    "es": "¿Cuál es el salar más grande del mundo, ubicado en el suroeste de Bolivia?",
+    "sub_en": "Salar de Uyuni|Salar de Atacama|Bonneville Salt Flats|Makgadikgadi Pan",
+    "sub_es": "Salar de Uyuni|Salar de Atacama|Salar de Bonneville|Salar de Makgadikgadi",
+    "extra_en": "Salar de Tunupa || Source: NASA Earth Observatory — Salar de Uyuni",
+    "extra_es": "Salar de Tunupa || Fuente: NASA Earth Observatory — Salar de Uyuni",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_033",
+    "en": "What is the capital of Bhutan?",
+    "es": "¿Cuál es la capital de Bután?",
+    "sub_en": "Thimphu|Paro|Punakha|Phuentsholing",
+    "sub_es": "Timbu|Paro|Punakha|Phuentsholing",
+    "extra_en": "Thimphu, Bhutan || Source: CIA World Factbook — Bhutan",
+    "extra_es": "Timbu || Fuente: CIA World Factbook — Bután",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_034",
+    "en": "Which southern waterway separates Tierra del Fuego from Navarino, Picton, and Nueva islands?",
+    "es": "¿Qué canal austral separa la isla Grande de Tierra del Fuego de las islas Navarino, Picton y Nueva?",
+    "sub_en": "Beagle Channel|Strait of Magellan|Drake Passage|Le Maire Strait",
+    "sub_es": "Canal de Beagle|Estrecho de Magallanes|Pasaje de Drake|Estrecho de Le Maire",
+    "extra_en": "Beagle || Source: Encyclopædia Britannica — Beagle Channel",
+    "extra_es": "Beagle || Fuente: Encyclopædia Britannica — Canal de Beagle",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_035",
+    "en": "Which major Central Asian river once fed the northern Aral Sea alongside the Amu Darya?",
+    "es": "¿Qué gran río de Asia Central alimentaba históricamente al mar de Aral junto con el Amu Daria?",
+    "sub_en": "Syr Darya|Irtysh|Ural|Tarim",
+    "sub_es": "Sir Daria|Irtish|Ural|Tarim",
+    "extra_en": "Jaxartes (ancient name) || Source: Encyclopædia Britannica — Syr Darya",
+    "extra_es": "Yaxartes (nombre antiguo) || Fuente: Encyclopædia Britannica — Sir Daria",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_036",
+    "en": "What is the capital of Slovenia?",
+    "es": "¿Cuál es la capital de Eslovenia?",
+    "sub_en": "Ljubljana|Zagreb|Maribor|Bratislava",
+    "sub_es": "Liubliana|Zagreb|Maribor|Bratislava",
+    "extra_en": "Ljubljana || Source: CIA World Factbook — Slovenia",
+    "extra_es": "Ljubljana || Fuente: CIA World Factbook — Eslovenia",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_037",
+    "en": "Which two Russian and U.S. islands sit just 3.8 km apart in the Bering Strait?",
+    "es": "¿Cómo se llaman las dos islas rusa y estadounidense separadas por apenas 3.8 km en el estrecho de Bering?",
+    "sub_en": "Diomede Islands|Aleutian Islands|Kuril Islands|Pribilof Islands",
+    "sub_es": "Islas Diómedes|Islas Aleutianas|Islas Kuriles|Islas Pribilof",
+    "extra_en": "Big and Little Diomede || Source: NOAA / Alaska Center — Diomede Islands",
+    "extra_es": "Diómedes Mayor y Menor || Fuente: NOAA — Islas Diómedes",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_038",
+    "en": "Which mountain in northern Chile is the highest active volcano above sea level on Earth?",
+    "es": "¿Qué volcán en la frontera de Chile y Argentina es el volcán activo más alto sobre el nivel del mar?",
+    "sub_en": "Ojos del Salado|Llullaillaco|Cotopaxi|Popocatépetl",
+    "sub_es": "Ojos del Salado|Llullaillaco|Cotopaxi|Popocatépetl",
+    "extra_en": "Nevado Ojos del Salado || Source: Smithsonian Global Volcanism Program — Ojos del Salado",
+    "extra_es": "Nevado Ojos del Salado || Fuente: Smithsonian Global Volcanism Program — Ojos del Salado",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_039",
+    "en": "What is the capital of Mongolia?",
+    "es": "¿Cuál es la capital de Mongolia?",
+    "sub_en": "Ulaanbaatar|Astana|Erdenet|Darkhan",
+    "sub_es": "Ulán Bator|Astaná|Erdenet|Darkhan",
+    "extra_en": "Ulan Bator || Source: CIA World Factbook — Mongolia",
+    "extra_es": "Ulaanbaatar || Fuente: CIA World Factbook — Mongolia",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_040",
+    "en": "What is the world's only country with land in all four hemispheres (North, South, East, West)?",
+    "es": "¿Qué país insular del Pacífico posee territorio en los cuatro hemisferios del planeta?",
+    "sub_en": "Kiribati|Indonesia|France|Ecuador",
+    "sub_es": "Kiribati|Indonesia|Francia|Ecuador",
+    "extra_en": "Republic of Kiribati || Source: CIA World Factbook — Kiribati",
+    "extra_es": "República de Kiribati || Fuente: CIA World Factbook — Kiribati",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_041",
+    "en": "Which is the highest peak of the Atlas Mountains in North Africa?",
+    "es": "¿Cuál es la cumbre más alta de la cordillera del Atlas, en Marruecos?",
+    "sub_en": "Mount Toubkal|Mount Kenya|Ras Dashen|Emi Koussi",
+    "sub_es": "Monte Toubkal|Monte Kenia|Ras Dashen|Emi Koussi",
+    "extra_en": "Jbel Toubkal || Source: Encyclopædia Britannica — Mount Toubkal",
+    "extra_es": "Jbel Toubkal || Fuente: Encyclopædia Britannica — Monte Toubkal",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_042",
+    "en": "What is the capital of Suriname?",
+    "es": "¿Cuál es la capital de Surinam?",
+    "sub_en": "Paramaribo|Georgetown|Cayenne|Bridgetown",
+    "sub_es": "Paramaribo|Georgetown|Cayena|Bridgetown",
+    "extra_en": "Paramaribo || Source: UNESCO World Heritage Centre — Historic Inner City of Paramaribo",
+    "extra_es": "Paramaribo || Fuente: UNESCO — Centro histórico de Paramaribo",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_043",
+    "en": "Which country owns the tiny island of Bouvet, the world's most remote uninhabited island?",
+    "es": "¿A qué país pertenece la isla Bouvet, la isla deshabitada más remota del mundo?",
+    "sub_en": "Norway|United Kingdom|France|Australia",
+    "sub_es": "Noruega|Reino Unido|Francia|Australia",
+    "extra_en": "Bouvetøya (Norway) || Source: CIA World Factbook — Bouvet Island",
+    "extra_es": "Bouvetøya || Fuente: CIA World Factbook — Isla Bouvet",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_044",
+    "en": "Which deep ocean rift separates the North American and Eurasian plates across the Atlantic?",
+    "es": "¿Qué inmensa cordillera submarina separa las placas norteamericana y euroasiática en el Atlántico?",
+    "sub_en": "Mid-Atlantic Ridge|East Pacific Rise|Mariana Trench|Java Ridge",
+    "sub_es": "Dorsal mesoatlántica|Dorsal del Pacífico Oriental|Fosa de las Marianas|Dorsal de Ninety East",
+    "extra_en": "Mid-Atlantic || Source: USGS — Mid-Atlantic Ridge",
+    "extra_es": "Dorsal del Atlántico Medio || Fuente: USGS — Dorsal mesoatlántica",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_045",
+    "en": "Which pair of national capitals sit directly across the Congo River from each other?",
+    "es": "¿Qué dos capitales nacionales se miran frente a frente a ambos lados del río Congo?",
+    "sub_en": "Kinshasa and Brazzaville|Luanda and Libreville|Abuja and Yaoundé|Kampala and Kigali",
+    "sub_es": "Kinsasa y Brazzaville|Luanda y Libreville|Abuya y Yaundé|Kampala y Kigali",
+    "extra_en": "Brazzaville and Kinshasa || Source: Encyclopædia Britannica — Congo River",
+    "extra_es": "Brazzaville y Kinsasa || Fuente: Encyclopædia Britannica — Río Congo",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_046",
+    "en": "Which African nation's land borders include both the Mediterranean Sea and the Atlantic Ocean?",
+    "es": "¿Qué país africano tiene costas tanto en el mar Mediterráneo como en el océano Atlántico?",
+    "sub_en": "Morocco|Algeria|Tunisia|Mauritania",
+    "sub_es": "Marruecos|Argelia|Túnez|Mauritania",
+    "extra_en": "Kingdom of Morocco || Source: CIA World Factbook — Morocco",
+    "extra_es": "Reino de Marruecos || Fuente: CIA World Factbook — Marruecos",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_047",
+    "en": "Which phenomenon describes warm central/eastern Pacific surface waters altering global weather every few years?",
+    "es": "¿Cómo se llama el fenómeno climático caracterizado por el calentamiento anómalo del Pacífico ecuatorial?",
+    "sub_en": "El Niño|La Niña|Monsoon|Coriolis Effect",
+    "sub_es": "El Niño|La Niña|Monzón|Efecto Coriolis",
+    "extra_en": "ENSO warm phase || Source: NOAA — What are El Niño and La Niña?",
+    "extra_es": "Fase cálida de ENOS || Fuente: NOAA — ¿Qué son El Niño y La Niña?",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_048",
+    "en": "Which two European capitals sit closer to each other (~55 km) than any other pair except Rome and Vatican City?",
+    "es": "¿Qué dos capitales europeas sobre el Danubio están separadas por apenas unos 55 km?",
+    "sub_en": "Vienna and Bratislava|Budapest and Belgrade|Prague and Berlin|Warsaw and Vilnius",
+    "sub_es": "Viena y Bratislava|Budapest y Belgrado|Praga y Berlín|Varsovia y Vilna",
+    "extra_en": "Bratislava and Vienna || Source: Royal Geographical Society — Closest World Capitals",
+    "extra_es": "Bratislava y Viena || Fuente: Royal Geographical Society — Capitales más cercanas",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_049",
+    "en": "Which tiny French archipelago south of Newfoundland is the last remnant of New France?",
+    "es": "¿Qué pequeño archipiélago francés al sur de Terranova es territorio de ultramar en Norteamérica?",
+    "sub_en": "Saint Pierre and Miquelon|Martinique|Guadeloupe|Saint Martin",
+    "sub_es": "San Pedro y Miquelón|Martinica|Guadalupe|San Martín",
+    "extra_en": "St. Pierre & Miquelon || Source: CIA World Factbook — Saint Pierre and Miquelon",
+    "extra_es": "Saint-Pierre-et-Miquelon || Fuente: CIA World Factbook — San Pedro y Miquelón",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_050",
+    "en": "Which underwater mountain chain stretches across the Arctic Ocean between Greenland and Siberia?",
+    "es": "¿Qué dorsal submarina cruza el océano Ártico entre Groenlandia y Siberia?",
+    "sub_en": "Lomonosov Ridge|Gakkel Ridge|Reykjanes Ridge|Walvis Ridge",
+    "sub_es": "Dorsal de Lomonósov|Dorsal de Gakkel|Dorsal de Reykjanes|Dorsal de Walvis",
+    "extra_en": "Lomonosov || Source: Encyclopædia Britannica — Lomonosov Ridge",
+    "extra_es": "Lomonósov || Fuente: Encyclopædia Britannica — Dorsal de Lomonósov",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_051",
+    "en": "Which port city in Oman's Dhofar region was a major hub of the ancient frankincense trade?",
+    "es": "¿Qué ciudad portuaria de la región de Dhofar en Omán fue centro de la antigua Ruta del Incienso?",
+    "sub_en": "Salalah|Muscat|Sohar|Doha",
+    "sub_es": "Salalah|Mascate|Sohar|Doha",
+    "extra_en": "Land of Frankincense (Dhofar) || Source: UNESCO World Heritage Centre — Land of Frankincense",
+    "extra_es": "Tierra del Incienso (Dhofar) || Fuente: UNESCO — Tierra del Incienso",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_052",
+    "en": "Which two North African coastal cities are Spanish autonomous cities?",
+    "es": "¿Qué dos ciudades autónomas españolas se encuentran en la costa norte de África?",
+    "sub_en": "Ceuta and Melilla|Oran and Tangier|Ceuta and Gibraltar|Las Palmas and Melilla",
+    "sub_es": "Ceuta y Melilla|Orán y Tánger|Ceuta y Gibraltar|Las Palmas y Melilla",
+    "extra_en": "Melilla and Ceuta || Source: Instituto Geográfico Nacional — España",
+    "extra_es": "Melilla y Ceuta || Fuente: Instituto Geográfico Nacional — España",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_053",
+    "en": "Which great river cuts through Tibet's Yarlung Tsangpo Grand Canyon before entering India?",
+    "es": "¿Qué gran río cruza el cañón de Yarlung Tsangpo en el Tíbet antes de entrar a la India?",
+    "sub_en": "Brahmaputra|Indus|Yangtze|Salween",
+    "sub_es": "Brahmaputra|Indo|Yangtsé|Salween",
+    "extra_en": "Brahmaputra River, Jamuna || Source: Encyclopædia Britannica — Brahmaputra River",
+    "extra_es": "Río Brahmaputra || Fuente: Encyclopædia Britannica — Río Brahmaputra",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_054",
+    "en": "Which Malian city near the Niger River became famous as a medieval center of Islamic scholarship?",
+    "es": "¿Qué histórica ciudad de Malí cerca del río Níger destacó como centro medieval de saber islámico?",
+    "sub_en": "Timbuktu|Bamako|Dakar|Ouagadougou",
+    "sub_es": "Tombuctú|Bamako|Dakar|Uagadugú",
+    "extra_en": "Tombouctou || Source: UNESCO World Heritage Centre — Timbuktu",
+    "extra_es": "Timbuktu || Fuente: UNESCO — Tombuctú",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_055",
+    "en": "Which major desert in northwestern China is the second-largest shifting-sand desert in the world?",
+    "es": "¿Qué inmenso desierto de dunas móviles ocupa la cuenca del Tarim en el noroeste de China?",
+    "sub_en": "Taklamakan|Gobi|Karakum|Kyzylkum",
+    "sub_es": "Taklamakán|Gobi|Karakum|Kyzylkum",
+    "extra_en": "Taklimakan Desert || Source: Encyclopædia Britannica — Takla Makan",
+    "extra_es": "Desierto de Taklamakán || Fuente: Encyclopædia Britannica — Desierto de Taklamakán",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_056",
+    "en": "Which vast highland lake in Ethiopia is the primary source of the Blue Nile?",
+    "es": "¿Qué lago del altiplano de Etiopía es la fuente principal del Nilo Azul?",
+    "sub_en": "Lake Tana|Lake Victoria|Lake Albert|Lake Turkana",
+    "sub_es": "Lago Tana|Lago Victoria|Lago Alberto|Lago Turkana",
+    "extra_en": "Tana || Source: Encyclopædia Britannica — Lake Tana",
+    "extra_es": "Tana || Fuente: Encyclopædia Britannica — Lago Tana",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_057",
+    "en": "Which country's flag shows the silhouette of the Angkor Wat temple complex?",
+    "es": "¿La bandera de qué país muestra la silueta del famoso complejo de templos de Angkor Wat?",
+    "sub_en": "Cambodia|Thailand|Myanmar|Laos",
+    "sub_es": "Camboya|Tailandia|Birmania|Laos",
+    "extra_en": "Kingdom of Cambodia || Source: Encyclopædia Britannica — Flag of Cambodia",
+    "extra_es": "Camboya || Fuente: Encyclopædia Britannica — Bandera de Camboya",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_058",
+    "en": "What is the world's largest continuous sand desert, spanning southern Arabia?",
+    "es": "¿Cómo se llama el desierto continuo de arena más grande del mundo, en la península arábiga?",
+    "sub_en": "Rub' al Khali|Dasht-e Lut|Sahara Erg|Simpson Desert",
+    "sub_es": "Rub al-Jali|Dasht-e Lut|Gran Erg|Desierto de Simpson",
+    "extra_en": "Empty Quarter || Source: Encyclopædia Britannica — Rub' al Khali",
+    "extra_es": "El Cuarto Vacío || Fuente: Encyclopædia Britannica — Rub al-Jali",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_059",
+    "en": "Which northern sector of the Indian Ocean borders Oman, Yemen, Pakistan, and western India?",
+    "es": "¿Qué sector norte del océano Índico baña las costas de Omán, Yemen, Pakistán y el oeste de India?",
+    "sub_en": "Arabian Sea|Red Sea|Black Sea|Bay of Bengal",
+    "sub_es": "Mar Arábigo|Mar Rojo|Mar Negro|Bahía de Bengala",
+    "extra_en": "Arabian Sea || Source: International Hydrographic Organization — Arabian Sea",
+    "extra_es": "Mar de Omán / Arábigo || Fuente: OHI — Mar Arábigo",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_060",
+    "en": "Which city's historic core in Yemen is famed for towering mud-brick skyscrapers nicknamed 'Manhattan of the Desert'?",
+    "es": "¿Qué ciudad amurallada de Yemen es famosa por sus rascacielos de adobe?",
+    "sub_en": "Shibam|Sana'a|Aden|Zabid",
+    "sub_es": "Shibam|Saná|Adén|Zabid",
+    "extra_en": "Old Walled City of Shibam || Source: UNESCO World Heritage Centre — Shibam",
+    "extra_es": "Ciudad antigua de Shibam || Fuente: UNESCO — Ciudad antigua amurallada de Shibam",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_061",
+    "en": "Which strait separates the North and South Islands of New Zealand?",
+    "es": "¿Qué estrecho separa la Isla Norte de la Isla Sur de Nueva Zelanda?",
+    "sub_en": "Cook Strait|Bass Strait|Torres Strait|Foveaux Strait",
+    "sub_es": "Estrecho de Cook|Estrecho de Bass|Estrecho de Torres|Estrecho de Foveaux",
+    "extra_en": "Te Moana-o-Raukawa || Source: Encyclopædia Britannica — Cook Strait",
+    "extra_es": "Cook || Fuente: Encyclopædia Britannica — Estrecho de Cook",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_062",
+    "en": "Which river forms the border between Namibia and South Africa on its way to the Atlantic?",
+    "es": "¿Qué importante río forma parte de la frontera entre Namibia y Sudáfrica?",
+    "sub_en": "Orange River|Limpopo River|Zambezi River|Okavango River",
+    "sub_es": "Río Orange|Río Limpopo|Río Zambeze|Río Okavango",
+    "extra_en": "Gariep River || Source: Encyclopædia Britannica — Orange River",
+    "extra_es": "Río Gariep || Fuente: Encyclopædia Britannica — Río Orange",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_063",
+    "en": "Which ancient city in Sri Lanka sits atop a towering 200-meter volcanic granite rock fortress?",
+    "es": "¿Qué antigua ciudadela en Sri Lanka se levanta sobre un imponente peñasco de casi 200 metros?",
+    "sub_en": "Sigiriya|Kandy|Galle|Anuradhapura",
+    "sub_es": "Sigiriya|Kandy|Galle|Anuradhapura",
+    "extra_en": "Lion Rock || Source: UNESCO World Heritage Centre — Ancient City of Sigiriya",
+    "extra_es": "Roca del León || Fuente: UNESCO — Ciudad antigua de Sigiriya",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_064",
+    "en": "Which strait separates mainland Australia from New Guinea?",
+    "es": "¿Qué estrecho separa el continente australiano de la isla de Nueva Guinea?",
+    "sub_en": "Torres Strait|Bass Strait|Cook Strait|Malacca Strait",
+    "sub_es": "Estrecho de Torres|Estrecho de Bass|Estrecho de Cook|Estrecho de Malaca",
+    "extra_en": "Torres || Source: Geoscience Australia — Torres Strait",
+    "extra_es": "Torres || Fuente: Geoscience Australia — Estrecho de Torres",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_065",
+    "en": "Which is the longest river in Australia?",
+    "es": "¿Cuál es el río más largo de Australia?",
+    "sub_en": "Murray River|Darling River|Murrumbidgee|Fitzroy",
+    "sub_es": "Río Murray|Río Darling|Río Murrumbidgee|Río Fitzroy",
+    "extra_en": "Murray (single named river) || Source: Geoscience Australia — Longest Rivers",
+    "extra_es": "Murray || Fuente: Geoscience Australia — Ríos más largos",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_066",
+    "en": "Which historic stone-walled ruin city in southeastern Zimbabwe gave its name to the modern country?",
+    "es": "¿Qué antigua ciudad de piedra del siglo XI dio su nombre al actual país de Zimbabue?",
+    "sub_en": "Great Zimbabwe|Khami|Mapungubwe|Kilwa",
+    "sub_es": "Gran Zimbabue|Khami|Mapungubwe|Kilwa",
+    "extra_en": "Dzimba dza mabwe || Source: UNESCO World Heritage Centre — Great Zimbabwe",
+    "extra_es": "Gran Zimbabue || Fuente: UNESCO — Monumento Nacional de Gran Zimbabue",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_067",
+    "en": "Which busy strait runs between the Malay Peninsula and the Indonesian island of Sumatra?",
+    "es": "¿Qué concurrido estrecho comercial separa la península malaya de la isla de Sumatra?",
+    "sub_en": "Strait of Malacca|Sunda Strait|Makassar Strait|Hormuz Strait",
+    "sub_es": "Estrecho de Malaca|Estrecho de la Sonda|Estrecho de Macasar|Estrecho de Ormuz",
+    "extra_en": "Malacca || Source: International Hydrographic Organization — Strait of Malacca",
+    "extra_es": "Malaca || Fuente: OHI — Estrecho de Malaca",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_068",
+    "en": "Which is the highest point in mainland Australia?",
+    "es": "¿Cuál es el punto más alto de la Australia continental?",
+    "sub_en": "Mount Kosciuszko|Mount Townsend|Uluru|Mount Ossa",
+    "sub_es": "Monte Kosciuszko|Monte Townsend|Uluru|Monte Ossa",
+    "extra_en": "Kosciuszko (2,228 m) || Source: Geoscience Australia — Highest Mountains",
+    "extra_es": "Kosciuszko (2,228 m) || Fuente: Geoscience Australia — Montañas más altas",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_069",
+    "en": "What is the demonym for a person from Monaco?",
+    "es": "¿Cuál es el gentilicio de una persona nacida en Mónaco?",
+    "sub_en": "Monégasque|Monacan|Monacian|Monegen",
+    "sub_es": "Monegasco|Monaquense|Monacense|Monagués",
+    "extra_en": "Monegasque || Source: CIA World Factbook — Monaco",
+    "extra_es": "Monegasca || Fuente: CIA World Factbook — Mónaco",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_070",
+    "en": "Which line of latitude forms a major part of the border between Canada and the United States?",
+    "es": "¿Qué paralelo forma gran parte de la frontera occidental entre Canadá y Estados Unidos?",
+    "sub_en": "49th parallel north|45th parallel north|54th parallel north|42nd parallel north",
+    "sub_es": "Paralelo 49 norte|Paralelo 45 norte|Paralelo 54 norte|Paralelo 42 norte",
+    "extra_en": "49° N || Source: Natural Resources Canada — Canada-US Border",
+    "extra_es": "49° N || Fuente: Natural Resources Canada — Frontera Canadá-EE. UU.",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_071",
+    "en": "Which immense desert plateau covers southern Argentina east of the Andes?",
+    "es": "¿Qué vasta meseta árida del sur de Argentina se extiende al este de los Andes?",
+    "sub_en": "Patagonian Desert|Pampas|Gran Chaco|Atacama",
+    "sub_es": "Desierto patagónico|La Pampa|Gran Chaco|Atacama",
+    "extra_en": "Patagonian Steppe || Source: Encyclopædia Britannica — Patagonia",
+    "extra_es": "Estepa patagónica || Fuente: Encyclopædia Britannica — Patagonia",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_072",
+    "en": "What is the demonym for a resident of Cyprus?",
+    "es": "¿Cuál es el gentilicio de una persona originaria de Chipre?",
+    "sub_en": "Cypriot|Cyprian|Cyprenese|Cyprish",
+    "sub_es": "Chipriota|Cipriano|Chiprense|Cíprico",
+    "extra_en": "Cypriot || Source: CIA World Factbook — Cyprus",
+    "extra_es": "Chipriota || Fuente: CIA World Factbook — Chipre",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_073",
+    "en": "Which unusual Belgian-Dutch border town has over 20 Belgian exclaves inside the Netherlands?",
+    "es": "¿Qué peculiar localidad fronteriza contiene más de 20 exclaves belgas dentro de Países Bajos?",
+    "sub_en": "Baarle-Hertog / Baarle-Nassau|Moresnet|Büsingen|Llívia",
+    "sub_es": "Baarle-Hertog / Baarle-Nassau|Moresnet|Büsingen|Llivia",
+    "extra_en": "Baarle || Source: Royal Geographical Society — European Enclaves",
+    "extra_es": "Baarle || Fuente: Royal Geographical Society — Enclaves europeos",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_074",
+    "en": "Which massive glacier in southern Argentina calves icebergs into Lake Argentino and famously advances?",
+    "es": "¿Qué célebre glaciar del sur argentino desemboca en el lago Argentino formando rupturas periódicas?",
+    "sub_en": "Perito Moreno Glacier|Upsala Glacier|Vatnajökull|Lambert Glacier",
+    "sub_es": "Glaciar Perito Moreno|Glaciar Upsala|Vatnajökull|Glaciar Lambert",
+    "extra_en": "Perito Moreno || Source: UNESCO World Heritage Centre — Los Glaciares National Park",
+    "extra_es": "Perito Moreno || Fuente: UNESCO — Parque Nacional Los Glaciares",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_075",
+    "en": "What is the demonym for a person from Madagascar?",
+    "es": "¿Cuál es el gentilicio de una persona originaria de Madagascar?",
+    "sub_en": "Malagasy|Madagascan|Malgachian|Comorian",
+    "sub_es": "Malgache|Madagascarense|Comorense|Mauriciano",
+    "extra_en": "Malagasy || Source: CIA World Factbook — Madagascar",
+    "extra_es": "Malgache || Fuente: CIA World Factbook — Madagascar",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_076",
+    "en": "Which Spanish town is a complete exclave surrounded by French territory in the Pyrenees?",
+    "es": "¿Qué municipio español es un exclave completamente rodeado por territorio francés en los Pirineos?",
+    "sub_en": "Llívia|Campione|Jungholz|Andorra la Vella",
+    "sub_es": "Llivia|Campione d'Italia|Jungholz|Puigcerdà",
+    "extra_en": "Llivia || Source: Instituto Geográfico Nacional — Enclave de Llivia",
+    "extra_es": "Llívia || Fuente: Instituto Geográfico Nacional — Enclave de Llivia",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_077",
+    "en": "Which is the largest glacier by volume in Europe, covering roughly 8% of Iceland?",
+    "es": "¿Cuál es el mayor casquete glaciar de Europa por volumen, ubicado en Islandia?",
+    "sub_en": "Vatnajökull|Jostedalsbreen|Aletsch Glacier|Langjökull",
+    "sub_es": "Vatnajökull|Jostedalsbreen|Glaciar Aletsch|Langjökull",
+    "extra_en": "Vatna Glacier || Source: UNESCO World Heritage Centre — Vatnajökull National Park",
+    "extra_es": "Glaciar de Vatna || Fuente: UNESCO — Parque Nacional Vatnajökull",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_078",
+    "en": "Which iconic historic port on the Baltic Sea became famous as Poland's solidarity birthplace?",
+    "es": "¿Qué histórico puerto polaco en el mar Báltico fue clave en la Liga Hanseática y el siglo XX?",
+    "sub_en": "Gdańsk|Szczecin|Kraków|Poznań",
+    "sub_es": "Gdansk|Szczecin|Cracovia|Poznan",
+    "extra_en": "Gdansk (historic Danzig) || Source: Encyclopædia Britannica — Gdańsk",
+    "extra_es": "Danzig (histórico) || Fuente: Encyclopædia Britannica — Gdansk",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_079",
+    "en": "Which Asian country operates in UTC+5:45, one of the world's only 45-minute offset time zones?",
+    "es": "¿Qué país asiático utiliza el inusual huso horario UTC+5:45?",
+    "sub_en": "Nepal|Bhutan|Myanmar|Sri Lanka",
+    "sub_es": "Nepal|Bután|Birmania|Sri Lanka",
+    "extra_en": "Nepal Time (NPT) || Source: CIA World Factbook — Nepal Time Zone",
+    "extra_es": "Hora de Nepal || Fuente: CIA World Factbook — Huso horario de Nepal",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_080",
+    "en": "Which famous canyon in Chihuahua, Mexico is deeper in places than the Grand Canyon?",
+    "es": "¿Qué sistema de barrancas en Chihuahua supera en profundidad al Gran Cañón en algunos tramos?",
+    "sub_en": "Copper Canyon|Sumidero Canyon|Colca Canyon|Santa Elena Canyon",
+    "sub_es": "Barrancas del Cobre|Cañón del Sumidero|Cañón del Colca|Cañón de Santa Elena",
+    "extra_en": "Barrancas del Cobre || Source: INEGI / SECTUR — Barrancas del Cobre",
+    "extra_es": "Sierra Tarahumara || Fuente: INEGI / SECTUR — Barrancas del Cobre",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_081",
+    "en": "Which UNESCO-listed historic port city in Tanzania was a hub of Swahili maritime trade?",
+    "es": "¿Qué isla y ciudad histórica de Tanzania fue un gran centro del comercio suajili y de especias?",
+    "sub_en": "Stone Town (Zanzibar)|Mombasa|Maputo|Lamu",
+    "sub_es": "Stone Town (Zanzíbar)|Mombasa|Maputo|Lamu",
+    "extra_en": "Zanzibar City || Source: UNESCO World Heritage Centre — Stone Town of Zanzibar",
+    "extra_es": "Ciudad de Zanzíbar || Fuente: UNESCO — Ciudad de piedra de Zanzíbar",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_082",
+    "en": "Which country shares the island of Hispaniola with the Dominican Republic?",
+    "es": "¿Qué país comparte la isla La Española con la República Dominicana?",
+    "sub_en": "Haiti|Cuba|Jamaica|Puerto Rico",
+    "sub_es": "Haití|Cuba|Jamaica|Puerto Rico",
+    "extra_en": "Republic of Haiti || Source: CIA World Factbook — Haiti",
+    "extra_es": "República de Haití || Fuente: CIA World Factbook — Haití",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_083",
+    "en": "What is the deepest lake in the United States, formed inside an Oregon volcanic caldera?",
+    "es": "¿Qué lago de caldera volcánica en Oregón es el más profundo de Estados Unidos?",
+    "sub_en": "Crater Lake|Lake Tahoe|Great Slave Lake|Lake Superior",
+    "sub_es": "Lago del Cráter|Lago Tahoe|Gran Lago del Esclavo|Lago Superior",
+    "extra_en": "Crater Lake (594 m) || Source: USGS — Crater Lake National Park",
+    "extra_es": "Crater Lake (594 m) || Fuente: USGS — Parque Nacional del Lago del Cráter",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_084",
+    "en": "Which city in northeastern Brazil retains pastel colonial houses along the historic Pelourinho district?",
+    "es": "¿Qué ciudad brasileña de Bahía destaca por su centro histórico colonial llamado Pelourinho?",
+    "sub_en": "Salvador|Recife|Fortaleza|Belém",
+    "sub_es": "Salvador|Recife|Fortaleza|Belém",
+    "extra_en": "Salvador da Bahia || Source: UNESCO World Heritage Centre — Historic Centre of Salvador de Bahia",
+    "extra_es": "Salvador de Bahía || Fuente: UNESCO — Centro histórico de Salvador de Bahía",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_085",
+    "en": "Which Caribbean country is actually located on the South American mainland between Venezuela and Suriname?",
+    "es": "¿Qué país de habla inglesa se ubica en Sudamérica entre Venezuela y Surinam?",
+    "sub_en": "Guyana|Belize|Trinidad and Tobago|French Guiana",
+    "sub_es": "Guyana|Belice|Trinidad y Tobago|Guayana Francesa",
+    "extra_en": "Co-operative Republic of Guyana || Source: CIA World Factbook — Guyana",
+    "extra_es": "República Cooperativa de Guyana || Fuente: CIA World Factbook — Guyana",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_086",
+    "en": "Which vast river delta in Bangladesh and eastern India hosts the largest mangrove forest on Earth?",
+    "es": "¿Qué región costera entre Bangladés e India alberga el bosque de manglar más grande del mundo?",
+    "sub_en": "Sundarbans|Mekong Delta|Okavango Delta|Danube Delta",
+    "sub_es": "Sundarbans|Delta del Mekong|Delta del Okavango|Delta del Danubio",
+    "extra_en": "Sundarbans mangroves || Source: UNESCO World Heritage Centre — The Sundarbans",
+    "extra_es": "Los Sundarbans || Fuente: UNESCO — Los Sundarbans",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_087",
+    "en": "Which planned capital in Pakistan was built in the 1960s to replace Karachi?",
+    "es": "¿Qué capital planificada de Pakistán se construyó en la década de 1960 para sustituir a Karachi?",
+    "sub_en": "Islamabad|Lahore|Rawalpindi|Peshawar",
+    "sub_es": "Islamabad|Lahore|Rawalpindi|Peshawar",
+    "extra_en": "Islamabad Capital Territory || Source: CIA World Factbook — Pakistan",
+    "extra_es": "Islamabad || Fuente: CIA World Factbook — Pakistán",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_088",
+    "en": "Which South American country uses Dutch as its official language?",
+    "es": "¿Qué país independiente de Sudamérica tiene el neerlandés como idioma oficial?",
+    "sub_en": "Suriname|Guyana|Curacao|Belize",
+    "sub_es": "Surinam|Guyana|Curazao|Belice",
+    "extra_en": "Republic of Suriname || Source: CIA World Factbook — Suriname",
+    "extra_es": "República de Surinam || Fuente: CIA World Factbook — Surinam",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_089",
+    "en": "Which volcanic island north of Sicily is famously called the 'Lighthouse of the Mediterranean'?",
+    "es": "¿Qué volcán insular italiano al norte de Sicilia es llamado el 'Faro del Mediterráneo'?",
+    "sub_en": "Stromboli|Vulcano|Etna|Santorini",
+    "sub_es": "Estrómboli|Vulcano|Etna|Santorini",
+    "extra_en": "Stromboli volcano || Source: Smithsonian Global Volcanism Program — Stromboli",
+    "extra_es": "Volcán Estrómboli || Fuente: Smithsonian Global Volcanism Program — Estrómboli",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_090",
+    "en": "Which historic Mexican silver-mining city features a network of subterranean streets and tunnels?",
+    "es": "¿Qué ciudad colonial de México es célebre por su red de calles y túneles subterráneos?",
+    "sub_en": "Guanajuato|Taxco|Zacatecas|San Miguel de Allende",
+    "sub_es": "Guanajuato|Taxco|Zacatecas|San Miguel de Allende",
+    "extra_en": "Guanajuato, Mexico || Source: UNESCO World Heritage Centre — Historic Town of Guanajuato",
+    "extra_es": "Guanajuato || Fuente: UNESCO — Ciudad histórica de Guanajuato y sus minas",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_091",
+    "en": "Which historic waterway connects the Aegean Sea to the Sea of Marmara in northwestern Turkey?",
+    "es": "¿Qué estrecho histórico conecta el mar Egeo con el mar de Mármara en el noroeste de Turquía?",
+    "sub_en": "Dardanelles|Bosporus|Strait of Otranto|Strait of Messina",
+    "sub_es": "Estrecho de los Dardanelos|Estrecho del Bósforo|Estrecho de Otranto|Estrecho de Mesina",
+    "extra_en": "Hellespont || Source: Encyclopædia Britannica — Dardanelles",
+    "extra_es": "Helesponto || Fuente: Encyclopædia Britannica — Estrecho de los Dardanelos",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_092",
+    "en": "Which deep subduction trench lies east of Honshu and forms part of the Pacific Ring of Fire?",
+    "es": "¿Qué profunda fosa de subducción se ubica al este de la isla de Honshu en el Cinturón de Fuego?",
+    "sub_en": "Japan Trench|Java Trench|Tonga Trench|Mariana Trench",
+    "sub_es": "Fosa de Japón|Fosa de Java|Fosa de Tonga|Fosa de las Marianas",
+    "extra_en": "Nippon Trench || Source: NOAA — Western Pacific Trenches",
+    "extra_es": "Fosa del Japón || Fuente: NOAA — Fosas del Pacífico occidental",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_093",
+    "en": "Which twin-sided flag shows a different emblem on the obverse and reverse sides?",
+    "es": "¿Qué país sudamericano tiene una bandera nacional cuyos anverso y reverso muestran escudos distintos?",
+    "sub_en": "Paraguay|Uruguay|Bolivia|Chile",
+    "sub_es": "Paraguay|Uruguay|Bolivia|Chile",
+    "extra_en": "Republic of Paraguay || Source: Encyclopædia Britannica — Flag of Paraguay",
+    "extra_es": "República del Paraguay || Fuente: Encyclopædia Britannica — Bandera de Paraguay",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_094",
+    "en": "Which continent forms the largest desert on Earth when polar deserts are counted?",
+    "es": "¿Qué continente constituye el desierto más grande del planeta al incluir los desiertos polares?",
+    "sub_en": "Antarctica|Asia|Africa|Australia",
+    "sub_es": "Antártida|Asia|África|Australia",
+    "extra_en": "Antarctic Polar Desert || Source: USGS — Deserts of the World",
+    "extra_es": "Desierto polar antártico || Fuente: USGS — Desiertos del mundo",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_095",
+    "en": "Which boundary type creates deep ocean trenches like the Mariana Trench?",
+    "es": "¿Qué tipo de límite entre placas tectónicas forma fosas oceánicas profundas como las Marianas?",
+    "sub_en": "Subduction (convergent)|Divergent|Transform|Hotspot",
+    "sub_es": "Subducción (convergente)|Divergente|Transformante|Punto caliente",
+    "extra_en": "Convergent plate boundary || Source: USGS — Plate Tectonics: Subduction",
+    "extra_es": "Límite convergente || Fuente: USGS — Límites convergentes y subducción",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_096",
+    "en": "Which Asian island nation's flag features a golden lion holding a sword?",
+    "es": "¿La bandera de qué país insular asiático muestra un león dorado sosteniendo una espada?",
+    "sub_en": "Sri Lanka|Singapore|Brunei|Maldives",
+    "sub_es": "Sri Lanka|Singapur|Brunéi|Maldivas",
+    "extra_en": "Lion Flag of Sri Lanka || Source: Encyclopædia Britannica — Flag of Sri Lanka",
+    "extra_es": "Bandera del león || Fuente: Encyclopædia Britannica — Bandera de Sri Lanka",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_097",
+    "en": "Which strait connects the Red Sea to the Gulf of Aden?",
+    "es": "¿Qué estrecho conecta el mar Rojo con el golfo de Adén?",
+    "sub_en": "Bab-el-Mandeb|Strait of Hormuz|Suez Canal|Dardanelles",
+    "sub_es": "Bab el-Mandeb|Estrecho de Ormuz|Canal de Suez|Dardanelos",
+    "extra_en": "Gate of Grief || Source: Encyclopædia Britannica — Bab el-Mandeb",
+    "extra_es": "Puerta de las Lágrimas || Fuente: Encyclopædia Britannica — Bab el-Mandeb",
+    "tag": "l3:art_maps_earth"
+  },
+  {
+    "id": "m_geo_3_098",
+    "en": "Which deep sea in eastern Indonesia lies among the Maluku Islands inside the Coral Triangle?",
+    "es": "¿Qué mar profundo del este de Indonesia rodea a las islas Molucas dentro del Triángulo de Coral?",
+    "sub_en": "Banda Sea|Tasman Sea|Coral Sea|Arafura Sea",
+    "sub_es": "Mar de Banda|Mar de Tasmania|Mar de Coral|Mar de Arafura",
+    "extra_en": "Banda Sea (Indonesia) || Source: NOAA / International Hydrographic Organization — Banda Sea",
+    "extra_es": "Mar de Banda || Fuente: OHI — Mar de Banda",
+    "tag": "l3:art_oceans_peaks"
+  },
+  {
+    "id": "m_geo_3_099",
+    "en": "Which port city in Uruguay holds the UNESCO-listed medieval-style colonial Barrio Histórico?",
+    "es": "¿Qué histórica ciudad portuaria de Uruguay posee un famoso Barrio Histórico declarado Patrimonio UNESCO?",
+    "sub_en": "Colonia del Sacramento|Punta del Este|Montevideo|Salto",
+    "sub_es": "Colonia del Sacramento|Punta del Este|Montevideo|Salto",
+    "extra_en": "Colonia || Source: UNESCO World Heritage Centre — Colonia del Sacramento",
+    "extra_es": "Colonia || Fuente: UNESCO — Barrio histórico de Colonia del Sacramento",
+    "tag": "l3:art_capitals"
+  },
+  {
+    "id": "m_geo_3_100",
+    "en": "Which city in southern Spain houses the Great Mosque-Cathedral famous for its red-and-white striped arches?",
+    "es": "¿Qué ciudad de Andalucía alberga la Mezquita-Catedral célebre por sus arcos rojiblancos?",
+    "sub_en": "Córdoba|Granada|Seville|Toledo",
+    "sub_es": "Córdoba|Granada|Sevilla|Toledo",
+    "extra_en": "Cordoba || Source: UNESCO World Heritage Centre — Historic Centre of Cordoba",
+    "extra_es": "Córdoba, España || Fuente: UNESCO — Centro histórico de Córdoba",
+    "tag": "l3:art_capitals"
+  }
+]

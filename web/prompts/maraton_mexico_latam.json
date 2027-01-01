@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "m_mx_1_001",
+    "en": "In which Mexican state is the Maya archaeological site of Chichén Itzá located?",
+    "es": "¿En qué estado mexicano se ubica la zona arqueológica maya de Chichén Itzá?",
+    "sub_en": "Yucatán|Quintana Roo|Campeche|Chiapas",
+    "sub_es": "Yucatán|Quintana Roo|Campeche|Chiapas",
+    "extra_en": "Yucatan, Yucatán || Source: INAH / UNESCO World Heritage Centre — Pre-Hispanic City of Chichen-Itza",
+    "extra_es": "Yucatan, Yucatán || Fuente: INAH / Patrimonio Mundial de la UNESCO — Ciudad prehispánica de Chichén Itzá",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_002",
+    "en": "What is the capital city of Mexico?",
+    "es": "¿Cuál es la capital de México?",
+    "sub_en": "Mexico City|Guadalajara|Monterrey|Puebla",
+    "sub_es": "Ciudad de México|Guadalajara|Monterrey|Puebla",
+    "extra_en": "Mexico City, CDMX || Source: INEGI — Información de México por entidad",
+    "extra_es": "Ciudad de México, CDMX || Fuente: INEGI — Información de México por entidad",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_003",
+    "en": "Which mountain range runs along the entire western spine of South America?",
+    "es": "¿Qué cordillera recorre toda la columna vertebral occidental de Sudamérica?",
+    "sub_en": "Andes|Sierra Madre|Rockies|Appalachians",
+    "sub_es": "Andes|Sierra Madre|Rocallosas|Apalaches",
+    "extra_en": "Andes, Andes Mountains || Source: Britannica — Andes Mountains",
+    "extra_es": "Andes, Cordillera de los Andes || Fuente: Britannica / UNESCO — Cordillera de los Andes",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_004",
+    "en": "What was the island capital of the Mexica (Aztec) Empire, founded in 1325?",
+    "es": "¿Cuál era la capital insular del Imperio mexica, fundada en 1325?",
+    "sub_en": "Tenochtitlan|Teotihuacan|Monte Albán|Palenque",
+    "sub_es": "Tenochtitlan|Teotihuacan|Monte Albán|Palenque",
+    "extra_en": "Tenochtitlan, Mexico-Tenochtitlan || Source: INAH — Templo Mayor Museum / Britannica — Tenochtitlan",
+    "extra_es": "Tenochtitlan, México-Tenochtitlan || Fuente: INAH — Museo del Templo Mayor / El Colegio de México",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_005",
+    "en": "Which priest rang the bell in Dolores on September 16, 1810, launching Mexico's independence?",
+    "es": "¿Qué sacerdote dio el Grito de Dolores el 16 de septiembre de 1810, iniciando la Independencia?",
+    "sub_en": "Miguel Hidalgo|José María Morelos|Ignacio Allende|Vicente Guerrero",
+    "sub_es": "Miguel Hidalgo|José María Morelos|Ignacio Allende|Vicente Guerrero",
+    "extra_en": "Miguel Hidalgo, Hidalgo || Source: Secretaría de Cultura de México / INAH",
+    "extra_es": "Miguel Hidalgo, Hidalgo y Costilla || Fuente: Secretaría de Cultura de México / INAH",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_006",
+    "en": "Which South American river is the largest in the world by water volume?",
+    "es": "¿Qué río sudamericano es el más caudaloso del mundo?",
+    "sub_en": "Amazon River|Orinoco River|Paraná River|Magdalena River",
+    "sub_es": "Río Amazonas|Río Orinoco|Río Paraná|Río Magdalena",
+    "extra_en": "Amazon, Amazon River || Source: Britannica — Amazon River",
+    "extra_es": "Amazonas, río Amazonas || Fuente: Britannica / UNESCO — Río Amazonas",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_007",
+    "en": "Which ancient Peruvian citadel built by the Inca sits high in the Andes above the Urubamba River?",
+    "es": "¿Qué antigua ciudadela inca se alza en los Andes peruanos sobre el río Urubamba?",
+    "sub_en": "Machu Picchu|Tiwanaku|Chavín de Huántar|Chan Chan",
+    "sub_es": "Machu Picchu|Tiwanaku|Chavín de Huántar|Chan Chan",
+    "extra_en": "Machu Picchu, Machupicchu || Source: UNESCO World Heritage Centre — Historic Sanctuary of Machu Picchu",
+    "extra_es": "Machu Picchu, Machupicchu || Fuente: Patrimonio Mundial de la UNESCO — Santuario histórico de Machu Picchu",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_008",
+    "en": "Which Mexican holiday honors departed loved ones with marigolds, altars, and sugar skulls?",
+    "es": "¿Qué tradición mexicana honra a los difuntos con cempasúchil, altares y calaveritas de azúcar?",
+    "sub_en": "Day of the Dead|Cinco de Mayo|Guelaguetza|Las Posadas",
+    "sub_es": "Día de Muertos|Cinco de Mayo|Guelaguetza|Las Posadas",
+    "extra_en": "Day of the Dead, Día de Muertos || Source: UNESCO Intangible Cultural Heritage — Indigenous Festivity Dedicated to the Dead",
+    "extra_es": "Día de Muertos, Dia de Muertos || Fuente: Patrimonio Cultural Inmaterial de la UNESCO — Fiestas indígenas dedicadas a los muertos",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_009",
+    "en": "Which vibrant dance and music style originated in the working-class ports of Buenos Aires?",
+    "es": "¿Qué apasionante género musical y baile nació en los barrios portuarios de Buenos Aires?",
+    "sub_en": "Tango|Salsa|Samba|Cumbia",
+    "sub_es": "Tango|Salsa|Samba|Cumbia",
+    "extra_en": "Argentine tango || Source: UNESCO Intangible Cultural Heritage — Tango",
+    "extra_es": "Tango argentino || Fuente: Patrimonio Cultural Inmaterial de la UNESCO — El tango",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_010",
+    "en": "Which Mesoamerican civilization is famous for carving giant stone colossal heads?",
+    "es": "¿Qué civilización mesoamericana es célebre por tallar cabezas colosales de piedra?",
+    "sub_en": "Olmec|Maya|Zapotec|Toltec",
+    "sub_es": "Olmeca|Maya|Zapoteca|Tolteca",
+    "extra_en": "Olmec, Olmecs || Source: INAH / Museo Nacional de Antropología — Gulf Coast Hall",
+    "extra_es": "Olmeca, Olmecas || Fuente: INAH / Museo Nacional de Antropología — Sala Culturas del Golfo",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_011",
+    "en": "What orange flower traditionally guides spirits back to altars during Día de Muertos?",
+    "es": "¿Qué flor naranja guía tradicionalmente las almas hacia las ofrendas en Día de Muertos?",
+    "sub_en": "Marigold (cempasúchil)|Dahlia|Bougainvillea|Poinsettia",
+    "sub_es": "Cempasúchil|Dalia|Bugambilia|Nochebuena",
+    "extra_en": "Marigold, cempasuchil, cempasúchil || Source: CONABIO — Tagetes erecta (Cempasúchil)",
+    "extra_es": "Cempasúchil, cempasuchil, flor de muerto || Fuente: CONABIO — Tagetes erecta (Cempasúchil)",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_012",
+    "en": "Which famous Pacific islands belonging to Ecuador inspired Charles Darwin's theory of evolution?",
+    "es": "¿Qué archipiélago ecuatoriano inspiró a Charles Darwin en su teoría de la evolución?",
+    "sub_en": "Galápagos Islands|Easter Island|San Andrés|Juan Fernández",
+    "sub_es": "Islas Galápagos|Isla de Pascua|San Andrés|Juan Fernández",
+    "extra_en": "Galapagos, Galápagos Islands || Source: UNESCO World Heritage Centre — Galápagos Islands",
+    "extra_es": "Galápagos, islas Galápagos || Fuente: Patrimonio Mundial de la UNESCO — Islas Galápagos",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_013",
+    "en": "Which deity known as the Feathered Serpent was revered at Teotihuacan and by the Mexica?",
+    "es": "¿Qué deidad conocida como la Serpiente Emplumada fue venerada por teotihuacanos y mexicas?",
+    "sub_en": "Quetzalcóatl|Tláloc|Tezcatlipoca|Huitzilopochtli",
+    "sub_es": "Quetzalcóatl|Tláloc|Tezcatlipoca|Huitzilopochtli",
+    "extra_en": "Quetzalcoatl, Quetzalcóatl || Source: INAH — Teotihuacan Archaeological Zone / Museo Nacional de Antropología",
+    "extra_es": "Quetzalcoatl, Quetzalcóatl || Fuente: INAH — Zona Arqueológica de Teotihuacan / Museo Nacional de Antropología",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_014",
+    "en": "Which city is the capital of Jalisco, famed for mariachi music and birria?",
+    "es": "¿Cuál es la capital de Jalisco, célebre por el mariachi y la birria?",
+    "sub_en": "Guadalajara|Zapopan|Puerto Vallarta|Tlaquepaque",
+    "sub_es": "Guadalajara|Zapopan|Puerto Vallarta|Tlaquepaque",
+    "extra_en": "Guadalajara || Source: INEGI — Anuario estadístico de Jalisco",
+    "extra_es": "Guadalajara || Fuente: INEGI — Anuario estadístico de Jalisco",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_015",
+    "en": "Which massive Art Deco statue overlooks Rio de Janeiro from atop Corcovado Mountain?",
+    "es": "¿Qué famosa estatua art déco vigila Río de Janeiro desde la cima del cerro del Corcovado?",
+    "sub_en": "Christ the Redeemer|Statue of Liberty|Virgin of Quito|Monument to the Revolution",
+    "sub_es": "Cristo Redentor|Estatua de la Libertad|Virgen de Quito|Monumento a la Revolución",
+    "extra_en": "Cristo Redentor || Source: Encyclopædia Britannica — Christ the Redeemer",
+    "extra_es": "Cristo del Corcovado || Fuente: Encyclopædia Britannica — Cristo Redentor",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_016",
+    "en": "What are the two largest monumental pyramids standing along the Avenue of the Dead at Teotihuacan?",
+    "es": "¿Cómo se llaman las dos pirámides mayores sobre la Calzada de los Muertos en Teotihuacan?",
+    "sub_en": "Sun and Moon|Jaguar and Eagle|Wind and Rain|Day and Night",
+    "sub_es": "Sol y Luna|Jaguar y Águila|Viento y Lluvia|Día y Noche",
+    "extra_en": "Sun and Moon, Pyramids of the Sun and Moon || Source: INAH / UNESCO World Heritage Centre — Pre-Hispanic City of Teotihuacan",
+    "extra_es": "Sol y Luna, Pirámides del Sol y de la Luna || Fuente: INAH / Patrimonio Mundial de la UNESCO — Ciudad prehispánica de Teotihuacan",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_017",
+    "en": "Which iconic Mexican painter is famous for her vibrant self-portraits and the Blue House in Coyoacán?",
+    "es": "¿Qué pintora mexicana es célebre por sus autorretratos y por la Casa Azul en Coyoacán?",
+    "sub_en": "Frida Kahlo|Remedios Varo|Leonora Carrington|María Izquierdo",
+    "sub_es": "Frida Kahlo|Remedios Varo|Leonora Carrington|María Izquierdo",
+    "extra_en": "Frida Kahlo, Kahlo || Source: Secretaría de Cultura de México / Museo Frida Kahlo",
+    "extra_es": "Frida Kahlo, Kahlo || Fuente: Secretaría de Cultura de México / Museo Frida Kahlo",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_018",
+    "en": "Which country is home to the world's largest salt flat, Salar de Uyuni?",
+    "es": "¿En qué país se encuentra el salar más grande del mundo, el Salar de Uyuni?",
+    "sub_en": "Bolivia|Chile|Argentina|Peru",
+    "sub_es": "Bolivia|Chile|Argentina|Perú",
+    "extra_en": "Bolivia || Source: Britannica — Uyuni Salt Flat",
+    "extra_es": "Bolivia || Fuente: Britannica — Salar de Uyuni",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_019",
+    "en": "Which ancient city on a hilltop overlooks the Valley of Oaxaca and was the Zapotec capital?",
+    "es": "¿Qué antigua ciudad en la cima de un cerro domina el valle de Oaxaca y fue capital zapoteca?",
+    "sub_en": "Monte Albán|Uxmal|Tula|El Tajín",
+    "sub_es": "Monte Albán|Uxmal|Tula|El Tajín",
+    "extra_en": "Monte Alban, Monte Albán || Source: INAH / UNESCO World Heritage Centre — Monte Albán",
+    "extra_es": "Monte Alban, Monte Albán || Fuente: INAH / Patrimonio Mundial de la UNESCO — Monte Albán",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_020",
+    "en": "What traditional Mexican ensemble of trumpets, violins, vihuela, and guitarrón is UNESCO-listed?",
+    "es": "¿Qué conjunto musical mexicano con trompetas, violines, vihuela y guitarrón es Patrimonio UNESCO?",
+    "sub_en": "Mariachi|Banda|Norteño|Marimba",
+    "sub_es": "Mariachi|Banda|Norteño|Marimba",
+    "extra_en": "Mariachi || Source: UNESCO Intangible Cultural Heritage — Mariachi, String Music, Song and Trumpet",
+    "extra_es": "Mariachi || Fuente: Patrimonio Cultural Inmaterial de la UNESCO — El Mariachi",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_021",
+    "en": "Which two countries share the iconic Iguazú Falls?",
+    "es": "¿Qué dos países comparten las espectaculares cataratas del Iguazú?",
+    "sub_en": "Argentina and Brazil|Peru and Bolivia|Chile and Argentina|Colombia and Venezuela",
+    "sub_es": "Argentina y Brasil|Perú y Bolivia|Chile y Argentina|Colombia y Venezuela",
+    "extra_en": "Argentina and Brazil || Source: UNESCO World Heritage Centre — Iguazu National Park",
+    "extra_es": "Argentina y Brasil || Fuente: Patrimonio Mundial de la UNESCO — Parque Nacional del Iguazú",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_022",
+    "en": "Which massive Mexica carved basalt monolith is popularly known as the Aztec Calendar?",
+    "es": "¿Qué enorme monolito mexica de basalto se conoce popularmente como el Calendario Azteca?",
+    "sub_en": "Sun Stone|Coatlicue|Coyolxauhqui|Tizoc Stone",
+    "sub_es": "Piedra del Sol|Coatlicue|Coyolxauhqui|Piedra de Tízoc",
+    "extra_en": "Sun Stone, Piedra del Sol || Source: Museo Nacional de Antropología — Mexica Hall (INAH)",
+    "extra_es": "Piedra del Sol, Sun Stone || Fuente: Museo Nacional de Antropología — Sala Mexica (INAH)",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_023",
+    "en": "Which color sits on the left stripe of the Mexican flag?",
+    "es": "¿Qué color aparece en la franja izquierda de la bandera de México?",
+    "sub_en": "Green|Red|White|Blue",
+    "sub_es": "Verde|Rojo|Blanco|Azul",
+    "extra_en": "Green || Source: SEGOB — Ley sobre el Escudo, la Bandera y el Himno Nacionales",
+    "extra_es": "Verde || Fuente: SEGOB — Ley sobre el Escudo, la Bandera y el Himno Nacionales",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_024",
+    "en": "Which country is connected to the Pacific and Atlantic oceans by a famous 82 km canal?",
+    "es": "¿Qué país une los océanos Pacífico y Atlántico mediante un famoso canal de 82 km?",
+    "sub_en": "Panama|Costa Rica|Nicaragua|Colombia",
+    "sub_es": "Panamá|Costa Rica|Nicaragua|Colombia",
+    "extra_en": "Panama, Panamá || Source: Autoridad del Canal de Panamá / Britannica",
+    "extra_es": "Panamá, Panama || Fuente: Autoridad del Canal de Panamá / Britannica",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_025",
+    "en": "In the Mexica founding legend, what bird did they see perched on a prickly pear cactus?",
+    "es": "En la leyenda fundacional mexica, ¿qué ave vieron posada sobre un nopal?",
+    "sub_en": "Eagle|Quetzal|Condor|Macaw",
+    "sub_es": "Águila|Quetzal|Cóndor|Guacamaya",
+    "extra_en": "Eagle, golden eagle || Source: INAH — Templo Mayor / Secretaría de Cultura de México",
+    "extra_es": "Aguila, águila real || Fuente: INAH — Templo Mayor / Secretaría de Cultura de México",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_026",
+    "en": "Which Mexican state borders the U.S. state of California on the Pacific coast?",
+    "es": "¿Qué estado mexicano colinda con California, Estados Unidos, en la costa del Pacífico?",
+    "sub_en": "Baja California|Sonora|Sinaloa|Nayarit",
+    "sub_es": "Baja California|Sonora|Sinaloa|Nayarit",
+    "extra_en": "Baja California || Source: INEGI — Marco Geoestadístico Nacional",
+    "extra_es": "Baja California || Fuente: INEGI — Marco Geoestadístico Nacional",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_027",
+    "en": "What is the highest uninterrupted waterfall in the world, located in Venezuela?",
+    "es": "¿Cuál es la caída de agua ininterrumpida más alta del mundo, situada en Venezuela?",
+    "sub_en": "Angel Falls|Iguazú Falls|Kaieteur Falls|Tequendama Falls",
+    "sub_es": "Salto Ángel|Cataratas del Iguazú|Cataratas Kaieteur|Salto del Tequendama",
+    "extra_en": "Angel Falls, Salto Angel, Kerepakupai Meru || Source: UNESCO World Heritage Centre — Canaima National Park",
+    "extra_es": "Salto Ángel, Salto Angel, Kerepakupai Merú || Fuente: Patrimonio Mundial de la UNESCO — Parque Nacional Canaima",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_028",
+    "en": "What farming islands were built by the Mexica and other Valley of Mexico peoples on shallow lakes?",
+    "es": "¿Qué islas artificiales de cultivo construyeron los mexicas en los lagos del Valle de México?",
+    "sub_en": "Chinampas|Terraces|Milpas|Cenotes",
+    "sub_es": "Chinampas|Terrazas|Milpas|Cenotes",
+    "extra_en": "Chinampas, floating gardens || Source: UNESCO World Heritage Centre — Historic Centre of Mexico City and Xochimilco",
+    "extra_es": "Chinampas, chinampa || Fuente: Patrimonio Mundial de la UNESCO — Centro Histórico de México y Xochimilco",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_029",
+    "en": "What is the highest mountain and volcano in Mexico?",
+    "es": "¿Cuál es la montaña y volcán más alto de México?",
+    "sub_en": "Pico de Orizaba|Popocatépetl|Iztaccíhuatl|Nevado de Toluca",
+    "sub_es": "Pico de Orizaba|Popocatépetl|Iztaccíhuatl|Nevado de Toluca",
+    "extra_en": "Pico de Orizaba, Citlaltepetl, Citlaltépetl || Source: INEGI — Relieve continental de México",
+    "extra_es": "Pico de Orizaba, Citlaltépetl || Fuente: INEGI — Relieve continental de México",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_030",
+    "en": "Which famous Colombian author wrote 'One Hundred Years of Solitude'?",
+    "es": "¿Qué célebre escritor colombiano escribió «Cien años de soledad»?",
+    "sub_en": "Gabriel García Márquez|Mario Vargas Llosa|Pablo Neruda|Julio Cortázar",
+    "sub_es": "Gabriel García Márquez|Mario Vargas Llosa|Pablo Neruda|Julio Cortázar",
+    "extra_en": "Gabriel Garcia Marquez, Gabo || Source: Nobel Prize Committee — Literature 1982",
+    "extra_es": "Gabriel García Márquez, Gabo || Fuente: Comité del Nobel — Premio Nobel de Literatura 1982",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_031",
+    "en": "Which Maya archaeological site in Quintana Roo stands on cliffs directly overlooking the Caribbean Sea?",
+    "es": "¿Qué zona arqueológica maya en Quintana Roo se levanta en acantilados frente al mar Caribe?",
+    "sub_en": "Tulum|Calakmul|Palenque|Ek Balam",
+    "sub_es": "Tulum|Calakmul|Palenque|Ek Balam",
+    "extra_en": "Tulum, Zama || Source: INAH — Zona Arqueológica de Tulum",
+    "extra_es": "Tulum, Zamá || Fuente: INAH — Zona Arqueológica de Tulum",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_032",
+    "en": "Which rich sauce from Puebla and Oaxaca famously blends dried chilies, spices, and a hint of chocolate?",
+    "es": "¿Qué salsa tradicional de Puebla y Oaxaca combina chiles secos, especias y un toque de chocolate?",
+    "sub_en": "Mole|Salsa verde|Chimichurri|Pebre",
+    "sub_es": "Mole|Salsa verde|Chimichurri|Pebre",
+    "extra_en": "Mole, mole poblano || Source: UNESCO — Traditional Mexican Cuisine / Secretaría de Cultura",
+    "extra_es": "Mole, mole poblano || Fuente: UNESCO — Cocina tradicional mexicana / Secretaría de Cultura",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_033",
+    "en": "What is the capital city of Chile?",
+    "es": "¿Cuál es la capital de Chile?",
+    "sub_en": "Santiago|Valparaíso|Concepción|Antofagasta",
+    "sub_es": "Santiago|Valparaíso|Concepción|Antofagasta",
+    "extra_en": "Santiago, Santiago de Chile || Source: Instituto Nacional de Estadísticas de Chile",
+    "extra_es": "Santiago, Santiago de Chile || Fuente: Instituto Nacional de Estadísticas de Chile",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_034",
+    "en": "Who was the Mexica god of rain and lightning often shown with goggle-like eyes?",
+    "es": "¿Quién era el dios mexica de la lluvia y el rayo, representado con grandes anteojeras?",
+    "sub_en": "Tláloc|Ehécatl|Xipe Tótec|Mictlantecuhtli",
+    "sub_es": "Tláloc|Ehécatl|Xipe Tótec|Mictlantecuhtli",
+    "extra_en": "Tlaloc, Tláloc || Source: Museo Nacional de Antropología (INAH) — Mexica Hall",
+    "extra_es": "Tlaloc, Tláloc || Fuente: Museo Nacional de Antropología (INAH) — Sala Mexica",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_035",
+    "en": "What is the name of the active volcano near Mexico City whose Nahuatl name means 'Smoking Mountain'?",
+    "es": "¿Cómo se llama el volcán activo cerca de la Ciudad de México cuyo nombre significa «montaña humeante»?",
+    "sub_en": "Popocatépetl|Iztaccíhuatl|Paricutín|Colima",
+    "sub_es": "Popocatépetl|Iztaccíhuatl|Paricutín|Volcán de Colima",
+    "extra_en": "Popocatepetl, Popocatépetl, El Popo || Source: CENAPRED / Servicio Geológico Mexicano",
+    "extra_es": "Popocatépetl, Popocatepetl, El Popo || Fuente: CENAPRED / Servicio Geológico Mexicano",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_036",
+    "en": "Which high-altitude Andean lake sits on the border between Peru and Bolivia?",
+    "es": "¿Qué gran lago andino de gran altitud se ubica en la frontera entre Perú y Bolivia?",
+    "sub_en": "Lake Titicaca|Lake Maracaibo|Lake Poopó|Lake Atitlán",
+    "sub_es": "Lago Titicaca|Lago de Maracaibo|Lago Poopó|Lago de Atitlán",
+    "extra_en": "Lake Titicaca, Titicaca || Source: Britannica — Lake Titicaca",
+    "extra_es": "Lago Titicaca, Titicaca || Fuente: Britannica / UNESCO — Lago Titicaca",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_037",
+    "en": "Which language was spoken by the rulers of the Inca Empire across the Andes?",
+    "es": "¿Qué lengua hablaban los gobernantes del Imperio inca en los Andes?",
+    "sub_en": "Quechua|Nahuatl|Guarani|Maya",
+    "sub_es": "Quechua|Náhuatl|Guaraní|Maya",
+    "extra_en": "Quechua, Runasimi || Source: Britannica — Inca Civilization / UNESCO",
+    "extra_es": "Quechua, runasimi || Fuente: UNESCO / Britannica — Civilización inca",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_038",
+    "en": "What currency is used across Mexico?",
+    "es": "¿Cuál es la moneda oficial de México?",
+    "sub_en": "Mexican peso|Sol|Quetzal|Colón",
+    "sub_es": "Peso mexicano|Sol|Quetzal|Colón",
+    "extra_en": "Peso, Mexican peso, MXN || Source: Banco de México (Banxico)",
+    "extra_es": "Peso mexicano, peso, MXN || Fuente: Banco de México (Banxico)",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_039",
+    "en": "Which towering statue overlooks Rio de Janeiro from the top of Corcovado Mountain?",
+    "es": "¿Qué famosa estatua domina Río de Janeiro desde la cima del cerro del Corcovado?",
+    "sub_en": "Christ the Redeemer|Angel of Independence|Statue of Liberty|Mitad del Mundo",
+    "sub_es": "Cristo Redentor|Ángel de la Independencia|Estatua de la Libertad|Mitad del Mundo",
+    "extra_en": "Christ the Redeemer, Cristo Redentor || Source: UNESCO World Heritage Centre — Rio de Janeiro: Carioca Landscapes",
+    "extra_es": "Cristo Redentor, Cristo de Corcovado || Fuente: Patrimonio Mundial de la UNESCO — Río de Janeiro: paisajes cariocas",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_040",
+    "en": "Which Maya site deep in the rainforest of Petén, Guatemala, features towering limestone temples?",
+    "es": "¿Qué sitio maya en la selva del Petén, Guatemala, destaca por sus altas pirámides de caliza?",
+    "sub_en": "Tikal|Copán|Bonampak|Coba",
+    "sub_es": "Tikal|Copán|Bonampak|Cobá",
+    "extra_en": "Tikal, Mutul || Source: UNESCO World Heritage Centre — Tikal National Park",
+    "extra_es": "Tikal, Mutul || Fuente: Patrimonio Mundial de la UNESCO — Parque Nacional Tikal",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_041",
+    "en": "What famous beach resort city lies in Quintana Roo at the northeastern tip of the Yucatán Peninsula?",
+    "es": "¿Qué famoso destino turístico de playa está en Quintana Roo, en el extremo noreste de Yucatán?",
+    "sub_en": "Cancún|Acapulco|Mazatlán|Los Cabos",
+    "sub_es": "Cancún|Acapulco|Mazatlán|Los Cabos",
+    "extra_en": "Cancun, Cancún || Source: INEGI — Municipios de Quintana Roo",
+    "extra_es": "Cancún, Cancun || Fuente: INEGI — Municipios de Quintana Roo",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_042",
+    "en": "What is the largest country in Latin America by both area and population?",
+    "es": "¿Cuál es el país más grande de Latinoamérica tanto en extensión como en población?",
+    "sub_en": "Brazil|Mexico|Argentina|Colombia",
+    "sub_es": "Brasil|México|Argentina|Colombia",
+    "extra_en": "Brazil, Brasil || Source: IBGE / United Nations Demographic Statistics",
+    "extra_es": "Brasil, Brazil || Fuente: IBGE / Naciones Unidas — Datos demográficos",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_043",
+    "en": "What natural limestone sinkholes supplied fresh water to ancient Maya cities in Yucatán?",
+    "es": "¿Qué pozos naturales de roca caliza abastecían de agua dulce a las ciudades mayas en Yucatán?",
+    "sub_en": "Cenotes|Lagunas|Arroyos|Estuarios",
+    "sub_es": "Cenotes|Lagunas|Arroyos|Estuarios",
+    "extra_en": "Cenotes, cenote || Source: INAH / CONABIO — Yucatán Karst Systems",
+    "extra_es": "Cenotes, cenote || Fuente: INAH / CONABIO — Sistemas kársticos de Yucatán",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_044",
+    "en": "Which butterfly makes a famous annual migration of thousands of kilometers to Michoacán forests?",
+    "es": "¿Qué mariposa realiza una famosa migración anual de miles de kilómetros hacia los bosques de Michoacán?",
+    "sub_en": "Monarch butterfly|Blue morpho|Swallowtail|Glasswing",
+    "sub_es": "Mariposa monarca|Morfo azul|Cola de golondrina|Espejitos",
+    "extra_en": "Monarch, Monarch butterfly || Source: UNESCO World Heritage Centre — Monarch Butterfly Biosphere Reserve",
+    "extra_es": "Monarca, mariposa monarca || Fuente: Patrimonio Mundial de la UNESCO — Reserva de la Biosfera Mariposa Monarca",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_045",
+    "en": "What is the official language of Brazil?",
+    "es": "¿Cuál es el idioma oficial de Brasil?",
+    "sub_en": "Portuguese|Spanish|French|Dutch",
+    "sub_es": "Portugués|Español|Francés|Neerlandés",
+    "extra_en": "Portuguese || Source: IBGE — Constituição Federal do Brasil",
+    "extra_es": "Portugués, portugues || Fuente: IBGE — Constitución Federal de Brasil",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_046",
+    "en": "Which ancient Peruvian city was the political and religious capital of the Inca Empire?",
+    "es": "¿Qué antigua ciudad peruana fue la capital política y religiosa del Imperio inca?",
+    "sub_en": "Cusco|Lima|Arequipa|Trujillo",
+    "sub_es": "Cusco|Lima|Arequipa|Trujillo",
+    "extra_en": "Cusco, Cuzco || Source: UNESCO World Heritage Centre — City of Cuzco",
+    "extra_es": "Cusco, Cuzco || Fuente: Patrimonio Mundial de la UNESCO — Ciudad del Cusco",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_047",
+    "en": "What unique aquatic salamander native to Xochimilco can regenerate limbs and organs?",
+    "es": "¿Qué anfibio acuático nativo de Xochimilco puede regenerar extremidades y órganos?",
+    "sub_en": "Axolotl|Vaquita|Ocelot|Iguana",
+    "sub_es": "Ajolote|Vaquita marina|Ocelote|Iguana",
+    "extra_en": "Axolotl, Ambystoma mexicanum || Source: CONABIO / UNAM — Instituto de Biología",
+    "extra_es": "Ajolote, axolote, Ambystoma mexicanum || Fuente: CONABIO / UNAM — Instituto de Biología",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_048",
+    "en": "Which Caribbean port city in Colombia is famed for its colorful colonial walled Old Town?",
+    "es": "¿Qué ciudad portuaria del Caribe colombiano es célebre por su centro histórico amurallado?",
+    "sub_en": "Cartagena de Indias|Medellín|Cali|Barranquilla",
+    "sub_es": "Cartagena de Indias|Medellín|Cali|Barranquilla",
+    "extra_en": "Cartagena || Source: UNESCO World Heritage Centre — Port, Fortresses and Group of Monuments, Cartagena",
+    "extra_es": "Cartagena || Fuente: Patrimonio Mundial de la UNESCO — Puerto, fortalezas y conjunto monumental de Cartagena",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_049",
+    "en": "In Maya mathematics, what shell symbol represented which groundbreaking numerical concept?",
+    "es": "En la matemática maya, ¿qué concepto revolucionario representaba el símbolo de una concha?",
+    "sub_en": "Zero|Infinity|Pi|Minus one",
+    "sub_es": "El cero|El infinito|Pi|Menos uno",
+    "extra_en": "Zero, 0 || Source: Smithsonian National Museum of the American Indian / Britannica",
+    "extra_es": "Cero, el cero, 0 || Fuente: INAH / Museo Nacional de Antropología — Sala Maya",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_050",
+    "en": "Which legendary Mexican singer and actor starred in 'A Toda Máquina' and 'Nosotros los Pobres'?",
+    "es": "¿Qué ídolo del cine y la canción mexicana protagonizó «A toda máquina» y «Nosotros los pobres»?",
+    "sub_en": "Pedro Infante|Jorge Negrete|Cantinflas|Tin Tan",
+    "sub_es": "Pedro Infante|Jorge Negrete|Cantinflas|Tin Tan",
+    "extra_en": "Pedro Infante || Source: Cineteca Nacional / Secretaría de Cultura de México",
+    "extra_es": "Pedro Infante || Fuente: Cineteca Nacional / Secretaría de Cultura de México",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_051",
+    "en": "Which southern region shared by Argentina and Chile is known for glaciers, steppes, and guanacos?",
+    "es": "¿Qué región austral compartida por Argentina y Chile destaca por glaciares, estepas y guanacos?",
+    "sub_en": "Patagonia|Pampas|Atacama|Pantanal",
+    "sub_es": "Patagonia|Las Pampas|Atacama|Pantanal",
+    "extra_en": "Patagonia || Source: Britannica — Patagonia / UNESCO",
+    "extra_es": "Patagonia || Fuente: Britannica / UNESCO — Patagonia",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_052",
+    "en": "Which Toltec city in Hidalgo is famous for its giant carved basalt warrior statues called Atlantes?",
+    "es": "¿Qué ciudad tolteca en Hidalgo es famosa por sus gigantescos guerreros de piedra llamados Atlantes?",
+    "sub_en": "Tula|Cholula|Xochicalco|Mitla",
+    "sub_es": "Tula|Cholula|Xochicalco|Mitla",
+    "extra_en": "Tula, Tollan-Xicocotitlan || Source: INAH — Zona Arqueológica de Tula",
+    "extra_es": "Tula, Tollan-Xicocotitlan || Fuente: INAH — Zona Arqueológica de Tula",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_053",
+    "en": "Which Mexican writer became the country's first winner of the Nobel Prize in Literature in 1990?",
+    "es": "¿Qué escritor mexicano ganó el Premio Nobel de Literatura en 1990?",
+    "sub_en": "Octavio Paz|Carlos Fuentes|Juan Rulfo|Elena Poniatowska",
+    "sub_es": "Octavio Paz|Carlos Fuentes|Juan Rulfo|Elena Poniatowska",
+    "extra_en": "Octavio Paz || Source: Nobel Prize Committee — Literature 1990",
+    "extra_es": "Octavio Paz || Fuente: Comité del Nobel — Premio Nobel de Literatura 1990",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_054",
+    "en": "Which country in South America shares its name with the imaginary line at 0° latitude?",
+    "es": "¿Qué país sudamericano comparte nombre con la línea imaginaria de latitud 0°?",
+    "sub_en": "Ecuador|Colombia|Peru|Venezuela",
+    "sub_es": "Ecuador|Colombia|Perú|Venezuela",
+    "extra_en": "Ecuador || Source: Britannica — Ecuador / Instituto Geográfico Militar",
+    "extra_es": "Ecuador || Fuente: Britannica — Ecuador / Instituto Geográfico Militar",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_055",
+    "en": "What base number system did the Maya and other Mesoamerican peoples use for counting?",
+    "es": "¿Qué base numérica utilizaban los mayas y otros pueblos mesoamericanos para contar?",
+    "sub_en": "Base 20|Base 10|Base 12|Base 60",
+    "sub_es": "Base 20|Base 10|Base 12|Base 60",
+    "extra_en": "Base 20, vigesimal, 20 || Source: UNAM / Museo Nacional de Antropología — Maya Numeration",
+    "extra_es": "Base 20, vigesimal, 20 || Fuente: UNAM / Museo Nacional de Antropología — Numeración maya",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_056",
+    "en": "What colorful festival of traditional Oaxacan dances takes place every July on Cerro del Fortín?",
+    "es": "¿Qué fiesta de danzas tradicionales oaxaqueñas se celebra cada julio en el Cerro del Fortín?",
+    "sub_en": "Guelaguetza|Cervantino|Feria de San Marcos|Día de la Candelaria",
+    "sub_es": "Guelaguetza|Festival Cervantino|Feria de San Marcos|Día de la Candelaria",
+    "extra_en": "Guelaguetza, Lunes del Cerro || Source: Secretaría de Cultura de Oaxaca / Secretaría de Turismo",
+    "extra_es": "Guelaguetza, Lunes del Cerro || Fuente: Secretaría de Cultura de Oaxaca / Secretaría de Turismo",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_057",
+    "en": "What is the capital city of Cuba?",
+    "es": "¿Cuál es la capital de Cuba?",
+    "sub_en": "Havana|Santiago de Cuba|Trinidad|Varadero",
+    "sub_es": "La Habana|Santiago de Cuba|Trinidad|Varadero",
+    "extra_en": "Havana, La Habana || Source: UNESCO World Heritage Centre — Old Havana",
+    "extra_es": "La Habana, Habana || Fuente: Patrimonio Mundial de la UNESCO — La Habana Vieja",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_058",
+    "en": "Which jungle Maya site in Chiapas is renowned for its intricate stucco sculpture and royal tomb?",
+    "es": "¿Qué ciudad maya en la selva de Chiapas destaca por sus relieves en estuco y su tumba real?",
+    "sub_en": "Palenque|Chichén Itzá|Mayapán|Labná",
+    "sub_es": "Palenque|Chichén Itzá|Mayapán|Labná",
+    "extra_en": "Palenque, Lakamha || Source: INAH / UNESCO World Heritage Centre — Pre-Hispanic City and National Park of Palenque",
+    "extra_es": "Palenque, Lakamha || Fuente: INAH / Patrimonio Mundial de la UNESCO — Ciudad prehispánica y parque nacional de Palenque",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_059",
+    "en": "Which northern industrial city is the capital of Nuevo León and sits beneath Cerro de la Silla?",
+    "es": "¿Qué ciudad industrial es capital de Nuevo León y se alza al pie del Cerro de la Silla?",
+    "sub_en": "Monterrey|Saltillo|Torreón|Hermosillo",
+    "sub_es": "Monterrey|Saltillo|Torreón|Hermosillo",
+    "extra_en": "Monterrey || Source: INEGI — Información geográfica de Nuevo León",
+    "extra_es": "Monterrey || Fuente: INEGI — Información geográfica de Nuevo León",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_060",
+    "en": "Which long, narrow country stretches along South America's southwestern coast?",
+    "es": "¿Qué país largo y estrecho se extiende a lo largo de la costa suroeste de Sudamérica?",
+    "sub_en": "Chile|Peru|Ecuador|Uruguay",
+    "sub_es": "Chile|Perú|Ecuador|Uruguay",
+    "extra_en": "Chile || Source: Britannica — Chile",
+    "extra_es": "Chile || Fuente: Britannica — Chile",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_061",
+    "en": "Which massive ancient pyramid in Puebla holds the record for the largest pyramid by volume on Earth?",
+    "es": "¿Qué gran pirámide antigua de Puebla es la más grande del mundo por volumen?",
+    "sub_en": "Great Pyramid of Cholula|Pyramid of the Sun|El Castillo|Temple of the Niches",
+    "sub_es": "Gran Pirámide de Cholula|Pirámide del Sol|El Castillo|Pirámide de los Nichos",
+    "extra_en": "Cholula, Great Pyramid of Cholula, Tlachihualtepetl || Source: INAH — Zona Arqueológica de Cholula",
+    "extra_es": "Cholula, Gran Pirámide de Cholula, Tlachihualtépetl || Fuente: INAH — Zona Arqueológica de Cholula",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_062",
+    "en": "How many federal entities make up Mexico (including Mexico City)?",
+    "es": "¿Cuántas entidades federativas conforman México (incluyendo la Ciudad de México)?",
+    "sub_en": "32|31|30|28",
+    "sub_es": "32|31|30|28",
+    "extra_en": "32, thirty-two || Source: Constitución Política de los Estados Unidos Mexicanos / INEGI",
+    "extra_es": "32, treinta y dos || Fuente: Constitución Política de los Estados Unidos Mexicanos / INEGI",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_063",
+    "en": "Which Central American country abolished its standing army in 1948 and protects vast cloud forests?",
+    "es": "¿Qué país centroamericano abolió su ejército en 1948 y protege extensos bosques nubosos?",
+    "sub_en": "Costa Rica|Panama|Belize|El Salvador",
+    "sub_es": "Costa Rica|Panamá|Belice|El Salvador",
+    "extra_en": "Costa Rica || Source: UNESCO / Britannica — Costa Rica",
+    "extra_es": "Costa Rica || Fuente: UNESCO / Britannica — Costa Rica",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_064",
+    "en": "How many total steps symbolize the solar year on El Castillo pyramid at Chichén Itzá?",
+    "es": "¿Cuántos escalones totales simbolizan el año solar en El Castillo de Chichén Itzá?",
+    "sub_en": "365|260|360|520",
+    "sub_es": "365|260|360|520",
+    "extra_en": "365, three hundred sixty-five || Source: INAH — Zona Arqueológica de Chichén Itzá",
+    "extra_es": "365, trescientos sesenta y cinco || Fuente: INAH — Zona Arqueológica de Chichén Itzá",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_065",
+    "en": "What river forms much of the natural border between Mexico and the U.S. state of Texas?",
+    "es": "¿Qué río forma gran parte de la frontera natural entre México y Texas?",
+    "sub_en": "Río Bravo (Rio Grande)|Río Lerma|Río Usumacinta|Río Balsas",
+    "sub_es": "Río Bravo|Río Lerma|Río Usumacinta|Río Balsas",
+    "extra_en": "Rio Bravo, Rio Grande || Source: INEGI / IBWC — International Boundary and Water Commission",
+    "extra_es": "Río Bravo, Rio Bravo || Fuente: INEGI / CILA — Comisión Internacional de Límites y Aguas",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_066",
+    "en": "What is the traditional partnered music and dance style born in the Río de la Plata region of Argentina and Uruguay?",
+    "es": "¿Qué música y baile tradicional nació en el Río de la Plata entre Argentina y Uruguay?",
+    "sub_en": "Tango|Salsa|Cumbia|Bossa nova",
+    "sub_es": "Tango|Salsa|Cumbia|Bossa nova",
+    "extra_en": "Tango || Source: UNESCO Intangible Cultural Heritage — Tango",
+    "extra_es": "Tango || Fuente: Patrimonio Cultural Inmaterial de la UNESCO — El Tango",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_067",
+    "en": "During which celestial events does a shadow serpent descend the stairway of El Castillo?",
+    "es": "¿Durante qué eventos astronómicos desciende una serpiente de sombra por El Castillo?",
+    "sub_en": "Equinoxes|Solstices|Lunar eclipses|Full moons",
+    "sub_es": "Equinoccios|Solsticios|Eclipses lunares|Lunas llenas",
+    "extra_en": "Equinoxes, spring and autumn equinoxes || Source: INAH — Zona Arqueológica de Chichén Itzá",
+    "extra_es": "Equinoccios, equinoccio de primavera y otoño || Fuente: INAH — Zona Arqueológica de Chichén Itzá",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_068",
+    "en": "What traditional Mexican Christmas reenactment features processions, songs, and star-shaped piñatas?",
+    "es": "¿Qué celebración navideña mexicana incluye procesiones, cantos y piñatas de siete picos?",
+    "sub_en": "Las Posadas|Pastorela|Día de Reyes|Carnaval",
+    "sub_es": "Las Posadas|Pastorela|Día de Reyes|Carnaval",
+    "extra_en": "Las Posadas, Posadas || Source: Secretaría de Cultura de México — Patrimonio Cultural",
+    "extra_es": "Las Posadas, Posadas || Fuente: Secretaría de Cultura de México — Patrimonio Cultural",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_069",
+    "en": "Which massive tropical animal is the largest living rodent and lives near South American rivers?",
+    "es": "¿Cuál es el roedor vivo más grande del mundo y habita cerca de ríos sudamericanos?",
+    "sub_en": "Capybara|Tapir|Pacarana|Agouti",
+    "sub_es": "Capibara|Tapir|Pacarana|Agutí",
+    "extra_en": "Capybara, carpincho || Source: Smithsonian National Zoo / Britannica",
+    "extra_es": "Capibara, carpincho, chigüire || Fuente: Smithsonian National Zoo / Britannica",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_070",
+    "en": "Which Maya hero-god of the wind and feathered serpent shares a temple name at Chichén Itzá?",
+    "es": "¿Cómo llamaban los mayas yucatecos a la Serpiente Emplumada venerada en Chichén Itzá?",
+    "sub_en": "Kukulkán|Chaac|Itzamná|Kinich Ahau",
+    "sub_es": "Kukulkán|Chaac|Itzamná|Kinich Ahau",
+    "extra_en": "Kukulkan, Kukulkán || Source: INAH / UNESCO — Pre-Hispanic City of Chichen-Itza",
+    "extra_es": "Kukulkan, Kukulkán || Fuente: INAH / UNESCO — Ciudad prehispánica de Chichén Itzá",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_071",
+    "en": "Which sweet bread ring eaten on January 6 hides tiny figurines inside?",
+    "es": "¿Qué pan dulce en forma de aro que se parte el 6 de enero esconde pequeñas figuras dentro?",
+    "sub_en": "Rosca de Reyes|Pan de muerto|Concha|Capirotada",
+    "sub_es": "Rosca de Reyes|Pan de muerto|Concha|Capirotada",
+    "extra_en": "Rosca de Reyes, Three Kings bread || Source: Secretaría de Cultura de México",
+    "extra_es": "Rosca de Reyes, rosca || Fuente: Secretaría de Cultura de México",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_072",
+    "en": "Which iconic big cat of the Americas is the largest feline in the Western Hemisphere?",
+    "es": "¿Qué felino emblemático de América es el más grande del hemisferio occidental?",
+    "sub_en": "Jaguar|Puma|Ocelot|Jaguarundi",
+    "sub_es": "Jaguar|Puma|Ocelote|Jaguarundi",
+    "extra_en": "Jaguar, Panthera onca || Source: CONABIO / Smithsonian National Zoo",
+    "extra_es": "Jaguar, Panthera onca, yaguareté || Fuente: CONABIO / Smithsonian National Zoo",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_073",
+    "en": "What material were the ancient Mesoamerican ballgame balls made from?",
+    "es": "¿De qué material se fabricaban las pelotas del antiguo juego de pelota mesoamericano?",
+    "sub_en": "Natural rubber|Fired clay|Carved limestone|Braided cotton",
+    "sub_es": "Hule natural|Barro cocido|Piedra caliza|Algodón trenzado",
+    "extra_en": "Natural rubber, rubber || Source: INAH / Museo Nacional de Antropología — Mesoamerican Ballgame",
+    "extra_es": "Hule, hule natural, caucho || Fuente: INAH / Museo Nacional de Antropología — Juego de pelota mesoamericano",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_074",
+    "en": "Which traditional corn-dough dish is steamed inside corn husks or banana leaves across Mexico?",
+    "es": "¿Qué platillo tradicional de masa de maíz se cuece al vapor envuelto en hojas de maíz o plátano?",
+    "sub_en": "Tamal|Tlacoyo|Enchilada|Pozole",
+    "sub_es": "Tamal|Tlacoyo|Enchilada|Pozole",
+    "extra_en": "Tamal, tamale, tamales || Source: UNESCO — Traditional Mexican Cuisine / Larousse Cocina",
+    "extra_es": "Tamal, tamales || Fuente: UNESCO — Cocina tradicional mexicana / Larousse Cocina",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_075",
+    "en": "What is the capital city of Peru?",
+    "es": "¿Cuál es la capital de Perú?",
+    "sub_en": "Lima|Cusco|Trujillo|Iquitos",
+    "sub_es": "Lima|Cusco|Trujillo|Iquitos",
+    "extra_en": "Lima || Source: UNESCO World Heritage Centre — Historic Centre of Lima",
+    "extra_es": "Lima || Fuente: Patrimonio Mundial de la UNESCO — Centro histórico de Lima",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_076",
+    "en": "Which Mexican state is home to the pre-Hispanic Pyramid of the Niches at El Tajín?",
+    "es": "¿En qué estado mexicano se encuentra la Pirámide de los Nichos, en El Tajín?",
+    "sub_en": "Veracruz|Tabasco|Tamaulipas|Puebla",
+    "sub_es": "Veracruz|Tabasco|Tamaulipas|Puebla",
+    "extra_en": "Veracruz || Source: INAH / UNESCO World Heritage Centre — El Tajín, Pre-Hispanic City",
+    "extra_es": "Veracruz || Fuente: INAH / Patrimonio Mundial de la UNESCO — El Tajín, ciudad prehispánica",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_077",
+    "en": "Which world-famous stadium in Mexico City hosted the World Cup finals in 1970 and 1986?",
+    "es": "¿Qué célebre estadio de la Ciudad de México fue sede de las finales mundialistas de 1970 y 1986?",
+    "sub_en": "Estadio Azteca|Estadio Olímpico|Estadio Jalisco|Estadio BBVA",
+    "sub_es": "Estadio Azteca|Estadio Olímpico Universitario|Estadio Jalisco|Estadio BBVA",
+    "extra_en": "Estadio Azteca, Azteca Stadium || Source: FIFA — World Cup Finals Archive",
+    "extra_es": "Estadio Azteca, El Coloso de Santa Úrsula || Fuente: FIFA — Archivo de finales de la Copa del Mundo",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_078",
+    "en": "Which colorful toucan species with a huge orange bill is iconic to tropical Latin America?",
+    "es": "¿Qué tucán de enorme pico naranja brillante es emblema de las selvas tropicales de Latinoamérica?",
+    "sub_en": "Toco toucan|Quetzal|Scarlet macaw|Harpy eagle",
+    "sub_es": "Tucán toco|Quetzal|Guacamaya roja|Águila arpía",
+    "extra_en": "Toco toucan, Ramphastos toco || Source: Smithsonian National Zoo / Britannica",
+    "extra_es": "Tucán toco, Ramphastos toco || Fuente: Smithsonian National Zoo / Britannica",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_079",
+    "en": "What knotted string device did the Inca use to keep census and accounting records?",
+    "es": "¿Qué sistema de cuerdas anudadas usaban los incas para llevar censos y contabilidad?",
+    "sub_en": "Quipu|Codex|Stela|Abacus",
+    "sub_es": "Quipu|Códice|Estela|Ábaco",
+    "extra_en": "Quipu, khipu || Source: Smithsonian NMAI / Britannica — Quipu",
+    "extra_es": "Quipu, khipu || Fuente: Britannica / UNESCO — Quipu inca",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_080",
+    "en": "Which Mexican comic actor became globally beloved as 'Cantinflas'?",
+    "es": "¿Qué comediante mexicano alcanzó fama mundial con el personaje de «Cantinflas»?",
+    "sub_en": "Mario Moreno|Germán Valdés|Roberto Gómez Bolaños|Gaspar Henaine",
+    "sub_es": "Mario Moreno|Germán Valdés|Roberto Gómez Bolaños|Gaspar Henaine",
+    "extra_en": "Mario Moreno, Mario Moreno Reyes || Source: Cineteca Nacional / Secretaría de Cultura de México",
+    "extra_es": "Mario Moreno, Mario Moreno Reyes || Fuente: Cineteca Nacional / Secretaría de Cultura de México",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_081",
+    "en": "Which northern Chilean desert is the driest non-polar desert on Earth?",
+    "es": "¿Qué desierto del norte de Chile es el desierto no polar más árido de la Tierra?",
+    "sub_en": "Atacama Desert|Sonoran Desert|Sechura Desert|Monte Desert",
+    "sub_es": "Desierto de Atacama|Desierto de Sonora|Desierto de Sechura|Desierto del Monte",
+    "extra_en": "Atacama, Atacama Desert || Source: NASA Earth Observatory / Britannica",
+    "extra_es": "Atacama, desierto de Atacama || Fuente: NASA Earth Observatory / Britannica",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_082",
+    "en": "Which ancient sacred city in the State of Mexico means 'Place of the Gods' in Nahuatl?",
+    "es": "¿Qué antigua ciudad sagrada del Estado de México significa «lugar donde nacen los dioses»?",
+    "sub_en": "Teotihuacan|Tula|Tzintzuntzan|Calixtlahuaca",
+    "sub_es": "Teotihuacan|Tula|Tzintzuntzan|Calixtlahuaca",
+    "extra_en": "Teotihuacan, Teotihuacán || Source: INAH — Zona Arqueológica de Teotihuacan",
+    "extra_es": "Teotihuacan, Teotihuacán || Fuente: INAH — Zona Arqueológica de Teotihuacan",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_083",
+    "en": "Which colonial city in central Mexico is famous for colorful hillside alleys, tunnels, and the Cervantino festival?",
+    "es": "¿Qué ciudad colonial del centro de México es famosa por sus túneles, callejones y el Festival Cervantino?",
+    "sub_en": "Guanajuato|León|Irapuato|Celaya",
+    "sub_es": "Guanajuato|León|Irapuato|Celaya",
+    "extra_en": "Guanajuato, Guanajuato City || Source: UNESCO World Heritage Centre — Historic Town of Guanajuato",
+    "extra_es": "Guanajuato, ciudad de Guanajuato || Fuente: Patrimonio Mundial de la UNESCO — Ciudad histórica de Guanajuato",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_084",
+    "en": "Which country in South America is famous for its coffee triangle and emerald mines?",
+    "es": "¿Qué país sudamericano es mundialmente famoso por su Eje Cafetero y sus esmeraldas?",
+    "sub_en": "Colombia|Venezuela|Paraguay|Uruguay",
+    "sub_es": "Colombia|Venezuela|Paraguay|Uruguay",
+    "extra_en": "Colombia || Source: UNESCO World Heritage Centre — Coffee Cultural Landscape of Colombia",
+    "extra_es": "Colombia || Fuente: Patrimonio Mundial de la UNESCO — Paisaje cultural cafetero de Colombia",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_085",
+    "en": "Which Mexica ruler received Hernán Cortés in Tenochtitlan in November 1519?",
+    "es": "¿Qué tlatoani mexica recibió a Hernán Cortés en Tenochtitlan en noviembre de 1519?",
+    "sub_en": "Moctezuma II|Cuauhtémoc|Itzcóatl|Ahuízotl",
+    "sub_es": "Moctezuma II|Cuauhtémoc|Itzcóatl|Ahuízotl",
+    "extra_en": "Moctezuma II, Moctezuma Xocoyotzin || Source: INAH / El Colegio de México — Historia mínima de México",
+    "extra_es": "Moctezuma II, Moctezuma Xocoyotzin || Fuente: INAH / El Colegio de México — Historia mínima de México",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_086",
+    "en": "What beloved Mexican muralist married Frida Kahlo and painted 'Man at the Crossroads'?",
+    "es": "¿Qué muralista mexicano estuvo casado con Frida Kahlo y pintó el mural del Palacio Nacional?",
+    "sub_en": "Diego Rivera|David Alfaro Siqueiros|José Clemente Orozco|Rufino Tamayo",
+    "sub_es": "Diego Rivera|David Alfaro Siqueiros|José Clemente Orozco|Rufino Tamayo",
+    "extra_en": "Diego Rivera || Source: INBAL — Secretaría de Cultura de México",
+    "extra_es": "Diego Rivera || Fuente: INBAL — Secretaría de Cultura de México",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_087",
+    "en": "What is the capital city of Uruguay?",
+    "es": "¿Cuál es la capital de Uruguay?",
+    "sub_en": "Montevideo|Punta del Este|Salto|Colonia",
+    "sub_es": "Montevideo|Punta del Este|Salto|Colonia",
+    "extra_en": "Montevideo || Source: INE Uruguay / Britannica",
+    "extra_es": "Montevideo || Fuente: INE Uruguay / Britannica",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_088",
+    "en": "Who was the last Mexica tlatoani (ruler) of Tenochtitlan who led its defense in 1521?",
+    "es": "¿Quién fue el último tlatoani mexica de Tenochtitlan que encabezó su defensa en 1521?",
+    "sub_en": "Cuauhtémoc|Cuitláhuac|Moctezuma II|Nezahualcóyotl",
+    "sub_es": "Cuauhtémoc|Cuitláhuac|Moctezuma II|Nezahualcóyotl",
+    "extra_en": "Cuauhtemoc, Cuauhtémoc || Source: INAH / El Colegio de México — Historia general de México",
+    "extra_es": "Cuauhtemoc, Cuauhtémoc || Fuente: INAH / El Colegio de México — Historia general de México",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_089",
+    "en": "What bright red plant used worldwide as a Christmas flower is native to Mexico?",
+    "es": "¿Qué planta de hojas rojas usada en Navidad en todo el mundo es originaria de México?",
+    "sub_en": "Poinsettia|Hibiscus|Sunflower|Tulip",
+    "sub_es": "Nochebuena|Flor de Jamaica|Girasol|Tulipán",
+    "extra_en": "Poinsettia, Nochebuena, cuetlaxochitl || Source: CONABIO / UNAM — Euphorbia pulcherrima",
+    "extra_es": "Nochebuena, cuetlaxóchitl || Fuente: CONABIO / UNAM — Euphorbia pulcherrima",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_090",
+    "en": "Which festive Brazilian city hosts the world-famous Carnival centered around the Sambadrome?",
+    "es": "¿Qué ciudad brasileña celebra el mundialmente famoso Carnaval del Sambódromo?",
+    "sub_en": "Rio de Janeiro|Brasília|Curitiba|Porto Alegre",
+    "sub_es": "Río de Janeiro|Brasilia|Curitiba|Porto Alegre",
+    "extra_en": "Rio de Janeiro, Rio || Source: Britannica — Rio Carnival / Embratur",
+    "extra_es": "Río de Janeiro, Rio de Janeiro || Fuente: Britannica — Carnaval de Río",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_091",
+    "en": "Which famous pre-Hispanic site in southern Peru features giant desert drawings of animals?",
+    "es": "¿Qué famoso sitio prehispánico del sur de Perú presenta enormes figuras de animales en el desierto?",
+    "sub_en": "Nazca Lines|Tiwanaku|Caral|Pachacamac",
+    "sub_es": "Líneas de Nazca|Tiwanaku|Caral|Pachacámac",
+    "extra_en": "Nazca Lines, Nasca Lines || Source: UNESCO World Heritage Centre — Lines and Geoglyphs of Nasca and Palpa",
+    "extra_es": "Líneas de Nazca, geoglifos de Nazca || Fuente: Patrimonio Mundial de la UNESCO — Líneas y geoglifos de Nazca y Palpa",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_092",
+    "en": "Which Mexican scientist shared the 1995 Nobel Prize in Chemistry for work on the ozone layer?",
+    "es": "¿Qué científico mexicano compartió el Premio Nobel de Química en 1995 por sus estudios del ozono?",
+    "sub_en": "Mario Molina|Luis Miramontes|Guillermo Haro|Rodolfo Neri Vela",
+    "sub_es": "Mario Molina|Luis Miramontes|Guillermo Haro|Rodolfo Neri Vela",
+    "extra_en": "Mario Molina, Mario J. Molina || Source: Nobel Prize Committee — Chemistry 1995",
+    "extra_es": "Mario Molina, Mario José Molina || Fuente: Comité del Nobel — Premio Nobel de Química 1995",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_093",
+    "en": "Which large flightless bird of South American grasslands resembles a smaller ostrich?",
+    "es": "¿Qué gran ave no voladora de las llanuras sudamericanas se asemeja a un avestruz más pequeño?",
+    "sub_en": "Rhea|Emu|Cassowary|Seriema",
+    "sub_es": "Ñandú|Emú|Casuario|Chuña",
+    "extra_en": "Rhea, greater rhea, nandu || Source: Smithsonian National Zoo / Britannica — Rhea",
+    "extra_es": "Ñandú, nandu, suri, Rhea americana || Fuente: Smithsonian / Britannica — Ñandú (Rhea americana)",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_094",
+    "en": "What precious green stone did the Olmec, Maya, and Mexica value even more than gold?",
+    "es": "¿Qué piedra verde preciosa valoraban olmecas, mayas y mexicas incluso más que el oro?",
+    "sub_en": "Jade|Emerald|Turquoise|Malachite",
+    "sub_es": "Jade|Esmeralda|Turquesa|Malaquita",
+    "extra_en": "Jade, jadeite || Source: Museo Nacional de Antropología (INAH) — Mesoamerican Collections",
+    "extra_es": "Jade, jadeíta || Fuente: Museo Nacional de Antropología (INAH) — Colecciones mesoamericanas",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_095",
+    "en": "Which Mexican state is known worldwide as the home of the historic town of Tequila?",
+    "es": "¿En qué estado mexicano se ubica el pueblo histórico de Tequila?",
+    "sub_en": "Jalisco|Michoacán|Guanajuato|Zacatecas",
+    "sub_es": "Jalisco|Michoacán|Guanajuato|Zacatecas",
+    "extra_en": "Jalisco || Source: UNESCO World Heritage Centre — Agave Landscape and Ancient Industrial Facilities of Tequila",
+    "extra_es": "Jalisco || Fuente: Patrimonio Mundial de la UNESCO — Paisaje agavero y antiguas instalaciones industriales de Tequila",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_096",
+    "en": "Which Caribbean nation shares the island of Hispaniola with Haiti?",
+    "es": "¿Qué nación caribeña comparte la isla de La Española con Haití?",
+    "sub_en": "Dominican Republic|Jamaica|Puerto Rico|Barbados",
+    "sub_es": "República Dominicana|Jamaica|Puerto Rico|Barbados",
+    "extra_en": "Dominican Republic || Source: Britannica — Hispaniola",
+    "extra_es": "República Dominicana || Fuente: Britannica — La Española",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_097",
+    "en": "In ancient Mesoamerica, which cacao-based beverage was reserved for royalty and ceremonies?",
+    "es": "En la antigua Mesoamérica, ¿qué bebida ritual elaborada con cacao estaba reservada a la nobleza?",
+    "sub_en": "Chocolate|Pulque|Tejuino|Horchata",
+    "sub_es": "Chocolate|Pulque|Tejuino|Horchata",
+    "extra_en": "Chocolate, xocolatl || Source: Smithsonian NMAI / Secretaría de Cultura de México",
+    "extra_es": "Chocolate, xocolatl || Fuente: Secretaría de Cultura de México / UNAM",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_1_098",
+    "en": "What historic 1862 victory over French forces is commemorated every year on Cinco de Mayo?",
+    "es": "¿Qué histórica batalla de 1862 contra fuerzas francesas se conmemora cada Cinco de Mayo?",
+    "sub_en": "Battle of Puebla|Battle of Chapultepec|Battle of Celaya|Battle of Alamo",
+    "sub_es": "Batalla de Puebla|Batalla de Chapultepec|Batalla de Celaya|Batalla de Zacatecas",
+    "extra_en": "Battle of Puebla, 1862 Battle of Puebla || Source: INAH / Secretaría de la Defensa Nacional — Archivo histórico",
+    "extra_es": "Batalla de Puebla || Fuente: INAH / El Colegio de México — Historia de México",
+    "tag": "l1:art_mx_icons"
+  },
+  {
+    "id": "m_mx_1_099",
+    "en": "What is the smallest country in continental Central America by area?",
+    "es": "¿Cuál es el país más pequeño de América Central continental por superficie?",
+    "sub_en": "El Salvador|Belize|Costa Rica|Panama",
+    "sub_es": "El Salvador|Belice|Costa Rica|Panamá",
+    "extra_en": "El Salvador || Source: Britannica — El Salvador",
+    "extra_es": "El Salvador || Fuente: Britannica — El Salvador",
+    "tag": "l1:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_1_100",
+    "en": "Which museum in Mexico City's Chapultepec Park holds the original Mexica Sun Stone?",
+    "es": "¿Qué famoso museo de la Ciudad de México resguarda la Piedra del Sol original?",
+    "sub_en": "National Anthropology Museum|Templo Mayor Museum|Museo Soumaya|Palacio de Bellas Artes",
+    "sub_es": "Museo Nacional de Antropología|Museo del Templo Mayor|Museo Soumaya|Palacio de Bellas Artes",
+    "extra_en": "National Anthropology Museum, Museo Nacional de Antropología || Source: INAH — Museo Nacional de Antropología",
+    "extra_es": "Museo Nacional de Antropología, MNA || Fuente: INAH — Museo Nacional de Antropología",
+    "tag": "l1:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_001",
+    "en": "On what exact date did the Paricutín volcano suddenly erupt out of a cornfield in Michoacán?",
+    "es": "¿En qué fecha exacta nació el volcán Paricutín en una milpa de Michoacán?",
+    "sub_en": "February 20, 1943|May 14, 1938|September 19, 1985|March 28, 1982",
+    "sub_es": "20 de febrero de 1943|14 de mayo de 1938|19 de septiembre de 1985|28 de marzo de 1982",
+    "extra_en": "February 20 1943, 1943-02-20 || Source: Servicio Geológico Mexicano / Britannica — Paricutín",
+    "extra_es": "20 de febrero de 1943, 1943 || Fuente: Servicio Geológico Mexicano / UNAM — Instituto de Geofísica",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_002",
+    "en": "According to Argentina's National Geographic Institute, what is Mount Aconcagua's official height?",
+    "es": "Según el IGN de Argentina, ¿cuál es la altura oficial del cerro Aconcagua?",
+    "sub_en": "6,960.8 m|6,542 m|7,120 m|5,895 m",
+    "sub_es": "6,960.8 m|6,542 m|7,120 m|5,895 m",
+    "extra_en": "6960.8 m, 6961 m, 6961 || Source: Instituto Geográfico Nacional (Argentina) — Altura oficial del Aconcagua",
+    "extra_es": "6960.8 m, 6961 m, 6961 || Fuente: Instituto Geográfico Nacional (Argentina) — Altura oficial del Aconcagua",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_003",
+    "en": "How many colossal basalt stone heads of the Olmec civilization have been discovered to date?",
+    "es": "¿Cuántas cabezas colosales de piedra de la cultura olmeca se han descubierto hasta la fecha?",
+    "sub_en": "17|12|24|9",
+    "sub_es": "17|12|24|9",
+    "extra_en": "17, seventeen || Source: INAH / Museo de Antropología de Xalapa",
+    "extra_es": "17, diecisiete || Fuente: INAH / Museo de Antropología de Xalapa",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_004",
+    "en": "In which city was Mexico's current federal Constitution promulgated on February 5, 1917?",
+    "es": "¿En qué ciudad se promulgó la actual Constitución de México el 5 de febrero de 1917?",
+    "sub_en": "Querétaro|Mexico City|Veracruz|Aguascalientes",
+    "sub_es": "Querétaro|Ciudad de México|Veracruz|Aguascalientes",
+    "extra_en": "Queretaro, Querétaro, Santiago de Querétaro || Source: Cámara de Diputados / INAH — Constitución de 1917",
+    "extra_es": "Querétaro, Queretaro, Santiago de Querétaro || Fuente: Cámara de Diputados / INAH — Constitución de 1917",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_005",
+    "en": "Which Chilean poet won the 1945 Nobel Prize in Literature, the first Latin American to receive it?",
+    "es": "¿Qué poeta chilena fue la primera persona latinoamericana en ganar el Nobel de Literatura en 1945?",
+    "sub_en": "Gabriela Mistral|Violeta Parra|Isabel Allende|Alfonsina Storni",
+    "sub_es": "Gabriela Mistral|Violeta Parra|Isabel Allende|Alfonsina Storni",
+    "extra_en": "Gabriela Mistral, Lucila Godoy Alcayaga || Source: Nobel Prize Committee — Literature 1945",
+    "extra_es": "Gabriela Mistral, Lucila Godoy Alcayaga || Fuente: Comité del Nobel — Premio Nobel de Literatura 1945",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_006",
+    "en": "Which Maya archaeological site in Chiapas is famed for its vivid eighth-century painted wall murals?",
+    "es": "¿Qué sitio maya en la selva de Chiapas es célebre por sus vibrantes murales policromos del siglo VIII?",
+    "sub_en": "Bonampak|Yaxchilán|Toniná|Edzná",
+    "sub_es": "Bonampak|Yaxchilán|Toniná|Edzná",
+    "extra_en": "Bonampak || Source: INAH — Zona Arqueológica de Bonampak",
+    "extra_es": "Bonampak || Fuente: INAH — Zona Arqueológica de Bonampak",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_007",
+    "en": "Which Mexican engineer patented the chromoscopic color television adapter in 1940 at age 23?",
+    "es": "¿Qué ingeniero mexicano patentó en 1940, a los 23 años, el adaptador cromoscópico para TV a color?",
+    "sub_en": "Guillermo González Camarena|Luis Miramontes|Heberto Castillo|Manuel Sandoval Vallarta",
+    "sub_es": "Guillermo González Camarena|Luis Miramontes|Heberto Castillo|Manuel Sandoval Vallarta",
+    "extra_en": "Guillermo Gonzalez Camarena, Camarena || Source: Archivo General de la Nación (México) / Patente Mexicana 40235",
+    "extra_es": "Guillermo González Camarena, González Camarena || Fuente: Archivo General de la Nación (México) / Patente Mexicana 40235",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_008",
+    "en": "Which Guatemalan novelist won the Nobel Prize in Literature in 1967?",
+    "es": "¿Qué novelista guatemalteco recibió el Premio Nobel de Literatura en 1967?",
+    "sub_en": "Miguel Ángel Asturias|Rigoberta Menchú|Augusto Monterroso|Otto René Castillo",
+    "sub_es": "Miguel Ángel Asturias|Rigoberta Menchú|Augusto Monterroso|Otto René Castillo",
+    "extra_en": "Miguel Angel Asturias, Miguel Ángel Asturias || Source: Nobel Prize Committee — Literature 1967",
+    "extra_es": "Miguel Ángel Asturias, Asturias || Fuente: Comité del Nobel — Premio Nobel de Literatura 1967",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_009",
+    "en": "What is the name of the great ruler buried inside the Temple of the Inscriptions at Palenque?",
+    "es": "¿Cómo se llama el gran gobernante sepultado en el Templo de las Inscripciones en Palenque?",
+    "sub_en": "K'inich Janaab' Pakal|Yik'in Chan K'awiil|Itzam K'an Ahk|18 Rabbit",
+    "sub_es": "K'inich Janaab' Pakal|Yik'in Chan K'awiil|Itzam K'an Ahk|18 Conejo",
+    "extra_en": "Pakal, Pakal the Great, K'inich Janaab' Pakal || Source: INAH — Zona Arqueológica de Palenque",
+    "extra_es": "Pakal, Pakal el Grande, K'inich Janaab' Pakal || Fuente: INAH — Zona Arqueológica de Palenque",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_010",
+    "en": "Who designed the modern National Museum of Anthropology in Chapultepec, inaugurated in 1964?",
+    "es": "¿Qué arquitecto dirigió el diseño del Museo Nacional de Antropología inaugurado en 1964?",
+    "sub_en": "Pedro Ramírez Vázquez|Luis Barragán|Mario Pani|Félix Candela",
+    "sub_es": "Pedro Ramírez Vázquez|Luis Barragán|Mario Pani|Félix Candela",
+    "extra_en": "Pedro Ramirez Vazquez, Pedro Ramírez Vázquez || Source: INAH — Museo Nacional de Antropología (Historia y arquitectura)",
+    "extra_es": "Pedro Ramírez Vázquez, Ramírez Vázquez || Fuente: INAH — Museo Nacional de Antropología (Historia y arquitectura)",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_011",
+    "en": "In what year did Chilean poet Pablo Neruda win the Nobel Prize in Literature?",
+    "es": "¿En qué año ganó el poeta chileno Pablo Neruda el Premio Nobel de Literatura?",
+    "sub_en": "1971|1965|1979|1982",
+    "sub_es": "1971|1965|1979|1982",
+    "extra_en": "1971 || Source: Nobel Prize Committee — Literature 1971",
+    "extra_es": "1971 || Fuente: Comité del Nobel — Premio Nobel de Literatura 1971",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_012",
+    "en": "How many days long was the sacred Mesoamerican ritual calendar known as Tzolk'in or Tonalpohualli?",
+    "es": "¿Cuántos días tenía el calendario ritual mesoamericano llamado Tzolk'in o Tonalpohualli?",
+    "sub_en": "260|365|360|180",
+    "sub_es": "260|365|360|180",
+    "extra_en": "260, two hundred sixty || Source: Museo Nacional de Antropología (INAH) / UNAM",
+    "extra_es": "260, doscientos sesenta || Fuente: Museo Nacional de Antropología (INAH) / UNAM",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_013",
+    "en": "Which Mexican architect became the only Latin American to win the Pritzker Prize in 1980?",
+    "es": "¿Qué arquitecto mexicano ganó el Premio Pritzker en 1980 por su arquitectura de luz y color?",
+    "sub_en": "Luis Barragán|Ricardo Legorreta|Teodoro González de León|Juan O'Gorman",
+    "sub_es": "Luis Barragán|Ricardo Legorreta|Teodoro González de León|Juan O'Gorman",
+    "extra_en": "Luis Barragan, Luis Barragán || Source: UNESCO — Luis Barragán House and Studio / Pritzker Prize",
+    "extra_es": "Luis Barragán, Barragán || Fuente: UNESCO — Casa y estudio de Luis Barragán / Premio Pritzker",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_014",
+    "en": "Which Peruvian author received the Nobel Prize in Literature in 2010?",
+    "es": "¿Qué escritor peruano recibió el Premio Nobel de Literatura en 2010?",
+    "sub_en": "Mario Vargas Llosa|César Vallejo|José María Arguedas|Julio Ramón Ribeyro",
+    "sub_es": "Mario Vargas Llosa|César Vallejo|José María Arguedas|Julio Ramón Ribeyro",
+    "extra_en": "Mario Vargas Llosa, Vargas Llosa || Source: Nobel Prize Committee — Literature 2010",
+    "extra_es": "Mario Vargas Llosa, Vargas Llosa || Fuente: Comité del Nobel — Premio Nobel de Literatura 2010",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_015",
+    "en": "After how many solar years did the 260-day and 365-day calendars realign in a Calendar Round?",
+    "es": "¿Cada cuántos años solares coincidían el calendario ritual de 260 días y el solar de 365?",
+    "sub_en": "52|40|60|100",
+    "sub_es": "52|40|60|100",
+    "extra_en": "52, fifty-two years || Source: INAH — Museo Nacional de Antropología / Britannica",
+    "extra_es": "52, cincuenta y dos años || Fuente: INAH — Museo Nacional de Antropología / Britannica",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_016",
+    "en": "In what year did Mexico City Metro Line 1 open between Zaragoza and Chapultepec?",
+    "es": "¿En qué año se inauguró la Línea 1 del Metro de la Ciudad de México entre Zaragoza y Chapultepec?",
+    "sub_en": "1969|1965|1973|1978",
+    "sub_es": "1969|1965|1973|1978",
+    "extra_en": "1969, September 4 1969 || Source: Sistema de Transporte Colectivo Metro (CDMX)",
+    "extra_es": "1969, 4 de septiembre de 1969 || Fuente: Sistema de Transporte Colectivo Metro (CDMX)",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_017",
+    "en": "Approximately what surface elevation does Lake Titicaca sit at in the Andes?",
+    "es": "¿A qué altitud aproximada sobre el nivel del mar se encuentra el lago Titicaca?",
+    "sub_en": "3,812 m|2,640 m|4,520 m|1,950 m",
+    "sub_es": "3,812 m|2,640 m|4,520 m|1,950 m",
+    "extra_en": "3812 m, 3,812 meters || Source: Britannica — Lake Titicaca",
+    "extra_es": "3,812 m, 3812 metros || Fuente: Britannica — Lago Titicaca",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_018",
+    "en": "Which ancient Andean ceremonial center in Bolivia near Lake Titicaca features the Gate of the Sun?",
+    "es": "¿Qué antiguo centro ceremonial andino en Bolivia destaca por la Puerta del Sol cerca del lago Titicaca?",
+    "sub_en": "Tiwanaku|Chavín de Huántar|Pachacamac|Chan Chan",
+    "sub_es": "Tiwanaku|Chavín de Huántar|Pachacámac|Chan Chan",
+    "extra_en": "Tiwanaku, Tiahuanaco || Source: UNESCO World Heritage Centre — Tiwanaku: Spiritual and Political Centre",
+    "extra_es": "Tiwanaku, Tiahuanaco || Fuente: Patrimonio Mundial de la UNESCO — Tiwanaku: centro espiritual y político",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_019",
+    "en": "Which Mexican diplomat won the 1982 Nobel Peace Prize for advancing the Treaty of Tlatelolco?",
+    "es": "¿Qué diplomático mexicano recibió el Nobel de la Paz en 1982 por impulsar el Tratado de Tlatelolco?",
+    "sub_en": "Alfonso García Robles|Isidro Fabela|Jaime Torres Bodet|José Vasconcelos",
+    "sub_es": "Alfonso García Robles|Isidro Fabela|Jaime Torres Bodet|José Vasconcelos",
+    "extra_en": "Alfonso Garcia Robles, García Robles || Source: Nobel Prize Committee — Peace 1982",
+    "extra_es": "Alfonso García Robles, García Robles || Fuente: Comité del Nobel — Premio Nobel de la Paz 1982",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_020",
+    "en": "What is the total height of Angel Falls in Venezuela, the world's tallest uninterrupted waterfall?",
+    "es": "¿Cuál es la altura total del Salto Ángel en Venezuela, la cascada más alta del mundo?",
+    "sub_en": "979 m|745 m|1,240 m|512 m",
+    "sub_es": "979 m|745 m|1,240 m|512 m",
+    "extra_en": "979 m, 979 meters || Source: UNESCO World Heritage Centre — Canaima National Park",
+    "extra_es": "979 m, 979 metros || Fuente: Patrimonio Mundial de la UNESCO — Parque Nacional Canaima",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_021",
+    "en": "Which ancient Peruvian coastal city was the largest adobe city in the pre-Columbian Americas?",
+    "es": "¿Qué capital del Reino chimú en la costa norte de Perú fue la mayor ciudad de adobe de América?",
+    "sub_en": "Chan Chan|Caral|Cajamarca|Paracas",
+    "sub_es": "Chan Chan|Caral|Cajamarca|Paracas",
+    "extra_en": "Chan Chan || Source: UNESCO World Heritage Centre — Chan Chan Archaeological Zone",
+    "extra_es": "Chan Chan || Fuente: Patrimonio Mundial de la UNESCO — Zona arqueológica de Chan Chan",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_022",
+    "en": "Which monumental novel by Juan Rulfo takes place in the ghostly town of Comala?",
+    "es": "¿Qué célebre novela de Juan Rulfo transcurre en el pueblo fantasmal de Comala?",
+    "sub_en": "Pedro Páramo|The Underdogs|Aura|Like Water for Chocolate",
+    "sub_es": "Pedro Páramo|Los de abajo|Aura|Como agua para chocolate",
+    "extra_en": "Pedro Paramo, Pedro Páramo || Source: Secretaría de Cultura de México / UNAM — Enciclopedia de la Literatura en México",
+    "extra_es": "Pedro Páramo, Pedro Paramo || Fuente: Secretaría de Cultura de México / Enciclopedia de la Literatura en México",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_023",
+    "en": "About how many individual cascades make up the sweeping crescent of Iguazú Falls?",
+    "es": "¿Aproximadamente cuántas caídas de agua individuales conforman las cataratas del Iguazú?",
+    "sub_en": "275|85|140|520",
+    "sub_es": "275|85|140|520",
+    "extra_en": "275, around 275 || Source: UNESCO World Heritage Centre — Iguazu National Park",
+    "extra_es": "275, unas 275 || Fuente: Patrimonio Mundial de la UNESCO — Parque Nacional del Iguazú",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_024",
+    "en": "In what year were the historic centre of Oaxaca and Monte Albán inscribed as UNESCO World Heritage?",
+    "es": "¿En qué año fueron inscritos el centro histórico de Oaxaca y Monte Albán por la UNESCO?",
+    "sub_en": "1987|1979|1993|2001",
+    "sub_es": "1987|1979|1993|2001",
+    "extra_en": "1987 || Source: UNESCO World Heritage Centre — Historic Centre of Oaxaca and Monte Albán",
+    "extra_es": "1987 || Fuente: Patrimonio Mundial de la UNESCO — Centro histórico de Oaxaca y Monte Albán",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_025",
+    "en": "What 17th-century poet born in San Miguel Nepantla earned the nickname the 'Tenth Muse'?",
+    "es": "¿Qué poeta novohispana nacida en San Miguel Nepantla fue llamada la «Décima Musa»?",
+    "sub_en": "Sor Juana Inés de la Cruz|Elena Garro|Rosario Castellanos|Pita Amor",
+    "sub_es": "Sor Juana Inés de la Cruz|Elena Garro|Rosario Castellanos|Pita Amor",
+    "extra_en": "Sor Juana, Juana Inés de la Cruz, Juana Ramírez || Source: Banco de México / Enciclopedia de la Literatura en México",
+    "extra_es": "Sor Juana, Sor Juana Inés de la Cruz || Fuente: Banco de México / Enciclopedia de la Literatura en México",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_026",
+    "en": "Approximately how large is Bolivia's Salar de Uyuni, the world's largest salt flat?",
+    "es": "¿Cuál es la superficie aproximada del Salar de Uyuni en Bolivia?",
+    "sub_en": "10,582 km²|3,400 km²|21,500 km²|6,100 km²",
+    "sub_es": "10,582 km²|3,400 km²|21,500 km²|6,100 km²",
+    "extra_en": "10582 km2, 10,582 sq km || Source: Britannica — Uyuni Salt Flat",
+    "extra_es": "10,582 km², 10582 kilómetros cuadrados || Fuente: Britannica — Salar de Uyuni",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_027",
+    "en": "Which Maya site in Yucatán features the oval-shaped Pyramid of the Magician?",
+    "es": "¿Qué ciudad maya del sur de Yucatán es famosa por su Pirámide del Adivino de planta ovalada?",
+    "sub_en": "Uxmal|Chichén Itzá|Mayapán|Dzibilchaltún",
+    "sub_es": "Uxmal|Chichén Itzá|Mayapán|Dzibilchaltún",
+    "extra_en": "Uxmal || Source: INAH / UNESCO World Heritage Centre — Pre-Hispanic Town of Uxmal",
+    "extra_es": "Uxmal || Fuente: INAH / Patrimonio Mundial de la UNESCO — Ciudad prehispánica de Uxmal",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_028",
+    "en": "In what year was the Central Campus of UNAM (Ciudad Universitaria) named a UNESCO World Heritage Site?",
+    "es": "¿En qué año el Campus Central de la UNAM (Ciudad Universitaria) fue inscrito por la UNESCO?",
+    "sub_en": "2007|1995|2001|2012",
+    "sub_es": "2007|1995|2001|2012",
+    "extra_en": "2007 || Source: UNESCO World Heritage Centre — Central University City Campus of UNAM",
+    "extra_es": "2007 || Fuente: Patrimonio Mundial de la UNESCO — Campus central de Ciudad Universitaria, UNAM",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_029",
+    "en": "Which Venezuelan-born leader earned the title 'El Libertador' in South American independence wars?",
+    "es": "¿Qué prócer nacido en Caracas recibió el título de «El Libertador» en las independencias sudamericanas?",
+    "sub_en": "Simón Bolívar|José de San Martín|Antonio José de Sucre|Bernardo O'Higgins",
+    "sub_es": "Simón Bolívar|José de San Martín|Antonio José de Sucre|Bernardo O'Higgins",
+    "extra_en": "Simon Bolivar, Simón Bolívar || Source: Britannica — Simón Bolívar",
+    "extra_es": "Simón Bolívar, Simon Bolivar || Fuente: Britannica — Simón Bolívar",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_030",
+    "en": "Which pre-Hispanic city in Morelos is UNESCO-listed for its Temple of the Feathered Serpent reliefs?",
+    "es": "¿Qué zona arqueológica de Morelos es Patrimonio UNESCO por los relieves de la Pirámide de la Serpiente Emplumada?",
+    "sub_en": "Xochicalco|Tula|Teotihuacan|Cantona",
+    "sub_es": "Xochicalco|Tula|Teotihuacan|Cantona",
+    "extra_en": "Xochicalco || Source: INAH / UNESCO World Heritage Centre — Archaeological Monuments Zone of Xochicalco",
+    "extra_es": "Xochicalco || Fuente: INAH / Patrimonio Mundial de la UNESCO — Zona de Monumentos Arqueológicos de Xochicalco",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_031",
+    "en": "Which artist created the massive wraparound stone-mosaic mural on UNAM's Central Library?",
+    "es": "¿Qué artista creó los monumentales murales de mosaico de piedra de la Biblioteca Central de la UNAM?",
+    "sub_en": "Juan O'Gorman|Diego Rivera|José Clemente Orozco|David Alfaro Siqueiros",
+    "sub_es": "Juan O'Gorman|Diego Rivera|José Clemente Orozco|David Alfaro Siqueiros",
+    "extra_en": "Juan O'Gorman, O'Gorman || Source: UNAM — Biblioteca Central / UNESCO World Heritage dossier 1250",
+    "extra_es": "Juan O'Gorman, O'Gorman || Fuente: UNAM — Biblioteca Central / Expediente UNESCO 1250",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_032",
+    "en": "Which Argentine general led the Army of the Andes across the mountains to liberate Chile in 1817?",
+    "es": "¿Qué general argentino cruzó los Andes en 1817 con su ejército para liberar a Chile?",
+    "sub_en": "José de San Martín|Manuel Belgrano|Simón Bolívar|José Artigas",
+    "sub_es": "José de San Martín|Manuel Belgrano|Simón Bolívar|José Artigas",
+    "extra_en": "Jose de San Martin, San Martín || Source: Instituto Nacional Sanmartiniano / Britannica",
+    "extra_es": "José de San Martín, San Martín || Fuente: Instituto Nacional Sanmartiniano / Britannica",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_033",
+    "en": "Which Mexica deity of the moon was depicted dismembered on a giant disc found at Templo Mayor in 1978?",
+    "es": "¿Qué diosa mexica de la luna aparece en el gran disco de piedra hallado en el Templo Mayor en 1978?",
+    "sub_en": "Coyolxauhqui|Coatlicue|Chalchiuhtlicue|Cihuacóatl",
+    "sub_es": "Coyolxauhqui|Coatlicue|Chalchiuhtlicue|Cihuacóatl",
+    "extra_en": "Coyolxauhqui || Source: INAH — Museo del Templo Mayor",
+    "extra_es": "Coyolxauhqui || Fuente: INAH — Museo del Templo Mayor",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_034",
+    "en": "Which Mexican state is home to the dramatic Copper Canyon railway route known as El Chepe?",
+    "es": "¿En qué estado mexicano se recorre principalmente las Barrancas del Cobre en el tren El Chepe?",
+    "sub_en": "Chihuahua|Durango|Sonora|Coahuila",
+    "sub_es": "Chihuahua|Durango|Sonora|Coahuila",
+    "extra_en": "Chihuahua || Source: INEGI — Fisiografía de Chihuahua / Secretaría de Turismo",
+    "extra_es": "Chihuahua || Fuente: INEGI — Fisiografía de Chihuahua / Secretaría de Turismo",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_035",
+    "en": "Which massive tropical wetland shared by Brazil, Bolivia, and Paraguay is the largest on Earth?",
+    "es": "¿Qué inmenso humedal tropical compartido por Brasil, Bolivia y Paraguay es el mayor del planeta?",
+    "sub_en": "Pantanal|Llanos|Everglades|Esteros del Iberá",
+    "sub_es": "Pantanal|Los Llanos|Everglades|Esteros del Iberá",
+    "extra_en": "Pantanal || Source: UNESCO World Heritage Centre — Pantanal Conservation Area",
+    "extra_es": "Pantanal || Fuente: Patrimonio Mundial de la UNESCO — Área de conservación del Pantanal",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_036",
+    "en": "Which Inca archaeological site above Cusco features colossal zigzag limestone walls built without mortar?",
+    "es": "¿Qué fortaleza ceremonial inca sobre Cusco destaca por sus muros ciclópeos en zigzag unidos sin argamasa?",
+    "sub_en": "Sacsayhuamán|Ollantaytambo|Pisac|Moray",
+    "sub_es": "Sacsayhuamán|Ollantaytambo|Písac|Moray",
+    "extra_en": "Sacsayhuaman, Sacsayhuamán, Saqsaywaman || Source: UNESCO World Heritage Centre — City of Cuzco",
+    "extra_es": "Sacsayhuamán, Saqsaywaman || Fuente: Patrimonio Mundial de la UNESCO — Ciudad del Cusco",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_037",
+    "en": "What is the capital of the Mexican state of Yucatán, known as the 'White City'?",
+    "es": "¿Cuál es la capital del estado de Yucatán, conocida como la «Ciudad Blanca»?",
+    "sub_en": "Mérida|Valladolid|Campeche|Progreso",
+    "sub_es": "Mérida|Valladolid|Campeche|Progreso",
+    "extra_en": "Merida, Mérida || Source: INEGI — División territorial de Yucatán",
+    "extra_es": "Mérida, Merida || Fuente: INEGI — División territorial de Yucatán",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_038",
+    "en": "Which dormant volcano in Ecuador is the point on Earth farthest from the planet's center?",
+    "es": "¿Qué volcán ecuatoriano alberga el punto de la superficie terrestre más lejano del centro de la Tierra?",
+    "sub_en": "Chimborazo|Cotopaxi|Tungurahua|Pichincha",
+    "sub_es": "Chimborazo|Cotopaxi|Tungurahua|Pichincha",
+    "extra_en": "Chimborazo, Mount Chimborazo || Source: NOAA / Institut de Recherche pour le Développement (IRD)",
+    "extra_es": "Chimborazo, volcán Chimborazo || Fuente: NOAA / Instituto Geográfico Militar del Ecuador",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_039",
+    "en": "Which Maya site in western Honduras is celebrated for its carved Hieroglyphic Stairway?",
+    "es": "¿Qué sitio maya en el occidente de Honduras destaca por su Escalinata Jeroglífica?",
+    "sub_en": "Copán|Quiriguá|Caracol|Piedras Negras",
+    "sub_es": "Copán|Quiriguá|Caracol|Piedras Negras",
+    "extra_en": "Copan, Copán || Source: UNESCO World Heritage Centre — Maya Site of Copán",
+    "extra_es": "Copán, Copan || Fuente: Patrimonio Mundial de la UNESCO — Sitio maya de Copán",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_040",
+    "en": "Which Mexican president, originally from San Pablo Guelatao, led the Reform era and defended the Republic?",
+    "es": "¿Qué presidente mexicano originario de San Pablo Guelatao encabezó la Reforma y defendió la República?",
+    "sub_en": "Benito Juárez|Porfirio Díaz|Francisco I. Madero|Lázaro Cárdenas",
+    "sub_es": "Benito Juárez|Porfirio Díaz|Francisco I. Madero|Lázaro Cárdenas",
+    "extra_en": "Benito Juarez, Juárez || Source: El Colegio de México / Secretaría de Cultura de México",
+    "extra_es": "Benito Juárez, Juarez || Fuente: El Colegio de México / Secretaría de Cultura de México",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_041",
+    "en": "Which Argentine physiologist won Latin America's first science Nobel Prize in 1947?",
+    "es": "¿Qué fisiólogo argentino ganó en 1947 el primer Premio Nobel de ciencias para Latinoamérica?",
+    "sub_en": "Bernardo Houssay|Luis Federico Leloir|César Milstein|René Favaloro",
+    "sub_es": "Bernardo Houssay|Luis Federico Leloir|César Milstein|René Favaloro",
+    "extra_en": "Bernardo Houssay, Houssay || Source: Nobel Prize Committee — Physiology or Medicine 1947",
+    "extra_es": "Bernardo Houssay, Houssay || Fuente: Comité del Nobel — Premio Nobel de Fisiología o Medicina 1947",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_042",
+    "en": "Which sacred Zapotec and Mixtec site in Oaxaca is famous for geometric stone fretwork mosaics called grecas?",
+    "es": "¿Qué sitio arqueológico de Oaxaca es famoso por sus fachadas de mosaicos geométricos llamados grecas?",
+    "sub_en": "Mitla|Monte Albán|Yagul|Zaachila",
+    "sub_es": "Mitla|Monte Albán|Yagul|Zaachila",
+    "extra_en": "Mitla, Lyobaa || Source: INAH — Zona Arqueológica de Mitla",
+    "extra_es": "Mitla, Lyobaa || Fuente: INAH — Zona Arqueológica de Mitla",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_043",
+    "en": "Which indigenous language of Mexico has the highest number of speakers nationwide?",
+    "es": "¿Cuál es la lengua indígena de México con mayor número de hablantes en el país?",
+    "sub_en": "Nahuatl|Yucatec Maya|Tzeltal|Mixtec",
+    "sub_es": "Náhuatl|Maya yucateco|Tzeltal|Mixteco",
+    "extra_en": "Nahuatl, Náhuatl || Source: INEGI — Censo de Población y Vivienda / INALI",
+    "extra_es": "Náhuatl, nahuatl, mexicano || Fuente: INEGI — Censo de Población y Vivienda / INALI",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_044",
+    "en": "Which iconic glacier in Argentina's Los Glaciares National Park regularly calves into Lago Argentino?",
+    "es": "¿Qué famoso glaciar del Parque Nacional Los Glaciares en Argentina rompe periódicamente sobre el lago Argentino?",
+    "sub_en": "Perito Moreno|Grey Glacier|Viedma|San Rafael",
+    "sub_es": "Perito Moreno|Glaciar Grey|Glaciar Viedma|Glaciar San Rafael",
+    "extra_en": "Perito Moreno, Perito Moreno Glacier || Source: UNESCO World Heritage Centre — Los Glaciares National Park",
+    "extra_es": "Perito Moreno, glaciar Perito Moreno || Fuente: Patrimonio Mundial de la UNESCO — Parque Nacional Los Glaciares",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_045",
+    "en": "Which poet-king of Texcoco built botanical gardens, aqueducts, and composed classic Nahuatl poetry?",
+    "es": "¿Qué rey poeta de Texcoco construyó acueductos y jardines y escribió célebres poemas en náhuatl?",
+    "sub_en": "Nezahualcóyotl|Acamapichtli|Axayácatl|Chimalpopoca",
+    "sub_es": "Nezahualcóyotl|Acamapichtli|Axayácatl|Chimalpopoca",
+    "extra_en": "Nezahualcoyotl, Nezahualcóyotl || Source: UNAM — Instituto de Investigaciones Históricas / Secretaría de Cultura",
+    "extra_es": "Nezahualcóyotl, Nezahualcoyotl || Fuente: UNAM — Instituto de Investigaciones Históricas / Secretaría de Cultura",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_046",
+    "en": "Which Mexican filmmaker became the first Latin American to win the Best Director Oscar for 'Gravity' (2014)?",
+    "es": "¿Qué cineasta mexicano fue el primer latinoamericano en ganar el Óscar a Mejor Dirección por «Gravedad» (2014)?",
+    "sub_en": "Alfonso Cuarón|Guillermo del Toro|Alejandro G. Iñárritu|Emilio Fernández",
+    "sub_es": "Alfonso Cuarón|Guillermo del Toro|Alejandro G. Iñárritu|Emilio Fernández",
+    "extra_en": "Alfonso Cuaron, Cuarón || Source: Academy of Motion Picture Arts and Sciences (Oscars Archive)",
+    "extra_es": "Alfonso Cuarón, Cuaron || Fuente: Academia de Artes y Ciencias Cinematográficas (Oscars)",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_047",
+    "en": "Which colorful Andean bird of Guatemala gave its name to the country's national currency?",
+    "es": "¿Qué ave de cola larga de los bosques nubosos de Guatemala da nombre a su moneda nacional?",
+    "sub_en": "Resplendent quetzal|Harpy eagle|Andean condor|Scarlet macaw",
+    "sub_es": "Quetzal|Águila arpía|Cóndor andino|Guacamaya roja",
+    "extra_en": "Quetzal, Resplendent quetzal || Source: CONABIO / Britannica — Quetzal",
+    "extra_es": "Quetzal, Pharomachrus mocinno || Fuente: CONABIO / Britannica — Quetzal",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_048",
+    "en": "Which early Maya observatory at Chichén Itzá is nicknamed 'El Caracol' for its spiral staircase?",
+    "es": "¿Qué observatorio astronómico maya de Chichén Itzá se apoda «El Caracol» por su escalera interior en espiral?",
+    "sub_en": "The Observatory|Temple of the Warriors|Platform of Venus|Sacred Cenote",
+    "sub_es": "El Observatorio|Templo de los Guerreros|Plataforma de Venus|Cenote Sagrado",
+    "extra_en": "El Caracol, The Observatory || Source: INAH — Zona Arqueológica de Chichén Itzá",
+    "extra_es": "El Observatorio, El Caracol || Fuente: INAH — Zona Arqueológica de Chichén Itzá",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_049",
+    "en": "Which revolutionary leader of the Liberation Army of the South championed the Plan of Ayala?",
+    "es": "¿Qué líder del Ejército Libertador del Sur proclamó el Plan de Ayala por la tierra y libertad?",
+    "sub_en": "Emiliano Zapata|Pancho Villa|Venustiano Carranza|Álvaro Obregón",
+    "sub_es": "Emiliano Zapata|Pancho Villa|Venustiano Carranza|Álvaro Obregón",
+    "extra_en": "Emiliano Zapata, Zapata || Source: INAH / El Colegio de México — La Revolución Mexicana",
+    "extra_es": "Emiliano Zapata, Zapata || Fuente: INAH / El Colegio de México — La Revolución Mexicana",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_050",
+    "en": "Which city is the constitutional capital of Bolivia, even though the seat of government is in La Paz?",
+    "es": "¿Cuál es la capital constitucional de Bolivia, distinta de la sede de gobierno en La Paz?",
+    "sub_en": "Sucre|Santa Cruz|Cochabamba|Potosí",
+    "sub_es": "Sucre|Santa Cruz|Cochabamba|Potosí",
+    "extra_en": "Sucre || Source: UNESCO World Heritage Centre — Historic City of Sucre",
+    "extra_es": "Sucre || Fuente: Patrimonio Mundial de la UNESCO — Ciudad histórica de Sucre",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_051",
+    "en": "Which archaeologist discovered Tomb 7 at Monte Albán in 1932, uncovering Mixtec gold and jade treasures?",
+    "es": "¿Qué arqueólogo mexicano descubrió la Tumba 7 de Monte Albán en 1932 con un tesoro mixteco?",
+    "sub_en": "Alfonso Caso|Eduardo Matos Moctezuma|Ignacio Bernal|Alberto Ruz",
+    "sub_es": "Alfonso Caso|Eduardo Matos Moctezuma|Ignacio Bernal|Alberto Ruz",
+    "extra_en": "Alfonso Caso || Source: INAH — Museo de las Culturas de Oaxaca / Tumba 7",
+    "extra_es": "Alfonso Caso || Fuente: INAH — Museo de las Culturas de Oaxaca / Tumba 7",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_052",
+    "en": "Which rare porpoise endemic to the northern Gulf of California is the world's smallest cetacean?",
+    "es": "¿Qué marsopa endémica del alto golfo de California es el cetáceo más pequeño del planeta?",
+    "sub_en": "Vaquita|River dolphin|Beluga|Spinner dolphin",
+    "sub_es": "Vaquita marina|Delfín rosado|Beluga|Delfín tornillo",
+    "extra_en": "Vaquita, Phocoena sinus || Source: CONABIO / UNESCO — Islands and Protected Areas of the Gulf of California",
+    "extra_es": "Vaquita marina, Phocoena sinus, cochito || Fuente: CONABIO / UNESCO — Islas y áreas protegidas del golfo de California",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_053",
+    "en": "Which country in South America is home to the world's largest coral-free pink freshwater dolphin habitats?",
+    "es": "¿En qué cuenca fluvial de Sudamérica habita el célebre delfín rosado (boto)?",
+    "sub_en": "Amazon basin|Paraná basin|Colorado basin|Balsas basin",
+    "sub_es": "Cuenca del Amazonas|Cuenca del Paraná|Cuenca del Colorado|Cuenca del Balsas",
+    "extra_en": "Amazon, Amazon basin, Amazon River || Source: WWF / Smithsonian National Zoo — Inia geoffrensis",
+    "extra_es": "Amazonas, cuenca del Amazonas || Fuente: WWF / Smithsonian — Delfín rosado del Amazonas",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_054",
+    "en": "Which pre-Hispanic empire in Michoacán built rounded stepped pyramids called yácatas at Tzintzuntzan?",
+    "es": "¿Qué imperio prehispánico de Michoacán construyó las pirámides redondeadas llamadas yácatas en Tzintzuntzan?",
+    "sub_en": "Purépecha|Olmec|Totonac|Huastec",
+    "sub_es": "Purépecha|Olmeca|Totonaca|Huasteca",
+    "extra_en": "Purepecha, Purépecha, Tarascan || Source: INAH — Zona Arqueológica de Tzintzuntzan",
+    "extra_es": "Purépecha, purepecha, tarasco || Fuente: INAH — Zona Arqueológica de Tzintzuntzan",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_055",
+    "en": "What is the capital city of the Mexican state of Michoacán, famed for pink quarry architecture?",
+    "es": "¿Cuál es la capital de Michoacán, célebre por su centro histórico de cantera rosa?",
+    "sub_en": "Morelia|Pátzcuaro|Uruapan|Zamora",
+    "sub_es": "Morelia|Pátzcuaro|Uruapan|Zamora",
+    "extra_en": "Morelia || Source: UNESCO World Heritage Centre — Historic Centre of Morelia",
+    "extra_es": "Morelia || Fuente: Patrimonio Mundial de la UNESCO — Centro histórico de Morelia",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_056",
+    "en": "Which Central American country lies between Guatemala and Mexico on the Caribbean coast and uses English officially?",
+    "es": "¿Qué país centroamericano colinda con México y Guatemala en el Caribe y tiene el inglés como idioma oficial?",
+    "sub_en": "Belize|Honduras|Guyana|Jamaica",
+    "sub_es": "Belice|Honduras|Guyana|Jamaica",
+    "extra_en": "Belize, Belice || Source: Britannica — Belize",
+    "extra_es": "Belice, Belize || Fuente: Britannica — Belice",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_057",
+    "en": "What material made from beaten fig-tree bark was traditionally used for Mesoamerican codices?",
+    "es": "¿Qué papel artesanal de corteza de higuera silvestre se usaba para elaborar códices mesoamericanos?",
+    "sub_en": "Amate paper|Papyrus|Parchment|Bamboo scroll",
+    "sub_es": "Papel amate|Papiro|Pergamino|Rollo de bambú",
+    "extra_en": "Amate, amate paper, amatl || Source: Library of Congress / INAH — Códices de México",
+    "extra_es": "Papel amate, amate, ámatl || Fuente: INAH / Museo Nacional de Antropología — Códices prehispánicos",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_058",
+    "en": "Which Oaxacan state-level specialty dish is a giant toasted tortilla layered with beans and quesillo?",
+    "es": "¿Qué antojito oaxaqueño consiste en una gran tortilla tostada con asiento, frijoles y quesillo?",
+    "sub_en": "Tlayuda|Sope|Huarache|Chalupa",
+    "sub_es": "Tlayuda|Sope|Huarache|Chalupa",
+    "extra_en": "Tlayuda, clayuda || Source: Secretaría de Cultura de México — Larousse Cocina",
+    "extra_es": "Tlayuda, clayuda || Fuente: Secretaría de Cultura de México — Larousse Cocina",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_059",
+    "en": "Which Colombian port city on the Caribbean is famous for its preserved 16th-century stone walls?",
+    "es": "¿Qué ciudad portuaria colombiana del Caribe es célebre por sus murallas coloniales del siglo XVI?",
+    "sub_en": "Cartagena|Barranquilla|Santa Marta|Riohacha",
+    "sub_es": "Cartagena|Barranquilla|Santa Marta|Riohacha",
+    "extra_en": "Cartagena, Cartagena de Indias || Source: UNESCO World Heritage Centre — Port, Fortresses and Group of Monuments, Cartagena",
+    "extra_es": "Cartagena, Cartagena de Indias || Fuente: Patrimonio Mundial de la UNESCO — Puerto, fortalezas y conjunto monumental de Cartagena",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_060",
+    "en": "Which UNESCO-listed Maya biosphere city in Campeche rivaled Tikal during the Classic Period?",
+    "es": "¿Qué gran ciudad maya en la selva de Campeche rivalizó con Tikal durante el periodo Clásico?",
+    "sub_en": "Calakmul|Coba|Uxmal|Tulum",
+    "sub_es": "Calakmul|Cobá|Uxmal|Tulum",
+    "extra_en": "Calakmul, Kaanul || Source: INAH / UNESCO World Heritage Centre — Ancient Maya City of Calakmul",
+    "extra_es": "Calakmul, Kaanul || Fuente: INAH / Patrimonio Mundial de la UNESCO — Antigua ciudad maya de Calakmul",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_061",
+    "en": "In 1985, which Mexican payload specialist became the first Mexican citizen to fly in space?",
+    "es": "¿Qué científico fue el primer mexicano en viajar al espacio en 1985 a bordo del transbordador Atlantis?",
+    "sub_en": "Rodolfo Neri Vela|José Hernández|Katya Echazarreta|Mario Molina",
+    "sub_es": "Rodolfo Neri Vela|José Hernández|Katya Echazarreta|Mario Molina",
+    "extra_en": "Rodolfo Neri Vela, Neri Vela || Source: NASA — STS-61-B Mission Archive / UNAM",
+    "extra_es": "Rodolfo Neri Vela, Neri Vela || Fuente: NASA — Archivo de la misión STS-61-B / UNAM",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_062",
+    "en": "Which towering granite peaks in Chilean Patagonia anchor a famed UNESCO biosphere reserve?",
+    "es": "¿Qué emblemáticas agujas de granito de la Patagonia chilena dan nombre a un famoso parque nacional?",
+    "sub_en": "Torres del Paine|Fitz Roy|Cerro Torre|Osorno",
+    "sub_es": "Torres del Paine|Fitz Roy|Cerro Torre|Volcán Osorno",
+    "extra_en": "Torres del Paine || Source: UNESCO Biosphere Reserve — Torres del Paine / CONAF Chile",
+    "extra_es": "Torres del Paine || Fuente: Reserva de la Biosfera UNESCO — Torres del Paine / CONAF Chile",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_063",
+    "en": "In 1987, which Peruvian archaeologist excavated the unlooted royal Moche tomb of the Lord of Sipán?",
+    "es": "¿Qué arqueólogo peruano descubrió en 1987 la tumba real intacta moche del Señor de Sipán?",
+    "sub_en": "Walter Alva|Julio C. Tello|Ruth Shady|Max Uhle",
+    "sub_es": "Walter Alva|Julio C. Tello|Ruth Shady|Max Uhle",
+    "extra_en": "Walter Alva || Source: UNESCO — Interview with Walter Alva / Museo Tumbas Reales de Sipán",
+    "extra_es": "Walter Alva || Fuente: UNESCO / Museo Tumbas Reales de Sipán",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_064",
+    "en": "Which traditional Jaliscan music-drama hat dance is widely called Mexico's national folk dance?",
+    "es": "¿Qué danza folclórica nacida en Jalisco se considera el baile nacional tradicional de México?",
+    "sub_en": "Jarabe tapatío|La Bamba|Danza de los Viejitos|Huapango",
+    "sub_es": "Jarabe tapatío|La Bamba|Danza de los Viejitos|Huapango",
+    "extra_en": "Jarabe tapatio, Mexican Hat Dance || Source: Secretaría de Cultura de México / INBAL",
+    "extra_es": "Jarabe tapatío, jarabe tapatio || Fuente: Secretaría de Cultura de México / INBAL",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_065",
+    "en": "Which Argentine chemist won the 1970 Nobel Prize in Chemistry for discovering sugar nucleotides?",
+    "es": "¿Qué bioquímico argentino ganó el Nobel de Química en 1970 por descubrir los nucleótidos de azúcar?",
+    "sub_en": "Luis Federico Leloir|Bernardo Houssay|César Milstein|Mario Molina",
+    "sub_es": "Luis Federico Leloir|Bernardo Houssay|César Milstein|Mario Molina",
+    "extra_en": "Luis Federico Leloir, Leloir || Source: Nobel Prize Committee — Chemistry 1970",
+    "extra_es": "Luis Federico Leloir, Leloir || Fuente: Comité del Nobel — Premio Nobel de Química 1970",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_066",
+    "en": "Which Inca Emperor initiated the expansion of the empire and is credited with ordering Machu Picchu built?",
+    "es": "¿Qué soberano inca impulsó la gran expansión del Tawantinsuyu y la construcción de Machu Picchu?",
+    "sub_en": "Pachacuti|Atahualpa|Huáscar|Manco Cápac",
+    "sub_es": "Pachacútec|Atahualpa|Huáscar|Manco Cápac",
+    "extra_en": "Pachacuti, Pachacutec, Pachacútec || Source: UNESCO / Britannica — Pachacuti",
+    "extra_es": "Pachacútec, Pachacuti || Fuente: UNESCO / Britannica — Pachacútec",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_067",
+    "en": "Which huge volcanic peak in Mexico is called 'Citlaltépetl' in Nahuatl, meaning 'Star Mountain'?",
+    "es": "¿Qué volcán mexicano recibe en náhuatl el nombre de Citlaltépetl, que significa «cerro de la estrella»?",
+    "sub_en": "Pico de Orizaba|Nevado de Colima|Cofre de Perote|La Malinche",
+    "sub_es": "Pico de Orizaba|Nevado de Colima|Cofre de Perote|La Malinche",
+    "extra_en": "Pico de Orizaba, Orizaba || Source: Servicio Geológico Mexicano / INEGI",
+    "extra_es": "Pico de Orizaba, Orizaba || Fuente: Servicio Geológico Mexicano / INEGI",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_068",
+    "en": "Which indigenous language enjoys co-official status alongside Spanish throughout Paraguay?",
+    "es": "¿Qué lengua indígena es idioma oficial junto con el español en todo Paraguay?",
+    "sub_en": "Guarani|Quechua|Aymara|Mapudungun",
+    "sub_es": "Guaraní|Quechua|Aimara|Mapudungun",
+    "extra_en": "Guarani, Guaraní || Source: Constitución Nacional del Paraguay / UNESCO",
+    "extra_es": "Guaraní, guarani || Fuente: Constitución Nacional del Paraguay / UNESCO",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_069",
+    "en": "Which pre-Columbian site in Peru's Supe Valley dates back roughly 5,000 years as the oldest city in the Americas?",
+    "es": "¿Qué ciudad sagrada del valle de Supe en Perú tiene cerca de 5,000 años y es la más antigua de América?",
+    "sub_en": "Caral-Supe|Chavín|Nazca|Ollantaytambo",
+    "sub_es": "Caral-Supe|Chavín|Nazca|Ollantaytambo",
+    "extra_en": "Caral, Caral-Supe || Source: UNESCO World Heritage Centre — Sacred City of Caral-Supe",
+    "extra_es": "Caral, Caral-Supe || Fuente: Patrimonio Mundial de la UNESCO — Ciudad sagrada de Caral-Supe",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_070",
+    "en": "Which colonial silver-mining city sits high in the Sierra Madre Occidental and shares its Mexican state's name?",
+    "es": "¿Qué ciudad minera colonial es capital del estado homónimo y Patrimonio UNESCO por su centro barroco?",
+    "sub_en": "Zacatecas|Taxco|Pachuca|San Luis Potosí",
+    "sub_es": "Zacatecas|Taxco|Pachuca|San Luis Potosí",
+    "extra_en": "Zacatecas || Source: UNESCO World Heritage Centre — Historic Centre of Zacatecas",
+    "extra_es": "Zacatecas || Fuente: Patrimonio Mundial de la UNESCO — Centro histórico de Zacatecas",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_071",
+    "en": "Which Peruvian dish of raw fish cured in citrus juice with red onion and chili is globally celebrated?",
+    "es": "¿Qué emblemático plato peruano de pescado crudo marinado en limón con cebolla y ají es Patrimonio UNESCO?",
+    "sub_en": "Ceviche|Ajiaco|Feijoada|Bandeja paisa",
+    "sub_es": "Ceviche|Ajiaco|Feijoada|Bandeja paisa",
+    "extra_en": "Ceviche, cebiche || Source: UNESCO Intangible Cultural Heritage — Practices around the preparation of Ceviche",
+    "extra_es": "Ceviche, cebiche, seviche || Fuente: Patrimonio Cultural Inmaterial de la UNESCO — Preparación y consumo del ceviche",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_072",
+    "en": "What is the name of the three-state alliance that formed the core of the Aztec Empire in 1428?",
+    "es": "¿Qué tres ciudades integraron la Triple Alianza mexica formada en 1428?",
+    "sub_en": "Tenochtitlan, Texcoco, Tlacopan|Tenochtitlan, Tula, Cholula|Uxmal, Mayapán, Chichén|Monte Albán, Mitla, Zaachila",
+    "sub_es": "Tenochtitlan, Texcoco y Tlacopan|Tenochtitlan, Tula y Cholula|Uxmal, Mayapán y Chichén|Monte Albán, Mitla y Zaachila",
+    "extra_en": "Tenochtitlan Texcoco Tlacopan || Source: INAH / El Colegio de México — Historia de México",
+    "extra_es": "Tenochtitlan, Texcoco y Tlacopan || Fuente: INAH / El Colegio de México — Historia de México",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_073",
+    "en": "Which Mexican writer authored the acclaimed magical-realism novel 'Like Water for Chocolate'?",
+    "es": "¿Qué escritora mexicana escribió la célebre novela «Como agua para chocolate»?",
+    "sub_en": "Laura Esquivel|Ángeles Mastretta|Elena Poniatowska|Valeria Luiselli",
+    "sub_es": "Laura Esquivel|Ángeles Mastretta|Elena Poniatowska|Valeria Luiselli",
+    "extra_en": "Laura Esquivel || Source: Enciclopedia de la Literatura en México / Secretaría de Cultura",
+    "extra_es": "Laura Esquivel || Fuente: Enciclopedia de la Literatura en México / Secretaría de Cultura",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_074",
+    "en": "Which Caribbean capital city was designed around historic forts like El Morro in Puerto Rico?",
+    "es": "¿Qué histórica capital caribeña resguarda la fortaleza colonial de San Felipe del Morro?",
+    "sub_en": "San Juan|Santo Domingo|Havana|Nassau",
+    "sub_es": "San Juan|Santo Domingo|La Habana|Nasáu",
+    "extra_en": "San Juan, Old San Juan || Source: UNESCO World Heritage Centre — La Fortaleza and San Juan National Historic Site",
+    "extra_es": "San Juan, Viejo San Juan || Fuente: Patrimonio Mundial de la UNESCO — La Fortaleza y el sitio histórico de San Juan",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_075",
+    "en": "Which major Olmec archaeological site in Tabasco hosted a great earthen pyramid and colossal heads?",
+    "es": "¿Qué importante sitio olmeca de Tabasco albergó una gran pirámide de tierra y cabezas colosales?",
+    "sub_en": "La Venta|San Lorenzo|Tres Zapotes|Comalcalco",
+    "sub_es": "La Venta|San Lorenzo|Tres Zapotes|Comalcalco",
+    "extra_en": "La Venta || Source: INAH — Zona Arqueológica de La Venta",
+    "extra_es": "La Venta || Fuente: INAH — Zona Arqueológica de La Venta",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_076",
+    "en": "Which state's traditional woodcarvings of fantastical brightly painted creatures are called alebrijes?",
+    "es": "¿Qué estado mexicano destaca internacionalmente por sus alebrijes tallados en madera de copal?",
+    "sub_en": "Oaxaca|Chiapas|Guerrero|Tlaxcala",
+    "sub_es": "Oaxaca|Chiapas|Guerrero|Tlaxcala",
+    "extra_en": "Oaxaca || Source: FONART / Secretaría de Cultura de México",
+    "extra_es": "Oaxaca || Fuente: FONART / Secretaría de Cultura de México",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_077",
+    "en": "Which 1950s Brazilian music style blended soft samba rhythms with jazz harmonies?",
+    "es": "¿Qué estilo musical brasileño de los años 50 fusionó samba suave con armonías de jazz?",
+    "sub_en": "Bossa nova|Salsa|Merengue|Cumbia",
+    "sub_es": "Bossa nova|Salsa|Merengue|Cumbia",
+    "extra_en": "Bossa nova || Source: Britannica — Bossa Nova / Biblioteca Nacional do Brasil",
+    "extra_es": "Bossa nova || Fuente: Britannica — Bossa nova",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_078",
+    "en": "Which Maya brick-built city in Tabasco is unique for using fired clay bricks instead of limestone?",
+    "es": "¿Qué ciudad maya en Tabasco es única por emplear ladrillos de barro cocido en vez de piedra caliza?",
+    "sub_en": "Comalcalco|Palenque|Calakmul|Becán",
+    "sub_es": "Comalcalco|Palenque|Calakmul|Becán",
+    "extra_en": "Comalcalco || Source: INAH — Zona Arqueológica de Comalcalco",
+    "extra_es": "Comalcalco || Fuente: INAH — Zona Arqueológica de Comalcalco",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_079",
+    "en": "Who was the Mexico City cartonero artist credited with first creating papier-mâché alebrijes in the 1930s?",
+    "es": "¿Qué artesano capitalino creó los primeros alebrijes de cartonería en la década de 1930?",
+    "sub_en": "Pedro Linares|José Guadalupe Posada|Manuel Felguérez|Francisco Toledo",
+    "sub_es": "Pedro Linares|José Guadalupe Posada|Manuel Felguérez|Francisco Toledo",
+    "extra_en": "Pedro Linares, Pedro Linares López || Source: Museo de Arte Popular (CDMX) / Secretaría de Cultura",
+    "extra_es": "Pedro Linares, Pedro Linares López || Fuente: Museo de Arte Popular (CDMX) / Secretaría de Cultura",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_080",
+    "en": "Which city on the Strait of Magellan is one of the southernmost major cities in the world?",
+    "es": "¿Qué ciudad chilena a orillas del estrecho de Magallanes es una de las más australes del mundo?",
+    "sub_en": "Punta Arenas|Valdivia|Iquique|Puerto Montt",
+    "sub_es": "Punta Arenas|Valdivia|Iquique|Puerto Montt",
+    "extra_en": "Punta Arenas || Source: Britannica — Punta Arenas / INE Chile",
+    "extra_es": "Punta Arenas || Fuente: Britannica — Punta Arenas / INE Chile",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_081",
+    "en": "Which iconic 1541 Aztec codex, commissioned by New Spain's first viceroy, is held at Oxford's Bodleian Library?",
+    "es": "¿Qué famoso códice mexica de 1541, encargado por el primer virrey, se conserva en la Biblioteca Bodleiana?",
+    "sub_en": "Codex Mendoza|Codex Borgia|Codex Dresden|Codex Fejérváry-Mayer",
+    "sub_es": "Códice Mendoza|Códice Borgia|Códice de Dresde|Códice Fejérváry-Mayer",
+    "extra_en": "Codex Mendoza, Mendocino || Source: Bodleian Library (Oxford) / INAH",
+    "extra_es": "Códice Mendoza, Códice Mendocino || Fuente: Biblioteca Bodleiana (Oxford) / INAH",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_082",
+    "en": "Which Mexican printmaker created 'La Calavera Garbancera', later renamed 'La Catrina'?",
+    "es": "¿Qué grabador mexicano creó «La Calavera Garbancera», bautizada después como «La Catrina»?",
+    "sub_en": "José Guadalupe Posada|Leopoldo Méndez|Dr. Atl|Saturnino Herrán",
+    "sub_es": "José Guadalupe Posada|Leopoldo Méndez|Dr. Atl|Saturnino Herrán",
+    "extra_en": "Jose Guadalupe Posada, Posada || Source: INBAL — Museo Nacional de la Estampa / Secretaría de Cultura",
+    "extra_es": "José Guadalupe Posada, Posada || Fuente: INBAL — Museo Nacional de la Estampa / Secretaría de Cultura",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_083",
+    "en": "Which Brazilian modernist architect designed Brasília's iconic curves, including the Cathedral?",
+    "es": "¿Qué arquitecto modernista brasileño diseñó la Catedral y los edificios icónicos de Brasilia?",
+    "sub_en": "Oscar Niemeyer|Lúcio Costa|Paulo Mendes da Rocha|Roberto Burle Marx",
+    "sub_es": "Oscar Niemeyer|Lúcio Costa|Paulo Mendes da Rocha|Roberto Burle Marx",
+    "extra_en": "Oscar Niemeyer, Niemeyer || Source: UNESCO World Heritage Centre — Brasilia",
+    "extra_es": "Oscar Niemeyer, Niemeyer || Fuente: Patrimonio Mundial de la UNESCO — Brasilia",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_084",
+    "en": "Who was the supreme Mexica god of the sun and war who guided their migration from Aztlán?",
+    "es": "¿Quién era la deidad mexica del sol y de la guerra que, según el mito, guió la migración desde Aztlán?",
+    "sub_en": "Huitzilopochtli|Quetzalcóatl|Tláloc|Tezcatlipoca",
+    "sub_es": "Huitzilopochtli|Quetzalcóatl|Tláloc|Tezcatlipoca",
+    "extra_en": "Huitzilopochtli || Source: INAH — Museo del Templo Mayor",
+    "extra_es": "Huitzilopochtli || Fuente: INAH — Museo del Templo Mayor",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_085",
+    "en": "Which traditional Veracruz folk song became a 1958 rock-and-roll hit recorded by Ritchie Valens?",
+    "es": "¿Qué son jarocho tradicional de Veracruz fue llevado al rock mundial por Ritchie Valens en 1958?",
+    "sub_en": "La Bamba|Cielito Lindo|Guantanamera|Bésame Mucho",
+    "sub_es": "La Bamba|Cielito Lindo|Guantanamera|Bésame Mucho",
+    "extra_en": "La Bamba || Source: Secretaría de Cultura de México / Library of Congress",
+    "extra_es": "La Bamba || Fuente: Secretaría de Cultura de México / Biblioteca del Congreso",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_086",
+    "en": "Which massive Andean bird has one of the largest wingspans of any flying bird on Earth?",
+    "es": "¿Cuál es el ave voladora con mayor envergadura que surca las corrientes térmicas de los Andes?",
+    "sub_en": "Andean condor|Harpy eagle|King vulture|Jabiru",
+    "sub_es": "Cóndor andino|Águila arpía|Zopilote rey|Jabirú",
+    "extra_en": "Andean condor, Vultur gryphus || Source: Smithsonian National Zoo / Britannica — Andean condor",
+    "extra_es": "Cóndor andino, Vultur gryphus || Fuente: Smithsonian National Zoo / Britannica — Cóndor andino",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_087",
+    "en": "What astronomical instrument in Machu Picchu, whose name means 'hitching post of the sun', tracked solstices?",
+    "es": "¿Qué piedra ritual tallada en Machu Picchu significa «lugar donde se ata el sol»?",
+    "sub_en": "Intihuatana|Torreón|Coricancha|Chullpa",
+    "sub_es": "Intihuatana|Torreón|Coricancha|Chullpa",
+    "extra_en": "Intihuatana || Source: UNESCO — Historic Sanctuary of Machu Picchu / Britannica",
+    "extra_es": "Intihuatana || Fuente: UNESCO — Santuario histórico de Machu Picchu / Britannica",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_088",
+    "en": "Which Mexican woman songwriter composed the world-famous bolero 'Bésame Mucho' in 1940?",
+    "es": "¿Qué compositora mexicana escribió el bolero universal «Bésame mucho» en 1940?",
+    "sub_en": "Consuelo Velázquez|María Grever|Agustín Lara|Chavela Vargas",
+    "sub_es": "Consuelo Velázquez|María Grever|Agustín Lara|Chavela Vargas",
+    "extra_en": "Consuelo Velazquez, Consuelo Velázquez || Source: Sociedad de Autores y Compositores de México (SACM)",
+    "extra_es": "Consuelo Velázquez, Consuelo Velazquez || Fuente: Sociedad de Autores y Compositores de México (SACM)",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_089",
+    "en": "Which Dominican music and dance genre with accordion, güira, and tambora is UNESCO-recognized?",
+    "es": "¿Qué música y baile de República Dominicana con acordeón, güira y tambora es Patrimonio UNESCO?",
+    "sub_en": "Merengue|Reggaeton|Vallenato|Samba",
+    "sub_es": "Merengue|Reguetón|Vallenato|Samba",
+    "extra_en": "Merengue || Source: UNESCO Intangible Cultural Heritage — Music and Dance of the Merengue",
+    "extra_es": "Merengue || Fuente: Patrimonio Cultural Inmaterial de la UNESCO — Música y baile del merengue",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_090",
+    "en": "Which Totonac capital in Veracruz allied early with Hernán Cortés's expedition in 1519?",
+    "es": "¿Qué importante ciudad totonaca de Veracruz fue aliada clave al inicio de la expedición de Cortés en 1519?",
+    "sub_en": "Cempoala|El Tajín|Tres Zapotes|Quiahuiztlán",
+    "sub_es": "Cempoala|El Tajín|Tres Zapotes|Quiahuiztlán",
+    "extra_en": "Cempoala, Zempoala || Source: INAH — Zona Arqueológica de Cempoala",
+    "extra_es": "Cempoala, Zempoala || Fuente: INAH — Zona Arqueológica de Cempoala",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_091",
+    "en": "Which Mexican flyweight boxer won an Olympic gold medal at the Mexico City 1968 Summer Games?",
+    "es": "¿Quién fue el campeón olímpico mexicano de boxeo en peso mosca en México 1968?",
+    "sub_en": "Ricardo Delgado|Julio César Chávez|Rubén Olivares|Salvador Sánchez",
+    "sub_es": "Ricardo Delgado|Julio César Chávez|Rubén Olivares|Salvador Sánchez",
+    "extra_en": "Ricardo Delgado || Source: Comité Olímpico Mexicano (COM) / IOC Archive",
+    "extra_es": "Ricardo Delgado || Fuente: Comité Olímpico Mexicano (COM) / Archivo COI",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_092",
+    "en": "Which Venezuelan Nobel laureate won the 1980 Physiology or Medicine Prize for immunology research?",
+    "es": "¿Qué inmunólogo nacido en Venezuela compartió el Premio Nobel de Medicina en 1980?",
+    "sub_en": "Baruj Benacerraf|Humberto Fernández-Morán|Jacinto Convit|Mario Molina",
+    "sub_es": "Baruj Benacerraf|Humberto Fernández-Morán|Jacinto Convit|Mario Molina",
+    "extra_en": "Baruj Benacerraf, Benacerraf || Source: Nobel Prize Committee — Physiology or Medicine 1980",
+    "extra_es": "Baruj Benacerraf, Benacerraf || Fuente: Comité del Nobel — Premio Nobel de Fisiología o Medicina 1980",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_093",
+    "en": "Which buried impact crater in northern Yucatán is linked to the dinosaur extinction 66 million years ago?",
+    "es": "¿Qué cráter sepultado en el norte de Yucatán se vincula al impacto de hace 66 millones de años?",
+    "sub_en": "Chicxulub crater|Pinacate crater|Valle de Santiago|El Chichón",
+    "sub_es": "Cráter de Chicxulub|Cráter El Pinacate|Valle de Santiago|El Chichón",
+    "extra_en": "Chicxulub, Chicxulub crater || Source: UNAM — Instituto de Geofísica / Britannica",
+    "extra_es": "Chicxulub, cráter de Chicxulub || Fuente: UNAM — Instituto de Geofísica / Britannica",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_094",
+    "en": "Which lake in Jalisco and Michoacán is the largest natural freshwater lake in Mexico?",
+    "es": "¿Cuál es el lago natural de agua dulce más grande de México, situado entre Jalisco y Michoacán?",
+    "sub_en": "Lake Chapala|Lake Pátzcuaro|Lake Cuitzeo|Lake Catemaco",
+    "sub_es": "Lago de Chapala|Lago de Pátzcuaro|Lago de Cuitzeo|Lago de Catemaco",
+    "extra_en": "Lake Chapala, Chapala || Source: INEGI — Hidrografía de México / CONAGUA",
+    "extra_es": "Lago de Chapala, Chapala || Fuente: INEGI — Hidrografía de México / CONAGUA",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_095",
+    "en": "Which towering stratovolcano in western Guatemala is the highest peak in Central America?",
+    "es": "¿Cuál es el volcán y pico más alto de toda Centroamérica, ubicado en Guatemala?",
+    "sub_en": "Volcán Tajumulco|Volcán de Fuego|Volcán Arenal|Volcán Poás",
+    "sub_es": "Volcán Tajumulco|Volcán de Fuego|Volcán Arenal|Volcán Poás",
+    "extra_en": "Tajumulco, Volcan Tajumulco, Volcán Tajumulco || Source: INSIVUMEH Guatemala / Britannica — Tajumulco",
+    "extra_es": "Tajumulco, volcán Tajumulco || Fuente: INSIVUMEH Guatemala / Britannica — Volcán Tajumulco",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_096",
+    "en": "Which pre-Hispanic culture in Jalisco built the concentric circular pyramids at Guachimontones?",
+    "es": "¿Qué cultura prehispánica de Jalisco construyó las pirámides circulares escalonadas de Guachimontones?",
+    "sub_en": "Teuchitlán tradition|Toltec|Mixtec|Olmec",
+    "sub_es": "Tradición Teuchitlán|Tolteca|Mixteca|Olmeca",
+    "extra_en": "Teuchitlan, Teuchitlán || Source: INAH — Zona Arqueológica de Guachimontones (Teuchitlán)",
+    "extra_es": "Teuchitlán, tradición Teuchitlán || Fuente: INAH — Zona Arqueológica de Guachimontones (Teuchitlán)",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_097",
+    "en": "Which Mexican state has the largest land area, covering nearly 247,000 square kilometers?",
+    "es": "¿Cuál es el estado más extenso de México, con casi 247,000 kilómetros cuadrados?",
+    "sub_en": "Chihuahua|Sonora|Coahuila|Durango",
+    "sub_es": "Chihuahua|Sonora|Coahuila|Durango",
+    "extra_en": "Chihuahua || Source: INEGI — Extensión territorial por entidad federativa",
+    "extra_es": "Chihuahua || Fuente: INEGI — Extensión territorial por entidad federativa",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_2_098",
+    "en": "In what year did the United States transfer full control of the Panama Canal to Panama?",
+    "es": "¿En qué año pasó el Canal de Panamá al control total de Panamá según los tratados Torrijos-Carter?",
+    "sub_en": "1999|1979|1989|2005",
+    "sub_es": "1999|1979|1989|2005",
+    "extra_en": "1999, December 31 1999 || Source: Autoridad del Canal de Panamá — Historia",
+    "extra_es": "1999, 31 de diciembre de 1999 || Fuente: Autoridad del Canal de Panamá — Historia",
+    "tag": "l2:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_2_099",
+    "en": "Which ancient Maya city in Quintana Roo features Nohoch Mul, one of the Yucatán Peninsula's tallest pyramids?",
+    "es": "¿Qué ciudad maya en Quintana Roo posee Nohoch Mul, una de las pirámides más altas de la península?",
+    "sub_en": "Cobá|Tulum|Ek Balam|Izamal",
+    "sub_es": "Cobá|Tulum|Ek Balam|Izamal",
+    "extra_en": "Coba, Cobá || Source: INAH — Zona Arqueológica de Cobá",
+    "extra_es": "Cobá, Coba || Fuente: INAH — Zona Arqueológica de Cobá",
+    "tag": "l2:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_2_100",
+    "en": "What is the smallest state in Mexico by land area?",
+    "es": "¿Cuál es el estado más pequeño de México por superficie territorial?",
+    "sub_en": "Tlaxcala|Morelos|Colima|Aguascalientes",
+    "sub_es": "Tlaxcala|Morelos|Colima|Aguascalientes",
+    "extra_en": "Tlaxcala || Source: INEGI — Extensión territorial por entidad federativa",
+    "extra_es": "Tlaxcala || Fuente: INEGI — Extensión territorial por entidad federativa",
+    "tag": "l2:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_001",
+    "en": "Which Argentine biochemist shared the 1984 Nobel Prize in Physiology or Medicine for monoclonal antibodies?",
+    "es": "¿Qué bioquímico argentino compartió el Premio Nobel de Medicina en 1984 por los anticuerpos monoclonales?",
+    "sub_en": "César Milstein|Bernardo Houssay|Luis Federico Leloir|Baruj Benacerraf",
+    "sub_es": "César Milstein|Bernardo Houssay|Luis Federico Leloir|Baruj Benacerraf",
+    "extra_en": "Cesar Milstein, César Milstein || Source: Nobel Prize Committee — Physiology or Medicine 1984",
+    "extra_es": "César Milstein, Cesar Milstein || Fuente: Comité del Nobel — Premio Nobel de Fisiología o Medicina 1984",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_002",
+    "en": "Which serpentinite Olmec artifact found in Veracruz in 1999 bears 62 glyphs, the oldest writing in the Americas?",
+    "es": "¿Qué bloque de serpentinita hallado en Veracruz en 1999 conserva 62 glifos, la escritura más antigua de América?",
+    "sub_en": "Cascajal Block|La Mojarra Stela|Tuxtla Statuette|Monument 19",
+    "sub_es": "Bloque de Cascajal|Estela de La Mojarra|Estatuilla de Tuxtla|Monumento 19",
+    "extra_en": "Cascajal Block, Cascajal || Source: INAH / Science (Rodríguez Martínez et al., 2006)",
+    "extra_es": "Bloque de Cascajal, Cascajal || Fuente: INAH / Ciencia — Bloque de Cascajal (2006)",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_003",
+    "en": "Which young Mexican chemist synthesized norethisterone in Mexico City on October 15, 1951?",
+    "es": "¿Qué joven químico mexicano sintetizó la noretisterona el 15 de octubre de 1951 en la Ciudad de México?",
+    "sub_en": "Luis Ernesto Miramontes|Mario Molina|Andrés Manuel del Río|Leopoldo Río de la Loza",
+    "sub_es": "Luis Ernesto Miramontes|Mario Molina|Andrés Manuel del Río|Leopoldo Río de la Loza",
+    "extra_en": "Luis Miramontes, Luis Ernesto Miramontes || Source: UNAM — Facultad de Química / Boletín Sociedad Química de México",
+    "extra_es": "Luis Miramontes, Luis Ernesto Miramontes || Fuente: UNAM — Facultad de Química / Boletín Sociedad Química de México",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_004",
+    "en": "Which Brazilian physician discovered Trypanosoma cruzi, its insect vector, and the disease named after him in 1909?",
+    "es": "¿Qué médico brasileño describió en 1909 al parásito Trypanosoma cruzi, su vector y la enfermedad completa?",
+    "sub_en": "Carlos Chagas|Oswaldo Cruz|Adolfo Lutz|Vital Brazil",
+    "sub_es": "Carlos Chagas|Oswaldo Cruz|Adolfo Lutz|Vital Brazil",
+    "extra_en": "Carlos Chagas || Source: Fiocruz / SciELO Brazil — Discovery of Trypanosoma cruzi (1909)",
+    "extra_es": "Carlos Chagas || Fuente: Fiocruz / SciELO Brasil — Descubrimiento de Trypanosoma cruzi (1909)",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_005",
+    "en": "Which 156 CE basalt monument pulled from the Acula River in 1986 bears the longest Epi-Olmec script text?",
+    "es": "¿Qué monumento de 156 d. C. sacado del río Acula en 1986 tiene el texto epiolmeca más extenso?",
+    "sub_en": "La Mojarra Stela 1|Tres Zapotes Stela C|San Lorenzo Monument 1|El Baúl Stela 1",
+    "sub_es": "Estela 1 de La Mojarra|Estela C de Tres Zapotes|Monumento 1 de San Lorenzo|Estela 1 de El Baúl",
+    "extra_en": "La Mojarra Stela 1, La Mojarra Stela || Source: INAH / Museo de Antropología de Xalapa",
+    "extra_es": "Estela 1 de La Mojarra, La Mojarra || Fuente: INAH / Museo de Antropología de Xalapa",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_006",
+    "en": "Which chemical element did Andrés Manuel del Río first discover in Mexico City in 1801 as 'erythronium'?",
+    "es": "¿Qué elemento químico descubrió Andrés Manuel del Río en la Ciudad de México en 1801 con el nombre de eritronio?",
+    "sub_en": "Vanadium|Cobalt|Platinum|Tungsten",
+    "sub_es": "Vanadio|Cobalto|Platino|Tungsteno",
+    "extra_en": "Vanadium, V || Source: UNAM — Palacio de Minería / Royal Society of Chemistry",
+    "extra_es": "Vanadio, V || Fuente: UNAM — Palacio de Minería / Sociedad Química de México",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_007",
+    "en": "Which Peruvian poet published the radically experimental avant-garde collection 'Trilce' in Lima in 1922?",
+    "es": "¿Qué poeta peruano publicó en Lima en 1922 el revolucionario poemario vanguardista «Trilce»?",
+    "sub_en": "César Vallejo|José Santos Chocano|Martín Adán|Carlos Oquendo de Amat",
+    "sub_es": "César Vallejo|José Santos Chocano|Martín Adán|Carlos Oquendo de Amat",
+    "extra_en": "Cesar Vallejo, César Vallejo || Source: Biblioteca Nacional del Perú / Academia Peruana de la Lengua",
+    "extra_es": "César Vallejo, Cesar Vallejo || Fuente: Biblioteca Nacional del Perú / Academia Peruana de la Lengua",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_008",
+    "en": "Which surviving Maya codex of 39 bark-paper leaves holds the famous astronomical Venus and eclipse tables?",
+    "es": "¿Cuál de los cuatro códices mayas sobrevivientes (39 hojas) contiene célebres tablas de Venus y eclipses?",
+    "sub_en": "Dresden Codex|Madrid Codex|Paris Codex|Grolier Codex",
+    "sub_es": "Códice de Dresde|Códice de Madrid|Códice de París|Códice Maya de México",
+    "extra_en": "Dresden Codex, Codex Dresdensis || Source: Library of Congress / Saxon State Library (Dresden)",
+    "extra_es": "Códice de Dresde, Codex Dresdensis || Fuente: Biblioteca del Congreso / Biblioteca Estatal de Sajonia",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_009",
+    "en": "Which Mexican astronomer cataloged 44 blue galaxies in 1956 and led the Tonantzintla Observatory?",
+    "es": "¿Qué astrofísico mexicano catalogó 44 galaxias azules en 1956 y dirigió el Observatorio de Tonantzintla?",
+    "sub_en": "Guillermo Haro|Paris Pişmiş|Luis Enrique Erro|Arcadio Poveda",
+    "sub_es": "Guillermo Haro|Paris Pişmiş|Luis Enrique Erro|Arcadio Poveda",
+    "extra_en": "Guillermo Haro || Source: UNAM — Instituto de Astronomía / INAOE",
+    "extra_es": "Guillermo Haro || Fuente: UNAM — Instituto de Astronomía / INAOE",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_010",
+    "en": "Which Chilean archaeological site near Puerto Montt revealed human settlement around 14,500 years ago?",
+    "es": "¿Qué sitio arqueológico cerca de Puerto Montt, Chile, documenta ocupación humana hace unos 14,500 años?",
+    "sub_en": "Monte Verde|Fell's Cave|Tulor|San Pedro de Atacama",
+    "sub_es": "Monte Verde|Cueva Fell|Tulor|San Pedro de Atacama",
+    "extra_en": "Monte Verde, Monte Verde II || Source: Fundación Monte Verde / UNESCO Tentative List",
+    "extra_es": "Monte Verde, Monte Verde II || Fuente: Fundación Monte Verde / Lista indicativa de la UNESCO",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_011",
+    "en": "Which Petén Maya site's 'Group E' complex became the archetype for Mesoamerican solstice-equinox observatories?",
+    "es": "¿Qué sitio maya del Petén posee el llamado Grupo E, modelo de los observatorios solares mesoamericanos?",
+    "sub_en": "Uaxactún|Piedras Negras|Seibal|Nakbé",
+    "sub_es": "Uaxactún|Piedras Negras|Seibal|Nakbé",
+    "extra_en": "Uaxactun, Uaxactún || Source: IDAEH Guatemala / PLOS ONE Archaeoastronomy Study",
+    "extra_es": "Uaxactún, Uaxactun || Fuente: IDAEH Guatemala / Estudio arqueoastronómico Grupo E",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_012",
+    "en": "Which Italian architect designed the Art Nouveau exterior of Mexico City's Palacio de Bellas Artes in 1904?",
+    "es": "¿Qué arquitecto italiano proyectó en 1904 el exterior del Palacio de Bellas Artes en la Ciudad de México?",
+    "sub_en": "Adamo Boari|Silvio Contri|Manuel Tolsá|Emilio Dondé",
+    "sub_es": "Adamo Boari|Silvio Contri|Manuel Tolsá|Emilio Dondé",
+    "extra_en": "Adamo Boari || Source: INBAL — Museo del Palacio de Bellas Artes",
+    "extra_es": "Adamo Boari || Fuente: INBAL — Museo del Palacio de Bellas Artes",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_013",
+    "en": "Which Bolivian mountain, mined intensely for silver since 1545, drove Potosí's UNESCO-listed industrial complex?",
+    "es": "¿Qué montaña boliviana rica en plata impulsó desde 1545 el complejo industrial histórico de Potosí?",
+    "sub_en": "Cerro Rico|Illimani|Sajama|Huayna Potosí",
+    "sub_es": "Cerro Rico|Illimani|Sajama|Huayna Potosí",
+    "extra_en": "Cerro Rico, Sumaj Orcko || Source: UNESCO World Heritage Centre — City of Potosí (Ref. 420)",
+    "extra_es": "Cerro Rico, Sumaj Orcko || Fuente: Patrimonio Mundial de la UNESCO — Ciudad de Potosí (Ref. 420)",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_014",
+    "en": "What is the oldest known major Olmec urban center, flourishing in Veracruz from roughly 1200 to 900 BCE?",
+    "es": "¿Cuál fue el primer gran centro urbano olmeca, que floreció en Veracruz entre 1200 y 900 a. C.?",
+    "sub_en": "San Lorenzo Tenochtitlán|La Venta|Tres Zapotes|Laguna de los Cerros",
+    "sub_es": "San Lorenzo Tenochtitlán|La Venta|Tres Zapotes|Laguna de los Cerros",
+    "extra_en": "San Lorenzo, San Lorenzo Tenochtitlan || Source: INAH / Museo de Antropología de Xalapa",
+    "extra_es": "San Lorenzo, San Lorenzo Tenochtitlán || Fuente: INAH / Museo de Antropología de Xalapa",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_015",
+    "en": "Which Mexican woman pioneer earned Mexico's first medical degree in 1887 from the Escuela Nacional de Medicina?",
+    "es": "¿Quién fue la primera mujer en obtener el título de médica en México en 1887?",
+    "sub_en": "Matilde Montoya|Hermila Galindo|Elvia Carrillo Puerto|Rosario Castellanos",
+    "sub_es": "Matilde Montoya|Hermila Galindo|Elvia Carrillo Puerto|Rosario Castellanos",
+    "extra_en": "Matilde Montoya, Matilde Montoya Lafragua || Source: UNAM — Facultad de Medicina / Archivo Histórico",
+    "extra_es": "Matilde Montoya, Matilde Montoya Lafragua || Fuente: UNAM — Facultad de Medicina / Archivo Histórico",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_016",
+    "en": "In 1911, which local Peruvian farmer guided explorer Hiram Bingham up the ridge to Machu Picchu?",
+    "es": "¿Qué campesino peruano guió al explorador Hiram Bingham hasta la ciudadela de Machu Picchu en 1911?",
+    "sub_en": "Melchor Arteaga|Agustín Lizárraga|Julio C. Tello|Mariano Melgar",
+    "sub_es": "Melchor Arteaga|Agustín Lizárraga|Julio C. Tello|Mariano Melgar",
+    "extra_en": "Melchor Arteaga || Source: National Geographic / Archivo Histórico del Cusco",
+    "extra_es": "Melchor Arteaga || Fuente: National Geographic / Archivo Histórico del Cusco",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_017",
+    "en": "Which 4.5-meter granite monolith stands deep inside the galleries of Chavín de Huántar in the Peruvian Andes?",
+    "es": "¿Qué monolito de granito de 4.5 m se yergue en las galerías subterráneas de Chavín de Huántar?",
+    "sub_en": "The Lanzón|Raimondi Stele|Tello Obelisk|Sun Gate",
+    "sub_es": "El Lanzón monolítico|Estela de Raimondi|Obelisco Tello|Puerta del Sol",
+    "extra_en": "Lanzon, The Lanzón, Great Image || Source: UNESCO World Heritage Centre — Chavin Archaeological Site",
+    "extra_es": "Lanzón, El Lanzón monolítico || Fuente: Patrimonio Mundial de la UNESCO — Sitio arqueológico de Chavín",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_018",
+    "en": "Which Mexican composer wrote the 1935–1936 orchestral work 'Sinfonía India' featuring indigenous instruments?",
+    "es": "¿Qué compositor mexicano creó en 1935–1936 la «Sinfonía India» incorporando instrumentos prehispánicos?",
+    "sub_en": "Carlos Chávez|Silvestre Revueltas|Manuel M. Ponce|José Pablo Moncayo",
+    "sub_es": "Carlos Chávez|Silvestre Revueltas|Manuel M. Ponce|José Pablo Moncayo",
+    "extra_en": "Carlos Chavez, Carlos Chávez || Source: INBAL / Secretaría de Cultura de México",
+    "extra_es": "Carlos Chávez, Carlos Chavez || Fuente: INBAL / Secretaría de Cultura de México",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_019",
+    "en": "Which Argentine diplomat won the 1936 Nobel Peace Prize for mediating an end to the Chaco War?",
+    "es": "¿Qué diplomático argentino ganó el Nobel de la Paz en 1936 por mediar el fin de la Guerra del Chaco?",
+    "sub_en": "Carlos Saavedra Lamas|Adolfo Pérez Esquivel|Juan Bautista Alberdi|Roque Sáenz Peña",
+    "sub_es": "Carlos Saavedra Lamas|Adolfo Pérez Esquivel|Juan Bautista Alberdi|Roque Sáenz Peña",
+    "extra_en": "Carlos Saavedra Lamas, Saavedra Lamas || Source: Nobel Prize Committee — Peace 1936",
+    "extra_es": "Carlos Saavedra Lamas, Saavedra Lamas || Fuente: Comité del Nobel — Premio Nobel de la Paz 1936",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_020",
+    "en": "In the Maya Long Count calendar, what was the correlation date corresponding to 0.0.0.0.0 in the Gregorian calendar?",
+    "es": "En la Cuenta Larga maya, ¿qué fecha gregoriana proléptica corresponde a 0.0.0.0.0 (correlación GMT)?",
+    "sub_en": "August 11, 3114 BCE|December 21, 2012|March 21, 1500 BCE|June 24, 2000 BCE",
+    "sub_es": "11 de agosto de 3114 a. C.|21 de diciembre de 2012|21 de marzo de 1500 a. C.|24 de junio de 2000 a. C.",
+    "extra_en": "August 11 3114 BCE, 3114 BCE || Source: Smithsonian NMAI / Library of Congress",
+    "extra_es": "11 de agosto de 3114 a. C., 3114 a. C. || Fuente: UNAM / Instituto de Investigaciones Estéticas",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_021",
+    "en": "Which Mexican composer created the vibrant 1941 orchestral showpiece 'Huapango' based on Veracruz folk themes?",
+    "es": "¿Qué compositor jalisciense estrenó en 1941 la célebre obra orquestal «Huapango»?",
+    "sub_en": "José Pablo Moncayo|Arturo Márquez|Blas Galindo|Juventino Rosas",
+    "sub_es": "José Pablo Moncayo|Arturo Márquez|Blas Galindo|Juventino Rosas",
+    "extra_en": "Jose Pablo Moncayo, Moncayo || Source: INBAL — Orquesta Sinfónica Nacional",
+    "extra_es": "José Pablo Moncayo, Moncayo || Fuente: INBAL — Orquesta Sinfónica Nacional",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_022",
+    "en": "Which Uruguayan literary giant authored 'The Open Veins of Latin America' in 1971?",
+    "es": "¿Qué escritor uruguayo publicó «Las venas abiertas de América Latina» en 1971?",
+    "sub_en": "Eduardo Galeano|Mario Benedetti|Juan Carlos Onetti|Horacio Quiroga",
+    "sub_es": "Eduardo Galeano|Mario Benedetti|Juan Carlos Onetti|Horacio Quiroga",
+    "extra_en": "Eduardo Galeano || Source: Britannica / Biblioteca Nacional del Uruguay",
+    "extra_es": "Eduardo Galeano || Fuente: Britannica / Biblioteca Nacional del Uruguay",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_023",
+    "en": "What is the name of the monumental Mixtec historical manuscript preserved in the British Museum?",
+    "es": "¿Qué famoso códice mixteco narra las hazañas del señor Ocho Venado Garra de Jaguar?",
+    "sub_en": "Codex Zouche-Nuttall|Codex Borbonicus|Codex Mendoza|Codex Telleriano-Remensis",
+    "sub_es": "Códice Zouche-Nuttall|Códice Borbónico|Códice Mendoza|Códice Telleriano-Remensis",
+    "extra_en": "Codex Zouche-Nuttall, Codex Nuttall || Source: British Museum — Collection Online / INAH",
+    "extra_es": "Códice Zouche-Nuttall, Códice Nuttall || Fuente: Museo Británico / INAH — Códices mixtecos",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_024",
+    "en": "Which master painter born in Temascalcingo, State of Mexico, painted iconic views of the Valley of Mexico?",
+    "es": "¿Qué maestro del siglo XIX retrató magistralmente el Valle de México desde la Academia de San Carlos?",
+    "sub_en": "José María Velasco|Dr. Atl|Saturnino Herrán|Eugenio Landesio",
+    "sub_es": "José María Velasco|Dr. Atl|Saturnino Herrán|Eugenio Landesio",
+    "extra_en": "Jose Maria Velasco, Velasco || Source: INBAL — Museo Nacional de Arte (MUNAL)",
+    "extra_es": "José María Velasco, Velasco || Fuente: INBAL — Museo Nacional de Arte (MUNAL)",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_025",
+    "en": "Which Argentine sculptor and human-rights activist won the Nobel Peace Prize in 1980?",
+    "es": "¿Qué artista y defensor argentino de derechos humanos ganó el Premio Nobel de la Paz en 1980?",
+    "sub_en": "Adolfo Pérez Esquivel|Carlos Saavedra Lamas|Óscar Arias|Alfonso García Robles",
+    "sub_es": "Adolfo Pérez Esquivel|Carlos Saavedra Lamas|Óscar Arias|Alfonso García Robles",
+    "extra_en": "Adolfo Perez Esquivel, Pérez Esquivel || Source: Nobel Prize Committee — Peace 1980",
+    "extra_es": "Adolfo Pérez Esquivel, Pérez Esquivel || Fuente: Comité del Nobel — Premio Nobel de la Paz 1980",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_026",
+    "en": "What is the name of the sculpted-head temple pyramid standing inside Teotihuacan's Ciudadela?",
+    "es": "¿Qué célebre pirámide decorada con cabezas talladas se levanta en la Ciudadela de Teotihuacan?",
+    "sub_en": "Temple of the Feathered Serpent|Pyramid of the Moon|Palace of Quetzalpapálotl|Tetitla",
+    "sub_es": "Templo de la Serpiente Emplumada|Pirámide de la Luna|Palacio de Quetzalpapálotl|Tetitla",
+    "extra_en": "Temple of the Feathered Serpent, Temple of Quetzalcoatl || Source: INAH — Zona Arqueológica de Teotihuacan",
+    "extra_es": "Templo de la Serpiente Emplumada, Templo de Quetzalcóatl || Fuente: INAH — Zona Arqueológica de Teotihuacan",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_027",
+    "en": "Which dramatic work by Mariano Azuela, serialized in 1915, launched the genre of the Mexican Revolution novel?",
+    "es": "¿Qué novela de Mariano Azuela publicada en 1915 inauguró la narrativa de la Revolución mexicana?",
+    "sub_en": "The Underdogs|The Eagle and the Serpent|Campamento|Cartucho",
+    "sub_es": "Los de abajo|El águila y la serpiente|Campamento|Cartucho",
+    "extra_en": "The Underdogs, Los de abajo || Source: Enciclopedia de la Literatura en México / UNAM",
+    "extra_es": "Los de abajo || Fuente: Enciclopedia de la Literatura en México / UNAM",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_028",
+    "en": "Which Costa Rican president won the 1987 Nobel Peace Prize for regional Central American peace accords?",
+    "es": "¿Qué presidente costarricense recibió el Premio Nobel de la Paz en 1987 por los acuerdos de Esquipulas?",
+    "sub_en": "Óscar Arias|José Figueres Ferrer|Rafael Ángel Calderón|Laura Chinchilla",
+    "sub_es": "Óscar Arias|José Figueres Ferrer|Rafael Ángel Calderón|Laura Chinchilla",
+    "extra_en": "Oscar Arias, Óscar Arias Sánchez || Source: Nobel Prize Committee — Peace 1987",
+    "extra_es": "Óscar Arias, Oscar Arias Sánchez || Fuente: Comité del Nobel — Premio Nobel de la Paz 1987",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_029",
+    "en": "Which colossal Mexica mother-goddess statue wearing a skirt of serpents stands in the National Anthropology Museum?",
+    "es": "¿Qué monumental escultura mexica de la diosa madre luce una falda de serpientes entrelazadas?",
+    "sub_en": "Coatlicue|Coyolxauhqui|Chalchiuhtlicue|Cinteotl",
+    "sub_es": "Coatlicue|Coyolxauhqui|Chalchiuhtlicue|Cintéotl",
+    "extra_en": "Coatlicue || Source: Museo Nacional de Antropología (INAH) — Sala Mexica",
+    "extra_es": "Coatlicue || Fuente: Museo Nacional de Antropología (INAH) — Sala Mexica",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_030",
+    "en": "Which writer born in Villa Ocampo, Durango, wrote the stark Revolutionary memoirs 'Cartucho' (1931)?",
+    "es": "¿Qué escritora nacida en Villa Ocampo, Durango, publicó en 1931 la obra clave «Cartucho»?",
+    "sub_en": "Nellie Campobello|Elena Garro|Rosario Castellanos|Laura Méndez de Cuenca",
+    "sub_es": "Nellie Campobello|Elena Garro|Rosario Castellanos|Laura Méndez de Cuenca",
+    "extra_en": "Nellie Campobello || Source: Enciclopedia de la Literatura en México / INBAL",
+    "extra_es": "Nellie Campobello || Fuente: Enciclopedia de la Literatura en México / INBAL",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_031",
+    "en": "Which K'iche' Maya leader from Guatemala won the Nobel Peace Prize in 1992?",
+    "es": "¿Qué lideresa maya k'iche' de Guatemala recibió el Premio Nobel de la Paz en 1992?",
+    "sub_en": "Rigoberta Menchú|Berta Cáceres|Domitila Barrios|Alaíde Foppa",
+    "sub_es": "Rigoberta Menchú|Berta Cáceres|Domitila Barrios|Alaíde Foppa",
+    "extra_en": "Rigoberta Menchu, Rigoberta Menchú Tum || Source: Nobel Prize Committee — Peace 1992",
+    "extra_es": "Rigoberta Menchú, Rigoberta Menchú Tum || Fuente: Comité del Nobel — Premio Nobel de la Paz 1992",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_032",
+    "en": "Which southern Maya site in Chiapas was conquered by Palenque and features towering terraces and stucco captives?",
+    "es": "¿Qué ciudad maya en los altos de Chiapas destacó por su acrópolis escalonada y su estela de fecha más tardía?",
+    "sub_en": "Toniná|Yaxchilán|Bonampak|Izapa",
+    "sub_es": "Toniná|Yaxchilán|Bonampak|Izapa",
+    "extra_en": "Tonina, Toniná || Source: INAH — Zona Arqueológica de Toniná",
+    "extra_es": "Toniná, Tonina || Fuente: INAH — Zona Arqueológica de Toniná",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_033",
+    "en": "Which Mexican physicist collaborated on cosmic-ray theory and mentored future scientists at MIT and UNAM?",
+    "es": "¿Qué físico mexicano destacó por sus estudios pioneros sobre rayos cósmicos junto a Georges Lemaître?",
+    "sub_en": "Manuel Sandoval Vallarta|Carlos Graef Fernández|Marcos Moshinsky|Nabor Carrillo",
+    "sub_es": "Manuel Sandoval Vallarta|Carlos Graef Fernández|Marcos Moshinsky|Nabor Carrillo",
+    "extra_en": "Manuel Sandoval Vallarta, Sandoval Vallarta || Source: El Colegio Nacional / UNAM — Instituto de Física",
+    "extra_es": "Manuel Sandoval Vallarta || Fuente: El Colegio Nacional / UNAM — Instituto de Física",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_034",
+    "en": "Which Colombian president won the 2016 Nobel Peace Prize for efforts to end a decades-long conflict?",
+    "es": "¿Qué presidente colombiano recibió el Premio Nobel de la Paz en 2016 por el proceso de paz?",
+    "sub_en": "Juan Manuel Santos|Belisario Betancur|César Gaviria|Andrés Pastrana",
+    "sub_es": "Juan Manuel Santos|Belisario Betancur|César Gaviria|Andrés Pastrana",
+    "extra_en": "Juan Manuel Santos || Source: Nobel Prize Committee — Peace 2016",
+    "extra_es": "Juan Manuel Santos || Fuente: Comité del Nobel — Premio Nobel de la Paz 2016",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_035",
+    "en": "Which fortified hilltop site in Tlaxcala preserves vivid Maya-style murals of the Battle and the Bird Man?",
+    "es": "¿Qué sitio arqueológico de Tlaxcala resguarda murales policromos de estilo maya sobre la Batalla y el Hombre-Ave?",
+    "sub_en": "Cacaxtla|Cantona|Xochitécatl|Teopanzolco",
+    "sub_es": "Cacaxtla|Cantona|Xochitécatl|Teopanzolco",
+    "extra_en": "Cacaxtla || Source: INAH — Zona Arqueológica de Cacaxtla",
+    "extra_es": "Cacaxtla || Fuente: INAH — Zona Arqueológica de Cacaxtla",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_036",
+    "en": "Which 1813 document read by José María Morelos in Chilpancingo laid out 23 principles for an independent nation?",
+    "es": "¿Qué documento leyó José María Morelos en Chilpancingo en septiembre de 1813 para delinear la nación?",
+    "sub_en": "Sentimientos de la Nación|Plan de Iguala|Plan de Ayala|Tratados de Córdoba",
+    "sub_es": "Sentimientos de la Nación|Plan de Iguala|Plan de Ayala|Tratados de Córdoba",
+    "extra_en": "Sentimientos de la Nacion, Sentiments of the Nation || Source: Archivo General de la Nación / INAH",
+    "extra_es": "Sentimientos de la Nación || Fuente: Archivo General de la Nación / INAH",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_037",
+    "en": "Which Brazilian city founded in 1549 became the country's first colonial capital?",
+    "es": "¿Qué ciudad brasileña fundada en 1549 fue la primera capital colonial de Brasil?",
+    "sub_en": "Salvador|Olinda|Recife|Rio de Janeiro",
+    "sub_es": "Salvador|Olinda|Recife|Río de Janeiro",
+    "extra_en": "Salvador, Salvador da Bahia || Source: UNESCO World Heritage Centre — Historic Centre of Salvador de Bahia",
+    "extra_es": "Salvador, Salvador de Bahía || Fuente: Patrimonio Mundial de la UNESCO — Centro histórico de Salvador de Bahía",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_038",
+    "en": "Which Classic Veracruz city in Puebla is one of the largest ancient walled-and-ballcourt cities in Mesoamerica?",
+    "es": "¿Qué extensa ciudad prehispánica de Puebla posee más de veinte juegos de pelota sobre roca volcánica?",
+    "sub_en": "Cantona|Cholula|Cuetzalan|Yohualichan",
+    "sub_es": "Cantona|Cholula|Cuetzalan|Yohualichan",
+    "extra_en": "Cantona || Source: INAH — Zona Arqueológica de Cantona",
+    "extra_es": "Cantona || Fuente: INAH — Zona Arqueológica de Cantona",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_039",
+    "en": "Which 1944 Mexican film by Emilio Fernández shared the Grand Prix at the first Cannes Festival in 1946?",
+    "es": "¿Qué película mexicana de 1944 de Emilio Fernández compartió el Gran Premio en el primer Festival de Cannes (1946)?",
+    "sub_en": "María Candelaria|Los Olvidados|Macario|Enamorada",
+    "sub_es": "María Candelaria|Los olvidados|Macario|Enamorada",
+    "extra_en": "Maria Candelaria, María Candelaria || Source: Cineteca Nacional / Festival de Cannes Archive",
+    "extra_es": "María Candelaria || Fuente: Cineteca Nacional / Archivo Festival de Cannes",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_040",
+    "en": "Which colossal sandstone mesas called tepuis rise out of Venezuela's Canaima National Park?",
+    "es": "¿Cómo se llama el famoso tepuy venezolano desde cuya cima cae el Salto Ángel?",
+    "sub_en": "Auyán-tepui|Mount Roraima|Cerro Autana|Kukenan",
+    "sub_es": "Auyán-tepuy|Monte Roraima|Cerro Autana|Kukenán",
+    "extra_en": "Auyan-tepui, Auyán-tepui, Auyantepuy || Source: UNESCO World Heritage Centre — Canaima National Park",
+    "extra_es": "Auyán-tepuy, Auyantepuy || Fuente: Patrimonio Mundial de la UNESCO — Parque Nacional Canaima",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_041",
+    "en": "Which ancient culture of Peru's southern desert coast is renowned for finely woven polychrome burial textiles?",
+    "es": "¿Qué cultura de la costa sur de Perú es mundialmente célebre por sus mantos funerarios bordados?",
+    "sub_en": "Paracas|Wari|Recuay|Sicán",
+    "sub_es": "Paracas|Wari|Recuay|Sicán",
+    "extra_en": "Paracas || Source: Museo Nacional de Arqueología, Antropología e Historia del Perú",
+    "extra_es": "Paracas || Fuente: Museo Nacional de Arqueología, Antropología e Historia del Perú",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_042",
+    "en": "Who was the legendary Mexican cinematographer celebrated for high-contrast black-and-white skies in Golden Age cinema?",
+    "es": "¿Qué cinefotógrafo mexicano revolucionó la luz y las nubes en blanco y negro en la Época de Oro?",
+    "sub_en": "Gabriel Figueroa|Alex Phillips|Emmanuel Lubezki|Rodrigo Prieto",
+    "sub_es": "Gabriel Figueroa|Alex Phillips|Emmanuel Lubezki|Rodrigo Prieto",
+    "extra_en": "Gabriel Figueroa || Source: Cineteca Nacional / AMACC (Premios Ariel)",
+    "extra_es": "Gabriel Figueroa || Fuente: Cineteca Nacional / AMACC (Premios Ariel)",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_043",
+    "en": "Which Cuban singer-songwriter co-founded the Nueva Trova movement and composed the classic 'Ojalá'?",
+    "es": "¿Qué cantautor cubano fundador de la Nueva Trova compuso la célebre canción «Ojalá»?",
+    "sub_en": "Silvio Rodríguez|Pablo Milanés|Compay Segundo|Ibrahim Ferrer",
+    "sub_es": "Silvio Rodríguez|Pablo Milanés|Compay Segundo|Ibrahim Ferrer",
+    "extra_en": "Silvio Rodriguez, Silvio Rodríguez || Source: Museo Nacional de la Música (Cuba) / Britannica",
+    "extra_es": "Silvio Rodríguez, Silvio Rodriguez || Fuente: Museo Nacional de la Música (Cuba) / Britannica",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_044",
+    "en": "Which pre-Inca highland state centered near modern Ayacucho, Peru, built the vast city of Pikillacta?",
+    "es": "¿Qué imperio preincaico con capital cerca de Ayacucho construyó la urbe planificada de Pikillacta?",
+    "sub_en": "Wari|Chimú|Tiwanaku|Nazca",
+    "sub_es": "Wari|Chimú|Tiwanaku|Nazca",
+    "extra_en": "Wari, Huari || Source: Britannica — Wari Civilization / Ministerio de Cultura del Perú",
+    "extra_es": "Wari, Huari || Fuente: Britannica — Cultura wari / Ministerio de Cultura del Perú",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_045",
+    "en": "Which UNESCO biosphere reserve in Sonora protects vast sand dunes and volcanic shield craters?",
+    "es": "¿Qué reserva de la biosfera de Sonora protege extensas dunas de arena y cráteres volcánicos?",
+    "sub_en": "El Pinacate and Gran Desierto de Altar|Sierra Gorda|Sian Ka'an|Mapimí",
+    "sub_es": "El Pinacate y Gran Desierto de Altar|Sierra Gorda|Sian Ka'an|Mapimí",
+    "extra_en": "El Pinacate, Gran Desierto de Altar || Source: UNESCO World Heritage Centre — El Pinacate and Gran Desierto de Altar",
+    "extra_es": "El Pinacate, Gran Desierto de Altar || Fuente: Patrimonio Mundial de la UNESCO — El Pinacate y Gran Desierto de Altar",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_046",
+    "en": "Which Argentine heart surgeon pioneered coronary artery bypass surgery in 1967?",
+    "es": "¿Qué cirujano argentino desarrolló en 1967 la técnica moderna del bypass coronario?",
+    "sub_en": "René Favaloro|Domingo Liotta|Bernardo Houssay|Julio Palmaz",
+    "sub_es": "René Favaloro|Domingo Liotta|Bernardo Houssay|Julio Palmaz",
+    "extra_en": "Rene Favaloro, René Favaloro || Source: Fundación Favaloro / Cleveland Clinic Archive",
+    "extra_es": "René Favaloro, Rene Favaloro || Fuente: Fundación Favaloro / Archivo Cleveland Clinic",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_047",
+    "en": "Which 20-day unit formed the standard month of the 365-day Maya Haab' solar calendar?",
+    "es": "¿Qué periodo de 20 días conformaba un mes estándar del calendario solar maya Haab' de 365 días?",
+    "sub_en": "Winal|Katun|Baktun|Tun",
+    "sub_es": "Uinal|Katún|Baktún|Tun",
+    "extra_en": "Winal, Uinal || Source: Museo Nacional de Antropología (INAH) / Smithsonian",
+    "extra_es": "Uinal, winal || Fuente: Museo Nacional de Antropología (INAH) / UNAM",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_048",
+    "en": "Which biosphere reserve in Quintana Roo inscribed by UNESCO in 1987 protects wetlands, reefs, and Maya waterways?",
+    "es": "¿Qué reserva de la biosfera en Quintana Roo fue inscrita por la UNESCO en 1987 por sus selvas y arrecifes?",
+    "sub_en": "Sian Ka'an|Calakmul|Ría Celestún|Los Tuxtlas",
+    "sub_es": "Sian Ka'an|Calakmul|Ría Celestún|Los Tuxtlas",
+    "extra_en": "Sian Kaan, Sian Ka'an || Source: UNESCO World Heritage Centre — Sian Ka'an",
+    "extra_es": "Sian Ka'an || Fuente: Patrimonio Mundial de la UNESCO — Sian Ka'an",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_049",
+    "en": "Which Brazilian modernist novel by João Guimarães Rosa is set across the vast Minas Gerais sertão?",
+    "es": "¿Qué monumental novela del brasileño João Guimarães Rosa retrata el sertón de Minas Gerais?",
+    "sub_en": "The Devil to Pay in the Backlands|Dom Casmurro|Captains of the Sands|The Hour of the Star",
+    "sub_es": "Gran Sertón: Veredas|Dom Casmurro|Capitanes de la arena|La hora de la estrella",
+    "extra_en": "Grande Sertao Veredas, The Devil to Pay in the Backlands || Source: Academia Brasileira de Letras / Britannica",
+    "extra_es": "Gran Sertón: Veredas, Grande Sertão: Veredas || Fuente: Academia Brasileira de Letras / Britannica",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_050",
+    "en": "What term denotes 144,000 days in the Maya Long Count calendar (20 katuns)?",
+    "es": "¿Qué unidad de la Cuenta Larga maya equivale a 20 katunes o 144,000 días?",
+    "sub_en": "Baktun|Katun|Tun|Kin",
+    "sub_es": "Baktún|Katún|Tun|Kin",
+    "extra_en": "Baktun, b'ak'tun || Source: Smithsonian NMAI / Britannica — Maya Calendar",
+    "extra_es": "Baktún, baktun, b'ak'tun || Fuente: UNAM / Instituto de Investigaciones Antropológicas",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_051",
+    "en": "Which Spanish-born Mexican architect engineered groundbreaking thin-shell hyperbolic paraboloid concrete roofs?",
+    "es": "¿Qué arquitecto hispanomexicano revolucionó la ingeniería con cascarones delgados de concreto armado?",
+    "sub_en": "Félix Candela|Luis Barragán|Pedro Ramírez Vázquez|Enrique Yáñez",
+    "sub_es": "Félix Candela|Luis Barragán|Pedro Ramírez Vázquez|Enrique Yáñez",
+    "extra_en": "Felix Candela, Félix Candela || Source: UNAM — Facultad de Arquitectura / Britannica",
+    "extra_es": "Félix Candela, Felix Candela || Fuente: UNAM — Facultad de Arquitectura / Britannica",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_052",
+    "en": "Which Nicaraguan poet launched the Spanish-language 'Modernismo' movement with 'Azul...' in 1888?",
+    "es": "¿Qué poeta nicaragüense impulsó el modernismo literario hispano con la obra «Azul...» en 1888?",
+    "sub_en": "Rubén Darío|José Martí|Amado Nervo|Leopoldo Lugones",
+    "sub_es": "Rubén Darío|José Martí|Amado Nervo|Leopoldo Lugones",
+    "extra_en": "Ruben Dario, Rubén Darío || Source: Instituto Cervantes / Britannica — Rubén Darío",
+    "extra_es": "Rubén Darío, Ruben Dario || Fuente: Instituto Cervantes / Britannica — Rubén Darío",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_053",
+    "en": "Which Mexican archaeologist directed the Templo Mayor Project in downtown Mexico City starting in 1978?",
+    "es": "¿Qué arqueólogo mexicano dirigió desde 1978 el Proyecto Templo Mayor en el Centro Histórico de CDMX?",
+    "sub_en": "Eduardo Matos Moctezuma|Alfonso Caso|Alberto Ruz|Manuel Gamio",
+    "sub_es": "Eduardo Matos Moctezuma|Alfonso Caso|Alberto Ruz|Manuel Gamio",
+    "extra_en": "Eduardo Matos Moctezuma, Matos Moctezuma || Source: INAH — Proyecto Templo Mayor / El Colegio Nacional",
+    "extra_es": "Eduardo Matos Moctezuma, Matos Moctezuma || Fuente: INAH — Proyecto Templo Mayor / El Colegio Nacional",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_054",
+    "en": "Which treaty signed on August 24, 1821, recognized the independence of the Mexican Empire from Spain?",
+    "es": "¿Qué tratado firmado el 24 de agosto de 1821 reconoció la independencia de México?",
+    "sub_en": "Treaty of Córdoba|Treaty of Guadalupe Hidalgo|Treaty of Velasco|Treaty of Tlatelolco",
+    "sub_es": "Tratados de Córdoba|Tratado de Guadalupe Hidalgo|Tratado de Velasco|Tratado de Tlatelolco",
+    "extra_en": "Treaty of Cordoba, Tratados de Córdoba || Source: El Colegio de México / Archivo General de la Nación",
+    "extra_es": "Tratados de Córdoba, Tratado de Córdoba || Fuente: El Colegio de México / Archivo General de la Nación",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_055",
+    "en": "What is the highest active volcano in the world, sitting on the Chile-Argentina border at 6,893 m?",
+    "es": "¿Cuál es el volcán activo más alto del planeta (6,893 m), en la frontera entre Chile y Argentina?",
+    "sub_en": "Ojos del Salado|Llullaillaco|Tupungato|Cotopaxi",
+    "sub_es": "Ojos del Salado|Llullaillaco|Tupungato|Cotopaxi",
+    "extra_en": "Ojos del Salado, Nevado Ojos del Salado || Source: Smithsonian Global Volcanism Program / IGM Chile",
+    "extra_es": "Ojos del Salado, Nevado Ojos del Salado || Fuente: Smithsonian Global Volcanism Program / IGM Chile",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_056",
+    "en": "Which archaeologist excavated Palenque's royal crypt of Pakal the Great, opening it in 1952?",
+    "es": "¿Qué arqueólogo descubrió en 1952 la cámara funeraria de Pakal en el Templo de las Inscripciones?",
+    "sub_en": "Alberto Ruz Lhuillier|Ignacio Bernal|Román Piña Chán|Sylvanus Morley",
+    "sub_es": "Alberto Ruz Lhuillier|Ignacio Bernal|Román Piña Chán|Sylvanus Morley",
+    "extra_en": "Alberto Ruz Lhuillier, Alberto Ruz || Source: INAH — Zona Arqueológica de Palenque",
+    "extra_es": "Alberto Ruz Lhuillier, Alberto Ruz || Fuente: INAH — Zona Arqueológica de Palenque",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_057",
+    "en": "Which Mexican writer published 'The Labyrinth of Solitude' in 1950?",
+    "es": "¿Qué autor mexicano publicó el célebre ensayo «El laberinto de la soledad» en 1950?",
+    "sub_en": "Octavio Paz|Carlos Fuentes|José Revueltas|Jorge Ibargüengoitia",
+    "sub_es": "Octavio Paz|Carlos Fuentes|José Revueltas|Jorge Ibargüengoitia",
+    "extra_en": "Octavio Paz || Source: Nobel Prize Committee / Enciclopedia de la Literatura en México",
+    "extra_es": "Octavio Paz || Fuente: Comité del Nobel / Enciclopedia de la Literatura en México",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_058",
+    "en": "Which Venezuelan maestro founded El Sistema in 1975 to bring classical orchestras to youth?",
+    "es": "¿Qué maestro venezolano fundó en 1975 la red de orquestas juveniles conocida como El Sistema?",
+    "sub_en": "José Antonio Abreu|Gustavo Dudamel|Teresa Carreño|Aldemaro Romero",
+    "sub_es": "José Antonio Abreu|Gustavo Dudamel|Teresa Carreño|Aldemaro Romero",
+    "extra_en": "Jose Antonio Abreu, José Antonio Abreu || Source: UNESCO / El Sistema Venezuela",
+    "extra_es": "José Antonio Abreu, Abreu || Fuente: UNESCO / El Sistema Venezuela",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_059",
+    "en": "Which 16th-century Franciscan friar compiled the massive bilingual 'Florentine Codex' on Nahua culture?",
+    "es": "¿Qué fraile franciscano compiló en el siglo XVI el «Códice Florentino» junto con sabios nahuas?",
+    "sub_en": "Bernardino de Sahagún|Bartolomé de las Casas|Toribio de Benavente|Diego de Landa",
+    "sub_es": "Bernardino de Sahagún|Bartolomé de las Casas|Toribio de Benavente|Diego de Landa",
+    "extra_en": "Bernardino de Sahagun, Sahagún || Source: UNESCO Memory of the World — Florentine Codex / Library of Congress",
+    "extra_es": "Bernardino de Sahagún, Sahagún || Fuente: Memoria del Mundo de la UNESCO — Códice Florentino / INAH",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_060",
+    "en": "Which Mexican city in Coahuila hosted a historic paleontology museum, Museo del Desierto, celebrating desert dinosaurs?",
+    "es": "¿Qué capital estatal de Coahuila alberga el renombrado Museo del Desierto?",
+    "sub_en": "Saltillo|Torreón|Monclova|Piedras Negras",
+    "sub_es": "Saltillo|Torreón|Monclova|Piedras Negras",
+    "extra_en": "Saltillo || Source: Museo del Desierto / INEGI Coahuila",
+    "extra_es": "Saltillo || Fuente: Museo del Desierto / INEGI Coahuila",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_061",
+    "en": "Which endangered amphibian of a high-altitude Andean lake shared by Peru and Bolivia is the largest wholly aquatic frog?",
+    "es": "¿Qué anfibio endémico de los Andes altos entre Perú y Bolivia es la rana totalmente acuática más grande?",
+    "sub_en": "Titicaca water frog|Golden poison frog|Glass frog|Darwin's frog",
+    "sub_es": "Rana gigante del Titicaca|Rana dardo dorada|Rana de cristal|Ranita de Darwin",
+    "extra_en": "Titicaca water frog, Telmatobius culeus || Source: Smithsonian / IUCN Red List — Telmatobius culeus",
+    "extra_es": "Rana gigante del Titicaca, Telmatobius culeus || Fuente: UICN / Smithsonian — Rana gigante del Titicaca",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_062",
+    "en": "Which Maya kingdom in the Petén Basin built the colossal La Danta pyramid, one of the largest ancient structures?",
+    "es": "¿Qué enorme ciudad maya del Preclásico en Guatemala alberga la pirámide de La Danta?",
+    "sub_en": "El Mirador|Tikal|Quiriguá|Ceibal",
+    "sub_es": "El Mirador|Tikal|Quiriguá|Ceibal",
+    "extra_en": "El Mirador || Source: IDAEH Guatemala / Britannica — El Mirador",
+    "extra_es": "El Mirador || Fuente: IDAEH Guatemala / Britannica — El Mirador",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_063",
+    "en": "Which dramatic desert basin in Coahuila contains unique microbialites and endemic fish in desert spring pools?",
+    "es": "¿Qué valle coahuilense resguarda pozas de agua cristalina con estromatolitos y especies únicas en el mundo?",
+    "sub_en": "Cuatro Ciénegas|Bolsón de Mapimí|Valle de los Cirios|Desierto de Vizcaíno",
+    "sub_es": "Cuatro Ciénegas|Bolsón de Mapimí|Valle de los Cirios|Desierto de Vizcaíno",
+    "extra_en": "Cuatro Cienegas, Cuatro Ciénegas || Source: CONABIO / CONANP — Área de Protección de Flora y Fauna Cuatrociénegas",
+    "extra_es": "Cuatro Ciénegas || Fuente: CONABIO / CONANP — Área de Protección de Flora y Fauna Cuatrociénegas",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_064",
+    "en": "Which Brazilian urban planner designed the airplane-shaped 'Plano Piloto' layout of Brasília?",
+    "es": "¿Qué urbanista brasileño concibió el Plano Piloto en forma de avión para la ciudad de Brasilia?",
+    "sub_en": "Lúcio Costa|Oscar Niemeyer|Roberto Burle Marx|Afonso Eduardo Reidy",
+    "sub_es": "Lúcio Costa|Oscar Niemeyer|Roberto Burle Marx|Afonso Eduardo Reidy",
+    "extra_en": "Lucio Costa, Lúcio Costa || Source: UNESCO World Heritage Centre — Brasilia",
+    "extra_es": "Lúcio Costa, Lucio Costa || Fuente: Patrimonio Mundial de la UNESCO — Brasilia",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_065",
+    "en": "What carved andesite monolith gateway at Tiwanaku depicts the famous Staff God?",
+    "es": "¿Cómo se llama el célebre monolito adintelado de andesita de Tiwanaku tallado con el Dios de los Báculos?",
+    "sub_en": "Gate of the Sun|Gate of the Moon|Monolith Bennett|Monolith Ponce",
+    "sub_es": "Puerta del Sol|Puerta de la Luna|Monolito Bennett|Monolito Ponce",
+    "extra_en": "Gate of the Sun, Puerta del Sol || Source: UNESCO World Heritage Centre — Tiwanaku",
+    "extra_es": "Puerta del Sol, Intipunku || Fuente: Patrimonio Mundial de la UNESCO — Tiwanaku",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_066",
+    "en": "Which towering basalt prism waterfall formation sits in Huasca de Ocampo, Hidalgo?",
+    "es": "¿Qué impresionante formación de columnas hexagonales de basalto se ubica en Huasca de Ocampo, Hidalgo?",
+    "sub_en": "Basaltic Prisms of Santa María Regla|Cascada de Basaseachi|Hierve el Agua|Grutas de Cacahuamilpa",
+    "sub_es": "Prismas Basálticos|Cascada de Basaseachi|Hierve el Agua|Grutas de Cacahuamilpa",
+    "extra_en": "Basaltic Prisms, Prismas Basálticos || Source: Servicio Geológico Mexicano / Secretaría de Turismo",
+    "extra_es": "Prismas Basálticos, Prismas de Santa María Regla || Fuente: Servicio Geológico Mexicano / Secretaría de Turismo",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_067",
+    "en": "Which Venezuelan river delta supports the historic Warao canoe culture and empties into the Atlantic?",
+    "es": "¿Qué gran río nace en la Guayana venezolana y forma un extenso delta hacia el océano Atlántico?",
+    "sub_en": "Orinoco|Essequibo|Apure|Meta",
+    "sub_es": "Orinoco|Esequibo|Apure|Meta",
+    "extra_en": "Orinoco, Orinoco River || Source: Britannica — Orinoco River",
+    "extra_es": "Orinoco, río Orinoco || Fuente: Britannica — Río Orinoco",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_068",
+    "en": "Which Inca royal agricultural site near Cusco consists of concentric circular stone terraces creating microclimates?",
+    "es": "¿Qué sitio arqueológico inca cerca de Cusco tiene terrazas circulares concéntricas que generan microclimas?",
+    "sub_en": "Moray|Písac|Tipón|Choquequirao",
+    "sub_es": "Moray|Písac|Tipón|Choquequirao",
+    "extra_en": "Moray || Source: Ministerio de Cultura del Perú / Britannica",
+    "extra_es": "Moray || Fuente: Ministerio de Cultura del Perú / Britannica",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_069",
+    "en": "Which Mexican woman became the first Mexican-born woman to fly to space in June 2022?",
+    "es": "¿Quién se convirtió en junio de 2022 en la primera mujer nacida en México en viajar al espacio?",
+    "sub_en": "Katya Echazarreta|Rodolfo Neri Vela|Julieta Fierro|Silvia Torres-Peimbert",
+    "sub_es": "Katya Echazarreta|Rodolfo Neri Vela|Julieta Fierro|Silvia Torres-Peimbert",
+    "extra_en": "Katya Echazarreta || Source: UNAM Gaceta / Secretaría de Relaciones Exteriores",
+    "extra_es": "Katya Echazarreta || Fuente: Gaceta UNAM / Secretaría de Relaciones Exteriores",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_070",
+    "en": "Which UNESCO-listed Chilean island archipelago is famous for its wooden Jesuit-inspired churches built without nails?",
+    "es": "¿Qué archipiélago del sur de Chile es Patrimonio UNESCO por sus iglesias de madera construidas sin clavos?",
+    "sub_en": "Chiloé|Juan Fernández|Diego Ramírez|Guaitecas",
+    "sub_es": "Chiloé|Juan Fernández|Diego Ramírez|Guaitecas",
+    "extra_en": "Chiloe, Chiloé || Source: UNESCO World Heritage Centre — Churches of Chiloé",
+    "extra_es": "Chiloé, Chiloe || Fuente: Patrimonio Mundial de la UNESCO — Iglesias de Chiloé",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_071",
+    "en": "Which remote sister-city to Machu Picchu sits in the Vilcabamba range across the Apurímac Canyon?",
+    "es": "¿Qué vasta ciudadela inca hermana de Machu Picchu se ubica en la cordillera sobre el cañón del Apurímac?",
+    "sub_en": "Choquequirao|Ollantaytambo|Tambomachay|Puca Pucara",
+    "sub_es": "Choquequirao|Ollantaytambo|Tambomachay|Puca Pucara",
+    "extra_en": "Choquequirao || Source: Ministerio de Cultura del Perú / UNESCO Tentative List",
+    "extra_es": "Choquequirao || Fuente: Ministerio de Cultura del Perú / Lista indicativa UNESCO",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_072",
+    "en": "Which Spanish-born architect and sculptor created the Palacio de Minería and 'El Caballito' statue?",
+    "es": "¿Qué arquitecto y escultor creó el Palacio de Minería y la estatua ecuestre de «El Caballito»?",
+    "sub_en": "Manuel Tolsá|Francisco Eduardo Tresguerras|Lorenzo de la Hidalga|Pedro de Arrieta",
+    "sub_es": "Manuel Tolsá|Francisco Eduardo Tresguerras|Lorenzo de la Hidalga|Pedro de Arrieta",
+    "extra_en": "Manuel Tolsa, Manuel Tolsá || Source: UNAM — Palacio de Minería / INAH",
+    "extra_es": "Manuel Tolsá, Tolsá || Fuente: UNAM — Palacio de Minería / INAH",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_073",
+    "en": "What is the scientific name of the Pacific Chocó dart frog regarded as the most toxic vertebrate known?",
+    "es": "¿Cuál es el nombre científico de la rana dardo del Chocó colombiano considerada el vertebrado más tóxico?",
+    "sub_en": "Phyllobates terribilis|Dendrobates azureus|Agalychnis callidryas|Atelopus zeteki",
+    "sub_es": "Phyllobates terribilis|Dendrobates azureus|Agalychnis callidryas|Atelopus zeteki",
+    "extra_en": "Phyllobates terribilis, golden poison frog || Source: Smithsonian National Zoo / IUCN",
+    "extra_es": "Phyllobates terribilis, rana dardo dorada || Fuente: Smithsonian / UICN — Phyllobates terribilis",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_074",
+    "en": "Which famous cloud-forest stone fortress in northern Peru was built by the Chachapoya civilization?",
+    "es": "¿Qué imponente ciudadela fortificada circular de los Andes del norte de Perú fue construida por los chachapoyas?",
+    "sub_en": "Kuélap|Chan Chan|Caral|Cumbemayo",
+    "sub_es": "Kuélap|Chan Chan|Caral|Cumbemayo",
+    "extra_en": "Kuelap, Kuélap || Source: Ministerio de Cultura del Perú / UNESCO Tentative List",
+    "extra_es": "Kuélap, Kuelap || Fuente: Ministerio de Cultura del Perú / Lista indicativa UNESCO",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_075",
+    "en": "Which 2018 black-and-white Mexican film directed by Alfonso Cuarón won three Academy Awards?",
+    "es": "¿Qué película mexicana en blanco y negro de Alfonso Cuarón (2018) ganó tres premios Óscar?",
+    "sub_en": "Roma|Amores Perros|Y Tu Mamá También|Pan's Labyrinth",
+    "sub_es": "Roma|Amores perros|Y tu mamá también|El laberinto del fauno",
+    "extra_en": "Roma || Source: Academy of Motion Picture Arts and Sciences (Oscars 2019)",
+    "extra_es": "Roma || Fuente: Academia de Artes y Ciencias Cinematográficas (Oscars 2019)",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_076",
+    "en": "Which UNESCO-listed Bolivian forest national park inspired Arthur Conan Doyle's novel 'The Lost World'?",
+    "es": "¿Qué parque nacional boliviano en la meseta de Huanchaca inspiró posiblemente «El mundo perdido»?",
+    "sub_en": "Noel Kempff Mercado|Madidi|Sajama|Amboró",
+    "sub_es": "Noel Kempff Mercado|Madidi|Sajama|Amboró",
+    "extra_en": "Noel Kempff Mercado || Source: UNESCO World Heritage Centre — Noel Kempff Mercado National Park",
+    "extra_es": "Noel Kempff Mercado || Fuente: Patrimonio Mundial de la UNESCO — Parque Nacional Noel Kempff Mercado",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_077",
+    "en": "Which Maya farming village in El Salvador was preserved under volcanic ash around 600 CE?",
+    "es": "¿Qué aldea maya de El Salvador fue preservada bajo ceniza volcánica hacia el año 600 d. C.?",
+    "sub_en": "Joya de Cerén|Tazumal|San Andrés|Casa Blanca",
+    "sub_es": "Joya de Cerén|Tazumal|San Andrés|Casa Blanca",
+    "extra_en": "Joya de Ceren, Joya de Cerén || Source: UNESCO World Heritage Centre — Joya de Cerén Archaeological Site",
+    "extra_es": "Joya de Cerén, Joya de Ceren || Fuente: Patrimonio Mundial de la UNESCO — Sitio arqueológico Joya de Cerén",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_078",
+    "en": "Which Mexican race walker won Olympic gold in the men's 20 km walk at Los Angeles 1984?",
+    "es": "¿Qué atleta mexicano ganó el oro olímpico en 20 km de marcha en Los Ángeles 1984?",
+    "sub_en": "Ernesto Canto|Raúl González|Daniel Bautista|Carlos Mercenario",
+    "sub_es": "Ernesto Canto|Raúl González|Daniel Bautista|Carlos Mercenario",
+    "extra_en": "Ernesto Canto || Source: Comité Olímpico Mexicano (COM) / World Athletics",
+    "extra_es": "Ernesto Canto || Fuente: Comité Olímpico Mexicano (COM) / World Athletics",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_079",
+    "en": "Which massive salt-crusted white sand dune coastal park in Maranhão, Brazil, fills with turquoise lagoons?",
+    "es": "¿Qué parque nacional en Maranhão, Brasil, es célebre por sus dunas blancas con lagunas de lluvia?",
+    "sub_en": "Lençóis Maranhenses|Jericoacoara|Chapada Diamantina|Ibitipoca",
+    "sub_es": "Lençóis Maranhenses|Jericoacoara|Chapada Diamantina|Ibitipoca",
+    "extra_en": "Lencois Maranhenses, Lençóis Maranhenses || Source: UNESCO World Heritage Centre — Lençóis Maranhenses National Park (2024)",
+    "extra_es": "Lençóis Maranhenses, Lencois Maranhenses || Fuente: Patrimonio Mundial de la UNESCO — Parque Nacional Lençóis Maranhenses (2024)",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_080",
+    "en": "Which Mexican archaeological site in Chihuahua is famous for multi-story adobe apartments and T-shaped doorways?",
+    "es": "¿Qué sitio arqueológico de Chihuahua es Patrimonio UNESCO por sus casas de tierra cruda y puertas en «T»?",
+    "sub_en": "Paquimé (Casas Grandes)|La Quemada|Alta Vista|Cañada de la Virgen",
+    "sub_es": "Paquimé|La Quemada|Alta Vista|Cañada de la Virgen",
+    "extra_en": "Paquime, Paquimé, Casas Grandes || Source: INAH / UNESCO World Heritage Centre — Paquimé",
+    "extra_es": "Paquimé, Casas Grandes || Fuente: INAH / Patrimonio Mundial de la UNESCO — Paquimé",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_081",
+    "en": "Which historic fortress island in the port of Veracruz served as Mexico's last Spanish stronghold until 1825?",
+    "es": "¿Qué fortaleza frente al puerto de Veracruz fue el último bastión español en México hasta 1825?",
+    "sub_en": "San Juan de Ulúa|Fuerte de San Diego|Fuerte de Loreto|Castillo de Chapultepec",
+    "sub_es": "San Juan de Ulúa|Fuerte de San Diego|Fuerte de Loreto|Castillo de Chapultepec",
+    "extra_en": "San Juan de Ulua, San Juan de Ulúa || Source: INAH — Fuerte de San Juan de Ulúa",
+    "extra_es": "San Juan de Ulúa || Fuente: INAH — Fuerte de San Juan de Ulúa",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_082",
+    "en": "Which decisive August 1819 battle led by Simón Bolívar secured New Granada's independence?",
+    "es": "¿Qué batalla decisiva de agosto de 1819 aseguró la independencia de la Nueva Granada bajo Bolívar?",
+    "sub_en": "Battle of Boyacá|Battle of Pichincha|Battle of Ayacucho|Battle of Maipú",
+    "sub_es": "Batalla de Boyacá|Batalla de Pichincha|Batalla de Ayacucho|Batalla de Maipú",
+    "extra_en": "Battle of Boyaca, Boyacá || Source: Academia Colombiana de Historia / Britannica",
+    "extra_es": "Batalla de Boyacá, Boyacá || Fuente: Academia Colombiana de Historia / Britannica",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_083",
+    "en": "Which coastal Maya ruin in northern Yucatán is famed for the Temple of the Seven Dolls equinox sunrise?",
+    "es": "¿Qué sitio maya del norte de Yucatán es célebre por la alineación equinoccial del Templo de las Siete Muñecas?",
+    "sub_en": "Dzibilchaltún|Izamal|Mayapán|Kabah",
+    "sub_es": "Dzibilchaltún|Izamal|Mayapán|Kabah",
+    "extra_en": "Dzibilchaltun, Dzibilchaltún || Source: INAH — Zona Arqueológica de Dzibilchaltún",
+    "extra_es": "Dzibilchaltún, Dzibilchaltun || Fuente: INAH — Zona Arqueológica de Dzibilchaltún",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_084",
+    "en": "Which mountain river canyon in Chiapas features towering limestone walls up to 1,000 meters high?",
+    "es": "¿Qué imponente cañón fluvial de Chiapas presenta paredes verticales de hasta 1,000 metros?",
+    "sub_en": "Sumidero Canyon|Copper Canyon|Santa Elena Canyon|Cañón de Guadalupe",
+    "sub_es": "Cañón del Sumidero|Barrancas del Cobre|Cañón de Santa Elena|Cañón de Guadalupe",
+    "extra_en": "Sumidero Canyon, Cañón del Sumidero || Source: CONANP — Parque Nacional Cañón del Sumidero",
+    "extra_es": "Cañón del Sumidero, Sumidero || Fuente: CONANP — Parque Nacional Cañón del Sumidero",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_085",
+    "en": "Which 1824 battle in the Peruvian Andes led by Antonio José de Sucre ended Spanish royalist rule in South America?",
+    "es": "¿Qué batalla de diciembre de 1824 en la sierra peruana selló la independencia de Sudamérica?",
+    "sub_en": "Battle of Ayacucho|Battle of Junín|Battle of Carabobo|Battle of Chacabuco",
+    "sub_es": "Batalla de Ayacucho|Batalla de Junín|Batalla de Carabobo|Batalla de Chacabuco",
+    "extra_en": "Battle of Ayacucho, Ayacucho || Source: Britannica — Battle of Ayacucho",
+    "extra_es": "Batalla de Ayacucho, Ayacucho || Fuente: Britannica — Batalla de Ayacucho",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_086",
+    "en": "Which Puuc-style Maya site near Uxmal features a palace facade covered with hundreds of Chaac rain-god masks?",
+    "es": "¿Qué sitio maya de estilo Puuc cercano a Uxmal luce el Palacio de las Máscaras con cientos de rostros de Chaac?",
+    "sub_en": "Kabah|Sayil|Labná|Oxkintok",
+    "sub_es": "Kabah|Sayil|Labná|Oxkintok",
+    "extra_en": "Kabah || Source: INAH / UNESCO World Heritage Centre — Uxmal and Puuc sites",
+    "extra_es": "Kabah || Fuente: INAH / UNESCO — Uxmal y sitios de la ruta Puuc",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_087",
+    "en": "Which Mexican composer created the haunting waltz 'Sobre las Olas' ('Over the Waves') in 1888?",
+    "es": "¿Qué compositor guanajuatense escribió en 1888 el célebre vals «Sobre las olas»?",
+    "sub_en": "Juventino Rosas|Manuel M. Ponce|Ricardo Castro|Felipe Villanueva",
+    "sub_es": "Juventino Rosas|Manuel M. Ponce|Ricardo Castro|Felipe Villanueva",
+    "extra_en": "Juventino Rosas || Source: SACM / Secretaría de Cultura de México",
+    "extra_es": "Juventino Rosas || Fuente: SACM / Secretaría de Cultura de México",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_088",
+    "en": "Which historic Uruguayan town on the Río de la Plata preserves both Portuguese and Spanish colonial grids?",
+    "es": "¿Qué ciudad uruguaya frente al Río de la Plata es Patrimonio UNESCO por su fusión lusohispana?",
+    "sub_en": "Colonia del Sacramento|Salto|Paysandú|Maldonado",
+    "sub_es": "Colonia del Sacramento|Salto|Paysandú|Maldonado",
+    "extra_en": "Colonia del Sacramento, Colonia || Source: UNESCO World Heritage Centre — Historic Quarter of Colonia del Sacramento",
+    "extra_es": "Colonia del Sacramento, Colonia || Fuente: Patrimonio Mundial de la UNESCO — Barrio histórico de Colonia del Sacramento",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_089",
+    "en": "Which massive stepped pyramid complex in southern Zacatecas boasts a sweeping Hall of Columns?",
+    "es": "¿Qué importante zona arqueológica de Zacatecas destaca por su Salón de las Columnas y Pirámide Votiva?",
+    "sub_en": "La Quemada|Alta Vista|Paquimé|Guachimontones",
+    "sub_es": "La Quemada|Alta Vista|Paquimé|Guachimontones",
+    "extra_en": "La Quemada, Chicomóztoc || Source: INAH — Zona Arqueológica de La Quemada",
+    "extra_es": "La Quemada, Chicomóztoc || Fuente: INAH — Zona Arqueológica de La Quemada",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_090",
+    "en": "Which baroque church towered in Taxco de Alarcón, Guerrero, funded by silver magnate José de la Borda?",
+    "es": "¿Qué célebre templo barroco novohispano domina Taxco, financiado por el minero José de la Borda?",
+    "sub_en": "Santa Prisca|Santo Domingo|San Francisco|La Profesa",
+    "sub_es": "Santa Prisca|Santo Domingo|San Francisco|La Profesa",
+    "extra_en": "Santa Prisca, Church of Santa Prisca || Source: INAH — Parroquia de Santa Prisca y San Sebastián",
+    "extra_es": "Santa Prisca, Parroquia de Santa Prisca || Fuente: INAH — Parroquia de Santa Prisca y San Sebastián",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_091",
+    "en": "Which Argentine paleontologist co-described Argentinosaurus with Rodolfo Coria in 1993?",
+    "es": "¿Qué paleontólogo argentino describió al Argentinosaurus junto con Rodolfo Coria en 1993?",
+    "sub_en": "José Bonaparte|Florentino Ameghino|Fernando Novas|Sebastián Apesteguía",
+    "sub_es": "José Bonaparte|Florentino Ameghino|Fernando Novas|Sebastián Apesteguía",
+    "extra_en": "Jose Bonaparte, José Bonaparte || Source: Museo Argentino de Ciencias Naturales / Ameghiniana",
+    "extra_es": "José Bonaparte, Bonaparte || Fuente: Museo Argentino de Ciencias Naturales / Ameghiniana",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_092",
+    "en": "Which archaeological monument in Guatemala houses the tallest sculpted Maya stela, standing over 10 meters high?",
+    "es": "¿Qué sitio maya de Guatemala conserva la estela esculpida más alta conocida, de más de 10 metros?",
+    "sub_en": "Quiriguá|Tikal|Iximché|Yaxhá",
+    "sub_es": "Quiriguá|Tikal|Iximché|Yaxhá",
+    "extra_en": "Quirigua, Quiriguá || Source: UNESCO World Heritage Centre — Archaeological Park and Ruins of Quirigua",
+    "extra_es": "Quiriguá, Quirigua || Fuente: Patrimonio Mundial de la UNESCO — Parque arqueológico y ruinas de Quiriguá",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_093",
+    "en": "What massive binational radio observatory sits atop the extinct volcano Sierra Negra in Puebla?",
+    "es": "¿Qué gran observatorio radioastronómico binacional opera en la cima del volcán Sierra Negra en Puebla?",
+    "sub_en": "Large Millimeter Telescope (LMT)|HAWC Observatory|San Pedro Mártir|Tonantzintla",
+    "sub_es": "Gran Telescopio Milimétrico (GTM)|Observatorio HAWC|San Pedro Mártir|Tonantzintla",
+    "extra_en": "LMT, Large Millimeter Telescope, Gran Telescopio Milimétrico || Source: INAOE / University of Massachusetts Amherst — LMT/GTM",
+    "extra_es": "Gran Telescopio Milimétrico, GTM, Alfonso Serrano || Fuente: INAOE / CONAHCYT — Gran Telescopio Milimétrico Alfonso Serrano",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_094",
+    "en": "Which Ecuadorean painter created the powerful Indigenist expressionist cycle 'La Edad de la Ira'?",
+    "es": "¿Qué pintor ecuatoriano creó la monumental serie indigenista «La edad de la ira»?",
+    "sub_en": "Oswaldo Guayasamín|Camilo Egas|Eduardo Kingman|Rufino Tamayo",
+    "sub_es": "Oswaldo Guayasamín|Camilo Egas|Eduardo Kingman|Rufino Tamayo",
+    "extra_en": "Oswaldo Guayasamin, Guayasamín || Source: Fundación Guayasamín (Quito) / UNESCO",
+    "extra_es": "Oswaldo Guayasamín, Guayasamín || Fuente: Fundación Guayasamín (Quito) / UNESCO",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_095",
+    "en": "Which Preclassic Highland Maya site on the outskirts of modern Guatemala City is largely buried under urban sprawl?",
+    "es": "¿Qué antiguo centro maya del Preclásico fue precursor en el valle donde hoy se asienta Ciudad de Guatemala?",
+    "sub_en": "Kaminaljuyú|Tak'alik Ab'aj|Uaxactún|Zaculeu",
+    "sub_es": "Kaminaljuyú|Tak'alik Ab'aj|Uaxactún|Zaculeu",
+    "extra_en": "Kaminaljuyu, Kaminaljuyú || Source: IDAEH Guatemala / Britannica — Kaminaljuyú",
+    "extra_es": "Kaminaljuyú, Kaminaljuyu || Fuente: IDAEH Guatemala / Britannica — Kaminaljuyú",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_096",
+    "en": "What 74-arch colonial stone aqueduct completed in 1738 is nicknamed 'Los Arcos'?",
+    "es": "¿Qué obra colonial de 74 arcos concluida en 1738 y llamada «Los Arcos» es Patrimonio UNESCO?",
+    "sub_en": "Aqueduct of Querétaro|Aqueduct of Padre Tembleque|Los Remedios Aqueduct|Aqueduct of Morelia",
+    "sub_es": "Acueducto de Querétaro|Acueducto del Padre Tembleque|Acueducto de Los Remedios|Acueducto de Morelia",
+    "extra_en": "Aqueduct of Queretaro, Los Arcos || Source: UNESCO World Heritage Centre — Historic Monuments Zone of Querétaro",
+    "extra_es": "Acueducto de Querétaro, Los Arcos || Fuente: Patrimonio Mundial de la UNESCO — Zona de monumentos históricos de Querétaro",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_097",
+    "en": "Which Cuban neurologist proposed in 1881 that mosquitoes transmitted yellow fever?",
+    "es": "¿Qué médico cubano propuso en 1881 que el mosquito Aedes aegypti transmitía la fiebre amarilla?",
+    "sub_en": "Carlos Finlay|José Martí|Tomás Romay|Félix Varela",
+    "sub_es": "Carlos Finlay|José Martí|Tomás Romay|Félix Varela",
+    "extra_en": "Carlos Finlay, Carlos J. Finlay || Source: Pan American Health Organization (PAHO) / Britannica",
+    "extra_es": "Carlos Finlay, Carlos Juan Finlay || Fuente: Organización Panamericana de la Salud (OPS) / Britannica",
+    "tag": "l3:art_latam_wonders"
+  },
+  {
+    "id": "m_mx_3_098",
+    "en": "Which Maya site on the Usumacinta River in Chiapas is famous for finely carved stone lintels depicting Queen K'ab'al Xook?",
+    "es": "¿Qué sitio maya junto al río Usumacinta es famoso por los dinteles tallados de la señora K'ab'al Xook?",
+    "sub_en": "Yaxchilán|Bonampak|Palenque|Pomoná",
+    "sub_es": "Yaxchilán|Bonampak|Palenque|Pomoná",
+    "extra_en": "Yaxchilan, Yaxchilán || Source: INAH — Zona Arqueológica de Yaxchilán / British Museum",
+    "extra_es": "Yaxchilán, Yaxchilan || Fuente: INAH — Zona Arqueológica de Yaxchilán",
+    "tag": "l3:art_aztec_maya"
+  },
+  {
+    "id": "m_mx_3_099",
+    "en": "Which 16th-century hydraulic aqueduct between Hidalgo and State of Mexico became UNESCO Heritage in 2015?",
+    "es": "¿Qué acueducto del siglo XVI entre Hidalgo y el Estado de México fue declarado Patrimonio UNESCO en 2015?",
+    "sub_en": "Aqueduct of Padre Tembleque|Acueducto de Querétaro|Acueducto de Zacatecas|Acueducto de Chapultepec",
+    "sub_es": "Acueducto del Padre Tembleque|Acueducto de Querétaro|Acueducto de Zacatecas|Acueducto de Chapultepec",
+    "extra_en": "Padre Tembleque Aqueduct, Aqueduct of Padre Tembleque || Source: UNESCO World Heritage Centre — Aqueduct of Padre Tembleque Hydraulic System",
+    "extra_es": "Acueducto del Padre Tembleque || Fuente: Patrimonio Mundial de la UNESCO — Sistema hidráulico del Acueducto del Padre Tembleque",
+    "tag": "l3:art_mx_icons"
+  },
+  {
+    "id": "m_mx_3_100",
+    "en": "Which dramatic Arequipa canyon is over twice as deep as the Grand Canyon and home to Cruz del Cóndor?",
+    "es": "¿Qué cañón arequipeño duplica la profundidad del Gran Cañón y alberga el mirador Cruz del Cóndor?",
+    "sub_en": "Colca Canyon|Atuel Canyon|Sumidero Canyon|Chicamocha Canyon",
+    "sub_es": "Cañón del Colca|Cañón del Atuel|Cañón del Sumidero|Cañón del Chicamocha",
+    "extra_en": "Colca Canyon, Colca || Source: UNESCO Global Geopark — Colca and Andagua Volcanoes / PromPerú",
+    "extra_es": "Cañón del Colca, Colca || Fuente: Geoparque Mundial UNESCO — Cañón del Colca y Volcanes de Andagua / PromPerú",
+    "tag": "l3:art_latam_wonders"
+  }
+]

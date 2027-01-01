@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <defs>
+    <clipPath id="t04_clip"><rect x="10" y="10" width="380" height="220" rx="11"/></clipPath>
+    <filter id="t04_glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="t04_sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#080a0d" flood-opacity="0.5"/>
+    </filter>
+    <radialGradient id="t04_vig" cx="0.5" cy="0.48" r="0.68">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.00"/>
+      <stop offset="68%" stop-color="#000000" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#05070a" stop-opacity="0.30"/>
+    </radialGradient>
+    <linearGradient id="t04_desk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b364a"/>
+      <stop offset="100%" stop-color="#0a1624"/>
+    </linearGradient>
+    <linearGradient id="t04_parch" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#e3c58f"/>
+      <stop offset="45%" stop-color="#faf0d7"/>
+      <stop offset="100%" stop-color="#c9a063"/>
+    </linearGradient>
+    <linearGradient id="t04_brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0ad"/>
+      <stop offset="55%" stop-color="#d99220"/>
+      <stop offset="100%" stop-color="#704204"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="400" height="240" fill="#0d0b0a"/>
+  <g clip-path="url(#t04_clip)">
+    <rect x="10" y="10" width="380" height="220" fill="url(#t04_desk)"/>
+    <circle cx="200" cy="120" r="160" fill="#2a5a78" opacity="0.22"/>
+    <!-- Unfurled Vintage Parchment World Map Scroll -->
+    <g transform="translate(200,118) rotate(-4)" filter="url(#t04_sh)">
+      <rect x="-152" y="-76" width="304" height="152" rx="6" fill="url(#t04_parch)" stroke="#140e0b" stroke-width="2.0"/>
+      <!-- Turned Wooden Scroll Ends + Brass Finials -->
+      <rect x="-162" y="-82" width="16" height="164" rx="8" fill="#b58343" stroke="#140e0b" stroke-width="1.6"/>
+      <rect x="146" y="-82" width="16" height="164" rx="8" fill="#b58343" stroke="#140e0b" stroke-width="1.6"/>
+      <circle cx="-154" cy="-86" r="4.5" fill="#ffb703" stroke="#140e0b" stroke-width="1.0"/>
+      <circle cx="154" cy="-86" r="4.5" fill="#ffb703" stroke="#140e0b" stroke-width="1.0"/>
+      <!-- Subtle Latitude/Longitude & Rhumb Navigation Lines -->
+      <g stroke="#7a5428" stroke-width="0.8" opacity="0.34" fill="none">
+        <line x1="-142" y1="-38" x2="142" y2="-38"/><line x1="-142" y1="0" x2="142" y2="0"/><line x1="-142" y1="38" x2="142" y2="38"/>
+        <path d="M-90,-74 Q-108,0 -90,74"/><path d="M-30,-74 Q-38,0 -30,74"/><path d="M30,-74 Q38,0 30,74"/><path d="M90,-74 Q108,0 90,74"/>
+        <line x1="-120" y1="48" x2="132" y2="-56" stroke-dasharray="3 3"/>
+        <line x1="-120" y1="48" x2="140" y2="20" stroke-dasharray="3 3"/>
+      </g>
+      <!-- Evocative World Continents: Americas, Europe/Africa/Asia, Oceania -->
+      <path d="M-128,-46 C-102,-58 -68,-52 -60,-30 C-68,-12 -86,-10 -94,2 C-84,6 -72,0 -68,14 C-56,28 -68,54 -84,60 C-94,50 -98,28 -90,14 C-104,4 -116,-14 -128,-46 Z" fill="#7c9e64" stroke="#3f5430" stroke-width="1.2"/>
+      <path d="M-24,-50 C14,-60 66,-50 112,-34 C122,-18 98,-2 82,-4 C70,6 54,2 44,10 C32,4 22,-4 10,-2 C20,8 22,26 10,48 C-4,52 -16,32 -14,12 C-24,4 -28,-10 -18,-20 C-26,-30 -32,-42 -24,-50 Z" fill="#94b072" stroke="#3f5430" stroke-width="1.2"/>
+      <path d="M92,26 C108,20 124,28 122,42 C112,50 96,48 90,36 Z" fill="#7c9e64" stroke="#3f5430" stroke-width="1.2"/>
+      <!-- Tiny coastal sea wave ripples -->
+      <path d="M-54,-10 Q-44,-14 -34,-10 M52,32 Q62,28 72,32" fill="none" stroke="#4f7c8c" stroke-width="1.2" opacity="0.55"/>
+      <!-- Dotted Explorer Voyage Path + Pushpins -->
+      <path d="M-86,-4 C-46,-26 -14,2 20,-16 C48,-28 74,4 104,32" fill="none" stroke="#b5173e" stroke-width="2.0" stroke-dasharray="5 4"/>
+      <circle cx="-86" cy="-4" r="4.2" fill="#d62828" stroke="#faf2df" stroke-width="1.2"/>
+      <circle cx="104" cy="32" r="4.2" fill="#d62828" stroke="#faf2df" stroke-width="1.2"/>
+    </g>
+    <!-- Ornate Brass Compass Rose (bottom left) -->
+    <circle cx="76.0" cy="174.0" r="27.9" fill="none" stroke="#ffb703" stroke-width="2.0" opacity="0.88"/>
+<circle cx="76.0" cy="174.0" r="21.1" fill="#140e0b" fill-opacity="0.28" stroke="#faf2df" stroke-width="1.0" opacity="0.7"/>
+<polygon points="76.0,174.0 81.6,176.5 93.3,191.3" fill="#ffb703"/>
+<polygon points="76.0,174.0 78.5,179.6 93.3,191.3" fill="#8a5a12"/>
+<polygon points="76.0,174.0 73.5,179.6 58.7,191.3" fill="#ffb703"/>
+<polygon points="76.0,174.0 70.4,176.5 58.7,191.3" fill="#8a5a12"/>
+<polygon points="76.0,174.0 70.4,171.5 58.7,156.7" fill="#ffb703"/>
+<polygon points="76.0,174.0 73.5,168.4 58.7,156.7" fill="#8a5a12"/>
+<polygon points="76.0,174.0 78.5,168.4 93.3,156.7" fill="#ffb703"/>
+<polygon points="76.0,174.0 81.6,171.5 93.3,156.7" fill="#8a5a12"/>
+<polygon points="76.0,174.0 73.3,166.3 76.0,140.0" fill="#c1121f" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="76.0,174.0 78.7,166.3 76.0,140.0" fill="#730c25" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="76.0,174.0 83.7,171.3 110.0,174.0" fill="#faf2df" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="76.0,174.0 83.7,176.7 110.0,174.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="76.0,174.0 78.7,181.7 76.0,208.0" fill="#faf2df" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="76.0,174.0 73.3,181.7 76.0,208.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="76.0,174.0 68.3,176.7 42.0,174.0" fill="#faf2df" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="76.0,174.0 68.3,171.3 42.0,174.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.6"/>
+<circle cx="76.0" cy="174.0" r="4.1" fill="#faf2df" stroke="#140e0b" stroke-width="0.8"/>
+    <!-- Brass Sextant (foreground right) -->
+    <g transform="translate(318,162) rotate(12)" filter="url(#t04_sh)">
+      <path d="M-38,10 A42,42 0 0,0 38,10 L0,-36 Z" fill="none" stroke="url(#t04_brass)" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-38,10 A42,42 0 0,0 38,10" fill="none" stroke="#140e0b" stroke-width="1.2"/>
+      <line x1="0" y1="-36" x2="10" y2="28" stroke="url(#t04_brass)" stroke-width="4.2"/>
+      <circle cx="0" cy="-36" r="5" fill="#ffe8a3" stroke="#140e0b" stroke-width="1.2"/>
+    </g>
+    <path d="M136.0,30.5 L137.3,34.7 L141.5,36.0 L137.3,37.3 L136.0,41.5 L134.7,37.3 L130.5,36.0 L134.7,34.7 Z" fill="#ffe8a3" opacity="0.92"/>
+    <rect x="10.0" y="10.0" width="380.0" height="220.0" rx="11.0" fill="url(#t04_vig)"/>
+  </g>
+  <rect x="6.0" y="6.0" width="388.0" height="228.0" rx="14.0" fill="none" stroke="#faf2df" stroke-width="2.4"/>
+<rect x="10.0" y="10.0" width="380.0" height="220.0" rx="11.0" fill="none" stroke="#140e0b" stroke-width="2.2"/>
+<rect x="12.5" y="12.5" width="375.0" height="215.0" rx="9.0" fill="none" stroke="#2ec4b6" stroke-width="1.0" opacity="0.88"/>
+<polygon points="16.0,12.4 19.6,16.0 16.0,19.6 12.4,16.0" fill="#2ec4b6" stroke="#140e0b" stroke-width="0.7"/><circle cx="16.0" cy="16.0" r="1.1" fill="#faf2df"/>
+<polygon points="384.0,12.4 387.6,16.0 384.0,19.6 380.4,16.0" fill="#2ec4b6" stroke="#140e0b" stroke-width="0.7"/><circle cx="384.0" cy="16.0" r="1.1" fill="#faf2df"/>
+<polygon points="16.0,220.4 19.6,224.0 16.0,227.6 12.4,224.0" fill="#2ec4b6" stroke="#140e0b" stroke-width="0.7"/><circle cx="16.0" cy="224.0" r="1.1" fill="#faf2df"/>
+<polygon points="384.0,220.4 387.6,224.0 384.0,227.6 380.4,224.0" fill="#2ec4b6" stroke="#140e0b" stroke-width="0.7"/><circle cx="384.0" cy="224.0" r="1.1" fill="#faf2df"/>
+</svg>

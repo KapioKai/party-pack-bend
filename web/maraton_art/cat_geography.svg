@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <clipPath id="cg_clip"><circle cx="80" cy="80" r="61"/></clipPath>
+    <radialGradient id="cg_bg" cx="0.5" cy="0.36" r="0.72">
+      <stop offset="0%" stop-color="#34d1bf"/>
+      <stop offset="58%" stop-color="#0d6e8a"/>
+      <stop offset="100%" stop-color="#072f4a"/>
+    </radialGradient>
+    <linearGradient id="cg_rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2bd"/>
+      <stop offset="28%" stop-color="#f4b41a"/>
+      <stop offset="58%" stop-color="#9e6108"/>
+      <stop offset="82%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#704204"/>
+    </linearGradient>
+    <linearGradient id="cg_gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.00"/>
+    </linearGradient>
+    <filter id="cg_sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#06080a" flood-opacity="0.55"/>
+    </filter>
+    <filter id="cg_glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="cg_ocean" cx="0.38" cy="0.32" r="0.65">
+      <stop offset="0%" stop-color="#6be5f5"/>
+      <stop offset="58%" stop-color="#118ab2"/>
+      <stop offset="100%" stop-color="#063b54"/>
+    </radialGradient>
+    <linearGradient id="cg_brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe8a3"/>
+      <stop offset="55%" stop-color="#d9921c"/>
+      <stop offset="100%" stop-color="#6b4104"/>
+    </linearGradient>
+  </defs>
+  <!-- Drop-shadow & Ornate Beveled Metallic Medallion Base -->
+  <circle cx="80" cy="83" r="74" fill="#070a0b" opacity="0.48"/>
+  <circle cx="80" cy="80" r="73" fill="url(#cg_rim)" stroke="#140e0b" stroke-width="2.6"/>
+  <circle cx="80" cy="80" r="64.5" fill="#211408" stroke="#ffe8a3" stroke-width="1.2"/>
+  <circle cx="148.5" cy="80.0" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="143.3" cy="106.2" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="128.4" cy="128.4" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="106.2" cy="143.3" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="80.0" cy="148.5" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="53.8" cy="143.3" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="31.6" cy="128.4" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="16.7" cy="106.2" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="11.5" cy="80.0" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="16.7" cy="53.8" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="31.6" cy="31.6" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="53.8" cy="16.7" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="80.0" cy="11.5" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="106.2" cy="16.7" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="128.4" cy="31.6" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="143.3" cy="53.8" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/>
+  <!-- Enameled Clipped Scene -->
+  <g clip-path="url(#cg_clip)">
+    <circle cx="80" cy="80" r="61" fill="url(#cg_bg)"/>
+    <polygon points="90.0,80.0 148.0,79.9 146.6,93.6 89.8,82.0" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="89.2,83.8 142.9,105.9 136.3,118.1 88.3,85.6" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="87.1,87.1 128.2,128.0 117.5,136.8 85.5,88.3" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="83.8,89.2 106.2,142.8 92.9,146.8 81.9,89.8" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="80.0,90.0 80.1,148.0 66.4,146.6 78.0,89.8" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="76.2,89.2 54.1,142.9 41.9,136.3 74.4,88.3" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="72.9,87.1 32.0,128.2 23.2,117.5 71.7,85.5" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="70.8,83.8 17.2,106.2 13.2,92.9 70.2,81.9" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="70.0,80.0 12.0,80.1 13.4,66.4 70.2,78.0" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="70.8,76.2 17.1,54.1 23.7,41.9 71.7,74.4" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="72.9,72.9 31.8,32.0 42.5,23.2 74.5,71.7" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="76.2,70.8 53.8,17.2 67.1,13.2 78.1,70.2" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="80.0,70.0 79.9,12.0 93.6,13.4 82.0,70.2" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="83.8,70.8 105.9,17.1 118.1,23.7 85.6,71.7" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="87.1,72.9 128.0,31.8 136.8,42.5 88.3,74.5" fill="#a8f7ff" opacity="0.14"/>
+<polygon points="89.2,76.2 142.8,53.8 146.8,67.1 89.8,78.1" fill="#a8f7ff" opacity="0.14"/>
+    <circle cx="80" cy="80" r="55" fill="none" stroke="#ffe8a3" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.45"/>
+        <!-- Puffy clouds drifting behind globe -->
+    <g fill="#faf2df" opacity="0.78">
+      <circle cx="44" cy="56" r="11"/><circle cx="56" cy="52" r="13"/><circle cx="66" cy="58" r="9"/>
+      <circle cx="116" cy="48" r="9"/><circle cx="126" cy="44" r="11"/>
+    </g>
+    <!-- Brass Globe Stand -->
+    <g transform="translate(76,78) rotate(-18)" filter="url(#cg_sh)">
+      <path d="M0,-43 A43,43 0 1,1 0,43" fill="none" stroke="url(#cg_brass)" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M0,-43 A43,43 0 1,1 0,43" fill="none" stroke="#140e0b" stroke-width="1.1"/>
+      <line x1="0" y1="-48" x2="0" y2="48" stroke="url(#cg_brass)" stroke-width="3.2"/>
+      <!-- Globe Sphere -->
+      <circle cx="0" cy="0" r="35" fill="url(#cg_ocean)" stroke="#140e0b" stroke-width="1.8"/>
+      <!-- Latitude/Longitude grid -->
+      <ellipse cx="0" cy="0" rx="18" ry="35" fill="none" stroke="#c8f7ff" stroke-width="0.9" opacity="0.52"/>
+      <line x1="-35" y1="0" x2="35" y2="0" stroke="#c8f7ff" stroke-width="0.9" opacity="0.52"/>
+      <path d="M-31,-16 Q0,-22 31,-16" fill="none" stroke="#c8f7ff" stroke-width="0.9" opacity="0.48"/>
+      <path d="M-31,16 Q0,22 31,16" fill="none" stroke="#c8f7ff" stroke-width="0.9" opacity="0.48"/>
+      <!-- Stylized Emerald Continents -->
+      <path d="M-24,-14 C-16,-24 -4,-20 -2,-10 C-6,-2 -16,-4 -12,6 C-6,14 -14,24 -22,20 C-28,12 -30,-4 -24,-14 Z" fill="#2ec486" stroke="#0d5738" stroke-width="0.9"/>
+      <path d="M10,-22 C20,-20 28,-10 24,0 C18,6 26,14 18,22 C10,18 6,6 10,-6 Z" fill="#38d493" stroke="#0d5738" stroke-width="0.9"/>
+      <ellipse cx="-12" cy="-14" rx="10" ry="5" fill="#ffffff" opacity="0.28"/>
+    </g>
+    <!-- Connected Brass Pedestal & Stem -->
+    <rect x="72" y="114" width="8" height="10" rx="1.5" fill="url(#cg_brass)" stroke="#140e0b" stroke-width="1.2"/>
+    <ellipse cx="76" cy="116" rx="7" ry="2.2" fill="#ffe8a3" stroke="#140e0b" stroke-width="1.0"/>
+    <rect x="59" y="121" width="34" height="7" rx="3" fill="url(#cg_brass)" stroke="#140e0b" stroke-width="1.3"/>
+    <!-- Crimson & Cream Compass Rose Foreground Right -->
+    <circle cx="108.0" cy="108.0" r="18.9" fill="none" stroke="#ffb703" stroke-width="1.4" opacity="0.88"/>
+<circle cx="108.0" cy="108.0" r="14.3" fill="#140e0b" fill-opacity="0.28" stroke="#faf2df" stroke-width="0.7" opacity="0.7"/>
+<polygon points="108.0,108.0 111.8,109.7 119.7,119.7" fill="#ffb703"/>
+<polygon points="108.0,108.0 109.7,111.8 119.7,119.7" fill="#8a5a12"/>
+<polygon points="108.0,108.0 106.3,111.8 96.3,119.7" fill="#ffb703"/>
+<polygon points="108.0,108.0 104.2,109.7 96.3,119.7" fill="#8a5a12"/>
+<polygon points="108.0,108.0 104.2,106.3 96.3,96.3" fill="#ffb703"/>
+<polygon points="108.0,108.0 106.3,104.2 96.3,96.3" fill="#8a5a12"/>
+<polygon points="108.0,108.0 109.7,104.2 119.7,96.3" fill="#ffb703"/>
+<polygon points="108.0,108.0 111.8,106.3 119.7,96.3" fill="#8a5a12"/>
+<polygon points="108.0,108.0 106.2,102.8 108.0,85.0" fill="#d62828" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="108.0,108.0 109.8,102.8 108.0,85.0" fill="#730c25" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="108.0,108.0 113.2,106.2 131.0,108.0" fill="#faf2df" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="108.0,108.0 113.2,109.8 131.0,108.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="108.0,108.0 109.8,113.2 108.0,131.0" fill="#faf2df" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="108.0,108.0 106.2,113.2 108.0,131.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="108.0,108.0 102.8,109.8 85.0,108.0" fill="#faf2df" stroke="#140e0b" stroke-width="0.6"/>
+<polygon points="108.0,108.0 102.8,106.2 85.0,108.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.6"/>
+<circle cx="108.0" cy="108.0" r="2.8" fill="#faf2df" stroke="#140e0b" stroke-width="0.8"/>
+    <path d="M42.0,97.0 L43.2,100.8 L47.0,102.0 L43.2,103.2 L42.0,107.0 L40.8,103.2 L37.0,102.0 L40.8,100.8 Z" fill="#ffe8a3" opacity="0.92"/>
+    <!-- Enamel glass top specular arc -->
+    <path d="M26,64 C38,24 122,24 134,64 C112,48 48,48 26,64 Z" fill="url(#cg_gloss)"/>
+  </g>
+  <circle cx="80" cy="80" r="61" fill="none" stroke="#ffe8a3" stroke-width="1.4" opacity="0.88"/>
+  <circle cx="80" cy="80" r="59.5" fill="none" stroke="#140e0b" stroke-width="1.2" opacity="0.55"/>
+</svg>

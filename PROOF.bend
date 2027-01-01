@@ -357,3 +357,26 @@ def Laws.dream_deck_scoring_none_guessed_storyteller_zero():
 
 def Laws.dream_deck_scoring_partial_sweet_spot():
   {==}
+
+# --- 10. Maratón & 32-Player Scaling Proofs ---
+
+def Laws.maraton_scoring():
+  {==}
+
+def Laws.maraton_no_leak():
+  {==}
+
+def Laws.maraton_render_hides_secret():
+  {==}
+
+def Laws.maraton_normalize():
+  {==}
+
+def Laws.maraton_art_safe():
+  {==}
+
+def Laws.room_cap_32p():
+  {==}
+
+def Laws.dream_deck_rounds_32p():
+  {==}

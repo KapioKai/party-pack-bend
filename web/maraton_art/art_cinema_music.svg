@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <defs>
+    <clipPath id="t10_clip"><rect x="10" y="10" width="380" height="220" rx="11"/></clipPath>
+    <filter id="t10_glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="t10_sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#080a0d" flood-opacity="0.5"/>
+    </filter>
+    <radialGradient id="t10_vig" cx="0.5" cy="0.48" r="0.68">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.00"/>
+      <stop offset="68%" stop-color="#000000" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#05070a" stop-opacity="0.30"/>
+    </radialGradient>
+    <linearGradient id="t10_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0a1f"/>
+      <stop offset="58%" stop-color="#4d1236"/>
+      <stop offset="100%" stop-color="#240717"/>
+    </linearGradient>
+    <linearGradient id="t10_beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0ad" stop-opacity="0.56"/>
+      <stop offset="65%" stop-color="#ffbe0b" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffbe0b" stop-opacity="0.00"/>
+    </linearGradient>
+    <linearGradient id="t10_wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e09142"/>
+      <stop offset="55%" stop-color="#a85224"/>
+      <stop offset="100%" stop-color="#5c260c"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="400" height="240" fill="#0d0b0a"/>
+  <g clip-path="url(#t10_clip)">
+    <rect x="10" y="10" width="380" height="220" fill="url(#t10_bg)"/>
+    <polygon points="34,14 96,14 342,230 144,230" fill="url(#t10_beam)"/>
+    <circle cx="265.2" cy="112.5" r="1.3" fill="#faf2df" opacity="0.26"/>
+<circle cx="133.2" cy="102.9" r="1.4" fill="#faf2df" opacity="0.52"/>
+<circle cx="225.5" cy="107.3" r="1.0" fill="#faf2df" opacity="0.27"/>
+<circle cx="115.5" cy="114.5" r="0.9" fill="#faf2df" opacity="0.59"/>
+<circle cx="239.7" cy="145.0" r="1.7" fill="#ffe8a3" opacity="0.57"/>
+<circle cx="223.8" cy="98.0" r="1.7" fill="#faf2df" opacity="0.71"/>
+<circle cx="213.9" cy="66.4" r="0.9" fill="#ffe8a3" opacity="0.59"/>
+<circle cx="82.6" cy="67.0" r="1.7" fill="#faf2df" opacity="0.28"/>
+<circle cx="250.0" cy="32.1" r="1.1" fill="#ffe8a3" opacity="0.57"/>
+<circle cx="110.6" cy="114.0" r="1.0" fill="#ffe8a3" opacity="0.70"/>
+<circle cx="127.1" cy="106.2" r="1.3" fill="#ffe8a3" opacity="0.65"/>
+<circle cx="127.2" cy="75.9" r="0.7" fill="#ffe8a3" opacity="0.31"/>
+<circle cx="126.5" cy="121.0" r="1.7" fill="#ffe8a3" opacity="0.62"/>
+<circle cx="92.6" cy="81.9" r="0.8" fill="#ffe8a3" opacity="0.27"/>
+<circle cx="136.6" cy="142.6" r="1.7" fill="#faf2df" opacity="0.63"/>
+<circle cx="211.4" cy="81.7" r="1.5" fill="#faf2df" opacity="0.57"/>
+<circle cx="138.8" cy="50.5" r="1.4" fill="#ffe8a3" opacity="0.44"/>
+<circle cx="75.9" cy="175.3" r="1.5" fill="#ffe8a3" opacity="0.49"/>
+    <!-- Film Strip Sweeping Along Bottom with Symmetric Sprockets -->
+    <path d="M10,196 Q110,180 200,198 Q290,216 390,196 L390,230 L10,230 Z" fill="#120816" stroke="#ffb703" stroke-width="1.3"/>
+    <rect x="33.0" y="199.9" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="33.0" y="216.9" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="69.0" y="202.9" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="69.0" y="219.9" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="105.0" y="204.0" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="105.0" y="221.0" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="141.0" y="202.9" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="141.0" y="219.9" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="177.0" y="199.9" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="177.0" y="216.9" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="213.0" y="196.1" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="213.0" y="213.1" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="249.0" y="193.1" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="249.0" y="210.1" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="285.0" y="192.0" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="285.0" y="209.0" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="321.0" y="193.1" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="321.0" y="210.1" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="357.0" y="196.1" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/><rect x="357.0" y="213.1" width="10" height="6" rx="1.2" fill="#1a0a1f" opacity="0.86"/>
+    <!-- Vintage Film Reel (left) -->
+    <g transform="translate(106,104)" filter="url(#t10_sh)">
+      <circle cx="0" cy="0" r="46" fill="#3b3d47" stroke="#140e0b" stroke-width="2.0"/>
+      <circle cx="0" cy="0" r="39" fill="none" stroke="#ffe8a3" stroke-width="1.4"/>
+      <circle cx="0" cy="-22" r="10.5" fill="#1a0a1f"/><circle cx="21" cy="-7" r="10.5" fill="#1a0a1f"/>
+      <circle cx="13" cy="18" r="10.5" fill="#1a0a1f"/><circle cx="-13" cy="18" r="10.5" fill="#1a0a1f"/>
+      <circle cx="-21" cy="-7" r="10.5" fill="#1a0a1f"/>
+      <circle cx="0" cy="0" r="7.5" fill="#ffb703" stroke="#140e0b" stroke-width="1.2"/>
+    </g>
+    <!-- Striped Clapboard (bottom center-left) -->
+    <g transform="translate(182,158) rotate(-8)" filter="url(#t10_sh)">
+      <rect x="-42" y="-12" width="84" height="50" rx="3" fill="#17171c" stroke="#faf2df" stroke-width="1.4"/>
+      <g transform="rotate(-14 -42 -12)">
+        <rect x="-42" y="-26" width="84" height="14" rx="2" fill="#faf2df" stroke="#140e0b" stroke-width="1.3"/>
+        <polygon points="-32,-26 -20,-26 -28,-12 -40,-12" fill="#140e0b"/>
+        <polygon points="-8,-26 4,-26 -4,-12 -16,-12" fill="#140e0b"/>
+        <polygon points="16,-26 28,-26 20,-12 8,-12" fill="#140e0b"/>
+      </g>
+      <line x1="-30" y1="6" x2="30" y2="6" stroke="#faf2df" stroke-width="1.4" opacity="0.65"/>
+      <line x1="-30" y1="18" x2="18" y2="18" stroke="#faf2df" stroke-width="1.4" opacity="0.45"/>
+    </g>
+    <!-- Sound-wave shimmer rings -->
+    <g fill="none" stroke="#ffe8a3" stroke-width="1.1" opacity="0.28">
+      <circle cx="292" cy="124" r="56"/><circle cx="292" cy="124" r="72" stroke-dasharray="6 6"/>
+    </g>
+    <!-- Acoustic Guitar with Tuning Pegs & Strings (right) -->
+    <g transform="translate(292,126) rotate(22)" filter="url(#t10_sh)">
+      <rect x="-6" y="-82" width="12" height="56" rx="2" fill="#3b1d0d" stroke="#140e0b" stroke-width="1.2"/>
+      <rect x="-10" y="-98" width="20" height="18" rx="2" fill="#2e1508" stroke="#140e0b" stroke-width="1.2"/>
+      <circle cx="-12" cy="-93" r="1.8" fill="#ffb703"/><circle cx="-12" cy="-86" r="1.8" fill="#ffb703"/>
+      <circle cx="12" cy="-93" r="1.8" fill="#ffb703"/><circle cx="12" cy="-86" r="1.8" fill="#ffb703"/>
+      <path d="M0,-32 C22,-32 28,-14 18,0 C34,12 36,48 0,52 C-36,48 -34,12 -18,0 C-28,-14 -22,-32 0,-32 Z"
+            fill="url(#t10_wood)" stroke="#140e0b" stroke-width="1.8"/>
+      <circle cx="0" cy="-2" r="11" fill="#1d0d05" stroke="#ffe8a3" stroke-width="1.8"/>
+      <rect x="-12" y="22" width="24" height="6" rx="1" fill="#2e1508"/>
+      <line x1="-3" y1="-82" x2="-3" y2="24" stroke="#faf2df" stroke-width="0.7" opacity="0.78"/>
+      <line x1="0" y1="-82" x2="0" y2="24" stroke="#faf2df" stroke-width="0.7" opacity="0.78"/>
+      <line x1="3" y1="-82" x2="3" y2="24" stroke="#faf2df" stroke-width="0.7" opacity="0.78"/>
+    </g>
+    <g fill="#ffe8a3" stroke="#140e0b" stroke-width="0.9">
+      <circle cx="212" cy="74" r="6"/><line x1="217" y1="74" x2="217" y2="42" stroke="#ffe8a3" stroke-width="3.2"/>
+      <circle cx="236" cy="68" r="6"/><line x1="241" y1="68" x2="241" y2="36" stroke="#ffe8a3" stroke-width="3.2"/>
+      <polygon points="216,42 243,34 243,43 216,51"/>
+      <circle cx="176" cy="92" r="5"/><line x1="180" y1="92" x2="180" y2="66" stroke="#faf2df" stroke-width="2.6"/>
+      <path d="M180,66 Q192,70 190,82" fill="none" stroke="#faf2df" stroke-width="2.6"/>
+    </g>
+    <path d="M342.0,41.5 L343.6,46.4 L348.5,48.0 L343.6,49.6 L342.0,54.5 L340.4,49.6 L335.5,48.0 L340.4,46.4 Z" fill="#ffe8a3" opacity="0.92"/>
+    <rect x="10.0" y="10.0" width="380.0" height="220.0" rx="11.0" fill="url(#t10_vig)"/>
+  </g>
+  <rect x="6.0" y="6.0" width="388.0" height="228.0" rx="14.0" fill="none" stroke="#faf2df" stroke-width="2.4"/>
+<rect x="10.0" y="10.0" width="380.0" height="220.0" rx="11.0" fill="none" stroke="#140e0b" stroke-width="2.2"/>
+<rect x="12.5" y="12.5" width="375.0" height="215.0" rx="9.0" fill="none" stroke="#ff5ca8" stroke-width="1.0" opacity="0.88"/>
+<polygon points="16.0,12.4 19.6,16.0 16.0,19.6 12.4,16.0" fill="#ff5ca8" stroke="#140e0b" stroke-width="0.7"/><circle cx="16.0" cy="16.0" r="1.1" fill="#faf2df"/>
+<polygon points="384.0,12.4 387.6,16.0 384.0,19.6 380.4,16.0" fill="#ff5ca8" stroke="#140e0b" stroke-width="0.7"/><circle cx="384.0" cy="16.0" r="1.1" fill="#faf2df"/>
+<polygon points="16.0,220.4 19.6,224.0 16.0,227.6 12.4,224.0" fill="#ff5ca8" stroke="#140e0b" stroke-width="0.7"/><circle cx="16.0" cy="224.0" r="1.1" fill="#faf2df"/>
+<polygon points="384.0,220.4 387.6,224.0 384.0,227.6 380.4,224.0" fill="#ff5ca8" stroke="#140e0b" stroke-width="0.7"/><circle cx="384.0" cy="224.0" r="1.1" fill="#faf2df"/>
+</svg>

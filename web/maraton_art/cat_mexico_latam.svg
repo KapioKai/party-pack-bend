@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <clipPath id="cm_clip"><circle cx="80" cy="80" r="61"/></clipPath>
+    <radialGradient id="cm_bg" cx="0.5" cy="0.36" r="0.72">
+      <stop offset="0%" stop-color="#2ec4b6"/>
+      <stop offset="58%" stop-color="#137a76"/>
+      <stop offset="100%" stop-color="#5a2117"/>
+    </radialGradient>
+    <linearGradient id="cm_rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2bd"/>
+      <stop offset="28%" stop-color="#f4b41a"/>
+      <stop offset="58%" stop-color="#9e6108"/>
+      <stop offset="82%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#704204"/>
+    </linearGradient>
+    <linearGradient id="cm_gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.00"/>
+    </linearGradient>
+    <filter id="cm_sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#06080a" flood-opacity="0.55"/>
+    </filter>
+    <filter id="cm_glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="cm_sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="60%" stop-color="#ff9f1c"/>
+      <stop offset="100%" stop-color="#e85d04"/>
+    </linearGradient>
+    <linearGradient id="cm_stone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e6be8a"/>
+      <stop offset="50%" stop-color="#d4986a"/>
+      <stop offset="100%" stop-color="#9e5a38"/>
+    </linearGradient>
+  </defs>
+  <!-- Drop-shadow & Ornate Beveled Metallic Medallion Base -->
+  <circle cx="80" cy="83" r="74" fill="#070a0b" opacity="0.48"/>
+  <circle cx="80" cy="80" r="73" fill="url(#cm_rim)" stroke="#140e0b" stroke-width="2.6"/>
+  <circle cx="80" cy="80" r="64.5" fill="#211408" stroke="#ffe8a3" stroke-width="1.2"/>
+  <circle cx="148.5" cy="80.0" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="143.3" cy="106.2" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="128.4" cy="128.4" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="106.2" cy="143.3" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="80.0" cy="148.5" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="53.8" cy="143.3" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="31.6" cy="128.4" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="16.7" cy="106.2" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="11.5" cy="80.0" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="16.7" cy="53.8" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="31.6" cy="31.6" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="53.8" cy="16.7" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="80.0" cy="11.5" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="106.2" cy="16.7" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="128.4" cy="31.6" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="143.3" cy="53.8" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/>
+  <!-- Enameled Clipped Scene -->
+  <g clip-path="url(#cm_clip)">
+    <circle cx="80" cy="80" r="61" fill="url(#cm_bg)"/>
+    <polygon points="90.0,80.0 148.0,79.9 146.6,93.6 89.8,82.0" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="89.2,83.8 142.9,105.9 136.3,118.1 88.3,85.6" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="87.1,87.1 128.2,128.0 117.5,136.8 85.5,88.3" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="83.8,89.2 106.2,142.8 92.9,146.8 81.9,89.8" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="80.0,90.0 80.1,148.0 66.4,146.6 78.0,89.8" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="76.2,89.2 54.1,142.9 41.9,136.3 74.4,88.3" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="72.9,87.1 32.0,128.2 23.2,117.5 71.7,85.5" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="70.8,83.8 17.2,106.2 13.2,92.9 70.2,81.9" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="70.0,80.0 12.0,80.1 13.4,66.4 70.2,78.0" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="70.8,76.2 17.1,54.1 23.7,41.9 71.7,74.4" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="72.9,72.9 31.8,32.0 42.5,23.2 74.5,71.7" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="76.2,70.8 53.8,17.2 67.1,13.2 78.1,70.2" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="80.0,70.0 79.9,12.0 93.6,13.4 82.0,70.2" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="83.8,70.8 105.9,17.1 118.1,23.7 85.6,71.7" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="87.1,72.9 128.0,31.8 136.8,42.5 88.3,74.5" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="89.2,76.2 142.8,53.8 146.8,67.1 89.8,78.1" fill="#ffe8a3" opacity="0.14"/>
+    <circle cx="80" cy="80" r="55" fill="none" stroke="#ffe8a3" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.45"/>
+        <!-- Radiant Marigold Sun Disk -->
+    <circle cx="80" cy="68" r="30" fill="url(#cm_sun)" stroke="#7f2a00" stroke-width="1.3"/>
+    <circle cx="80" cy="68" r="24" fill="none" stroke="#fff3c4" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8"/>
+    <!-- Mini Papel Picado Rim Arc Hugging Top Inner Edge -->
+    <path d="M28.0,46.0 Q80.0,22.0 132.0,46.0" fill="none" stroke="#ffe8a3" stroke-width="1.3" opacity="0.88"/>
+<g transform="translate(36.7,42.3) rotate(-10.1)" opacity="0.96"><path d="M-6.5,0 L6.5,0 L6.5,10.6 Q3.2,14.0 0,11.2 Q-3.2,14.0 -6.5,10.6 Z  M0,2.8 L2.9,6.2 L0,9.5 L-2.9,6.2 Z" fill="#e0218a" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-5.0" y1="1.8" x2="5.0" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(54.0,37.0) rotate(-6.2)" opacity="0.96"><path d="M-6.5,0 L6.5,0 L6.5,10.6 Q3.2,14.0 0,11.2 Q-3.2,14.0 -6.5,10.6 Z  M-1.9,6.2 a1.9,1.9 0 1,0 3.9,0 a1.9,1.9 0 1,0 -3.9,0 Z" fill="#ffb703" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-5.0" y1="1.8" x2="5.0" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(71.3,34.3) rotate(-2.1)" opacity="0.96"><path d="M-6.5,0 L6.5,0 L6.5,10.6 Q3.2,14.0 0,11.2 Q-3.2,14.0 -6.5,10.6 Z  M-3.1,3.4 L-0.7,3.4 L-1.9,7.3 Z M0.7,3.4 L3.1,3.4 L1.9,7.3 Z M0,6.4 L1.4,9.5 L-1.4,9.5 Z" fill="#06d6a0" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-5.0" y1="1.8" x2="5.0" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(88.7,34.3) rotate(2.1)" opacity="0.96"><path d="M-6.5,0 L6.5,0 L6.5,10.6 Q3.2,14.0 0,11.2 Q-3.2,14.0 -6.5,10.6 Z  M0,2.8 L2.9,6.2 L0,9.5 L-2.9,6.2 Z" fill="#faf2df" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-5.0" y1="1.8" x2="5.0" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(106.0,37.0) rotate(6.2)" opacity="0.96"><path d="M-6.5,0 L6.5,0 L6.5,10.6 Q3.2,14.0 0,11.2 Q-3.2,14.0 -6.5,10.6 Z  M-1.9,6.2 a1.9,1.9 0 1,0 3.9,0 a1.9,1.9 0 1,0 -3.9,0 Z" fill="#e85d04" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-5.0" y1="1.8" x2="5.0" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(123.3,42.3) rotate(10.1)" opacity="0.96"><path d="M-6.5,0 L6.5,0 L6.5,10.6 Q3.2,14.0 0,11.2 Q-3.2,14.0 -6.5,10.6 Z  M-3.1,3.4 L-0.7,3.4 L-1.9,7.3 Z M0.7,3.4 L3.1,3.4 L1.9,7.3 Z M0,6.4 L1.4,9.5 L-1.4,9.5 Z" fill="#8338ec" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-5.0" y1="1.8" x2="5.0" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+    <!-- Stepped Mesoamerican Pyramid -->
+    <g filter="url(#cm_sh)">
+      <rect x="34" y="102" width="92" height="16" fill="url(#cm_stone)" stroke="#140e0b" stroke-width="1.4"/>
+      <rect x="44" y="89" width="72" height="13" fill="url(#cm_stone)" stroke="#140e0b" stroke-width="1.4"/>
+      <rect x="54" y="77" width="52" height="12" fill="url(#cm_stone)" stroke="#140e0b" stroke-width="1.4"/>
+      <rect x="64" y="66" width="32" height="11" fill="url(#cm_stone)" stroke="#140e0b" stroke-width="1.4"/>
+      <!-- Top temple -->
+      <rect x="70" y="54" width="20" height="12" fill="#e6be8a" stroke="#140e0b" stroke-width="1.3"/>
+      <rect x="76" y="58" width="8" height="8" fill="#2b160d"/>
+      <!-- Central stairway -->
+      <polygon points="73,66 87,66 96,118 64,118" fill="#f3dfc1" stroke="#140e0b" stroke-width="1.2"/>
+      <line x1="71" y1="76" x2="89" y2="76" stroke="#8b2615" stroke-width="1.2"/>
+      <line x1="69" y1="86" x2="91" y2="86" stroke="#8b2615" stroke-width="1.2"/>
+      <line x1="67" y1="96" x2="93" y2="96" stroke="#8b2615" stroke-width="1.2"/>
+      <line x1="65" y1="106" x2="95" y2="106" stroke="#8b2615" stroke-width="1.2"/>
+    </g>
+    <!-- Foreground Ground + Agave/Cactus Silhouettes -->
+    <path d="M18,118 Q80,110 142,118 L142,145 L18,145 Z" fill="#174d44"/>
+    <path d="M45.6,118.1 Q36.7,116.1 28.9,115.9 Q36.2,120.4 42.4,125.9 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M46.9,119.0 Q38.2,112.6 30.0,108.5 Q36.3,116.6 41.1,125.0 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M47.8,120.3 Q41.4,109.6 34.8,101.4 Q38.3,112.7 40.2,123.7 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M48.1,121.7 Q45.7,107.9 42.2,96.6 Q41.7,109.9 39.9,122.3 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M48.0,123.3 Q50.6,110.6 51.2,99.7 Q46.1,110.9 40.0,120.7 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M47.2,124.7 Q53.2,115.2 57.0,106.5 Q49.1,113.6 40.8,119.3 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M46.0,125.7 Q53.6,120.0 59.1,114.0 Q50.6,116.9 42.0,118.3 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+    <path d="M117.4,118.4 Q109.3,116.6 102.1,116.4 Q108.8,120.5 114.6,125.6 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M118.7,119.2 Q110.6,113.4 103.1,109.5 Q108.9,117.0 113.3,124.8 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M119.5,120.4 Q113.6,110.5 107.5,103.0 Q110.7,113.4 112.5,123.6 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M119.8,121.7 Q117.6,108.9 114.4,98.6 Q113.9,110.9 112.2,122.3 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M119.7,123.2 Q122.0,111.5 122.7,101.4 Q117.9,111.7 112.3,120.8 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M118.9,124.5 Q124.5,115.7 128.0,107.7 Q120.7,114.3 113.1,119.5 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M117.8,125.4 Q124.9,120.1 130.0,114.6 Q122.1,117.2 114.2,118.6 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+    <circle cx="85.3" cy="126.0" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="84.3" cy="129.1" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="81.6" cy="131.0" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="78.4" cy="131.0" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="75.7" cy="129.1" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="74.7" cy="126.0" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="75.7" cy="122.9" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="78.4" cy="121.0" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="81.6" cy="121.0" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="84.3" cy="122.9" r="3.4" fill="#e85d04" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="83.6" cy="127.2" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="82.2" cy="129.1" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="80.0" cy="129.8" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="77.8" cy="129.1" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="76.4" cy="127.2" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="76.4" cy="124.8" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="77.8" cy="122.9" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="80.0" cy="122.2" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="82.2" cy="122.9" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="83.6" cy="124.8" r="2.4" fill="#ff9f1c" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="82.3" cy="126.5" r="1.5" fill="#ffd166" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="81.3" cy="127.9" r="1.5" fill="#ffd166" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="79.5" cy="128.3" r="1.5" fill="#ffd166" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="78.1" cy="127.3" r="1.5" fill="#ffd166" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="77.7" cy="125.5" r="1.5" fill="#ffd166" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="78.7" cy="124.1" r="1.5" fill="#ffd166" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="80.5" cy="123.7" r="1.5" fill="#ffd166" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="81.9" cy="124.7" r="1.5" fill="#ffd166" stroke="#7f2a00" stroke-width="0.45" stroke-opacity="0.35"/>
+<circle cx="80.0" cy="126.0" r="1.5" fill="#9c3600"/>
+    <!-- Enamel glass top specular arc -->
+    <path d="M26,64 C38,24 122,24 134,64 C112,48 48,48 26,64 Z" fill="url(#cm_gloss)"/>
+  </g>
+  <circle cx="80" cy="80" r="61" fill="none" stroke="#ffe8a3" stroke-width="1.4" opacity="0.88"/>
+  <circle cx="80" cy="80" r="59.5" fill="none" stroke="#140e0b" stroke-width="1.2" opacity="0.55"/>
+</svg>

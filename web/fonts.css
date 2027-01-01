@@ -144,6 +144,108 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Rye (vintage circus poster & carnival barker slab serif) */
+@font-face {
+  font-family: 'Rye';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/rye-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+127-129, U+132-135, U+137-138, U+13F-144, U+154, U+156-159, U+192, U+237, U+2C7, U+2020;
+}
+@font-face {
+  font-family: 'Rye';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/rye-400-latin.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2212;
+}
+
+/* Luckiest Guy (heavy cartoon / Saturday-morning title cards) */
+@font-face {
+  font-family: 'Luckiest Guy';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/luckiest-guy-400-latin.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
+/* Bungee Shade (extruded arcade cabinet & marquee display) */
+@font-face {
+  font-family: 'Bungee Shade';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/bungee-shade-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+218-21B, U+237, U+251, U+259, U+261, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+300-301, U+303-304, U+306-30C, U+31B, U+323, U+326-328, U+32E, U+331, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E36-1E3B, U+1E42-1E49, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AB, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BD, U+2113;
+}
+@font-face {
+  font-family: 'Bungee Shade';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/bungee-shade-400-latin.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2010, U+2012-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+/* Boogaloo (bouncy playful rounded comic headline) */
+@font-face {
+  font-family: 'Boogaloo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/boogaloo-400-latin.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
+/* Cinzel Decorative (ornate gilded crest & banquet serif) */
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/cinzel-decorative-700-latin.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A1-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
+/* Righteous (geometric neon sign & synthwave game-show display) */
+@font-face {
+  font-family: 'Righteous';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/righteous-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+1FC-1FF, U+237, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+2020;
+}
+@font-face {
+  font-family: 'Righteous';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/righteous-400-latin.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
+/* Emilys Candy (quirky whimsical sitcom & candy-shop display) */
+@font-face {
+  font-family: 'Emilys Candy';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/emilys-candy-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+141-142, U+160-161, U+178, U+17D-17E, U+192, U+2C7, U+2DD;
+}
+@font-face {
+  font-family: 'Emilys Candy';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/emilys-candy-400-latin.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-B0, U+B2-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
 :root {
   --font-clay: 'Fredoka', system-ui, sans-serif;
   --font-comic: 'Bangers', 'Archivo Black', sans-serif;
@@ -155,4 +257,11 @@
   --font-sans: 'Fredoka', system-ui, sans-serif;
   --font-display: 'Archivo Black', 'Fredoka', sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-circus: 'Rye', Georgia, serif;
+  --font-cartoon: 'Luckiest Guy', 'Fredoka', sans-serif;
+  --font-arcade: 'Bungee Shade', 'Archivo Black', sans-serif;
+  --font-bouncy: 'Boogaloo', 'Fredoka', sans-serif;
+  --font-ornate: 'Cinzel Decorative', 'Fraunces', Georgia, serif;
+  --font-neon: 'Righteous', 'Archivo Black', sans-serif;
+  --font-sitcom: 'Emilys Candy', 'Fredoka', cursive, sans-serif;
 }

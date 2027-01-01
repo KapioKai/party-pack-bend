@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "m_arts_1_001",
+    "en": "How many keys does a standard modern concert piano have?",
+    "es": "¿Cuántas teclas tiene un piano de concierto estándar moderno?",
+    "sub_en": "88|76|61|96",
+    "sub_es": "88|76|61|96",
+    "extra_en": "88 keys,eighty-eight || Source: Britannica — Piano",
+    "extra_es": "88 teclas,ochenta y ocho || Fuente: Britannica — Piano",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_002",
+    "en": "How many players per team are allowed on the field at once in a standard soccer match?",
+    "es": "¿Cuántos jugadores por equipo pueden estar en la cancha a la vez en un partido de futbol?",
+    "sub_en": "11|9|10|12",
+    "sub_es": "11|9|10|12",
+    "extra_en": "11 players,eleven || Source: IFAB — Laws of the Game",
+    "extra_es": "11 jugadores,once || Fuente: IFAB — Reglas del Juego",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_003",
+    "en": "Which Italian Renaissance master painted the allegorical canvas 'The Birth of Venus'?",
+    "es": "¿Qué maestro del Renacimiento italiano pintó 'El nacimiento de Venus'?",
+    "sub_en": "Sandro Botticelli|Raphael|Titian|Caravaggio",
+    "sub_es": "Sandro Botticelli|Rafael|Tiziano|Caravaggio",
+    "extra_en": "Botticelli || Source: Uffizi Galleries — Florence",
+    "extra_es": "Botticelli || Fuente: Galería Uffizi — Florencia",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_004",
+    "en": "Which German composer wrote Symphony No. 9, featuring the 'Ode to Joy'?",
+    "es": "¿Qué compositor alemán escribió la Novena Sinfonía con la 'Oda a la alegría'?",
+    "sub_en": "Ludwig van Beethoven|Johann Sebastian Bach|Johannes Brahms|Richard Wagner",
+    "sub_es": "Ludwig van Beethoven|Johann Sebastian Bach|Johannes Brahms|Richard Wagner",
+    "extra_en": "Beethoven,Ludwig Beethoven || Source: Britannica — Ludwig van Beethoven",
+    "extra_es": "Beethoven,Ludwig Beethoven || Fuente: Britannica — Ludwig van Beethoven",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_005",
+    "en": "Which city hosted the first Summer Olympic Games held in Latin America, in 1968?",
+    "es": "¿Qué ciudad albergó los primeros Juegos Olímpicos de verano en Latinoamérica, en 1968?",
+    "sub_en": "Mexico City|Rio de Janeiro|Buenos Aires|Santiago",
+    "sub_es": "Ciudad de México|Río de Janeiro|Buenos Aires|Santiago",
+    "extra_en": "CDMX,Mexico 68 || Source: IOC — Olympics.com",
+    "extra_es": "CDMX,México 68 || Fuente: COI — Olympics.com",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_006",
+    "en": "Which Paris museum houses Leonardo da Vinci's 'Mona Lisa'?",
+    "es": "¿Qué museo de París resguarda la 'Mona Lisa' de Leonardo da Vinci?",
+    "sub_en": "Louvre Museum|Musée d'Orsay|Centre Pompidou|Palace of Versailles",
+    "sub_es": "Museo del Louvre|Museo de Orsay|Centro Pompidou|Palacio de Versalles",
+    "extra_en": "The Louvre,Musée du Louvre || Source: Musée du Louvre",
+    "extra_es": "El Louvre,Louvre || Fuente: Museo del Louvre",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_007",
+    "en": "How many strings are on a standard acoustic guitar?",
+    "es": "¿Cuántas cuerdas tiene una guitarra acústica estándar?",
+    "sub_en": "6|4|5|8",
+    "sub_es": "6|4|5|8",
+    "extra_en": "6 strings,six || Source: Britannica — Guitar",
+    "extra_es": "6 cuerdas,seis || Fuente: Britannica — Guitarra",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_008",
+    "en": "How many interlocking rings appear on the official Olympic flag?",
+    "es": "¿Cuántos aros entrelazados aparecen en la bandera olímpica oficial?",
+    "sub_en": "5|4|6|7",
+    "sub_es": "5|4|6|7",
+    "extra_en": "5 rings,five || Source: IOC — Olympic Charter",
+    "extra_es": "5 aros,cinco || Fuente: COI — Carta Olímpica",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_009",
+    "en": "Which Dutch Post-Impressionist painter created 'The Starry Night' in 1889?",
+    "es": "¿Qué pintor posimpresionista neerlandés creó 'La noche estrellada' en 1889?",
+    "sub_en": "Vincent van Gogh|Paul Gauguin|Paul Cézanne|Henri Matisse",
+    "sub_es": "Vincent van Gogh|Paul Gauguin|Paul Cézanne|Henri Matisse",
+    "extra_en": "Van Gogh || Source: MoMA — New York",
+    "extra_es": "Van Gogh || Fuente: MoMA — Nueva York",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_010",
+    "en": "Which 1994 animated film follows a lion cub named Simba and his father Mufasa?",
+    "es": "¿Qué película animada de 1994 sigue a un cachorro de león llamado Simba y su padre Mufasa?",
+    "sub_en": "The Lion King|The Jungle Book|Bambi|Tarzan",
+    "sub_es": "El rey león|El libro de la selva|Bambi|Tarzán",
+    "extra_en": "Lion King || Source: Walt Disney Animation Studios",
+    "extra_es": "Rey león || Fuente: Walt Disney Animation Studios",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_011",
+    "en": "Which sport is played at the famous annual Wimbledon Championships in London?",
+    "es": "¿Qué deporte se juega en el famoso torneo anual de Wimbledon en Londres?",
+    "sub_en": "Tennis|Badminton|Squash|Cricket",
+    "sub_es": "Tenis|Bádminton|Squash|Críquet",
+    "extra_en": "Lawn tennis || Source: All England Lawn Tennis Club",
+    "extra_es": "Tenis sobre pasto || Fuente: All England Lawn Tennis Club",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_012",
+    "en": "Who wrote the landmark Spanish novel 'Don Quixote'?",
+    "es": "¿Quién escribió la obra cumbre española 'Don Quijote de la Mancha'?",
+    "sub_en": "Miguel de Cervantes|Lope de Vega|Francisco de Quevedo|Pedro Calderón",
+    "sub_es": "Miguel de Cervantes|Lope de Vega|Francisco de Quevedo|Pedro Calderón",
+    "extra_en": "Cervantes,Cervantes Saavedra || Source: Real Academia Española",
+    "extra_es": "Cervantes,Cervantes Saavedra || Fuente: Real Academia Española",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_013",
+    "en": "Which studio produced 'Toy Story' (1995), the first fully computer-animated feature film?",
+    "es": "¿Qué estudio produjo 'Toy Story' (1995), el primer largometraje animado por computadora?",
+    "sub_en": "Pixar|DreamWorks Animation|Blue Sky Studios|Illumination",
+    "sub_es": "Pixar|DreamWorks Animation|Blue Sky Studios|Illumination",
+    "extra_en": "Pixar Animation Studios || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Pixar Animation Studios || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_014",
+    "en": "How many players per team are on the court simultaneously in standard basketball?",
+    "es": "¿Cuántos jugadores por equipo están en la duela al mismo tiempo en el basquetbol?",
+    "sub_en": "5|6|4|7",
+    "sub_es": "5|6|4|7",
+    "extra_en": "5 players,five || Source: FIBA — Official Basketball Rules",
+    "extra_es": "5 jugadores,cinco || Fuente: FIBA — Reglas Oficiales de Baloncesto",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_015",
+    "en": "Which English playwright wrote 'Romeo and Juliet', 'Hamlet', and 'Macbeth'?",
+    "es": "¿Qué dramaturgo inglés escribió 'Romeo y Julieta', 'Hamlet' y 'Macbeth'?",
+    "sub_en": "William Shakespeare|Christopher Marlowe|Ben Jonson|Oscar Wilde",
+    "sub_es": "William Shakespeare|Christopher Marlowe|Ben Jonson|Oscar Wilde",
+    "extra_en": "Shakespeare,The Bard || Source: Royal Shakespeare Company",
+    "extra_es": "Shakespeare,El Bardo || Fuente: Royal Shakespeare Company",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_016",
+    "en": "Who directed the classic films 'Jaws', 'E.T.', and 'Jurassic Park'?",
+    "es": "¿Quién dirigió las películas clásicas 'Tiburón', 'E.T.' y 'Jurassic Park'?",
+    "sub_en": "Steven Spielberg|George Lucas|James Cameron|Ridley Scott",
+    "sub_es": "Steven Spielberg|George Lucas|James Cameron|Ridley Scott",
+    "extra_en": "Spielberg || Source: American Film Institute",
+    "extra_es": "Spielberg || Fuente: Instituto Estadounidense del Cine",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_017",
+    "en": "How many points is a touchdown worth in American football before the extra-point attempt?",
+    "es": "¿Cuántos puntos vale una anotación (touchdown) en futbol americano antes del punto extra?",
+    "sub_en": "6|7|3|5",
+    "sub_es": "6|7|3|5",
+    "extra_en": "6 points,six || Source: NFL — Official Playing Rules",
+    "extra_es": "6 puntos,seis || Fuente: NFL — Reglas Oficiales de Juego",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_018",
+    "en": "Which Mexican painter known for intense self-portraits lived at La Casa Azul in Coyoacán?",
+    "es": "¿Qué pintora mexicana célebre por sus autorretratos vivió en La Casa Azul de Coyoacán?",
+    "sub_en": "Frida Kahlo|Remedios Varo|Leonora Carrington|María Izquierdo",
+    "sub_es": "Frida Kahlo|Remedios Varo|Leonora Carrington|María Izquierdo",
+    "extra_en": "Kahlo,Frida || Source: Museo Frida Kahlo — Casa Azul",
+    "extra_es": "Kahlo,Frida || Fuente: Museo Frida Kahlo — Casa Azul",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_019",
+    "en": "Which Liverpool rock band was famously nicknamed the 'Fab Four'?",
+    "es": "¿Qué banda de rock de Liverpool fue apodada los 'Fab Four'?",
+    "sub_en": "The Beatles|The Rolling Stones|The Who|The Kinks",
+    "sub_es": "The Beatles|The Rolling Stones|The Who|The Kinks",
+    "extra_en": "Beatles,Los Beatles || Source: Rock & Roll Hall of Fame",
+    "extra_es": "Los Beatles,Beatles || Fuente: Salón de la Fama del Rock and Roll",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_020",
+    "en": "Through 2026, which country has won the most men's FIFA World Cup titles, with five?",
+    "es": "Hasta 2026, ¿qué país ha ganado más Copas Mundiales masculinas de la FIFA, con cinco?",
+    "sub_en": "Brazil|Germany|Italy|Argentina",
+    "sub_es": "Brasil|Alemania|Italia|Argentina",
+    "extra_en": "Seleção,Brasil || Source: FIFA — World Cup Records",
+    "extra_es": "La Canarinha,Brazil || Fuente: FIFA — Récords de la Copa Mundial",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_021",
+    "en": "Who is the British author of the seven-book 'Harry Potter' fantasy series?",
+    "es": "¿Quién es la autora británica de la saga de siete libros de 'Harry Potter'?",
+    "sub_en": "J. K. Rowling|Suzanne Collins|Philip Pullman|Roald Dahl",
+    "sub_es": "J. K. Rowling|Suzanne Collins|Philip Pullman|Roald Dahl",
+    "extra_en": "Joanne Rowling,Rowling || Source: Britannica — J.K. Rowling",
+    "extra_es": "Joanne Rowling,Rowling || Fuente: Britannica — J.K. Rowling",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_022",
+    "en": "What nickname is given to the golden statuette awarded annually by the Film Academy?",
+    "es": "¿Con qué nombre se conoce popularmente a la estatuilla dorada de la Academia de Cine?",
+    "sub_en": "Oscar|Emmy|Tony|Grammy",
+    "sub_es": "Óscar|Emmy|Tony|Grammy",
+    "extra_en": "Academy Award,The Oscar || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Premio Óscar,Oscar || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_023",
+    "en": "What is the highest possible score in a single standard game of ten-pin bowling?",
+    "es": "¿Cuál es la puntuación máxima posible en una partida estándar de boliche de diez pinos?",
+    "sub_en": "300|250|200|360",
+    "sub_es": "300|250|200|360",
+    "extra_en": "300 points,perfect game || Source: World Bowling — Rules",
+    "extra_es": "300 puntos,juego perfecto || Fuente: World Bowling — Reglas Oficiales",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_024",
+    "en": "Which Norwegian Expressionist artist created the iconic painting 'The Scream'?",
+    "es": "¿Qué artista expresionista noruego creó la célebre pintura 'El grito'?",
+    "sub_en": "Edvard Munch|Ernst Ludwig Kirchner|Egon Schiele|Wassily Kandinsky",
+    "sub_es": "Edvard Munch|Ernst Ludwig Kirchner|Egon Schiele|Wassily Kandinsky",
+    "extra_en": "Munch || Source: National Museum of Norway",
+    "extra_es": "Munch || Fuente: Museo Nacional de Noruega",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_025",
+    "en": "In which 1980 arcade game is a yellow icon chased by ghosts named Blinky, Pinky, Inky, and Clyde?",
+    "es": "¿En qué videojuego de 1980 los fantasmas Blinky, Pinky, Inky y Clyde persiguen a un personaje amarillo?",
+    "sub_en": "Pac-Man|Galaga|Donkey Kong|Frogger",
+    "sub_es": "Pac-Man|Galaga|Donkey Kong|Frogger",
+    "extra_en": "Pacman,Puck Man || Source: Strong National Museum of Play",
+    "extra_es": "Pacman,Puck Man || Fuente: Museo Nacional del Juego The Strong",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_026",
+    "en": "What is the official standardized length of a marathon race in kilometers?",
+    "es": "¿Cuál es la distancia oficial estandarizada de un maratón en kilómetros?",
+    "sub_en": "42.195 km|40.000 km|21.097 km|45.500 km",
+    "sub_es": "42.195 km|40.000 km|21.097 km|45.500 km",
+    "extra_en": "42.2 km,26.2 miles || Source: World Athletics — Competition Rules",
+    "extra_es": "42.2 km,42 kilómetros 195 metros || Fuente: World Athletics — Reglas de Competencia",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_027",
+    "en": "Which Colombian Nobel laureate wrote 'One Hundred Years of Solitude'?",
+    "es": "¿Qué premio Nobel colombiano escribió 'Cien años de soledad'?",
+    "sub_en": "Gabriel García Márquez|Mario Vargas Llosa|Carlos Fuentes|Jorge Luis Borges",
+    "sub_es": "Gabriel García Márquez|Mario Vargas Llosa|Carlos Fuentes|Jorge Luis Borges",
+    "extra_en": "Gabo,García Márquez || Source: Nobel Prize in Literature (1982)",
+    "extra_es": "Gabo,García Márquez || Fuente: Premio Nobel de Literatura (1982)",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_028",
+    "en": "Which Japanese animation studio was co-founded by Hayao Miyazaki and Isao Takahata?",
+    "es": "¿Qué estudio japonés de animación fue cofundado por Hayao Miyazaki e Isao Takahata?",
+    "sub_en": "Studio Ghibli|Toei Animation|Madhouse|Kyoto Animation",
+    "sub_es": "Studio Ghibli|Toei Animation|Madhouse|Kyoto Animation",
+    "extra_en": "Ghibli || Source: Britannica — Studio Ghibli",
+    "extra_es": "Ghibli,Estudio Ghibli || Fuente: Britannica — Studio Ghibli",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_029",
+    "en": "In which sport are the scoring terms 'birdie', 'eagle', and 'bogey' used?",
+    "es": "¿En qué deporte se utilizan los términos 'birdie', 'eagle' y 'bogey'?",
+    "sub_en": "Golf|Tennis|Cricket|Curling",
+    "sub_es": "Golf|Tenis|Críquet|Curling",
+    "extra_en": "Golf scoring || Source: R&A — Rules of Golf",
+    "extra_es": "Puntuación de golf || Fuente: R&A — Reglas de Golf",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_030",
+    "en": "Which Spanish artist co-founded Cubism and painted the anti-war mural 'Guernica'?",
+    "es": "¿Qué artista español cofundó el cubismo y pintó el mural antibélico 'Guernica'?",
+    "sub_en": "Pablo Picasso|Salvador Dalí|Joan Miró|Juan Gris",
+    "sub_es": "Pablo Picasso|Salvador Dalí|Joan Miró|Juan Gris",
+    "extra_en": "Picasso || Source: Museo Nacional Centro de Arte Reina Sofía",
+    "extra_es": "Picasso || Fuente: Museo Nacional Centro de Arte Reina Sofía",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_031",
+    "en": "Which brass-bodied single-reed woodwind instrument is a signature voice of jazz?",
+    "es": "¿Qué instrumento de viento-madera con cuerpo de latón y caña simple es emblema del jazz?",
+    "sub_en": "Saxophone|Trumpet|Trombone|French horn",
+    "sub_es": "Saxofón|Trompeta|Trombón|Corno francés",
+    "extra_en": "Sax,tenor sax,alto sax || Source: Smithsonian — National Museum of American History",
+    "extra_es": "Sax,saxo || Fuente: Smithsonian — Museo Nacional de Historia Estadounidense",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_032",
+    "en": "How many total squares are on a standard chessboard?",
+    "es": "¿Cuántas casillas hay en total en un tablero estándar de ajedrez?",
+    "sub_en": "64|49|81|100",
+    "sub_es": "64|49|81|100",
+    "extra_en": "64 squares,eight by eight || Source: FIDE — Laws of Chess",
+    "extra_es": "64 casillas,ocho por ocho || Fuente: FIDE — Leyes del Ajedrez",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_033",
+    "en": "Which French sculptor created the famous bronze figure 'The Thinker'?",
+    "es": "¿Qué escultor francés creó la famosa figura de bronce 'El pensador'?",
+    "sub_en": "Auguste Rodin|Constantin Brâncuși|Alberto Giacometti|Edgar Degas",
+    "sub_es": "Auguste Rodin|Constantin Brâncuși|Alberto Giacometti|Edgar Degas",
+    "extra_en": "Rodin || Source: Musée Rodin — Paris",
+    "extra_es": "Rodin || Fuente: Museo Rodin — París",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_034",
+    "en": "In which fictional U.S. town does the animated TV series 'The Simpsons' take place?",
+    "es": "¿En qué ciudad ficticia de Estados Unidos transcurre la serie animada 'Los Simpson'?",
+    "sub_en": "Springfield|Shelbyville|Quahog|South Park",
+    "sub_es": "Springfield|Shelbyville|Quahog|South Park",
+    "extra_en": "Springfield USA || Source: Britannica — The Simpsons",
+    "extra_es": "Springfield EE. UU. || Fuente: Britannica — Los Simpson",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_035",
+    "en": "Which combat sport is contested inside a roped ring with padded gloves and punches only?",
+    "es": "¿Qué deporte de combate se disputa en un cuadrilátero con guantes acolchados solo con puños?",
+    "sub_en": "Boxing|Judo|Fencing|Taekwondo",
+    "sub_es": "Boxeo|Judo|Esgrima|Taekwondo",
+    "extra_en": "Pugilism || Source: Britannica — Boxing",
+    "extra_es": "Box || Fuente: Britannica — Boxeo",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_036",
+    "en": "Who wrote and illustrated the French novella 'The Little Prince'?",
+    "es": "¿Quién escribió e ilustró la novela corta francesa 'El principito'?",
+    "sub_en": "Antoine de Saint-Exupéry|Jules Verne|Victor Hugo|Alexandre Dumas",
+    "sub_es": "Antoine de Saint-Exupéry|Jules Verne|Victor Hugo|Alexandre Dumas",
+    "extra_en": "Saint-Exupéry || Source: Britannica — The Little Prince",
+    "extra_es": "Saint-Exupéry || Fuente: Britannica — El principito",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_037",
+    "en": "Which Italian Baroque composer wrote the violin concertos known as 'The Four Seasons'?",
+    "es": "¿Qué compositor barroco italiano escribió los conciertos conocidos como 'Las cuatro estaciones'?",
+    "sub_en": "Antonio Vivaldi|Tomaso Albinoni|Arcangelo Corelli|Domenico Scarlatti",
+    "sub_es": "Antonio Vivaldi|Tomaso Albinoni|Arcangelo Corelli|Domenico Scarlatti",
+    "extra_en": "Vivaldi || Source: Britannica — Antonio Vivaldi",
+    "extra_es": "Vivaldi || Fuente: Britannica — Antonio Vivaldi",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_038",
+    "en": "Which famous annual road cycling race traditionally finishes in Paris and awards a yellow jersey?",
+    "es": "¿Qué carrera anual de ciclismo de ruta termina tradicionalmente en París con maillot amarillo?",
+    "sub_en": "Tour de France|Giro d'Italia|Vuelta a España|Paris-Roubaix",
+    "sub_es": "Tour de Francia|Giro de Italia|Vuelta a España|París-Roubaix",
+    "extra_en": "Le Tour || Source: Amaury Sport Organisation — Tour de France",
+    "extra_es": "Le Tour,Tour de France || Fuente: Amaury Sport Organisation — Tour de Francia",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_039",
+    "en": "Which traditional Japanese poetic form consists of three lines with 5, 7, and 5 syllables?",
+    "es": "¿Qué forma poética tradicional japonesa tiene tres versos de 5, 7 y 5 sílabas?",
+    "sub_en": "Haiku|Sonnet|Limerick|Ode",
+    "sub_es": "Haiku|Soneto|Quintilla|Oda",
+    "extra_en": "Haikai || Source: Britannica — Haiku",
+    "extra_es": "Haikú || Fuente: Britannica — Haiku",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_040",
+    "en": "Which 1939 film follows Dorothy and Toto down the Yellow Brick Road?",
+    "es": "¿Qué película de 1939 sigue a Dorothy y Toto por el camino de ladrillos amarillos?",
+    "sub_en": "The Wizard of Oz|Snow White|Gone with the Wind|Fantasia",
+    "sub_es": "El mago de Oz|Blancanieves|Lo que el viento se llevó|Fantasía",
+    "extra_en": "Wizard of Oz || Source: Library of Congress — National Film Registry",
+    "extra_es": "Mago de Oz || Fuente: Biblioteca del Congreso — Registro Nacional de Cine",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_041",
+    "en": "In chess, which piece moves exclusively along diagonals as far as unobstructed squares allow?",
+    "es": "¿En el ajedrez, qué pieza se mueve únicamente en diagonal por casillas desocupadas?",
+    "sub_en": "Bishop|Rook|Knight|Queen",
+    "sub_es": "Alfil|Torre|Caballo|Dama",
+    "extra_en": "Chess bishop || Source: FIDE — Laws of Chess",
+    "extra_es": "Alfil de ajedrez || Fuente: FIDE — Leyes del Ajedrez",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_042",
+    "en": "Which Italian polymath painted both 'The Last Supper' and the 'Mona Lisa'?",
+    "es": "¿Qué polímata italiano pintó tanto 'La última cena' como la 'Mona Lisa'?",
+    "sub_en": "Leonardo da Vinci|Michelangelo|Raphael|Donatello",
+    "sub_es": "Leonardo da Vinci|Miguel Ángel|Rafael|Donatello",
+    "extra_en": "Da Vinci,Leonardo || Source: Britannica — Leonardo da Vinci",
+    "extra_es": "Da Vinci,Leonardo || Fuente: Britannica — Leonardo da Vinci",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_043",
+    "en": "Which American artist behind 'Thriller' (1982) is widely called the 'King of Pop'?",
+    "es": "¿Qué artista estadounidense autor de 'Thriller' (1982) es conocido como el 'Rey del Pop'?",
+    "sub_en": "Michael Jackson|Prince|Stevie Wonder|Lionel Richie",
+    "sub_es": "Michael Jackson|Prince|Stevie Wonder|Lionel Richie",
+    "extra_en": "MJ,Jackson || Source: Recording Academy — Grammy Awards",
+    "extra_es": "MJ,Jackson || Fuente: Academia de la Grabación — Premios Grammy",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_044",
+    "en": "In baseball, how many called or swinging strikes cause a batter to strike out?",
+    "es": "En el beisbol, ¿cuántos strikes provocan que un bateador sea ponchado?",
+    "sub_en": "3|4|2|5",
+    "sub_es": "3|4|2|5",
+    "extra_en": "Three strikes,3 strikes || Source: MLB — Official Baseball Rules",
+    "extra_es": "Tres strikes,3 strikes || Fuente: MLB — Reglas Oficiales de Beisbol",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_045",
+    "en": "Which ancient Greek epic poem by Homer follows a king's ten-year voyage back to Ithaca?",
+    "es": "¿Qué poema épico griego atribuido a Homero narra el viaje de diez años de regreso a Ítaca?",
+    "sub_en": "The Odyssey|The Iliad|The Aeneid|Metamorphoses",
+    "sub_es": "La Odisea|La Ilíada|La Eneida|Metamorfosis",
+    "extra_en": "Odyssey || Source: Britannica — Odyssey",
+    "extra_es": "Odisea || Fuente: Britannica — La Odisea",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_046",
+    "en": "Which traditional Mexican ensemble combines trumpets, violins, vihuela, and guitarrón?",
+    "es": "¿Qué conjunto musical tradicional mexicano reúne trompetas, violines, vihuela y guitarrón?",
+    "sub_en": "Mariachi|Norteño|Marimba ensemble|Tuna",
+    "sub_es": "Mariachi|Norteño|Marimba|Tuna",
+    "extra_en": "Mariachi music || Source: UNESCO Intangible Cultural Heritage",
+    "extra_es": "Música de mariachi || Fuente: Patrimonio Cultural Inmaterial de la UNESCO",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_047",
+    "en": "How many players per team are on the court at once in indoor volleyball?",
+    "es": "¿Cuántos jugadores por equipo están en la cancha a la vez en el voleibol de sala?",
+    "sub_en": "6|5|7|4",
+    "sub_es": "6|5|7|4",
+    "extra_en": "6 players,six || Source: FIVB — Official Volleyball Rules",
+    "extra_es": "6 jugadores,seis || Fuente: FIVB — Reglas Oficiales de Voleibol",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_048",
+    "en": "Who authored the epic fantasy trilogy 'The Lord of the Rings'?",
+    "es": "¿Quién escribió la trilogía épica de fantasía 'El Señor de los Anillos'?",
+    "sub_en": "J. R. R. Tolkien|C. S. Lewis|George R. R. Martin|Terry Pratchett",
+    "sub_es": "J. R. R. Tolkien|C. S. Lewis|George R. R. Martin|Terry Pratchett",
+    "extra_en": "Tolkien,John Ronald Reuel Tolkien || Source: Britannica — J.R.R. Tolkien",
+    "extra_es": "Tolkien,John Ronald Reuel Tolkien || Fuente: Britannica — J.R.R. Tolkien",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_049",
+    "en": "Which Nintendo mascot is an Italian plumber wearing a red cap?",
+    "es": "¿Qué mascota de Nintendo es un plomero italiano con gorra roja?",
+    "sub_en": "Mario|Luigi|Link|Wario",
+    "sub_es": "Mario|Luigi|Link|Wario",
+    "extra_en": "Super Mario,Mario Bros || Source: Nintendo — Official Character History",
+    "extra_es": "Super Mario,Mario Bros || Fuente: Nintendo — Historia oficial de personajes",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_050",
+    "en": "Which Olympic sport includes freestyle, backstroke, breaststroke, and butterfly?",
+    "es": "¿Qué deporte olímpico incluye estilo libre, dorso, pecho y mariposa?",
+    "sub_en": "Swimming|Water polo|Artistic swimming|Rowing",
+    "sub_es": "Natación|Waterpolo|Natación artística|Remo",
+    "extra_en": "Pool swimming || Source: World Aquatics",
+    "extra_es": "Natación en alberca || Fuente: World Aquatics",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_051",
+    "en": "Which Gothic novel about a scientist who creates a living being was written by Mary Shelley?",
+    "es": "¿Qué novela gótica sobre un científico que da vida a una criatura escribió Mary Shelley?",
+    "sub_en": "Frankenstein|Dracula|Wuthering Heights|Jane Eyre",
+    "sub_es": "Frankenstein|Drácula|Cumbres borrascosas|Jane Eyre",
+    "extra_en": "The Modern Prometheus || Source: British Library — Frankenstein",
+    "extra_es": "El moderno Prometeo || Fuente: Biblioteca Británica — Frankenstein",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_052",
+    "en": "Which is the largest and lowest-pitched standard string instrument in a symphony orchestra?",
+    "es": "¿Cuál es el instrumento de cuerda más grande y grave en una orquesta sinfónica estándar?",
+    "sub_en": "Double bass|Cello|Viola|Harp",
+    "sub_es": "Contrabajo|Violonchelo|Viola|Arpa",
+    "extra_en": "Upright bass,contrabass,string bass || Source: Britannica — Double bass",
+    "extra_es": "Contrabajo orquestal,bajo acústico || Fuente: Britannica — Contrabajo",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_053",
+    "en": "How many Grand Slam tournaments are held each year on the professional tennis calendar?",
+    "es": "¿Cuántos torneos de Grand Slam se celebran cada año en el tenis profesional?",
+    "sub_en": "4|3|5|6",
+    "sub_es": "4|3|5|6",
+    "extra_en": "Four majors,4 || Source: ITF — International Tennis Federation",
+    "extra_es": "Cuatro majors,4 || Fuente: ITF — Federación Internacional de Tenis",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_054",
+    "en": "What is the technique of painting pigments directly onto freshly applied wet lime plaster?",
+    "es": "¿Cómo se llama la técnica de pintar con pigmentos sobre yeso de cal recién aplicado y húmedo?",
+    "sub_en": "Fresco|Impasto|Collage|Engraving",
+    "sub_es": "Fresco|Impasto|Collage|Grabado",
+    "extra_en": "Buon fresco || Source: Metropolitan Museum of Art",
+    "extra_es": "Pintura al fresco || Fuente: Museo Metropolitano de Arte",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_055",
+    "en": "Which Manhattan district is world-famous as the heart of commercial American theater?",
+    "es": "¿Qué distrito teatral de Manhattan es famoso mundialmente por sus musicales y obras?",
+    "sub_en": "Broadway|SoHo|Harlem|Tribeca",
+    "sub_es": "Broadway|SoHo|Harlem|Tribeca",
+    "extra_en": "Broadway Theatre || Source: Britannica — Broadway",
+    "extra_es": "Teatro de Broadway || Fuente: Britannica — Broadway",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_056",
+    "en": "In Formula 1, which flag pattern is waved to signal the end of a race?",
+    "es": "En la Fórmula 1, ¿qué diseño de bandera se ondea para indicar el final de la carrera?",
+    "sub_en": "Checkered flag|Red flag|Yellow flag|Blue flag",
+    "sub_es": "Bandera a cuadros|Bandera roja|Bandera amarilla|Bandera azul",
+    "extra_en": "Chequered flag || Source: FIA — Formula 1 Sporting Regulations",
+    "extra_es": "Bandera cuadriculada || Fuente: FIA — Reglamento Deportivo de Fórmula 1",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_057",
+    "en": "Which wrought-iron Parisian landmark was built for the 1889 Exposition Universelle?",
+    "es": "¿Qué monumento parisino de hierro forjado se construyó para la Exposición Universal de 1889?",
+    "sub_en": "Eiffel Tower|Arc de Triomphe|Louvre Pyramid|Sacré-Cœur",
+    "sub_es": "Torre Eiffel|Arco del Triunfo|Pirámide del Louvre|Sagrado Corazón",
+    "extra_en": "Tour Eiffel || Source: Société d'Exploitation de la Tour Eiffel",
+    "extra_es": "Tour Eiffel || Fuente: Torre Eiffel — Sitio Oficial",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_058",
+    "en": "Which 1997 James Cameron film won 11 Oscars, starring Leonardo DiCaprio and Kate Winslet?",
+    "es": "¿Qué película de 1997 dirigida por James Cameron ganó 11 premios Óscar?",
+    "sub_en": "Titanic|Avatar|Gladiator|Braveheart",
+    "sub_es": "Titanic|Avatar|Gladiador|Corazón valiente",
+    "extra_en": "Titanic 1997 || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Titanic 1997 || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_059",
+    "en": "Which Jamaican sprinter set the men's 100 m world record of 9.58 seconds in Berlin in 2009?",
+    "es": "¿Qué velocista jamaiquino marcó el récord mundial de 100 m de 9.58 s en Berlín 2009?",
+    "sub_en": "Usain Bolt|Yohan Blake|Asafa Powell|Carl Lewis",
+    "sub_es": "Usain Bolt|Yohan Blake|Asafa Powell|Carl Lewis",
+    "extra_en": "Bolt || Source: World Athletics — World Records",
+    "extra_es": "Bolt || Fuente: World Athletics — Récords Mundiales",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_060",
+    "en": "Which Russian composer wrote the music for the classic ballet 'Swan Lake'?",
+    "es": "¿Qué compositor ruso escribió la música para el ballet clásico 'El lago de los cisnes'?",
+    "sub_en": "Pyotr Ilyich Tchaikovsky|Igor Stravinsky|Sergei Prokofiev|Sergei Rachmaninoff",
+    "sub_es": "Piotr Ilich Chaikovski|Ígor Stravinski|Serguéi Prokófiev|Serguéi Rajmáninov",
+    "extra_en": "Tchaikovsky || Source: Britannica — Swan Lake",
+    "extra_es": "Chaikovski,Tchaikovsky || Fuente: Britannica — El lago de los cisnes",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_061",
+    "en": "Which percussion instrument with wooden bars played with mallets is iconic in Chiapas and Guatemala?",
+    "es": "¿Qué instrumento de percusión con barras de madera tocado con baquetas es emblema de Chiapas?",
+    "sub_en": "Marimba|Vibraphone|Bongo|Conga",
+    "sub_es": "Marimba|Vibráfono|Bongó|Conga",
+    "extra_en": "Wooden marimba || Source: INAH — Patrimonio Musical de México",
+    "extra_es": "Marimba de madera || Fuente: INAH — Patrimonio Musical de México",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_062",
+    "en": "How long is regulation playing time in a standard adult soccer match, excluding stoppage time?",
+    "es": "¿Cuánto dura el tiempo reglamentario de un partido estándar de futbol, sin agregado?",
+    "sub_en": "90 minutes|80 minutes|60 minutes|100 minutes",
+    "sub_es": "90 minutos|80 minutos|60 minutos|100 minutos",
+    "extra_en": "90 min,two 45-minute halves || Source: IFAB — Laws of the Game",
+    "extra_es": "90 min,dos tiempos de 45 minutos || Fuente: IFAB — Reglas del Juego",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_063",
+    "en": "Which ancient Roman amphitheater was constructed for gladiator contests in the heart of Rome?",
+    "es": "¿Qué antiguo anfiteatro romano se construyó para combates de gladiadores en Roma?",
+    "sub_en": "Colosseum|Pantheon|Circus Maximus|Baths of Caracalla",
+    "sub_es": "Coliseo|Panteón|Circo Máximo|Termas de Caracalla",
+    "extra_en": "Flavian Amphitheatre || Source: UNESCO World Heritage Centre",
+    "extra_es": "Anfiteatro Flavio,Coliseo Romano || Fuente: Centro del Patrimonio Mundial de la UNESCO",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_064",
+    "en": "Which British rock band fronted by Freddie Mercury recorded 'Bohemian Rhapsody'?",
+    "es": "¿Qué banda británica liderada por Freddie Mercury grabó 'Bohemian Rhapsody'?",
+    "sub_en": "Queen|Pink Floyd|Led Zeppelin|The Police",
+    "sub_es": "Queen|Pink Floyd|Led Zeppelin|The Police",
+    "extra_en": "Queen band || Source: Rock & Roll Hall of Fame",
+    "extra_es": "Grupo Queen || Fuente: Salón de la Fama del Rock and Roll",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_065",
+    "en": "Which racket sport is played by hitting a feathered or synthetic shuttlecock over a high net?",
+    "es": "¿Qué deporte de raqueta consiste en golpear un gallito o volante por encima de una red?",
+    "sub_en": "Badminton|Squash|Table tennis|Padel",
+    "sub_es": "Bádminton|Squash|Tenis de mesa|Pádel",
+    "extra_en": "Shuttlecock sport || Source: BWF — Badminton World Federation",
+    "extra_es": "Deporte de volante || Fuente: BWF — Federación Mundial de Bádminton",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_066",
+    "en": "Who wrote the children's classic 'Alice's Adventures in Wonderland'?",
+    "es": "¿Quién escribió el clásico infantil 'Alicia en el país de las maravillas'?",
+    "sub_en": "Lewis Carroll|Hans Christian Andersen|Beatrix Potter|L. Frank Baum",
+    "sub_es": "Lewis Carroll|Hans Christian Andersen|Beatrix Potter|L. Frank Baum",
+    "extra_en": "Charles Lutwidge Dodgson || Source: British Library",
+    "extra_es": "Charles Lutwidge Dodgson || Fuente: Biblioteca Británica",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_067",
+    "en": "Which 2017 Pixar film celebrates Mexico's Día de los Muertos through young musician Miguel?",
+    "es": "¿Qué película de Pixar de 2017 celebra el Día de los Muertos con el joven músico Miguel?",
+    "sub_en": "Coco|Encanto|Soul|Brave",
+    "sub_es": "Coco|Encanto|Soul|Valiente",
+    "extra_en": "Coco 2017 || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Coco 2017 || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_068",
+    "en": "In chess, which piece is uniquely permitted to leap over other pieces on the board?",
+    "es": "En el ajedrez, ¿qué pieza es la única que puede saltar sobre otras piezas en el tablero?",
+    "sub_en": "Knight|Bishop|Rook|Pawn",
+    "sub_es": "Caballo|Alfil|Torre|Peón",
+    "extra_en": "Chess knight || Source: FIDE — Laws of Chess",
+    "extra_es": "Caballo de ajedrez || Fuente: FIDE — Leyes del Ajedrez",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_069",
+    "en": "In traditional pigment mixing, which three are the classic primary colors?",
+    "es": "En la mezcla tradicional de pigmentos, ¿cuáles son los tres colores primarios clásicos?",
+    "sub_en": "Red, yellow, and blue|Red, green, and blue|Cyan, orange, and black|Green, purple, and orange",
+    "sub_es": "Rojo, amarillo y azul|Rojo, verde y azul|Cian, naranja y negro|Verde, morado y naranja",
+    "extra_en": "RYB primary colors || Source: Tate — Art Terms",
+    "extra_es": "Primarios rojo amarillo azul || Fuente: Tate — Términos de Arte",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_070",
+    "en": "How many strings does a standard modern violin have?",
+    "es": "¿Cuántas cuerdas tiene un violín moderno estándar?",
+    "sub_en": "4|5|6|3",
+    "sub_es": "4|5|6|3",
+    "extra_en": "4 strings,four || Source: Britannica — Violin",
+    "extra_es": "4 cuerdas,cuatro || Fuente: Britannica — Violín",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_071",
+    "en": "At full strength, how many players per team are on the ice at once in ice hockey?",
+    "es": "Sin sanciones, ¿cuántos jugadores por equipo están en el hielo a la vez en hockey?",
+    "sub_en": "6|5|7|4",
+    "sub_es": "6|5|7|4",
+    "extra_en": "6 players,five skaters and a goalie || Source: IIHF — Official Rulebook",
+    "extra_es": "6 jugadores,cinco patinadores y un portero || Fuente: IIHF — Reglamento Oficial",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_072",
+    "en": "Which Chilean poet won the 1971 Nobel Prize in Literature?",
+    "es": "¿Qué poeta chileno ganó el Premio Nobel de Literatura en 1971?",
+    "sub_en": "Pablo Neruda|Octavio Paz|Gabriela Mistral|Rubén Darío",
+    "sub_es": "Pablo Neruda|Octavio Paz|Gabriela Mistral|Rubén Darío",
+    "extra_en": "Ricardo Eliécer Neftalí Reyes Basoalto || Source: Nobel Prize in Literature (1971)",
+    "extra_es": "Neftalí Reyes Basoalto || Fuente: Premio Nobel de Literatura (1971)",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_073",
+    "en": "Which film composer created the iconic themes for 'Star Wars', 'Jaws', and 'Harry Potter'?",
+    "es": "¿Qué compositor creó los temas icónicos de 'Star Wars', 'Tiburón' y 'Harry Potter'?",
+    "sub_en": "John Williams|Hans Zimmer|Ennio Morricone|Howard Shore",
+    "sub_es": "John Williams|Hans Zimmer|Ennio Morricone|Howard Shore",
+    "extra_en": "Williams || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Williams || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_074",
+    "en": "In soccer, what color card does the referee show to immediately send off a player?",
+    "es": "En el futbol, ¿de qué color es la tarjeta que expulsa de inmediato a un jugador?",
+    "sub_en": "Red|Yellow|Green|Blue",
+    "sub_es": "Roja|Amarilla|Verde|Azul",
+    "extra_en": "Red card,sending off || Source: IFAB — Laws of the Game",
+    "extra_es": "Tarjeta roja,expulsión || Fuente: IFAB — Reglas del Juego",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_075",
+    "en": "Which famed Madrid museum houses Diego Velázquez's masterpiece 'Las Meninas'?",
+    "es": "¿Qué famoso museo de Madrid alberga la obra maestra 'Las meninas' de Diego Velázquez?",
+    "sub_en": "Museo del Prado|Museo Reina Sofía|Thyssen-Bornemisza|Guggenheim Bilbao",
+    "sub_es": "Museo del Prado|Museo Reina Sofía|Museo Thyssen-Bornemisza|Guggenheim Bilbao",
+    "extra_en": "Prado Museum,El Prado || Source: Museo Nacional del Prado",
+    "extra_es": "El Prado || Fuente: Museo Nacional del Prado",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_076",
+    "en": "Which music genre born in New Orleans blends blues, ragtime, swing, and improvisation?",
+    "es": "¿Qué género musical nacido en Nueva Orleans mezcla blues, ragtime, swing e improvisación?",
+    "sub_en": "Jazz|Country|Reggae|Disco",
+    "sub_es": "Jazz|Country|Reggae|Disco",
+    "extra_en": "Jazz music || Source: National Park Service — New Orleans Jazz",
+    "extra_es": "Música jazz || Fuente: Servicio de Parques Nacionales — Jazz de Nueva Orleans",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_077",
+    "en": "Which country hosted the first modern Olympic Games in 1896?",
+    "es": "¿Qué país albergó los primeros Juegos Olímpicos modernos en 1896?",
+    "sub_en": "Greece|France|United Kingdom|United States",
+    "sub_es": "Grecia|Francia|Reino Unido|Estados Unidos",
+    "extra_en": "Athens Greece || Source: IOC — Athens 1896",
+    "extra_es": "Atenas Grecia || Fuente: COI — Atenas 1896",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_078",
+    "en": "Which English novelist wrote 'Pride and Prejudice' (1813)?",
+    "es": "¿Qué novelista inglesa escribió 'Orgullo y prejuicio' (1813)?",
+    "sub_en": "Jane Austen|Charlotte Brontë|George Eliot|Louisa May Alcott",
+    "sub_es": "Jane Austen|Charlotte Brontë|George Eliot|Louisa May Alcott",
+    "extra_en": "Austen || Source: Britannica — Jane Austen",
+    "extra_es": "Austen || Fuente: Britannica — Jane Austen",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_079",
+    "en": "Which sandbox video game built from textured 3D blocks was originally created by Mojang Studios?",
+    "es": "¿Qué videojuego de construcción con bloques tridimensionales fue creado por Mojang Studios?",
+    "sub_en": "Minecraft|Roblox|Terraria|Fortnite",
+    "sub_es": "Minecraft|Roblox|Terraria|Fortnite",
+    "extra_en": "Minecraft game || Source: World Video Game Hall of Fame",
+    "extra_es": "Juego Minecraft || Fuente: Salón Mundial de la Fama de los Videojuegos",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_080",
+    "en": "Which Argentine forward captained his nation to victory at the 2022 FIFA World Cup in Qatar?",
+    "es": "¿Qué delantero argentino capitaneó a su selección al título del Mundial de Catar 2022?",
+    "sub_en": "Lionel Messi|Ángel Di María|Julián Álvarez|Lautaro Martínez",
+    "sub_es": "Lionel Messi|Ángel Di María|Julián Álvarez|Lautaro Martínez",
+    "extra_en": "Leo Messi,Messi || Source: FIFA — World Cup Qatar 2022",
+    "extra_es": "Leo Messi,Messi || Fuente: FIFA — Copa Mundial Catar 2022",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_081",
+    "en": "Which ancient marble temple dedicated to Athena crowns the Acropolis of Athens?",
+    "es": "¿Qué antiguo templo de mármol dedicado a Atenea corona la Acrópolis de Atenas?",
+    "sub_en": "Parthenon|Erechtheion|Temple of Zeus|Delphi Sanctuary",
+    "sub_es": "Partenón|Erecteón|Templo de Zeus|Santuario de Delfos",
+    "extra_en": "The Parthenon || Source: UNESCO World Heritage Centre",
+    "extra_es": "El Partenón || Fuente: Centro del Patrimonio Mundial de la UNESCO",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_082",
+    "en": "In which 2003 Pixar movie does a clownfish named Marlin cross the ocean to rescue his son?",
+    "es": "¿En qué película de Pixar de 2003 un pez payaso llamado Marlin cruza el océano por su hijo?",
+    "sub_en": "Finding Nemo|Shark Tale|The Little Mermaid|Luca",
+    "sub_es": "Buscando a Nemo|El espantatiburones|La sirenita|Luca",
+    "extra_en": "Finding Nemo 2003 || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Buscando a Nemo 2003 || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_083",
+    "en": "How many points is a single successful free throw worth in basketball?",
+    "es": "¿Cuántos puntos vale un tiro libre encestado en el basquetbol?",
+    "sub_en": "1|2|3|0.5",
+    "sub_es": "1|2|3|0.5",
+    "extra_en": "1 point,one || Source: FIBA — Official Basketball Rules",
+    "extra_es": "1 punto,uno || Fuente: FIBA — Reglas Oficiales de Baloncesto",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_084",
+    "en": "Which Mexican muralist painted the monumental history murals inside the National Palace?",
+    "es": "¿Qué muralista mexicano pintó los murales históricos monumentales en el Palacio Nacional?",
+    "sub_en": "Diego Rivera|José Clemente Orozco|David Alfaro Siqueiros|Rufino Tamayo",
+    "sub_es": "Diego Rivera|José Clemente Orozco|David Alfaro Siqueiros|Rufino Tamayo",
+    "extra_en": "Rivera || Source: INBAL — Secretaría de Cultura de México",
+    "extra_es": "Rivera || Fuente: INBAL — Secretaría de Cultura de México",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_085",
+    "en": "Which Mexican singer-songwriter, famous for 'Amor eterno', was nicknamed 'El Divo de Juárez'?",
+    "es": "¿Qué cantautor mexicano, célebre por 'Amor eterno', fue apodado 'El Divo de Juárez'?",
+    "sub_en": "Juan Gabriel|José José|Luis Miguel|Vicente Fernández",
+    "sub_es": "Juan Gabriel|José José|Luis Miguel|Vicente Fernández",
+    "extra_en": "Alberto Aguilera,Juanga || Source: SACM — Sociedad de Autores y Compositores de México",
+    "extra_es": "Alberto Aguilera Valadez,Juanga || Fuente: SACM — Sociedad de Autores y Compositores de México",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_086",
+    "en": "Which bat-and-ball sport is played on a diamond-shaped infield with four bases?",
+    "es": "¿Qué deporte de bate y pelota se juega en un cuadro en forma de diamante con cuatro bases?",
+    "sub_en": "Baseball|Cricket|Lacrosse|Polo",
+    "sub_es": "Beisbol|Críquet|Lacrosse|Polo",
+    "extra_en": "Base ball || Source: MLB — Official Baseball Rules",
+    "extra_es": "Béisbol || Fuente: MLB — Reglas Oficiales de Beisbol",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_087",
+    "en": "Who created the magical fantasy book series 'The Chronicles of Narnia'?",
+    "es": "¿Quién creó la saga de fantasía 'Las crónicas de Narnia'?",
+    "sub_en": "C. S. Lewis|J. R. R. Tolkien|Ursula K. Le Guin|Madeleine L'Engle",
+    "sub_es": "C. S. Lewis|J. R. R. Tolkien|Ursula K. Le Guin|Madeleine L'Engle",
+    "extra_en": "Clive Staples Lewis || Source: Britannica — C.S. Lewis",
+    "extra_es": "Clive Staples Lewis || Fuente: Britannica — C.S. Lewis",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_088",
+    "en": "What slender wand does a conductor hold to lead an orchestra's tempo and phrasing?",
+    "es": "¿Qué vara delgada utiliza un director para marcar el ritmo y la entrada de una orquesta?",
+    "sub_en": "Baton|Bow|Mallet|Plectrum",
+    "sub_es": "Batuta|Arco|Baqueta|Púa",
+    "extra_en": "Conductor's baton || Source: Britannica — Baton",
+    "extra_es": "Batuta de director || Fuente: Britannica — Dirección orquestal",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_089",
+    "en": "Which city hosted the first Summer Olympic Games ever staged in South America, in 2016?",
+    "es": "¿Qué ciudad recibió los primeros Juegos Olímpicos de verano en Sudamérica, en 2016?",
+    "sub_en": "Rio de Janeiro|São Paulo|Buenos Aires|Lima",
+    "sub_es": "Río de Janeiro|São Paulo|Buenos Aires|Lima",
+    "extra_en": "Rio 2016 || Source: IOC — Rio 2016",
+    "extra_es": "Río 2016 || Fuente: COI — Río 2016",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_090",
+    "en": "Which Italian Renaissance artist sculpted the monumental marble statue of David in Florence?",
+    "es": "¿Qué artista del Renacimiento italiano esculpió la estatua monumental de David en Florencia?",
+    "sub_en": "Michelangelo|Donatello|Gian Lorenzo Bernini|Benvenuto Cellini",
+    "sub_es": "Miguel Ángel|Donatello|Gian Lorenzo Bernini|Benvenuto Cellini",
+    "extra_en": "Michelangelo Buonarroti || Source: Galleria dell'Accademia — Florence",
+    "extra_es": "Miguel Ángel Buonarroti || Fuente: Galería de la Academia — Florencia",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_091",
+    "en": "Which Cuban-American singer known as the 'Queen of Salsa' made the cry '¡Azúcar!' her trademark?",
+    "es": "¿Qué cantante cubana conocida como la 'Reina de la Salsa' hizo famosa la frase '¡Azúcar!'?",
+    "sub_en": "Celia Cruz|Gloria Estefan|Omara Portuondo|Olga Tañón",
+    "sub_es": "Celia Cruz|Gloria Estefan|Omara Portuondo|Olga Tañón",
+    "extra_en": "La Reina de la Salsa,Celia || Source: Smithsonian — National Museum of American History",
+    "extra_es": "Celia Cruz Alfonso || Fuente: Smithsonian — Museo Nacional de Historia Estadounidense",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_092",
+    "en": "How many regulation periods make up a standard NHL ice hockey game?",
+    "es": "¿Cuántos periodos reglamentarios componen un partido estándar de hockey sobre hielo de la NHL?",
+    "sub_en": "3|2|4|5",
+    "sub_es": "3|2|4|5",
+    "extra_en": "Three periods,3 || Source: NHL — Official Rules",
+    "extra_es": "Tres periodos,3 || Fuente: NHL — Reglas Oficiales",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_093",
+    "en": "Who wrote the 1851 maritime novel 'Moby-Dick' about Captain Ahab's obsession?",
+    "es": "¿Quién escribió la novela marítima 'Moby-Dick' (1851) sobre la obsesión del capitán Ahab?",
+    "sub_en": "Herman Melville|Mark Twain|Jack London|Edgar Allan Poe",
+    "sub_es": "Herman Melville|Mark Twain|Jack London|Edgar Allan Poe",
+    "extra_en": "Melville || Source: Britannica — Herman Melville",
+    "extra_es": "Melville || Fuente: Britannica — Herman Melville",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_094",
+    "en": "What is the written text containing dialogue and stage directions for a play or movie?",
+    "es": "¿Cómo se llama el texto escrito con diálogos y acotaciones para una obra o película?",
+    "sub_en": "Script|Score|Storyboard|Playbill",
+    "sub_es": "Guion|Partitura|Guion gráfico|Programa de mano",
+    "extra_en": "Screenplay || Source: Britannica — Screenplay",
+    "extra_es": "Libreto,guión || Fuente: Britannica — Guion",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_095",
+    "en": "Which track-and-field running event requires sprinters to leap over evenly spaced barriers?",
+    "es": "¿Qué prueba de pista en atletismo exige saltar barreras espaciadas uniformemente al correr?",
+    "sub_en": "Hurdles|Steeplechase|Relay|Pole vault",
+    "sub_es": "Carrera con vallas|Obstáculos|Relevos|Salto con garrocha",
+    "extra_en": "Hurdling || Source: World Athletics",
+    "extra_es": "Vallas || Fuente: World Athletics",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_096",
+    "en": "In classical ballet, what is the French term for a full spin performed on one foot?",
+    "es": "En ballet clásico, ¿cómo se llama en francés un giro completo ejecutado sobre un pie?",
+    "sub_en": "Pirouette|Plié|Jeté|Arabesque",
+    "sub_es": "Pirueta|Plié|Jeté|Arabesque",
+    "extra_en": "Pirouette spin || Source: Royal Opera House — Ballet Glossary",
+    "extra_es": "Pirouette || Fuente: Royal Opera House — Glosario de Ballet",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_097",
+    "en": "Which 1977 sci-fi classic introduced Luke Skywalker, Princess Leia, and Darth Vader?",
+    "es": "¿Qué clásico de ciencia ficción de 1977 presentó a Luke Skywalker, Leia y Darth Vader?",
+    "sub_en": "Star Wars|Star Trek: The Motion Picture|Alien|Close Encounters",
+    "sub_es": "Star Wars|Viaje a las estrellas|Alien|Encuentros cercanos",
+    "extra_en": "A New Hope,Episode IV || Source: Library of Congress — National Film Registry",
+    "extra_es": "La guerra de las galaxias,Una nueva esperanza || Fuente: Biblioteca del Congreso — Registro Nacional de Cine",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_1_098",
+    "en": "Having hosted in 1970, 1986, and as a 2026 co-host, which nation hosted three men's World Cups first?",
+    "es": "Como sede en 1970, 1986 y coanfitrión en 2026, ¿qué país albergó primero tres Mundiales?",
+    "sub_en": "Mexico|Brazil|Italy|Germany",
+    "sub_es": "México|Brasil|Italia|Alemania",
+    "extra_en": "United Mexican States,México || Source: FIFA — World Cup Hosts",
+    "extra_es": "Estados Unidos Mexicanos,Mexico || Fuente: FIFA — Sedes de la Copa Mundial",
+    "tag": "l1:art_sports"
+  },
+  {
+    "id": "m_arts_1_099",
+    "en": "Which ancient Greek god of music, poetry, and light is classically depicted with a lyre?",
+    "es": "¿Qué dios griego de la música, la poesía y la luz se representa clásicamente con una lira?",
+    "sub_en": "Apollo|Hermes|Dionysus|Ares",
+    "sub_es": "Apolo|Hermes|Dionisio|Ares",
+    "extra_en": "Phoebus Apollo || Source: British Museum — Classical Collection",
+    "extra_es": "Febo Apolo || Fuente: Museo Británico — Colección Clásica",
+    "tag": "l1:art_painting_lit"
+  },
+  {
+    "id": "m_arts_1_100",
+    "en": "Which Austrian prodigy composed 'Eine kleine Nachtmusik' and 'The Magic Flute'?",
+    "es": "¿Qué prodigio austriaco compuso 'Pequeña serenata nocturna' y 'La flauta mágica'?",
+    "sub_en": "Wolfgang Amadeus Mozart|Franz Schubert|Joseph Haydn|Gustav Mahler",
+    "sub_es": "Wolfgang Amadeus Mozart|Franz Schubert|Joseph Haydn|Gustav Mahler",
+    "extra_en": "Mozart || Source: Britannica — Wolfgang Amadeus Mozart",
+    "extra_es": "Mozart || Fuente: Britannica — Wolfgang Amadeus Mozart",
+    "tag": "l1:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_001",
+    "en": "How many total Olympic medals (including 23 gold) did American swimmer Michael Phelps win?",
+    "es": "¿Cuántas medallas olímpicas totales (incluidas 23 de oro) ganó el nadador Michael Phelps?",
+    "sub_en": "28|24|26|30",
+    "sub_es": "28|24|26|30",
+    "extra_en": "28 medals,twenty-eight || Source: IOC — Olympics.com",
+    "extra_es": "28 medallas,veintiocho || Fuente: COI — Olympics.com",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_002",
+    "en": "Which Japanese ukiyo-e master designed the woodblock print 'The Great Wave off Kanagawa'?",
+    "es": "¿Qué maestro japonés del ukiyo-e diseñó la estampa 'La gran ola de Kanagawa'?",
+    "sub_en": "Katsushika Hokusai|Utagawa Hiroshige|Kitagawa Utamaro|Tōshūsai Sharaku",
+    "sub_es": "Katsushika Hokusai|Utagawa Hiroshige|Kitagawa Utamaro|Tōshūsai Sharaku",
+    "extra_en": "Hokusai || Source: Metropolitan Museum of Art",
+    "extra_es": "Hokusai || Fuente: Museo Metropolitano de Arte",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_003",
+    "en": "Which Studio Ghibli film won the Oscar for Best Animated Feature at the 75th Academy Awards in 2003?",
+    "es": "¿Qué película de Studio Ghibli ganó el Óscar a Mejor Película Animada en 2003?",
+    "sub_en": "Spirited Away|Princess Mononoke|My Neighbor Totoro|Howl's Moving Castle",
+    "sub_es": "El viaje de Chihiro|La princesa Mononoke|Mi vecino Totoro|El increíble castillo vagabundo",
+    "extra_en": "Sen to Chihiro no Kamikakushi || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "El viaje de Chihiro 2001 || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_004",
+    "en": "Which Romanian gymnast became the first to score a perfect 10.0 at the Olympics, in 1976?",
+    "es": "¿Qué gimnasta rumana fue la primera en obtener un 10 perfecto olímpico, en Montreal 1976?",
+    "sub_en": "Nadia Comăneci|Olga Korbut|Mary Lou Retton|Larisa Latynina",
+    "sub_es": "Nadia Comăneci|Olga Korbut|Mary Lou Retton|Larisa Latynina",
+    "extra_en": "Comaneci,Nadia Comaneci || Source: IOC — Montreal 1976",
+    "extra_es": "Comaneci,Nadia Comaneci || Fuente: COI — Montreal 1976",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_005",
+    "en": "Which 1931 Salvador Dalí painting depicts melting pocket watches in a desert landscape?",
+    "es": "¿Qué cuadro de Salvador Dalí de 1931 muestra relojes blandos derritiéndose en un desierto?",
+    "sub_en": "The Persistence of Memory|The Elephants|Swans Reflecting Elephants|Dream Caused by a Bee",
+    "sub_es": "La persistencia de la memoria|Los elefantes|Cisnes que reflejan elefantes|Sueño causado por una abeja",
+    "extra_en": "Soft watches,Melting clocks || Source: MoMA — New York",
+    "extra_es": "Relojes blandos || Fuente: MoMA — Nueva York",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_006",
+    "en": "Which 2019 South Korean thriller became the first non-English film to win the Oscar for Best Picture?",
+    "es": "¿Qué filme surcoreano de 2019 fue el primero fuera del inglés en ganar el Óscar a Mejor Película?",
+    "sub_en": "Parasite|Memories of Murder|Oldboy|Minari",
+    "sub_es": "Parásitos|Memorias de un asesino|Oldboy|Minari",
+    "extra_en": "Gisaengchung,Bong Joon-ho film || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Parásitos 2019 || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_007",
+    "en": "Which country hosted and won the inaugural FIFA World Cup in 1930?",
+    "es": "¿Qué país fue sede y campeón de la primera Copa Mundial de la FIFA en 1930?",
+    "sub_en": "Uruguay|Argentina|Brazil|Italy",
+    "sub_es": "Uruguay|Argentina|Brasil|Italia",
+    "extra_en": "La Celeste || Source: FIFA — World Cup 1930",
+    "extra_es": "La Celeste || Fuente: FIFA — Copa Mundial 1930",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_008",
+    "en": "Which Belgian Surrealist painted 'The Treachery of Images', declaring 'Ceci n'est pas une pipe'?",
+    "es": "¿Qué surrealista belga pintó 'La traición de las imágenes' con la frase 'Esto no es una pipa'?",
+    "sub_en": "René Magritte|Paul Delvaux|Max Ernst|Giorgio de Chirico",
+    "sub_es": "René Magritte|Paul Delvaux|Max Ernst|Giorgio de Chirico",
+    "extra_en": "Magritte || Source: LACMA — Los Angeles County Museum of Art",
+    "extra_es": "Magritte || Fuente: LACMA — Museo de Arte del Condado de Los Ángeles",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_009",
+    "en": "Who became the first Mexican filmmaker to win the Academy Award for Best Director, for 'Gravity'?",
+    "es": "¿Quién fue el primer cineasta mexicano en ganar el Óscar a Mejor Dirección, por 'Gravedad'?",
+    "sub_en": "Alfonso Cuarón|Guillermo del Toro|Alejandro G. Iñárritu|Emmanuel Lubezki",
+    "sub_es": "Alfonso Cuarón|Guillermo del Toro|Alejandro G. Iñárritu|Emmanuel Lubezki",
+    "extra_en": "Cuarón || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Cuarón || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_010",
+    "en": "How many French Open (Roland-Garros) men's singles titles did Rafael Nadal win before retiring?",
+    "es": "¿Cuántos títulos individuales de Roland Garros ganó Rafael Nadal antes de retirarse en 2024?",
+    "sub_en": "14|11|12|16",
+    "sub_es": "14|11|12|16",
+    "extra_en": "14 titles,fourteen || Source: Roland-Garros — Official Records",
+    "extra_es": "14 títulos,catorce || Fuente: Roland-Garros — Récords Oficiales",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_011",
+    "en": "Which American Realist painted the nocturnal diner scene 'Nighthawks' (1942)?",
+    "es": "¿Qué pintor realista estadounidense creó la escena nocturna de cafetería 'Noctámbulos' (1942)?",
+    "sub_en": "Edward Hopper|Norman Rockwell|Grant Wood|Andrew Wyeth",
+    "sub_es": "Edward Hopper|Norman Rockwell|Grant Wood|Andrew Wyeth",
+    "extra_en": "Hopper || Source: Art Institute of Chicago",
+    "extra_es": "Hopper || Fuente: Instituto de Arte de Chicago",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_012",
+    "en": "Which Mexican director won back-to-back Best Director Oscars for 'Birdman' and 'The Revenant'?",
+    "es": "¿Qué director mexicano ganó dos Óscar seguidos a Mejor Dirección por 'Birdman' y 'El renacido'?",
+    "sub_en": "Alejandro G. Iñárritu|Alfonso Cuarón|Guillermo del Toro|Michel Franco",
+    "sub_es": "Alejandro G. Iñárritu|Alfonso Cuarón|Guillermo del Toro|Michel Franco",
+    "extra_en": "Iñárritu,Alejandro González Iñárritu || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Iñárritu,Alejandro González Iñárritu || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_013",
+    "en": "Which Guadalajara-born golfer won 27 LPGA Tour titles including two majors before retiring in 2010?",
+    "es": "¿Qué golfista tapatía ganó 27 títulos de la LPGA, incluidos dos majors, antes de retirarse?",
+    "sub_en": "Lorena Ochoa|Gaby López|María Fassi|Nancy López",
+    "sub_es": "Lorena Ochoa|Gaby López|María Fassi|Nancy López",
+    "extra_en": "Ochoa,Lorena Ochoa Reyes || Source: World Golf Hall of Fame",
+    "extra_es": "Ochoa,Lorena Ochoa Reyes || Fuente: Salón de la Fama del Golf Mundial",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_014",
+    "en": "Which Dutch Golden Age painter created 'Girl with a Pearl Earring' (c. 1665)?",
+    "es": "¿Qué pintor del Siglo de Oro neerlandés creó 'La joven de la perla' (hacia 1665)?",
+    "sub_en": "Johannes Vermeer|Frans Hals|Jan Steen|Pieter de Hooch",
+    "sub_es": "Johannes Vermeer|Frans Hals|Jan Steen|Pieter de Hooch",
+    "extra_en": "Vermeer || Source: Mauritshuis — The Hague",
+    "extra_es": "Vermeer || Fuente: Mauritshuis — La Haya",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_015",
+    "en": "Which landmark 1959 modal jazz album was recorded by Miles Davis with Bill Evans and John Coltrane?",
+    "es": "¿Qué célebre álbum de jazz modal grabó Miles Davis en 1959 junto a Bill Evans y John Coltrane?",
+    "sub_en": "Kind of Blue|Bitches Brew|Time Out|Giant Steps",
+    "sub_es": "Kind of Blue|Bitches Brew|Time Out|Giant Steps",
+    "extra_en": "Kind of Blue 1959 || Source: Library of Congress — National Recording Registry",
+    "extra_es": "Kind of Blue 1959 || Fuente: Biblioteca del Congreso — Registro Nacional de Grabaciones",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_016",
+    "en": "Which Mexican pitcher won NL Rookie of the Year and the Cy Young Award in the same 1981 season?",
+    "es": "¿Qué lanzador mexicano ganó Novato del Año y Cy Young en la misma temporada de 1981?",
+    "sub_en": "Fernando Valenzuela|Teodoro Higuera|Esteban Loaiza|Julio Urías",
+    "sub_es": "Fernando Valenzuela|Teodoro Higuera|Esteban Loaiza|Julio Urías",
+    "extra_en": "El Toro,Valenzuela || Source: MLB — Baseball Almanac",
+    "extra_es": "El Toro,Valenzuela || Fuente: MLB — Historia de las Grandes Ligas",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_017",
+    "en": "Which Austrian Symbolist painted the gold-leaf canvas 'The Kiss' (1907–1908)?",
+    "es": "¿Qué artista simbolista austriaco pintó la obra cubierta en hoja de oro 'El beso' (1907–1908)?",
+    "sub_en": "Gustav Klimt|Egon Schiele|Oskar Kokoschka|Alphonse Mucha",
+    "sub_es": "Gustav Klimt|Egon Schiele|Oskar Kokoschka|Alphonse Mucha",
+    "extra_en": "Klimt || Source: Belvedere Museum — Vienna",
+    "extra_es": "Klimt || Fuente: Museo Belvedere — Viena",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_018",
+    "en": "Which 1913 Igor Stravinsky ballet sparked a legendary uproar at its Paris premiere?",
+    "es": "¿Qué ballet de Ígor Stravinski provocó un célebre escándalo en su estreno en París en 1913?",
+    "sub_en": "The Rite of Spring|The Firebird|Petrushka|Pulcinella",
+    "sub_es": "La consagración de la primavera|El pájaro de fuego|Petrushka|Pulcinella",
+    "extra_en": "Le Sacre du printemps || Source: Britannica — The Rite of Spring",
+    "extra_es": "Consagración de la primavera || Fuente: Britannica — La consagración de la primavera",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_019",
+    "en": "Who famously scored 100 points in a single NBA game on March 2, 1962?",
+    "es": "¿Quién anotó la histórica cifra de 100 puntos en un solo juego de la NBA el 2 de marzo de 1962?",
+    "sub_en": "Wilt Chamberlain|Kareem Abdul-Jabbar|Bill Russell|Kobe Bryant",
+    "sub_es": "Wilt Chamberlain|Kareem Abdul-Jabbar|Bill Russell|Kobe Bryant",
+    "extra_en": "Chamberlain,Wilt || Source: NBA — Official History",
+    "extra_es": "Chamberlain,Wilt || Fuente: NBA — Historia Oficial",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_020",
+    "en": "Which 1872 Claude Monet painting inadvertently gave a revolutionary French art movement its name?",
+    "es": "¿Qué pintura de Claude Monet de 1872 dio nombre accidentalmente a un célebre movimiento artístico?",
+    "sub_en": "Impression, Sunrise|Water Lilies|Woman with a Parasol|Rouen Cathedral",
+    "sub_es": "Impresión, sol naciente|Nenúfares|Mujer con sombrilla|Catedral de Ruan",
+    "extra_en": "Impression soleil levant || Source: Musée Marmottan Monet — Paris",
+    "extra_es": "Sol naciente || Fuente: Museo Marmottan Monet — París",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_021",
+    "en": "From lowest pitch to highest, what are the standard open-string tunings of a violin?",
+    "es": "De la más grave a la más aguda, ¿cuál es la afinación estándar de las cuerdas de un violín?",
+    "sub_en": "G, D, A, E|E, A, D, G|C, G, D, A|D, G, B, E",
+    "sub_es": "Sol, re, la, mi|Mi, la, re, sol|Do, sol, re, la|Re, sol, si, mi",
+    "extra_en": "GDAE,G-D-A-E || Source: Britannica — Violin",
+    "extra_es": "Sol-Re-La-Mi || Fuente: Britannica — Violín",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_022",
+    "en": "Which heavyweight boxer defeated George Foreman in the 1974 'Rumble in the Jungle'?",
+    "es": "¿Qué boxeador derrotó a George Foreman en la pelea de 1974 'Rumble in the Jungle'?",
+    "sub_en": "Muhammad Ali|Joe Frazier|Ken Norton|Larry Holmes",
+    "sub_es": "Muhammad Ali|Joe Frazier|Ken Norton|Larry Holmes",
+    "extra_en": "Ali,Cassius Clay || Source: International Boxing Hall of Fame",
+    "extra_es": "Ali,Cassius Clay || Fuente: Salón Internacional de la Fama del Boxeo",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_023",
+    "en": "Which Dutch master painted the monumental militia portrait 'The Night Watch' in 1642?",
+    "es": "¿Qué maestro neerlandés pintó el retrato colectivo 'La ronda de noche' en 1642?",
+    "sub_en": "Rembrandt van Rijn|Peter Paul Rubens|Anthony van Dyck|Jacob van Ruisdael",
+    "sub_es": "Rembrandt van Rijn|Pedro Pablo Rubens|Anton van Dyck|Jacob van Ruisdael",
+    "extra_en": "Rembrandt || Source: Rijksmuseum — Amsterdam",
+    "extra_es": "Rembrandt || Fuente: Rijksmuseum — Ámsterdam",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_024",
+    "en": "Who directed and starred as Charles Foster Kane in the 1941 classic 'Citizen Kane'?",
+    "es": "¿Quién dirigió y protagonizó el clásico cinematográfico 'Ciudadano Kane' de 1941?",
+    "sub_en": "Orson Welles|Billy Wilder|John Ford|Frank Capra",
+    "sub_es": "Orson Welles|Billy Wilder|John Ford|Frank Capra",
+    "extra_en": "Welles || Source: American Film Institute",
+    "extra_es": "Welles || Fuente: Instituto Estadounidense del Cine",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_025",
+    "en": "Which American sprinter and jumper won four track-and-field gold medals at the 1936 Berlin Games?",
+    "es": "¿Qué atleta estadounidense ganó cuatro oros de pista y campo en los Juegos de Berlín 1936?",
+    "sub_en": "Jesse Owens|Carl Lewis|Paavo Nurmi|Jim Thorpe",
+    "sub_es": "Jesse Owens|Carl Lewis|Paavo Nurmi|Jim Thorpe",
+    "extra_en": "Owens,James Cleveland Owens || Source: IOC — Berlin 1936",
+    "extra_es": "Owens || Fuente: COI — Berlín 1936",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_026",
+    "en": "What Italian art term describes stark contrast between bright light and deep shadow, as in Caravaggio?",
+    "es": "¿Qué término artístico italiano describe el fuerte contraste entre luz y sombra, como en Caravaggio?",
+    "sub_en": "Chiaroscuro|Sfumato|Contrapposto|Trompe-l'œil",
+    "sub_es": "Claroscuro|Sfumato|Contrapposto|Trampantojo",
+    "extra_en": "Chiaroscuro shading || Source: National Gallery — London",
+    "extra_es": "Chiaroscuro || Fuente: Galería Nacional — Londres",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_027",
+    "en": "Which Italian composer wrote the haunting main theme for 'The Godfather' (1972)?",
+    "es": "¿Qué compositor italiano escribió el inolvidable tema principal de 'El padrino' (1972)?",
+    "sub_en": "Nino Rota|Ennio Morricone|Piero Piccioni|Nicola Piovani",
+    "sub_es": "Nino Rota|Ennio Morricone|Piero Piccioni|Nicola Piovani",
+    "extra_en": "Rota || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Rota || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_028",
+    "en": "Which Norwegian grandmaster held the Classical World Chess Championship from 2013 to 2023?",
+    "es": "¿Qué gran maestro noruego fue campeón mundial clásico de ajedrez de 2013 a 2023?",
+    "sub_en": "Magnus Carlsen|Viswanathan Anand|Vladimir Kramnik|Fabiano Caruana",
+    "sub_es": "Magnus Carlsen|Viswanathan Anand|Vladímir Krámnik|Fabiano Caruana",
+    "extra_en": "Carlsen || Source: FIDE — World Chess Championship",
+    "extra_es": "Carlsen || Fuente: FIDE — Campeonato Mundial de Ajedrez",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_029",
+    "en": "Which Mexican muralist painted 'The Man of Fire' inside the dome of Hospicio Cabañas in Guadalajara?",
+    "es": "¿Qué muralista mexicano pintó 'El hombre en llamas' en la cúpula del Hospicio Cabañas?",
+    "sub_en": "José Clemente Orozco|Diego Rivera|David Alfaro Siqueiros|Jorge González Camarena",
+    "sub_es": "José Clemente Orozco|Diego Rivera|David Alfaro Siqueiros|Jorge González Camarena",
+    "extra_en": "Orozco || Source: Museo Cabañas — INAH",
+    "extra_es": "Orozco || Fuente: Museo Cabañas — INAH",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_030",
+    "en": "Which composer created the screeching all-string score for Alfred Hitchcock's 'Psycho' (1960)?",
+    "es": "¿Qué compositor creó la tensa partitura de cuerdas para 'Psicosis' (1960) de Hitchcock?",
+    "sub_en": "Bernard Herrmann|Max Steiner|Miklós Rózsa|Franz Waxman",
+    "sub_es": "Bernard Herrmann|Max Steiner|Miklós Rózsa|Franz Waxman",
+    "extra_en": "Herrmann || Source: Library of Congress — National Film Registry",
+    "extra_es": "Herrmann || Fuente: Biblioteca del Congreso — Registro Nacional de Cine",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_031",
+    "en": "Which reigning world chess champion lost a landmark 1997 match to IBM's computer Deep Blue?",
+    "es": "¿Qué campeón mundial de ajedrez perdió en 1997 un histórico duelo ante Deep Blue de IBM?",
+    "sub_en": "Garry Kasparov|Anatoly Karpov|Bobby Fischer|Boris Spassky",
+    "sub_es": "Gari Kaspárov|Anatoli Kárpov|Bobby Fischer|Borís Spaski",
+    "extra_en": "Kasparov || Source: FIDE — Historical Archive",
+    "extra_es": "Kaspárov,Kasparov || Fuente: FIDE — Archivo Histórico",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_032",
+    "en": "Which Mexican writer authored the haunting 1955 novel 'Pedro Páramo', set in Comala?",
+    "es": "¿Qué escritor mexicano creó en 1955 la novela 'Pedro Páramo', ambientada en Comala?",
+    "sub_en": "Juan Rulfo|Carlos Fuentes|Elena Garro|Rosario Castellanos",
+    "sub_es": "Juan Rulfo|Carlos Fuentes|Elena Garro|Rosario Castellanos",
+    "extra_en": "Rulfo || Source: Fundación Juan Rulfo",
+    "extra_es": "Rulfo || Fuente: Fundación Juan Rulfo",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_033",
+    "en": "Which Japanese game designer created 'Donkey Kong', 'Super Mario', and 'The Legend of Zelda'?",
+    "es": "¿Qué diseñador japonés creó 'Donkey Kong', 'Super Mario' y 'The Legend of Zelda'?",
+    "sub_en": "Shigeru Miyamoto|Hideo Kojima|Satoshi Tajiri|Masahiro Sakurai",
+    "sub_es": "Shigeru Miyamoto|Hideo Kojima|Satoshi Tajiri|Masahiro Sakurai",
+    "extra_en": "Miyamoto || Source: World Video Game Hall of Fame",
+    "extra_es": "Miyamoto || Fuente: Salón Mundial de la Fama de los Videojuegos",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_034",
+    "en": "Which Brazilian Formula 1 legend won World Drivers' Championships in 1988, 1990, and 1991?",
+    "es": "¿Qué leyenda brasileña de la Fórmula 1 ganó los títulos mundiales de 1988, 1990 y 1991?",
+    "sub_en": "Ayrton Senna|Nelson Piquet|Emerson Fittipaldi|Rubens Barrichello",
+    "sub_es": "Ayrton Senna|Nelson Piquet|Emerson Fittipaldi|Rubens Barrichello",
+    "extra_en": "Senna || Source: FIA — Formula 1 Hall of Fame",
+    "extra_es": "Senna || Fuente: FIA — Salón de la Fama de la F1",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_035",
+    "en": "Which Mexican poet and essayist won the 1990 Nobel Prize in Literature?",
+    "es": "¿Qué poeta y ensayista mexicano ganó el Premio Nobel de Literatura en 1990?",
+    "sub_en": "Octavio Paz|Jaime Sabines|José Emilio Pacheco|Alfonso Reyes",
+    "sub_es": "Octavio Paz|Jaime Sabines|José Emilio Pacheco|Alfonso Reyes",
+    "extra_en": "Paz,Octavio Paz Lozano || Source: Nobel Prize in Literature (1990)",
+    "extra_es": "Paz,Octavio Paz Lozano || Fuente: Premio Nobel de Literatura (1990)",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_036",
+    "en": "Which Soviet software engineer originally created the puzzle game 'Tetris' in 1984?",
+    "es": "¿Qué ingeniero soviético creó originalmente el videojuego de rompecabezas 'Tetris' en 1984?",
+    "sub_en": "Alexey Pajitnov|Vadim Gerasimov|Dmitry Pavlovsky|Sergey Antonov",
+    "sub_es": "Alekséi Pázhitnov|Vadim Gerasimov|Dmitri Pavlovski|Serguéi Antónov",
+    "extra_en": "Pajitnov,Alexey || Source: Strong National Museum of Play",
+    "extra_es": "Pazhitnov,Alexey Pajitnov || Fuente: Museo Nacional del Juego The Strong",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_037",
+    "en": "Which Argentine driver won five Formula 1 World Drivers' Championships during the 1950s?",
+    "es": "¿Qué piloto argentino conquistó cinco campeonatos mundiales de Fórmula 1 en los años cincuenta?",
+    "sub_en": "Juan Manuel Fangio|Alberto Ascari|Stirling Moss|José Froilán González",
+    "sub_es": "Juan Manuel Fangio|Alberto Ascari|Stirling Moss|José Froilán González",
+    "extra_en": "Fangio,El Chueco || Source: FIA — Formula 1 Archive",
+    "extra_es": "Fangio,El Chueco || Fuente: FIA — Archivo de la Fórmula 1",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_038",
+    "en": "Which Argentine author wrote the labyrinthine short-story collections 'Ficciones' and 'El Aleph'?",
+    "es": "¿Qué escritor argentino publicó las colecciones de cuentos 'Ficciones' y 'El Aleph'?",
+    "sub_en": "Jorge Luis Borges|Julio Cortázar|Ernesto Sabato|Adolfo Bioy Casares",
+    "sub_es": "Jorge Luis Borges|Julio Cortázar|Ernesto Sabato|Adolfo Bioy Casares",
+    "extra_en": "Borges || Source: Fundación Internacional Jorge Luis Borges",
+    "extra_es": "Borges || Fuente: Fundación Internacional Jorge Luis Borges",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_039",
+    "en": "Which American composer wrote the music for the 1957 Broadway musical 'West Side Story'?",
+    "es": "¿Qué compositor estadounidense escribió la música de 'West Side Story' (1957)?",
+    "sub_en": "Leonard Bernstein|Stephen Sondheim|George Gershwin|Cole Porter",
+    "sub_es": "Leonard Bernstein|Stephen Sondheim|George Gershwin|Cole Porter",
+    "extra_en": "Bernstein || Source: Library of Congress — Leonard Bernstein Collection",
+    "extra_es": "Bernstein || Fuente: Biblioteca del Congreso — Colección Leonard Bernstein",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_040",
+    "en": "How many players per team are fielded at once in a standard international cricket match?",
+    "es": "¿Cuántos jugadores por equipo juegan a la vez en un partido estándar de críquet?",
+    "sub_en": "11|9|10|12",
+    "sub_es": "11|9|10|12",
+    "extra_en": "11 players,eleven || Source: MCC — Laws of Cricket",
+    "extra_es": "11 jugadores,once || Fuente: MCC — Leyes del Críquet",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_041",
+    "en": "Which Russian novelist wrote 'Crime and Punishment' (1866), starring Rodion Raskolnikov?",
+    "es": "¿Qué novelista ruso escribió 'Crimen y castigo' (1866), protagonizada por Raskólnikov?",
+    "sub_en": "Fyodor Dostoevsky|Ivan Turgenev|Nikolai Gogol|Anton Chekhov",
+    "sub_es": "Fiódor Dostoyevski|Iván Turguénev|Nikolái Gógol|Antón Chéjov",
+    "extra_en": "Dostoevsky,Dostoyevsky || Source: Britannica — Fyodor Dostoevsky",
+    "extra_es": "Dostoyevski,Dostoievski || Fuente: Britannica — Fiódor Dostoyevski",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_042",
+    "en": "Which bell-like keyboard instrument did Tchaikovsky feature in 'Dance of the Sugar Plum Fairy'?",
+    "es": "¿Qué instrumento de teclado con sonido de campanillas usó Chaikovski en la 'Danza del Hada de Azúcar'?",
+    "sub_en": "Celesta|Harpsichord|Clavichord|Glockenspiel",
+    "sub_es": "Celesta|Clavecín|Clavicordio|Lira tubular",
+    "extra_en": "Celeste || Source: Britannica — Celesta",
+    "extra_es": "Celeste || Fuente: Britannica — Celesta",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_043",
+    "en": "How many points is a 'try' worth in modern rugby union before the conversion kick?",
+    "es": "¿Cuántos puntos vale un ensayo ('try') en el rugby union moderno antes de la conversión?",
+    "sub_en": "5|4|6|3",
+    "sub_es": "5|4|6|3",
+    "extra_en": "5 points,five || Source: World Rugby — Laws of the Game",
+    "extra_es": "5 puntos,cinco || Fuente: World Rugby — Leyes del Juego",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_044",
+    "en": "Who authored the monumental Russian novels 'War and Peace' and 'Anna Karenina'?",
+    "es": "¿Quién escribió las monumentales novelas rusas 'Guerra y paz' y 'Ana Karénina'?",
+    "sub_en": "Leo Tolstoy|Fyodor Dostoevsky|Alexander Pushkin|Boris Pasternak",
+    "sub_es": "León Tolstói|Fiódor Dostoyevski|Aleksandr Pushkin|Borís Pasternak",
+    "extra_en": "Tolstoy,Lev Tolstoy || Source: Britannica — Leo Tolstoy",
+    "extra_es": "Tolstói,Tolstoi || Fuente: Britannica — León Tolstói",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_045",
+    "en": "Which French composer wrote the 1928 orchestral piece 'Boléro' on an insistent snare rhythm?",
+    "es": "¿Qué compositor francés escribió en 1928 'Bolero', basado en un ritmo constante de tambor?",
+    "sub_en": "Maurice Ravel|Claude Debussy|Erik Satie|Camille Saint-Saëns",
+    "sub_es": "Maurice Ravel|Claude Debussy|Erik Satie|Camille Saint-Saëns",
+    "extra_en": "Ravel || Source: Philharmonie de Paris",
+    "extra_es": "Ravel || Fuente: Filarmónica de París",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_046",
+    "en": "Under modern ITTF rules, how many points win a standard table tennis game (lead of 2 required)?",
+    "es": "Según reglas actuales de la ITTF, ¿cuántos puntos ganan un set de tenis de mesa (ventaja de 2)?",
+    "sub_en": "11|21|15|9",
+    "sub_es": "11|21|15|9",
+    "extra_en": "11 points,eleven || Source: ITTF — Statutes and Rules",
+    "extra_es": "11 puntos,once || Fuente: ITTF — Reglamento Oficial",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_047",
+    "en": "Which British author penned the dystopian classic 'Nineteen Eighty-Four' and 'Animal Farm'?",
+    "es": "¿Qué autor británico escribió las obras distópicas '1984' y 'Rebelión en la granja'?",
+    "sub_en": "George Orwell|Aldous Huxley|Ray Bradbury|H. G. Wells",
+    "sub_es": "George Orwell|Aldous Huxley|Ray Bradbury|H. G. Wells",
+    "extra_en": "Eric Arthur Blair,Orwell || Source: British Library — George Orwell",
+    "extra_es": "Eric Arthur Blair,Orwell || Fuente: Biblioteca Británica — George Orwell",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_048",
+    "en": "Which composer wrote 'Clair de lune', the third movement of 'Suite bergamasque'?",
+    "es": "¿Qué compositor escribió 'Claro de luna', tercer movimiento de la 'Suite bergamasque'?",
+    "sub_en": "Claude Debussy|Gabriel Fauré|Francis Poulenc|Maurice Ravel",
+    "sub_es": "Claude Debussy|Gabriel Fauré|Francis Poulenc|Maurice Ravel",
+    "extra_en": "Debussy || Source: Britannica — Claude Debussy",
+    "extra_es": "Debussy || Fuente: Britannica — Claude Debussy",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_049",
+    "en": "In tennis scoring, what term is used when both players reach 40–40 in the same game?",
+    "es": "En la puntuación de tenis, ¿qué término se usa cuando ambos jugadores igualan 40–40?",
+    "sub_en": "Deuce|Let|Break|Bagel",
+    "sub_es": "Iguales (deuce)|Let|Quiebre|Rosca",
+    "extra_en": "40-all,iguales || Source: ITF — Rules of Tennis",
+    "extra_es": "Deuce,40 iguales || Fuente: ITF — Reglas del Tenis",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_050",
+    "en": "Who wrote the 1932 dystopian novel 'Brave New World'?",
+    "es": "¿Quién escribió la novela distópica 'Un mundo feliz' (1932)?",
+    "sub_en": "Aldous Huxley|George Orwell|Anthony Burgess|Yevgeny Zamyatin",
+    "sub_es": "Aldous Huxley|George Orwell|Anthony Burgess|Yevgueni Zamiatin",
+    "extra_en": "Huxley || Source: Britannica — Brave New World",
+    "extra_es": "Huxley || Fuente: Britannica — Un mundo feliz",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_051",
+    "en": "Which jazz saxophonist recorded the four-part spiritual suite 'A Love Supreme' in 1965?",
+    "es": "¿Qué saxofonista de jazz grabó la suite espiritual de cuatro partes 'A Love Supreme' en 1965?",
+    "sub_en": "John Coltrane|Sonny Rollins|Ornette Coleman|Wayne Shorter",
+    "sub_es": "John Coltrane|Sonny Rollins|Ornette Coleman|Wayne Shorter",
+    "extra_en": "Coltrane,Trane || Source: Library of Congress — National Recording Registry",
+    "extra_es": "Coltrane,Trane || Fuente: Biblioteca del Congreso — Registro Nacional de Grabaciones",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_052",
+    "en": "How many minutes does each standard round last in men's professional boxing?",
+    "es": "¿Cuántos minutos dura cada asalto estándar en el boxeo profesional masculino?",
+    "sub_en": "3 minutes|2 minutes|4 minutes|5 minutes",
+    "sub_es": "3 minutos|2 minutos|4 minutos|5 minutos",
+    "extra_en": "3 min,three minutes || Source: Association of Boxing Commissions",
+    "extra_es": "3 min,tres minutos || Fuente: Asociación de Comisiones de Boxeo",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_053",
+    "en": "Who wrote the 1915 novella 'The Metamorphosis', in which Gregor Samsa wakes up as a giant insect?",
+    "es": "¿Quién escribió 'La metamorfosis' (1915), donde Gregorio Samsa amanece convertido en insecto?",
+    "sub_en": "Franz Kafka|Thomas Mann|Rainer Maria Rilke|Hermann Hesse",
+    "sub_es": "Franz Kafka|Thomas Mann|Rainer Maria Rilke|Hermann Hesse",
+    "extra_en": "Kafka || Source: Britannica — Franz Kafka",
+    "extra_es": "Kafka || Fuente: Britannica — Franz Kafka",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_054",
+    "en": "Which Peruvian composer wrote the 1913 zarzuela melody 'El Cóndor Pasa'?",
+    "es": "¿Qué compositor peruano creó la célebre melodía 'El cóndor pasa' en 1913?",
+    "sub_en": "Daniel Alomía Robles|Chabuca Granda|Julio Jaramillo|Astor Piazzolla",
+    "sub_es": "Daniel Alomía Robles|Chabuca Granda|Julio Jaramillo|Ástor Piazzolla",
+    "extra_en": "Alomía Robles || Source: Ministerio de Cultura del Perú",
+    "extra_es": "Alomía Robles || Fuente: Ministerio de Cultura del Perú",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_055",
+    "en": "Which three weapons are contested in modern Olympic fencing?",
+    "es": "¿Cuáles son las tres armas que se disputan en la esgrima olímpica moderna?",
+    "sub_en": "Foil, épée, and sabre|Foil, rapier, and dagger|Épée, katanas, and sabre|Foil, lance, and épée",
+    "sub_es": "Florete, espada y sable|Florete, estoque y daga|Espada, katana y sable|Florete, lanza y espada",
+    "extra_en": "Foil epee sabre || Source: FIE — International Fencing Federation",
+    "extra_es": "Florete espada sable || Fuente: FIE — Federación Internacional de Esgrima",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_056",
+    "en": "Which medieval Italian poet composed 'The Divine Comedy', guided through Hell by Virgil?",
+    "es": "¿Qué poeta italiano medieval compuso 'La divina comedia', guiado por Virgilio?",
+    "sub_en": "Dante Alighieri|Petrarch|Giovanni Boccaccio|Ludovico Ariosto",
+    "sub_es": "Dante Alighieri|Petrarca|Giovanni Boccaccio|Ludovico Ariosto",
+    "extra_en": "Dante || Source: Britannica — Dante",
+    "extra_es": "Dante || Fuente: Britannica — Dante",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_057",
+    "en": "Which Mexican pianist and songwriter composed the global bolero standard 'Bésame mucho' in 1940?",
+    "es": "¿Qué pianista y compositora mexicana escribió el bolero universal 'Bésame mucho' en 1940?",
+    "sub_en": "Consuelo Velázquez|María Grever|Agustín Lara|Chavela Vargas",
+    "sub_es": "Consuelo Velázquez|María Grever|Agustín Lara|Chavela Vargas",
+    "extra_en": "Chelito Velázquez || Source: SACM — Sociedad de Autores y Compositores de México",
+    "extra_es": "Consuelo Velázquez Torres || Fuente: SACM — Sociedad de Autores y Compositores de México",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_058",
+    "en": "In the Tour de France, what jersey pattern honors the race's best climber?",
+    "es": "En el Tour de Francia, ¿qué diseño de maillot distingue al mejor escalador?",
+    "sub_en": "White with red polka dots|Solid green|Solid yellow|Solid white",
+    "sub_es": "Blanco con puntos rojos|Verde sólido|Amarillo sólido|Blanco sólido",
+    "extra_en": "Polka dot jersey || Source: Amaury Sport Organisation — Tour de France",
+    "extra_es": "Maillot de lunares rojos || Fuente: Amaury Sport Organisation — Tour de Francia",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_059",
+    "en": "Which French Romantic writer authored both 'Les Misérables' and 'The Hunchback of Notre-Dame'?",
+    "es": "¿Qué escritor romántico francés creó 'Los miserables' y 'Nuestra Señora de París'?",
+    "sub_en": "Victor Hugo|Émile Zola|Gustave Flaubert|Honoré de Balzac",
+    "sub_es": "Victor Hugo|Émile Zola|Gustave Flaubert|Honoré de Balzac",
+    "extra_en": "Hugo || Source: Maison de Victor Hugo — Paris",
+    "extra_es": "Hugo || Fuente: Casa de Victor Hugo — París",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_060",
+    "en": "Which 1973 Pink Floyd album features an iconic prism dispersing white light into a rainbow?",
+    "es": "¿Qué álbum de Pink Floyd de 1973 lleva en portada un prisma que divide la luz en un arcoíris?",
+    "sub_en": "The Dark Side of the Moon|Wish You Were Here|Animals|The Wall",
+    "sub_es": "The Dark Side of the Moon|Wish You Were Here|Animals|The Wall",
+    "extra_en": "Dark Side of the Moon || Source: Rock & Roll Hall of Fame",
+    "extra_es": "El lado oscuro de la luna || Fuente: Salón de la Fama del Rock and Roll",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_061",
+    "en": "Which Brazilian forward remains the only footballer to win three men's World Cups (1958, 1962, 1970)?",
+    "es": "¿Qué delantero brasileño es el único futbolista en ganar tres Mundiales (1958, 1962, 1970)?",
+    "sub_en": "Pelé|Garrincha|Didi|Zagallo",
+    "sub_es": "Pelé|Garrincha|Didi|Zagallo",
+    "extra_en": "Edson Arantes do Nascimento || Source: FIFA — World Cup Legends",
+    "extra_es": "Edson Arantes do Nascimento || Fuente: FIFA — Leyendas de la Copa Mundial",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_062",
+    "en": "Who wrote the 1925 Jazz Age novel 'The Great Gatsby'?",
+    "es": "¿Quién escribió en 1925 la novela de la era del jazz 'El gran Gatsby'?",
+    "sub_en": "F. Scott Fitzgerald|Ernest Hemingway|John Steinbeck|William Faulkner",
+    "sub_es": "F. Scott Fitzgerald|Ernest Hemingway|John Steinbeck|William Faulkner",
+    "extra_en": "Scott Fitzgerald,Fitzgerald || Source: Britannica — F. Scott Fitzgerald",
+    "extra_es": "Scott Fitzgerald,Fitzgerald || Fuente: Britannica — F. Scott Fitzgerald",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_063",
+    "en": "Which Polish Romantic composer wrote almost exclusively for solo piano, including Nocturnes?",
+    "es": "¿Qué compositor romántico polaco escribió casi solo para piano, incluidos sus Nocturnos?",
+    "sub_en": "Frédéric Chopin|Franz Liszt|Robert Schumann|Edvard Grieg",
+    "sub_es": "Frédéric Chopin|Franz Liszt|Robert Schumann|Edvard Grieg",
+    "extra_en": "Chopin || Source: Fryderyk Chopin Institute — Warsaw",
+    "extra_es": "Chopin || Fuente: Instituto Fryderyk Chopin — Varsovia",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_064",
+    "en": "Who shattered the men's long jump world record at the 1968 Mexico City Olympics with 8.90 m?",
+    "es": "¿Quién rompió el récord mundial de salto de longitud en México 1968 con una marca de 8.90 m?",
+    "sub_en": "Bob Beamon|Mike Powell|Carl Lewis|Ralph Boston",
+    "sub_es": "Bob Beamon|Mike Powell|Carl Lewis|Ralph Boston",
+    "extra_en": "Beamon || Source: IOC — Mexico City 1968",
+    "extra_es": "Beamon || Fuente: COI — México 1968",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_065",
+    "en": "Which American novelist wrote 'To Kill a Mockingbird' (1960), featuring Atticus Finch?",
+    "es": "¿Qué novelista estadounidense escribió 'Matar a un ruiseñor' (1960) con Atticus Finch?",
+    "sub_en": "Harper Lee|Truman Capote|Flannery O'Connor|Carson McCullers",
+    "sub_es": "Harper Lee|Truman Capote|Flannery O'Connor|Carson McCullers",
+    "extra_en": "Nelle Harper Lee || Source: Pulitzer Prize Archive (1961)",
+    "extra_es": "Nelle Harper Lee || Fuente: Archivo del Premio Pulitzer (1961)",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_066",
+    "en": "In musical notation, what Italian term instructs performers to grow gradually louder?",
+    "es": "En notación musical, ¿qué término italiano indica aumentar gradualmente el volumen?",
+    "sub_en": "Crescendo|Diminuendo|Staccato|Legato",
+    "sub_es": "Crescendo|Diminuendo|Staccato|Legato",
+    "extra_en": "Cresc.,getting louder || Source: Britannica — Musical Dynamics",
+    "extra_es": "Cresc.,creciendo || Fuente: Britannica — Dinámica musical",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_067",
+    "en": "Which American high jumper revolutionized the event by clearing the bar backwards in 1968?",
+    "es": "¿Qué saltador de altura revolucionó la prueba cruzando la varilla de espaldas en 1968?",
+    "sub_en": "Dick Fosbury|Valeriy Brumel|Javier Sotomayor|Dwight Stones",
+    "sub_es": "Dick Fosbury|Valeri Brúmel|Javier Sotomayor|Dwight Stones",
+    "extra_en": "Fosbury,Fosbury Flop || Source: IOC — Mexico City 1968",
+    "extra_es": "Fosbury || Fuente: COI — México 1968",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_068",
+    "en": "Which American author of 'Beloved' won the 1993 Nobel Prize in Literature?",
+    "es": "¿Qué autora estadounidense de 'Beloved' ganó el Premio Nobel de Literatura en 1993?",
+    "sub_en": "Toni Morrison|Alice Walker|Maya Angelou|Zora Neale Hurston",
+    "sub_es": "Toni Morrison|Alice Walker|Maya Angelou|Zora Neale Hurston",
+    "extra_en": "Chloe Anthony Wofford || Source: Nobel Prize in Literature (1993)",
+    "extra_es": "Morrison || Fuente: Premio Nobel de Literatura (1993)",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_069",
+    "en": "What is the highest standard vocal range classification among adult female singers?",
+    "es": "¿Cuál es la clasificación más aguda entre las voces femeninas estándar?",
+    "sub_en": "Soprano|Mezzo-soprano|Contralto|Tenor",
+    "sub_es": "Soprano|Mezzosoprano|Contralto|Tenor",
+    "extra_en": "High treble voice || Source: Metropolitan Opera — Glossary",
+    "extra_es": "Voz soprano || Fuente: Metropolitan Opera — Glosario",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_070",
+    "en": "Through 2026, who holds the Open Era singles record of 23 Grand Slam tennis titles?",
+    "es": "Hasta 2026, ¿quién ostenta el récord femenino de la Era Abierta con 23 títulos de Grand Slam?",
+    "sub_en": "Serena Williams|Steffi Graf|Martina Navratilova|Chris Evert",
+    "sub_es": "Serena Williams|Steffi Graf|Martina Navrátilová|Chris Evert",
+    "extra_en": "Serena || Source: WTA — Official Records",
+    "extra_es": "Serena || Fuente: WTA — Récords Oficiales",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_071",
+    "en": "Which Japanese novelist wrote 'Norwegian Wood' and 'Kafka on the Shore'?",
+    "es": "¿Qué novelista japonés escribió 'Tokio blues (Norwegian Wood)' y 'Kafka en la orilla'?",
+    "sub_en": "Haruki Murakami|Kenzaburō Ōe|Yukio Mishima|Banana Yoshimoto",
+    "sub_es": "Haruki Murakami|Kenzaburō Ōe|Yukio Mishima|Banana Yoshimoto",
+    "extra_en": "Murakami || Source: Britannica — Haruki Murakami",
+    "extra_es": "Murakami || Fuente: Britannica — Haruki Murakami",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_072",
+    "en": "Which 1959 Dave Brubeck Quartet album introduced the 5/4 jazz hit 'Take Five'?",
+    "es": "¿Qué álbum de 1959 del Dave Brubeck Quartet incluyó el tema 'Take Five' en compás de 5/4?",
+    "sub_en": "Time Out|Head Hunters|Mingus Ah Um|Somethin' Else",
+    "sub_es": "Time Out|Head Hunters|Mingus Ah Um|Somethin' Else",
+    "extra_en": "Time Out 1959 || Source: Library of Congress — National Recording Registry",
+    "extra_es": "Time Out 1959 || Fuente: Biblioteca del Congreso — Registro Nacional de Grabaciones",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_073",
+    "en": "Which Serbian player reached a record 24 men's Grand Slam singles titles through 2026?",
+    "es": "¿Qué tenista serbio alcanzó el récord masculino de 24 títulos de Grand Slam hasta 2026?",
+    "sub_en": "Novak Djokovic|Roger Federer|Rafael Nadal|Pete Sampras",
+    "sub_es": "Novak Djokovic|Roger Federer|Rafael Nadal|Pete Sampras",
+    "extra_en": "Djokovic,Nole || Source: ATP Tour — Official Records",
+    "extra_es": "Djokovic,Nole || Fuente: ATP Tour — Récords Oficiales",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_074",
+    "en": "Which Nigerian writer authored the acclaimed 1958 novel 'Things Fall Apart'?",
+    "es": "¿Qué escritor nigeriano publicó la célebre novela 'Todo se desmorona' en 1958?",
+    "sub_en": "Chinua Achebe|Wole Soyinka|Ngũgĩ wa Thiong'o|Ben Okri",
+    "sub_es": "Chinua Achebe|Wole Soyinka|Ngũgĩ wa Thiong'o|Ben Okri",
+    "extra_en": "Achebe || Source: Britannica — Chinua Achebe",
+    "extra_es": "Achebe || Fuente: Britannica — Chinua Achebe",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_075",
+    "en": "Which 1966 Beach Boys album spearheaded by Brian Wilson revolutionized pop studio production?",
+    "es": "¿Qué álbum de los Beach Boys de 1966 revolucionó la producción pop en estudio?",
+    "sub_en": "Pet Sounds|Abbey Road|Revolver|Blonde on Blonde",
+    "sub_es": "Pet Sounds|Abbey Road|Revolver|Blonde on Blonde",
+    "extra_en": "Pet Sounds 1966 || Source: Library of Congress — National Recording Registry",
+    "extra_es": "Pet Sounds 1966 || Fuente: Biblioteca del Congreso — Registro Nacional de Grabaciones",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_076",
+    "en": "What is the French name for the special pawn capture immediately after an opponent's two-square advance?",
+    "es": "¿Cuál es el término francés para la captura especial al paso de un peón en ajedrez?",
+    "sub_en": "En passant|Zugzwang|Fianchetto|Gambit",
+    "sub_es": "Al paso (en passant)|Zugzwang|Fianchetto|Gambito",
+    "extra_en": "Capture in passing || Source: FIDE — Laws of Chess",
+    "extra_es": "En passant || Fuente: FIDE — Leyes del Ajedrez",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_077",
+    "en": "Which Catalan modernist architect designed Barcelona's Sagrada Família basilica?",
+    "es": "¿Qué arquitecto modernista catalán diseñó la basílica de la Sagrada Familia en Barcelona?",
+    "sub_en": "Antoni Gaudí|Lluís Domènech|Santiago Calatrava|Josep Puig",
+    "sub_es": "Antoni Gaudí|Lluís Domènech|Santiago Calatrava|Josep Puig",
+    "extra_en": "Gaudí,Gaudi || Source: Basílica de la Sagrada Família",
+    "extra_es": "Gaudí,Gaudi || Fuente: Basílica de la Sagrada Familia",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_078",
+    "en": "Which Argentine bandoneon virtuoso revolutionized tango by creating 'nuevo tango'?",
+    "es": "¿Qué virtuoso argentino del bandoneón revolucionó el tango al crear el 'nuevo tango'?",
+    "sub_en": "Ástor Piazzolla|Carlos Gardel|Aníbal Troilo|Osvaldo Pugliese",
+    "sub_es": "Ástor Piazzolla|Carlos Gardel|Aníbal Troilo|Osvaldo Pugliese",
+    "extra_en": "Piazzolla,Astor Piazzolla || Source: Fundación Ástor Piazzolla",
+    "extra_es": "Piazzolla || Fuente: Fundación Ástor Piazzolla",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_079",
+    "en": "What is the regulation height of a basketball rim above the playing floor?",
+    "es": "¿A qué altura reglamentaria se encuentra el aro de basquetbol respecto a la duela?",
+    "sub_en": "3.05 m (10 ft)|2.85 m (9 ft 4 in)|3.25 m (10 ft 8 in)|2.95 m (9 ft 8 in)",
+    "sub_es": "3.05 m (10 pies)|2.85 m|3.25 m|2.95 m",
+    "extra_en": "10 feet,3.05 meters || Source: FIBA — Official Basketball Equipment",
+    "extra_es": "3.05 metros,10 pies || Fuente: FIBA — Equipamiento Oficial",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_080",
+    "en": "Which architect designed the glass-and-metal Louvre Pyramid opened in Paris in 1989?",
+    "es": "¿Qué arquitecto diseñó la pirámide de cristal y metal del Louvre inaugurada en 1989?",
+    "sub_en": "I. M. Pei|Renzo Piano|Norman Foster|Frank Gehry",
+    "sub_es": "I. M. Pei|Renzo Piano|Norman Foster|Frank Gehry",
+    "extra_en": "Ieoh Ming Pei || Source: Musée du Louvre",
+    "extra_es": "Ieoh Ming Pei || Fuente: Museo del Louvre",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_081",
+    "en": "Which Swedish pop quartet won the 1974 Eurovision Song Contest performing 'Waterloo'?",
+    "es": "¿Qué cuarteto sueco de pop ganó Eurovisión en 1974 con la canción 'Waterloo'?",
+    "sub_en": "ABBA|Roxette|Ace of Base|Europe",
+    "sub_es": "ABBA|Roxette|Ace of Base|Europe",
+    "extra_en": "Abba || Source: Eurovision Song Contest — Official Archive",
+    "extra_es": "Abba || Fuente: Eurovisión — Archivo Oficial",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_082",
+    "en": "In baseball, what feat means hitting a single, double, triple, and home run in one game?",
+    "es": "En beisbol, ¿cómo se llama conectar sencillo, doble, triple y cuadrangular en un solo juego?",
+    "sub_en": "Hitting for the cycle|Grand slam|Triple Crown|Inside-the-park slam",
+    "sub_es": "Batear el ciclo|Grand slam|Triple corona|Juego perfecto",
+    "extra_en": "The cycle || Source: MLB — Glossary",
+    "extra_es": "El ciclo,escalera || Fuente: MLB — Glosario",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_083",
+    "en": "Which American architect designed the famous cantilevered house 'Fallingwater' in Pennsylvania?",
+    "es": "¿Qué arquitecto estadounidense diseñó la célebre casa sobre una cascada 'Fallingwater'?",
+    "sub_en": "Frank Lloyd Wright|Louis Sullivan|Mies van der Rohe|Philip Johnson",
+    "sub_es": "Frank Lloyd Wright|Louis Sullivan|Mies van der Rohe|Philip Johnson",
+    "extra_en": "Wright || Source: UNESCO World Heritage Centre",
+    "extra_es": "Wright || Fuente: Centro del Patrimonio Mundial de la UNESCO",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_084",
+    "en": "Which American-born director made '2001: A Space Odyssey', 'A Clockwork Orange', and 'The Shining'?",
+    "es": "¿Qué director nacido en EE. UU. filmó '2001: Odisea del espacio' y 'El resplandor'?",
+    "sub_en": "Stanley Kubrick|Martin Scorsese|Francis Ford Coppola|Brian De Palma",
+    "sub_es": "Stanley Kubrick|Martin Scorsese|Francis Ford Coppola|Brian De Palma",
+    "extra_en": "Kubrick || Source: British Film Institute",
+    "extra_es": "Kubrick || Fuente: Instituto Británico de Cine",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_085",
+    "en": "What type of igneous rock are Olympic curling stones traditionally crafted from?",
+    "es": "¿De qué tipo de roca ígnea se fabrican tradicionalmente las piedras olímpicas de curling?",
+    "sub_en": "Granite|Basalt|Marble|Obsidian",
+    "sub_es": "Granito|Basalto|Mármol|Obsidiana",
+    "extra_en": "Ailsa Craig granite || Source: World Curling Federation",
+    "extra_es": "Granito de Ailsa Craig || Fuente: Federación Mundial de Curling",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_086",
+    "en": "Which Mexican architect won the 1980 Pritzker Prize for bold, colorful minimalist spaces?",
+    "es": "¿Qué arquitecto mexicano ganó el Premio Pritzker 1980 por sus espacios minimalistas de color?",
+    "sub_en": "Luis Barragán|Pedro Ramírez Vázquez|Teodoro González de León|Ricardo Legorreta",
+    "sub_es": "Luis Barragán|Pedro Ramírez Vázquez|Teodoro González de León|Ricardo Legorreta",
+    "extra_en": "Barragán || Source: The Pritzker Architecture Prize (1980)",
+    "extra_es": "Barragán || Fuente: Premio Pritzker de Arquitectura (1980)",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_087",
+    "en": "Which British animation studio created the clay-motion duo Wallace and Gromit?",
+    "es": "¿Qué estudio británico de animación stop-motion creó a Wallace y Gromit?",
+    "sub_en": "Aardman Animations|Laika|Cartoon Saloon|Stop Motion Works",
+    "sub_es": "Aardman Animations|Laika|Cartoon Saloon|Stop Motion Works",
+    "extra_en": "Aardman || Source: BFI — British Film Institute",
+    "extra_es": "Aardman || Fuente: Instituto Británico de Cine",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_088",
+    "en": "Which Summer Olympics debuted the U.S. men's basketball 'Dream Team' featuring Jordan, Magic, and Bird?",
+    "es": "¿En qué Juegos Olímpicos debutó el 'Dream Team' de basquetbol de EE. UU. con Jordan y Magic?",
+    "sub_en": "Barcelona 1992|Seoul 1988|Atlanta 1996|Los Angeles 1984",
+    "sub_es": "Barcelona 1992|Seúl 1988|Atlanta 1996|Los Ángeles 1984",
+    "extra_en": "1992 Olympics || Source: IOC — Barcelona 1992",
+    "extra_es": "Olimpiadas 1992 || Fuente: COI — Barcelona 1992",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_089",
+    "en": "Which Italian composer created the beloved operas 'La bohème', 'Tosca', and 'Madama Butterfly'?",
+    "es": "¿Qué compositor italiano creó las óperas 'La bohème', 'Tosca' y 'Madama Butterfly'?",
+    "sub_en": "Giacomo Puccini|Giuseppe Verdi|Gioachino Rossini|Gaetano Donizetti",
+    "sub_es": "Giacomo Puccini|Giuseppe Verdi|Gioachino Rossini|Gaetano Donizetti",
+    "extra_en": "Puccini || Source: Metropolitan Opera — Archives",
+    "extra_es": "Puccini || Fuente: Metropolitan Opera — Archivos",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_090",
+    "en": "Which Nintendo composer wrote the iconic themes for 'Super Mario Bros.' and 'The Legend of Zelda'?",
+    "es": "¿Qué compositor de Nintendo creó los temas de 'Super Mario Bros.' y 'The Legend of Zelda'?",
+    "sub_en": "Koji Kondo|Nobuo Uematsu|Yoko Shimomura|Junichi Masuda",
+    "sub_es": "Koji Kondo|Nobuo Uematsu|Yoko Shimomura|Junichi Masuda",
+    "extra_en": "Kondo || Source: Nintendo — Official Developer Credits",
+    "extra_es": "Kondo || Fuente: Nintendo — Créditos oficiales",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_091",
+    "en": "Which Mexican striker won five La Liga Pichichi top-scorer trophies in the 1980s?",
+    "es": "¿Qué delantero mexicano ganó cinco trofeos Pichichi como goleador de La Liga en los ochenta?",
+    "sub_en": "Hugo Sánchez|Cuauhtémoc Blanco|Rafael Márquez|Luis Hernández",
+    "sub_es": "Hugo Sánchez|Cuauhtémoc Blanco|Rafael Márquez|Luis Hernández",
+    "extra_en": "Hugol,Pentapichichi || Source: Real Madrid / LaLiga Official Archive",
+    "extra_es": "Hugol,Pentapichichi || Fuente: Archivo Oficial de LaLiga",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_092",
+    "en": "Which French composer wrote the 1875 opera 'Carmen', featuring the famous 'Habanera'?",
+    "es": "¿Qué compositor francés escribió la ópera 'Carmen' (1875), célebre por su 'Habanera'?",
+    "sub_en": "Georges Bizet|Charles Gounod|Jules Massenet|Jacques Offenbach",
+    "sub_es": "Georges Bizet|Charles Gounod|Jules Massenet|Jacques Offenbach",
+    "extra_en": "Bizet || Source: Opéra-Comique — Paris",
+    "extra_es": "Bizet || Fuente: Opéra-Comique — París",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_093",
+    "en": "Which 1950 Akira Kurosawa film recounts a single crime through four contradictory testimonies?",
+    "es": "¿Qué filme de Akira Kurosawa de 1950 relata un crimen desde cuatro testimonios opuestos?",
+    "sub_en": "Rashomon|Seven Samurai|Ikiru|Ran",
+    "sub_es": "Rashomon|Los siete samuráis|Vivir|Ran",
+    "extra_en": "Rashomon 1950 || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Rashomon 1950 || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_094",
+    "en": "Which Soviet gymnast won 18 Olympic medals (1956–1964), a record that stood for 48 years?",
+    "es": "¿Qué gimnasta soviética ganó 18 medallas olímpicas (1956–1964), récord vigente por 48 años?",
+    "sub_en": "Larisa Latynina|Vera Caslavska|Ludmilla Tourischeva|Svetlana Khorkina",
+    "sub_es": "Larisa Latýnina|Věra Čáslavská|Liudmila Turíshcheva|Svetlana Jórkina",
+    "extra_en": "Latynina || Source: IOC — Olympics.com",
+    "extra_es": "Latynina || Fuente: COI — Olympics.com",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_095",
+    "en": "Which American photographer is famed for crisp black-and-white images of Yosemite Valley?",
+    "es": "¿Qué fotógrafo estadounidense es célebre por sus paisajes en blanco y negro de Yosemite?",
+    "sub_en": "Ansel Adams|Edward Weston|Walker Evans|Alfred Stieglitz",
+    "sub_es": "Ansel Adams|Edward Weston|Walker Evans|Alfred Stieglitz",
+    "extra_en": "Adams || Source: Ansel Adams Gallery / Library of Congress",
+    "extra_es": "Adams || Fuente: Biblioteca del Congreso — Colección Ansel Adams",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_096",
+    "en": "Which American jazz vocalist known as the 'First Lady of Song' mastered scat singing?",
+    "es": "¿Qué cantante de jazz llamada la 'Primera Dama de la Canción' dominó el estilo scat?",
+    "sub_en": "Ella Fitzgerald|Billie Holiday|Sarah Vaughan|Nina Simone",
+    "sub_es": "Ella Fitzgerald|Billie Holiday|Sarah Vaughan|Nina Simone",
+    "extra_en": "Fitzgerald || Source: Recording Academy — Grammy Lifetime Achievement",
+    "extra_es": "Fitzgerald || Fuente: Academia de la Grabación — Premios Grammy",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_097",
+    "en": "Which Belgian cycling legend nicknamed 'The Cannibal' won the Tour de France five times?",
+    "es": "¿Qué leyenda belga del ciclismo apodada 'El Caníbal' ganó cinco veces el Tour de Francia?",
+    "sub_en": "Eddy Merckx|Bernard Hinault|Jacques Anquetil|Miguel Indurain",
+    "sub_es": "Eddy Merckx|Bernard Hinault|Jacques Anquetil|Miguel Induráin",
+    "extra_en": "Merckx || Source: Union Cycliste Internationale (UCI)",
+    "extra_es": "Merckx || Fuente: Unión Ciclista Internacional (UCI)",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_2_098",
+    "en": "Which photographer captured the iconic 1936 Great Depression portrait 'Migrant Mother'?",
+    "es": "¿Qué fotógrafa capturó el icónico retrato 'Madre migrante' durante la Gran Depresión en 1936?",
+    "sub_en": "Dorothea Lange|Margaret Bourke-White|Imogen Cunningham|Berenice Abbott",
+    "sub_es": "Dorothea Lange|Margaret Bourke-White|Imogen Cunningham|Berenice Abbott",
+    "extra_en": "Lange || Source: Library of Congress — FSA Collection",
+    "extra_es": "Lange || Fuente: Biblioteca del Congreso — Colección FSA",
+    "tag": "l2:art_painting_lit"
+  },
+  {
+    "id": "m_arts_2_099",
+    "en": "Which French pioneer directed the 1902 silent sci-fi landmark 'A Trip to the Moon'?",
+    "es": "¿Qué pionero francés dirigió en 1902 el hito mudo de ciencia ficción 'Viaje a la Luna'?",
+    "sub_en": "Georges Méliès|Louis Lumière|Alice Guy-Blaché|Jean Renoir",
+    "sub_es": "Georges Méliès|Louis Lumière|Alice Guy-Blaché|Jean Renoir",
+    "extra_en": "Méliès,Melies || Source: Cinémathèque Française",
+    "extra_es": "Méliès,Melies || Fuente: Cinemateca Francesa",
+    "tag": "l2:art_cinema_music"
+  },
+  {
+    "id": "m_arts_2_100",
+    "en": "Which French striker set the single-tournament World Cup record of 13 goals in Sweden 1958?",
+    "es": "¿Qué delantero francés fijó el récord de 13 goles en una sola Copa Mundial en Suecia 1958?",
+    "sub_en": "Just Fontaine|Gerd Müller|Sándor Kocsis|Eusébio",
+    "sub_es": "Just Fontaine|Gerd Müller|Sándor Kocsis|Eusébio",
+    "extra_en": "Fontaine || Source: FIFA — World Cup 1958",
+    "extra_es": "Fontaine || Fuente: FIFA — Copa Mundial 1958",
+    "tag": "l2:art_sports"
+  },
+  {
+    "id": "m_arts_3_001",
+    "en": "Which Chilean poet became the first Latin American to win the Nobel Prize in Literature, in 1945?",
+    "es": "¿Qué poeta chilena fue la primera persona latinoamericana en ganar el Nobel de Literatura, en 1945?",
+    "sub_en": "Gabriela Mistral|Alfonsina Storni|Juana de Ibarbourou|Delmira Agustini",
+    "sub_es": "Gabriela Mistral|Alfonsina Storni|Juana de Ibarbourou|Delmira Agustini",
+    "extra_en": "Lucila Godoy Alcayaga || Source: Nobel Prize in Literature (1945)",
+    "extra_es": "Lucila Godoy Alcayaga || Fuente: Premio Nobel de Literatura (1945)",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_002",
+    "en": "Who became the first woman to win the Academy Award for Best Director, for 'The Hurt Locker' in 2010?",
+    "es": "¿Quién fue la primera mujer en ganar el Óscar a Mejor Dirección, por 'Zona de miedo' en 2010?",
+    "sub_en": "Kathryn Bigelow|Jane Campion|Sofia Coppola|Chloé Zhao",
+    "sub_es": "Kathryn Bigelow|Jane Campion|Sofia Coppola|Chloé Zhao",
+    "extra_en": "Bigelow || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Bigelow || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_003",
+    "en": "Which Mexican diver holds the nation's record for most Olympic medals, with four (1948–1956)?",
+    "es": "¿Qué clavadista mexicano posee el récord nacional de más medallas olímpicas, con cuatro?",
+    "sub_en": "Joaquín Capilla|Fernando Platas|Carlos Girón|Jesús Mena",
+    "sub_es": "Joaquín Capilla|Fernando Platas|Carlos Girón|Jesús Mena",
+    "extra_en": "Capilla || Source: IOC — Olympedia",
+    "extra_es": "Capilla || Fuente: COI — Olympedia",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_004",
+    "en": "Which 11th-century Japanese court writer authored 'The Tale of Genji'?",
+    "es": "¿Qué escritora japonesa de la corte del siglo XI escribió 'La novela de Genji'?",
+    "sub_en": "Murasaki Shikibu|Sei Shōnagon|Izumi Shikibu|Akazome Emon",
+    "sub_es": "Murasaki Shikibu|Sei Shōnagon|Izumi Shikibu|Akazome Emon",
+    "extra_en": "Lady Murasaki || Source: Britannica — The Tale of Genji",
+    "extra_es": "Dama Murasaki || Fuente: Britannica — La novela de Genji",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_005",
+    "en": "Which pianist premiered John Cage's silent landmark '4′33″' in Woodstock, New York, in 1952?",
+    "es": "¿Qué pianista estrenó la célebre pieza silenciosa '4′33″' de John Cage en Woodstock en 1952?",
+    "sub_en": "David Tudor|Glenn Gould|John Cage|Vladimir Horowitz",
+    "sub_es": "David Tudor|Glenn Gould|John Cage|Vladímir Horowitz",
+    "extra_en": "Tudor || Source: MoMA — Scoring John Cage's 4′33″",
+    "extra_es": "Tudor || Fuente: MoMA — Partitura de 4′33″ de John Cage",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_006",
+    "en": "Which Czechoslovak runner won the 5,000 m, 10,000 m, and his debut marathon at Helsinki 1952?",
+    "es": "¿Qué corredor checoslovaco ganó los 5,000 m, 10,000 m y su primer maratón en Helsinki 1952?",
+    "sub_en": "Emil Zátopek|Lasse Virén|Vladimir Kuts|Alain Mimoun",
+    "sub_es": "Emil Zátopek|Lasse Virén|Vladímir Kuts|Alain Mimoun",
+    "extra_en": "Zátopek,Zatopek || Source: World Athletics — Heritage",
+    "extra_es": "Zátopek,Zatopek || Fuente: World Athletics — Legado",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_007",
+    "en": "Which Early Netherlandish master painted 'The Arnolfini Portrait' (1434), housed in London?",
+    "es": "¿Qué maestro primitivo flamenco pintó 'El matrimonio Arnolfini' (1434), exhibido en Londres?",
+    "sub_en": "Jan van Eyck|Rogier van der Weyden|Hans Memling|Robert Campin",
+    "sub_es": "Jan van Eyck|Rogier van der Weyden|Hans Memling|Robert Campin",
+    "extra_en": "Van Eyck || Source: National Gallery — London",
+    "extra_es": "Van Eyck || Fuente: Galería Nacional — Londres",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_008",
+    "en": "Which Mexican composer wrote 'Sensemayá' (1938), inspired by a poem of Cuban poet Nicolás Guillén?",
+    "es": "¿Qué compositor mexicano creó 'Sensemayá' (1938), inspirada en un poema de Nicolás Guillén?",
+    "sub_en": "Silvestre Revueltas|Carlos Chávez|Manuel M. Ponce|Blas Galindo",
+    "sub_es": "Silvestre Revueltas|Carlos Chávez|Manuel M. Ponce|Blas Galindo",
+    "extra_en": "Revueltas || Source: Los Angeles Philharmonic / Palacio de Bellas Artes",
+    "extra_es": "Revueltas || Fuente: Palacio de Bellas Artes — INBAL",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_009",
+    "en": "Which Cuban high jumper cleared 2.45 m in Salamanca, Spain, in 1993?",
+    "es": "¿Qué saltador de altura cubano superó los 2.45 m en Salamanca, España, en 1993?",
+    "sub_en": "Javier Sotomayor|Patrik Sjöberg|Mutaz Essa Barshim|Carlo Thränhardt",
+    "sub_es": "Javier Sotomayor|Patrik Sjöberg|Mutaz Essa Barshim|Carlo Thränhardt",
+    "extra_en": "Sotomayor || Source: World Athletics — World Records",
+    "extra_es": "Sotomayor || Fuente: World Athletics — Récords Mundiales",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_010",
+    "en": "Who received the inaugural Pritzker Architecture Prize when it was established in 1979?",
+    "es": "¿Quién recibió el primer Premio Pritzker de Arquitectura en su edición inaugural de 1979?",
+    "sub_en": "Philip Johnson|Luis Barragán|James Stirling|Kevin Roche",
+    "sub_es": "Philip Johnson|Luis Barragán|James Stirling|Kevin Roche",
+    "extra_en": "Johnson || Source: The Pritzker Architecture Prize (1979)",
+    "extra_es": "Johnson || Fuente: Premio Pritzker de Arquitectura (1979)",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_011",
+    "en": "Which Austrian-born composer developed the twelve-tone (dodecaphonic) serial technique?",
+    "es": "¿Qué compositor de origen austriaco desarrolló la técnica dodecafónica de composición serial?",
+    "sub_en": "Arnold Schoenberg|Alban Berg|Anton Webern|Paul Hindemith",
+    "sub_es": "Arnold Schoenberg|Alban Berg|Anton Webern|Paul Hindemith",
+    "extra_en": "Schoenberg,Schönberg || Source: Arnold Schönberg Center — Vienna",
+    "extra_es": "Schönberg,Schoenberg || Fuente: Centro Arnold Schönberg — Viena",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_012",
+    "en": "Who achieved the only calendar-year singles 'Golden Slam' (four majors plus Seoul gold) in 1988?",
+    "es": "¿Quién logró el único 'Golden Slam' individual de año calendario (4 majors y oro) en 1988?",
+    "sub_en": "Steffi Graf|Martina Navratilova|Monica Seles|Chris Evert",
+    "sub_es": "Steffi Graf|Martina Navrátilová|Monica Seles|Chris Evert",
+    "extra_en": "Graf || Source: IOC — Seoul 1988",
+    "extra_es": "Graf || Fuente: COI — Seúl 1988",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_013",
+    "en": "Which Italian Baroque master painted dramatic versions of 'Judith Slaying Holofernes'?",
+    "es": "¿Qué maestra del Barroco italiano pintó dramáticas versiones de 'Judit decapitando a Holofernes'?",
+    "sub_en": "Artemisia Gentileschi|Sofonisba Anguissola|Lavinia Fontana|Elisabetta Sirani",
+    "sub_es": "Artemisia Gentileschi|Sofonisba Anguissola|Lavinia Fontana|Elisabetta Sirani",
+    "extra_en": "Gentileschi || Source: Uffizi Galleries — Florence",
+    "extra_es": "Gentileschi || Fuente: Galería Uffizi — Florencia",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_014",
+    "en": "Which French composer wrote 'Quartet for the End of Time' inside a WWII prisoner-of-war camp in 1941?",
+    "es": "¿Qué compositor francés creó 'Cuarteto para el fin de los tiempos' en un campo de prisioneros en 1941?",
+    "sub_en": "Olivier Messiaen|Arthur Honegger|Darius Milhaud|Henri Dutilleux",
+    "sub_es": "Olivier Messiaen|Arthur Honegger|Darius Milhaud|Henri Dutilleux",
+    "extra_en": "Messiaen || Source: Philharmonie de Paris",
+    "extra_es": "Messiaen || Fuente: Filarmónica de París",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_015",
+    "en": "What German chess term describes a position where any legal move worsens a player's situation?",
+    "es": "¿Qué término alemán de ajedrez describe una posición donde toda jugada legal empeora la situación?",
+    "sub_en": "Zugzwang|Zwischenzug|Zeitnot|Prophylaxis",
+    "sub_es": "Zugzwang|Zwischenzug|Zeitnot|Profilaxis",
+    "extra_en": "Compulsion to move || Source: FIDE — Chess Glossary",
+    "extra_es": "Obligación de mover || Fuente: FIDE — Glosario de Ajedrez",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_016",
+    "en": "Which Swedish artist began creating radical abstract paintings in 1906, years before Kandinsky?",
+    "es": "¿Qué artista sueca inició pinturas abstractas radicales en 1906, antes que Kandinski?",
+    "sub_en": "Hilma af Klint|Sonia Delaunay|Lyubov Popova|Gabriele Münter",
+    "sub_es": "Hilma af Klint|Sonia Delaunay|Liubov Popova|Gabriele Münter",
+    "extra_en": "Af Klint || Source: Guggenheim Museum — New York",
+    "extra_es": "Af Klint || Fuente: Museo Guggenheim — Nueva York",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_017",
+    "en": "Which 19th-century German virtuoso pianist, born with surname Wieck, composed the Piano Concerto, Op. 7?",
+    "es": "¿Qué pianista virtuosa y compositora alemana, de apellido Wieck, escribió el Concierto para piano, Op. 7?",
+    "sub_en": "Clara Schumann|Fanny Mendelssohn|Cécile Chaminade|Alma Mahler",
+    "sub_es": "Clara Schumann|Fanny Mendelssohn|Cécile Chaminade|Alma Mahler",
+    "extra_en": "Clara Wieck || Source: Gewandhaus Leipzig / Britannica",
+    "extra_es": "Clara Wieck || Fuente: Gewandhaus de Leipzig / Britannica",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_018",
+    "en": "Which club won the inaugural European Cup in 1956, defeating Stade de Reims 4–3 in Paris?",
+    "es": "¿Qué club ganó la primera Copa de Europa en 1956 al vencer 4–3 al Stade de Reims en París?",
+    "sub_en": "Real Madrid|AC Milan|Benfica|Barcelona",
+    "sub_es": "Real Madrid|AC Milan|Benfica|Barcelona",
+    "extra_en": "Real Madrid C.F.,Los Blancos || Source: UEFA — 1955/56 European Cup Final",
+    "extra_es": "Real Madrid C.F.,Los Merengues || Fuente: UEFA — Final Copa de Europa 1955/56",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_019",
+    "en": "Which Dadaist submitted a porcelain urinal titled 'Fountain' in 1917 under the alias 'R. Mutt'?",
+    "es": "¿Qué artista dadaísta envió un urinario titulado 'Fuente' en 1917 bajo el seudónimo 'R. Mutt'?",
+    "sub_en": "Marcel Duchamp|Man Ray|Francis Picabia|Kurt Schwitters",
+    "sub_es": "Marcel Duchamp|Man Ray|Francis Picabia|Kurt Schwitters",
+    "extra_en": "Duchamp || Source: Tate Modern — London",
+    "extra_es": "Duchamp || Fuente: Tate Modern — Londres",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_020",
+    "en": "Which Soviet director staged the famous Odessa Steps montage in 'Battleship Potemkin' (1925)?",
+    "es": "¿Qué director soviético realizó el célebre montaje de la escalinata de Odesa en 1925?",
+    "sub_en": "Sergei Eisenstein|Dziga Vertov|Vsevolod Pudovkin|Andrei Tarkovsky",
+    "sub_es": "Serguéi Eisenstein|Dziga Vértov|Vsévolod Pudovkin|Andréi Tarkovski",
+    "extra_en": "Eisenstein || Source: BFI — Sight and Sound",
+    "extra_es": "Eisenstein || Fuente: Instituto Británico de Cine — Sight and Sound",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_021",
+    "en": "Which Uruguayan winger scored the decisive second goal against Brazil in the 1950 Maracanazo?",
+    "es": "¿Qué extremo uruguayo anotó el gol decisivo contra Brasil en el Maracanazo de 1950?",
+    "sub_en": "Alcides Ghiggia|Juan Alberto Schiaffino|Obdulio Varela|Roque Máspoli",
+    "sub_es": "Alcides Ghiggia|Juan Alberto Schiaffino|Obdulio Varela|Roque Máspoli",
+    "extra_en": "Ghiggia || Source: FIFA — Classic Matches",
+    "extra_es": "Ghiggia || Fuente: FIFA — Partidos Clásicos",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_022",
+    "en": "Which German Romantic painter created 'Wanderer above the Sea of Fog' (c. 1818)?",
+    "es": "¿Qué pintor romántico alemán creó 'El caminante sobre el mar de nubes' (hacia 1818)?",
+    "sub_en": "Caspar David Friedrich|Philipp Otto Runge|Karl Friedrich Schinkel|William Turner",
+    "sub_es": "Caspar David Friedrich|Philipp Otto Runge|Karl Friedrich Schinkel|William Turner",
+    "extra_en": "Friedrich || Source: Hamburger Kunsthalle",
+    "extra_es": "Friedrich || Fuente: Hamburger Kunsthalle",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_023",
+    "en": "Which Japanese filmmaker directed the quiet domestic masterpiece 'Tokyo Story' (1953)?",
+    "es": "¿Qué cineasta japonés dirigió la obra maestra intimista 'Cuentos de Tokio' (1953)?",
+    "sub_en": "Yasujirō Ozu|Kenji Mizoguchi|Masaki Kobayashi|Mikio Naruse",
+    "sub_es": "Yasujirō Ozu|Kenji Mizoguchi|Masaki Kobayashi|Mikio Naruse",
+    "extra_en": "Ozu,Yasujiro Ozu || Source: BFI — Sight and Sound",
+    "extra_es": "Ozu || Fuente: Instituto Británico de Cine — Sight and Sound",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_024",
+    "en": "Who became the first runner to break the four-minute mile (3:59.4) in Oxford on May 6, 1954?",
+    "es": "¿Quién rompió primero la barrera de los cuatro minutos en la milla (3:59.4) en Oxford en 1954?",
+    "sub_en": "Roger Bannister|John Landy|Herb Elliott|Sebastian Coe",
+    "sub_es": "Roger Bannister|John Landy|Herb Elliott|Sebastian Coe",
+    "extra_en": "Sir Roger Bannister || Source: World Athletics — Heritage",
+    "extra_es": "Sir Roger Bannister || Fuente: World Athletics — Legado",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_025",
+    "en": "Which French artist pioneered Pointillism with 'A Sunday Afternoon on the Island of La Grande Jatte'?",
+    "es": "¿Qué artista francés impulsó el puntillismo con 'Tarde de domingo en la isla de la Grande Jatte'?",
+    "sub_en": "Georges Seurat|Paul Signac|Camille Pissarro|Henri-Edmond Cross",
+    "sub_es": "Georges Seurat|Paul Signac|Camille Pissarro|Henri-Edmond Cross",
+    "extra_en": "Seurat || Source: Art Institute of Chicago",
+    "extra_es": "Seurat || Fuente: Instituto de Arte de Chicago",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_026",
+    "en": "Which Italian auteur directed the semi-autobiographical classic '8½' (1963) and 'La Dolce Vita'?",
+    "es": "¿Qué director italiano realizó 'Ocho y medio' (1963) y 'La dolce vita'?",
+    "sub_en": "Federico Fellini|Michelangelo Antonioni|Luchino Visconti|Vittorio De Sica",
+    "sub_es": "Federico Fellini|Michelangelo Antonioni|Luchino Visconti|Vittorio De Sica",
+    "extra_en": "Fellini || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Fellini || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_027",
+    "en": "Which Ethiopian runner won the 1960 Rome Olympic marathon running barefoot?",
+    "es": "¿Qué corredor etíope ganó el maratón olímpico de Roma 1960 corriendo descalzo?",
+    "sub_en": "Abebe Bikila|Haile Gebrselassie|Mamo Wolde|Kenenisa Bekele",
+    "sub_es": "Abebe Bikila|Haile Gebrselassie|Mamo Wolde|Kenenisa Bekele",
+    "extra_en": "Bikila || Source: IOC — Rome 1960",
+    "extra_es": "Bikila || Fuente: COI — Roma 1960",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_028",
+    "en": "Which painter created the surreal triptych 'The Garden of Earthly Delights', now in the Prado?",
+    "es": "¿Qué pintor neerlandés creó el tríptico 'El jardín de las delicias', resguardado en el Prado?",
+    "sub_en": "Hieronymus Bosch|Pieter Bruegel the Elder|Lucas Cranach|Hans Baldung",
+    "sub_es": "El Bosco|Pieter Bruegel el Viejo|Lucas Cranach|Hans Baldung",
+    "extra_en": "Bosch,Jheronimus Bosch || Source: Museo Nacional del Prado",
+    "extra_es": "Hieronymus Bosch,Bosch || Fuente: Museo Nacional del Prado",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_029",
+    "en": "Which Swedish director filmed the 1957 allegory 'The Seventh Seal', with a knight playing chess with Death?",
+    "es": "¿Qué director sueco filmó 'El séptimo sello' (1957), con un caballero jugando ajedrez con la Muerte?",
+    "sub_en": "Ingmar Bergman|Victor Sjöström|Carl Theodor Dreyer|Jan Troell",
+    "sub_es": "Ingmar Bergman|Victor Sjöström|Carl Theodor Dreyer|Jan Troell",
+    "extra_en": "Bergman || Source: Swedish Film Institute",
+    "extra_es": "Bergman || Fuente: Instituto Sueco del Cine",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_030",
+    "en": "Which distance runner nicknamed the 'Flying Finn' won nine Olympic gold medals in the 1920s?",
+    "es": "¿Qué fondista apodado el 'Finlandés Volador' ganó nueve medallas de oro olímpicas en los años veinte?",
+    "sub_en": "Paavo Nurmi|Hannes Kolehmainen|Ville Ritola|Lasse Virén",
+    "sub_es": "Paavo Nurmi|Hannes Kolehmainen|Ville Ritola|Lasse Virén",
+    "extra_en": "Nurmi || Source: IOC — Olympics.com",
+    "extra_es": "Nurmi || Fuente: COI — Olympics.com",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_031",
+    "en": "Which Mexican muralist built the Polyforum in Mexico City showcasing 'The March of Humanity'?",
+    "es": "¿Qué muralista mexicano realizó el Poliforum Cultural que alberga 'La marcha de la humanidad'?",
+    "sub_en": "David Alfaro Siqueiros|Diego Rivera|José Clemente Orozco|Jorge González Camarena",
+    "sub_es": "David Alfaro Siqueiros|Diego Rivera|José Clemente Orozco|Jorge González Camarena",
+    "extra_en": "Siqueiros || Source: INBAL — Secretaría de Cultura de México",
+    "extra_es": "Siqueiros || Fuente: INBAL — Secretaría de Cultura de México",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_032",
+    "en": "Which silent-era actor-director performed the daring locomotive stunts in 'The General' (1926)?",
+    "es": "¿Qué actor y director del cine mudo protagonizó las acrobacias ferroviarias de 'El maquinista de La General'?",
+    "sub_en": "Buster Keaton|Harold Lloyd|Charlie Chaplin|Fatty Arbuckle",
+    "sub_es": "Buster Keaton|Harold Lloyd|Charles Chaplin|Roscoe Arbuckle",
+    "extra_en": "Keaton || Source: Library of Congress — National Film Registry",
+    "extra_es": "Keaton || Fuente: Biblioteca del Congreso — Registro Nacional de Cine",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_033",
+    "en": "Which American athlete won both the pentathlon and decathlon golds at the 1912 Stockholm Olympics?",
+    "es": "¿Qué atleta estadounidense ganó el oro tanto en pentatlón como en decatlón en Estocolmo 1912?",
+    "sub_en": "Jim Thorpe|Avery Brundage|Bob Mathias|Daley Thompson",
+    "sub_es": "Jim Thorpe|Avery Brundage|Bob Mathias|Daley Thompson",
+    "extra_en": "Wa-Tho-Huk || Source: IOC — Stockholm 1912",
+    "extra_es": "Wa-Tho-Huk || Fuente: COI — Estocolmo 1912",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_034",
+    "en": "Which Oaxacan modernist co-developed the embossed printmaking technique known as Mixografía?",
+    "es": "¿Qué pintor oaxaqueño impulsó la técnica gráfica con relieve conocida como mixografía?",
+    "sub_en": "Rufino Tamayo|Francisco Toledo|Rodolfo Morales|Sergio Hernández",
+    "sub_es": "Rufino Tamayo|Francisco Toledo|Rodolfo Morales|Sergio Hernández",
+    "extra_en": "Tamayo || Source: Museo Tamayo — INBAL",
+    "extra_es": "Tamayo || Fuente: Museo Tamayo — INBAL",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_035",
+    "en": "Which Hollywood studio was co-founded in 1919 by Chaplin, Pickford, Fairbanks, and D. W. Griffith?",
+    "es": "¿Qué estudio fundaron en 1919 Chaplin, Mary Pickford, Douglas Fairbanks y D. W. Griffith?",
+    "sub_en": "United Artists|Paramount Pictures|RKO Radio Pictures|Columbia Pictures",
+    "sub_es": "United Artists|Paramount Pictures|RKO Radio Pictures|Columbia Pictures",
+    "extra_en": "UA || Source: American Film Institute",
+    "extra_es": "UA || Fuente: Instituto Estadounidense del Cine",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_036",
+    "en": "Which athlete won 1932 Olympic track-and-field medals before winning three U.S. Women's Open golf titles?",
+    "es": "¿Qué atleta ganó medallas olímpicas en 1932 antes de conquistar tres Abiertos de EE. UU. de golf?",
+    "sub_en": "Babe Didrikson Zaharias|Althea Gibson|Wilma Rudolph|Patty Berg",
+    "sub_es": "Babe Didrikson Zaharias|Althea Gibson|Wilma Rudolph|Patty Berg",
+    "extra_en": "Mildred Didrikson || Source: World Golf Hall of Fame",
+    "extra_es": "Babe Didrikson || Fuente: Salón de la Fama del Golf Mundial",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_037",
+    "en": "Which 17th-century Mexican nun and scholar wrote the philosophical poem 'Primero sueño'?",
+    "es": "¿Qué religiosa y erudita novohispana del siglo XVII escribió el poema filosófico 'Primero sueño'?",
+    "sub_en": "Sor Juana Inés de la Cruz|Catalina de Erauso|María de Zayas|Isabel de la Encarnación",
+    "sub_es": "Sor Juana Inés de la Cruz|Catalina de Erauso|María de Zayas|Isabel de la Encarnación",
+    "extra_en": "Juana de Asbaje || Source: Biblioteca Virtual Miguel de Cervantes",
+    "extra_es": "Juana Inés de Asbaje || Fuente: Biblioteca Virtual Miguel de Cervantes",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_038",
+    "en": "Which Hungarian composer wrote 'Concerto for Orchestra' (1943) after collecting folk music across Europe?",
+    "es": "¿Qué compositor húngaro escribió el 'Concierto para orquesta' (1943) tras estudiar folclore europeo?",
+    "sub_en": "Béla Bartók|Zoltán Kodály|György Ligeti|Franz Liszt",
+    "sub_es": "Béla Bartók|Zoltán Kodály|György Ligeti|Franz Liszt",
+    "extra_en": "Bartók,Bartok || Source: Britannica — Béla Bartók",
+    "extra_es": "Bartók,Bartok || Fuente: Britannica — Béla Bartók",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_039",
+    "en": "Which Australian cricketer retired in 1948 with an unmatched Test batting average of 99.94?",
+    "es": "¿Qué jugador australiano de críquet se retiró en 1948 con promedio histórico de bateo de 99.94?",
+    "sub_en": "Don Bradman|Sachin Tendulkar|Garfield Sobers|Jack Hobbs",
+    "sub_es": "Don Bradman|Sachin Tendulkar|Garfield Sobers|Jack Hobbs",
+    "extra_en": "Sir Donald Bradman,The Don || Source: MCC / ESPNcricinfo Records",
+    "extra_es": "Sir Donald Bradman || Fuente: MCC / Récords de Críquet",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_040",
+    "en": "Which Mexican author wrote the 1963 precursor of magical realism 'Recollections of Things to Come'?",
+    "es": "¿Qué autora mexicana escribió en 1963 la novela 'Los recuerdos del porvenir'?",
+    "sub_en": "Elena Garro|Rosario Castellanos|Nellie Campobello|Elena Poniatowska",
+    "sub_es": "Elena Garro|Rosario Castellanos|Nellie Campobello|Elena Poniatowska",
+    "extra_en": "Garro || Source: Instituto Nacional de Bellas Artes y Literatura",
+    "extra_es": "Garro || Fuente: Instituto Nacional de Bellas Artes y Literatura",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_041",
+    "en": "Which Soviet composer premiered Symphony No. 7 ('Leningrad') during World War II in 1942?",
+    "es": "¿Qué compositor soviético estrenó la Sinfonía n.º 7 ('Leningrado') en 1942 durante la guerra?",
+    "sub_en": "Dmitri Shostakovich|Sergei Prokofiev|Aram Khachaturian|Nikolai Myaskovsky",
+    "sub_es": "Dmitri Shostakóvich|Serguéi Prokófiev|Aram Jachaturián|Nikolái Miaskovski",
+    "extra_en": "Shostakovich || Source: Philharmonie de Paris",
+    "extra_es": "Shostakóvich || Fuente: Filarmónica de París",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_042",
+    "en": "Which Cuban prodigy reigned as World Chess Champion from 1921 to 1927?",
+    "es": "¿Qué prodigio cubano reinó como campeón mundial de ajedrez de 1921 a 1927?",
+    "sub_en": "José Raúl Capablanca|Emanuel Lasker|Alexander Alekhine|Mikhail Botvinnik",
+    "sub_es": "José Raúl Capablanca|Emanuel Lasker|Aleksandr Alekhine|Mijaíl Botvínnik",
+    "extra_en": "Capablanca || Source: FIDE — World Chess Champions",
+    "extra_es": "Capablanca || Fuente: FIDE — Campeones Mundiales de Ajedrez",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_043",
+    "en": "Which Mexican writer authored the acclaimed 1957 Chiapas novel 'Balún-Canán'?",
+    "es": "¿Qué escritora mexicana publicó en 1957 la célebre novela chiapaneca 'Balún-Canán'?",
+    "sub_en": "Rosario Castellanos|Amparo Dávila|Inés Arredondo|Guadalupe Dueñas",
+    "sub_es": "Rosario Castellanos|Amparo Dávila|Inés Arredondo|Guadalupe Dueñas",
+    "extra_en": "Castellanos || Source: Enciclopedia de la Literatura en México",
+    "extra_es": "Castellanos || Fuente: Enciclopedia de la Literatura en México",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_044",
+    "en": "Which Mexican composer founded the Mexico Symphony Orchestra and wrote 'Sinfonía India'?",
+    "es": "¿Qué compositor mexicano fundó la Orquesta Sinfónica de México y escribió 'Sinfonía india'?",
+    "sub_en": "Carlos Chávez|Silvestre Revueltas|Julián Carrillo|Mario Lavista",
+    "sub_es": "Carlos Chávez|Silvestre Revueltas|Julián Carrillo|Mario Lavista",
+    "extra_en": "Chávez || Source: Orquesta Sinfónica Nacional — INBAL",
+    "extra_es": "Chávez || Fuente: Orquesta Sinfónica Nacional — INBAL",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_045",
+    "en": "Who became the first Women's World Chess Champion in 1927, holding the crown until 1944?",
+    "es": "¿Quién se convirtió en la primera campeona mundial de ajedrez en 1927, reteniendo el título hasta 1944?",
+    "sub_en": "Vera Menchik|Lyudmila Rudenko|Nona Gaprindashvili|Judit Polgár",
+    "sub_es": "Vera Menchik|Liudmila Rudenko|Nona Gaprindashvili|Judit Polgár",
+    "extra_en": "Menchik || Source: FIDE — Women's World Championship",
+    "extra_es": "Menchik || Fuente: FIDE — Campeonato Mundial Femenino",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_046",
+    "en": "Which Argentine writer invited readers to choose chapter order in his 1963 novel 'Hopscotch'?",
+    "es": "¿Qué escritor argentino propuso leer los capítulos en distinto orden en 'Rayuela' (1963)?",
+    "sub_en": "Julio Cortázar|Jorge Luis Borges|Manuel Puig|Ricardo Piglia",
+    "sub_es": "Julio Cortázar|Jorge Luis Borges|Manuel Puig|Ricardo Piglia",
+    "extra_en": "Cortázar,Cortazar || Source: Fundación Internacional Julio Cortázar",
+    "extra_es": "Cortázar || Fuente: Instituto Cervantes",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_047",
+    "en": "Which Mexican composer from Guadalajara penned the famed 1941 orchestral suite 'Huapango'?",
+    "es": "¿Qué compositor jalisciense escribió la célebre obra sinfónica 'Huapango' de 1941?",
+    "sub_en": "José Pablo Moncayo|Arturo Márquez|Manuel M. Ponce|Juventino Rosas",
+    "sub_es": "José Pablo Moncayo|Arturo Márquez|Manuel M. Ponce|Juventino Rosas",
+    "extra_en": "Moncayo || Source: INBAL — Secretaría de Cultura de México",
+    "extra_es": "Moncayo || Fuente: INBAL — Secretaría de Cultura de México",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_048",
+    "en": "Who defeated Boris Spassky in Reykjavík in 1972 to become World Chess Champion?",
+    "es": "¿Quién venció a Borís Spaski en Reikiavik en 1972 para ganar el Mundial de Ajedrez?",
+    "sub_en": "Bobby Fischer|Tigran Petrosian|Mikhail Tal|Viktor Korchnoi",
+    "sub_es": "Bobby Fischer|Tigrán Petrosián|Mijaíl Tal|Víktor Korchnói",
+    "extra_en": "Fischer || Source: FIDE — 1972 Championship",
+    "extra_es": "Fischer || Fuente: FIDE — Campeonato de 1972",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_049",
+    "en": "Which Brazilian master wrote 'The Posthumous Memoirs of Brás Cubas' (1881)?",
+    "es": "¿Qué maestro brasileño escribió 'Memorias póstumas de Brás Cubas' (1881)?",
+    "sub_en": "Machado de Assis|Guimarães Rosa|Clarice Lispector|Jorge Amado",
+    "sub_es": "Machado de Assis|Guimarães Rosa|Clarice Lispector|Jorge Amado",
+    "extra_en": "Joaquim Maria Machado de Assis || Source: Academia Brasileira de Letras",
+    "extra_es": "Joaquim Maria Machado de Assis || Fuente: Academia Brasileña de Letras",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_050",
+    "en": "Which Argentine composer wrote the modernist ballet scores 'Estancia' (1941) and 'Panambí'?",
+    "es": "¿Qué compositor argentino creó la música de los ballets 'Estancia' (1941) y 'Panambí'?",
+    "sub_en": "Alberto Ginastera|Ástor Piazzolla|Carlos Guastavino|Osvaldo Golijov",
+    "sub_es": "Alberto Ginastera|Ástor Piazzolla|Carlos Guastavino|Osvaldo Golijov",
+    "extra_en": "Ginastera || Source: Teatro Colón — Buenos Aires",
+    "extra_es": "Ginastera || Fuente: Teatro Colón — Buenos Aires",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_051",
+    "en": "Which Spanish cyclist became the first rider to win five consecutive Tours de France (1991–1995)?",
+    "es": "¿Qué ciclista español fue el primero en ganar cinco Tours de Francia consecutivos (1991–1995)?",
+    "sub_en": "Miguel Induráin|Alberto Contador|Pedro Delgado|Federico Bahamontes",
+    "sub_es": "Miguel Induráin|Alberto Contador|Pedro Delgado|Federico Bahamontes",
+    "extra_en": "Indurain,Big Mig || Source: Union Cycliste Internationale (UCI)",
+    "extra_es": "Induráin || Fuente: Unión Ciclista Internacional (UCI)",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_052",
+    "en": "Which Italian author wrote 'Invisible Cities' (1972) and 'If on a winter's night a traveler'?",
+    "es": "¿Qué autor italiano escribió 'Las ciudades invisibles' (1972) y 'Si una noche de invierno un viajero'?",
+    "sub_en": "Italo Calvino|Umberto Eco|Primo Levi|Alberto Moravia",
+    "sub_es": "Italo Calvino|Umberto Eco|Primo Levi|Alberto Moravia",
+    "extra_en": "Calvino || Source: Britannica — Italo Calvino",
+    "extra_es": "Calvino || Fuente: Britannica — Italo Calvino",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_053",
+    "en": "Which Brazilian composer fused Baroque counterpoint with folk traditions in 'Bachianas Brasileiras'?",
+    "es": "¿Qué compositor brasileño fusionó contrapunto barroco y folclore en 'Bachianas Brasileiras'?",
+    "sub_en": "Heitor Villa-Lobos|Camargo Guarnieri|Antônio Carlos Jobim|Ernesto Nazareth",
+    "sub_es": "Heitor Villa-Lobos|Camargo Guarnieri|Antônio Carlos Jobim|Ernesto Nazareth",
+    "extra_en": "Villa-Lobos || Source: Museu Villa-Lobos — Rio de Janeiro",
+    "extra_es": "Villa-Lobos || Fuente: Museo Villa-Lobos — Río de Janeiro",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_054",
+    "en": "Who became the first cyclist to win both the Giro d'Italia and Tour de France in one year (1949)?",
+    "es": "¿Qué ciclista ganó por primera vez el Giro de Italia y el Tour de Francia el mismo año (1949)?",
+    "sub_en": "Fausto Coppi|Gino Bartali|Jacques Anquetil|Louison Bobet",
+    "sub_es": "Fausto Coppi|Gino Bartali|Jacques Anquetil|Louison Bobet",
+    "extra_en": "Il Campionissimo || Source: Giro d'Italia / UCI Archive",
+    "extra_es": "Il Campionissimo || Fuente: Archivo del Giro de Italia / UCI",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_055",
+    "en": "On what calendar date is James Joyce's novel 'Ulysses' entirely set, now celebrated as Bloomsday?",
+    "es": "¿En qué fecha exacta transcurre toda la novela 'Ulises' de James Joyce (Bloomsday)?",
+    "sub_en": "June 16, 1904|July 14, 1904|May 1, 1904|August 12, 1904",
+    "sub_es": "16 de junio de 1904|14 de julio de 1904|1 de mayo de 1904|12 de agosto de 1904",
+    "extra_en": "16 June 1904 || Source: National Library of Ireland",
+    "extra_es": "16/06/1904 || Fuente: Biblioteca Nacional de Irlanda",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_056",
+    "en": "Which 12th-century German abbess composed liturgical chant and the morality play 'Ordo Virtutum'?",
+    "es": "¿Qué abadesa alemana del siglo XII compuso canto litúrgico y el drama 'Ordo Virtutum'?",
+    "sub_en": "Hildegard of Bingen|Kassia of Constantinople|Beatritz de Dia|Francesca Caccini",
+    "sub_es": "Hildegarda de Bingen|Casia de Constantinopla|Beatriz de Día|Francesca Caccini",
+    "extra_en": "Saint Hildegard || Source: Britannica — Hildegard of Bingen",
+    "extra_es": "Santa Hildegarda || Fuente: Britannica — Hildegarda de Bingen",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_057",
+    "en": "How many men's major golf championships did Jack Nicklaus win, a longstanding career record?",
+    "es": "¿Cuántos campeonatos 'majors' masculinos de golf ganó Jack Nicklaus en su carrera?",
+    "sub_en": "18|15|14|20",
+    "sub_es": "18|15|14|20",
+    "extra_en": "18 majors,eighteen || Source: PGA of America / Masters Archive",
+    "extra_es": "18 majors,dieciocho || Fuente: Archivo del Masters / PGA",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_058",
+    "en": "Which English modernist authored 'Mrs Dalloway' (1925) and 'To the Lighthouse' (1927)?",
+    "es": "¿Qué autora modernista inglesa escribió 'La señora Dalloway' (1925) y 'Al faro' (1927)?",
+    "sub_en": "Virginia Woolf|Katherine Mansfield|E. M. Forster|Vita Sackville-West",
+    "sub_es": "Virginia Woolf|Katherine Mansfield|E. M. Forster|Vita Sackville-West",
+    "extra_en": "Woolf || Source: British Library — Virginia Woolf",
+    "extra_es": "Woolf || Fuente: Biblioteca Británica — Virginia Woolf",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_059",
+    "en": "Which early electronic instrument invented in 1920 is played without touching it, using two antennas?",
+    "es": "¿Qué instrumento electrónico de 1920 se toca sin contacto físico mediante dos antenas?",
+    "sub_en": "Theremin|Ondes Martenot|Moog synthesizer|Mellotron",
+    "sub_es": "Theremín|Ondas Martenot|Sintetizador Moog|Mellotron",
+    "extra_en": "Etherphone,theremin || Source: Smithsonian — National Museum of American History",
+    "extra_es": "Theremin,eterófono || Fuente: Smithsonian — Museo Nacional de Historia Estadounidense",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_060",
+    "en": "Which Australian tennis great is the only player to win two calendar-year singles Grand Slams (1962, 1969)?",
+    "es": "¿Qué tenista australiano es el único en lograr dos Grand Slams anuales individuales (1962 y 1969)?",
+    "sub_en": "Rod Laver|Roy Emerson|Ken Rosewall|Lew Hoad",
+    "sub_es": "Rod Laver|Roy Emerson|Ken Rosewall|Lew Hoad",
+    "extra_en": "The Rocket,Laver || Source: International Tennis Hall of Fame",
+    "extra_es": "El Cohete,Laver || Fuente: Salón Internacional de la Fama del Tenis",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_061",
+    "en": "Which Irish playwright wrote 'Waiting for Godot' originally in French, premiering it in 1953?",
+    "es": "¿Qué dramaturgo irlandés escribió 'Esperando a Godot' originalmente en francés?",
+    "sub_en": "Samuel Beckett|Eugène Ionesco|Harold Pinter|Sean O'Casey",
+    "sub_es": "Samuel Beckett|Eugène Ionesco|Harold Pinter|Seán O'Casey",
+    "extra_en": "Beckett || Source: Nobel Prize in Literature (1969)",
+    "extra_es": "Beckett || Fuente: Premio Nobel de Literatura (1969)",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_062",
+    "en": "In music theory, what interval spans three whole tones (augmented fourth or diminished fifth)?",
+    "es": "En teoría musical, ¿qué intervalo abarca tres tonos enteros (cuarta aumentada o quinta disminuida)?",
+    "sub_en": "Tritone|Minor sixth|Major seventh|Perfect fifth",
+    "sub_es": "Tritono|Sexta menor|Séptima mayor|Quinta justa",
+    "extra_en": "Diabolus in musica || Source: Grove Music Online",
+    "extra_es": "Diabolus in musica || Fuente: Grove Music Online",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_063",
+    "en": "Who defeated Bobby Riggs in straight sets during the 1973 'Battle of the Sexes' tennis exhibition?",
+    "es": "¿Quién derrotó a Bobby Riggs en sets corridos en la 'Batalla de los Sexos' de tenis en 1973?",
+    "sub_en": "Billie Jean King|Margaret Court|Evonne Goolagong|Virginia Wade",
+    "sub_es": "Billie Jean King|Margaret Court|Evonne Goolagong|Virginia Wade",
+    "extra_en": "BJK,King || Source: International Tennis Hall of Fame",
+    "extra_es": "BJK,King || Fuente: Salón Internacional de la Fama del Tenis",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_064",
+    "en": "Which ancient Greek tragedian wrote the Theban plays 'Oedipus Rex' and 'Antigone'?",
+    "es": "¿Qué dramaturgo trágico griego escribió 'Edipo rey' y 'Antígona'?",
+    "sub_en": "Sophocles|Euripides|Aeschylus|Aristophanes",
+    "sub_es": "Sófocles|Eurípides|Esquilo|Aristófanes",
+    "extra_en": "Sophokles || Source: Britannica — Sophocles",
+    "extra_es": "Sófocles de Colono || Fuente: Britannica — Sófocles",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_065",
+    "en": "What rhythmic term describes grouping notes in twos against a prevailing triple pulse (or vice versa)?",
+    "es": "¿Qué término rítmico describe superponer un pulso binario sobre uno ternario (o viceversa)?",
+    "sub_en": "Hemiola|Rubato|Ostinato|Syncopation",
+    "sub_es": "Hemiolia|Rubato|Ostinato|Síncopa",
+    "extra_en": "Sesquialtera || Source: Grove Music Online",
+    "extra_es": "Hemiola || Fuente: Grove Music Online",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_066",
+    "en": "Which American sprinter set the 100 m women's world record of 10.49 seconds in 1988?",
+    "es": "¿Qué velocista estadounidense fijó el récord mundial femenino de 100 m en 10.49 s en 1988?",
+    "sub_en": "Florence Griffith-Joyner|Marion Jones|Evelyn Ashford|Carmelita Jeter",
+    "sub_es": "Florence Griffith-Joyner|Marion Jones|Evelyn Ashford|Carmelita Jeter",
+    "extra_en": "Flo-Jo || Source: World Athletics — World Records",
+    "extra_es": "Flo-Jo || Fuente: World Athletics — Récords Mundiales",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_067",
+    "en": "Which ancient Greek dramatist authored 'The Oresteia', the only complete surviving tragic trilogy?",
+    "es": "¿Qué dramaturgo griego compuso 'La Orestíada', la única trilogía trágica completa conservada?",
+    "sub_en": "Aeschylus|Sophocles|Euripides|Menander",
+    "sub_es": "Esquilo|Sófocles|Eurípides|Menandro",
+    "extra_en": "Aischylos || Source: British Museum / Britannica",
+    "extra_es": "Esquilo de Eleusis || Fuente: Britannica — Esquilo",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_068",
+    "en": "Which pioneering French New Wave filmmaker directed 'Cléo from 5 to 7' (1962)?",
+    "es": "¿Qué pionera de la Nueva Ola francesa dirigió 'Cléo de 5 a 7' (1962)?",
+    "sub_en": "Agnès Varda|Chantal Akerman|Claire Denis|Alice Guy-Blaché",
+    "sub_es": "Agnès Varda|Chantal Akerman|Claire Denis|Alice Guy-Blaché",
+    "extra_en": "Varda || Source: Cinémathèque Française",
+    "extra_es": "Varda || Fuente: Cinemateca Francesa",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_069",
+    "en": "Who broke Bob Beamon's 23-year-old men's long jump record with an 8.95 m leap in Tokyo in 1991?",
+    "es": "¿Quién superó el récord de Bob Beamon con un salto de longitud de 8.95 m en Tokio 1991?",
+    "sub_en": "Mike Powell|Carl Lewis|Iván Pedroso|Dwight Phillips",
+    "sub_es": "Mike Powell|Carl Lewis|Iván Pedroso|Dwight Phillips",
+    "extra_en": "Powell || Source: World Athletics — World Records",
+    "extra_es": "Powell || Fuente: World Athletics — Récords Mundiales",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_070",
+    "en": "Which 13th-century Persian mystic poet composed the six-book spiritual poem 'Masnavi'?",
+    "es": "¿Qué poeta místico persa del siglo XIII escribió el extenso poema espiritual 'Masnavi'?",
+    "sub_en": "Rumi|Hafez|Saadi|Omar Khayyam",
+    "sub_es": "Rumi|Hafez|Saadi|Omar Jayam",
+    "extra_en": "Jalal ad-Din Rumi,Mawlana || Source: UNESCO — Rumi Commemoration",
+    "extra_es": "Yalal ad-Din Rumi || Fuente: UNESCO — Conmemoración de Rumi",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_071",
+    "en": "Which Spanish-born filmmaker directed 'Los olvidados' (1950) during his acclaimed Mexican period?",
+    "es": "¿Qué cineasta de origen español dirigió 'Los olvidados' (1950) durante su etapa mexicana?",
+    "sub_en": "Luis Buñuel|Carlos Saura|Luis García Berlanga|Emilio Fernández",
+    "sub_es": "Luis Buñuel|Carlos Saura|Luis García Berlanga|Emilio Fernández",
+    "extra_en": "Buñuel || Source: UNESCO Memory of the World Register",
+    "extra_es": "Buñuel || Fuente: Registro Memoria del Mundo de la UNESCO",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_072",
+    "en": "Which basketball center won a record six NBA Most Valuable Player awards between 1971 and 1980?",
+    "es": "¿Qué pívot ganó un récord de seis premios MVP de la NBA entre 1971 y 1980?",
+    "sub_en": "Kareem Abdul-Jabbar|Michael Jordan|Bill Russell|Magic Johnson",
+    "sub_es": "Kareem Abdul-Jabbar|Michael Jordan|Bill Russell|Magic Johnson",
+    "extra_en": "Abdul-Jabbar,Lew Alcindor || Source: NBA — Award History",
+    "extra_es": "Abdul-Jabbar || Fuente: NBA — Historia de Premios",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_073",
+    "en": "Which Persian poet authored the epic 'Shahnameh' ('Book of Kings') around 1010 CE?",
+    "es": "¿Qué poeta persa compuso la epopeya nacional 'Shahnameh' ('Libro de los reyes')?",
+    "sub_en": "Ferdowsi|Attar|Nizami Ganjavi|Rumi",
+    "sub_es": "Ferdousí|Attar|Nezamí Ganyaví|Rumi",
+    "extra_en": "Firdawsi,Ferdosi || Source: UNESCO Memory of the World Register",
+    "extra_es": "Firdusí,Ferdowsi || Fuente: Registro Memoria del Mundo de la UNESCO",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_074",
+    "en": "Which Indian director launched the acclaimed 'Apu Trilogy' with 'Pather Panchali' (1955)?",
+    "es": "¿Qué director indio inició la 'Trilogía de Apu' con 'Pather Panchali' (1955)?",
+    "sub_en": "Satyajit Ray|Ritwik Ghatak|Mrinal Sen|Guru Dutt",
+    "sub_es": "Satyajit Ray|Ritwik Ghatak|Mrinal Sen|Guru Dutt",
+    "extra_en": "Ray || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Ray || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_075",
+    "en": "How many NBA championships did Bill Russell win as a player with the Boston Celtics (1957–1969)?",
+    "es": "¿Cuántos campeonatos de la NBA ganó Bill Russell como jugador con los Boston Celtics?",
+    "sub_en": "11|9|10|8",
+    "sub_es": "11|9|10|8",
+    "extra_en": "11 rings,eleven || Source: Naismith Memorial Basketball Hall of Fame",
+    "extra_es": "11 anillos,once || Fuente: Salón de la Fama del Baloncesto Naismith",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_076",
+    "en": "Which classical Sanskrit poet and playwright wrote the celebrated drama 'Shakuntala'?",
+    "es": "¿Qué poeta y dramaturgo clásico en sánscrito escribió el célebre drama 'Shakuntala'?",
+    "sub_en": "Kalidasa|Vyasa|Valmiki|Bhasa",
+    "sub_es": "Kalidasa|Vyasa|Valmiki|Bhasa",
+    "extra_en": "Kālidāsa || Source: Britannica — Kalidasa",
+    "extra_es": "Kālidāsa || Fuente: Britannica — Kalidasa",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_077",
+    "en": "Which alto saxophonist's 1960 double-quartet album gave the 'free jazz' movement its name?",
+    "es": "¿Qué saxofonista alto dio nombre al movimiento 'free jazz' con su álbum de 1960?",
+    "sub_en": "Ornette Coleman|Cecil Taylor|Albert Ayler|Eric Dolphy",
+    "sub_es": "Ornette Coleman|Cecil Taylor|Albert Ayler|Eric Dolphy",
+    "extra_en": "Coleman || Source: Library of Congress — National Recording Registry",
+    "extra_es": "Coleman || Fuente: Biblioteca del Congreso — Registro Nacional de Grabaciones",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_078",
+    "en": "Which NHL icon known as 'The Great One' retired with 2,857 regular-season career points?",
+    "es": "¿Qué figura de la NHL apodada 'The Great One' se retiró con 2,857 puntos en temporada regular?",
+    "sub_en": "Wayne Gretzky|Gordie Howe|Mario Lemieux|Jaromír Jágr",
+    "sub_es": "Wayne Gretzky|Gordie Howe|Mario Lemieux|Jaromír Jágr",
+    "extra_en": "Gretzky || Source: NHL — Career Records",
+    "extra_es": "Gretzky || Fuente: NHL — Récords Históricos",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_079",
+    "en": "Which Nigerian playwright became the first Black African Nobel laureate in Literature in 1986?",
+    "es": "¿Qué dramaturgo nigeriano fue el primer escritor negro africano en ganar el Nobel de Literatura (1986)?",
+    "sub_en": "Wole Soyinka|Chinua Achebe|Ngũgĩ wa Thiong'o|Amos Tutuola",
+    "sub_es": "Wole Soyinka|Chinua Achebe|Ngũgĩ wa Thiong'o|Amos Tutuola",
+    "extra_en": "Soyinka || Source: Nobel Prize in Literature (1986)",
+    "extra_es": "Soyinka || Fuente: Premio Nobel de Literatura (1986)",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_080",
+    "en": "Which Delta blues musician recorded 'Cross Road Blues' in 1936, fueling a famous folklore legend?",
+    "es": "¿Qué músico de blues del Delta grabó 'Cross Road Blues' en 1936, dando origen a un célebre mito?",
+    "sub_en": "Robert Johnson|Son House|Charley Patton|Blind Lemon Jefferson",
+    "sub_es": "Robert Johnson|Son House|Charley Patton|Blind Lemon Jefferson",
+    "extra_en": "Johnson || Source: Rock & Roll Hall of Fame",
+    "extra_es": "Johnson || Fuente: Salón de la Fama del Rock and Roll",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_081",
+    "en": "Which MLB pitcher owns the all-time career record of 511 wins, inspiring baseball's pitching award?",
+    "es": "¿Qué lanzador posee el récord histórico de Grandes Ligas con 511 victorias?",
+    "sub_en": "Cy Young|Walter Johnson|Grover Alexander|Christy Mathewson",
+    "sub_es": "Cy Young|Walter Johnson|Grover Alexander|Christy Mathewson",
+    "extra_en": "Denton True Young || Source: National Baseball Hall of Fame",
+    "extra_es": "Denton True Young || Fuente: Salón de la Fama del Beisbol",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_082",
+    "en": "Which Egyptian author of 'The Cairo Trilogy' became the first Arabic-language Nobel laureate in 1988?",
+    "es": "¿Qué escritor egipcio de la 'Trilogía de El Cairo' ganó el primer Nobel en lengua árabe en 1988?",
+    "sub_en": "Naguib Mahfouz|Taha Hussein|Tawfiq al-Hakim|Yusuf Idris",
+    "sub_es": "Naguib Mahfuz|Taha Hussein|Tawfiq al-Hakim|Yusuf Idris",
+    "extra_en": "Mahfouz || Source: Nobel Prize in Literature (1988)",
+    "extra_es": "Mahfuz,Mahfouz || Fuente: Premio Nobel de Literatura (1988)",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_083",
+    "en": "Which Nintendo hardware engineer designed both the Game & Watch line and the original Game Boy (1989)?",
+    "es": "¿Qué ingeniero de Nintendo diseñó tanto la línea Game & Watch como el Game Boy original (1989)?",
+    "sub_en": "Gunpei Yokoi|Masayuki Uemura|Genyo Takeda|Satoru Iwata",
+    "sub_es": "Gunpei Yokoi|Masayuki Uemura|Genyo Takeda|Satoru Iwata",
+    "extra_en": "Yokoi || Source: Strong National Museum of Play",
+    "extra_es": "Yokoi || Fuente: Museo Nacional del Juego The Strong",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_084",
+    "en": "Which boxer handed Mexican legend Julio César Chávez his first official pro loss at 89–0–1 in 1994?",
+    "es": "¿Qué boxeador le propinó a Julio César Chávez su primera derrota profesional (tras 89–0–1) en 1994?",
+    "sub_en": "Frankie Randall|Pernell Whitaker|Óscar De La Hoya|Kostya Tszyu",
+    "sub_es": "Frankie Randall|Pernell Whitaker|Óscar de la Hoya|Kostya Tszyu",
+    "extra_en": "The Surgeon,Randall || Source: BoxRec / WBC Archives",
+    "extra_es": "Randall || Fuente: Archivo del Consejo Mundial de Boxeo",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_085",
+    "en": "Which Italian composer premiered the opera 'Aida' in Cairo in 1871?",
+    "es": "¿Qué compositor italiano estrenó la ópera 'Aida' en El Cairo en 1871?",
+    "sub_en": "Giuseppe Verdi|Amilcare Ponchielli|Arrigo Boito|Vincenzo Bellini",
+    "sub_es": "Giuseppe Verdi|Amilcare Ponchielli|Arrigo Boito|Vincenzo Bellini",
+    "extra_en": "Verdi || Source: Teatro alla Scala — Milan",
+    "extra_es": "Verdi || Fuente: Teatro alla Scala — Milán",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_086",
+    "en": "Which American modernist composer wrote 'The Unanswered Question' and 'Three Places in New England'?",
+    "es": "¿Qué compositor modernista estadounidense escribió 'La pregunta sin respuesta'?",
+    "sub_en": "Charles Ives|Aaron Copland|Samuel Barber|Virgil Thomson",
+    "sub_es": "Charles Ives|Aaron Copland|Samuel Barber|Virgil Thomson",
+    "extra_en": "Ives || Source: Britannica — Charles Ives",
+    "extra_es": "Ives || Fuente: Britannica — Charles Ives",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_087",
+    "en": "Which Mexican taekwondo athlete won gold (2008), bronze (2012), and silver (2016) across three Olympics?",
+    "es": "¿Qué taekwondoína mexicana ganó oro (2008), bronce (2012) y plata (2016) en tres Olimpiadas seguidas?",
+    "sub_en": "María del Rosario Espinoza|Iridia Salazar|Briseida Acosta|Paola Espinosa",
+    "sub_es": "María del Rosario Espinoza|Iridia Salazar|Briseida Acosta|Paola Espinosa",
+    "extra_en": "María Espinoza || Source: IOC / CONADE",
+    "extra_es": "María Espinoza || Fuente: COI / CONADE",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_088",
+    "en": "Which German composer spent over two decades writing the four-opera cycle 'Der Ring des Nibelungen'?",
+    "es": "¿Qué compositor alemán escribió el ciclo de cuatro óperas 'El anillo del nibelungo'?",
+    "sub_en": "Richard Wagner|Richard Strauss|Carl Maria von Weber|Engelbert Humperdinck",
+    "sub_es": "Richard Wagner|Richard Strauss|Carl Maria von Weber|Engelbert Humperdinck",
+    "extra_en": "Wagner || Source: Bayreuth Festival Archive",
+    "extra_es": "Wagner || Fuente: Archivo del Festival de Bayreuth",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_089",
+    "en": "Which Italian composer's 'L'Orfeo' (1607) is the earliest opera still regularly performed today?",
+    "es": "¿De qué compositor italiano es 'L'Orfeo' (1607), la ópera más antigua aún representada con regularidad?",
+    "sub_en": "Claudio Monteverdi|Jacopo Peri|Alessandro Scarlatti|Jean-Baptiste Lully",
+    "sub_es": "Claudio Monteverdi|Jacopo Peri|Alessandro Scarlatti|Jean-Baptiste Lully",
+    "extra_en": "Monteverdi || Source: Metropolitan Opera — History of Opera",
+    "extra_es": "Monteverdi || Fuente: Metropolitan Opera — Historia de la Ópera",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_090",
+    "en": "Which Czechoslovak gymnast won four gold medals at the 1968 Mexico City Olympics?",
+    "es": "¿Qué gimnasta checoslovaca conquistó cuatro medallas de oro en los Juegos Olímpicos de México 1968?",
+    "sub_en": "Věra Čáslavská|Nadia Comăneci|Larisa Latynina|Ágnes Keleti",
+    "sub_es": "Věra Čáslavská|Nadia Comăneci|Larisa Latýnina|Ágnes Keleti",
+    "extra_en": "Vera Caslavska || Source: IOC — Mexico City 1968",
+    "extra_es": "Vera Caslavska || Fuente: COI — México 1968",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_091",
+    "en": "Which self-taught Japanese architect won the 1995 Pritzker Prize for serene smooth concrete spaces?",
+    "es": "¿Qué arquitecto autodidacta japonés ganó el Premio Pritzker 1995 por su manejo del concreto y la luz?",
+    "sub_en": "Tadao Ando|Kenzo Tange|Toyo Ito|Kengo Kuma",
+    "sub_es": "Tadao Ando|Kenzo Tange|Toyo Ito|Kengo Kuma",
+    "extra_en": "Ando || Source: The Pritzker Architecture Prize (1995)",
+    "extra_es": "Ando || Fuente: Premio Pritzker de Arquitectura (1995)",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_092",
+    "en": "Which Baroque composer wrote 'The Well-Tempered Clavier' across all 24 major and minor keys?",
+    "es": "¿Qué compositor barroco escribió 'El clave bien temperado' en las 24 tonalidades mayores y menores?",
+    "sub_en": "Johann Sebastian Bach|George Frideric Handel|Georg Philipp Telemann|Dietrich Buxtehude",
+    "sub_es": "Johann Sebastian Bach|Georg Friedrich Händel|Georg Philipp Telemann|Dietrich Buxtehude",
+    "extra_en": "Bach,J. S. Bach || Source: Bach-Archiv Leipzig",
+    "extra_es": "Bach,J. S. Bach || Fuente: Archivo Bach de Leipzig",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_093",
+    "en": "Who became the first Black player to win a Grand Slam tennis title at the 1956 French Championships?",
+    "es": "¿Quién fue la primera tenista negra en ganar un título de Grand Slam, en Roland Garros 1956?",
+    "sub_en": "Althea Gibson|Arthur Ashe|Ora Washington|Zina Garrison",
+    "sub_es": "Althea Gibson|Arthur Ashe|Ora Washington|Zina Garrison",
+    "extra_en": "Gibson || Source: International Tennis Hall of Fame",
+    "extra_es": "Gibson || Fuente: Salón Internacional de la Fama del Tenis",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_094",
+    "en": "Who became the first woman to receive the Pritzker Architecture Prize, in 2004?",
+    "es": "¿Quién se convirtió en la primera mujer en recibir el Premio Pritzker de Arquitectura, en 2004?",
+    "sub_en": "Zaha Hadid|Kazuyo Sejima|Carme Pigem|Yvonne Farrell",
+    "sub_es": "Zaha Hadid|Kazuyo Sejima|Carme Pigem|Yvonne Farrell",
+    "extra_en": "Hadid || Source: The Pritzker Architecture Prize (2004)",
+    "extra_es": "Hadid || Fuente: Premio Pritzker de Arquitectura (2004)",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_095",
+    "en": "Which 19th-century German composer wrote the 12-movement piano cycle 'Das Jahr' ('The Year')?",
+    "es": "¿Qué compositora alemana del siglo XIX escribió el ciclo para piano de 12 piezas 'Das Jahr'?",
+    "sub_en": "Fanny Mendelssohn|Clara Schumann|Louise Farrenc|Emilie Mayer",
+    "sub_es": "Fanny Mendelssohn|Clara Schumann|Louise Farrenc|Emilie Mayer",
+    "extra_en": "Fanny Hensel || Source: Britannica — Fanny Mendelssohn",
+    "extra_es": "Fanny Hensel || Fuente: Britannica — Fanny Mendelssohn",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_096",
+    "en": "Who broke Major League Baseball's modern color barrier on April 15, 1947, with the Brooklyn Dodgers?",
+    "es": "¿Quién rompió la barrera racial moderna de Grandes Ligas el 15 de abril de 1947 con los Dodgers?",
+    "sub_en": "Jackie Robinson|Larry Doby|Satchel Paige|Josh Gibson",
+    "sub_es": "Jackie Robinson|Larry Doby|Satchel Paige|Josh Gibson",
+    "extra_en": "Jack Roosevelt Robinson || Source: National Baseball Hall of Fame",
+    "extra_es": "Jack Roosevelt Robinson || Fuente: Salón de la Fama del Beisbol",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_097",
+    "en": "Which Florentine Renaissance architect engineered the self-supporting octagonal dome of Florence Cathedral?",
+    "es": "¿Qué arquitecto florentino diseñó la enorme cúpula octogonal de la catedral de Florencia?",
+    "sub_en": "Filippo Brunelleschi|Leon Battista Alberti|Donato Bramante|Lorenzo Ghiberti",
+    "sub_es": "Filippo Brunelleschi|Leon Battista Alberti|Donato Bramante|Lorenzo Ghiberti",
+    "extra_en": "Brunelleschi || Source: Opera di Santa Maria del Fiore",
+    "extra_es": "Brunelleschi || Fuente: Opera di Santa Maria del Fiore",
+    "tag": "l3:art_painting_lit"
+  },
+  {
+    "id": "m_arts_3_098",
+    "en": "Who directed 'Sunset Boulevard' (1950), 'Some Like It Hot' (1959), and 'The Apartment' (1960)?",
+    "es": "¿Quién dirigió 'El ocaso de una vida' (1950), 'Una Eva y dos Adanes' y 'Piso de soltero' (1960)?",
+    "sub_en": "Billy Wilder|Ernst Lubitsch|Howard Hawks|Elia Kazan",
+    "sub_es": "Billy Wilder|Ernst Lubitsch|Howard Hawks|Elia Kazan",
+    "extra_en": "Wilder || Source: Academy of Motion Picture Arts and Sciences",
+    "extra_es": "Wilder || Fuente: Academia de Artes y Ciencias Cinematográficas",
+    "tag": "l3:art_cinema_music"
+  },
+  {
+    "id": "m_arts_3_099",
+    "en": "Which Norwegian figure skater won three consecutive Olympic singles golds in 1928, 1932, and 1936?",
+    "es": "¿Qué patinadora noruega ganó tres oros olímpicos consecutivos (1928, 1932 y 1936)?",
+    "sub_en": "Sonja Henie|Katarina Witt|Peggy Fleming|Tenley Albright",
+    "sub_es": "Sonja Henie|Katarina Witt|Peggy Fleming|Tenley Albright",
+    "extra_en": "Henie || Source: ISU / IOC Olympic Archive",
+    "extra_es": "Henie || Fuente: Archivo Olímpico COI / ISU",
+    "tag": "l3:art_sports"
+  },
+  {
+    "id": "m_arts_3_100",
+    "en": "Which French street photographer popularized the concept of the 'decisive moment'?",
+    "es": "¿Qué fotógrafo francés popularizó el concepto del 'instante decisivo' en la fotografía callejera?",
+    "sub_en": "Henri Cartier-Bresson|Robert Capa|Robert Doisneau|Brassaï",
+    "sub_es": "Henri Cartier-Bresson|Robert Capa|Robert Doisneau|Brassaï",
+    "extra_en": "Cartier-Bresson || Source: Fondation Henri Cartier-Bresson — Paris",
+    "extra_es": "Cartier-Bresson || Fuente: Fundación Henri Cartier-Bresson — París",
+    "tag": "l3:art_painting_lit"
+  }
+]

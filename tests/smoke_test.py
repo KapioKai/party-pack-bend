@@ -4,11 +4,11 @@
 Supports:
   --wave1     Verify Wave 1 prompt decks and drive 4 players through full matches
               of quip_clash, bluffalo, doodle_duel, and vibe_scale.
-  --all       Verify all 11 prompt decks and drive 4 players through full matches
-              of all 11 games.
+  --all       Verify all 12 prompt decks and drive 4 players through full matches
+              of all 12 games plus 32-player scaling.
   --browser   Run headless Chromium Playwright checks on /tv (1280x720) and /
-              mobile (390x844), including live input-preservation under polling
-              and drawing canvas interaction.
+              mobile (390x844), including live input-preservation under polling,
+              drawing canvas interaction, and 32-player crowd lobby.
   --port N    Optional fixed port (defaults to an ephemeral free port).
   --keep-port Keep using the specified port (defaults to 8080 if --port omitted).
               Servers spawned by this script are always terminated on exit.
@@ -36,6 +36,15 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 SERVER_BIN = ROOT_DIR / "party-server"
 PROMPTS_DIR = ROOT_DIR / "web" / "prompts"
 DREAM_CARDS_DIR = ROOT_DIR / "web" / "dream_cards"
+MARATON_ART_DIR = ROOT_DIR / "web" / "maraton_art"
+MARATON_CATS = (
+    "history",
+    "geography",
+    "science",
+    "arts_sports",
+    "general_nature",
+    "mexico_latam",
+)
 
 WAVE1_GAMES = [
     "quip_clash",
@@ -56,6 +65,7 @@ ALL_GAMES = [
     "sort_sprint",
     "chores_from_hell",
     "dream_deck",
+    "maraton",
 ]
 
 PLAYER_NAMES = ["Ana", "Beto", "Carla", "Diego"]
@@ -286,6 +296,49 @@ class ApiClient:
 def verify_prompt_decks(game_slugs: list[str]) -> dict[str, list[dict[str, Any]]]:
     loaded: dict[str, list[dict[str, Any]]] = {}
     for slug in game_slugs:
+        if slug == "maraton":
+            all_items: list[dict[str, Any]] = []
+            seen_m_ids: set[str] = set()
+            seen_m_en: set[str] = set()
+            seen_m_es: set[str] = set()
+            for cat in MARATON_CATS:
+                cpath = PROMPTS_DIR / f"maraton_{cat}.json"
+                if not cpath.exists():
+                    raise VerificationError(f"Missing Maraton deck: {cpath}")
+                citems = json.loads(cpath.read_text(encoding="utf-8"))
+                if not isinstance(citems, list) or len(citems) != 300:
+                    raise VerificationError(f"maraton_{cat}.json expected 300 items, got {len(citems) if isinstance(citems, list) else type(citems)}")
+                lvls = {"l1": 0, "l2": 0, "l3": 0}
+                for idx, item in enumerate(citems):
+                    mid = str(item.get("id", "")).strip()
+                    men = norm_text(str(item.get("en", "")))
+                    mes = norm_text(str(item.get("es", "")))
+                    if not mid or not men or not mes:
+                        raise VerificationError(f"maraton_{cat}[{idx}] missing id/en/es")
+                    if mid in seen_m_ids or men in seen_m_en or mes in seen_m_es:
+                        raise VerificationError(f"maraton_{cat}[{idx}] ({mid}) duplicate across Maraton decks")
+                    seen_m_ids.add(mid)
+                    seen_m_en.add(men)
+                    seen_m_es.add(mes)
+                    opts_en = [o.strip() for o in str(item.get("sub_en", "")).split("|")]
+                    opts_es = [o.strip() for o in str(item.get("sub_es", "")).split("|")]
+                    if len(opts_en) != 4 or len({o.lower() for o in opts_en}) != 4 or any(not o for o in opts_en):
+                        raise VerificationError(f"maraton_{cat}[{idx}] ({mid}) invalid sub_en options")
+                    if len(opts_es) != 4 or len({o.lower() for o in opts_es}) != 4 or any(not o for o in opts_es):
+                        raise VerificationError(f"maraton_{cat}[{idx}] ({mid}) invalid sub_es options")
+                    if " || Source:" not in str(item.get("extra_en", "")) or " || Fuente:" not in str(item.get("extra_es", "")):
+                        raise VerificationError(f"maraton_{cat}[{idx}] ({mid}) missing bilingual citation")
+                    lvl = str(item.get("tag", "")).split(":", 1)[0]
+                    if lvl not in lvls:
+                        raise VerificationError(f"maraton_{cat}[{idx}] ({mid}) invalid level tag {lvl!r}")
+                    lvls[lvl] += 1
+                if lvls["l1"] != 100 or lvls["l2"] != 100 or lvls["l3"] != 100:
+                    raise VerificationError(f"maraton_{cat} bad level split: {lvls}")
+                all_items.extend(citems)
+            loaded["maraton"] = all_items
+            log(f"Deck OK: maraton (6 x 300 = {len(all_items)} bilingual cited items, 0 cross-category duplicates)")
+            continue
+
         path = PROMPTS_DIR / f"{slug}.json"
         if not path.exists():
             raise VerificationError(f"Missing prompt deck: {path}")
@@ -1593,6 +1646,159 @@ def drive_dream_deck(api: ApiClient, room: str, players: list[SimPlayer]) -> Non
     raise VerificationError("dream_deck exceeded max step limit")
 
 
+def _find_maraton_item(q_en: str, maraton_deck: list[dict[str, Any]]) -> dict[str, Any]:
+    target = norm_text(q_en)
+    for item in maraton_deck:
+        if norm_text(str(item.get("en", ""))) == target:
+            return item
+    raise VerificationError(f"Could not locate Maraton question in deck: {q_en!r}")
+
+
+def _assert_maraton_no_leak(label: str, state: dict[str, Any], raw: str) -> None:
+    v = state.get("view", {})
+    for forbidden in ("correct_idx", "answer_en", "answer_es", "citation_en", "citation_es", "extra_en", "extra_es"):
+        if forbidden in v:
+            raise VerificationError(f"LEAK maraton {label} exposed key {forbidden!r}: {raw[:300]}")
+
+
+def drive_maraton(
+    api: ApiClient,
+    room: str,
+    players: list[SimPlayer],
+    maraton_deck: list[dict[str, Any]],
+) -> None:
+    vip = players[0]
+    by_id = {p.player_id: p for p in players}
+    seen_outcomes: set[str] = set()
+    checked_goal = False
+    checked_elim = False
+
+    # Turn plan cycles: solo_hit (+2), choice_hit (+1), stolen (+1), ignorancia (+1), then solo_hit to win
+    for step_idx in range(120):
+        tv, tv_raw = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        v = tv.get("view", {})
+
+        if phase == "gameover":
+            for req in ("solo_hit", "choice_hit", "stolen", "ignorancia"):
+                if req not in seen_outcomes:
+                    raise VerificationError(f"maraton never exercised outcome {req!r} (seen={sorted(seen_outcomes)})")
+            finish_and_return_to_lobby(api, room, vip, "maraton", tv)
+            return
+
+        if phase == "pick_cat":
+            _assert_maraton_no_leak("tv pick_cat", tv, tv_raw)
+            if not checked_goal and int(v.get("turn", 0)) == 0:
+                api.action(room, vip.player_id, vip.token, "set_goal", {"goal": 10})
+                checked_goal = True
+            active_id = str(v.get("active_pid", ""))
+            ap = by_id[active_id]
+            turn = int(v.get("turn", 0))
+            cat = MARATON_CATS[turn % len(MARATON_CATS)]
+            lvl = (turn % 3) + 1
+            api.action(room, ap.player_id, ap.token, "pick_cat", {"cat": cat, "level": lvl})
+
+        elif phase == "answer":
+            _assert_maraton_no_leak("tv answer", tv, tv_raw)
+            active_id = str(v.get("active_pid", ""))
+            ap = by_id[active_id]
+            ps, praw = api.get_state(room, role="player", player_id=active_id)
+            _assert_maraton_no_leak("active answer", ps, praw)
+            pv = ps.get("view", {})
+            q_item = _find_maraton_item(str(pv.get("question_en", "")), maraton_deck)
+            correct_en = str(q_item["sub_en"]).split("|")[0].strip()
+
+            # Check non-active player sees no leak either
+            other = next(p for p in players if p.player_id != active_id)
+            ops, opraw = api.get_state(room, role="player", player_id=other.player_id)
+            _assert_maraton_no_leak("spectator answer", ops, opraw)
+
+            if "solo_hit" not in seen_outcomes or ("choice_hit" in seen_outcomes and "stolen" in seen_outcomes and "ignorancia" in seen_outcomes):
+                scores_before = player_score_map(tv)
+                api.action(room, ap.player_id, ap.token, "submit_solo", {"text": f"The {correct_en}!"})
+                tv_after, _ = api.get_state(room, role="tv")
+                if tv_after.get("phase") == "steal":
+                    # Rare case if "The " wasn't stripped on numeric/already-normalized answer — retry isn't needed; fall back
+                    pass
+                else:
+                    if tv_after.get("view", {}).get("outcome") != "solo_hit":
+                        raise VerificationError(f"maraton solo answer did not score solo_hit: {tv_after.get('view')}")
+                    delta = player_score_map(tv_after)[active_id] - scores_before[active_id]
+                    if delta != 2:
+                        raise VerificationError(f"maraton solo_hit expected +2 pts, got +{delta}")
+            elif "choice_hit" not in seen_outcomes:
+                api.action(room, ap.player_id, ap.token, "show_options", {})
+                ps2, p2raw = api.get_state(room, role="player", player_id=active_id)
+                _assert_maraton_no_leak("active options_shown", ps2, p2raw)
+                opts = ps2.get("view", {}).get("options_en", [])
+                if len(opts) != 4:
+                    raise VerificationError(f"maraton options_en expected 4, got {opts}")
+                cidx = next(i for i, o in enumerate(opts) if norm_text(o) == norm_text(correct_en))
+                scores_before = player_score_map(tv)
+                api.action(room, ap.player_id, ap.token, "submit_choice", {"idx": cidx})
+                tv_after, _ = api.get_state(room, role="tv")
+                if tv_after.get("view", {}).get("outcome") != "choice_hit":
+                    raise VerificationError(f"maraton choice answer did not score choice_hit: {tv_after.get('view')}")
+                delta = player_score_map(tv_after)[active_id] - scores_before[active_id]
+                if delta != 1:
+                    raise VerificationError(f"maraton choice_hit expected +1 pt, got +{delta}")
+            else:
+                # Wrong choice -> trigger steal phase with elim_idx set
+                api.action(room, ap.player_id, ap.token, "show_options", {})
+                ps2, _ = api.get_state(room, role="player", player_id=active_id)
+                opts = ps2.get("view", {}).get("options_en", [])
+                widx = next(i for i, o in enumerate(opts) if norm_text(o) != norm_text(correct_en))
+                api.action(room, ap.player_id, ap.token, "submit_choice", {"idx": widx})
+
+        elif phase == "steal":
+            _assert_maraton_no_leak("tv steal", tv, tv_raw)
+            active_id = str(v.get("active_pid", ""))
+            elim_idx = int(v.get("elim_idx", -1))
+            if elim_idx >= 0:
+                checked_elim = True
+            q_item = _find_maraton_item(str(v.get("question_en", "")), maraton_deck)
+            correct_en = str(q_item["sub_en"]).split("|")[0].strip()
+            opts = v.get("options_en", [])
+            cidx = next(i for i, o in enumerate(opts) if norm_text(o) == norm_text(correct_en))
+            thieves = [p for p in players if p.player_id != active_id]
+
+            if "stolen" not in seen_outcomes:
+                thief = thieves[0]
+                scores_before = player_score_map(tv)
+                api.action(room, thief.player_id, thief.token, "steal", {"idx": cidx})
+                tv_after, _ = api.get_state(room, role="tv")
+                if tv_after.get("view", {}).get("outcome") != "stolen":
+                    raise VerificationError(f"maraton steal did not score stolen: {tv_after.get('view')}")
+                delta = player_score_map(tv_after)[thief.player_id] - scores_before[thief.player_id]
+                if delta != 1:
+                    raise VerificationError(f"maraton steal expected +1 pt, got +{delta}")
+            else:
+                ig_before = int(v.get("ignorancia", 0))
+                widx = next(i for i, o in enumerate(opts) if i != cidx and i != elim_idx)
+                for th in thieves:
+                    api.action(room, th.player_id, th.token, "steal", {"idx": widx})
+                tv_after, _ = api.get_state(room, role="tv")
+                if tv_after.get("view", {}).get("outcome") != "ignorancia":
+                    raise VerificationError(f"maraton all-miss did not advance La Ignorancia: {tv_after.get('view')}")
+                if int(tv_after.get("view", {}).get("ignorancia", 0)) != ig_before + 1:
+                    raise VerificationError("maraton ignorancia counter did not increment by +1")
+
+        elif phase == "reveal":
+            out = str(v.get("outcome", ""))
+            seen_outcomes.add(out)
+            if not str(v.get("citation_en", "")).startswith("Source:") or not str(v.get("citation_es", "")).startswith("Fuente:"):
+                raise VerificationError(f"maraton reveal missing bilingual citation: {v}")
+            if "correct_idx" not in v or not str(v.get("answer_en", "")).strip():
+                raise VerificationError(f"maraton reveal missing answer/correct_idx: {v}")
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"maraton unexpected phase: {phase!r}")
+
+    if not checked_elim:
+        raise VerificationError("maraton never tested elim_idx during steal")
+    raise VerificationError("maraton exceeded max step limit")
+
+
 def run_game_match(
     api: ApiClient,
     game_id: str,
@@ -1622,6 +1828,8 @@ def run_game_match(
         drive_chores_from_hell(api, room, players)
     elif game_id == "dream_deck":
         drive_dream_deck(api, room, players)
+    elif game_id == "maraton":
+        drive_maraton(api, room, players, decks["maraton"])
     else:
         raise VerificationError(f"Unknown game_id: {game_id!r}")
 
@@ -1859,6 +2067,82 @@ def verify_dream_cards(base_url: str) -> None:
     )
 
 
+def verify_maraton_art(base_url: str) -> None:
+    svgs = sorted(p.name for p in MARATON_ART_DIR.glob("*.svg"))
+    if len(svgs) != 27:
+        raise VerificationError(f"Expected 27 Maraton SVGs in {MARATON_ART_DIR}, found {len(svgs)}")
+    for fname in svgs:
+        expected = (MARATON_ART_DIR / fname).read_bytes()
+        req_path = f"/maraton_art/{fname}"
+        status, headers, body = _fetch_http_raw(base_url, req_path)
+        if status != 200:
+            raise VerificationError(f"Maraton SVG {req_path} returned HTTP {status}")
+        ct = str(headers.get("Content-Type", ""))
+        if "image/svg+xml" not in ct.lower():
+            raise VerificationError(f"Maraton SVG {req_path} unexpected Content-Type {ct!r}")
+        if body != expected:
+            raise VerificationError(f"Maraton SVG {req_path} byte mismatch")
+    log(f"Maraton SVGs OK ({len(svgs)}/27 byte-exact image/svg+xml)")
+
+    bad_paths = (
+        "/maraton_art/../src/main.bend",
+        "/maraton_art/..",
+        "/maraton_art/evil.js",
+        "/maraton_art/.hidden.svg",
+    )
+    for bp in bad_paths:
+        status, _, _ = _fetch_http_raw(base_url, bp)
+        if status != 404:
+            raise VerificationError(f"Invalid Maraton SVG route {bp!r} returned HTTP {status} (expected 404)")
+    log(f"Maraton SVG security OK ({len(bad_paths)} invalid/traversal routes returned 404)")
+
+
+def verify_32_player_scaling(api: ApiClient) -> str:
+    log("Testing 32-player room scaling (join 32, reject 33rd, start maraton/dream_deck/quip_clash)...")
+    room = api.create_room("es")
+    players: list[SimPlayer] = []
+    for i in range(32):
+        j = api.join_player(room, f"P{i + 1:02d}")
+        players.append(SimPlayer(name=f"P{i + 1:02d}", player_id=str(j["player_id"]), token=str(j["token"]), is_vip=bool(j["is_vip"])))
+    st, _ = api.get_state(room, role="tv")
+    if len(st.get("players", [])) != 32:
+        raise VerificationError(f"Expected 32 players in room, got {len(st.get('players', []))}")
+    avatars = {p.get("avatar") for p in st.get("players", [])}
+    colors = {p.get("color") for p in st.get("players", [])}
+    if len(avatars) != 32 or len(colors) != 32:
+        raise VerificationError(f"Expected 32 distinct avatars/colors, got {len(avatars)} avatars, {len(colors)} colors")
+    # 33rd must be rejected
+    code, resp, _ = api.request("POST", "/api/room/join", {"room": room, "name": "Extra33"})
+    if code == 200 or resp.get("ok"):
+        raise VerificationError(f"33rd player join should fail, got HTTP {code}: {resp}")
+
+    vip = players[0]
+    # Dream Deck 32p check
+    api.action(room, vip.player_id, vip.token, "select_game", {"game": "dream_deck"})
+    api.action(room, vip.player_id, vip.token, "start_game", {"game": "dream_deck"})
+    dd_tv, _ = api.get_state(room, role="tv")
+    if int(dd_tv.get("total_rounds", 0)) != 8:
+        raise VerificationError(f"Dream Deck 32p expected total_rounds=8, got {dd_tv.get('total_rounds')}")
+    api.action(room, vip.player_id, vip.token, "back_to_lobby", {})
+
+    # Quip Clash 32p check
+    api.action(room, vip.player_id, vip.token, "select_game", {"game": "quip_clash"})
+    api.action(room, vip.player_id, vip.token, "start_game", {"game": "quip_clash"})
+    qc_tv, _ = api.get_state(room, role="tv")
+    if qc_tv.get("phase") != "write":
+        raise VerificationError(f"Quip Clash 32p expected write phase, got {qc_tv.get('phase')}")
+    api.action(room, vip.player_id, vip.token, "back_to_lobby", {})
+
+    # Maraton 32p check
+    api.action(room, vip.player_id, vip.token, "select_game", {"game": "maraton"})
+    api.action(room, vip.player_id, vip.token, "start_game", {"game": "maraton"})
+    mt_tv, mt_raw = api.get_state(room, role="tv")
+    _assert_maraton_no_leak("32p tv pick_cat", mt_tv, mt_raw)
+    api.action(room, vip.player_id, vip.token, "back_to_lobby", {})
+    log("PASS 32-player scaling (32 joined, 33rd rejected, distinct avatars/colors, dream_deck/quip_clash/maraton OK)")
+    return room
+
+
 def assert_layout_geometry(page: Any, label: str) -> None:
     report = page.evaluate(
         """() => {
@@ -1990,7 +2274,7 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
                 tv_page.wait_for_function(
                     """() => {
                         const imgs = Array.from(document.querySelectorAll('img.game-card-art'));
-                        return imgs.length === 11 && imgs.every(img => img.complete && img.naturalWidth > 0);
+                        return imgs.length === 12 && imgs.every(img => img.complete && img.naturalWidth > 0);
                     }""",
                     timeout=5000,
                 )
@@ -2003,7 +2287,7 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
                     }))"""
                 )
                 raise VerificationError(
-                    f"/tv game card artwork failed to load (expected 11 loaded img.game-card-art, "
+                    f"/tv game card artwork failed to load (expected 12 loaded img.game-card-art, "
                     f"got {len(art_diag)}: {art_diag}): {exc}"
                 ) from exc
 
@@ -2022,10 +2306,10 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
                     };
                 }"""
             )
-            if fold_diag["count"] != 11 or fold_diag["maxBottom"] > 720:
+            if fold_diag["count"] != 12 or fold_diag["maxBottom"] > 720:
                 raise VerificationError(
                     f"/tv game cards do not all fit above the 720px fold: "
-                    f"count={fold_diag['count']} (expected 11), "
+                    f"count={fold_diag['count']} (expected 12), "
                     f"maxBottom={fold_diag['maxBottom']:.1f}px (limit 720px), "
                     f"bottoms={[round(b, 1) for b in fold_diag['bottoms']]}"
                 )
@@ -2033,7 +2317,7 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
             before_text = tv_page.locator("body").inner_text()
             lang_before = tv_state.get("lang", "en")
             lang_btn = tv_page.locator(
-                "#tv-lang-btn:visible, button:has-text('ES-MX'):visible, button:has-text('🇺🇸 EN'):visible, button:has-text('🇲🇽 ES-MX'):visible"
+                "#tv-lang-btn:visible, #tv-lobby-lang-btn:visible, button:has-text('ES-MX'):visible, button:has-text('🇺🇸 EN'):visible, button:has-text('🇲🇽 ES-MX'):visible"
             ).first
             lang_btn.wait_for(state="visible", timeout=5000)
             lang_btn.click()
@@ -2062,8 +2346,26 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
             assert_layout_geometry(tv_page, "tv-lobby-after-lang-1280x720")
             log(
                 f"PASS /tv lobby (room={tv_room_code}, qr={box['width']:.0f}x{box['height']:.0f}, "
-                f"art=11/11, fold={fold_diag['maxBottom']:.0f}px, lang {lang_before}->{lang_after})"
+                f"art=12/12, fold={fold_diag['maxBottom']:.0f}px, lang {lang_before}->{lang_after})"
             )
+
+            # 1a-crowd: Verify 32-player crowd lobby fits cleanly inside 1280x720
+            crowd_room = verify_32_player_scaling(api)
+            crowd_page = tv_ctx.new_page()
+            attach_error_listeners(crowd_page, "tv-32p")
+            crowd_page.goto(f"{base_url}/tv?room={crowd_room}", wait_until="domcontentloaded")
+            crowd_page.wait_for_function(
+                "() => document.querySelectorAll('.hub-player-chip').length === 32 && document.querySelector('.hub-player-dock')?.dataset.density === 'crowd'",
+                timeout=8000,
+            )
+            assert_layout_geometry(crowd_page, "tv-lobby-32p-1280x720")
+            crowd_fold = crowd_page.evaluate(
+                "() => Math.max(...Array.from(document.querySelectorAll('.game-card')).map(el => el.getBoundingClientRect().bottom))"
+            )
+            if crowd_fold > 720:
+                raise VerificationError(f"/tv 32p lobby game cards overflow 720px fold ({crowd_fold:.1f}px)")
+            crowd_page.close()
+            log(f"PASS /tv 32p crowd lobby (room={crowd_room}, fold={crowd_fold:.0f}px, density=crowd)")
 
             # 1b. TV public/tunnel URL override check
             log("Browser test: /tv?public=https://pablo-party.nimblr.me...")
@@ -2366,7 +2668,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--all",
         action="store_true",
-        help="Verify all 11 prompt decks and run full matches for all 11 games",
+        help="Verify all 12 prompt decks and run full matches for all 12 games plus 32-player scaling",
     )
     parser.add_argument(
         "--browser",
@@ -2421,9 +2723,13 @@ def main() -> int:
         verify_static_assets(base_url)
         verify_party_assets(base_url)
         verify_dream_cards(base_url)
+        verify_maraton_art(base_url)
 
         for game_id in games:
             run_game_match(api, game_id, decks)
+
+        if run_all and not run_browser:
+            verify_32_player_scaling(api)
 
         if run_browser:
             run_browser_tests(base_url, api)

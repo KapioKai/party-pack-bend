@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <defs>
+    <clipPath id="t16_clip"><rect x="10" y="10" width="380" height="220" rx="11"/></clipPath>
+    <filter id="t16_glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="t16_sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#080a0d" flood-opacity="0.5"/>
+    </filter>
+    <radialGradient id="t16_vig" cx="0.5" cy="0.48" r="0.68">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.00"/>
+      <stop offset="68%" stop-color="#000000" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#05070a" stop-opacity="0.28"/>
+    </radialGradient>
+    <linearGradient id="t16_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e0836"/>
+      <stop offset="44%" stop-color="#9e1c5c"/>
+      <stop offset="78%" stop-color="#ff7b00"/>
+      <stop offset="100%" stop-color="#ffe58f"/>
+    </linearGradient>
+    <linearGradient id="t16_stone_l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f0c892"/>
+      <stop offset="100%" stop-color="#c98650"/>
+    </linearGradient>
+    <linearGradient id="t16_stone_d" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a482c"/>
+      <stop offset="100%" stop-color="#471e14"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="400" height="240" fill="#0d0b0a"/>
+  <g clip-path="url(#t16_clip)">
+    <rect x="10" y="10" width="380" height="220" fill="url(#t16_sky)"/>
+    <!-- Soft twilight cloud wisps -->
+    <path d="M22,78 Q66,64 114,76" fill="none" stroke="#ff9ebb" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+    <path d="M292,84 Q334,70 374,80" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+    <!-- Giant Carved Sun-Calendar Medallion Halo Rising Behind Pyramid -->
+    <circle cx="200" cy="106" r="78" fill="#ff9f1c" opacity="0.30"/>
+    <circle cx="200" cy="106" r="58" fill="#ffb703" opacity="0.90" stroke="#7f2a00" stroke-width="2.0"/>
+    <circle cx="200" cy="106" r="44" fill="none" stroke="#fff3c4" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <circle cx="200" cy="106" r="28" fill="none" stroke="#7f2a00" stroke-width="2.4"/>
+    <line x1="258.0" y1="106.0" x2="274.0" y2="106.0" stroke="#ffe8a3" stroke-width="3.2"/><circle cx="250.0" cy="106.0" r="2.2" fill="#7f2a00"/><line x1="253.6" y1="128.2" x2="268.4" y2="134.3" stroke="#ffe8a3" stroke-width="3.2"/><line x1="241.0" y1="147.0" x2="252.3" y2="158.3" stroke="#ffe8a3" stroke-width="3.2"/><circle cx="235.4" cy="141.4" r="2.2" fill="#7f2a00"/><line x1="222.2" y1="159.6" x2="228.3" y2="174.4" stroke="#ffe8a3" stroke-width="3.2"/><line x1="200.0" y1="164.0" x2="200.0" y2="180.0" stroke="#ffe8a3" stroke-width="3.2"/><circle cx="200.0" cy="156.0" r="2.2" fill="#7f2a00"/><line x1="177.8" y1="159.6" x2="171.7" y2="174.4" stroke="#ffe8a3" stroke-width="3.2"/><line x1="159.0" y1="147.0" x2="147.7" y2="158.3" stroke="#ffe8a3" stroke-width="3.2"/><circle cx="164.6" cy="141.4" r="2.2" fill="#7f2a00"/><line x1="146.4" y1="128.2" x2="131.6" y2="134.3" stroke="#ffe8a3" stroke-width="3.2"/><line x1="142.0" y1="106.0" x2="126.0" y2="106.0" stroke="#ffe8a3" stroke-width="3.2"/><circle cx="150.0" cy="106.0" r="2.2" fill="#7f2a00"/><line x1="146.4" y1="83.8" x2="131.6" y2="77.7" stroke="#ffe8a3" stroke-width="3.2"/><line x1="159.0" y1="65.0" x2="147.7" y2="53.7" stroke="#ffe8a3" stroke-width="3.2"/><circle cx="164.6" cy="70.6" r="2.2" fill="#7f2a00"/><line x1="177.8" y1="52.4" x2="171.7" y2="37.6" stroke="#ffe8a3" stroke-width="3.2"/><line x1="200.0" y1="48.0" x2="200.0" y2="32.0" stroke="#ffe8a3" stroke-width="3.2"/><circle cx="200.0" cy="56.0" r="2.2" fill="#7f2a00"/><line x1="222.2" y1="52.4" x2="228.3" y2="37.6" stroke="#ffe8a3" stroke-width="3.2"/><line x1="241.0" y1="65.0" x2="252.3" y2="53.7" stroke="#ffe8a3" stroke-width="3.2"/><circle cx="235.4" cy="70.6" r="2.2" fill="#7f2a00"/><line x1="253.6" y1="83.8" x2="268.4" y2="77.7" stroke="#ffe8a3" stroke-width="3.2"/>
+    <!-- Stepped Chichen Itza / Teotihuacan Pyramid with Masonry Texture -->
+    <g filter="url(#t16_sh)">
+      <polygon points="48,188 352,188 338,168 62,168" fill="url(#t16_stone_l)" stroke="#140e0b" stroke-width="1.3"/>
+      <polygon points="72,168 328,168 314,148 86,148" fill="url(#t16_stone_l)" stroke="#140e0b" stroke-width="1.3"/>
+      <polygon points="96,148 304,148 290,129 110,129" fill="url(#t16_stone_l)" stroke="#140e0b" stroke-width="1.3"/>
+      <polygon points="120,129 280,129 266,112 134,112" fill="url(#t16_stone_l)" stroke="#140e0b" stroke-width="1.3"/>
+      <polygon points="144,112 256,112 244,96 156,96" fill="url(#t16_stone_l)" stroke="#140e0b" stroke-width="1.3"/>
+      <polygon points="244,96 256,112 352,188 268,188 214,96" fill="url(#t16_stone_d)" opacity="0.45"/>
+      <!-- Masonry joints -->
+      <g stroke="#7f3b1e" stroke-width="0.9" opacity="0.45">
+        <line x1="100" y1="168" x2="100" y2="188"/><line x1="138" y1="168" x2="138" y2="188"/>
+        <line x1="274" y1="168" x2="274" y2="188"/><line x1="312" y1="168" x2="312" y2="188"/>
+        <line x1="126" y1="148" x2="126" y2="168"/><line x1="280" y1="148" x2="280" y2="168"/>
+      </g>
+      <rect x="172" y="72" width="56" height="24" fill="#f0c892" stroke="#140e0b" stroke-width="1.5"/>
+      <rect x="190" y="78" width="20" height="18" fill="#2e140c"/>
+      <ellipse cx="200" cy="92" rx="6" ry="3.5" fill="#ff9f1c" opacity="0.72"/>
+      <polygon points="184,96 216,96 238,188 162,188" fill="#faedcd" stroke="#140e0b" stroke-width="1.4"/>
+      <line x1="184" y1="96" x2="162" y2="188" stroke="#7f2a00" stroke-width="3.2"/>
+      <line x1="216" y1="96" x2="238" y2="188" stroke="#7f2a00" stroke-width="3.2"/>
+      <line x1="180" y1="114" x2="220" y2="114" stroke="#8a482c" stroke-width="1.3"/>
+      <line x1="175" y1="132" x2="225" y2="132" stroke="#8a482c" stroke-width="1.3"/>
+      <line x1="170" y1="150" x2="230" y2="150" stroke="#8a482c" stroke-width="1.3"/>
+      <line x1="166" y1="168" x2="234" y2="168" stroke="#8a482c" stroke-width="1.3"/>
+    </g>
+    <path d="M10,186 Q200,176 390,186 L390,230 L10,230 Z" fill="#1b1224"/>
+    <path d="M55.2,198.0 Q36.9,193.8 20.7,193.3 Q35.8,202.7 48.8,214.0 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M58.0,199.8 Q39.9,186.5 23.0,178.0 Q36.0,194.7 46.0,212.2 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M59.9,202.5 Q46.6,180.2 32.9,163.2 Q40.1,186.7 44.1,209.5 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M60.6,205.4 Q55.6,176.6 48.3,153.3 Q47.2,180.9 43.4,206.6 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M60.2,208.7 Q65.6,182.3 67.0,159.7 Q56.3,182.9 43.8,203.3 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M58.6,211.6 Q71.2,191.9 79.1,173.7 Q62.7,188.6 45.4,200.4 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M56.1,213.6 Q71.9,201.8 83.4,189.3 Q65.7,195.3 47.9,198.4 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+    <path d="M351.1,198.3 Q333.4,194.3 317.8,193.8 Q332.4,202.8 344.9,213.7 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M353.8,200.0 Q336.4,187.3 320.1,179.0 Q332.6,195.1 342.2,212.0 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M355.6,202.6 Q342.8,181.1 329.6,164.8 Q336.5,187.4 340.4,209.4 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M356.3,205.4 Q351.4,177.7 344.5,155.3 Q343.4,181.9 339.7,206.6 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M355.9,208.6 Q361.1,183.2 362.5,161.4 Q352.2,183.7 340.1,203.4 Z" fill="#2a9d8f" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M354.4,211.3 Q366.5,192.4 374.1,174.9 Q358.3,189.2 341.6,200.7 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+<path d="M351.9,213.3 Q367.2,201.9 378.3,189.9 Q361.2,195.7 344.1,198.7 Z" fill="#0d6658" stroke="#140e0b" stroke-width="0.6" stroke-opacity="0.55"/>
+    <path d="M94.0,42.0 L95.4,46.6 L100.0,48.0 L95.4,49.4 L94.0,54.0 L92.6,49.4 L88.0,48.0 L92.6,46.6 Z" fill="#ffe8a3" opacity="0.92"/>
+    <path d="M308.0,38.5 L309.3,42.7 L313.5,44.0 L309.3,45.3 L308.0,49.5 L306.7,45.3 L302.5,44.0 L306.7,42.7 Z" fill="#ffd6ea" opacity="0.92"/>
+    <rect x="10.0" y="10.0" width="380.0" height="220.0" rx="11.0" fill="url(#t16_vig)"/>
+  </g>
+  <rect x="6.0" y="6.0" width="388.0" height="228.0" rx="14.0" fill="none" stroke="#faf2df" stroke-width="2.4"/>
+<rect x="10.0" y="10.0" width="380.0" height="220.0" rx="11.0" fill="none" stroke="#140e0b" stroke-width="2.2"/>
+<rect x="12.5" y="12.5" width="375.0" height="215.0" rx="9.0" fill="none" stroke="#ffb703" stroke-width="1.0" opacity="0.88"/>
+<polygon points="16.0,12.4 19.6,16.0 16.0,19.6 12.4,16.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.7"/><circle cx="16.0" cy="16.0" r="1.1" fill="#faf2df"/>
+<polygon points="384.0,12.4 387.6,16.0 384.0,19.6 380.4,16.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.7"/><circle cx="384.0" cy="16.0" r="1.1" fill="#faf2df"/>
+<polygon points="16.0,220.4 19.6,224.0 16.0,227.6 12.4,224.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.7"/><circle cx="16.0" cy="224.0" r="1.1" fill="#faf2df"/>
+<polygon points="384.0,220.4 387.6,224.0 384.0,227.6 380.4,224.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.7"/><circle cx="384.0" cy="224.0" r="1.1" fill="#faf2df"/>
+</svg>

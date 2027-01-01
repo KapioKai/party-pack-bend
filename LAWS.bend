@@ -13,6 +13,8 @@ import ./src/games/housemate_chaos.bend as GH
 import ./src/games/chores_from_hell.bend as GCF
 import ./src/games/sort_sprint.bend as GSS
 import ./src/games/dream_deck.bend as GDD
+import ./src/games/maraton.bend as GM
+import ./src/engine.bend as Eng
 import ./src/asset_path.bend as AP
 
 # --- 1. Viewport & Non-Overlapping UI (src/ui_layout.bend) ---
@@ -539,5 +541,120 @@ law dream_deck_scoring_partial_sweet_spot:
           String.eq(GDD.dixit_outcome(1, 3), "sweet")
         )
       )
+    )
+  ) == True{} : Bool}
+
+# --- 10. Maratón & 32-Player Scaling Laws ---
+
+law maraton_scoring:
+  {Bool.and(
+    U32.is_eq(GM.maraton_solo_points(), 2),
+    Bool.and(
+      U32.is_eq(GM.maraton_options_points(), 1),
+      Bool.and(
+        U32.is_eq(GM.maraton_steal_points(), 1),
+        U32.is_eq(GM.maraton_ignorancia_points(), 1)
+      )
+    )
+  ) == True{} : Bool}
+
+law maraton_no_leak:
+  {Bool.and(
+    Bool.not(GM.maraton_can_reveal_answer("pick_cat")),
+    Bool.and(
+      Bool.not(GM.maraton_can_reveal_answer("answer")),
+      Bool.and(
+        Bool.not(GM.maraton_can_reveal_answer("steal")),
+        GM.maraton_can_reveal_answer("reveal")
+      )
+    )
+  ) == True{} : Bool}
+
+def sample_maraton_state() -> T.GameState:
+  T.GS_Maraton{
+    T.MBank{Nil{}, Nil{}, Nil{}, Nil{}, Nil{}, Nil{}},
+    T.PItem{"m1", "Capital of France?", "¿Capital de Francia?", "Paris|Lyon|Nice|Marseille", "París|Lyon|Niza|Marsella", "City of Light || Source: Britannica", "Ciudad Luz || Fuente: Britannica", "l1:art_capitals"},
+    Nil{},
+    Nil{},
+    0,
+    [
+      T.KVPair{"turn", "0"},
+      T.KVPair{"goal", "10"},
+      T.KVPair{"ignorancia", "0"},
+      T.KVPair{"ignorancia_won", "0"},
+      T.KVPair{"cat", "geography"},
+      T.KVPair{"level", "1"},
+      T.KVPair{"art", "art_capitals"},
+      T.KVPair{"options_shown", "0"},
+      T.KVPair{"elim_idx", ""},
+      T.KVPair{"perm_idx", "0"},
+      T.KVPair{"correct_idx", "0"},
+      T.KVPair{"outcome", "solo_hit"},
+      T.KVPair{"winner_id", "p1"},
+      T.KVPair{"points_awarded", "2"}
+    ]
+  }
+
+def maraton_view_leaks(v: String) -> Bool:
+  +s = v
+  Bool.or(
+    String.contains(s, "correct_idx"),
+    Bool.or(
+      String.contains(s, "answer_en"),
+      Bool.or(
+        String.contains(s, "answer_es"),
+        Bool.or(
+          String.contains(s, "citation_en"),
+          String.contains(s, "citation_es")
+        )
+      )
+    )
+  )
+
+law maraton_render_hides_secret:
+  {Bool.and(
+    Bool.not(maraton_view_leaks(GM.render_view(sample_maraton_state(), sample_players_2(), "pick_cat", 1, 10, T.LangEN{}, True{}, ""))),
+    Bool.and(
+      Bool.not(maraton_view_leaks(GM.render_view(sample_maraton_state(), sample_players_2(), "answer", 1, 10, T.LangEN{}, False{}, "p1"))),
+      Bool.and(
+        Bool.not(maraton_view_leaks(GM.render_view(sample_maraton_state(), sample_players_2(), "steal", 1, 10, T.LangEN{}, False{}, "p2"))),
+        String.contains(GM.render_view(sample_maraton_state(), sample_players_2(), "reveal", 1, 10, T.LangEN{}, True{}, ""), "\"correct_idx\":0")
+      )
+    )
+  ) == True{} : Bool}
+
+law maraton_normalize:
+  {Bool.and(
+    String.eq(GM.maraton_normalize_solo("El Antiguo Egipto!"), "antiguo egipto"),
+    String.eq(GM.maraton_normalize_solo("The Red Planet"), "red planet")
+  ) == True{} : Bool}
+
+law maraton_art_safe:
+  {Bool.and(
+    asset_route_is_none(AP.resolve_asset_route("/maraton_art/../secret.svg")),
+    Bool.and(
+      asset_route_is_text(AP.resolve_asset_route("/maraton_art/lobby_card.svg"), "web/maraton_art/lobby_card.svg", "image/svg+xml; charset=utf-8"),
+      asset_route_is_none(AP.resolve_asset_route("/maraton_art/evil.js"))
+    )
+  ) == True{} : Bool}
+
+law room_cap_32p:
+  {Bool.and(
+    Eng.room_can_join(31),
+    Bool.and(
+      Bool.not(Eng.room_can_join(32)),
+      Bool.and(
+        Bool.not(String.eq(Eng.avatar_for(0), Eng.avatar_for(15))),
+        Bool.not(String.eq(Eng.color_for(0), Eng.color_for(31)))
+      )
+    )
+  ) == True{} : Bool}
+
+law dream_deck_rounds_32p:
+  {Bool.and(
+    U32.is_eq(GDD.calc_total_rounds(32), 8),
+    Bool.and(
+      U32.is_eq(GDD.calc_total_rounds(4), 4),
+      U32.is_eq(GDD.calc_total_rounds(2), 4)
     )
   ) == True{} : Bool}

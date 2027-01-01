@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "m_gen_1_001",
+    "en": "How many hearts does an octopus have?",
+    "es": "¿Cuántos corazones tiene un pulpo?",
+    "sub_en": "Three|Two|Four|One",
+    "sub_es": "Tres|Dos|Cuatro|Uno",
+    "extra_en": "3, three hearts || Source: Smithsonian Ocean — Cephalopods",
+    "extra_es": "3, tres corazones || Fuente: Smithsonian Ocean — Cefalópodos",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_002",
+    "en": "Botanically speaking, what part of the plant is a tomato?",
+    "es": "Botánicamente, ¿qué es un jitomate?",
+    "sub_en": "A fruit|A root|A stem|A bulb",
+    "sub_es": "Un fruto|Una raíz|Un tallo|Un bulbo",
+    "extra_en": "Fruit, berry || Source: USDA — Plant Classification",
+    "extra_es": "Fruta, baya || Fuente: USDA — Clasificación botánica",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_003",
+    "en": "Who invented the European movable-type mechanical printing press around 1440?",
+    "es": "¿Quién introdujo la imprenta de tipos móviles en Europa hacia 1440?",
+    "sub_en": "Johannes Gutenberg|Leonardo da Vinci|Galileo Galilei|Isaac Newton",
+    "sub_es": "Johannes Gutenberg|Leonardo da Vinci|Galileo Galilei|Isaac Newton",
+    "extra_en": "Gutenberg || Source: Britannica — Johannes Gutenberg",
+    "extra_es": "Gutenberg || Fuente: Enciclopedia Britannica — Johannes Gutenberg",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_004",
+    "en": "Which animal is the largest ever known to live on Earth?",
+    "es": "¿Cuál es el animal más grande que haya vivido en la Tierra?",
+    "sub_en": "Blue whale|African elephant|Woolly mammoth|Colossal squid",
+    "sub_es": "Ballena azul|Elefante africano|Mamut lanudo|Calamar colosal",
+    "extra_en": "Balaenoptera musculus, rorqual || Source: Britannica — Blue Whale",
+    "extra_es": "Balaenoptera musculus, rorcual azul || Fuente: Enciclopedia Britannica — Ballena azul",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_005",
+    "en": "To which plant family do peanuts belong?",
+    "es": "¿A qué grupo de alimentos pertenece botánicamente el cacahuate?",
+    "sub_en": "Legumes|Tree nuts|Tubers|Grains",
+    "sub_es": "Leguminosas|Nueces de árbol|Tubérculos|Cereales",
+    "extra_en": "Legume, Fabaceae, bean family || Source: USDA — Peanuts Overview",
+    "extra_es": "Legumbre, Fabaceae || Fuente: USDA — Información del cacahuate",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_006",
+    "en": "How many minutes are in one standard hour?",
+    "es": "¿Cuántos minutos tiene una hora estándar?",
+    "sub_en": "60|100|30|45",
+    "sub_es": "60|100|30|45",
+    "extra_en": "Sixty, 60 minutes || Source: BIPM — SI Units of Time",
+    "extra_es": "Sesenta, 60 minutos || Fuente: BIPM — Unidades de tiempo",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_007",
+    "en": "Which is the only group of mammals capable of true sustained flight?",
+    "es": "¿Cuál es el único grupo de mamíferos capaz de volar de verdad?",
+    "sub_en": "Bats|Flying squirrels|Sugar gliders|Colugos",
+    "sub_es": "Murciélagos|Ardillas voladoras|Petauros del azúcar|Colugos",
+    "extra_en": "Bat, Chiroptera || Source: Smithsonian Institution — Bats",
+    "extra_es": "Murciélago, quirópteros || Fuente: Instituto Smithsonian — Murciélagos",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_008",
+    "en": "Which ancient natural sweetener can last for millennia without spoiling?",
+    "es": "¿Qué endulzante natural puede conservarse siglos sin echarse a perder?",
+    "sub_en": "Honey|Maple syrup|Molasses|Agave nectar",
+    "sub_es": "Miel|Jarabe de maple|Melaza|Néctar de agave",
+    "extra_en": "Bee honey, raw honey || Source: Smithsonian Magazine — Honey Spoilage",
+    "extra_es": "Miel de abeja || Fuente: Revista Smithsonian — Conservación de la miel",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_009",
+    "en": "How many squares make up a standard chessboard?",
+    "es": "¿Cuántas casillas tiene un tablero estándar de ajedrez?",
+    "sub_en": "64|32|100|81",
+    "sub_es": "64|32|100|81",
+    "extra_en": "Sixty-four, 8x8 || Source: FIDE — Laws of Chess",
+    "extra_es": "Sesenta y cuatro, 8x8 || Fuente: FIDE — Leyes del ajedrez",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_010",
+    "en": "What is the fastest land animal in the world?",
+    "es": "¿Cuál es el animal terrestre más rápido del mundo?",
+    "sub_en": "Cheetah|Pronghorn|Lion|Greyhound",
+    "sub_es": "Guepardo|Berrendo|León|Galgo",
+    "extra_en": "Acinonyx jubatus, hunting leopard || Source: National Geographic — Cheetah",
+    "extra_es": "Chita, Acinonyx jubatus || Fuente: National Geographic — Guepardo",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_011",
+    "en": "What main ingredient is traditionally used to make guacamole?",
+    "es": "¿Cuál es el ingrediente principal tradicional del guacamole?",
+    "sub_en": "Avocado|Tomatillo|Cucumber|Zucchini",
+    "sub_es": "Aguacate|Tomatillo|Pepino|Calabacita",
+    "extra_en": "Avocados, Persea americana || Source: Britannica — Guacamole",
+    "extra_es": "Palta, Persea americana || Fuente: Enciclopedia Britannica — Guacamole",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_012",
+    "en": "Which writing system for the blind uses raised grids of six dots?",
+    "es": "¿Qué sistema de lectura táctil usa celdas de seis puntos en relieve?",
+    "sub_en": "Braille|Morse code|Shorthand|Semaphore",
+    "sub_es": "Braille|Código Morse|Taquigrafía|Semáforo",
+    "extra_en": "Braille system || Source: Britannica — Braille",
+    "extra_es": "Sistema Braille || Fuente: Enciclopedia Britannica — Braille",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_013",
+    "en": "Which bird is famous for being able to fly backward?",
+    "es": "¿Qué ave es famosa por poder volar hacia atrás?",
+    "sub_en": "Hummingbird|Kingfisher|Swift|Swallow",
+    "sub_es": "Colibrí|Martín pescador|Vencejo|Golondrina",
+    "extra_en": "Hummingbirds, Trochilidae || Source: Cornell Lab of Ornithology — Hummingbirds",
+    "extra_es": "Picaflor, chuparrosa || Fuente: Laboratorio de Ornitología de Cornell — Colibríes",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_014",
+    "en": "From which country did sushi originally evolve via fermented rice fish?",
+    "es": "¿Con qué país se asocia mundialmente el sushi moderno?",
+    "sub_en": "Japan|South Korea|Thailand|Vietnam",
+    "sub_es": "Japón|Corea del Sur|Tailandia|Vietnam",
+    "extra_en": "Japanese cuisine || Source: UNESCO Intangible Heritage — Washoku",
+    "extra_es": "Cocina japonesa || Fuente: UNESCO Patrimonio Inmaterial — Washoku",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_015",
+    "en": "What everyday fastener was inspired by burrs sticking to dog fur?",
+    "es": "¿Qué cierre se inventó al observar cardos pegados al pelo de un perro?",
+    "sub_en": "Velcro|Zipper|Safety pin|Button",
+    "sub_es": "Velcro|Cierre|Segurito|Botón",
+    "extra_en": "Hook-and-loop fastener || Source: Smithsonian Magazine — Invention of Velcro",
+    "extra_es": "Cinta de gancho y bucle, velcro || Fuente: Revista Smithsonian — Invención del velcro",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_016",
+    "en": "Which giant plant used by pandas is actually a type of grass?",
+    "es": "¿Qué planta gigante que comen los pandas es en realidad un pasto?",
+    "sub_en": "Bamboo|Sugarcane|Rattan|Papyrus",
+    "sub_es": "Bambú|Caña de azúcar|Ratán|Papiro",
+    "extra_en": "Bamboos, Poaceae || Source: Kew Gardens — Bamboos",
+    "extra_es": "Bambúes, gramínea || Fuente: Real Jardín Botánico de Kew — Bambúes",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_017",
+    "en": "What crop is dried and fermented to make chocolate?",
+    "es": "¿De qué fruto se obtiene el cacao para hacer chocolate?",
+    "sub_en": "Cacao beans|Coffee cherries|Carob pods|Vanilla beans",
+    "sub_es": "Granos de cacao|Cerezas de café|Algarroba|Vainas de vainilla",
+    "extra_en": "Cacao, cocoa, Theobroma cacao || Source: Smithsonian Magazine — History of Chocolate",
+    "extra_es": "Cacao, Theobroma cacao || Fuente: Revista Smithsonian — Historia del chocolate",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_018",
+    "en": "What device uses a magnetized needle to point toward magnetic north?",
+    "es": "¿Qué instrumento usa una aguja imantada para señalar el norte magnético?",
+    "sub_en": "Compass|Sextant|Barometer|Astrolabe",
+    "sub_es": "Brújula|Sextante|Barómetro|Astrolabio",
+    "extra_en": "Magnetic compass || Source: Britannica — Compass",
+    "extra_es": "Brújula magnética || Fuente: Enciclopedia Britannica — Brújula",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_019",
+    "en": "In seahorses, which parent carries the developing eggs in a pouch?",
+    "es": "En los caballitos de mar, ¿qué progenitor lleva los huevos?",
+    "sub_en": "The male|The female|Both equally|Neither",
+    "sub_es": "El macho|La hembra|Ambos por igual|Ninguno",
+    "extra_en": "Male seahorse, father || Source: Monterey Bay Aquarium — Seahorses",
+    "extra_es": "Macho, el padre || Fuente: Acuario de la Bahía de Monterrey — Caballitos de mar",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_020",
+    "en": "Which country is the birthplace of the Day of the Dead tradition?",
+    "es": "¿En qué país nació la tradición del Día de Muertos?",
+    "sub_en": "Mexico|Spain|Colombia|Argentina",
+    "sub_es": "México|España|Colombia|Argentina",
+    "extra_en": "Mexican tradition || Source: UNESCO Intangible Heritage — Day of the Dead",
+    "extra_es": "Tradición mexicana || Fuente: UNESCO Patrimonio Inmaterial — Día de Muertos",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_021",
+    "en": "How many dots represent the letter E in International Morse code?",
+    "es": "¿Cuántos puntos representan la letra E en el código Morse?",
+    "sub_en": "One|Two|Three|Four",
+    "sub_es": "Uno|Dos|Tres|Cuatro",
+    "extra_en": "1, a single dot || Source: ITU — International Morse Code",
+    "extra_es": "1, un punto || Fuente: UIT — Código Morse internacional",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_022",
+    "en": "How many legs does every spider have?",
+    "es": "¿Cuántas patas tiene toda araña?",
+    "sub_en": "Eight|Six|Ten|Twelve",
+    "sub_es": "Ocho|Seis|Diez|Doce",
+    "extra_en": "8, eight legs || Source: Smithsonian Institution — Spiders",
+    "extra_es": "8, ocho patas || Fuente: Instituto Smithsonian — Arañas",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_023",
+    "en": "What is the official currency of Japan?",
+    "es": "¿Cuál es la moneda oficial de Japón?",
+    "sub_en": "Yen|Won|Yuan|Baht",
+    "sub_es": "Yen|Won|Yuan|Baht",
+    "extra_en": "JPY, Japanese yen || Source: ISO 4217 — Currency Codes",
+    "extra_es": "JPY, yen japonés || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_024",
+    "en": "Which tool converts wind energy directly into electrical power?",
+    "es": "¿Qué máquina transforma la fuerza del viento en electricidad?",
+    "sub_en": "Wind turbine|Waterwheel|Steam engine|Diesel generator",
+    "sub_es": "Aerogenerador|Rueda hidráulica|Máquina de vapor|Generador diésel",
+    "extra_en": "Windmill, turbine || Source: U.S. Department of Energy — Wind Turbines",
+    "extra_es": "Turbina eólica || Fuente: Britannica — Energía eólica",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_025",
+    "en": "What material makes up the skeleton of a shark?",
+    "es": "¿De qué material está hecho el esqueleto de un tiburón?",
+    "sub_en": "Cartilage|Bone|Chitin|Keratin",
+    "sub_es": "Cartílago|Hueso|Quitina|Queratina",
+    "extra_en": "Cartilaginous skeleton, gristle || Source: NOAA Fisheries — Sharks",
+    "extra_es": "Tejido cartilaginoso || Fuente: NOAA — Tiburones",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_026",
+    "en": "In which Italian city did modern tomato-topped pizza originate?",
+    "es": "¿En qué ciudad italiana nació la pizza moderna con jitomate?",
+    "sub_en": "Naples|Rome|Milan|Venice",
+    "sub_es": "Nápoles|Roma|Milán|Venecia",
+    "extra_en": "Napoli || Source: UNESCO Intangible Heritage — Neapolitan Pizzaiuolo",
+    "extra_es": "Napoli || Fuente: UNESCO Patrimonio Inmaterial — Arte del pizzaiolo napolitano",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_027",
+    "en": "What instrument helps doctors listen directly to a patient's heartbeat?",
+    "es": "¿Qué instrumento usan los médicos para escuchar el corazón?",
+    "sub_en": "Stethoscope|Otoscope|Sphygmomanometer|Microscope",
+    "sub_es": "Estetoscopio|Otoscopio|Baumanómetro|Microscopio",
+    "extra_en": "Acoustic stethoscope || Source: Smithsonian Institution — Stethoscope",
+    "extra_es": "Fonendoscopio || Fuente: Instituto Smithsonian — Estetoscopio",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_028",
+    "en": "What color is a polar bear's skin underneath its fur?",
+    "es": "¿De qué color es la piel de un oso polar bajo su pelaje?",
+    "sub_en": "Black|White|Pink|Yellow",
+    "sub_es": "Negra|Blanca|Rosa|Amarilla",
+    "extra_en": "Dark, black skin || Source: WWF — Polar Bears",
+    "extra_es": "Negro, piel oscura || Fuente: WWF — Oso polar",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_029",
+    "en": "What grain is used to brew traditional Japanese sake?",
+    "es": "¿Con qué cereal se fermenta el sake japonés tradicional?",
+    "sub_en": "Rice|Barley|Wheat|Corn",
+    "sub_es": "Arroz|Cebada|Trigo|Maíz",
+    "extra_en": "Oryza sativa, polished rice || Source: Britannica — Sake",
+    "extra_es": "Arroz pulido, Oryza sativa || Fuente: Enciclopedia Britannica — Sake",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_030",
+    "en": "How many items are in a baker's dozen?",
+    "es": "¿Cuántas piezas trae una 'docena de panadero' (baker's dozen)?",
+    "sub_en": "13|12|14|11",
+    "sub_es": "13|12|14|11",
+    "extra_en": "Thirteen || Source: Britannica — Baker's Dozen",
+    "extra_es": "Trece || Fuente: Enciclopedia Britannica — Docena de panadero",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_031",
+    "en": "What food gives flamingos their pink coloration?",
+    "es": "¿Qué elemento de su dieta da el color rosa a los flamencos?",
+    "sub_en": "Carotenoid pigments|Red coral|Seaweed iron|Volcanic silt",
+    "sub_es": "Pigmentos carotenoides|Coral rojo|Hierro marino|Limo volcánico",
+    "extra_en": "Carotenoids, beta-carotene, algae pigments || Source: Smithsonian National Zoo — Flamingos",
+    "extra_es": "Carotenoides, algas y artemia || Fuente: Zoológico Nacional Smithsonian — Flamencos",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_032",
+    "en": "Which holiday marks the start of the lunar calendar in China?",
+    "es": "¿Qué festividad marca el inicio del calendario lunar en China?",
+    "sub_en": "Spring Festival|Mid-Autumn Festival|Dragon Boat Festival|Lantern Closing",
+    "sub_es": "Año Nuevo Lunar|Festival del Medio Otoño|Botes del Dragón|Solsticio",
+    "extra_en": "Chinese New Year, Lunar New Year || Source: UNESCO Intangible Heritage — Spring Festival",
+    "extra_es": "Festival de Primavera, Año Nuevo Chino || Fuente: UNESCO Patrimonio Inmaterial — Festival de Primavera",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_033",
+    "en": "In what country was paper first invented?",
+    "es": "¿En qué país se inventó el papel?",
+    "sub_en": "China|Egypt|Greece|Italy",
+    "sub_es": "China|Egipto|Grecia|Italia",
+    "extra_en": "Han dynasty China || Source: Britannica — History of Paper",
+    "extra_es": "China (dinastía Han) || Fuente: Enciclopedia Britannica — Historia del papel",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_034",
+    "en": "Which bird lays the largest eggs of any living animal?",
+    "es": "¿Qué ave pone los huevos más grandes de cualquier animal vivo?",
+    "sub_en": "Ostrich|Emu|Wandering albatross|Emperor penguin",
+    "sub_es": "Avestruz|Emú|Albatros viajero|Pingüino emperador",
+    "extra_en": "Common ostrich, Struthio camelus || Source: Guinness World Records — Largest Egg",
+    "extra_es": "Avestruz común, Struthio camelus || Fuente: Récord Guinness — Huevo más grande",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_035",
+    "en": "Which spice is derived from the dried inner bark of a tropical tree?",
+    "es": "¿Qué especia proviene de la corteza seca interna de un árbol?",
+    "sub_en": "Cinnamon|Clove|Nutmeg|Cardamom",
+    "sub_es": "Canela|Clavo|Nuez moscada|Cardamomo",
+    "extra_en": "Cinnamomum || Source: Kew Gardens — Cinnamon",
+    "extra_es": "Cinnamomum || Fuente: Real Jardín Botánico de Kew — Canela",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_036",
+    "en": "What ancient Egyptian writing surface was made from marsh reeds?",
+    "es": "¿Qué soporte de escritura antiguo se hacía con tallos de junco en Egipto?",
+    "sub_en": "Papyrus|Parchment|Vellum|Rice paper",
+    "sub_es": "Papiro|Pergamino|Vitela|Papel de arroz",
+    "extra_en": "Papyrus scroll || Source: British Museum — Papyrus",
+    "extra_es": "Rollos de papiro || Fuente: Museo Británico — Papiro",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_037",
+    "en": "To which biological kingdom do mushrooms belong?",
+    "es": "¿A qué reino biológico pertenecen los hongos y champiñones?",
+    "sub_en": "Fungi|Plants|Animals|Protists",
+    "sub_es": "Fungi|Plantas|Animales|Protistas",
+    "extra_en": "Fungus, kingdom Fungi || Source: Kew Gardens — Kingdom Fungi",
+    "extra_es": "Reino Fungi, hongos || Fuente: Real Jardín Botánico de Kew — Reino Fungi",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_038",
+    "en": "What language is the most widely spoken native tongue in the world?",
+    "es": "¿Qué idioma tiene más hablantes nativos en el mundo?",
+    "sub_en": "Mandarin Chinese|English|Spanish|Hindi",
+    "sub_es": "Chino mandarín|Inglés|Español|Hindi",
+    "extra_en": "Mandarin, Chinese || Source: Ethnologue / Britannica — Languages by Native Speakers",
+    "extra_es": "Chino, mandarín || Fuente: Enciclopedia Britannica — Idiomas por hablantes nativos",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_039",
+    "en": "Which invention by the Wright brothers achieved powered flight in 1903?",
+    "es": "¿Qué vehículo lograron hacer volar los hermanos Wright en 1903?",
+    "sub_en": "Airplane|Helicopter|Hot-air balloon|Glider only",
+    "sub_es": "Avión|Helicóptero|Globo aerostático|Solo planeador",
+    "extra_en": "Wright Flyer, aircraft || Source: Smithsonian National Air and Space Museum — Wright Flyer",
+    "extra_es": "Aeroplano, Wright Flyer || Fuente: Museo Nacional del Aire y el Espacio — Wright Flyer",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_040",
+    "en": "What is the tallest living land animal?",
+    "es": "¿Cuál es el animal terrestre vivo más alto?",
+    "sub_en": "Giraffe|African elephant|Moose|Ostrich",
+    "sub_es": "Jirafa|Elefante africano|Alce|Avestruz",
+    "extra_en": "Giraffa, giraffes || Source: San Diego Zoo — Giraffe",
+    "extra_es": "Jirafas, Giraffa || Fuente: Zoológico de San Diego — Jirafa",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_041",
+    "en": "Which legume is the primary ingredient in traditional hummus?",
+    "es": "¿De qué legumbre se hace principalmente el hummus?",
+    "sub_en": "Chickpeas|Lentils|Fava beans|Soybeans",
+    "sub_es": "Garbanzos|Lentejas|Habas|Soya",
+    "extra_en": "Garbanzo beans, Cicer arietinum || Source: Britannica — Hummus",
+    "extra_es": "Garbanzo, Cicer arietinum || Fuente: Enciclopedia Britannica — Hummus",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_042",
+    "en": "What everyday safety invention keeps car passengers restrained on impact?",
+    "es": "¿Qué dispositivo retiene a los pasajeros del auto en un choque?",
+    "sub_en": "Seat belt|Headrest|Rearview mirror|Odometer",
+    "sub_es": "Cinturón de seguridad|Cabecera|Espejo retrovisor|Odómetro",
+    "extra_en": "Safety belt, three-point belt || Source: NHTSA — Seat Belt History",
+    "extra_es": "Cinturón de tres puntos || Fuente: Britannica — Cinturón de seguridad",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_043",
+    "en": "How many neck vertebrae does a giraffe typically have?",
+    "es": "¿Cuántas vértebras cervicales tiene una jirafa?",
+    "sub_en": "Seven|Fourteen|Twenty-one|Twelve",
+    "sub_es": "Siete|Catorce|Veintiuna|Doce",
+    "extra_en": "7, seven vertebrae || Source: Britannica — Giraffe Anatomy",
+    "extra_es": "7, siete vértebras || Fuente: Enciclopedia Britannica — Jirafa",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_044",
+    "en": "What is the official currency shared by 20+ European Union nations?",
+    "es": "¿Cómo se llama la moneda oficial usada en la eurozona?",
+    "sub_en": "Euro|Pound|Franc|Krona",
+    "sub_es": "Euro|Libra|Franco|Corona",
+    "extra_en": "EUR, € || Source: European Central Bank — The Euro",
+    "extra_es": "EUR, € || Fuente: Banco Central Europeo — El euro",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_045",
+    "en": "What unit measures temperature in most countries around the world?",
+    "es": "¿En qué escala se mide la temperatura cotidiana en casi todo el mundo?",
+    "sub_en": "Celsius|Fahrenheit|Rankine|Kelvin only",
+    "sub_es": "Celsius|Fahrenheit|Rankine|Solo Kelvin",
+    "extra_en": "Centigrade, °C || Source: BIPM — International System of Units",
+    "extra_es": "Centígrados, °C || Fuente: BIPM — Sistema Internacional de Unidades",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_046",
+    "en": "What primarily makes up a coral reef structure?",
+    "es": "¿Qué seres vivos construyen principalmente un arrecife de coral?",
+    "sub_en": "Tiny marine animals|Submerged mosses|Mineralized algae only|Volcanic lichens",
+    "sub_es": "Pequeños animales marinos|Musgos sumergidos|Solo algas|Líquenes volcánicos",
+    "extra_en": "Coral polyps, polyps, cnidarians || Source: NOAA — What Are Corals?",
+    "extra_es": "Pólipos de coral, animales || Fuente: NOAA — ¿Qué son los corales?",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_047",
+    "en": "Which Mexican celebration involves breaking star-shaped piñatas?",
+    "es": "¿En qué festividad decembrina mexicana se rompen piñatas de estrella?",
+    "sub_en": "Las Posadas|Guelaguetza|Día de la Bandera|Carnaval de Veracruz",
+    "sub_es": "Las Posadas|Guelaguetza|Día de la Bandera|Carnaval de Veracruz",
+    "extra_en": "Posadas || Source: Britannica — Las Posadas",
+    "extra_es": "Posadas navideñas || Fuente: Enciclopedia Britannica — Las Posadas",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_048",
+    "en": "Which iconic puzzle cube was created by Hungarian professor Ernő Rubik?",
+    "es": "¿Qué famoso cubo de rompecabezas creó el húngaro Ernő Rubik?",
+    "sub_en": "Rubik's Cube|Soma Cube|Pyraminx|Skewb",
+    "sub_es": "Cubo de Rubik|Cubo Soma|Pyraminx|Skewb",
+    "extra_en": "Magic Cube, 3x3 cube || Source: Britannica — Rubik's Cube",
+    "extra_es": "Cubo mágico || Fuente: Enciclopedia Britannica — Cubo de Rubik",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_049",
+    "en": "Which butterfly migrates thousands of miles to forests in central Mexico?",
+    "es": "¿Qué mariposa migra miles de km a los bosques de Michoacán?",
+    "sub_en": "Monarch butterfly|Swallowtail|Blue morpho|Painted lady",
+    "sub_es": "Mariposa monarca|Cola de golondrina|Morfo azul|Dama pintada",
+    "extra_en": "Monarch, Danaus plexippus || Source: WWF — Monarch Butterfly Migration",
+    "extra_es": "Monarca, Danaus plexippus || Fuente: WWF — Migración de la mariposa monarca",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_050",
+    "en": "Which fermented cabbage dish is a staple of Korean cuisine?",
+    "es": "¿Cómo se llama la col fermentada típica de la cocina coreana?",
+    "sub_en": "Kimchi|Sauerkraut|Pickled radish|Natto",
+    "sub_es": "Kimchi|Chucrut|Rábano encurtido|Natto",
+    "extra_en": "Baechu kimchi || Source: UNESCO Intangible Heritage — Kimjang",
+    "extra_es": "Kimchi coreano || Fuente: UNESCO Patrimonio Inmaterial — Kimjang",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_051",
+    "en": "What measurement tool displays the distance a car has traveled?",
+    "es": "¿Qué indicador del tablero mide la distancia total recorrida por un auto?",
+    "sub_en": "Odometer|Speedometer|Tachometer|Altimeter",
+    "sub_es": "Odómetro|Velocímetro|Tacómetro|Altímetro",
+    "extra_en": "Milometer, trip meter || Source: Britannica — Odometer",
+    "extra_es": "Cuentakilómetros || Fuente: Enciclopedia Britannica — Odómetro",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_052",
+    "en": "What are the main leaves that giant pandas eat?",
+    "es": "¿Qué planta constituye casi toda la dieta del panda gigante?",
+    "sub_en": "Bamboo|Eucalyptus|Acacia|Mulberry",
+    "sub_es": "Bambú|Eucalipto|Acacia|Morera",
+    "extra_en": "Bamboo shoots, bamboo leaves || Source: WWF — Giant Panda",
+    "extra_es": "Tallos y hojas de bambú || Fuente: WWF — Panda gigante",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_053",
+    "en": "Which country is credited with discovering and domesticating tea?",
+    "es": "¿En qué país se originó el consumo de té?",
+    "sub_en": "China|India|England|Sri Lanka",
+    "sub_es": "China|India|Inglaterra|Sri Lanka",
+    "extra_en": "Ancient China || Source: UNESCO Intangible Heritage — Traditional Tea Processing",
+    "extra_es": "Antigua China || Fuente: UNESCO Patrimonio Inmaterial — Técnicas del té en China",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_054",
+    "en": "Which building style uses pointed arches and tall stained-glass windows?",
+    "es": "¿Qué estilo arquitectónico se distingue por arcos apuntados y vitrales?",
+    "sub_en": "Gothic|Doric|Art Deco|Brutalist",
+    "sub_es": "Gótico|Dórico|Art Déco|Brutalista",
+    "extra_en": "Gothic architecture || Source: Britannica — Gothic Architecture",
+    "extra_es": "Arquitectura gótica || Fuente: Enciclopedia Britannica — Arquitectura gótica",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_055",
+    "en": "What kind of creature is a dolphin?",
+    "es": "¿Qué tipo de animal es un delfín?",
+    "sub_en": "Mammal|Fish|Reptile|Amphibian",
+    "sub_es": "Mamífero|Pez|Reptil|Anfibio",
+    "extra_en": "Marine mammal, cetacean || Source: NOAA Fisheries — Dolphins",
+    "extra_es": "Mamífero marino, cetáceo || Fuente: NOAA — Delfines",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_056",
+    "en": "What color dye traditionally comes from saffron threads?",
+    "es": "¿Qué color imparte el azafrán a la paella y otros platillos?",
+    "sub_en": "Golden yellow|Deep blue|Bright green|Purple",
+    "sub_es": "Amarillo dorado|Azul intenso|Verde brillante|Morado",
+    "extra_en": "Yellow, gold || Source: Kew Gardens — Saffron Crocus",
+    "extra_es": "Amarillo, dorado || Fuente: Real Jardín Botánico de Kew — Azafrán",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_057",
+    "en": "What simple household tool cleans rain from a car's windshield?",
+    "es": "¿Qué dispositivo limpia la lluvia del parabrisas de un automóvil?",
+    "sub_en": "Windshield wiper|Defroster vent|Sun visor|Fender",
+    "sub_es": "Limpiaparabrisas|Desempañador|Visera solar|Salpicadera",
+    "extra_en": "Wipers, windscreen wiper || Source: Lemelson-MIT — Mary Anderson",
+    "extra_es": "Limpiacristales || Fuente: USPTO — Patente de Mary Anderson",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_058",
+    "en": "What leaves form almost the entire diet of koalas?",
+    "es": "¿Qué hojas forman casi toda la dieta del koala?",
+    "sub_en": "Eucalyptus|Bamboo|Willow|Maple",
+    "sub_es": "Eucalipto|Bambú|Sauce|Arce",
+    "extra_en": "Gum leaves, eucalyptus leaves || Source: San Diego Zoo — Koala",
+    "extra_es": "Hojas de eucalipto || Fuente: Zoológico de San Diego — Koala",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_059",
+    "en": "What bread is traditionally used to wrap shawarma or falafel?",
+    "es": "¿Qué pan plano con bolsillo es típico de Medio Oriente?",
+    "sub_en": "Pita|Baguette|Brioche|Ciabatta",
+    "sub_es": "Pita|Baguette|Brioche|Chapata",
+    "extra_en": "Pitta, Arabic bread || Source: Britannica — Pita Bread",
+    "extra_es": "Pan árabe, pan pita || Fuente: Enciclopedia Britannica — Pan pita",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_060",
+    "en": "How many centimeters are in one meter?",
+    "es": "¿Cuántos centímetros hay en un metro?",
+    "sub_en": "100|10|1,000|60",
+    "sub_es": "100|10|1,000|60",
+    "extra_en": "One hundred, 100 cm || Source: BIPM — The Metric System",
+    "extra_es": "Cien, 100 cm || Fuente: BIPM — Sistema métrico",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_061",
+    "en": "What structure protects a butterfly pupa during metamorphosis?",
+    "es": "¿Cómo se llama la envoltura donde se transforma la mariposa?",
+    "sub_en": "Chrysalis|Cocoon|Shell|Burrow",
+    "sub_es": "Crisálida|Capullo|Concha|Madriguera",
+    "extra_en": "Pupa, chrysalid || Source: Smithsonian Institution — Butterflies",
+    "extra_es": "Pupa, crisálida || Fuente: Instituto Smithsonian — Mariposas",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_062",
+    "en": "Which language uses the Cyrillic alphabet along with Russian?",
+    "es": "¿Cuál de estos idiomas usa también el alfabeto cirílico?",
+    "sub_en": "Bulgarian|Polish|Hungarian|Finnish",
+    "sub_es": "Búlgaro|Polaco|Húngaro|Finés",
+    "extra_en": "Ukrainian, Serbian || Source: Britannica — Cyrillic Alphabet",
+    "extra_es": "Ucraniano, serbio || Fuente: Enciclopedia Britannica — Alfabeto cirílico",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_063",
+    "en": "What part of a camera controls how long light hits the sensor?",
+    "es": "¿Qué mecanismo de una cámara regula el tiempo que entra la luz?",
+    "sub_en": "Shutter|Tripod|Viewfinder|Lens cap",
+    "sub_es": "Obturador|Tripié|Visor|Tapa del lente",
+    "extra_en": "Camera shutter || Source: Britannica — Camera Shutter",
+    "extra_es": "Obturador de cámara || Fuente: Enciclopedia Britannica — Obturador",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_064",
+    "en": "Which insect produces honey from flower nectar?",
+    "es": "¿Qué insecto produce miel a partir del néctar de las flores?",
+    "sub_en": "Honeybee|Wasp|Hornet|Bumblebee queen only",
+    "sub_es": "Abeja melífera|Avispa|Avispón|Solo zángano",
+    "extra_en": "Bee, Apis mellifera || Source: National Geographic — Honeybee",
+    "extra_es": "Abeja, Apis mellifera || Fuente: National Geographic — Abeja melífera",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_065",
+    "en": "What is the classic base ingredient of tortilla dough in Mexico?",
+    "es": "¿Con qué grano nixtamalizado se hacen las tortillas tradicionales?",
+    "sub_en": "Corn|Wheat|Rye|Oats",
+    "sub_es": "Maíz|Trigo|Centeno|Avena",
+    "extra_en": "Maize, masa || Source: UNESCO Intangible Heritage — Traditional Mexican Cuisine",
+    "extra_es": "Maíz, masa de maíz || Fuente: UNESCO Patrimonio Inmaterial — Cocina tradicional mexicana",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_066",
+    "en": "Which garment fastener uses interlocking metal or plastic teeth?",
+    "es": "¿Qué mecanismo de ropa usa dientes entrelazados y un deslizador?",
+    "sub_en": "Zipper|Snap button|Velcro|Buckle",
+    "sub_es": "Cierre|Broche|Velcro|Hebilla",
+    "extra_en": "Zip, slide fastener || Source: Smithsonian Magazine — History of the Zipper",
+    "extra_es": "Cremallera, zíper || Fuente: Revista Smithsonian — Historia del cierre",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_067",
+    "en": "Which ocean mammal is known for its long spiral tusk?",
+    "es": "¿Qué mamífero marino es famoso por su largo colmillo en espiral?",
+    "sub_en": "Narwhal|Beluga|Walrus|Manatee",
+    "sub_es": "Narval|Beluga|Morsa|Manatí",
+    "extra_en": "Monodon monoceros || Source: WWF — Narwhal",
+    "extra_es": "Monodon monoceros, unicornio marino || Fuente: WWF — Narval",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_068",
+    "en": "Which pasta shape literally means 'little worms' in Italian?",
+    "es": "¿Qué nombre de pasta significa 'gusanitos' en italiano?",
+    "sub_en": "Vermicelli|Farfalle|Penne|Rigatoni",
+    "sub_es": "Vermicelli|Farfalle|Penne|Rigatoni",
+    "extra_en": "Vermicelli pasta || Source: Oxford English Dictionary — Vermicelli",
+    "extra_es": "Pasta vermicelli || Fuente: Enciclopedia Britannica — Tipos de pasta",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_069",
+    "en": "What ancient Roman structure transported fresh water into cities?",
+    "es": "¿Qué obra romana llevaba agua potable hacia las ciudades?",
+    "sub_en": "Aqueduct|Colosseum|Pantheon|Obelisk",
+    "sub_es": "Acueducto|Coliseo|Panteón|Obelisco",
+    "extra_en": "Roman aqueduct || Source: Britannica — Roman Aqueduct",
+    "extra_es": "Acueducto romano || Fuente: Enciclopedia Britannica — Acueducto romano",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_070",
+    "en": "What is the largest living land mammal?",
+    "es": "¿Cuál es el mamífero terrestre vivo más grande?",
+    "sub_en": "African savanna elephant|White rhinoceros|Hippopotamus|Asian elephant",
+    "sub_es": "Elefante africano de sabana|Rinoceronte blanco|Hipopótamo|Elefante asiático",
+    "extra_en": "African elephant, Loxodonta africana || Source: WWF — African Savanna Elephant",
+    "extra_es": "Elefante africano, Loxodonta africana || Fuente: WWF — Elefante africano",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_071",
+    "en": "Which festival of lights is celebrated widely across India each autumn?",
+    "es": "¿Cómo se llama el festival de las luces celebrado en India?",
+    "sub_en": "Diwali|Holi|Songkran|Obon",
+    "sub_es": "Diwali|Holi|Songkran|Obon",
+    "extra_en": "Deepavali || Source: Britannica — Diwali",
+    "extra_es": "Deepavali || Fuente: Enciclopedia Britannica — Diwali",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_072",
+    "en": "What material do pencils actually contain inside their wooden core?",
+    "es": "¿De qué material está hecha en realidad la mina de un lápiz común?",
+    "sub_en": "Graphite|Solid lead|Charcoal tar|Tin",
+    "sub_es": "Grafito|Plomo sólido|Brea|Estaño",
+    "extra_en": "Graphite and clay || Source: Smithsonian Magazine — Pencil Core",
+    "extra_es": "Grafito y arcilla || Fuente: Revista Smithsonian — Mina de lápiz",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_073",
+    "en": "Up to about how many degrees can an owl rotate its head?",
+    "es": "¿Aproximadamente cuántos grados puede girar la cabeza un búho?",
+    "sub_en": "270 degrees|360 degrees|180 degrees|120 degrees",
+    "sub_es": "270 grados|360 grados|180 grados|120 grados",
+    "extra_en": "270°, 270 || Source: National Geographic — Owl Head Rotation",
+    "extra_es": "270°, 270 || Fuente: National Geographic — Giro de cabeza de los búhos",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_074",
+    "en": "What food staple gives risotto its creamy texture?",
+    "es": "¿Qué variedad de grano italiano es la base del risotto?",
+    "sub_en": "Arborio rice|Basmati rice|Jasmine rice|Wild rice",
+    "sub_es": "Arroz arborio|Arroz basmati|Arroz jazmín|Arroz salvaje",
+    "extra_en": "Short-grain rice, rice || Source: Britannica — Risotto",
+    "extra_es": "Arroz de grano corto, arroz || Fuente: Enciclopedia Britannica — Risotto",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_075",
+    "en": "What standard keyboard layout begins with six letters on the top left?",
+    "es": "¿Cómo se llama la distribución de teclado más usada en el mundo?",
+    "sub_en": "QWERTY|DVORAK|AZERTY|COLEMAK",
+    "sub_es": "QWERTY|DVORAK|AZERTY|COLEMAK",
+    "extra_en": "QWERTY keyboard || Source: Smithsonian Institution — Sholes Typewriter",
+    "extra_es": "Teclado QWERTY || Fuente: Instituto Smithsonian — Máquina de escribir Sholes",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_076",
+    "en": "Which bird is the fastest animal on Earth during a hunting dive?",
+    "es": "¿Qué ave es el animal más rápido al lanzarse en picada?",
+    "sub_en": "Peregrine falcon|Golden eagle|Bald eagle|Albatross",
+    "sub_es": "Halcón peregrino|Águila real|Águila calva|Albatros",
+    "extra_en": "Falco peregrinus, duck hawk || Source: Cornell Lab of Ornithology — Peregrine Falcon",
+    "extra_es": "Falco peregrinus || Fuente: Laboratorio de Ornitología de Cornell — Halcón peregrino",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_077",
+    "en": "Which fruit is famous for smelling strong enough to be banned on subways?",
+    "es": "¿Qué fruta tropical es famosa por su olor tan fuerte?",
+    "sub_en": "Durian|Mango|Papaya|Lychee",
+    "sub_es": "Durián|Mango|Papaya|Lichi",
+    "extra_en": "Durio || Source: Kew Gardens — Durian",
+    "extra_es": "Durian, Durio || Fuente: Real Jardín Botánico de Kew — Durián",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_078",
+    "en": "What simple machine is a flat sloped surface used to raise heavy loads?",
+    "es": "¿Qué máquina simple es una superficie inclinada para subir carga?",
+    "sub_en": "Ramp|Pulley|Gear|Axle",
+    "sub_es": "Rampa|Polea|Engranaje|Eje",
+    "extra_en": "Inclined plane || Source: Britannica — Simple Machine",
+    "extra_es": "Plano inclinado || Fuente: Enciclopedia Britannica — Máquina simple",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_079",
+    "en": "In which hemisphere do wild penguins primarily live?",
+    "es": "¿En qué hemisferio viven casi todos los pingüinos silvestres?",
+    "sub_en": "Southern Hemisphere|Northern Hemisphere|Western only|Equatorial only",
+    "sub_es": "Hemisferio sur|Hemisferio norte|Solo oeste|Solo ecuador",
+    "extra_en": "South, Southern || Source: Smithsonian Ocean — Penguins",
+    "extra_es": "Sur, austral || Fuente: Smithsonian Ocean — Pingüinos",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_080",
+    "en": "In Spain, what snack translates to 'lid' or 'cover'?",
+    "es": "¿Qué aperitivo español se llama igual que una cubierta de recipiente?",
+    "sub_en": "Tapa|Churro|Paella|Gazpacho",
+    "sub_es": "Tapa|Churro|Paella|Gazpacho",
+    "extra_en": "Tapas || Source: Real Academia Española — Tapa",
+    "extra_es": "Tapas || Fuente: Real Academia Española — Tapa",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_081",
+    "en": "In traffic lights worldwide, which color typically sits at the top?",
+    "es": "En un semáforo vertical común, ¿qué color va arriba?",
+    "sub_en": "Red|Green|Yellow|Blue",
+    "sub_es": "Rojo|Verde|Amarillo|Azul",
+    "extra_en": "Red light || Source: U.S. DOT — MUTCD Traffic Signals",
+    "extra_es": "Luz roja || Fuente: Britannica — Semáforo",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_082",
+    "en": "Which reptile changes color mainly for signaling and temperature?",
+    "es": "¿Qué reptil cambia de color sobre todo para comunicarse y regular calor?",
+    "sub_en": "Chameleon|Iguana|Komodo dragon|Gila monster",
+    "sub_es": "Camaleón|Iguana|Dragón de Komodo|Monstruo de Gila",
+    "extra_en": "Chameleons, Chamaeleonidae || Source: National Geographic — Chameleons",
+    "extra_es": "Camaleones, Chamaeleonidae || Fuente: National Geographic — Camaleones",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_083",
+    "en": "What is the official currency of the United Kingdom?",
+    "es": "¿Cuál es la moneda oficial del Reino Unido?",
+    "sub_en": "Pound sterling|Euro|Dollar|Krone",
+    "sub_es": "Libra esterlina|Euro|Dólar|Corona",
+    "extra_en": "GBP, British pound || Source: ISO 4217 — Currency Codes",
+    "extra_es": "GBP, libra || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_084",
+    "en": "What classic board game sends players around a track buying properties?",
+    "es": "¿Qué juego de mesa clásico consiste en comprar y rentar propiedades?",
+    "sub_en": "Monopoly|Scrabble|Risk|Clue",
+    "sub_es": "Monopoly|Scrabble|Risk|Clue",
+    "extra_en": "Monopolio || Source: Smithsonian Magazine — Monopoly",
+    "extra_es": "Monopolio || Fuente: Revista Smithsonian — Monopoly",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_085",
+    "en": "Why does a Venus flytrap catch insects?",
+    "es": "¿Para qué atrapa insectos la planta carnívora venus atrapamoscas?",
+    "sub_en": "To obtain missing nutrients|To pollinate flowers|To block sunlight|To store water",
+    "sub_es": "Obtener nutrientes escasos|Polinizar flores|Bloquear luz solar|Guardar agua",
+    "extra_en": "Nitrogen, nutrients, minerals || Source: Kew Gardens — Venus Flytrap",
+    "extra_es": "Nitrógeno, minerales || Fuente: Real Jardín Botánico de Kew — Venus atrapamoscas",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_086",
+    "en": "What cold soup from Andalusia is made chiefly of blended tomatoes?",
+    "es": "¿Qué sopa fría andaluza se prepara con jitomate crudo licuado?",
+    "sub_en": "Gazpacho|Minestrone|Bouillabaisse|Pho",
+    "sub_es": "Gazpacho|Minestrone|Bullabesa|Pho",
+    "extra_en": "Andalusian gazpacho || Source: Britannica — Gazpacho",
+    "extra_es": "Gazpacho andaluz || Fuente: Enciclopedia Britannica — Gazpacho",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_087",
+    "en": "What device detects smoke to warn people of a fire?",
+    "es": "¿Qué aparato de seguridad detecta humo y alerta sobre un incendio?",
+    "sub_en": "Smoke alarm|Thermostat|Circuit breaker|Sump pump",
+    "sub_es": "Detector de humo|Termostato|Pastilla térmica|Bomba de agua",
+    "extra_en": "Smoke detector || Source: NFPA — Smoke Alarms",
+    "extra_es": "Alarma contra incendios || Fuente: NFPA — Detectores de humo",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_088",
+    "en": "How many arms do most species of sea stars have?",
+    "es": "¿Cuántos brazos tienen la mayoría de las estrellas de mar?",
+    "sub_en": "Five|Six|Eight|Four",
+    "sub_es": "Cinco|Seis|Ocho|Cuatro",
+    "extra_en": "5, five arms || Source: NOAA — Sea Stars",
+    "extra_es": "5, cinco brazos || Fuente: NOAA — Estrellas de mar",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_089",
+    "en": "In which country is the spring festival of Holi celebrated with colors?",
+    "es": "¿En qué país se celebra Holi lanzando polvos de colores?",
+    "sub_en": "India|Japan|Egypt|Greece",
+    "sub_es": "India|Japón|Egipto|Grecia",
+    "extra_en": "India and Nepal || Source: Britannica — Holi",
+    "extra_es": "India y Nepal || Fuente: Enciclopedia Britannica — Holi",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_090",
+    "en": "Which ancient monument in Paris is built mostly of wrought iron?",
+    "es": "¿Qué famosa torre de París está construida con hierro pudelado?",
+    "sub_en": "Eiffel Tower|Arc de Triomphe|Notre-Dame|Louvre Pyramid",
+    "sub_es": "Torre Eiffel|Arco del Triunfo|Notre-Dame|Pirámide del Louvre",
+    "extra_en": "Tour Eiffel || Source: Britannica — Eiffel Tower",
+    "extra_es": "Tour Eiffel || Fuente: Enciclopedia Britannica — Torre Eiffel",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_091",
+    "en": "What is the tiny crustacean that forms the main diet of blue whales?",
+    "es": "¿Cómo se llama el pequeño crustáceo que comen las ballenas azules?",
+    "sub_en": "Krill|Plankton worm|Barnacle|Sea cucumber",
+    "sub_es": "Krill|Gusano marino|Percebe|Pepino de mar",
+    "extra_en": "Euphausiacea, Antarctic krill || Source: Britannica — Krill",
+    "extra_es": "Eufáusidos, kril || Fuente: Enciclopedia Britannica — Krill",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_092",
+    "en": "What dairy product is aged and turned into Parmesan or Cheddar?",
+    "es": "¿Qué ingrediente base se cuaja y madura para hacer queso?",
+    "sub_en": "Milk|Butter|Yogurt whey only|Cream only",
+    "sub_es": "Leche|Mantequilla|Solo suero|Solo crema",
+    "extra_en": "Curdled milk || Source: Britannica — Cheese",
+    "extra_es": "Leche cuajada || Fuente: Enciclopedia Britannica — Queso",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_093",
+    "en": "What optical tool bends light to help people read up close?",
+    "es": "¿Qué accesorio óptico ayuda a corregir la vista para leer mejor?",
+    "sub_en": "Eyeglasses|Binoculars|Periscope|Kaleidoscope",
+    "sub_es": "Lentes|Binoculares|Periscopio|Caleidoscopio",
+    "extra_en": "Glasses, spectacles || Source: Britannica — Eyeglasses",
+    "extra_es": "Anteojos, gafas || Fuente: Enciclopedia Britannica — Anteojos",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_094",
+    "en": "Which Australian mammal has a bill like a duck and lays eggs?",
+    "es": "¿Qué mamífero australiano tiene pico de pato y pone huevos?",
+    "sub_en": "Platypus|Wombat|Quokka|Bilby",
+    "sub_es": "Ornitorrinco|Wombat|Quokka|Bilbi",
+    "extra_en": "Ornithorhynchus anatinus || Source: National Geographic — Platypus",
+    "extra_es": "Ornithorhynchus anatinus || Fuente: National Geographic — Ornitorrinco",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_095",
+    "en": "What direction is traditional Arabic script read?",
+    "es": "¿En qué dirección se lee tradicionalmente la escritura árabe?",
+    "sub_en": "Right to left|Left to right|Bottom to top|Circularly",
+    "sub_es": "De derecha a izquierda|De izquierda a derecha|De abajo arriba|En círculo",
+    "extra_en": "RTL, right-to-left || Source: Britannica — Arabic Alphabet",
+    "extra_es": "Derecha a izquierda || Fuente: Enciclopedia Britannica — Alfabeto árabe",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_096",
+    "en": "What is the primary everyday function of an ATM?",
+    "es": "¿Qué función principal cumple un cajero automático (ATM)?",
+    "sub_en": "Dispensing cash without a teller|Printing passports|Minting coins|Trading stocks only",
+    "sub_es": "Dar efectivo sin ventanilla|Imprimir pasaportes|Acuñar monedas|Vender terrenos",
+    "extra_en": "Automated teller machine || Source: Britannica — Automated Teller Machine",
+    "extra_es": "Automated teller machine || Fuente: Enciclopedia Britannica — Cajero automático",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_097",
+    "en": "Which amphibian from Mexico is famous for regrowing lost limbs?",
+    "es": "¿Qué anfibio de México es famoso por regenerar extremidades?",
+    "sub_en": "Axolotl|Red-eyed tree frog|Hellbender|Glass frog",
+    "sub_es": "Ajolote|Rana arbórea|Salamandra gigante|Rana de cristal",
+    "extra_en": "Ambystoma mexicanum, ajolote || Source: National Geographic — Axolotl",
+    "extra_es": "Ambystoma mexicanum, axolotl || Fuente: National Geographic — Ajolote",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_1_098",
+    "en": "Which sweet baked treat gets its name from its crescent moon shape?",
+    "es": "¿Qué panecillo francés debe su nombre a su forma de media luna?",
+    "sub_en": "Croissant|Éclair|Macaron|Madeleine",
+    "sub_es": "Croissant|Éclair|Macaron|Magdalena",
+    "extra_en": "Crescent roll, cuernito || Source: Oxford English Dictionary — Croissant",
+    "extra_es": "Cuernito, medialuna || Fuente: Enciclopedia Britannica — Croissant",
+    "tag": "l1:art_food_culture"
+  },
+  {
+    "id": "m_gen_1_099",
+    "en": "Which portable canopy keeps off rain and derives in English from Latin for 'shade'?",
+    "es": "¿Qué accesorio portátil protege de la lluvia y su nombre alude a detener el agua?",
+    "sub_en": "Umbrella|Poncho|Trench coat|Galoshes",
+    "sub_es": "Paraguas|Impermeable|Gabardina|Botas de lluvia",
+    "extra_en": "Parasol, brolly || Source: Oxford English Dictionary — Umbrella",
+    "extra_es": "Sombrilla || Fuente: Real Academia Española — Paraguas",
+    "tag": "l1:art_inventions"
+  },
+  {
+    "id": "m_gen_1_100",
+    "en": "What tree produces acorns?",
+    "es": "¿Qué árbol produce bellotas?",
+    "sub_en": "Oak|Maple|Pine|Birch",
+    "sub_es": "Roble|Arce|Pino|Abedul",
+    "extra_en": "Oaks, Quercus, encino || Source: Kew Gardens — Oaks",
+    "extra_es": "Encino, Quercus || Fuente: Real Jardín Botánico de Kew — Robles y encinos",
+    "tag": "l1:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_001",
+    "en": "Which botanical category actually describes a banana?",
+    "es": "Botánicamente, ¿qué tipo de fruto es un plátano?",
+    "sub_en": "Berry|Drupe|Pome|Aggregate fruit",
+    "sub_es": "Baya|Drupa|Pomo|Fruto agregado",
+    "extra_en": "A berry, true berry || Source: Kew Gardens — Bananas",
+    "extra_es": "Una baya, baya verdadera || Fuente: Real Jardín Botánico de Kew — Plátanos",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_002",
+    "en": "What was Bubble Wrap originally designed to be in 1957?",
+    "es": "¿Para qué se diseñó originalmente el plástico de burbujas en 1957?",
+    "sub_en": "Textured wallpaper|Packing cushions|Life rafts|Shoe insoles",
+    "sub_es": "Papel tapiz con textura|Empaque protector|Balsas salvavidas|Plantillas",
+    "extra_en": "Wallpaper, 3D wallpaper || Source: Smithsonian Magazine — Bubble Wrap History",
+    "extra_es": "Papel tapiz tridimensional || Fuente: Revista Smithsonian — Historia del plástico de burbujas",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_003",
+    "en": "Which Australian marsupial is famous for producing cube-shaped droppings?",
+    "es": "¿Qué marsupial australiano es famoso por producir excrementos en forma de cubo?",
+    "sub_en": "Wombat|Koala|Quokka|Tasmanian devil",
+    "sub_es": "Wombat|Koala|Quokka|Demonio de Tasmania",
+    "extra_en": "Wombats, Vombatidae || Source: Smithsonian Magazine — Wombat Cube-Shaped Poos",
+    "extra_es": "Wombats, Vombatidae || Fuente: Revista Smithsonian — Excrementos cúbicos del wombat",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_004",
+    "en": "In what country was Hawaiian pizza with pineapple and ham invented in 1962?",
+    "es": "¿En qué país se inventó la pizza hawaiana en 1962?",
+    "sub_en": "Canada|United States|Italy|Australia",
+    "sub_es": "Canadá|Estados Unidos|Italia|Australia",
+    "extra_en": "Ontario, Canada || Source: The Canadian Encyclopedia — Hawaiian Pizza",
+    "extra_es": "Ontario, Canadá || Fuente: The Canadian Encyclopedia — Pizza hawaiana",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_005",
+    "en": "Who patented the first practical mechanical dishwasher in 1886?",
+    "es": "¿Quién patentó el primer lavavajillas mecánico práctico en 1886?",
+    "sub_en": "Josephine Cochrane|Mary Anderson|Stephanie Kwolek|Hedy Lamarr",
+    "sub_es": "Josephine Cochrane|Mary Anderson|Stephanie Kwolek|Hedy Lamarr",
+    "extra_en": "Josephine Garis Cochrane || Source: USPTO — Josephine Cochrane Patent",
+    "extra_es": "Josephine Garis Cochrane || Fuente: USPTO — Patente de Josephine Cochrane",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_006",
+    "en": "Which bird makes the longest annual migration of any known animal?",
+    "es": "¿Qué ave realiza la migración anual más larga de todo el reino animal?",
+    "sub_en": "Arctic tern|Wandering albatross|Bar-tailed godwit|Barn swallow",
+    "sub_es": "Charrán ártico|Albatros viajero|Aguja colipinta|Golondrina común",
+    "extra_en": "Sterna paradisaea || Source: National Geographic — Arctic Tern",
+    "extra_es": "Sterna paradisaea, gaviotín ártico || Fuente: National Geographic — Charrán ártico",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_007",
+    "en": "From which flower part is saffron harvested?",
+    "es": "¿De qué parte de la flor se obtiene el azafrán?",
+    "sub_en": "Stigmas|Petals|Roots|Seeds",
+    "sub_es": "Estigmas|Pétalos|Raíces|Semillas",
+    "extra_en": "Stigma, dried stigmas, threads || Source: Kew Gardens — Crocus sativus",
+    "extra_es": "Estigmas secos, hebras || Fuente: Real Jardín Botánico de Kew — Azafrán",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_008",
+    "en": "Which everyday invention was created by Mary Anderson in 1903?",
+    "es": "¿Qué invento cotidiano patentó Mary Anderson en 1903?",
+    "sub_en": "Windshield wiper|Turn signal|Cruise control|Car radio",
+    "sub_es": "Limpiaparabrisas|Direccional|Control crucero|Radio de auto",
+    "extra_en": "Windscreen wiper, wipers || Source: National Inventors Hall of Fame — Mary Anderson",
+    "extra_es": "Limpiacristales || Fuente: Salón Nacional de Inventores — Mary Anderson",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_009",
+    "en": "About how much does a typical blue whale's heart weigh?",
+    "es": "¿Cuánto pesa aproximadamente el corazón de una ballena azul adulta?",
+    "sub_en": "About 180 kg|About 900 kg|About 40 kg|About 2,000 kg",
+    "sub_es": "Unos 180 kg|Unos 900 kg|Unos 40 kg|Unos 2,000 kg",
+    "extra_en": "180 kg, 400 lb, 400 pounds || Source: Britannica — Blue Whale",
+    "extra_es": "180 kg, 180 kilos || Fuente: Enciclopedia Britannica — Ballena azul",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_010",
+    "en": "Which Indigenous people of Mexico first cultivated and cured vanilla pods?",
+    "es": "¿Qué pueblo originario de México cultivó y curó primero la vainilla?",
+    "sub_en": "Totonac|Zapotec|Tarahumara|Yaqui",
+    "sub_es": "Totonaca|Zapoteco|Rarámuri|Yaqui",
+    "extra_en": "Totonacs, Totonac people || Source: Kew Gardens — Vanilla planifolia",
+    "extra_es": "Totonacas, pueblo totonaca || Fuente: Real Jardín Botánico de Kew — Vanilla planifolia",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_011",
+    "en": "Which synthetic fiber five times stronger than steel by weight did Stephanie Kwolek invent?",
+    "es": "¿Qué fibra sintética cinco veces más fuerte que el acero inventó Stephanie Kwolek?",
+    "sub_en": "Kevlar|Nylon|Spandex|Acrylic",
+    "sub_es": "Kevlar|Nailon|Spandex|Acrílico",
+    "extra_en": "Aramid fiber, Kevlar fiber || Source: Science History Institute — Stephanie Kwolek",
+    "extra_es": "Fibra aramida, kevlar || Fuente: American Chemical Society — Stephanie Kwolek",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_012",
+    "en": "Which critically endangered porpoise lives only in Mexico's Gulf of California?",
+    "es": "¿Qué marsopa en peligro crítico vive solo en el Golfo de California?",
+    "sub_en": "Vaquita|Irrawaddy dolphin|Ganges river dolphin|Beluga",
+    "sub_es": "Vaquita marina|Delfín del Irrawaddy|Delfín del Ganges|Beluga",
+    "extra_en": "Vaquita porpoise, Phocoena sinus || Source: WWF — Vaquita",
+    "extra_es": "Vaquita, Phocoena sinus || Fuente: WWF — Vaquita marina",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_013",
+    "en": "Which fifth basic taste was identified by Kikunae Ikeda in 1908?",
+    "es": "¿Qué quinto sabor básico identificó Kikunae Ikeda en 1908?",
+    "sub_en": "Umami|Oleogustus|Astringent|Metallic",
+    "sub_es": "Umami|Oleogustus|Astringente|Metálico",
+    "extra_en": "Savory, monosodium glutamate taste || Source: Britannica — Kikunae Ikeda",
+    "extra_es": "Sabroso, glutamato monosódico || Fuente: Enciclopedia Britannica — Kikunae Ikeda",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_014",
+    "en": "What was the first product ever scanned with a UPC barcode in June 1974?",
+    "es": "¿Cuál fue el primer producto escaneado con código de barras en 1974?",
+    "sub_en": "Wrigley's Juicy Fruit gum|Coca-Cola can|Campbell's soup|Heinz ketchup",
+    "sub_es": "Chicle Wrigley's Juicy Fruit|Lata de Coca-Cola|Sopa Campbell's|Catsup Heinz",
+    "extra_en": "Juicy Fruit chewing gum, pack of gum || Source: Smithsonian National Museum of American History — First Barcode",
+    "extra_es": "Goma de mascar Juicy Fruit || Fuente: Museo Nacional de Historia Estadounidense — Código de barras",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_015",
+    "en": "Which non-primate marsupial possesses unique fingerprints with loops and whorls?",
+    "es": "¿Qué marsupial no primate tiene huellas dactilares únicas parecidas a las humanas?",
+    "sub_en": "Koala|Kangaroo|Opossum|Sugar glider",
+    "sub_es": "Koala|Canguro|Tlacuache|Petauro del azúcar",
+    "extra_en": "Phascolarctos cinereus || Source: Australian Koala Foundation — Koala Fingerprints",
+    "extra_es": "Phascolarctos cinereus || Fuente: Fundación Australiana del Koala — Huellas dactilares",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_016",
+    "en": "What is the official currency of Switzerland?",
+    "es": "¿Cuál es la moneda oficial de Suiza?",
+    "sub_en": "Swiss franc|Euro|Krona|Mark",
+    "sub_es": "Franco suizo|Euro|Corona|Marco",
+    "extra_en": "CHF, franc || Source: ISO 4217 — Currency Codes",
+    "extra_es": "CHF, franco || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_017",
+    "en": "Who designed Barcelona's famous basilica, the Sagrada Família?",
+    "es": "¿Qué arquitecto diseñó la basílica de la Sagrada Família en Barcelona?",
+    "sub_en": "Antoni Gaudí|Santiago Calatrava|Rafael Moneo|I. M. Pei",
+    "sub_es": "Antoni Gaudí|Santiago Calatrava|Rafael Moneo|I. M. Pei",
+    "extra_en": "Gaudí || Source: UNESCO World Heritage — Works of Antoni Gaudí",
+    "extra_es": "Gaudí || Fuente: UNESCO Patrimonio Mundial — Obras de Antoni Gaudí",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_018",
+    "en": "What is the only mammal covered entirely in protective keratin scales?",
+    "es": "¿Cuál es el único mamífero cubierto completamente por escamas de queratina?",
+    "sub_en": "Pangolin|Armadillo|Echidna|Hedgehog",
+    "sub_es": "Pangolín|Armadillo|Equidna|Erizo",
+    "extra_en": "Scaly anteater, Pholidota || Source: WWF — Pangolin",
+    "extra_es": "Folidoto, oso hormiguero escamoso || Fuente: WWF — Pangolín",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_019",
+    "en": "From which plant family does vanilla come?",
+    "es": "¿De qué familia de plantas se obtiene la vainilla?",
+    "sub_en": "Orchids|Legumes|Lilies|Grasses",
+    "sub_es": "Orquídeas|Leguminosas|Lirios|Gramíneas",
+    "extra_en": "Orchid, Orchidaceae || Source: Kew Gardens — Vanilla",
+    "extra_es": "Orquídea, Orchidaceae || Fuente: Real Jardín Botánico de Kew — Vainilla",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_020",
+    "en": "Which accidental discovery by Percy Spencer led to the microwave oven in 1945?",
+    "es": "¿Qué percance inspiró a Percy Spencer a inventar el horno de microondas?",
+    "sub_en": "A melted chocolate bar|Boiled coffee|Popped popcorn|Warm toast",
+    "sub_es": "Una barra de chocolate derretida|Café hervido|Palomitas|Pan tostado",
+    "extra_en": "Melted candy bar, chocolate || Source: Smithsonian Magazine — Microwave Oven",
+    "extra_es": "Chocolate derretido en el bolsillo || Fuente: Revista Smithsonian — Horno de microondas",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_021",
+    "en": "What microscopic animal can survive extreme radiation, drought, and space vacuum?",
+    "es": "¿Qué animal microscópico resiste radiación extrema y el vacío espacial?",
+    "sub_en": "Tardigrade|Rotifer|Paramecium|Hydra",
+    "sub_es": "Tardígrado|Rotífero|Paramecio|Hidra",
+    "extra_en": "Water bear, moss piglet || Source: National Geographic — Tardigrades",
+    "extra_es": "Oso de agua || Fuente: National Geographic — Tardígrados",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_022",
+    "en": "Which city's Japanese Tea Garden popularized the modern fortune cookie?",
+    "es": "¿En qué ciudad se popularizó la galleta de la fortuna moderna?",
+    "sub_en": "San Francisco|Beijing|Tokyo|Hong Kong",
+    "sub_es": "San Francisco|Pekín|Tokio|Hong Kong",
+    "extra_en": "San Francisco, California || Source: Smithsonian National Museum of American History — Fortune Cookies",
+    "extra_es": "San Francisco, California || Fuente: Museo Nacional de Historia Estadounidense — Galletas de la fortuna",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_023",
+    "en": "Who invented the iconic board game precursor 'The Landlord's Game' in 1903–1904?",
+    "es": "¿Quién creó 'The Landlord's Game', antecesor directo del Monopoly?",
+    "sub_en": "Elizabeth Magie|Charles Darrow|Milton Bradley|Klaus Teuber",
+    "sub_es": "Elizabeth Magie|Charles Darrow|Milton Bradley|Klaus Teuber",
+    "extra_en": "Lizzie Magie || Source: Smithsonian Magazine — Elizabeth Magie",
+    "extra_es": "Lizzie Magie || Fuente: Revista Smithsonian — Elizabeth Magie y Monopoly",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_024",
+    "en": "Which tree species in California includes the tallest known living tree, Hyperion?",
+    "es": "¿Qué especie de árbol en California incluye al ejemplar más alto, Hyperion?",
+    "sub_en": "Coast redwood|Giant sequoia|Douglas fir|Sitka spruce",
+    "sub_es": "Secuoya costera|Secuoya gigante|Abeto de Douglas|Pícea de Sitka",
+    "extra_en": "Sequoia sempervirens, redwood || Source: National Park Service — Redwood",
+    "extra_es": "Sequoia sempervirens || Fuente: Servicio de Parques Nacionales — Secuoya costera",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_025",
+    "en": "Which alphabet was created in the 15th century under King Sejong the Great?",
+    "es": "¿Qué alfabeto creó el rey Sejong el Grande en el siglo XV?",
+    "sub_en": "Hangul|Hiragana|Katakana|Devanagari",
+    "sub_es": "Hangul|Hiragana|Katakana|Devanagari",
+    "extra_en": "Hangeul, Korean alphabet || Source: UNESCO Memory of the World — Hunminjeongeum",
+    "extra_es": "Hangeul, alfabeto coreano || Fuente: UNESCO Memoria del Mundo — Hunminjeongeum",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_026",
+    "en": "How many units make up one 'gross'?",
+    "es": "¿Cuántas unidades equivalen a una 'gruesa' (gross)?",
+    "sub_en": "144|100|120|200",
+    "sub_es": "144|100|120|200",
+    "extra_en": "One hundred forty-four, 12 dozen || Source: Britannica — Gross Unit",
+    "extra_es": "Ciento cuarenta y cuatro, 12 docenas || Fuente: Enciclopedia Britannica — Gruesa",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_027",
+    "en": "What African mammal has striped legs like a zebra but is actually related to giraffes?",
+    "es": "¿Qué mamífero africano tiene patas rayadas pero es pariente de la jirafa?",
+    "sub_en": "Okapi|Bongo|Kudu|Tapir",
+    "sub_es": "Okapi|Bongo|Kudú|Tapir",
+    "extra_en": "Okapia johnstoni || Source: San Diego Zoo — Okapi",
+    "extra_es": "Okapia johnstoni || Fuente: Zoológico de San Diego — Okapi",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_028",
+    "en": "What is the name of the traditional Japanese green tea powder used in ceremonies?",
+    "es": "¿Cómo se llama el té verde en polvo usado en la ceremonia japonesa?",
+    "sub_en": "Matcha|Sencha|Oolong|Pu-erh",
+    "sub_es": "Matcha|Sencha|Oolong|Pu-erh",
+    "extra_en": "Matcha tea || Source: Britannica — Matcha",
+    "extra_es": "Té matcha || Fuente: Enciclopedia Britannica — Matcha",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_029",
+    "en": "What does the Beaufort scale measure?",
+    "es": "¿Qué mide la escala de Beaufort?",
+    "sub_en": "Wind speed|Earthquake magnitude|Mineral hardness|Light brightness",
+    "sub_es": "Velocidad del viento|Magnitud sísmica|Dureza mineral|Brillo solar",
+    "extra_en": "Wind force, wind intensity || Source: UK Met Office — Beaufort Scale",
+    "extra_es": "Fuerza del viento || Fuente: OMM — Escala de Beaufort",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_030",
+    "en": "Which lizard is famous for having a blue tongue used to startle predators?",
+    "es": "¿Qué reptil asusta a sus depredadores mostrando su lengua azul?",
+    "sub_en": "Blue-tongued skink|Gila monster|Thorny devil|Bearded dragon",
+    "sub_es": "Eslizón de lengua azul|Monstruo de Gila|Diablo espinoso|Dragón barbudo",
+    "extra_en": "Tiliqua, blue-tongue lizard || Source: Australian Museum — Blue-tongued Skink",
+    "extra_es": "Tiliqua, escinco de lengua azul || Fuente: Museo Australiano — Eslizón de lengua azul",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_031",
+    "en": "Which country is the official currency 'baht' associated with?",
+    "es": "¿De qué país es la moneda oficial llamada baht?",
+    "sub_en": "Thailand|Vietnam|Cambodia|Laos",
+    "sub_es": "Tailandia|Vietnam|Camboya|Laos",
+    "extra_en": "THB, Thai baht || Source: ISO 4217 — Currency Codes",
+    "extra_es": "THB, baht tailandés || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_032",
+    "en": "Which mineral sits at the very top (10) of the Mohs hardness scale?",
+    "es": "¿Qué mineral ocupa el nivel máximo (10) en la escala de Mohs?",
+    "sub_en": "Diamond|Corundum|Topaz|Quartz",
+    "sub_es": "Diamante|Corindón|Topacio|Cuarzo",
+    "extra_en": "Diamonds || Source: Britannica — Mohs Hardness",
+    "extra_es": "Diamantes || Fuente: Enciclopedia Britannica — Escala de Mohs",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_033",
+    "en": "Which bird holds the record for the largest wingspan among living birds?",
+    "es": "¿Qué ave viva posee la mayor envergadura de alas?",
+    "sub_en": "Wandering albatross|Andean condor|California condor|Dalmatian pelican",
+    "sub_es": "Albatros viajero|Cóndor andino|Cóndor de California|Pelícano ceñudo",
+    "extra_en": "Diomedea exulans, albatross || Source: Guinness World Records — Largest Wingspan",
+    "extra_es": "Diomedea exulans || Fuente: Récord Guinness — Mayor envergadura",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_034",
+    "en": "In what country did the 'Obon' festival honoring ancestors originate?",
+    "es": "¿En qué país se celebra el festival tradicional Obon para honrar ancestros?",
+    "sub_en": "Japan|South Korea|Philippines|Indonesia",
+    "sub_es": "Japón|Corea del Sur|Filipinas|Indonesia",
+    "extra_en": "Bon, O-Bon || Source: Britannica — Obon",
+    "extra_es": "Bon, O-Bon || Fuente: Enciclopedia Britannica — Obon",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_035",
+    "en": "Who designed the glass pyramid at the entrance of the Louvre Museum?",
+    "es": "¿Qué arquitecto diseñó la pirámide de cristal del Museo del Louvre?",
+    "sub_en": "I. M. Pei|Frank Gehry|Norman Foster|Renzo Piano",
+    "sub_es": "I. M. Pei|Frank Gehry|Norman Foster|Renzo Piano",
+    "extra_en": "Ieoh Ming Pei || Source: Musée du Louvre — The Pyramid",
+    "extra_es": "Ieoh Ming Pei || Fuente: Museo del Louvre — La Pirámide",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_036",
+    "en": "How do worker honeybees communicate the distance and direction of food?",
+    "es": "¿Cómo comunican las abejas obreras la ubicación de las flores?",
+    "sub_en": "Waggle dance|Ultrasound clicks|Bioluminescent flashes|Foot drumming",
+    "sub_es": "Danza de meneo|Clics ultrasónicos|Destellos de luz|Golpes en tierra",
+    "extra_en": "Bee dance, waggle || Source: Cornell University / Britannica — Honeybee Communication",
+    "extra_es": "Danza del meneo, baile || Fuente: Enciclopedia Britannica — Danza de las abejas",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_037",
+    "en": "Botanically, why is a strawberry NOT a true berry?",
+    "es": "Botánicamente, ¿por qué la fresa NO es una baya verdadera?",
+    "sub_en": "Seeds sit outside the flesh|It grows on a tree|It lacks flowers|It is a root",
+    "sub_es": "Sus semillas están por fuera|Crece en árbol|No tiene flores|Es una raíz",
+    "extra_en": "Accessory fruit, external seeds || Source: Britannica — Accessory Fruit",
+    "extra_es": "Fruto accesorio, semillas externas || Fuente: Enciclopedia Britannica — Fruto accesorio",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_038",
+    "en": "How many sheets of paper are in one standard ream?",
+    "es": "¿Cuántas hojas tiene una resma estándar de papel?",
+    "sub_en": "500|100|250|1,000",
+    "sub_es": "500|100|250|1,000",
+    "extra_en": "Five hundred || Source: ISO 216 / Britannica — Ream",
+    "extra_es": "Quinientas || Fuente: Enciclopedia Britannica — Resma",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_039",
+    "en": "What is the world's largest species of living lizard?",
+    "es": "¿Cuál es la especie de lagarto vivo más grande del mundo?",
+    "sub_en": "Komodo dragon|Nile monitor|Perentie|Green iguana",
+    "sub_es": "Dragón de Komodo|Varano del Nilo|Perentie|Iguana verde",
+    "extra_en": "Varanus komodoensis || Source: Smithsonian National Zoo — Komodo Dragon",
+    "extra_es": "Varanus komodoensis || Fuente: Zoológico Nacional Smithsonian — Dragón de Komodo",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_040",
+    "en": "Which Spanish-American coin's abbreviation ('ps') likely inspired the '$' sign?",
+    "es": "¿De qué moneda española-americana surgió probablemente el signo '$'?",
+    "sub_en": "Peso|Escudo|Maravedí|Doubloon",
+    "sub_es": "Peso|Escudo|Maravedí|Doblón",
+    "extra_en": "Spanish peso, ps || Source: Britannica Money — Dollar Sign",
+    "extra_es": "Peso español, abreviatura ps || Fuente: Enciclopedia Britannica — Signo de dólar",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_041",
+    "en": "In 1816, what wooden tube invention did René Laennec pioneer?",
+    "es": "¿Qué instrumento médico inventó René Laennec en 1816 con un tubo?",
+    "sub_en": "Stethoscope|Thermometer|Syringe|Scalpel",
+    "sub_es": "Estetoscopio|Termómetro|Jeringa|Bisturí",
+    "extra_en": "Acoustic stethoscope || Source: Britannica — René Laennec",
+    "extra_es": "Fonendoscopio || Fuente: Enciclopedia Britannica — René Laennec",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_042",
+    "en": "What is a baby echidna or platypus called?",
+    "es": "¿Cómo se llama en inglés a la cría del ornitorrinco o el equidna?",
+    "sub_en": "Puggle|Joey|Calf|Pup",
+    "sub_es": "Puggle|Joey|Ternero|Cachorro",
+    "extra_en": "Puggles || Source: San Diego Zoo — Platypus & Echidna",
+    "extra_es": "Puggle (cría de monotrema) || Fuente: Zoológico de San Diego — Monotremas",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_043",
+    "en": "Which country celebrates Songkran with nationwide water fights each April?",
+    "es": "¿Qué país celebra el año nuevo Songkran arrojando agua en abril?",
+    "sub_en": "Thailand|Malaysia|Singapore|Brunei",
+    "sub_es": "Tailandia|Malasia|Singapur|Brunéi",
+    "extra_en": "Kingdom of Thailand || Source: UNESCO Intangible Heritage — Songkran",
+    "extra_es": "Reino de Tailandia || Fuente: UNESCO Patrimonio Inmaterial — Songkran",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_044",
+    "en": "Which Danish architect designed the sail-shaped Sydney Opera House?",
+    "es": "¿Qué arquitecto danés diseñó la Ópera de Sídney?",
+    "sub_en": "Jørn Utzon|Bjarke Ingels|Arne Jacobsen|Mies van der Rohe",
+    "sub_es": "Jørn Utzon|Bjarke Ingels|Arne Jacobsen|Mies van der Rohe",
+    "extra_en": "Utzon || Source: UNESCO World Heritage — Sydney Opera House",
+    "extra_es": "Utzon || Fuente: UNESCO Patrimonio Mundial — Ópera de Sídney",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_045",
+    "en": "Which flightless nocturnal parrot from New Zealand is critically endangered?",
+    "es": "¿Qué loro nocturno no volador de Nueva Zelanda está en peligro crítico?",
+    "sub_en": "Kākāpō|Kea|Kiwi|Takahe",
+    "sub_es": "Kakapo|Kea|Kiwi|Takahe",
+    "extra_en": "Kakapo, Strigops habroptilus || Source: NZ Department of Conservation — Kākāpō",
+    "extra_es": "Strigops habroptilus, loro búho || Fuente: WWF — Kakapo",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_046",
+    "en": "What chemical compound gives chili peppers their spicy heat?",
+    "es": "¿Qué compuesto químico da el picor a los chiles?",
+    "sub_en": "Capsaicin|Piperine|Allicin|Menthol",
+    "sub_es": "Capsaicina|Piperina|Alicina|Mentol",
+    "extra_en": "Capsaicinoids || Source: Britannica — Capsaicin",
+    "extra_es": "Capsaicinoides || Fuente: Enciclopedia Britannica — Capsaicina",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_047",
+    "en": "How many milligrams equal one metric carat used for gemstones?",
+    "es": "¿Cuántos miligramos equivale exactamente un quilate métrico de gemas?",
+    "sub_en": "200 mg|100 mg|500 mg|1,000 mg",
+    "sub_es": "200 mg|100 mg|500 mg|1,000 mg",
+    "extra_en": "200, 0.2 grams || Source: GIA — Carat Weight",
+    "extra_es": "200, 0.2 gramos || Fuente: BIPM — Quilate métrico",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_048",
+    "en": "What color is the blood of an octopus or horseshoe crab?",
+    "es": "¿De qué color es la sangre del pulpo y del cangrejo herradura?",
+    "sub_en": "Blue|Green|Yellow|Clear",
+    "sub_es": "Azul|Verde|Amarilla|Transparente",
+    "extra_en": "Cyan, hemocyanin blue || Source: Smithsonian Ocean — Blue Blood",
+    "extra_es": "Azul celeste (hemocianina) || Fuente: Smithsonian Ocean — Sangre azul marina",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_049",
+    "en": "Which scale measures the pungency or heat of chili peppers?",
+    "es": "¿Qué escala mide el nivel de picor de los chiles?",
+    "sub_en": "Scoville scale|Mohs scale|Beaufort scale|Richter scale",
+    "sub_es": "Escala Scoville|Escala de Mohs|Escala Beaufort|Escala Richter",
+    "extra_en": "Scoville, SHU || Source: Britannica — Scoville Scale",
+    "extra_es": "Scoville, unidades SHU || Fuente: Enciclopedia Britannica — Escala Scoville",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_050",
+    "en": "Which navigation unit equals one nautical mile per hour?",
+    "es": "¿Qué unidad náutica equivale a una milla náutica por hora?",
+    "sub_en": "Knot|Fathom|League|Furlong",
+    "sub_es": "Nudo|Braza|Legua|Furlong",
+    "extra_en": "Knots, kn || Source: NOAA — What Is a Knot?",
+    "extra_es": "Nudos, kn || Fuente: NOAA — ¿Qué es un nudo?",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_051",
+    "en": "Which metal gives octopus blood its blue color?",
+    "es": "¿Qué metal da el color azul a la sangre de pulpos y calamares?",
+    "sub_en": "Copper|Iron|Cobalt|Nickel",
+    "sub_es": "Cobre|Hierro|Cobalto|Níquel",
+    "extra_en": "Cu, copper-based hemocyanin || Source: Smithsonian Ocean — Hemocyanin",
+    "extra_es": "Cu, cobre (hemocianina) || Fuente: Smithsonian Ocean — Hemocianina",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_052",
+    "en": "Which European language is considered a language isolate with no known relatives?",
+    "es": "¿Qué idioma europeo es una lengua aislada sin parientes conocidos?",
+    "sub_en": "Basque|Hungarian|Finnish|Estonian",
+    "sub_es": "Euskera|Húngaro|Finés|Estonio",
+    "extra_en": "Euskara, Basque language || Source: Britannica — Basque Language",
+    "extra_es": "Vasco, euskara || Fuente: Enciclopedia Britannica — Idioma euskera",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_053",
+    "en": "Which famous house in Pennsylvania was built over a waterfall by Frank Lloyd Wright?",
+    "es": "¿Qué célebre casa de Frank Lloyd Wright se construyó sobre un arroyo en Pensilvania?",
+    "sub_en": "Fallingwater|Villa Savoye|Glass House|Guggenheim",
+    "sub_es": "La Casa de la Cascada|Villa Savoye|Casa de Cristal|Guggenheim",
+    "extra_en": "Fallingwater, Kaufmann Residence || Source: UNESCO World Heritage — Frank Lloyd Wright Architecture",
+    "extra_es": "Fallingwater, Residencia Kaufmann || Fuente: UNESCO Patrimonio Mundial — Obras de Frank Lloyd Wright",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_054",
+    "en": "Which African mammal kills more humans indirectly via conflict than lions?",
+    "es": "¿Qué gran mamífero semiacuático africano es más peligroso que el león?",
+    "sub_en": "Hippopotamus|Zebra|Giraffe|Wildebeest",
+    "sub_es": "Hipopótamo|Cebra|Jirafa|Ñu",
+    "extra_en": "Hippo, Hippopotamus amphibius || Source: National Geographic — Hippopotamus",
+    "extra_es": "Hipopótamo común || Fuente: National Geographic — Hipopótamo",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_055",
+    "en": "From which South American region were potatoes originally domesticated?",
+    "es": "¿En qué región de Sudamérica se domesticó originalmente la papa?",
+    "sub_en": "Andes mountains|Amazon basin|Pampas|Patagonia",
+    "sub_es": "Cordillera de los Andes|Cuenca amazónica|La Pampa|Patagonia",
+    "extra_en": "Peruvian-Bolivian Andes, Peru || Source: Smithsonian Magazine — Potato History",
+    "extra_es": "Andes de Perú y Bolivia || Fuente: FAO — Historia de la papa",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_056",
+    "en": "Which architect invented the massive double-shell dome of Florence Cathedral?",
+    "es": "¿Qué arquitecto diseñó la gran cúpula de la catedral de Florencia?",
+    "sub_en": "Filippo Brunelleschi|Michelangelo|Bernini|Bramante",
+    "sub_es": "Filippo Brunelleschi|Miguel Ángel|Bernini|Bramante",
+    "extra_en": "Brunelleschi || Source: Britannica — Filippo Brunelleschi",
+    "extra_es": "Brunelleschi || Fuente: Enciclopedia Britannica — Cúpula de Florencia",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_057",
+    "en": "Which rainforest flower produces the largest single bloom in the world?",
+    "es": "¿Qué flor parásita del sudeste asiático produce la flor individual más grande?",
+    "sub_en": "Rafflesia arnoldii|Titan arum|Lotus|Bird of paradise",
+    "sub_es": "Rafflesia arnoldii|Aro gigante|Loto|Ave del paraíso",
+    "extra_en": "Corpse lily, Rafflesia || Source: Kew Gardens — Rafflesia",
+    "extra_es": "Flor cadáver Rafflesia || Fuente: Real Jardín Botánico de Kew — Rafflesia",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_058",
+    "en": "What is the name of the toasted bread dish with garlic and olive oil in Italy?",
+    "es": "¿Cómo se llama el pan italiano tostado con ajo, aceite y jitomate?",
+    "sub_en": "Bruschetta|Focaccia|Panettone|Grissini",
+    "sub_es": "Bruschetta|Focaccia|Panettone|Grissini",
+    "extra_en": "Bruschette || Source: Britannica — Italian Cuisine",
+    "extra_es": "Bruschette || Fuente: Enciclopedia Britannica — Cocina italiana",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_059",
+    "en": "In nautical terms, how many feet equal one fathom?",
+    "es": "En mediciones náuticas, ¿cuántos pies equivale una braza inglesa (fathom)?",
+    "sub_en": "6 feet|3 feet|10 feet|12 feet",
+    "sub_es": "6 pies|3 pies|10 pies|12 pies",
+    "extra_en": "Six feet, 1.83 meters || Source: NOAA — Nautical Units",
+    "extra_es": "Seis pies, 1.83 metros || Fuente: NOAA — Unidades náuticas",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_060",
+    "en": "What is the name of the giant aspen colony in Utah considered one organism?",
+    "es": "¿Cómo se llama la colonia clonal de álamos en Utah que es un solo organismo?",
+    "sub_en": "Pando|Hyperion|General Sherman|Methuselah",
+    "sub_es": "Pando|Hyperion|General Sherman|Matusalén",
+    "extra_en": "The Trembling Giant || Source: NASA Earth Observatory — Pando",
+    "extra_es": "El gigante tembloroso || Fuente: Observatorio de la Tierra NASA — Pando",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_061",
+    "en": "Which fermented tea beverage is brewed using a colony known as a SCOBY?",
+    "es": "¿Qué bebida de té fermentado se elabora con un cultivo llamado SCOBY?",
+    "sub_en": "Kombucha|Kefir|Kvass|Horchata",
+    "sub_es": "Kombucha|Kéfir|Kvass|Horchata",
+    "extra_en": "Kombucha tea || Source: Britannica — Kombucha",
+    "extra_es": "Té de kombucha || Fuente: Enciclopedia Britannica — Kombucha",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_062",
+    "en": "Which French inventor created the oldest surviving camera photograph (c. 1826–27)?",
+    "es": "¿Qué inventor francés realizó la fotografía más antigua que se conserva?",
+    "sub_en": "Nicéphore Niépce|Louis Daguerre|Fox Talbot|George Eastman",
+    "sub_es": "Nicéphore Niépce|Louis Daguerre|Fox Talbot|George Eastman",
+    "extra_en": "Joseph Nicéphore Niépce || Source: Harry Ransom Center — First Photograph",
+    "extra_es": "Joseph Nicéphore Niépce || Fuente: Centro Harry Ransom — Primera fotografía",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_063",
+    "en": "What gas do green plants primarily absorb during photosynthesis?",
+    "es": "¿Qué gas absorben principalmente las plantas durante la fotosíntesis?",
+    "sub_en": "Carbon dioxide|Nitrogen|Methane|Argon",
+    "sub_es": "Dióxido de carbono|Nitrógeno|Metano|Argón",
+    "extra_en": "CO2 || Source: Britannica — Photosynthesis",
+    "extra_es": "CO2 || Fuente: Enciclopedia Britannica — Fotosíntesis",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_064",
+    "en": "Which paper-thin layered pastry dough is traditionally used to make baklava?",
+    "es": "¿Qué masa en capas finísimas se usa para hacer baklava?",
+    "sub_en": "Phyllo dough|Puff pastry|Shortcrust|Choux pastry",
+    "sub_es": "Pasta filo|Hojaldre|Masa quebrada|Pasta choux",
+    "extra_en": "Filo, filo pastry || Source: Britannica — Baklava",
+    "extra_es": "Masa filo || Fuente: Enciclopedia Britannica — Baklava",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_065",
+    "en": "What is the circular opening at the top of Rome's Pantheon dome called?",
+    "es": "¿Cómo se llama la abertura circular en la cima del Panteón de Roma?",
+    "sub_en": "Oculus|Cupola|Vault|Clerestory",
+    "sub_es": "Óculo|Cúpula|Bóveda|Clerestorio",
+    "extra_en": "Pantheon oculus || Source: Britannica — Pantheon",
+    "extra_es": "Óculo del Panteón || Fuente: Enciclopedia Britannica — Panteón de Roma",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_066",
+    "en": "Which marine mammal sleeps vertically suspended near the ocean surface?",
+    "es": "¿Qué enorme cetáceo dentado suele dormir suspendido verticalmente?",
+    "sub_en": "Sperm whale|Orca|Narwhal|Sea otter",
+    "sub_es": "Cachalote|Orca|Narval|Nutria marina",
+    "extra_en": "Physeter macrocephalus || Source: National Geographic — Sperm Whale Sleep",
+    "extra_es": "Physeter macrocephalus || Fuente: National Geographic — Sueño del cachalote",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_067",
+    "en": "Which country is the official currency 'rand' used in?",
+    "es": "¿De qué país es moneda oficial el rand?",
+    "sub_en": "South Africa|Nigeria|Kenya|Ghana",
+    "sub_es": "Sudáfrica|Nigeria|Kenia|Ghana",
+    "extra_en": "ZAR, South African rand || Source: ISO 4217 — Currency Codes",
+    "extra_es": "ZAR, rand sudafricano || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_068",
+    "en": "Which Pope introduced the Gregorian calendar in 1582?",
+    "es": "¿Qué papa promulgó el calendario gregoriano en 1582?",
+    "sub_en": "Gregory XIII|Julius Caesar|Urban VIII|Leo X",
+    "sub_es": "Gregorio XIII|Julio César|Urbano VIII|León X",
+    "extra_en": "Pope Gregory XIII || Source: Britannica — Gregorian Calendar",
+    "extra_es": "Papa Gregorio XIII || Fuente: Enciclopedia Britannica — Calendario gregoriano",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_069",
+    "en": "Which African bird is famed for stomping snakes with its long legs?",
+    "es": "¿Qué ave africana de patas largas es famosa por cazar serpientes a patadas?",
+    "sub_en": "Secretarybird|Shoebill|Marabou stork|Cassowary",
+    "sub_es": "Ave secretario|Picozapato|Marabú|Casuario",
+    "extra_en": "Secretary bird, Sagittarius serpentarius || Source: San Diego Zoo — Secretarybird",
+    "extra_es": "Secretario, Sagittarius serpentarius || Fuente: Zoológico de San Diego — Ave secretario",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_070",
+    "en": "What does the traditional Hawaiian alphabet's 13th letter, the ʻokina, represent?",
+    "es": "¿Qué representa la 13.ª letra del alfabeto hawaiano, el ʻokina?",
+    "sub_en": "A glottal stop|A rolling R|A long vowel|A silent H",
+    "sub_es": "Un cierre glotal|Una R vibrante|Una vocal larga|Una H muda",
+    "extra_en": "Glottal stop, consonant break || Source: University of Hawaiʻi Press — Hawaiian Grammar",
+    "extra_es": "Oclusiva glotal, pausa glotal || Fuente: Enciclopedia Britannica — Idioma hawaiano",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_071",
+    "en": "Which entrepreneur launched the commercial container ship Ideal X in 1956?",
+    "es": "¿Qué empresario impulsó el portacontenedores comercial Ideal X en 1956?",
+    "sub_en": "Malcom McLean|Henry Ford|Cornelius Vanderbilt|Isambard Brunel",
+    "sub_es": "Malcom McLean|Henry Ford|Cornelius Vanderbilt|Isambard Brunel",
+    "extra_en": "McLean || Source: Smithsonian Magazine — Shipping Container",
+    "extra_es": "McLean || Fuente: Revista Smithsonian — El contenedor marítimo",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_072",
+    "en": "What is the collective term for a network of underground fungal threads?",
+    "es": "¿Cómo se llama la red subterránea de filamentos de un hongo?",
+    "sub_en": "Mycelium|Rhizome|Xylem|Lichen",
+    "sub_es": "Micelio|Rizoma|Xilema|Liquen",
+    "extra_en": "Mycelia, hyphae network || Source: Kew Gardens — Mycelium",
+    "extra_es": "Red de hifas || Fuente: Real Jardín Botánico de Kew — Micelio",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_073",
+    "en": "Which South Asian spice blend literally means 'warming spice'?",
+    "es": "¿Qué mezcla de especias de la India significa literalmente 'especia cálida'?",
+    "sub_en": "Garam masala|Ras el hanout|Za'atar|Herbes de Provence",
+    "sub_es": "Garam masala|Ras el hanout|Za'atar|Hierbas provenzales",
+    "extra_en": "Masala, garam masala || Source: Oxford English Dictionary — Garam Masala",
+    "extra_es": "Masala || Fuente: Enciclopedia Britannica — Garam masala",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_074",
+    "en": "What sticky 3M office invention grew out of a weak reusable adhesive?",
+    "es": "¿Qué producto de oficina de 3M nació de un pegamento débil por accidente?",
+    "sub_en": "Post-it Note|Duct tape|Super Glue|Velcro",
+    "sub_es": "Notas Post-it|Cinta gris|Pegamento instantáneo|Velcro",
+    "extra_en": "Sticky note, Post-it || Source: Lemelson-MIT — Art Fry and Spencer Silver",
+    "extra_es": "Post-it, notas adhesivas || Fuente: Britannica — Notas Post-it",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_075",
+    "en": "How many stomachs (compartments) does a cow's digestive tract have?",
+    "es": "¿Cuántas cámaras tiene el estómago de una vaca?",
+    "sub_en": "Four|Two|Three|One",
+    "sub_es": "Cuatro|Dos|Tres|Una",
+    "extra_en": "4, four compartments || Source: Britannica — Ruminant",
+    "extra_es": "4, cuatro compartimentos || Fuente: Enciclopedia Britannica — Rumiantes",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_076",
+    "en": "What traditional Mexican fermented drink is made from roasted maguey sap?",
+    "es": "¿Qué bebida fermentada tradicional mexicana se hace con aguamiel de maguey?",
+    "sub_en": "Pulque|Tepache|Pozol|Tejuino",
+    "sub_es": "Pulque|Tepache|Pozol|Tejuino",
+    "extra_en": "Octli || Source: Britannica — Pulque",
+    "extra_es": "Octli, bebida de los dioses || Fuente: INAH — Historia del pulque",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_077",
+    "en": "What is the tall structural support arching from an exterior wall in Gothic cathedrals?",
+    "es": "¿Cómo se llama el arco exterior que transfiere el peso en catedrales góticas?",
+    "sub_en": "Flying buttress|Minaret|Cornice|Pediment",
+    "sub_es": "Arbotante|Alminar|Cornisa|Frontón",
+    "extra_en": "Buttress, arc-boutant || Source: Britannica — Flying Buttress",
+    "extra_es": "Arco arbotante || Fuente: Enciclopedia Britannica — Arbotante",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_078",
+    "en": "Which primate is the largest living species of monkey (not ape)?",
+    "es": "¿Cuál es el mono (no simio) vivo más grande del mundo?",
+    "sub_en": "Mandrill|Gorilla|Orangutan|Baboon",
+    "sub_es": "Mandril|Gorila|Orangután|Babuino",
+    "extra_en": "Mandrillus sphinx || Source: San Diego Zoo — Mandrill",
+    "extra_es": "Mandrillus sphinx || Fuente: Zoológico de San Diego — Mandril",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_079",
+    "en": "Which country invented the traditional soup dish called 'pho'?",
+    "es": "¿De qué país es originaria la sopa tradicional de fideos llamada pho?",
+    "sub_en": "Vietnam|Thailand|Cambodia|China",
+    "sub_es": "Vietnam|Tailandia|Camboya|China",
+    "extra_en": "Phở || Source: Britannica — Pho",
+    "extra_es": "Phở || Fuente: Enciclopedia Britannica — Pho",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_080",
+    "en": "How many years apart are standard modern leap years, with century exceptions?",
+    "es": "¿Cada cuántos años ocurre un año bisiesto, salvo excepciones seculares?",
+    "sub_en": "4 years|2 years|5 years|6 years",
+    "sub_es": "4 años|2 años|5 años|6 años",
+    "extra_en": "Four, every 4 years || Source: Royal Observatory Greenwich — Leap Years",
+    "extra_es": "Cuatro, cada cuatro años || Fuente: Real Observatorio de Greenwich — Años bisiestos",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_081",
+    "en": "Which sea creature holds hands while sleeping so it won't drift apart?",
+    "es": "¿Qué mamífero marino suele tomarse de las patas para dormir sin separarse?",
+    "sub_en": "Sea otter|Harbor seal|Manatee|Dugong",
+    "sub_es": "Nutria marina|Foca común|Manatí|Dugongo",
+    "extra_en": "Enhydra lutris, otter || Source: Monterey Bay Aquarium — Sea Otters",
+    "extra_es": "Enhydra lutris || Fuente: Acuario de la Bahía de Monterrey — Nutrias marinas",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_082",
+    "en": "Which vegetable was used to carve early jack-o'-lanterns in Ireland?",
+    "es": "¿Qué hortaliza se tallaba originalmente en Irlanda para los faroles de Samhain?",
+    "sub_en": "Turnip|Pumpkin|Butternut squash|Eggplant",
+    "sub_es": "Nabo|Calabaza|Calabaza moscada|Berenjena",
+    "extra_en": "Turnips, rutabaga || Source: Britannica — Jack-o'-lantern",
+    "extra_es": "Nabos, colinabo || Fuente: Enciclopedia Britannica — Jack-o'-lantern",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_083",
+    "en": "Who designed the modern safety pin in 1849 in just three hours to pay a debt?",
+    "es": "¿Quién patentó el segurito moderno en 1849 para saldar una deuda?",
+    "sub_en": "Walter Hunt|Elias Howe|Thomas Edison|Charles Goodyear",
+    "sub_es": "Walter Hunt|Elias Howe|Thomas Edison|Charles Goodyear",
+    "extra_en": "Hunt || Source: USPTO — Walter Hunt Safety Pin",
+    "extra_es": "Hunt || Fuente: Enciclopedia Britannica — Segurito",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_084",
+    "en": "Which lizard can squirt a stream of blood from its eyes in defense?",
+    "es": "¿Qué reptil puede lanzar un chorro de sangre por los ojos para defenderse?",
+    "sub_en": "Horned lizard|Gila monster|Thorny devil|Gecko",
+    "sub_es": "Lagarto cornudo|Monstruo de Gila|Diablo espinoso|Geco",
+    "extra_en": "Phrynosoma, horned toad || Source: National Geographic — Horned Lizard",
+    "extra_es": "Camaleón cornudo, llorasangre, Phrynosoma || Fuente: National Geographic — Lagarto cornudo",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_085",
+    "en": "Which language family includes Spanish, French, Portuguese, Italian, and Romanian?",
+    "es": "¿A qué familia lingüística pertenecen el español, francés, italiano y rumano?",
+    "sub_en": "Romance languages|Germanic languages|Slavic languages|Celtic languages",
+    "sub_es": "Lenguas romances|Lenguas germánicas|Lenguas eslavas|Lenguas celtas",
+    "extra_en": "Romance, Latinate, Neo-Latin || Source: Britannica — Romance Languages",
+    "extra_es": "Romances, neolatinas || Fuente: Enciclopedia Britannica — Lenguas romances",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_086",
+    "en": "Which architect invented the board game Scrabble originally as 'Lexiko'?",
+    "es": "¿Quién creó el juego de palabras Scrabble en los años treinta?",
+    "sub_en": "Alfred Mosher Butts|George Parker|Sid Sackson|Milton Bradley",
+    "sub_es": "Alfred Mosher Butts|George Parker|Sid Sackson|Milton Bradley",
+    "extra_en": "Alfred Butts || Source: Britannica — Scrabble",
+    "extra_es": "Alfred Butts || Fuente: Enciclopedia Britannica — Scrabble",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_087",
+    "en": "Which reptile's heart has four chambers, unlike most other reptiles?",
+    "es": "¿Qué grupo de reptiles posee un corazón de cuatro cámaras?",
+    "sub_en": "Crocodilians|Lizards|Snakes|Turtles",
+    "sub_es": "Cocodrilos|Lagartos|Serpientes|Tortugas",
+    "extra_en": "Crocodiles and alligators || Source: Britannica — Crocodilian Anatomy",
+    "extra_es": "Cocodrilos y caimanes || Fuente: Enciclopedia Britannica — Cocodrilos",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_088",
+    "en": "Which deep-fried Middle Eastern ball is made from ground chickpeas or fava beans?",
+    "es": "¿Qué croqueta frita de Medio Oriente se hace con garbanzo o haba molida?",
+    "sub_en": "Falafel|Samosa|Kibbeh|Arancini",
+    "sub_es": "Faláfel|Samosa|Kibbeh|Arancini",
+    "extra_en": "Ta'amiya || Source: Britannica — Falafel",
+    "extra_es": "Falafel, taamiya || Fuente: Enciclopedia Britannica — Faláfel",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_089",
+    "en": "Which unit in the word 'karat' differs from gemstone 'carat'?",
+    "es": "¿Qué mide el término 'kilate/karat' usado en joyería de oro?",
+    "sub_en": "Gold purity|Stone weight|Diamond cut|Silver color",
+    "sub_es": "Pureza del oro|Peso de gema|Corte del diamante|Brillo de la plata",
+    "extra_en": "Purity, fineness of gold || Source: GIA — Karat vs Carat",
+    "extra_es": "Pureza o ley del oro || Fuente: Britannica — Quilate de oro",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_090",
+    "en": "Which African tree is called the 'tree of life' for its massive water-storing trunk?",
+    "es": "¿Qué árbol africano almacena agua en su tronco enorme y ancho?",
+    "sub_en": "Baobab|Acacia|Dragon blood tree|Sausage tree",
+    "sub_es": "Baobab|Acacia|Drago|Árbol de las salchichas",
+    "extra_en": "Adansonia || Source: Kew Gardens — Baobab",
+    "extra_es": "Adansonia || Fuente: Real Jardín Botánico de Kew — Baobab",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_091",
+    "en": "From which nut-like seed is authentic pesto alla Genovese made?",
+    "es": "¿Con qué semilla se elabora tradicionalmente el pesto genovés?",
+    "sub_en": "Pine nuts|Walnuts|Cashews|Macadamias",
+    "sub_es": "Piñones|Nueces de Castilla|Nuez de la India|Macadamias",
+    "extra_en": "Pinoli, pignoli || Source: Britannica — Pesto",
+    "extra_es": "Piñón, pinoli || Fuente: Enciclopedia Britannica — Pesto",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_092",
+    "en": "What chemical coating discovered by Roy Plunkett in 1938 resists sticking in pans?",
+    "es": "¿Qué recubrimiento antiadherente descubrió Roy Plunkett por accidente en 1938?",
+    "sub_en": "Teflon|Bakelite|Silicone|PVC",
+    "sub_es": "Teflón|Baquelita|Silicona|PVC",
+    "extra_en": "PTFE, polytetrafluoroethylene || Source: Science History Institute — Roy Plunkett",
+    "extra_es": "PTFE, politetrafluoroetileno || Fuente: Instituto de Historia de la Ciencia — Teflón",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_093",
+    "en": "Which marine mollusk builds a chambered shell for buoyancy?",
+    "es": "¿Qué cefalópodo marino antiguo fabrica una concha con cámaras para flotar?",
+    "sub_en": "Nautilus|Squid|Cuttlefish|Clam",
+    "sub_es": "Nautilo|Calamar|Sepia|Almeja",
+    "extra_en": "Chambered nautilus || Source: Smithsonian Ocean — Chambered Nautilus",
+    "extra_es": "Nautilo común || Fuente: Smithsonian Ocean — Nautilo",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_094",
+    "en": "Which Nordic tradition features a cozy feeling of warmth and contentment?",
+    "es": "¿Qué palabra danesa describe la sensación acogedora de bienestar y calidez?",
+    "sub_en": "Hygge|Lagom|Fika|Sisu",
+    "sub_es": "Hygge|Lagom|Fika|Sisu",
+    "extra_en": "Danish hygge || Source: Oxford English Dictionary — Hygge",
+    "extra_es": "Concepto danés hygge || Fuente: VisitDenmark — Cultura hygge",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_095",
+    "en": "What classic series-1 and series-2 euro banknote art depicts imaginary structures?",
+    "es": "¿Qué muestran las dos primeras series de billetes de euro?",
+    "sub_en": "Fictional architectural styles|Famous real castles|Portraits of monarchs|National flags",
+    "sub_es": "Estilos arquitectónicos ficticios|Castillos reales|Retratos reales|Banderas",
+    "extra_en": "Imaginary bridges and arches || Source: European Central Bank — Euro Banknote Design",
+    "extra_es": "Puentes y arcos imaginarios || Fuente: Banco Central Europeo — Diseño de los billetes",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_096",
+    "en": "What is the only living mammal that lays eggs besides the platypus?",
+    "es": "¿Cuál es el otro grupo de mamíferos que pone huevos además del ornitorrinco?",
+    "sub_en": "Echidna|Wombat|Numbat|Bilby",
+    "sub_es": "Equidna|Wombat|Numbat|Bilbi",
+    "extra_en": "Spiny anteater, Tachyglossidae || Source: San Diego Zoo — Echidna",
+    "extra_es": "Equidnas, monotremas || Fuente: Zoológico de San Diego — Equidna",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_097",
+    "en": "What is the official currency of Poland?",
+    "es": "¿Cuál es la moneda oficial de Polonia?",
+    "sub_en": "Złoty|Forint|Koruna|Leu",
+    "sub_es": "Złoty|Forinto|Corona|Leu",
+    "extra_en": "PLN, zloty || Source: ISO 4217 — Currency Codes",
+    "extra_es": "PLN, zloty || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_2_098",
+    "en": "What traditional Japanese folding paper art shares roots with engineering?",
+    "es": "¿Qué arte japonés tradicional de doblar papel inspira diseños espaciales?",
+    "sub_en": "Origami|Ikebana|Bonsai|Kintsugi",
+    "sub_es": "Origami|Ikebana|Bonsái|Kintsugi",
+    "extra_en": "Papiroflexia || Source: Britannica — Origami",
+    "extra_es": "Papiroflexia || Fuente: Enciclopedia Britannica — Origami",
+    "tag": "l2:art_inventions"
+  },
+  {
+    "id": "m_gen_2_099",
+    "en": "Which symbiotic organism is formed by a fungus living with algae or cyanobacteria?",
+    "es": "¿Qué organismo resulta de la simbiosis entre un hongo y un alga?",
+    "sub_en": "Lichen|Moss|Fern|Kelp",
+    "sub_es": "Liquen|Musgo|Helecho|Kelp",
+    "extra_en": "Lichens || Source: Britannica — Lichen",
+    "extra_es": "Líquenes || Fuente: Enciclopedia Britannica — Liquen",
+    "tag": "l2:art_wildlife"
+  },
+  {
+    "id": "m_gen_2_100",
+    "en": "Which ancient writing material was made from treated animal skin?",
+    "es": "¿Qué soporte de escritura antiguo se fabricaba con piel animal tratada?",
+    "sub_en": "Parchment|Papyrus|Bamboo slip|Bark cloth",
+    "sub_es": "Pergamino|Papiro|Tablilla de bambú|Amate",
+    "extra_en": "Vellum, animal skin || Source: British Library — Parchment and Vellum",
+    "extra_es": "Vitela, piel curada || Fuente: Britannica — Pergamino",
+    "tag": "l2:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_001",
+    "en": "What is the world's oldest extant book printed with movable metal type (1377)?",
+    "es": "¿Cuál es el libro existente más antiguo impreso con tipos metálicos móviles (1377)?",
+    "sub_en": "Jikji|Gutenberg Bible|Diamond Sutra|Codex Gigas",
+    "sub_es": "Jikji|Biblia de Gutenberg|Sutra del diamante|Codex Gigas",
+    "extra_en": "Buljo jikji simche yojeol || Source: UNESCO Memory of the World — Jikji",
+    "extra_es": "Buljo jikji simche yojeol || Fuente: UNESCO Memoria del Mundo — Jikji",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_002",
+    "en": "Which shark is the longest-lived known vertebrate, living at least 272 years?",
+    "es": "¿Qué tiburón es el vertebrado más longevo conocido, superando los 272 años?",
+    "sub_en": "Greenland shark|Basking shark|Whale shark|Megamouth shark",
+    "sub_es": "Tiburón de Groenlandia|Tiburón peregrino|Tiburón ballena|Tiburón boquiancho",
+    "extra_en": "Somniosus microcephalus || Source: Science (2016) — Greenland Shark Radiocarbon",
+    "extra_es": "Somniosus microcephalus || Fuente: Science (2016) — Longevidad del tiburón de Groenlandia",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_003",
+    "en": "Which country has the highest number of living languages in the world (around 840)?",
+    "es": "¿Qué país concentra más lenguas vivas en el mundo (alrededor de 840)?",
+    "sub_en": "Papua New Guinea|Indonesia|Nigeria|India",
+    "sub_es": "Papúa Nueva Guinea|Indonesia|Nigeria|India",
+    "extra_en": "PNG || Source: Ethnologue / Guinness World Records — Most Languages",
+    "extra_es": "PNG || Fuente: Récord Guinness / Ethnologue — País con más idiomas",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_004",
+    "en": "Who solved the marine longitude problem in 1759 with the H4 chronometer?",
+    "es": "¿Quién resolvió el problema de la longitud marina en 1759 con el reloj H4?",
+    "sub_en": "John Harrison|Christiaan Huygens|Robert Hooke|Thomas Mudge",
+    "sub_es": "John Harrison|Christiaan Huygens|Robert Hooke|Thomas Mudge",
+    "extra_en": "Harrison || Source: Royal Museums Greenwich — Harrison H4",
+    "extra_es": "Harrison || Fuente: Museos Reales de Greenwich — Cronómetro H4",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_005",
+    "en": "Which critically endangered bovid called the 'Asian unicorn' was discovered in 1992?",
+    "es": "¿Qué bóvido llamado el 'unicornio asiático' fue descubierto en Vietnam en 1992?",
+    "sub_en": "Saola|Kouprey|Takin|Gaur",
+    "sub_es": "Saola|Kouprey|Takín|Gaur",
+    "extra_en": "Pseudoryx nghetinhensis || Source: WWF — Saola",
+    "extra_es": "Pseudoryx nghetinhensis || Fuente: WWF — Saola",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_006",
+    "en": "Who devised the 1841 hand-pollination method that enabled global vanilla farming?",
+    "es": "¿Quién ideó en 1841 la polinización manual que permitió cultivar vainilla fuera de México?",
+    "sub_en": "Edmond Albius|Charles Morren|Joseph Banks|Carl Linnaeus",
+    "sub_es": "Edmond Albius|Charles Morren|Joseph Banks|Carlos Linneo",
+    "extra_en": "Albius, Réunion Island || Source: Smithsonian Gardens — Edmond Albius",
+    "extra_es": "Albius (Isla Reunión) || Fuente: Jardines del Smithsonian — Edmond Albius",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_007",
+    "en": "Which 11th-century Song dynasty artisan invented ceramic movable type?",
+    "es": "¿Qué artesano chino de la dinastía Song inventó los tipos móviles de cerámica?",
+    "sub_en": "Bi Sheng|Cai Lun|Shen Kuo|Wang Zhen",
+    "sub_es": "Bi Sheng|Cai Lun|Shen Kuo|Wang Zhen",
+    "extra_en": "Pi Sheng || Source: Britannica — Bi Sheng",
+    "extra_es": "Pi Sheng || Fuente: Enciclopedia Britannica — Bi Sheng",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_008",
+    "en": "Which parasitic fungus hijacks carpenter ants to climb vegetation and release spores?",
+    "es": "¿Qué hongo parásito manipula el comportamiento de las hormigas carpinteras?",
+    "sub_en": "Ophiocordyceps unilateralis|Armillaria ostoyae|Amanita muscaria|Claviceps purpurea",
+    "sub_es": "Ophiocordyceps unilateralis|Armillaria ostoyae|Amanita muscaria|Cornezuelo",
+    "extra_en": "Zombie-ant fungus, Cordyceps || Source: Library of Congress — Zombie-Ant Fungus",
+    "extra_es": "Hongo zombi de las hormigas || Fuente: Enciclopedia Britannica — Hongo zombi de las hormigas",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_009",
+    "en": "Which writing system of 85 modern characters was invented by Sequoyah in 1821?",
+    "es": "¿Qué silabario indígena de 85 caracteres modernos creó Sequoyah en 1821?",
+    "sub_en": "Cherokee syllabary|Inuktitut syllabics|Cree syllabics|Vai script",
+    "sub_es": "Silabario cheroqui|Silabario inuktitut|Silabario cree|Escritura vai",
+    "extra_en": "Tsalagi, Cherokee script || Source: Britannica — Cherokee Syllabary",
+    "extra_es": "Cheroqui, tsalagi || Fuente: Enciclopedia Britannica — Silabario cheroqui",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_010",
+    "en": "What was the 11th-century Song dynasty paper currency regarded as the world's first?",
+    "es": "¿Cómo se llamó el primer papel moneda estatal emitido bajo la dinastía Song?",
+    "sub_en": "Jiaozi|Huizi|Jiaochao|Feiqian",
+    "sub_es": "Jiaozi|Huizi|Jiaochao|Feiqian",
+    "extra_en": "Chiao-tzu || Source: Britannica — History of Chinese Currency",
+    "extra_es": "Jiaozi (papel moneda) || Fuente: Enciclopedia Britannica — Dinero de papel Song",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_011",
+    "en": "What species of fungus in Oregon's Malheur National Forest spans over 2,200 acres?",
+    "es": "¿Qué hongo del bosque Malheur en Oregón cubre más de 900 hectáreas?",
+    "sub_en": "Armillaria ostoyae|Trametes versicolor|Ganoderma lucidum|Agaricus bisporus",
+    "sub_es": "Armillaria ostoyae|Cola de pavo|Reishi|Champiñón común",
+    "extra_en": "Honey mushroom, humongous fungus || Source: U.S. Forest Service — Humongous Fungus",
+    "extra_es": "Hongo de miel, Armillaria solidipes || Fuente: Enciclopedia de Oregón — Armillaria ostoyae",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_012",
+    "en": "Which monk created the Armenian alphabet in 405 CE?",
+    "es": "¿Qué monje lingüista creó el alfabeto armenio en el año 405 d. C.?",
+    "sub_en": "Mesrop Mashtots|Saint Cyril|Ulfilas|Saint Patrick",
+    "sub_es": "Mesrop Mashtots|San Cirilo|Ulfilas|San Patricio",
+    "extra_en": "St. Mesrop Mashtots || Source: Britannica — Mesrop Mashtots",
+    "extra_es": "San Mesrop Mashtots || Fuente: Enciclopedia Britannica — Mesrop Mashtots",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_013",
+    "en": "Which watchmaker patented the tourbillon regulator in 1801 to offset gravity?",
+    "es": "¿Qué relojero patentó el regulador tourbillon en 1801 para compensar la gravedad?",
+    "sub_en": "Abraham-Louis Breguet|John Harrison|Louis Cartier|Antide Janvier",
+    "sub_es": "Abraham-Louis Breguet|John Harrison|Louis Cartier|Antide Janvier",
+    "extra_en": "Breguet || Source: Maison Breguet — 1801 Tourbillon Patent",
+    "extra_es": "Breguet || Fuente: Casa Breguet — Patente del tourbillon 1801",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_014",
+    "en": "Which marine hydrozoan can revert mature cells back to a polyp stage to cheat aging?",
+    "es": "¿Qué medusa puede revertir sus células adultas al estadio de pólipo?",
+    "sub_en": "Turritopsis dohrnii|Chironex fleckeri|Physalia physalis|Aurelia aurita",
+    "sub_es": "Turritopsis dohrnii|Avispa de mar|Carabela portuguesa|Medusa luna",
+    "extra_en": "Immortal jellyfish || Source: American Museum of Natural History — Immortal Jellyfish",
+    "extra_es": "Medusa inmortal || Fuente: Museo Estadounidense de Historia Natural — Medusa inmortal",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_015",
+    "en": "Which spice pair comes from the exact same fruit of Myristica fragrans?",
+    "es": "¿Qué dos especias se obtienen exactamente del mismo fruto de Myristica fragrans?",
+    "sub_en": "Nutmeg and mace|Clove and allspice|Cumin and caraway|Anise and fennel",
+    "sub_es": "Nuez moscada y macis|Clavo y pimienta gorda|Comino y alcaravea|Anís e hinojo",
+    "extra_en": "Mace and nutmeg || Source: Kew Gardens — Myristica fragrans",
+    "extra_es": "Macis y nuez moscada || Fuente: Real Jardín Botánico de Kew — Nuez moscada y macis",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_016",
+    "en": "Who invented the foot-measuring instrument standardized in shoe stores in 1925–27?",
+    "es": "¿Quién inventó el medidor metálico de talla de pie estándar en zapaterías?",
+    "sub_en": "Charles F. Brannock|William Scholl|Adi Dassler|John Lobb",
+    "sub_es": "Charles F. Brannock|William Scholl|Adi Dassler|John Lobb",
+    "extra_en": "Brannock, Charles Brannock || Source: Smithsonian Institution — Brannock Device Records",
+    "extra_es": "Brannock, dispositivo Brannock || Fuente: Instituto Smithsonian — Dispositivo Brannock",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_017",
+    "en": "About how many types of photoreceptors do some mantis shrimp eyes contain?",
+    "es": "¿Cuántos tipos de fotorreceptores tienen los ojos de algunos camarones mantis?",
+    "sub_en": "12 to 16|3 to 4|6 to 8|24 to 30",
+    "sub_es": "De 12 a 16|De 3 a 4|De 6 a 8|De 24 a 30",
+    "extra_en": "12–16 photoreceptor classes || Source: Science (2014) / Smithsonian Ocean — Mantis Shrimp Vision",
+    "extra_es": "12-16 tipos de fotorreceptores || Fuente: Smithsonian Ocean — Visión del camarón mantis",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_018",
+    "en": "Who created the international auxiliary language Esperanto in 1887?",
+    "es": "¿Quién creó la lengua auxiliar internacional esperanto en 1887?",
+    "sub_en": "L. L. Zamenhof|Johann Martin Schleyer|Otto Jespersen|Noam Chomsky",
+    "sub_es": "L. L. Zamenhof|Johann Martin Schleyer|Otto Jespersen|Noam Chomsky",
+    "extra_en": "Ludwik Lejzer Zamenhof || Source: Britannica — Esperanto",
+    "extra_es": "Ludwik Lejzer Zamenhof || Fuente: Enciclopedia Britannica — Esperanto",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_019",
+    "en": "Who invented the first working pendulum clock in 1656?",
+    "es": "¿Quién construyó el primer reloj de péndulo funcional en 1656?",
+    "sub_en": "Christiaan Huygens|Galileo Galilei|Tycho Brahe|Johannes Kepler",
+    "sub_es": "Christiaan Huygens|Galileo Galilei|Tycho Brahe|Johannes Kepler",
+    "extra_en": "Huygens || Source: Britannica — Christiaan Huygens",
+    "extra_es": "Huygens || Fuente: Enciclopedia Britannica — Christiaan Huygens",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_020",
+    "en": "Which ancient desert plant of the Namib produces only two strap-like leaves for life?",
+    "es": "¿Qué planta del desierto del Namib mantiene solo dos hojas durante toda su vida?",
+    "sub_en": "Welwitschia mirabilis|Baobab|Quiver tree|Peyote",
+    "sub_es": "Welwitschia mirabilis|Baobab|Árbol carcaj|Peyote",
+    "extra_en": "Welwitschia || Source: Kew Gardens — Welwitschia mirabilis",
+    "extra_es": "Welwitschia || Fuente: Real Jardín Botánico de Kew — Welwitschia mirabilis",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_021",
+    "en": "Which part of the Eutrema japonicum plant is grated to make authentic wasabi?",
+    "es": "¿Qué parte de la planta Eutrema japonicum se ralla para obtener wasabi auténtico?",
+    "sub_en": "Rhizome|Seed pod|Leaf tip|Bark",
+    "sub_es": "Rizoma|Vaina|Punta de hoja|Corteza",
+    "extra_en": "Stem, rhizome || Source: Kew Gardens — Wasabi",
+    "extra_es": "Tallo subterráneo, rizoma || Fuente: Real Jardín Botánico de Kew — Wasabi",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_022",
+    "en": "What chemical discovery by Harry Coover in 1942 eventually became Super Glue?",
+    "es": "¿Qué compuesto descubrió Harry Coover en 1942 y dio origen al pegamento instantáneo?",
+    "sub_en": "Cyanoacrylate|Epoxy resin|Polyurethane|Neoprene",
+    "sub_es": "Cianoacrilato|Resina epóxica|Poliuretano|Neopreno",
+    "extra_en": "Cyanoacrylates, Super Glue || Source: National Inventors Hall of Fame — Harry Coover",
+    "extra_es": "Cianoacrilatos || Fuente: Salón Nacional de Inventores — Harry Coover",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_023",
+    "en": "Which South American bird's chicks have claws on their wings to climb branches?",
+    "es": "¿Qué ave sudamericana tiene polluelos con garras en las alas para trepar ramas?",
+    "sub_en": "Hoatzin|Harpy eagle|Toucan|Jabiru",
+    "sub_es": "Hoatzín|Águila arpía|Tucán|Jabirú",
+    "extra_en": "Opisthocomus hoazin, stinkbird || Source: Cornell Lab of Ornithology — Hoatzin",
+    "extra_es": "Opisthocomus hoazin, shansho || Fuente: Laboratorio de Ornitología de Cornell — Hoatzín",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_024",
+    "en": "What deadly neurotoxin makes improperly prepared Japanese fugu dangerous?",
+    "es": "¿Qué poderosa neurotoxina vuelve mortal al pez globo (fugu) mal preparado?",
+    "sub_en": "Tetrodotoxin|Solanine|Ricin|Aflatoxin",
+    "sub_es": "Tetrodotoxina|Solanina|Ricina|Aflatoxina",
+    "extra_en": "TTX || Source: FDA — Tetrodotoxin in Pufferfish",
+    "extra_es": "TTX || Fuente: FDA / OMS — Tetrodotoxina",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_025",
+    "en": "What is the exact metric weight of one troy ounce used for precious metals?",
+    "es": "¿Cuántos gramos pesa exactamente una onza troy de metales preciosos?",
+    "sub_en": "31.1035 g|28.3495 g|30.0000 g|33.5200 g",
+    "sub_es": "31.1035 g|28.3495 g|30.0000 g|33.5200 g",
+    "extra_en": "31.1 g, 31.1035 grams || Source: NIST — Troy Ounce",
+    "extra_es": "31.1 g, 31.1035 gramos || Fuente: NIST — Onza troy",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_026",
+    "en": "Which mammal is estimated to be the longest-lived mammal species at over 200 years?",
+    "es": "¿Qué mamífero marino puede superar los 200 años de vida?",
+    "sub_en": "Bowhead whale|Blue whale|African elephant|Narwhal",
+    "sub_es": "Ballena de Groenlandia|Ballena azul|Elefante africano|Narval",
+    "extra_en": "Balaena mysticetus || Source: NOAA Fisheries — Bowhead Whale",
+    "extra_es": "Ballena boreal, Balaena mysticetus || Fuente: NOAA — Ballena boreal",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_027",
+    "en": "Which language of Bougainville, Papua New Guinea, uses a 12-letter alphabet?",
+    "es": "¿Qué idioma de Papúa Nueva Guinea tiene uno de los alfabetos más cortos (12 letras)?",
+    "sub_en": "Rotokas|Pirahã|Hawaiian|Tongan",
+    "sub_es": "Rotokas|Pirahã|Hawaiano|Tongano",
+    "extra_en": "Rotokas language || Source: Ethnologue / Guinness World Records — Rotokas",
+    "extra_es": "Lengua rotokas || Fuente: Récord Guinness — Alfabeto rotokas",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_028",
+    "en": "Who designed and patented the 1952 bullseye-shaped precursor to retail barcodes?",
+    "es": "¿Qué dúo patentó en 1952 el código de barras circular precursor del UPC?",
+    "sub_en": "Woodland & Silver|Laurer & Dawson|Shockley & Bardeen|Jobs & Wozniak",
+    "sub_es": "Woodland y Silver|Laurer y Dawson|Shockley y Bardeen|Jobs y Wozniak",
+    "extra_en": "Norman Joseph Woodland and Bernard Silver || Source: Smithsonian Institution — Barcode Patent",
+    "extra_es": "Norman Joseph Woodland y Bernard Silver || Fuente: Instituto Smithsonian — Patente del código de barras",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_029",
+    "en": "What beetle sprays a boiling-hot chemical mix of benzoquinones when threatened?",
+    "es": "¿Qué escarabajo expulsa una mezcla química hirviente de benzoquinonas al defenderse?",
+    "sub_en": "Bombardier beetle|Hercules beetle|Stag beetle|Goliath beetle",
+    "sub_es": "Escarabajo bombardero|Escarabajo hércules|Ciervo volante|Escarabajo goliat",
+    "extra_en": "Brachinus, bombardier || Source: National Geographic — Bombardier Beetle",
+    "extra_es": "Brachinus, escarabajo artillero || Fuente: National Geographic — Escarabajo bombardero",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_030",
+    "en": "What toxin in green potato skins and sprouts acts as a natural glycoalkaloid defense?",
+    "es": "¿Qué glicoalcaloide tóxico se concentra en las papas verdes y brotes?",
+    "sub_en": "Solanine|Oxalate|Amygdalin|Lectin",
+    "sub_es": "Solanina|Oxalato|Amigdalina|Lectina",
+    "extra_en": "Alpha-solanine || Source: USDA / Britannica — Solanine",
+    "extra_es": "Alfa-solanina || Fuente: Enciclopedia Britannica — Solanina",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_031",
+    "en": "What engineer oversaw completion of the Brooklyn Bridge after her husband fell ill?",
+    "es": "¿Quién supervisó la terminación del puente de Brooklyn tras enfermar su esposo?",
+    "sub_en": "Emily Warren Roebling|Ada Lovelace|Mary Anning|Lillian Gilbreth",
+    "sub_es": "Emily Warren Roebling|Ada Lovelace|Mary Anning|Lillian Gilbreth",
+    "extra_en": "Emily Roebling || Source: Britannica — Emily Warren Roebling",
+    "extra_es": "Emily Roebling || Fuente: Enciclopedia Britannica — Emily Warren Roebling",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_032",
+    "en": "Which snapping crustacean creates cavitation bubbles hotter than 4,000 °C briefly?",
+    "es": "¿Qué camarón genera burbujas de cavitación que producen un destello al colapsar?",
+    "sub_en": "Pistol shrimp|Krill|Cleaner shrimp|Mantis ray",
+    "sub_es": "Camarón pistola|Krill|Camarón limpiador|Raya manta",
+    "extra_en": "Snapping shrimp, Alpheidae || Source: Smithsonian Ocean — Snapping Shrimp",
+    "extra_es": "Alpheidae, camarón chasqueador || Fuente: Smithsonian Ocean — Camarón pistola",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_033",
+    "en": "Which currency used in Hungary translates historically to 'Florin'?",
+    "es": "¿Cuál es la moneda oficial de Hungría?",
+    "sub_en": "Forint|Złoty|Leu|Koruna",
+    "sub_es": "Forinto|Złoty|Leu|Corona",
+    "extra_en": "HUF, Hungarian forint || Source: ISO 4217 — Currency Codes",
+    "extra_es": "HUF, forint || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_034",
+    "en": "What painted waterline mark on cargo ships prevents overloading across water densities?",
+    "es": "¿Cómo se llama la marca en el casco de los barcos que evita la sobrecarga?",
+    "sub_en": "Plimsoll line|Beaufort mark|Mercator line|Kelvin mark",
+    "sub_es": "Línea de Plimsoll|Marca Beaufort|Línea Mercator|Marca Kelvin",
+    "extra_en": "Load line, international load line || Source: IMO / Britannica — Plimsoll Line",
+    "extra_es": "Línea de máxima carga || Fuente: OMI — Línea de Plimsoll",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_035",
+    "en": "What is the oldest known non-clonal living tree, a bristlecone pine in California?",
+    "es": "¿Cómo se llama el pino bristlecone no clonal más antiguo documentado en California?",
+    "sub_en": "Methuselah|Hyperion|General Sherman|Prometheus",
+    "sub_es": "Matusalén|Hyperion|General Sherman|Prometeo",
+    "extra_en": "Methuselah pine || Source: U.S. Forest Service — Methuselah",
+    "extra_es": "Pino Matusalén || Fuente: Servicio Forestal de EE. UU. — Matusalén",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_036",
+    "en": "What is the official currency of Vietnam?",
+    "es": "¿Cuál es la moneda oficial de Vietnam?",
+    "sub_en": "Đồng|Riel|Kip|Baht",
+    "sub_es": "Dong|Riel|Kip|Baht",
+    "extra_en": "VND, Vietnamese dong || Source: ISO 4217 — Currency Codes",
+    "extra_es": "VND, đồng || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_037",
+    "en": "Which 1804 weaving device used punched cards that later inspired early computing?",
+    "es": "¿Qué telar de 1804 usó tarjetas perforadas e inspiró la computación temprana?",
+    "sub_en": "Jacquard loom|Spinning jenny|Power loom|Cotton gin",
+    "sub_es": "Telar de Jacquard|Hiladora jenny|Telar mecánico|Desmotadora",
+    "extra_en": "Jacquard machine || Source: Britannica — Jacquard Loom",
+    "extra_es": "Máquina de Jacquard || Fuente: Enciclopedia Britannica — Telar de Jacquard",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_038",
+    "en": "Which biological phenomenon lets the axolotl retain juvenile gills into adulthood?",
+    "es": "¿Qué fenómeno biológico hace que el ajolote conserve branquias externas de adulto?",
+    "sub_en": "Neoteny|Parthenogenesis|Aestivation|Mimicry",
+    "sub_es": "Neotenia|Partenogénesis|Estivación|Mimetismo",
+    "extra_en": "Paedomorphosis, neoteny || Source: Britannica — Axolotl Neoteny",
+    "extra_es": "Pedomorfosis, neotenia || Fuente: Enciclopedia Britannica — Neotenia del ajolote",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_039",
+    "en": "Which West African heritage script was created by Momolu Duwalu Bukele around 1833?",
+    "es": "¿Qué silabario africano creó Momolu Duwalu Bukele hacia 1833 en Liberia?",
+    "sub_en": "Vai syllabary|N'Ko script|Ge'ez script|Tifinagh",
+    "sub_es": "Silabario vai|Escritura N'Ko|Escritura ge'ez|Tifinagh",
+    "extra_en": "Vai script || Source: Britannica — Vai Script",
+    "extra_es": "Escritura vai || Fuente: Enciclopedia Britannica — Silabario vai",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_040",
+    "en": "At which 1854 exposition did Elisha Otis cut his elevator rope to prove its brake?",
+    "es": "¿Dónde demostró Elisha Otis su freno de seguridad cortando el cable del elevador?",
+    "sub_en": "Crystal Palace, NY|Paris Expo 1889|Chicago Fair 1893|London 1851",
+    "sub_es": "Crystal Palace de NY|Expo París 1889|Feria Chicago 1893|Londres 1851",
+    "extra_en": "New York Crystal Palace || Source: Smithsonian Magazine — Elisha Otis",
+    "extra_es": "Crystal Palace de Nueva York || Fuente: Revista Smithsonian — Elisha Otis",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_041",
+    "en": "Which large Australian songbird can mimic chainsaws, camera shutters, and alarms?",
+    "es": "¿Qué ave australiana imita motosierras, cámaras y alarmas con precisión?",
+    "sub_en": "Superb lyrebird|Kookaburra|Cassowary|Bowerbird",
+    "sub_es": "Ave lira soberbia|Cucaburra|Casuario|Ave pergolero",
+    "extra_en": "Lyrebird, Menura novaehollandiae || Source: Australian Museum — Superb Lyrebird",
+    "extra_es": "Ave lira, Menura novaehollandiae || Fuente: Museo Australiano — Ave lira soberbia",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_042",
+    "en": "Which country is the origin of the traditional fermented soybean food 'natto'?",
+    "es": "¿De qué país es tradicional la soya fermentada pegajosa llamada natto?",
+    "sub_en": "Japan|China|Korea|Indonesia",
+    "sub_es": "Japón|China|Corea|Indonesia",
+    "extra_en": "Nattō || Source: Britannica — Natto",
+    "extra_es": "Nattō || Fuente: Enciclopedia Britannica — Natto",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_043",
+    "en": "Who engineered the first modern geodesic dome in Jena, Germany, in 1926?",
+    "es": "¿Quién diseñó la primera cúpula geodésica moderna en Jena en 1926?",
+    "sub_en": "Walther Bauersfeld|Buckminster Fuller|Gustave Eiffel|Frei Otto",
+    "sub_es": "Walther Bauersfeld|Buckminster Fuller|Gustave Eiffel|Frei Otto",
+    "extra_en": "Bauersfeld || Source: Deutsches Museum — Jena Planetarium Dome",
+    "extra_es": "Bauersfeld || Fuente: Deutsches Museum — Cúpula de Jena",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_044",
+    "en": "Which wetland bird of East Africa has a massive shoe-shaped bill up to 24 cm long?",
+    "es": "¿Qué gran ave africana posee un enorme pico con forma de zueco?",
+    "sub_en": "Shoebill|Saddle-billed stork|Marabou|Spoonbill",
+    "sub_es": "Picozapato|Cigüeña ensillada|Marabú|Espátula",
+    "extra_en": "Balaeniceps rex, whalebill || Source: San Diego Zoo — Shoebill",
+    "extra_es": "Balaeniceps rex || Fuente: Zoológico de San Diego — Picozapato",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_045",
+    "en": "Which Ethiopian flat sourdough bread made from teff flour doubles as plate and utensil?",
+    "es": "¿Qué pan plano fermentado etíope hecho de harina de teff sirve también de plato?",
+    "sub_en": "Injera|Lavash|Naan|Roti",
+    "sub_es": "Injera|Lavash|Naan|Roti",
+    "extra_en": "Enjera || Source: Britannica — Injera",
+    "extra_es": "Injera etíope || Fuente: Enciclopedia Britannica — Injera",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_046",
+    "en": "Which 1856 metallurgical method revolutionized cheap mass production of steel?",
+    "es": "¿Qué proceso de 1856 abarató la producción masiva de acero?",
+    "sub_en": "Bessemer process|Haber process|Hall-Héroult process|Solvay process",
+    "sub_es": "Proceso Bessemer|Proceso Haber|Proceso Hall-Héroult|Proceso Solvay",
+    "extra_en": "Bessemer converter || Source: Britannica — Bessemer Process",
+    "extra_es": "Convertidor Bessemer || Fuente: Enciclopedia Britannica — Proceso Bessemer",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_047",
+    "en": "Which tiny marine snail produces a potent neurotoxin yet is one of the deadliest mollusks?",
+    "es": "¿Qué caracol marino tropical caza peces con un arpón cargado de conotoxinas?",
+    "sub_en": "Cone snail|Cowrie|Abalone|Nautilus",
+    "sub_es": "Caracol cono|Cauri|Abulón|Nautilo",
+    "extra_en": "Conus, cone shell || Source: NOAA — Cone Snails",
+    "extra_es": "Conus, caracoles cono || Fuente: NOAA — Caracoles cono",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_048",
+    "en": "Which South American root vegetable must be properly processed to remove cyanogenic compounds?",
+    "es": "¿Qué raíz tropical básica requiere cocción o procesado para eliminar compuestos cianogénicos?",
+    "sub_en": "Bitter cassava|Sweet potato|Yam|Taro",
+    "sub_es": "Yuca amarga|Camote|Ñame|Malanga",
+    "extra_en": "Manioc, yuca, cassava || Source: FAO — Cassava Safety",
+    "extra_es": "Mandioca amarga, yuca || Fuente: FAO — Seguridad alimentaria de la yuca",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_049",
+    "en": "Which Swedish engineer perfected the modern interlocking-tooth zipper (1913–1917)?",
+    "es": "¿Qué ingeniero sueco perfeccionó el cierre de dientes entrelazados (1913–1917)?",
+    "sub_en": "Gideon Sundback|Whitcomb Judson|Alfred Nobel|Gustaf Dalén",
+    "sub_es": "Gideon Sundback|Whitcomb Judson|Alfred Nobel|Gustaf Dalén",
+    "extra_en": "Sundback || Source: National Inventors Hall of Fame — Gideon Sundback",
+    "extra_es": "Sundback || Fuente: Salón Nacional de Inventores — Gideon Sundback",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_050",
+    "en": "What term describes the phenomenon of two unrelated species evolving similar traits?",
+    "es": "¿Cómo se llama la evolución independiente de rasgos similares en especies lejanas?",
+    "sub_en": "Convergent evolution|Adaptive radiation|Genetic drift|Hybrid vigor",
+    "sub_es": "Evolución convergente|Radiación adaptativa|Deriva genética|Vigor híbrido",
+    "extra_en": "Convergence || Source: Britannica — Convergent Evolution",
+    "extra_es": "Convergencia evolutiva || Fuente: Enciclopedia Britannica — Evolución convergente",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_051",
+    "en": "What Japanese culinary practice translates to 'respectful avoidance of waste'?",
+    "es": "¿Qué término japonés resume la filosofía de no desperdiciar nada?",
+    "sub_en": "Mottainai|Wabi-sabi|Kintsugi|Omotenashi",
+    "sub_es": "Mottainai|Wabi-sabi|Kintsugi|Omotenashi",
+    "extra_en": "Mottainai ethos || Source: Oxford English Dictionary — Mottainai",
+    "extra_es": "Filosofía mottainai || Fuente: Britannica — Cultura japonesa mottainai",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_052",
+    "en": "How many yards equal one traditional imperial furlong?",
+    "es": "¿Cuántas yardas equivalen a un furlong imperial?",
+    "sub_en": "220 yards|100 yards|440 yards|176 yards",
+    "sub_es": "220 yardas|100 yardas|440 yardas|176 yardas",
+    "extra_en": "220, one-eighth mile || Source: NIST — Furlong",
+    "extra_es": "220, un octavo de milla || Fuente: Britannica — Furlong",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_053",
+    "en": "Which slime mold solved a Tokyo rail network optimization test without a brain?",
+    "es": "¿Qué moho mucilaginoso unicelular replicó la red ferroviaria de Tokio?",
+    "sub_en": "Physarum polycephalum|Dictyostelium discoideum|Saccharomyces cerevisiae|Volvox globator",
+    "sub_es": "Physarum polycephalum|Dictyostelium discoideum|Levadura|Volvox globator",
+    "extra_en": "Many-headed slime mold || Source: Science (2010) — Physarum Rail Network",
+    "extra_es": "Moho mucilaginoso amarillo || Fuente: Science (2010) — Red ferroviaria con Physarum",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_054",
+    "en": "Which ancient Ethiopian script is an abugida still used for Amharic and Tigrinya?",
+    "es": "¿Qué sistema de escritura antiguo (abugida) se sigue usando para el amárico en Etiopía?",
+    "sub_en": "Ge'ez|Coptic|Aramaic|Brahmi",
+    "sub_es": "Ge'ez|Copto|Arameo|Brahmi",
+    "extra_en": "Ethiopic script, Fidel || Source: Britannica — Ethiopic Script",
+    "extra_es": "Escritura etíope, fidel || Fuente: Enciclopedia Britannica — Escritura ge'ez",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_055",
+    "en": "Who developed the 1899 wire-bending machine that made the classic Gem paperclip?",
+    "es": "¿Quién patentó en 1899 la máquina que fabricó el clásico clip Gem?",
+    "sub_en": "William Middlebrook|Johan Vaaler|Walter Hunt|Henry Phillips",
+    "sub_es": "William Middlebrook|Johan Vaaler|Walter Hunt|Henry Phillips",
+    "extra_en": "Middlebrook || Source: USPTO — Middlebrook Paperclip Machine",
+    "extra_es": "Middlebrook || Fuente: USPTO — Patente de William Middlebrook",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_056",
+    "en": "What specialized pigment-changing skin cells let octopuses shift color in milliseconds?",
+    "es": "¿Cómo se llaman las células de pigmento que permiten al pulpo camuflarse?",
+    "sub_en": "Chromatophores|Melanocytes only|Nematocysts|Cnidocytes",
+    "sub_es": "Cromatóforos|Solo melanocitos|Nematocistos|Cnidocitos",
+    "extra_en": "Chromatophore || Source: Smithsonian Ocean — Octopus Camouflage",
+    "extra_es": "Cromatóforo || Fuente: Smithsonian Ocean — Cromatóforos del pulpo",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_057",
+    "en": "Which famous French blue cheese is aged in caves with Penicillium roqueforti?",
+    "es": "¿Qué famoso queso azul francés se madura en cuevas naturales con Penicillium roqueforti?",
+    "sub_en": "Roquefort|Camembert|Comté|Brie",
+    "sub_es": "Roquefort|Camembert|Comté|Brie",
+    "extra_en": "Roquefort cheese || Source: Britannica — Roquefort",
+    "extra_es": "Queso roquefort || Fuente: Enciclopedia Britannica — Queso roquefort",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_058",
+    "en": "What ancient archaeological sanctuary in southern Turkey dates back to c. 9600 BCE?",
+    "es": "¿Qué santuario megalítico en el sur de Turquía data de hacia 9600 a. C.?",
+    "sub_en": "Göbekli Tepe|Çatalhöyük|Hattusa|Ephesus",
+    "sub_es": "Göbekli Tepe|Çatalhöyük|Hattusa|Éfeso",
+    "extra_en": "Gobekli Tepe || Source: UNESCO World Heritage — Göbekli Tepe",
+    "extra_es": "Gobekli Tepe || Fuente: UNESCO Patrimonio Mundial — Göbekli Tepe",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_059",
+    "en": "What is the scientific term for the dormant dry state in which tardigrades survive extremes?",
+    "es": "¿Cómo se llama el estado deshidratado latente que protege a los tardígrados?",
+    "sub_en": "Cryptobiosis|Torpor|Brumation|Diapause",
+    "sub_es": "Criptobiosis|Torpor|Brumación|Diapausa",
+    "extra_en": "Tun state, anhydrobiosis || Source: Britannica — Tardigrade Cryptobiosis",
+    "extra_es": "Anhidrobiosis, estado tonel || Fuente: Enciclopedia Britannica — Criptobiosis",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_060",
+    "en": "Which Georgian alphabet is one of only ~14 primary scripts still in daily national use?",
+    "es": "¿Cómo se llama el alfabeto moderno más usado para escribir el idioma georgiano?",
+    "sub_en": "Mkhedruli|Asomtavruli|Nuskhuri|Glagolitic",
+    "sub_es": "Mjedruli|Asomtavruli|Nusjuri|Glagolítico",
+    "extra_en": "Mkhedruli script || Source: UNESCO Intangible Heritage — Georgian Alphabet",
+    "extra_es": "Escritura mkhedruli || Fuente: UNESCO Patrimonio Inmaterial — Alfabeto georgiano",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_061",
+    "en": "Which ancient Arab kingdom carved the sandstone city of Petra in Jordan?",
+    "es": "¿Qué antiguo pueblo árabe talló la ciudad de Petra en arenisca?",
+    "sub_en": "Nabataeans|Phoenicians|Palmyrenes|Assyrians",
+    "sub_es": "Nabateos|Fenicios|Palmirenos|Asirios",
+    "extra_en": "Nabataean kingdom || Source: UNESCO World Heritage — Petra",
+    "extra_es": "Reino nabateo || Fuente: UNESCO Patrimonio Mundial — Petra",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_062",
+    "en": "What rare flower native to Sumatra holds the record for the largest unbranched inflorescence?",
+    "es": "¿Qué planta de Sumatra produce la inflorescencia no ramificada más grande?",
+    "sub_en": "Titan arum|Rafflesia arnoldii|Talipot palm|Victorian water lily",
+    "sub_es": "Aro gigante|Rafflesia arnoldii|Palma talipot|Victoria amazónica",
+    "extra_en": "Amorphophallus titanum, corpse flower || Source: Kew Gardens — Titan Arum",
+    "extra_es": "Amorphophallus titanum, flor cadáver || Fuente: Real Jardín Botánico de Kew — Aro gigante",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_063",
+    "en": "Which compound gives black pepper its pungent bite, distinct from chili's capsaicin?",
+    "es": "¿Qué alcaloide da el picor característico a la pimienta negra?",
+    "sub_en": "Piperine|Allicin|Eugenol|Thymol",
+    "sub_es": "Piperina|Alicina|Eugenol|Timol",
+    "extra_en": "Piperin || Source: Britannica — Black Pepper",
+    "extra_es": "Piperina || Fuente: Enciclopedia Britannica — Pimienta negra",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_064",
+    "en": "Which mechanical device inside a watch releases energy at regular intervals?",
+    "es": "¿Qué mecanismo interno de un reloj mecánico regula el avance de los engranajes?",
+    "sub_en": "Escapement|Mainspring barrel|Bezel|Crown",
+    "sub_es": "Escape|Barrilete|Bisel|Corona",
+    "extra_en": "Watch escapement || Source: Britannica — Escapement",
+    "extra_es": "Mecanismo de escape || Fuente: Enciclopedia Britannica — Escape de relojería",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_065",
+    "en": "What is the name of the electroreceptive sense organs on a shark's snout?",
+    "es": "¿Cómo se llaman los órganos de la nariz del tiburón que detectan campos eléctricos?",
+    "sub_en": "Ampullae of Lorenzini|Lateral line pores|Jacobson's organ|Syrinx",
+    "sub_es": "Ampollas de Lorenzini|Línea lateral|Órgano de Jacobson|Siringe",
+    "extra_en": "Lorenzini ampullae || Source: Smithsonian Ocean — Shark Senses",
+    "extra_es": "Órganos de Lorenzini || Fuente: Smithsonian Ocean — Ampollas de Lorenzini",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_066",
+    "en": "Which medieval spice once served as legal tender and dowries across Europe?",
+    "es": "¿Qué especia medieval llegó a usarse como moneda en Europa por su altísimo valor?",
+    "sub_en": "Black pepper|Oregano|Paprika|Caraway",
+    "sub_es": "Pimienta negra|Orégano|Pimentón|Alcaravea",
+    "extra_en": "Peppercorns, pepper || Source: Britannica — Spice Trade",
+    "extra_es": "Granos de pimienta || Fuente: Enciclopedia Britannica — Comercio de especias",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_067",
+    "en": "What does the 'ISO' acronym derive from in the International Organization for Standardization?",
+    "es": "¿De qué palabra griega deriva la sigla 'ISO' de normalización internacional?",
+    "sub_en": "Isos (equal)|Isotopos|Isthmos|Isonomia",
+    "sub_es": "Isos (igual)|Isótopos|Istmos|Isonomía",
+    "extra_en": "Isos, Greek for equal || Source: ISO — About ISO Name",
+    "extra_es": "Isos, igual en griego || Fuente: ISO — Origen del nombre ISO",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_068",
+    "en": "Which large flightless bird of New Guinea is called the world's most dangerous bird?",
+    "es": "¿Qué gran ave no voladora de Nueva Guinea es famosa por sus garras peligrosas?",
+    "sub_en": "Southern cassowary|Emu|Rhea|Ostrich",
+    "sub_es": "Casuario común|Emú|Ñandú|Avestruz",
+    "extra_en": "Cassowary, Casuarius casuarius || Source: San Diego Zoo — Cassowary",
+    "extra_es": "Casuario, Casuarius casuarius || Fuente: Zoológico de San Diego — Casuario",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_069",
+    "en": "What is the official currency of Morocco?",
+    "es": "¿Cuál es la moneda oficial de Marruecos?",
+    "sub_en": "Dirham|Dinar|Riyal|Ouguiya",
+    "sub_es": "Dírham|Dinar|Riyal|Uguiya",
+    "extra_en": "MAD, Moroccan dirham || Source: ISO 4217 — Currency Codes",
+    "extra_es": "MAD, dírham marroquí || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_070",
+    "en": "Which century year is NOT a leap year in the Gregorian calendar?",
+    "es": "¿Cuál de estos años centenarios NO es bisiesto en el calendario gregoriano?",
+    "sub_en": "1900|2000|1600|2400",
+    "sub_es": "1900|2000|1600|2400",
+    "extra_en": "Year 1900 || Source: Royal Observatory Greenwich — Gregorian Rules",
+    "extra_es": "El año 1900 || Fuente: Real Observatorio de Greenwich — Regla de años bisiestos",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_071",
+    "en": "What specialized vocal organ allows songbirds to produce two sounds simultaneously?",
+    "es": "¿Cómo se llama el órgano vocal exclusivo de las aves ubicado en la tráquea?",
+    "sub_en": "Syrinx|Larynx|Epiglottis|Glottis",
+    "sub_es": "Siringe|Laringe|Epiglotis|Glotis",
+    "extra_en": "Avian syrinx || Source: Cornell Lab of Ornithology — Bird Song",
+    "extra_es": "Siringe aviar || Fuente: Laboratorio de Ornitología de Cornell — Canto de aves",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_072",
+    "en": "What is the name of the fermented mare's milk drink traditional across Central Asia?",
+    "es": "¿Cómo se llama la leche de yegua fermentada tradicional de Asia Central?",
+    "sub_en": "Kumis|Ayran|Lassi|Doogh",
+    "sub_es": "Kumis|Ayran|Lassi|Doogh",
+    "extra_en": "Koumiss, airag || Source: Britannica — Kumis",
+    "extra_es": "Koumiss, airag || Fuente: Enciclopedia Britannica — Kumis",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_073",
+    "en": "Which British engineer introduced the first standardized screw-thread system (BSW) in 1841?",
+    "es": "¿Qué ingeniero británico estandarizó por primera vez las roscas de tornillo en 1841?",
+    "sub_en": "Joseph Whitworth|Isambard Brunel|James Watt|George Stephenson",
+    "sub_es": "Joseph Whitworth|Isambard Brunel|James Watt|George Stephenson",
+    "extra_en": "Whitworth || Source: Britannica — Joseph Whitworth",
+    "extra_es": "Whitworth || Fuente: Enciclopedia Britannica — Joseph Whitworth",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_074",
+    "en": "Which reptile species is the only living member of the ancient order Rhynchocephalia?",
+    "es": "¿Qué reptil de Nueva Zelanda es el único sobreviviente de los rincocéfalos?",
+    "sub_en": "Tuatara|Gharial|Monitor lizard|Chameleon",
+    "sub_es": "Tuátara|Gavial|Varano|Camaleón",
+    "extra_en": "Sphenodon punctatus || Source: NZ Department of Conservation — Tuatara",
+    "extra_es": "Sphenodon punctatus || Fuente: Enciclopedia Britannica — Tuátara",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_075",
+    "en": "Which language family includes Finnish, Estonian, and Hungarian?",
+    "es": "¿A qué familia lingüística pertenecen el finés, el estonio y el húngaro?",
+    "sub_en": "Uralic|Indo-European|Turkic|Afroasiatic",
+    "sub_es": "Urálica|Indoeuropea|Túrquica|Afroasiática",
+    "extra_en": "Uralic languages, Finno-Ugric || Source: Britannica — Uralic Languages",
+    "extra_es": "Lenguas urálicas, finougrias || Fuente: Enciclopedia Britannica — Lenguas urálicas",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_076",
+    "en": "To which Hindu deity was Cambodia's 12th-century Angkor Wat originally dedicated?",
+    "es": "¿A qué deidad hindú estuvo dedicado originalmente el complejo de Angkor Wat?",
+    "sub_en": "Vishnu|Shiva|Brahma|Indra",
+    "sub_es": "Vishnu|Shiva|Brahma|Indra",
+    "extra_en": "Visnu, Lord Vishnu || Source: UNESCO World Heritage — Angkor",
+    "extra_es": "Visnú || Fuente: UNESCO Patrimonio Mundial — Angkor",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_077",
+    "en": "What is the scientific name for the giant redwood species known as General Sherman?",
+    "es": "¿A qué especie pertenece el árbol General Sherman, el más voluminoso?",
+    "sub_en": "Sequoiadendron giganteum|Sequoia sempervirens|Pinus longaeva|Metasequoia",
+    "sub_es": "Sequoiadendron giganteum|Sequoia sempervirens|Pinus longaeva|Metasequoia",
+    "extra_en": "Giant sequoia, Sierra redwood || Source: National Park Service — General Sherman Tree",
+    "extra_es": "Secuoya gigante || Fuente: Servicio de Parques Nacionales — General Sherman",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_078",
+    "en": "What culinary reaction browns seared steak and toasted bread via amino acids and sugars?",
+    "es": "¿Qué reacción química entre aminoácidos y azúcares dora el pan y la carne?",
+    "sub_en": "Maillard reaction|Caramelization|Saponification|Fermentation",
+    "sub_es": "Reacción de Maillard|Caramelización|Saponificación|Fermentación",
+    "extra_en": "Maillard browning || Source: Britannica — Maillard Reaction",
+    "extra_es": "Pardeamiento de Maillard || Fuente: Enciclopedia Britannica — Reacción de Maillard",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_079",
+    "en": "What invention by Georges Claude in 1910 transformed urban night signage?",
+    "es": "¿Qué invención de Georges Claude en 1910 revolucionó los anuncios luminosos?",
+    "sub_en": "Neon lighting|Halogen lamp|Fluorescent tube|LED diode",
+    "sub_es": "Lámpara de neón|Lámpara halógena|Tubo fluorescente|Diodo LED",
+    "extra_en": "Neon sign, neon lamp || Source: Britannica — Neon Lamp",
+    "extra_es": "Luz de neón || Fuente: Enciclopedia Britannica — Lámpara de neón",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_080",
+    "en": "Which Southeast Asian bat is the smallest known mammal by body length?",
+    "es": "¿Qué murciélago asiático es considerado el mamífero más pequeño por longitud?",
+    "sub_en": "Bumblebee bat|Fruit bat|Vampire bat|Spectral bat",
+    "sub_es": "Murciélago moscardón|Zorro volador|Murciélago vampiro|Falso vampiro",
+    "extra_en": "Kitti's hog-nosed bat, Craseonycteris thonglongyai || Source: Guinness World Records — Smallest Mammal",
+    "extra_es": "Murciélago abejorro, Craseonycteris thonglongyai || Fuente: Récord Guinness — Mamífero más pequeño",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_081",
+    "en": "Which traditional fermented corn beverage originated in the ancient Andes?",
+    "es": "¿Qué bebida fermentada tradicional de maíz tiene origen en los Andes?",
+    "sub_en": "Chicha|Masato|Atole|Tejuino",
+    "sub_es": "Chicha|Masato|Atole|Tejuino",
+    "extra_en": "Chicha de jora || Source: Britannica — Chicha",
+    "extra_es": "Chicha de jora || Fuente: Enciclopedia Britannica — Chicha",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_082",
+    "en": "Which Japanese-American engineer developed the IBM UPC barcode format adopted in 1973?",
+    "es": "¿Qué ingeniero de IBM diseñó el código de barras UPC rectangular adoptado en 1973?",
+    "sub_en": "George Laurer|Masahiro Hara|Shuji Nakamura|Charles Ginsburg",
+    "sub_es": "George Laurer|Masahiro Hara|Shuji Nakamura|Charles Ginsburg",
+    "extra_en": "George J. Laurer || Source: IBM / Smithsonian — George Laurer UPC",
+    "extra_es": "George J. Laurer || Fuente: IBM / Smithsonian — Código UPC de George Laurer",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_083",
+    "en": "What term describes sleeping with one half of the brain awake, as many birds do?",
+    "es": "¿Qué nombre recibe el sueño en que solo descansa un hemisferio cerebral?",
+    "sub_en": "Unihemispheric sleep|REM sleep|Brumation|Cataplexy",
+    "sub_es": "Sueño unihemisférico|Sueño MOR|Brumación|Cataplexia",
+    "extra_en": "Unihemispheric slow-wave sleep || Source: National Geographic — Unihemispheric Sleep",
+    "extra_es": "Sueño de ondas lentas unihemisférico || Fuente: National Geographic — Sueño unihemisférico",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_084",
+    "en": "What is the official currency of Ethiopia?",
+    "es": "¿Cuál es la moneda oficial de Etiopía?",
+    "sub_en": "Birr|Shilling|Kwacha|Naira",
+    "sub_es": "Birr|Chelín|Kwacha|Naira",
+    "extra_en": "ETB, Ethiopian birr || Source: ISO 4217 — Currency Codes",
+    "extra_es": "ETB, birr etíope || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_085",
+    "en": "Who invented the QR code in 1994 at Denso Wave to track automotive parts?",
+    "es": "¿Qué ingeniero japonés creó el código QR en 1994 para rastrear autopartes?",
+    "sub_en": "Masahiro Hara|George Laurer|Yoshiro Nakamatsu|Kazuo Kashio",
+    "sub_es": "Masahiro Hara|George Laurer|Yoshiro Nakamatsu|Kazuo Kashio",
+    "extra_en": "Hara, Denso Wave team || Source: Denso Wave — QR Code Development Story",
+    "extra_es": "Hara, equipo Denso Wave || Fuente: Denso Wave — Historia del código QR",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_086",
+    "en": "What is the venomous spur on a male platypus located on?",
+    "es": "¿Dónde se ubica el espolón venenoso del ornitorrinco macho?",
+    "sub_en": "Hind ankle|Front claw|Lower bill|Tail tip",
+    "sub_es": "Tobillo trasero|Garra delantera|Pico inferior|Punta de la cola",
+    "extra_en": "Hind legs, back feet || Source: Australian Museum — Platypus Venom",
+    "extra_es": "Patas traseras || Fuente: Museo Australiano — Veneno del ornitorrinco",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_087",
+    "en": "How is traditional classical Mongolian script written?",
+    "es": "¿En qué dirección se escribe la caligrafía mongola tradicional clásica?",
+    "sub_en": "Vertical left-to-right|Vertical right-to-left|Right-to-left horizontal|Boustrophedon",
+    "sub_es": "Vertical de izquierda a derecha|Vertical de derecha a izquierda|Horizontal derecha a izquierda|Bustrofedón",
+    "extra_en": "Top-to-bottom, columns left to right || Source: UNESCO Intangible Heritage — Mongolian Calligraphy",
+    "extra_es": "Columnas de izquierda a derecha || Fuente: UNESCO Patrimonio Inmaterial — Caligrafía mongola",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_088",
+    "en": "Which Dutch cartographer created the 1569 cylindrical map projection famous in navigation?",
+    "es": "¿Qué cartógrafo creó en 1569 la proyección cilíndrica famosa en navegación?",
+    "sub_en": "Gerardus Mercator|Martin Waldseemüller|Abraham Ortelius|Ptolemy",
+    "sub_es": "Gerardus Mercator|Martin Waldseemüller|Abraham Ortelius|Ptolomeo",
+    "extra_en": "Mercator || Source: Britannica — Gerardus Mercator",
+    "extra_es": "Mercator || Fuente: Enciclopedia Britannica — Gerardus Mercator",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_089",
+    "en": "Which marine mammal possesses a blubber-free thick coat of up to 1 million hairs per sq in?",
+    "es": "¿Qué mamífero marino carece de grasa aislante y tiene el pelaje más denso?",
+    "sub_en": "Sea otter|Polar bear|Fur seal|Walrus",
+    "sub_es": "Nutria marina|Oso polar|Lobo fino|Morsa",
+    "extra_en": "Enhydra lutris || Source: Monterey Bay Aquarium — Sea Otter Fur",
+    "extra_es": "Enhydra lutris || Fuente: Acuario de la Bahía de Monterrey — Pelaje de nutria",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_090",
+    "en": "Which term describes writing lines that alternate left-to-right and right-to-left?",
+    "es": "¿Cómo se llama la escritura antigua que alterna renglones de ida y vuelta?",
+    "sub_en": "Boustrophedon|Logographic|Abjad|Abugida",
+    "sub_es": "Bustrofedón|Logográfica|Abyad|Abugida",
+    "extra_en": "Ox-turning script || Source: Oxford English Dictionary — Boustrophedon",
+    "extra_es": "Escritura en bustrofedón || Fuente: Real Academia Española — Bustrofedón",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_091",
+    "en": "Who is credited with designing the modern Phillips-head screw in the 1930s?",
+    "es": "¿Qué inventor patentó en los años 30 el diseño comercial del tornillo Phillips?",
+    "sub_en": "John P. Thompson|Henry F. Phillips|William Middlebrook|Joseph Whitworth",
+    "sub_es": "John P. Thompson|Henry F. Phillips|William Middlebrook|Joseph Whitworth",
+    "extra_en": "Thompson (sold to Phillips) || Source: USPTO — Cruciform Screw Patent",
+    "extra_es": "Thompson (vendido a Phillips) || Fuente: USPTO — Patente del tornillo de cruz",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_092",
+    "en": "What chemical allows fireflies to produce cold light with near-100% efficiency?",
+    "es": "¿Qué molécula reacciona en las luciérnagas para producir bioluminiscencia?",
+    "sub_en": "Luciferin|Chlorophyll|Hemoglobin|Rhodopsin",
+    "sub_es": "Luciferina|Clorofila|Hemoglobina|Rodopsina",
+    "extra_en": "Luciferin and luciferase || Source: Smithsonian Institution — Firefly Bioluminescence",
+    "extra_es": "Luciferina y luciferasa || Fuente: Instituto Smithsonian — Bioluminiscencia",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_093",
+    "en": "Which aromatic molecule gives garlic its sharp bite only after cells are crushed?",
+    "es": "¿Qué compuesto se forma al machacar o cortar el ajo crudo?",
+    "sub_en": "Allicin|Capsaicin|Vanillin|Cuminaldehyde",
+    "sub_es": "Alicina|Capsaicina|Vainillina|Cuminaldehído",
+    "extra_en": "Allicin compound || Source: Britannica — Garlic",
+    "extra_es": "Molécula de alicina || Fuente: Enciclopedia Britannica — Ajo y alicina",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_094",
+    "en": "What chemical element used in the vulcanization of rubber was patented by Goodyear in 1844?",
+    "es": "¿Qué elemento químico usó Charles Goodyear para vulcanizar el caucho en 1844?",
+    "sub_en": "Sulfur|Lead|Phosphorus|Magnesium",
+    "sub_es": "Azufre|Plomo|Fósforo|Magnesio",
+    "extra_en": "S, sulphur || Source: Britannica — Charles Goodyear",
+    "extra_es": "S, azufre || Fuente: Enciclopedia Britannica — Charles Goodyear",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_095",
+    "en": "Which carnivorous pitcher plant in Borneo acts as a living toilet for tree shrews?",
+    "es": "¿Qué planta jarra de Borneo ofrece néctar a musarañas para aprovechar sus desechos?",
+    "sub_en": "Nepenthes lowii|Drosera capensis|Sarracenia purpurea|Darlingtonia",
+    "sub_es": "Nepenthes lowii|Drosera capensis|Sarracenia purpurea|Darlingtonia",
+    "extra_en": "Low's pitcher plant || Source: Kew Gardens — Nepenthes lowii",
+    "extra_es": "Nepenthes de Low || Fuente: Real Jardín Botánico de Kew — Nepenthes lowii",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_096",
+    "en": "What is the official currency of Malaysia?",
+    "es": "¿Cuál es la moneda oficial de Malasia?",
+    "sub_en": "Ringgit|Rupiah|Baht|Dollar",
+    "sub_es": "Ringgit|Rupia|Baht|Dólar",
+    "extra_en": "MYR, Malaysian ringgit || Source: ISO 4217 — Currency Codes",
+    "extra_es": "MYR, ringgit malasio || Fuente: ISO 4217 — Códigos de monedas",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_097",
+    "en": "What is the ancient stone temple of Borobudur in Indonesia shaped like from above?",
+    "es": "¿Qué forma geométrica vista desde arriba tiene el templo budista de Borobudur?",
+    "sub_en": "Mandala|Spiral|Cross|Octagon",
+    "sub_es": "Mandala|Espiral|Cruz|Octágono",
+    "extra_en": "Buddhist mandala || Source: UNESCO World Heritage — Borobudur Temple",
+    "extra_es": "Mandala budista || Fuente: UNESCO Patrimonio Mundial — Borobudur",
+    "tag": "l3:art_inventions"
+  },
+  {
+    "id": "m_gen_3_098",
+    "en": "Which African mammal is the closest living genetic relative to elephants?",
+    "es": "¿Qué pequeño mamífero africano es uno de los parientes vivos cercanos del elefante?",
+    "sub_en": "Hyrax|Capybara|Marmot|Aardvark",
+    "sub_es": "Damán|Capibara|Marmota|Cerdo hormiguero",
+    "extra_en": "Rock hyrax, Procaviidae || Source: San Diego Zoo — Rock Hyrax",
+    "extra_es": "Damán roquero, Procaviidae || Fuente: Zoológico de San Diego — Damán roquero",
+    "tag": "l3:art_wildlife"
+  },
+  {
+    "id": "m_gen_3_099",
+    "en": "Which Berber script of North Africa uses geometric symbols preserved by Tuareg communities?",
+    "es": "¿Cómo se llama la escritura geométrica bereber conservada por los tuareg?",
+    "sub_en": "Tifinagh|N'Ko|Phoenician|Sabaean",
+    "sub_es": "Tifinagh|N'Ko|Fenicio|Sabeo",
+    "extra_en": "Neo-Tifinagh, Libyco-Berber || Source: Britannica — Tifinagh",
+    "extra_es": "Tifinag, escritura líbico-bereber || Fuente: Enciclopedia Britannica — Tifinagh",
+    "tag": "l3:art_food_culture"
+  },
+  {
+    "id": "m_gen_3_100",
+    "en": "How many inches equal one standard imperial yard?",
+    "es": "¿Cuántas pulgadas equivalen a una yarda estándar imperial?",
+    "sub_en": "36 inches|32 inches|24 inches|48 inches",
+    "sub_es": "36 pulgadas|32 pulgadas|24 pulgadas|48 pulgadas",
+    "extra_en": "36, thirty-six inches || Source: NIST — Yard",
+    "extra_es": "36, treinta y seis pulgadas || Fuente: NIST — Yarda",
+    "tag": "l3:art_inventions"
+  }
+]

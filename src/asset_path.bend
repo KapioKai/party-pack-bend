@@ -102,6 +102,14 @@ def resolve_dream_card_rel(+rel: String) -> AssetRoute:
     _ => AR_Text{"web/dream_cards/" ++ rel, "image/svg+xml; charset=utf-8"},
     _ => AR_None{})
 
+def resolve_maraton_art_rel(+rel: String) -> AssetRoute:
+  ok = U.if_lazy(Bool, is_safe_asset_rel(rel),
+    _ => str_ends_with(String.to_lower(rel), ".svg"),
+    _ => False{})
+  U.if_lazy(AssetRoute, ok,
+    _ => AR_Text{"web/maraton_art/" ++ rel, "image/svg+xml; charset=utf-8"},
+    _ => AR_None{})
+
 def resolve_font_rel(+rel: String) -> AssetRoute:
   ok = U.if_lazy(Bool, is_safe_asset_rel(rel),
     _ => str_ends_with(String.to_lower(rel), ".woff2"),
@@ -115,6 +123,8 @@ def resolve_asset_route(+path: String) -> AssetRoute:
     _ => resolve_asset_rel(String.drop(path, 8n)),
     _ => U.if_lazy(AssetRoute, String.starts_with(path, "/dream_cards/"),
       _ => resolve_dream_card_rel(String.drop(path, 13n)),
-      _ => U.if_lazy(AssetRoute, String.starts_with(path, "/fonts/"),
-        _ => resolve_font_rel(String.drop(path, 7n)),
-        _ => AR_None{})))
+      _ => U.if_lazy(AssetRoute, String.starts_with(path, "/maraton_art/"),
+        _ => resolve_maraton_art_rel(String.drop(path, 13n)),
+        _ => U.if_lazy(AssetRoute, String.starts_with(path, "/fonts/"),
+          _ => resolve_font_rel(String.drop(path, 7n)),
+          _ => AR_None{}))))
