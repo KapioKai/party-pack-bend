@@ -5219,7 +5219,7 @@ function $util_shuffle_strings(_xs_0, _seed_0) {
 }
 
 function $util_empty_player() {
-  return {$: "PlayerRec", "id": "", "name": "", "token": "", "avatar": "😀", "color": "#ff5e7e", "score": 0, "is_vip": false};
+  return {$: "PlayerRec", "id": "", "name": "", "token": "", "avatar": "star", "color": "#ff5e7e", "score": 0, "is_vip": false};
 }
 
 function $util_find_player_if(_p_0, _rest_0, _eq_0) {
@@ -5892,9 +5892,9 @@ function $ui_layout_build_tv_s1(_vw_0, _vh_0, _ftr_h_0, _gap_v_0, _s1_0) {
 }
 
 function $ui_layout_compute_tv_layout(_vw_0, _vh_0) {
-  const _hdr_h_0 = $$util_u32_clamp((10 === 0 ? 0 : (_vh_0 / 10) >>> 0), 64, 108);
-  const _ftr_h_0 = $$util_u32_clamp((12 === 0 ? 0 : (_vh_0 / 12) >>> 0), 52, 88);
-  return $ui_layout_build_tv_s1(_vw_0, _vh_0, _ftr_h_0, 12, $$ui_layout_split_v({$: "RectBox", "x": 0, "y": 0, "w": _vw_0, "h": _vh_0}, _hdr_h_0, 12));
+  const _hdr_h_0 = $$util_u32_clamp((13 === 0 ? 0 : (_vh_0 / 13) >>> 0), 52, 74);
+  const _ftr_h_0 = $$util_u32_clamp((14 === 0 ? 0 : (_vh_0 / 14) >>> 0), 46, 66);
+  return $ui_layout_build_tv_s1(_vw_0, _vh_0, _ftr_h_0, 8, $$ui_layout_split_v({$: "RectBox", "x": 0, "y": 0, "w": _vw_0, "h": _vh_0}, _hdr_h_0, 8));
 }
 
 function $ui_layout_build_phone_stage(_vw_0, _vh_0, _header_0, _main_0, _footer_0, _s3_0) {
@@ -6030,7 +6030,39 @@ function $ui_layout_px_str(_n_0) {
   return (_x_0 + "px");
 }
 
+function $ui_layout_tv_stage_w(_vw_0) {
+  const _pad_0 = $$util_u32_clamp((40 === 0 ? 0 : (_vw_0 / 40) >>> 0), 16, 48);
+  return $util_u32_sub_sat(_vw_0, (Math.imul(_pad_0, 2) >>> 0));
+}
+
+function $ui_layout_tv_title_px(_vh_0) {
+  return $util_u32_clamp((20 === 0 ? 0 : (_vh_0 / 20) >>> 0), 32, 68);
+}
+
+function $ui_layout_tv_prompt_px(_vh_0) {
+  return $util_u32_clamp((24 === 0 ? 0 : (_vh_0 / 24) >>> 0), 26, 56);
+}
+
+function $ui_layout_tv_answer_px(_vh_0) {
+  return $util_u32_clamp((21 === 0 ? 0 : (_vh_0 / 21) >>> 0), 28, 58);
+}
+
+function $ui_layout_tv_body_px(_vh_0) {
+  return $util_u32_clamp((36 === 0 ? 0 : (_vh_0 / 36) >>> 0), 18, 36);
+}
+
+function $ui_layout_tv_meta_px(_vh_0) {
+  return $util_u32_clamp((48 === 0 ? 0 : (_vh_0 / 48) >>> 0), 14, 26);
+}
+
+function $ui_layout_layout_main_h(_ls_0) {
+  const _main_0 = _ls_0["main"];
+  return $ui_layout_rect_h(_main_0);
+}
+
 function $ui_layout_layout_spec_css_vars(_ls_0) {
+  const _vw_0 = _ls_0["vp_w"];
+  const _vh_0 = _ls_0["vp_h"];
   const _hdr_0 = _ls_0["header"];
   const _main_0 = _ls_0["main"];
   const _ftr_0 = _ls_0["footer"];
@@ -6039,7 +6071,8 @@ function $ui_layout_layout_spec_css_vars(_ls_0) {
   const _canvas_px_0 = _ls_0["canvas_px"];
   const _btn_h_0 = _ls_0["btn_h"];
   const _card_cols_0 = _ls_0["card_cols"];
-  return $json_obj({$: "Con", "head": $$json_field_str("--bend-hdr-h", $$ui_layout_px_str($$ui_layout_rect_h(_hdr_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-main-h", $$ui_layout_px_str($$ui_layout_rect_h(_main_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-ftr-h", $$ui_layout_px_str($$ui_layout_rect_h(_ftr_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-left-w", $$ui_layout_px_str($$ui_layout_rect_w(_left_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-right-w", $$ui_layout_px_str($$ui_layout_rect_w(_right_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-canvas-px", $$ui_layout_px_str(_canvas_px_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-btn-h", $$ui_layout_px_str(_btn_h_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-card-cols", $$U32_show(_card_cols_0)), "tail": {$: "Nil"}}}}}}}}});
+  const _sh_0 = $$ui_layout_rect_h(_main_0);
+  return $json_obj({$: "Con", "head": $$json_field_str("--bend-hdr-h", $$ui_layout_px_str($$ui_layout_rect_h(_hdr_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-main-h", $$ui_layout_px_str(_sh_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-ftr-h", $$ui_layout_px_str($$ui_layout_rect_h(_ftr_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-left-w", $$ui_layout_px_str($$ui_layout_rect_w(_left_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-right-w", $$ui_layout_px_str($$ui_layout_rect_w(_right_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-canvas-px", $$ui_layout_px_str(_canvas_px_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-btn-h", $$ui_layout_px_str(_btn_h_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-card-cols", $$U32_show(_card_cols_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-stage-w", $$ui_layout_px_str($$ui_layout_tv_stage_w(_vw_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-stage-h", $$ui_layout_px_str(_sh_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-tv-title-px", $$ui_layout_px_str($$ui_layout_tv_title_px(_vh_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-tv-prompt-px", $$ui_layout_px_str($$ui_layout_tv_prompt_px(_vh_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-tv-answer-px", $$ui_layout_px_str($$ui_layout_tv_answer_px(_vh_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-tv-body-px", $$ui_layout_px_str($$ui_layout_tv_body_px(_vh_0))), "tail": {$: "Con", "head": $$json_field_str("--bend-tv-meta-px", $$ui_layout_px_str($$ui_layout_tv_meta_px(_vh_0))), "tail": {$: "Nil"}}}}}}}}}}}}}}}});
 }
 
 function $ui_layout_pick_layout(_is_tv_0, _vw_0, _vh_0) {
@@ -6052,6 +6085,228 @@ function $ui_layout_pick_layout(_is_tv_0, _vw_0, _vh_0) {
 
 function $ui_layout_layout_css_vars(_is_tv_0, _vw_0, _vh_0) {
   return $ui_layout_layout_spec_css_vars($$ui_layout_pick_layout(_is_tv_0, _vw_0, _vh_0));
+}
+
+function $ui_layout_grid_cols_for_count(_n_0) {
+  return $util_pick_u32((_n_0 <= 1), 1, $$util_pick_u32((_n_0 === 2), 2, $$util_pick_u32((_n_0 === 3), 3, $$util_pick_u32((_n_0 === 4), 4, $$util_pick_u32((_n_0 <= 6), 3, 4)))));
+}
+
+function $ui_layout_grid_cols_for_vp(_vw_0, _n_0) {
+  const _narrow4_0 = $$Bool_and((_vw_0 < 1000), (_n_0 === 4));
+  return $util_pick_u32(_narrow4_0, 2, $$ui_layout_grid_cols_for_count(_n_0));
+}
+
+function $ui_layout_compute_tv_grid(_vw_0, _vh_0, _item_count_0) {
+  const _n_0 = $$util_u32_clamp(_item_count_0, 1, 12);
+  const _sw_0 = $$ui_layout_tv_stage_w(_vw_0);
+  const _sh_0 = $$ui_layout_layout_main_h($$ui_layout_compute_tv_layout(_vw_0, _vh_0));
+  const _avail_h_0 = $$util_u32_sub_sat(_sh_0, $$util_u32_clamp((5 === 0 ? 0 : (_vh_0 / 5) >>> 0), 110, 210));
+  const _gap_0 = $$util_u32_clamp((80 === 0 ? 0 : (_vw_0 / 80) >>> 0), 12, 24);
+  const _cols_0 = $$ui_layout_grid_cols_for_vp(_vw_0, _n_0);
+  const _x_0 = $$util_u32_sub_sat(_cols_0, 1);
+  const _x_1 = ((_n_0 + _x_0) >>> 0);
+  const _rows_0 = (_cols_0 === 0 ? 0 : (_x_1 / _cols_0) >>> 0);
+  const _x_2 = $$util_u32_sub_sat(_cols_0, 1);
+  const _total_gx_0 = (Math.imul(_x_2, _gap_0) >>> 0);
+  const _x_3 = $$util_u32_sub_sat(_rows_0, 1);
+  const _total_gy_0 = (Math.imul(_x_3, _gap_0) >>> 0);
+  const _x_4 = $$util_u32_sub_sat(_sw_0, _total_gx_0);
+  const _cell_w_0 = (_cols_0 === 0 ? 0 : (_x_4 / _cols_0) >>> 0);
+  const _x_5 = $$util_u32_sub_sat(_avail_h_0, _total_gy_0);
+  const _cell_h_0 = (_rows_0 === 0 ? 0 : (_x_5 / _rows_0) >>> 0);
+  const _font_px_0 = $$util_u32_clamp((7 === 0 ? 0 : (_cell_h_0 / 7) >>> 0), 18, 38);
+  return {$: "GSpec", "cols": _cols_0, "rows": _rows_0, "cell_w": _cell_w_0, "cell_h": _cell_h_0, "gap": _gap_0, "font_px": _font_px_0};
+}
+
+function $ui_layout_grid_spec_valid(_sw_0, _sh_0, _n_0, _gs_0) {
+  const _cols_0 = _gs_0["cols"];
+  const _rows_0 = _gs_0["rows"];
+  const _cell_w_0 = _gs_0["cell_w"];
+  const _cell_h_0 = _gs_0["cell_h"];
+  const _gap_0 = _gs_0["gap"];
+  const _font_px_0 = _gs_0["font_px"];
+  const _x_0 = $$util_u32_sub_sat(_cols_0, 1);
+  const _gx_0 = (Math.imul(_x_0, _gap_0) >>> 0);
+  const _x_1 = $$util_u32_sub_sat(_rows_0, 1);
+  const _gy_0 = (Math.imul(_x_1, _gap_0) >>> 0);
+  const _c_fit_x_0 = $$ui_layout_u32_add_le((Math.imul(_cols_0, _cell_w_0) >>> 0), _gx_0, _sw_0);
+  const _c_fit_y_0 = $$ui_layout_u32_add_le((Math.imul(_rows_0, _cell_h_0) >>> 0), _gy_0, _sh_0);
+  const _x_2 = (Math.imul(_cols_0, _rows_0) >>> 0);
+  const _c_cap_0 = (_x_2 >= _n_0);
+  const _c_w_pos_0 = (_cell_w_0 > 0);
+  const _c_h_pos_0 = (_cell_h_0 > 0);
+  const _c_font_0 = (_font_px_0 >= 18);
+  const _c0_0 = {$: "RectBox", "x": 0, "y": 0, "w": _cell_w_0, "h": _cell_h_0};
+  const _c_right_0 = {$: "RectBox", "x": ((_cell_w_0 + _gap_0) >>> 0), "y": 0, "w": _cell_w_0, "h": _cell_h_0};
+  const _c_down_0 = {$: "RectBox", "x": 0, "y": ((_cell_h_0 + _gap_0) >>> 0), "w": _cell_w_0, "h": _cell_h_0};
+  const _c_diag_0 = {$: "RectBox", "x": ((_cell_w_0 + _gap_0) >>> 0), "y": ((_cell_h_0 + _gap_0) >>> 0), "w": _cell_w_0, "h": _cell_h_0};
+  const _c_dx_0 = $$util_bool_or_lazy((_cols_0 < 2), run_clo($ui_layout_grid_spec_valid_c0(_c_right_0,_c0_0)));
+  const _c_dy_0 = $$util_bool_or_lazy((_rows_0 < 2), run_clo($ui_layout_grid_spec_valid_c1(_c0_0,_c_down_0)));
+  const _c_dd_0 = $$util_bool_or_lazy((_cols_0 < 2), run_clo($ui_layout_grid_spec_valid_c2(_rows_0,_c_diag_0,_c0_0)));
+  return $ui_layout_bool_and_lazy(_c_fit_x_0, run_clo($ui_layout_grid_spec_valid_c4(_c_fit_y_0,_c_font_0,_c_w_pos_0,_c_dy_0,_c_cap_0,_c_dx_0,_c_h_pos_0,_c_dd_0)));
+}
+
+function $ui_layout_grid_spec_valid_c0(_c_right_0,_c0_0) {
+  return (_x_3) => {
+    return $ui_layout_rect_disjoint(_c0_0, _c_right_0);
+  }
+}
+function $ui_layout_grid_spec_valid_c1(_c0_0,_c_down_0) {
+  return (_x_4) => {
+    return $ui_layout_rect_disjoint(_c0_0, _c_down_0);
+  }
+}
+function $ui_layout_grid_spec_valid_c2(_rows_0,_c_diag_0,_c0_0) {
+  return (_x_5) => {
+    return $util_bool_or_lazy((_rows_0 < 2), run_clo($ui_layout_grid_spec_valid_c3(_c_diag_0,_c0_0)));
+  }
+}
+function $ui_layout_grid_spec_valid_c3(_c_diag_0,_c0_0) {
+  return (_x_6) => {
+    return $ui_layout_rect_disjoint(_c0_0, _c_diag_0);
+  }
+}
+function $ui_layout_grid_spec_valid_c4(_c_fit_y_0,_c_font_0,_c_w_pos_0,_c_dy_0,_c_cap_0,_c_dx_0,_c_h_pos_0,_c_dd_0) {
+  return (_x_7) => {
+    return $ui_layout_bool_and_lazy(_c_fit_y_0, run_clo($ui_layout_grid_spec_valid_c5(_c_font_0,_c_w_pos_0,_c_dy_0,_c_cap_0,_c_dx_0,_c_h_pos_0,_c_dd_0)));
+  }
+}
+function $ui_layout_grid_spec_valid_c5(_c_font_0,_c_w_pos_0,_c_dy_0,_c_cap_0,_c_dx_0,_c_h_pos_0,_c_dd_0) {
+  return (_x_8) => {
+    return $ui_layout_bool_and_lazy(_c_cap_0, run_clo($ui_layout_grid_spec_valid_c6(_c_font_0,_c_w_pos_0,_c_dy_0,_c_dx_0,_c_h_pos_0,_c_dd_0)));
+  }
+}
+function $ui_layout_grid_spec_valid_c6(_c_font_0,_c_w_pos_0,_c_dy_0,_c_dx_0,_c_h_pos_0,_c_dd_0) {
+  return (_x_9) => {
+    return $ui_layout_bool_and_lazy(_c_w_pos_0, run_clo($ui_layout_grid_spec_valid_c7(_c_font_0,_c_dy_0,_c_dx_0,_c_h_pos_0,_c_dd_0)));
+  }
+}
+function $ui_layout_grid_spec_valid_c7(_c_font_0,_c_dy_0,_c_dx_0,_c_h_pos_0,_c_dd_0) {
+  return (_x_10) => {
+    return $ui_layout_bool_and_lazy(_c_h_pos_0, run_clo($ui_layout_grid_spec_valid_c8(_c_font_0,_c_dy_0,_c_dx_0,_c_dd_0)));
+  }
+}
+function $ui_layout_grid_spec_valid_c8(_c_font_0,_c_dy_0,_c_dx_0,_c_dd_0) {
+  return (_x_11) => {
+    return $ui_layout_bool_and_lazy(_c_font_0, run_clo($ui_layout_grid_spec_valid_c9(_c_dy_0,_c_dx_0,_c_dd_0)));
+  }
+}
+function $ui_layout_grid_spec_valid_c9(_c_dy_0,_c_dx_0,_c_dd_0) {
+  return (_x_12) => {
+    return $ui_layout_bool_and_lazy(_c_dx_0, run_clo($ui_layout_grid_spec_valid_c10(_c_dy_0,_c_dd_0)));
+  }
+}
+function $ui_layout_grid_spec_valid_c10(_c_dy_0,_c_dd_0) {
+  return (_x_13) => {
+    return $ui_layout_bool_and_lazy(_c_dy_0, run_clo($ui_layout_grid_spec_valid_c11(_c_dd_0)));
+  }
+}
+function $ui_layout_grid_spec_valid_c11(_c_dd_0) {
+  return (_x_14) => {
+    return _c_dd_0;
+  }
+}
+function $ui_layout_tv_grid_valid(_vw_0, _vh_0, _item_count_0) {
+  const _n_0 = $$util_u32_clamp(_item_count_0, 1, 12);
+  const _sw_0 = $$ui_layout_tv_stage_w(_vw_0);
+  const _sh_0 = $$ui_layout_layout_main_h($$ui_layout_compute_tv_layout(_vw_0, _vh_0));
+  return $ui_layout_grid_spec_valid(_sw_0, _sh_0, _n_0, $$ui_layout_compute_tv_grid(_vw_0, _vh_0, _n_0));
+}
+
+function $ui_layout_tv_stage_fills_viewport(_vw_0, _vh_0) {
+  const _main_h_0 = $$ui_layout_layout_main_h($$ui_layout_compute_tv_layout(_vw_0, _vh_0));
+  const _x_0 = (Math.imul(_main_h_0, 100) >>> 0);
+  const _x_1 = (Math.imul(_vh_0, 78) >>> 0);
+  return (_x_0 >= _x_1);
+}
+
+function $ui_layout_tv_adaptive_text_ok(_vw_0, _vh_0) {
+  const _t_0 = $$ui_layout_tv_title_px(_vh_0);
+  const _p_0 = $$ui_layout_tv_prompt_px(_vh_0);
+  const _a_0 = $$ui_layout_tv_answer_px(_vh_0);
+  const _b_0 = $$ui_layout_tv_body_px(_vh_0);
+  const _m_0 = $$ui_layout_tv_meta_px(_vh_0);
+  const _t1080_0 = $$ui_layout_tv_title_px(1080);
+  const _p1080_0 = $$ui_layout_tv_prompt_px(1080);
+  const _b1080_0 = $$ui_layout_tv_body_px(1080);
+  const _m1080_0 = $$ui_layout_tv_meta_px(1080);
+  const _ok_order_0 = $$ui_layout_bool_and_lazy((_t_0 >= _p_0), run_clo($ui_layout_tv_adaptive_text_ok_c0(_p_0,_b_0,_a_0,_m_0)));
+  const _ok_min_0 = $$ui_layout_bool_and_lazy((_b_0 >= 18), run_clo($ui_layout_tv_adaptive_text_ok_c3(_p_0,_vw_0)));
+  const _x_5 = $$ui_layout_tv_title_px(720);
+  const _ok_mono_0 = $$ui_layout_bool_and_lazy((_x_5 <= _t1080_0), run_clo($ui_layout_tv_adaptive_text_ok_c5(_b1080_0,_p1080_0,_m1080_0)));
+  return $ui_layout_bool_and_lazy(_ok_order_0, run_clo($ui_layout_tv_adaptive_text_ok_c9(_ok_mono_0,_ok_min_0)));
+}
+
+function $ui_layout_tv_adaptive_text_ok_c0(_p_0,_b_0,_a_0,_m_0) {
+  return (_x_0) => {
+    return $ui_layout_bool_and_lazy((_a_0 >= _p_0), run_clo($ui_layout_tv_adaptive_text_ok_c1(_p_0,_b_0,_m_0)));
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c1(_p_0,_b_0,_m_0) {
+  return (_x_1) => {
+    return $ui_layout_bool_and_lazy((_p_0 >= _b_0), run_clo($ui_layout_tv_adaptive_text_ok_c2(_b_0,_m_0)));
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c2(_b_0,_m_0) {
+  return (_x_2) => {
+    return (_b_0 >= _m_0);
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c3(_p_0,_vw_0) {
+  return (_x_3) => {
+    return $ui_layout_bool_and_lazy((_p_0 >= 26), run_clo($ui_layout_tv_adaptive_text_ok_c4(_vw_0)));
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c4(_vw_0) {
+  return (_x_4) => {
+    return (_vw_0 > 0);
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c5(_b1080_0,_p1080_0,_m1080_0) {
+  return (_x_6) => {
+    const _x_7 = $$ui_layout_tv_prompt_px(720);
+    return $ui_layout_bool_and_lazy((_x_7 <= _p1080_0), run_clo($ui_layout_tv_adaptive_text_ok_c6(_b1080_0,_m1080_0)));
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c6(_b1080_0,_m1080_0) {
+  return (_x_8) => {
+    const _x_9 = $$ui_layout_tv_body_px(720);
+    return $ui_layout_bool_and_lazy((_x_9 <= _b1080_0), run_clo($ui_layout_tv_adaptive_text_ok_c7(_b1080_0,_m1080_0)));
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c7(_b1080_0,_m1080_0) {
+  return (_x_10) => {
+    const _x_11 = $$ui_layout_tv_meta_px(720);
+    return $ui_layout_bool_and_lazy((_x_11 <= _m1080_0), run_clo($ui_layout_tv_adaptive_text_ok_c8(_b1080_0)));
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c8(_b1080_0) {
+  return (_x_12) => {
+    return (_b1080_0 >= 24);
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c9(_ok_mono_0,_ok_min_0) {
+  return (_x_13) => {
+    return $ui_layout_bool_and_lazy(_ok_min_0, run_clo($ui_layout_tv_adaptive_text_ok_c10(_ok_mono_0)));
+  }
+}
+function $ui_layout_tv_adaptive_text_ok_c10(_ok_mono_0) {
+  return (_x_14) => {
+    return _ok_mono_0;
+  }
+}
+function $ui_layout_tv_grid_layout_json(_gs_0) {
+  const _cols_0 = _gs_0["cols"];
+  const _rows_0 = _gs_0["rows"];
+  const _cell_w_0 = _gs_0["cell_w"];
+  const _cell_h_0 = _gs_0["cell_h"];
+  const _gap_0 = _gs_0["gap"];
+  const _font_px_0 = _gs_0["font_px"];
+  return $json_obj({$: "Con", "head": $$json_field_u32("cols", _cols_0), "tail": {$: "Con", "head": $$json_field_u32("rows", _rows_0), "tail": {$: "Con", "head": $$json_field_u32("cell_w", _cell_w_0), "tail": {$: "Con", "head": $$json_field_u32("cell_h", _cell_h_0), "tail": {$: "Con", "head": $$json_field_u32("gap", _gap_0), "tail": {$: "Con", "head": $$json_field_u32("font_px", _font_px_0), "tail": {$: "Nil"}}}}}}});
+}
+
+function $ui_layout_tv_grid_layout(_vw_0, _vh_0, _item_count_0) {
+  return $ui_layout_tv_grid_layout_json($$ui_layout_compute_tv_grid(_vw_0, _vh_0, _item_count_0));
 }
 
 function $ui_scene3d_bool_and_lazy(_b_0, _rest_0) {
@@ -6320,7 +6575,7 @@ function $ui_scene3d_ped_to_json(_ped_0, _avatar_0) {
 
 function $ui_scene3d_build_player_ped_json(_idx_0, _total_0, _is_podium_0, _max_sc_0, _pj_0) {
   const _name_0 = $$json_get_str(_pj_0, "name", "Player");
-  const _avatar_0 = $$json_get_str(_pj_0, "avatar", "😀");
+  const _avatar_0 = $$json_get_str(_pj_0, "avatar", "star");
   const _color_0 = $$json_get_str(_pj_0, "color", $$ui_scene3d_default_color(_idx_0));
   const _score_0 = $$json_get_u32(_pj_0, "score", 0);
   const _submitted_0 = $$json_get_bool(_pj_0, "submitted", false);
@@ -6336,7 +6591,7 @@ function $ui_scene3d_players_to_peds_json(_players_0, _idx_0, _total_0, _is_podi
     const _h_0 = _players_0["head"];
     const _t_0 = _players_0["tail"];
     const _is_over_0 = (_idx_0 >= 8);
-    return $util_if_lazy(_is_over_0, run_clo($ui_scene3d_players_to_peds_json_c0()), run_clo($ui_scene3d_players_to_peds_json_c1(_h_0,_is_podium_0,_idx_0,_t_0,_max_sc_0,_total_0)));
+    return $util_if_lazy(_is_over_0, run_clo($ui_scene3d_players_to_peds_json_c0()), run_clo($ui_scene3d_players_to_peds_json_c1(_is_podium_0,_h_0,_idx_0,_max_sc_0,_t_0,_total_0)));
   }
 }
 
@@ -6345,7 +6600,7 @@ function $ui_scene3d_players_to_peds_json_c0() {
     return {$: "Nil"};
   }
 }
-function $ui_scene3d_players_to_peds_json_c1(_h_0,_is_podium_0,_idx_0,_t_0,_max_sc_0,_total_0) {
+function $ui_scene3d_players_to_peds_json_c1(_is_podium_0,_h_0,_idx_0,_max_sc_0,_t_0,_total_0) {
   return (_x_1) => {
     return {$: "Con", "head": $$ui_scene3d_build_player_ped_json(_idx_0, _total_0, _is_podium_0, _max_sc_0, _h_0), "tail": $$ui_scene3d_players_to_peds_json(_t_0, ((_idx_0 + 1) >>> 0), _total_0, _is_podium_0, _max_sc_0)};
   }
@@ -7483,12 +7738,676 @@ function $ui_custom_validate_last_lash_ballot(_gold_0, _silver_0, _bronze_0, _ma
   return $Bool_and(_hg_0, $$Bool_and($$util_bool_not(_dup_gs_0), $$Bool_and($$util_bool_not(_dup_gb_0), $$Bool_and($$util_bool_not(_dup_sb_0), $$Bool_and($$util_bool_not(_too_many_s_0), $$util_bool_not(_too_many_b_0))))));
 }
 
+function $ui_spiral_bool_and_lazy(_b_0, _rest_0) {
+  if (_b_0) {
+    return run_tail(_rest_0, {$: "Unit"});
+  } else {
+    return false;
+  }
+}
+
+function $ui_spiral_clue_spiral_slot_count() {
+  return 18;
+}
+
+function $ui_spiral_slot_x_pm(_i_0) {
+  return TAB_2[Math.min(_i_0, 18)];
+}
+
+function $ui_spiral_slot_y_pm(_i_0) {
+  return TAB_3[Math.min(_i_0, 18)];
+}
+
+function $ui_spiral_slot_rot_str(_i_0) {
+  if (_i_0 == 0) {
+    return "0";
+  } else if ((_i_0 & 31) == 0) {
+    return "0";
+  } else if (_i_0 == 16) {
+    return "4";
+  } else if ((_i_0 & 31) == 16) {
+    return "0";
+  } else if (_i_0 == 8) {
+    return "5";
+  } else if ((_i_0 & 15) == 8) {
+    return "0";
+  } else if (_i_0 == 4) {
+    return "2";
+  } else if ((_i_0 & 15) == 4) {
+    return "0";
+  } else if (_i_0 == 12) {
+    return "5";
+  } else if ((_i_0 & 15) == 12) {
+    return "0";
+  } else if (_i_0 == 2) {
+    return "6";
+  } else if ((_i_0 & 15) == 2) {
+    return "0";
+  } else if (_i_0 == 10) {
+    return "3";
+  } else if ((_i_0 & 15) == 10) {
+    return "0";
+  } else if (_i_0 == 6) {
+    return "-6";
+  } else if ((_i_0 & 15) == 6) {
+    return "0";
+  } else if (_i_0 == 14) {
+    return "-4";
+  } else if ((_i_0 & 15) == 14) {
+    return "0";
+  } else if (_i_0 == 1) {
+    return "4";
+  } else if ((_i_0 & 31) == 1) {
+    return "0";
+  } else if (_i_0 == 17) {
+    return "-2";
+  } else if ((_i_0 & 31) == 17) {
+    return "0";
+  } else if (_i_0 == 9) {
+    return "-5";
+  } else if ((_i_0 & 15) == 9) {
+    return "0";
+  } else if (_i_0 == 5) {
+    return "4";
+  } else if ((_i_0 & 15) == 5) {
+    return "0";
+  } else if (_i_0 == 13) {
+    return "-5";
+  } else if ((_i_0 & 15) == 13) {
+    return "0";
+  } else if (_i_0 == 3) {
+    return "-4";
+  } else if ((_i_0 & 15) == 3) {
+    return "0";
+  } else if (_i_0 == 11) {
+    return "-3";
+  } else if ((_i_0 & 15) == 11) {
+    return "0";
+  } else if (_i_0 == 7) {
+    return "-4";
+  } else if ((_i_0 & 15) == 7) {
+    return "0";
+  } else if (_i_0 == 15) {
+    return "0";
+  } else {
+    return "0";
+  }
+}
+
+function $ui_spiral_slot_scale(_i_0) {
+  return TAB_4[Math.min(_i_0, 18)];
+}
+
+function $ui_spiral_slot_ring(_i_0) {
+  return TAB_5[Math.min(_i_0, 18)];
+}
+
+function $ui_spiral_slot_in_bounds(_i_0) {
+  const _x_0 = $$ui_spiral_slot_x_pm(_i_0);
+  const _y_0 = $$ui_spiral_slot_y_pm(_i_0);
+  const _sc_0 = $$ui_spiral_slot_scale(_i_0);
+  const _rg_0 = $$ui_spiral_slot_ring(_i_0);
+  const _x_ok_0 = $$Bool_and((_x_0 >= 105), (_x_0 <= 895));
+  const _y_ok_0 = $$Bool_and((_y_0 >= 100), (_y_0 <= 900));
+  const _sc_ok_0 = $$Bool_and((_sc_0 >= 82), (_sc_0 <= 100));
+  const _rg_ok_0 = $$Bool_and((_rg_0 >= 0), (_rg_0 <= 3));
+  return $Bool_and($$Bool_and(_x_ok_0, _y_ok_0), $$Bool_and(_sc_ok_0, _rg_ok_0));
+}
+
+function $ui_spiral_slot_clears_hub(_i_0) {
+  const _x_0 = $$ui_spiral_slot_x_pm(_i_0);
+  const _y_0 = $$ui_spiral_slot_y_pm(_i_0);
+  const _x_1 = (_x_0 < 385);
+  const _x_2 = (_x_0 > 615);
+  const _x_3 = (_y_0 < 305);
+  const _x_4 = (_y_0 > 495);
+  const _x_5 = (_x_1 || _x_2);
+  const _x_6 = (_x_3 || _x_4);
+  const _outside_0 = (_x_5 || _x_6);
+  const _x_7 = (_i_0 === 0);
+  return (_x_7 || _outside_0);
+}
+
+function $ui_spiral_all_slots_valid_go(_fuel_0, _i_0) {
+  if (_fuel_0 == 0) {
+    return true;
+  } else {
+    const _p_0 = (_fuel_0 - 1);
+    return $ui_spiral_bool_and_lazy($$ui_spiral_slot_in_bounds(_i_0), run_clo($ui_spiral_all_slots_valid_go_c0(_i_0,_p_0)));
+  }
+}
+
+function $ui_spiral_all_slots_valid_go_c0(_i_0,_p_0) {
+  return (_x_0) => {
+    return $ui_spiral_all_slots_valid_go(_p_0, ((_i_0 + 1) >>> 0));
+  }
+}
+function $ui_spiral_all_slots_valid() {
+  return $ui_spiral_all_slots_valid_go(18, 0);
+}
+
+function $ui_spiral_all_slots_clear_hub_go(_fuel_0, _i_0) {
+  if (_fuel_0 == 0) {
+    return true;
+  } else {
+    const _p_0 = (_fuel_0 - 1);
+    return $ui_spiral_bool_and_lazy($$ui_spiral_slot_clears_hub(_i_0), run_clo($ui_spiral_all_slots_clear_hub_go_c0(_i_0,_p_0)));
+  }
+}
+
+function $ui_spiral_all_slots_clear_hub_go_c0(_i_0,_p_0) {
+  return (_x_0) => {
+    return $ui_spiral_all_slots_clear_hub_go(_p_0, ((_i_0 + 1) >>> 0));
+  }
+}
+function $ui_spiral_all_slots_clear_hub() {
+  return $ui_spiral_all_slots_clear_hub_go(18, 0);
+}
+
+function $ui_spiral_sum_y_range($0, $1, $2) {
+  for (;;) {
+    {
+      const _fuel_0 = $0;
+      const _i_0 = $1;
+      const _acc_0 = $2;
+      if (_fuel_0 == 0) {
+        return _acc_0;
+      } else {
+        const _p_0 = (_fuel_0 - 1);
+        const _x_0 = $$ui_spiral_slot_y_pm(_i_0);
+        $0 = _p_0;
+        $1 = ((_i_0 + 1) >>> 0);
+        $2 = ((_acc_0 + _x_0) >>> 0);
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_spiral_outer_descends_below_inner() {
+  const _x_0 = $$ui_spiral_sum_y_range(6, 12, 0);
+  const _x_1 = $$ui_spiral_sum_y_range(6, 0, 0);
+  return (_x_0 > _x_1);
+}
+
+function $ui_spiral_slot_json(_i_0) {
+  const _x_0 = $$U32_show($$ui_spiral_slot_ring(_i_0));
+  const _x_1 = (_x_0 + "}");
+  const _x_2 = $$U32_show($$ui_spiral_slot_scale(_i_0));
+  const _x_3 = (",\"ring\":" + _x_1);
+  const _x_4 = (_x_2 + _x_3);
+  const _x_5 = $$ui_spiral_slot_rot_str(_i_0);
+  const _x_6 = (",\"scale\":" + _x_4);
+  const _x_7 = (_x_5 + _x_6);
+  const _x_8 = $$U32_show($$ui_spiral_slot_y_pm(_i_0));
+  const _x_9 = (",\"rot\":" + _x_7);
+  const _x_10 = (_x_8 + _x_9);
+  const _x_11 = $$U32_show($$ui_spiral_slot_x_pm(_i_0));
+  const _x_12 = (",\"y_pm\":" + _x_10);
+  const _x_13 = (_x_11 + _x_12);
+  const _x_14 = $$U32_show(_i_0);
+  const _x_15 = (",\"x_pm\":" + _x_13);
+  const _x_16 = (_x_14 + _x_15);
+  return ("{\"slot\":" + _x_16);
+}
+
+function $ui_spiral_clue_spiral_layout_go($0, $1, $2) {
+  for (;;) {
+    {
+      const _fuel_0 = $0;
+      const _i_0 = $1;
+      const _acc_0 = $2;
+      if (_fuel_0 == 0) {
+        return _acc_0;
+      } else {
+        const _p_0 = (_fuel_0 - 1);
+        const _item_0 = $$ui_spiral_slot_json(_i_0);
+        const _x_0 = ("," + _item_0);
+        const _next_acc_0 = $$util_pick_str((_i_0 === 0), _item_0, (_acc_0 + _x_0));
+        $0 = _p_0;
+        $1 = ((_i_0 + 1) >>> 0);
+        $2 = _next_acc_0;
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_spiral_clue_spiral_layout(_clue_count_0, _guess_count_0) {
+  const _x_0 = $$util_u32_min(_clue_count_0, 18);
+  const _x_1 = $$util_u32_min(_guess_count_0, 18);
+  const _total_0 = $$util_u32_min(18, ((_x_0 + _x_1) >>> 0));
+  return $util_if_lazy((_total_0 === 0), run_clo($ui_spiral_clue_spiral_layout_c0()), run_clo($ui_spiral_clue_spiral_layout_c1(_total_0)));
+}
+
+function $ui_spiral_clue_spiral_layout_c0() {
+  return (_x_2) => {
+    return "[]";
+  }
+}
+function $ui_spiral_clue_spiral_layout_c1(_total_0) {
+  return (_x_3) => {
+    const _x_4 = $$ui_spiral_clue_spiral_layout_go((_total_0 ), 0, "");
+    const _x_5 = (_x_4 + "]");
+    return ("[" + _x_5);
+  }
+}
+function $ui_palette_bool_and_lazy(_b_0, _rest_0) {
+  if (_b_0) {
+    return run_tail(_rest_0, {$: "Unit"});
+  } else {
+    return false;
+  }
+}
+
+function $ui_palette_srgb_knot(_k_0) {
+  return TAB_6[Math.min(_k_0, 16)];
+}
+
+function $ui_palette_srgb_lin_bucket(_c_0, _is_top_0) {
+  if (_is_top_0) {
+    const _rem_0 = ((_c_0 - 240) >>> 0);
+    const _x_0 = ((10000 - 8714) >>> 0);
+    const _x_1 = (Math.imul(_x_0, _rem_0) >>> 0);
+    const _x_2 = (15 === 0 ? 0 : (_x_1 / 15) >>> 0);
+    return ((8714 + _x_2) >>> 0);
+  } else {
+    const _k_0 = (16 === 0 ? 0 : (_c_0 / 16) >>> 0);
+    const _rem_1 = (16 === 0 ? _c_0 : _c_0 % 16);
+    const _lo_0 = $$ui_palette_srgb_knot(_k_0);
+    const _hi_0 = $$ui_palette_srgb_knot(((_k_0 + 1) >>> 0));
+    const _x_3 = ((_hi_0 - _lo_0) >>> 0);
+    const _x_4 = (Math.imul(_x_3, _rem_1) >>> 0);
+    const _x_5 = (16 === 0 ? 0 : (_x_4 / 16) >>> 0);
+    return ((_lo_0 + _x_5) >>> 0);
+  }
+}
+
+function $ui_palette_srgb_lin_10000(_c_0) {
+  const _cc_0 = $$util_u32_min(_c_0, 255);
+  return $ui_palette_srgb_lin_bucket(_cc_0, (_cc_0 >= 240));
+}
+
+function $ui_palette_rel_lum_10000(_r_0, _g_0, _b_0) {
+  const _x_0 = $$ui_palette_srgb_lin_10000(_r_0);
+  const _r_term_0 = (Math.imul(2126, _x_0) >>> 0);
+  const _x_1 = $$ui_palette_srgb_lin_10000(_g_0);
+  const _g_term_0 = (Math.imul(7152, _x_1) >>> 0);
+  const _x_2 = $$ui_palette_srgb_lin_10000(_b_0);
+  const _b_term_0 = (Math.imul(722, _x_2) >>> 0);
+  const _x_3 = ((_r_term_0 + _g_term_0) >>> 0);
+  const _x_4 = ((_x_3 + _b_term_0) >>> 0);
+  return (10000 === 0 ? 0 : (_x_4 / 10000) >>> 0);
+}
+
+function $ui_palette_contrast_ratio_x100(_r1_0, _g1_0, _b1_0, _r2_0, _g2_0, _b2_0) {
+  const _l1_0 = $$ui_palette_rel_lum_10000(_r1_0, _g1_0, _b1_0);
+  const _l2_0 = $$ui_palette_rel_lum_10000(_r2_0, _g2_0, _b2_0);
+  const _hi_0 = $$util_u32_max(_l1_0, _l2_0);
+  const _lo_0 = $$util_u32_min(_l1_0, _l2_0);
+  const _x_0 = ((_hi_0 + 500) >>> 0);
+  const _x_1 = (Math.imul(_x_0, 100) >>> 0);
+  const _x_2 = ((_lo_0 + 500) >>> 0);
+  return (_x_2 === 0 ? 0 : (_x_1 / _x_2) >>> 0);
+}
+
+function $ui_palette_contrast_rgb(_a_0, _b_0) {
+  const _r1_0 = _a_0["r"];
+  const _g1_0 = _a_0["g"];
+  const _b1_0 = _a_0["b"];
+  const _r2_0 = _b_0["r"];
+  const _g2_0 = _b_0["g"];
+  const _b2_0 = _b_0["b"];
+  return $ui_palette_contrast_ratio_x100(_r1_0, _g1_0, _b1_0, _r2_0, _g2_0, _b2_0);
+}
+
+function $ui_palette_hex_byte(_n_0) {
+  const _cc_0 = $$util_u32_min(_n_0, 255);
+  const _x_0 = (4 >= 32 ? 0 : (_cc_0 >>> 4) >>> 0);
+  const _hi_0 = $$json_hex_digit(((_x_0 & 15) >>> 0));
+  const _lo_0 = $$json_hex_digit(((_cc_0 & 15) >>> 0));
+  return (_hi_0 + (_lo_0 + ""));
+}
+
+function $ui_palette_rgb_hex(_c_0) {
+  const _r_0 = _c_0["r"];
+  const _g_0 = _c_0["g"];
+  const _b_0 = _c_0["b"];
+  const _x_0 = $$ui_palette_hex_byte(_g_0);
+  const _x_1 = $$ui_palette_hex_byte(_b_0);
+  const _x_2 = $$ui_palette_hex_byte(_r_0);
+  const _x_3 = (_x_0 + _x_1);
+  const _x_4 = (_x_2 + _x_3);
+  return ("#" + _x_4);
+}
+
+function $ui_palette_shared_topbar_bg() {
+  return {$: "RGBColor", "r": 14, "g": 18, "b": 34};
+}
+
+function $ui_palette_shared_topbar_ink() {
+  return {$: "RGBColor", "r": 244, "g": 241, "b": 234};
+}
+
+function $ui_palette_shared_disabled_bg() {
+  return {$: "RGBColor", "r": 43, "g": 50, "b": 72};
+}
+
+function $ui_palette_shared_disabled_ink() {
+  return {$: "RGBColor", "r": 226, "g": 232, "b": 240};
+}
+
+function $ui_palette_palette_for_world(_idx_0) {
+  if (_idx_0 == 1) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 251, "g": 248, "b": 241}, "plaque_ink": {$: "RGBColor", "r": 20, "g": 17, "b": 38}, "prompt_bg": {$: "RGBColor", "r": 16, "g": 25, "b": 66}, "prompt_ink": {$: "RGBColor", "r": 251, "g": 248, "b": 241}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 20, "g": 17, "b": 38}, "muted_ink": {$: "RGBColor", "r": 68, "g": 62, "b": 96}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 15) == 1) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 9) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 248, "g": 250, "b": 252}, "plaque_ink": {$: "RGBColor", "r": 17, "g": 16, "b": 15}, "prompt_bg": {$: "RGBColor", "r": 20, "g": 23, "b": 32}, "prompt_ink": {$: "RGBColor", "r": 244, "g": 241, "b": 234}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 17, "g": 16, "b": 15}, "muted_ink": {$: "RGBColor", "r": 71, "g": 85, "b": 105}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 15) == 9) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 5) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 248, "g": 250, "b": 252}, "plaque_ink": {$: "RGBColor", "r": 15, "g": 23, "b": 42}, "prompt_bg": {$: "RGBColor", "r": 18, "g": 30, "b": 59}, "prompt_ink": {$: "RGBColor", "r": 248, "g": 250, "b": 252}, "accent_bg": {$: "RGBColor", "r": 253, "g": 164, "b": 175}, "accent_ink": {$: "RGBColor", "r": 15, "g": 23, "b": 42}, "muted_ink": {$: "RGBColor", "r": 71, "g": 85, "b": 105}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 7) == 5) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 3) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 248, "g": 250, "b": 252}, "plaque_ink": {$: "RGBColor", "r": 14, "g": 23, "b": 56}, "prompt_bg": {$: "RGBColor", "r": 14, "g": 23, "b": 56}, "prompt_ink": {$: "RGBColor", "r": 248, "g": 250, "b": 252}, "accent_bg": {$: "RGBColor", "r": 34, "g": 211, "b": 238}, "accent_ink": {$: "RGBColor", "r": 14, "g": 23, "b": 56}, "muted_ink": {$: "RGBColor", "r": 58, "g": 72, "b": 102}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 15) == 3) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 11) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 245, "g": 236, "b": 216}, "plaque_ink": {$: "RGBColor", "r": 23, "g": 18, "b": 48}, "prompt_bg": {$: "RGBColor", "r": 23, "g": 18, "b": 48}, "prompt_ink": {$: "RGBColor", "r": 245, "g": 236, "b": 216}, "accent_bg": {$: "RGBColor", "r": 245, "g": 201, "b": 107}, "accent_ink": {$: "RGBColor", "r": 23, "g": 18, "b": 48}, "muted_ink": {$: "RGBColor", "r": 80, "g": 70, "b": 104}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 15) == 11) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 7) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 255, "g": 251, "b": 235}, "plaque_ink": {$: "RGBColor", "r": 31, "g": 22, "b": 13}, "prompt_bg": {$: "RGBColor", "r": 56, "g": 16, "b": 28}, "prompt_ink": {$: "RGBColor", "r": 255, "g": 251, "b": 235}, "accent_bg": {$: "RGBColor", "r": 245, "g": 197, "b": 66}, "accent_ink": {$: "RGBColor", "r": 31, "g": 22, "b": 13}, "muted_ink": {$: "RGBColor", "r": 92, "g": 70, "b": 54}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 7) == 7) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 2) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 255, "g": 249, "b": 236}, "plaque_ink": {$: "RGBColor", "r": 26, "g": 18, "b": 11}, "prompt_bg": {$: "RGBColor", "r": 36, "g": 18, "b": 8}, "prompt_ink": {$: "RGBColor", "r": 255, "g": 249, "b": 236}, "accent_bg": {$: "RGBColor", "r": 245, "g": 158, "b": 11}, "accent_ink": {$: "RGBColor", "r": 26, "g": 18, "b": 11}, "muted_ink": {$: "RGBColor", "r": 92, "g": 70, "b": 48}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 15) == 2) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 10) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 254, "g": 249, "b": 239}, "plaque_ink": {$: "RGBColor", "r": 28, "g": 6, "b": 5}, "prompt_bg": {$: "RGBColor", "r": 15, "g": 47, "b": 47}, "prompt_ink": {$: "RGBColor", "r": 254, "g": 249, "b": 239}, "accent_bg": {$: "RGBColor", "r": 94, "g": 234, "b": 212}, "accent_ink": {$: "RGBColor", "r": 28, "g": 6, "b": 5}, "muted_ink": {$: "RGBColor", "r": 94, "g": 64, "b": 60}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 15) == 10) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 6) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 255, "g": 251, "b": 235}, "plaque_ink": {$: "RGBColor", "r": 28, "g": 25, "b": 23}, "prompt_bg": {$: "RGBColor", "r": 11, "g": 44, "b": 52}, "prompt_ink": {$: "RGBColor", "r": 255, "g": 251, "b": 235}, "accent_bg": {$: "RGBColor", "r": 45, "g": 212, "b": 191}, "accent_ink": {$: "RGBColor", "r": 17, "g": 24, "b": 28}, "muted_ink": {$: "RGBColor", "r": 82, "g": 74, "b": 64}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 7) == 6) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 4) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 244, "g": 241, "b": 234}, "plaque_ink": {$: "RGBColor", "r": 19, "g": 51, "b": 48}, "prompt_bg": {$: "RGBColor", "r": 19, "g": 51, "b": 48}, "prompt_ink": {$: "RGBColor", "r": 244, "g": 241, "b": 234}, "accent_bg": {$: "RGBColor", "r": 34, "g": 211, "b": 238}, "accent_ink": {$: "RGBColor", "r": 16, "g": 32, "b": 36}, "muted_ink": {$: "RGBColor", "r": 52, "g": 82, "b": 78}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 15) == 4) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 12) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 255, "g": 248, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 11, "g": 44, "b": 42}, "prompt_bg": {$: "RGBColor", "r": 11, "g": 44, "b": 42}, "prompt_ink": {$: "RGBColor", "r": 255, "g": 248, "b": 231}, "accent_bg": {$: "RGBColor", "r": 251, "g": 191, "b": 36}, "accent_ink": {$: "RGBColor", "r": 11, "g": 44, "b": 42}, "muted_ink": {$: "RGBColor", "r": 48, "g": 84, "b": 78}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if ((_idx_0 & 15) == 12) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else if (_idx_0 == 8) {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 248, "g": 250, "b": 252}, "plaque_ink": {$: "RGBColor", "r": 31, "g": 16, "b": 61}, "prompt_bg": {$: "RGBColor", "r": 31, "g": 16, "b": 61}, "prompt_ink": {$: "RGBColor", "r": 248, "g": 250, "b": 252}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 31, "g": 16, "b": 61}, "muted_ink": {$: "RGBColor", "r": 82, "g": 66, "b": 110}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  } else {
+    return {$: "WPal", "plaque_bg": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "plaque_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_bg": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "prompt_ink": {$: "RGBColor", "r": 246, "g": 241, "b": 231}, "accent_bg": {$: "RGBColor", "r": 250, "g": 204, "b": 21}, "accent_ink": {$: "RGBColor", "r": 24, "g": 22, "b": 34}, "muted_ink": {$: "RGBColor", "r": 74, "g": 69, "b": 92}, "topbar_bg": $$ui_palette_shared_topbar_bg(), "topbar_ink": $$ui_palette_shared_topbar_ink(), "disabled_bg": $$ui_palette_shared_disabled_bg(), "disabled_ink": $$ui_palette_shared_disabled_ink()};
+  }
+}
+
+function $ui_palette_world_idx(_game_id_0) {
+  return $util_pick_u32($$String_eq(_game_id_0, "quip_clash"), 1, $$util_pick_u32($$String_eq(_game_id_0, "bluffalo"), 2, $$util_pick_u32($$String_eq(_game_id_0, "doodle_duel"), 3, $$util_pick_u32($$String_eq(_game_id_0, "vibe_scale"), 4, $$util_pick_u32($$String_eq(_game_id_0, "slide_sabotage"), 5, $$util_pick_u32($$String_eq(_game_id_0, "clue_babble"), 6, $$util_pick_u32($$String_eq(_game_id_0, "flea_market"), 7, $$util_pick_u32($$String_eq(_game_id_0, "housemate_chaos"), 8, $$util_pick_u32($$String_eq(_game_id_0, "sort_sprint"), 9, $$util_pick_u32($$String_eq(_game_id_0, "chores_from_hell"), 10, $$util_pick_u32($$String_eq(_game_id_0, "dream_deck"), 11, $$util_pick_u32($$String_eq(_game_id_0, "maraton"), 12, 0))))))))))));
+}
+
+function $ui_palette_pal_wcag_aa(_p_0) {
+  const _pl_bg_0 = _p_0["plaque_bg"];
+  const _pl_ink_0 = _p_0["plaque_ink"];
+  const _pr_bg_0 = _p_0["prompt_bg"];
+  const _pr_ink_0 = _p_0["prompt_ink"];
+  const _ac_bg_0 = _p_0["accent_bg"];
+  const _ac_ink_0 = _p_0["accent_ink"];
+  const _mu_ink_0 = _p_0["muted_ink"];
+  const _tb_bg_0 = _p_0["topbar_bg"];
+  const _tb_ink_0 = _p_0["topbar_ink"];
+  const _d_bg_0 = _p_0["disabled_bg"];
+  const _d_ink_0 = _p_0["disabled_ink"];
+  const _x_0 = $$ui_palette_contrast_rgb(_pl_bg_0, _pl_ink_0);
+  const _c1_0 = (_x_0 >= 450);
+  const _x_1 = $$ui_palette_contrast_rgb(_pr_bg_0, _pr_ink_0);
+  const _c2_0 = (_x_1 >= 450);
+  const _x_2 = $$ui_palette_contrast_rgb(_pl_bg_0, _mu_ink_0);
+  const _c3_0 = (_x_2 >= 450);
+  const _x_3 = $$ui_palette_contrast_rgb(_ac_bg_0, _ac_ink_0);
+  const _c4_0 = (_x_3 >= 450);
+  const _x_4 = $$ui_palette_contrast_rgb(_tb_bg_0, _tb_ink_0);
+  const _c5_0 = (_x_4 >= 450);
+  const _x_5 = $$ui_palette_contrast_rgb(_d_bg_0, _d_ink_0);
+  const _c6_0 = (_x_5 >= 450);
+  return $ui_palette_bool_and_lazy(_c1_0, run_clo($ui_palette_pal_wcag_aa_c0(_c4_0,_c6_0,_c2_0,_c5_0,_c3_0)));
+}
+
+function $ui_palette_pal_wcag_aa_c0(_c4_0,_c6_0,_c2_0,_c5_0,_c3_0) {
+  return (_x_6) => {
+    return $ui_palette_bool_and_lazy(_c2_0, run_clo($ui_palette_pal_wcag_aa_c1(_c4_0,_c6_0,_c5_0,_c3_0)));
+  }
+}
+function $ui_palette_pal_wcag_aa_c1(_c4_0,_c6_0,_c5_0,_c3_0) {
+  return (_x_7) => {
+    return $ui_palette_bool_and_lazy(_c3_0, run_clo($ui_palette_pal_wcag_aa_c2(_c4_0,_c6_0,_c5_0)));
+  }
+}
+function $ui_palette_pal_wcag_aa_c2(_c4_0,_c6_0,_c5_0) {
+  return (_x_8) => {
+    return $ui_palette_bool_and_lazy(_c4_0, run_clo($ui_palette_pal_wcag_aa_c3(_c6_0,_c5_0)));
+  }
+}
+function $ui_palette_pal_wcag_aa_c3(_c6_0,_c5_0) {
+  return (_x_9) => {
+    return $ui_palette_bool_and_lazy(_c5_0, run_clo($ui_palette_pal_wcag_aa_c4(_c6_0)));
+  }
+}
+function $ui_palette_pal_wcag_aa_c4(_c6_0) {
+  return (_x_10) => {
+    return _c6_0;
+  }
+}
+function $ui_palette_world_wcag_aa(_idx_0) {
+  return $ui_palette_pal_wcag_aa($$ui_palette_palette_for_world(_idx_0));
+}
+
+function $ui_palette_pal_plaques_aaa(_p_0) {
+  const _pl_bg_0 = _p_0["plaque_bg"];
+  const _pl_ink_0 = _p_0["plaque_ink"];
+  const _pr_bg_0 = _p_0["prompt_bg"];
+  const _pr_ink_0 = _p_0["prompt_ink"];
+  const _tb_bg_0 = _p_0["topbar_bg"];
+  const _tb_ink_0 = _p_0["topbar_ink"];
+  const _x_0 = $$ui_palette_contrast_rgb(_pl_bg_0, _pl_ink_0);
+  const _c1_0 = (_x_0 >= 700);
+  const _x_1 = $$ui_palette_contrast_rgb(_pr_bg_0, _pr_ink_0);
+  const _c2_0 = (_x_1 >= 700);
+  const _x_2 = $$ui_palette_contrast_rgb(_tb_bg_0, _tb_ink_0);
+  const _c3_0 = (_x_2 >= 700);
+  return $ui_palette_bool_and_lazy(_c1_0, run_clo($ui_palette_pal_plaques_aaa_c0(_c3_0,_c2_0)));
+}
+
+function $ui_palette_pal_plaques_aaa_c0(_c3_0,_c2_0) {
+  return (_x_3) => {
+    return $ui_palette_bool_and_lazy(_c2_0, run_clo($ui_palette_pal_plaques_aaa_c1(_c3_0)));
+  }
+}
+function $ui_palette_pal_plaques_aaa_c1(_c3_0) {
+  return (_x_4) => {
+    return _c3_0;
+  }
+}
+function $ui_palette_world_plaques_aaa(_idx_0) {
+  return $ui_palette_pal_plaques_aaa($$ui_palette_palette_for_world(_idx_0));
+}
+
+function $ui_palette_all_worlds_wcag_aa() {
+  return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(0), run_clo($ui_palette_all_worlds_wcag_aa_c0()));
+}
+
+function $ui_palette_all_worlds_wcag_aa_c0() {
+  return (_x_0) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(1), run_clo($ui_palette_all_worlds_wcag_aa_c1()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c1() {
+  return (_x_1) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(2), run_clo($ui_palette_all_worlds_wcag_aa_c2()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c2() {
+  return (_x_2) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(3), run_clo($ui_palette_all_worlds_wcag_aa_c3()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c3() {
+  return (_x_3) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(4), run_clo($ui_palette_all_worlds_wcag_aa_c4()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c4() {
+  return (_x_4) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(5), run_clo($ui_palette_all_worlds_wcag_aa_c5()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c5() {
+  return (_x_5) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(6), run_clo($ui_palette_all_worlds_wcag_aa_c6()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c6() {
+  return (_x_6) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(7), run_clo($ui_palette_all_worlds_wcag_aa_c7()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c7() {
+  return (_x_7) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(8), run_clo($ui_palette_all_worlds_wcag_aa_c8()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c8() {
+  return (_x_8) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(9), run_clo($ui_palette_all_worlds_wcag_aa_c9()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c9() {
+  return (_x_9) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(10), run_clo($ui_palette_all_worlds_wcag_aa_c10()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c10() {
+  return (_x_10) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_wcag_aa(11), run_clo($ui_palette_all_worlds_wcag_aa_c11()));
+  }
+}
+function $ui_palette_all_worlds_wcag_aa_c11() {
+  return (_x_11) => {
+    return $ui_palette_world_wcag_aa(12);
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa() {
+  return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(0), run_clo($ui_palette_all_plaques_wcag_aaa_c0()));
+}
+
+function $ui_palette_all_plaques_wcag_aaa_c0() {
+  return (_x_0) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(1), run_clo($ui_palette_all_plaques_wcag_aaa_c1()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c1() {
+  return (_x_1) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(2), run_clo($ui_palette_all_plaques_wcag_aaa_c2()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c2() {
+  return (_x_2) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(3), run_clo($ui_palette_all_plaques_wcag_aaa_c3()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c3() {
+  return (_x_3) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(4), run_clo($ui_palette_all_plaques_wcag_aaa_c4()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c4() {
+  return (_x_4) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(5), run_clo($ui_palette_all_plaques_wcag_aaa_c5()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c5() {
+  return (_x_5) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(6), run_clo($ui_palette_all_plaques_wcag_aaa_c6()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c6() {
+  return (_x_6) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(7), run_clo($ui_palette_all_plaques_wcag_aaa_c7()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c7() {
+  return (_x_7) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(8), run_clo($ui_palette_all_plaques_wcag_aaa_c8()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c8() {
+  return (_x_8) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(9), run_clo($ui_palette_all_plaques_wcag_aaa_c9()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c9() {
+  return (_x_9) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(10), run_clo($ui_palette_all_plaques_wcag_aaa_c10()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c10() {
+  return (_x_10) => {
+    return $ui_palette_bool_and_lazy($$ui_palette_world_plaques_aaa(11), run_clo($ui_palette_all_plaques_wcag_aaa_c11()));
+  }
+}
+function $ui_palette_all_plaques_wcag_aaa_c11() {
+  return (_x_11) => {
+    return $ui_palette_world_plaques_aaa(12);
+  }
+}
+function $ui_palette_pal_css_vars(_p_0) {
+  const _pl_bg_0 = _p_0["plaque_bg"];
+  const _pl_ink_0 = _p_0["plaque_ink"];
+  const _pr_bg_0 = _p_0["prompt_bg"];
+  const _pr_ink_0 = _p_0["prompt_ink"];
+  const _ac_bg_0 = _p_0["accent_bg"];
+  const _ac_ink_0 = _p_0["accent_ink"];
+  const _mu_ink_0 = _p_0["muted_ink"];
+  const _tb_bg_0 = _p_0["topbar_bg"];
+  const _tb_ink_0 = _p_0["topbar_ink"];
+  const _d_bg_0 = _p_0["disabled_bg"];
+  const _d_ink_0 = _p_0["disabled_ink"];
+  return $json_obj({$: "Con", "head": $$json_field_str("--bend-plaque-bg", $$ui_palette_rgb_hex(_pl_bg_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-plaque-ink", $$ui_palette_rgb_hex(_pl_ink_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-prompt-bg", $$ui_palette_rgb_hex(_pr_bg_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-prompt-ink", $$ui_palette_rgb_hex(_pr_ink_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-accent-bg", $$ui_palette_rgb_hex(_ac_bg_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-accent-ink", $$ui_palette_rgb_hex(_ac_ink_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-muted-ink", $$ui_palette_rgb_hex(_mu_ink_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-topbar-bg", $$ui_palette_rgb_hex(_tb_bg_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-topbar-ink", $$ui_palette_rgb_hex(_tb_ink_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-disabled-bg", $$ui_palette_rgb_hex(_d_bg_0)), "tail": {$: "Con", "head": $$json_field_str("--bend-disabled-ink", $$ui_palette_rgb_hex(_d_ink_0)), "tail": {$: "Nil"}}}}}}}}}}}});
+}
+
+function $ui_palette_world_palette_css_vars(_game_id_0) {
+  return $ui_palette_pal_css_vars($$ui_palette_palette_for_world($$ui_palette_world_idx(_game_id_0)));
+}
+
 function $layout_css_vars(_is_tv_0, _vw_0, _vh_0) {
   return $ui_layout_layout_css_vars(_is_tv_0, _vw_0, _vh_0);
 }
 
+function $world_palette_css_vars(_game_id_0) {
+  return $ui_palette_world_palette_css_vars(_game_id_0);
+}
+
+function $tv_grid_layout(_vw_0, _vh_0, _item_count_0) {
+  return $ui_layout_tv_grid_layout(_vw_0, _vh_0, _item_count_0);
+}
+
 function $scene3d_state(_state_json_0, _vw_0, _vh_0) {
   return $ui_scene3d_scene3d_json(_state_json_0, _vw_0, _vh_0);
+}
+
+function $clue_spiral_slot_count() {
+  return $ui_spiral_clue_spiral_slot_count();
+}
+
+function $clue_spiral_layout(_clue_count_0, _guess_count_0) {
+  return $ui_spiral_clue_spiral_layout(_clue_count_0, _guess_count_0);
 }
 
 function $canvas_max_bytes() {
@@ -7648,11 +8567,11 @@ function $find_my_submitted(_players_0, _my_pid_0) {
     const _t_0 = _players_0["tail"];
     const _id_0 = $$json_get_str(_p_0, "id", "");
     const _sub_0 = $$json_get_bool(_p_0, "submitted", false);
-    return $find_my_submitted_if(_sub_0, run_clo($find_my_submitted_c0(_t_0,_my_pid_0)), $$String_eq(_id_0, _my_pid_0));
+    return $find_my_submitted_if(_sub_0, run_clo($find_my_submitted_c0(_my_pid_0,_t_0)), $$String_eq(_id_0, _my_pid_0));
   }
 }
 
-function $find_my_submitted_c0(_t_0,_my_pid_0) {
+function $find_my_submitted_c0(_my_pid_0,_t_0) {
   return (_x_0) => {
     return $find_my_submitted(_t_0, _my_pid_0);
   }
@@ -7740,10 +8659,10 @@ function $lobby_cursor_extra(_root_0, _gid_0, _phase_0, _base_0) {
   const _x_0 = $$String_eq(_gid_0, "lobby");
   const _x_1 = $$String_eq(_phase_0, "lobby");
   const _is_lob_0 = (_x_0 || _x_1);
-  return $util_if_lazy(_is_lob_0, run_clo($lobby_cursor_extra_c0(_base_0,_root_0)), run_clo($lobby_cursor_extra_c1(_base_0)));
+  return $util_if_lazy(_is_lob_0, run_clo($lobby_cursor_extra_c0(_root_0,_base_0)), run_clo($lobby_cursor_extra_c1(_base_0)));
 }
 
-function $lobby_cursor_extra_c0(_base_0,_root_0) {
+function $lobby_cursor_extra_c0(_root_0,_base_0) {
   return (_x_2) => {
     const _sel_0 = $$json_get_str(_root_0, "selected_game", "");
     const _cfg_0 = $$json_get_obj(_root_0, "room_config");
@@ -8831,7 +9750,18 @@ const $$ui_layout_rect_disjoint = (a0,a1) => run_loop($ui_layout_rect_disjoint(a
 const $$ui_layout_rect_h = $ui_layout_rect_h;
 const $$ui_layout_px_str = $ui_layout_px_str;
 const $$ui_layout_rect_w = $ui_layout_rect_w;
+const $$ui_layout_tv_stage_w = $ui_layout_tv_stage_w;
+const $$ui_layout_tv_title_px = $ui_layout_tv_title_px;
+const $$ui_layout_tv_prompt_px = $ui_layout_tv_prompt_px;
+const $$ui_layout_tv_answer_px = $ui_layout_tv_answer_px;
+const $$ui_layout_tv_body_px = $ui_layout_tv_body_px;
+const $$ui_layout_tv_meta_px = $ui_layout_tv_meta_px;
 const $$ui_layout_pick_layout = $ui_layout_pick_layout;
+const $$ui_layout_grid_cols_for_count = $ui_layout_grid_cols_for_count;
+const $$ui_layout_compute_tv_layout = $ui_layout_compute_tv_layout;
+const $$ui_layout_layout_main_h = $ui_layout_layout_main_h;
+const $$ui_layout_grid_cols_for_vp = $ui_layout_grid_cols_for_vp;
+const $$ui_layout_compute_tv_grid = $ui_layout_compute_tv_grid;
 const $$util_u32_abs_diff = $util_u32_abs_diff;
 const $$ui_scene3d_pedestal_pair_disjoint = $ui_scene3d_pedestal_pair_disjoint;
 const $$ui_scene3d_pedestal_disjoint_all = (a0,a1) => run_loop($ui_scene3d_pedestal_disjoint_all(a0,a1));
@@ -8881,6 +9811,30 @@ const $$ui_audio_push_cue_if = $ui_audio_push_cue_if;
 const $$types_game_id_from_str = $types_game_id_from_str;
 const $$ui_custom_count_valid_custom_items = $ui_custom_count_valid_custom_items;
 const $$ui_custom_is_valid_custom_game = $ui_custom_is_valid_custom_game;
+const $$ui_spiral_slot_x_pm = $ui_spiral_slot_x_pm;
+const $$ui_spiral_slot_y_pm = $ui_spiral_slot_y_pm;
+const $$ui_spiral_slot_scale = $ui_spiral_slot_scale;
+const $$ui_spiral_slot_ring = $ui_spiral_slot_ring;
+const $$ui_spiral_slot_in_bounds = $ui_spiral_slot_in_bounds;
+const $$ui_spiral_slot_clears_hub = $ui_spiral_slot_clears_hub;
+const $$ui_spiral_sum_y_range = $ui_spiral_sum_y_range;
+const $$ui_spiral_slot_rot_str = $ui_spiral_slot_rot_str;
+const $$ui_spiral_slot_json = $ui_spiral_slot_json;
+const $$ui_spiral_clue_spiral_layout_go = $ui_spiral_clue_spiral_layout_go;
+const $$ui_palette_srgb_knot = $ui_palette_srgb_knot;
+const $$ui_palette_srgb_lin_10000 = $ui_palette_srgb_lin_10000;
+const $$ui_palette_rel_lum_10000 = $ui_palette_rel_lum_10000;
+const $$ui_palette_hex_byte = $ui_palette_hex_byte;
+const $$ui_palette_shared_topbar_bg = $ui_palette_shared_topbar_bg;
+const $$ui_palette_shared_topbar_ink = $ui_palette_shared_topbar_ink;
+const $$ui_palette_shared_disabled_bg = $ui_palette_shared_disabled_bg;
+const $$ui_palette_shared_disabled_ink = $ui_palette_shared_disabled_ink;
+const $$ui_palette_contrast_rgb = $ui_palette_contrast_rgb;
+const $$ui_palette_palette_for_world = $ui_palette_palette_for_world;
+const $$ui_palette_world_wcag_aa = (a0) => run_loop($ui_palette_world_wcag_aa(a0));
+const $$ui_palette_world_plaques_aaa = (a0) => run_loop($ui_palette_world_plaques_aaa(a0));
+const $$ui_palette_rgb_hex = $ui_palette_rgb_hex;
+const $$ui_palette_world_idx = $ui_palette_world_idx;
 const $$is_angle_code = $is_angle_code;
 const $$html_escape = $html_escape;
 const $$json_as_bool = $json_as_bool;
@@ -8912,7 +9866,12 @@ const $$List_merge_go_0 = $List_merge_go_0;
 const $$List_append = $List_append;
 const $$List_merge_step = $List_merge_step;
 const TAB_0 = [16, 26, 40];
-const TAB_1 = [3, 7, 13];export default {
+const TAB_1 = [3, 7, 13];
+const TAB_2 = [500, 740, 825, 735, 500, 265, 175, 260, 865, 880, 665, 335, 120, 135, 835, 500, 165, 680, 500];
+const TAB_3 = [130, 215, 385, 565, 625, 565, 385, 215, 245, 525, 725, 725, 525, 250, 740, 815, 740, 875, 130];
+const TAB_4 = [100, 98, 96, 95, 95, 95, 96, 96, 90, 90, 88, 88, 88, 88, 84, 85, 84, 82, 100];
+const TAB_5 = [0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 0];
+const TAB_6 = [0, 50, 144, 296, 513, 782, 1169, 1620, 2159, 2789, 3515, 4342, 5271, 6308, 7454, 8714, 10000];export default {
   "0x81c67699424929b5c44cd8577e18117f/src/lazy:stop": run_lib((a0,a1,a2) => run_loop($0x81c67699424929b5c44cd8577e18117f_src_lazy_stop(a0,a1,a2)), 3),
   "0x81c67699424929b5c44cd8577e18117f/src/value:span.str": run_lib((a0,a1,a2) => str_out(run_loop($0x81c67699424929b5c44cd8577e18117f_src_value_span_str(str_in(a0),a1,a2))), 3),
   "0x81c67699424929b5c44cd8577e18117f/src/value:span.eq.go": run_lib((a0,a1,a2,a3,a4) => run_loop($0x81c67699424929b5c44cd8577e18117f_src_value_span_eq_go(str_in(a0),a1,a2,str_in(a3),a4)), 5),
@@ -9399,9 +10358,25 @@ const TAB_1 = [3, 7, 13];export default {
   "ui_layout:rect_h": run_lib((a0) => run_loop($ui_layout_rect_h(a0)), 1),
   "ui_layout:rect_w": run_lib((a0) => run_loop($ui_layout_rect_w(a0)), 1),
   "ui_layout:px_str": run_lib((a0) => str_out(run_loop($ui_layout_px_str(a0))), 1),
+  "ui_layout:tv_stage_w": run_lib((a0) => run_loop($ui_layout_tv_stage_w(a0)), 1),
+  "ui_layout:tv_title_px": run_lib((a0) => run_loop($ui_layout_tv_title_px(a0)), 1),
+  "ui_layout:tv_prompt_px": run_lib((a0) => run_loop($ui_layout_tv_prompt_px(a0)), 1),
+  "ui_layout:tv_answer_px": run_lib((a0) => run_loop($ui_layout_tv_answer_px(a0)), 1),
+  "ui_layout:tv_body_px": run_lib((a0) => run_loop($ui_layout_tv_body_px(a0)), 1),
+  "ui_layout:tv_meta_px": run_lib((a0) => run_loop($ui_layout_tv_meta_px(a0)), 1),
+  "ui_layout:layout_main_h": run_lib((a0) => run_loop($ui_layout_layout_main_h(a0)), 1),
   "ui_layout:layout_spec_css_vars": run_lib((a0) => str_out(run_loop($ui_layout_layout_spec_css_vars(a0))), 1),
   "ui_layout:pick_layout": run_lib((a0,a1,a2) => run_loop($ui_layout_pick_layout(a0,a1,a2)), 3),
   "ui_layout:layout_css_vars": run_lib((a0,a1,a2) => str_out(run_loop($ui_layout_layout_css_vars(a0,a1,a2))), 3),
+  "ui_layout:grid_cols_for_count": run_lib((a0) => run_loop($ui_layout_grid_cols_for_count(a0)), 1),
+  "ui_layout:grid_cols_for_vp": run_lib((a0,a1) => run_loop($ui_layout_grid_cols_for_vp(a0,a1)), 2),
+  "ui_layout:compute_tv_grid": run_lib((a0,a1,a2) => run_loop($ui_layout_compute_tv_grid(a0,a1,a2)), 3),
+  "ui_layout:grid_spec_valid": run_lib((a0,a1,a2,a3) => run_loop($ui_layout_grid_spec_valid(a0,a1,a2,a3)), 4),
+  "ui_layout:tv_grid_valid": run_lib((a0,a1,a2) => run_loop($ui_layout_tv_grid_valid(a0,a1,a2)), 3),
+  "ui_layout:tv_stage_fills_viewport": run_lib((a0,a1) => run_loop($ui_layout_tv_stage_fills_viewport(a0,a1)), 2),
+  "ui_layout:tv_adaptive_text_ok": run_lib((a0,a1) => run_loop($ui_layout_tv_adaptive_text_ok(a0,a1)), 2),
+  "ui_layout:tv_grid_layout_json": run_lib((a0) => str_out(run_loop($ui_layout_tv_grid_layout_json(a0))), 1),
+  "ui_layout:tv_grid_layout": run_lib((a0,a1,a2) => str_out(run_loop($ui_layout_tv_grid_layout(a0,a1,a2))), 3),
   "ui_scene3d:bool_and_lazy": run_lib((a0,a1) => run_loop($ui_scene3d_bool_and_lazy(a0,a1)), 2),
   "ui_scene3d:pedestal_pair_disjoint": run_lib((a0,a1) => run_loop($ui_scene3d_pedestal_pair_disjoint(a0,a1)), 2),
   "ui_scene3d:pedestal_disjoint_all": run_lib((a0,a1) => run_loop($ui_scene3d_pedestal_disjoint_all(a0,a1)), 2),
@@ -9457,8 +10432,53 @@ const TAB_1 = [3, 7, 13];export default {
   "ui_custom:count_valid_custom_items": run_lib((a0,a1) => run_loop($ui_custom_count_valid_custom_items(a0,a1)), 2),
   "ui_custom:validate_custom_pack_json": run_lib((a0) => str_out(run_loop($ui_custom_validate_custom_pack_json(str_in(a0)))), 1),
   "ui_custom:validate_last_lash_ballot": run_lib((a0,a1,a2,a3) => run_loop($ui_custom_validate_last_lash_ballot(str_in(a0),str_in(a1),str_in(a2),a3)), 4),
+  "ui_spiral:bool_and_lazy": run_lib((a0,a1) => run_loop($ui_spiral_bool_and_lazy(a0,a1)), 2),
+  "ui_spiral:clue_spiral_slot_count": run_lib(() => run_loop($ui_spiral_clue_spiral_slot_count()), 0),
+  "ui_spiral:slot_x_pm": run_lib((a0) => run_loop($ui_spiral_slot_x_pm(a0)), 1),
+  "ui_spiral:slot_y_pm": run_lib((a0) => run_loop($ui_spiral_slot_y_pm(a0)), 1),
+  "ui_spiral:slot_rot_str": run_lib((a0) => str_out(run_loop($ui_spiral_slot_rot_str(a0))), 1),
+  "ui_spiral:slot_scale": run_lib((a0) => run_loop($ui_spiral_slot_scale(a0)), 1),
+  "ui_spiral:slot_ring": run_lib((a0) => run_loop($ui_spiral_slot_ring(a0)), 1),
+  "ui_spiral:slot_in_bounds": run_lib((a0) => run_loop($ui_spiral_slot_in_bounds(a0)), 1),
+  "ui_spiral:slot_clears_hub": run_lib((a0) => run_loop($ui_spiral_slot_clears_hub(a0)), 1),
+  "ui_spiral:all_slots_valid_go": run_lib((a0,a1) => run_loop($ui_spiral_all_slots_valid_go(nat_in(a0),a1)), 2),
+  "ui_spiral:all_slots_valid": run_lib(() => run_loop($ui_spiral_all_slots_valid()), 0),
+  "ui_spiral:all_slots_clear_hub_go": run_lib((a0,a1) => run_loop($ui_spiral_all_slots_clear_hub_go(nat_in(a0),a1)), 2),
+  "ui_spiral:all_slots_clear_hub": run_lib(() => run_loop($ui_spiral_all_slots_clear_hub()), 0),
+  "ui_spiral:sum_y_range": run_lib((a0,a1,a2) => run_loop($ui_spiral_sum_y_range(nat_in(a0),a1,a2)), 3),
+  "ui_spiral:outer_descends_below_inner": run_lib(() => run_loop($ui_spiral_outer_descends_below_inner()), 0),
+  "ui_spiral:slot_json": run_lib((a0) => str_out(run_loop($ui_spiral_slot_json(a0))), 1),
+  "ui_spiral:clue_spiral_layout_go": run_lib((a0,a1,a2) => str_out(run_loop($ui_spiral_clue_spiral_layout_go(nat_in(a0),a1,str_in(a2)))), 3),
+  "ui_spiral:clue_spiral_layout": run_lib((a0,a1) => str_out(run_loop($ui_spiral_clue_spiral_layout(a0,a1))), 2),
+  "ui_palette:bool_and_lazy": run_lib((a0,a1) => run_loop($ui_palette_bool_and_lazy(a0,a1)), 2),
+  "ui_palette:srgb_knot": run_lib((a0) => run_loop($ui_palette_srgb_knot(a0)), 1),
+  "ui_palette:srgb_lin_bucket": run_lib((a0,a1) => run_loop($ui_palette_srgb_lin_bucket(a0,a1)), 2),
+  "ui_palette:srgb_lin_10000": run_lib((a0) => run_loop($ui_palette_srgb_lin_10000(a0)), 1),
+  "ui_palette:rel_lum_10000": run_lib((a0,a1,a2) => run_loop($ui_palette_rel_lum_10000(a0,a1,a2)), 3),
+  "ui_palette:contrast_ratio_x100": run_lib((a0,a1,a2,a3,a4,a5) => run_loop($ui_palette_contrast_ratio_x100(a0,a1,a2,a3,a4,a5)), 6),
+  "ui_palette:contrast_rgb": run_lib((a0,a1) => run_loop($ui_palette_contrast_rgb(a0,a1)), 2),
+  "ui_palette:hex_byte": run_lib((a0) => str_out(run_loop($ui_palette_hex_byte(a0))), 1),
+  "ui_palette:rgb_hex": run_lib((a0) => str_out(run_loop($ui_palette_rgb_hex(a0))), 1),
+  "ui_palette:shared_topbar_bg": run_lib(() => run_loop($ui_palette_shared_topbar_bg()), 0),
+  "ui_palette:shared_topbar_ink": run_lib(() => run_loop($ui_palette_shared_topbar_ink()), 0),
+  "ui_palette:shared_disabled_bg": run_lib(() => run_loop($ui_palette_shared_disabled_bg()), 0),
+  "ui_palette:shared_disabled_ink": run_lib(() => run_loop($ui_palette_shared_disabled_ink()), 0),
+  "ui_palette:palette_for_world": run_lib((a0) => run_loop($ui_palette_palette_for_world(a0)), 1),
+  "ui_palette:world_idx": run_lib((a0) => run_loop($ui_palette_world_idx(str_in(a0))), 1),
+  "ui_palette:pal_wcag_aa": run_lib((a0) => run_loop($ui_palette_pal_wcag_aa(a0)), 1),
+  "ui_palette:world_wcag_aa": run_lib((a0) => run_loop($ui_palette_world_wcag_aa(a0)), 1),
+  "ui_palette:pal_plaques_aaa": run_lib((a0) => run_loop($ui_palette_pal_plaques_aaa(a0)), 1),
+  "ui_palette:world_plaques_aaa": run_lib((a0) => run_loop($ui_palette_world_plaques_aaa(a0)), 1),
+  "ui_palette:all_worlds_wcag_aa": run_lib(() => run_loop($ui_palette_all_worlds_wcag_aa()), 0),
+  "ui_palette:all_plaques_wcag_aaa": run_lib(() => run_loop($ui_palette_all_plaques_wcag_aaa()), 0),
+  "ui_palette:pal_css_vars": run_lib((a0) => str_out(run_loop($ui_palette_pal_css_vars(a0))), 1),
+  "ui_palette:world_palette_css_vars": run_lib((a0) => str_out(run_loop($ui_palette_world_palette_css_vars(str_in(a0)))), 1),
   "layout_css_vars": run_lib((a0,a1,a2) => str_out(run_loop($layout_css_vars(a0,a1,a2))), 3),
+  "world_palette_css_vars": run_lib((a0) => str_out(run_loop($world_palette_css_vars(str_in(a0)))), 1),
+  "tv_grid_layout": run_lib((a0,a1,a2) => str_out(run_loop($tv_grid_layout(a0,a1,a2))), 3),
   "scene3d_state": run_lib((a0,a1,a2) => str_out(run_loop($scene3d_state(str_in(a0),a1,a2))), 3),
+  "clue_spiral_slot_count": run_lib(() => run_loop($clue_spiral_slot_count()), 0),
+  "clue_spiral_layout": run_lib((a0,a1) => str_out(run_loop($clue_spiral_layout(a0,a1))), 2),
   "canvas_max_bytes": run_lib(() => run_loop($canvas_max_bytes()), 0),
   "canvas_color_count": run_lib(() => run_loop($canvas_color_count()), 0),
   "canvas_logical_size": run_lib(() => run_loop($canvas_logical_size()), 0),

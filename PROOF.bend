@@ -438,3 +438,31 @@ def Laws.leave_lobby_removes_and_promotes_vip():
 
 def Laws.rejoin_by_normalized_name_finds_player():
   {==}
+
+# --- 13. Clue Spiral Layout Proofs ---
+
+def Laws.spiral_all_18_slots_in_bounds():
+  {==}
+
+def Laws.spiral_clears_center_hub():
+  {==}
+
+def Laws.spiral_descends_downward():
+  {==}
+
+# --- 14. Contrast Palette, TV Space-Fill & Adaptive Grid Proofs ---
+
+def Laws.palette_all_worlds_wcag_aa():
+  {==}
+
+def Laws.palette_all_plaques_wcag_aaa():
+  {==}
+
+def Laws.tv_stage_utilization_ge_78pct():
+  {==}
+
+def Laws.tv_grid_non_overlapping_all_counts():
+  {==}
+
+def Laws.tv_adaptive_text_bounds():
+  {==}

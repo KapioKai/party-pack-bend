@@ -1,6 +1,7 @@
 /* Party Pack Bend — Custom Episode Studio (<dialog>) & Compact Lobby Mode Bar */
 import { el, clearEl, replaceChildrenSafe, asStr, asNum, asArr, bindImeEnter } from './dom.js';
 import { GAME_ORDER, GAME_META, MARATON_CATS } from './i18n.js';
+import { iconSvg, iconLabel, setButtonIconLabel } from './icons.js';
 
 function tf(t, lang, key, fallbackEn, fallbackEs, vars) {
   const res = typeof t === 'function' ? t(key, vars) : key;
@@ -17,9 +18,9 @@ function tf(t, lang, key, fallbackEn, fallbackEs, vars) {
 const TIMER_MODES = ['relaxed', 'normal', 'turbo'];
 
 const TIMER_META = {
-  relaxed: { icon: '🐢', en: 'Relaxed', es: 'Relax' },
-  normal:  { icon: '⏱️', en: 'Normal',  es: 'Normal' },
-  turbo:   { icon: '⚡', en: 'Turbo',   es: 'Turbo' }
+  relaxed: { icon: 'turtle', en: 'Relaxed', es: 'Relax' },
+  normal:  { icon: 'clock',  en: 'Normal',  es: 'Normal' },
+  turbo:   { icon: 'bolt',   en: 'Turbo',   es: 'Turbo' }
 };
 
 const ROUND_TYPE_OPTIONS = {
@@ -305,9 +306,12 @@ export function createCustomStudio({
     const res = validateDraftJson(buildPayload(draft));
     if (validationBanner) {
       validationBanner.className = `studio-validation ${res.ok ? 'is-ok' : 'is-error'}`;
-      validationBanner.textContent = res.ok
-        ? tr('studioValidOk', 'Ready to save — {n} valid item(s)', 'Listo para guardar — {n} ítem(s) válido(s)', { n: res.item_count })
-        : `⚠ ${validationErrorText(res.error)}`;
+      replaceChildrenSafe(
+        validationBanner,
+        res.ok
+          ? iconLabel('check', tr('studioValidOk', 'Ready to save — {n} valid item(s)', 'Listo para guardar — {n} ítem(s) válido(s)', { n: res.item_count }), { size: 15 })
+          : iconLabel('warn', validationErrorText(res.error), { size: 15 })
+      );
     }
     if (saveBtn) saveBtn.disabled = !res.ok;
     if (saveEquipBtn) saveEquipBtn.disabled = !res.ok;
@@ -477,14 +481,13 @@ export function createCustomStudio({
         el('img', { src: assetUrl(imgPath), alt: asStr(item.en || item.es || 'Custom photo'), decoding: 'async' }),
         el('button', {
           type: 'button',
-          class: 'btn btn-ghost btn-chip',
-          text: `✕ ${tr('studioRemovePhoto', 'Remove', 'Quitar')}`,
+          class: 'btn btn-ghost btn-chip btn-comic-square',
           onClick: () => {
             item.image = '';
             statusNode.textContent = '';
             renderPhotoPreview(item, wrap, statusNode);
           }
-        })
+        }, iconLabel('close', tr('studioRemovePhoto', 'Remove', 'Quitar'), { size: 14 }))
       )
     );
   }
@@ -560,7 +563,7 @@ export function createCustomStudio({
       ...GAME_ORDER.map((gid) => el('option', {
         value: gid,
         selected: filterGame === gid,
-        text: `${(GAME_META[gid] && GAME_META[gid].icon) || ''} ${gameTitle(gid)}`.trim()
+        text: gameTitle(gid)
       }))
     );
 
@@ -568,18 +571,17 @@ export function createCustomStudio({
       filterSel,
       el('div', { class: 'studio-code-group' },
         codeIn,
-        el('button', { type: 'button', class: 'btn btn-secondary btn-chip', text: tr('studioLoadBtn', 'Load Code', 'Cargar'), onClick: doLoadCode })
+        el('button', { type: 'button', class: 'btn btn-secondary btn-chip btn-comic-square', text: tr('studioLoadBtn', 'Load Code', 'Cargar'), onClick: doLoadCode })
       ),
-      el('label', { class: 'btn btn-secondary btn-chip studio-file-btn' },
-        `📥 ${tr('studioImport', 'Import JSON', 'Importar JSON')}`,
+      el('label', { class: 'btn btn-secondary btn-chip btn-comic-square studio-file-btn' },
+        iconLabel('download', tr('studioImport', 'Import JSON', 'Importar JSON'), { size: 15 }),
         importFileIn
       ),
       el('button', {
         type: 'button',
-        class: 'btn btn-ghost btn-chip',
-        text: tr('studioUseOfficial', 'Use Official', 'Usar Oficial'),
+        class: 'btn btn-ghost btn-chip btn-comic-square',
         onClick: () => equipPack(null, true)
-      })
+      }, iconLabel('box', tr('studioUseOfficial', 'Use Official', 'Usar Oficial'), { size: 15 }))
     );
 
     const visible = filterGame === 'all' ? packs : packs.filter((p) => p.game_id === filterGame);
@@ -592,69 +594,65 @@ export function createCustomStudio({
           const title = lang() === 'es' ? asStr(p.title_es || p.title_en) : asStr(p.title_en || p.title_es);
           return el('article', { class: 'studio-pack-card' },
             el('div', { class: 'studio-pack-head' },
-              el('span', { class: 'pill pill-teal', text: `${(GAME_META[gid] && GAME_META[gid].icon) || '🎲'} ${gameTitle(gid)}` }),
+              el('span', { class: 'pill pill-teal' }, iconLabel((GAME_META[gid] && GAME_META[gid].icon) || 'dice', gameTitle(gid), { size: 15 })),
               el('span', { class: 'pill pill-amber studio-code-pill', text: asStr(p.code, 'EP-0000') })
             ),
             el('h2', { class: 'studio-pack-title', text: title || asStr(p.id) }),
             p.author ? el('p', { class: 'small-note', text: tr('studioByAuthor', 'By {name}', 'Por {name}', { name: asStr(p.author) }) }) : null,
             el('div', { class: 'badge-row' },
               el('span', { class: 'pill pill-ghost', text: tr('studioItemCount', '{n} items', '{n} ítems', { n: asNum(p.item_count, asArr(p.items).length) }) }),
-              p.has_photos ? el('span', { class: 'pill pill-lime', text: `📷 ${tr('studioPhotos', 'Photos', 'Fotos')}` }) : null,
-              el('span', { class: 'pill pill-ghost', text: `${tm.icon} ${lang() === 'es' ? tm.es : tm.en}` }),
+              p.has_photos ? el('span', { class: 'pill pill-lime' }, iconLabel('camera', tr('studioPhotos', 'Photos', 'Fotos'), { size: 14 })) : null,
+              el('span', { class: 'pill pill-ghost' }, iconLabel(tm.icon, lang() === 'es' ? tm.es : tm.en, { size: 14 })),
               p.mix_builtin === false ? el('span', { class: 'pill pill-ghost', text: tr('studioCustomOnly', 'Pure Custom', 'Solo Custom') }) : null,
-              gid === 'quip_clash' ? el('span', { class: 'pill pill-peri', text: p.quip_finale_mode === 'last_lash' ? '🏅 Last Lash' : '3× Thriplash' }) : null,
+              gid === 'quip_clash' ? el('span', { class: 'pill pill-peri' }, p.quip_finale_mode === 'last_lash' ? iconLabel('medal_gold', 'Last Lash', { size: 14 }) : '3× Thriplash') : null,
               gid === 'maraton' ? el('span', { class: 'pill pill-amber', text: `${asNum(p.maraton_goal, 42)} km` }) : null
             ),
             el('div', { class: 'studio-pack-actions' },
-              el('button', { type: 'button', class: 'btn btn-primary btn-chip', text: tr('studioEquip', 'Equip', 'Equipar'), onClick: () => equipPack(p, false) }),
+              el('button', { type: 'button', class: 'btn btn-primary btn-chip btn-comic-square', text: tr('studioEquip', 'Equip', 'Equipar'), onClick: () => equipPack(p, false) }),
               el('button', {
                 type: 'button',
-                class: 'btn btn-secondary btn-chip',
-                text: tr('studioEdit', 'Edit', 'Editar'),
+                class: 'btn btn-secondary btn-chip btn-comic-square',
                 onClick: async () => {
                   const full = asArr(p.items).length ? p : (await fetchFullPack(p)) || p;
                   draft = normalizeDraftFromPack(full);
                   activeTab = 'edit';
                   renderDialogBody();
                 }
-              }),
+              }, iconLabel('edit', tr('studioEdit', 'Edit', 'Editar'), { size: 14 })),
               el('button', {
                 type: 'button',
-                class: 'btn btn-ghost btn-chip',
-                text: `📤 ${tr('studioExport', 'Export JSON', 'Exportar')}`,
+                class: 'btn btn-ghost btn-chip btn-comic-square',
                 onClick: async () => {
                   const full = asArr(p.items).length ? p : (await fetchFullPack(p)) || p;
                   triggerJsonDownload(full);
                 }
-              }),
+              }, iconLabel('upload', tr('studioExport', 'Export JSON', 'Exportar'), { size: 14 })),
               el('button', {
                 type: 'button',
-                class: `btn ${isDelArmed ? 'btn-coral' : 'btn-ghost'} btn-chip`,
-                text: isDelArmed ? tr('studioConfirmDel', 'Confirm?', '¿Seguro?') : tr('studioDelete', 'Delete', 'Eliminar'),
+                class: `btn ${isDelArmed ? 'btn-coral' : 'btn-ghost'} btn-chip btn-comic-square`,
                 onClick: () => {
                   if (isDelArmed) deletePack(p);
                   else { pendingDeleteId = asStr(p.id); renderDialogBody(); }
                 }
-              })
+              }, iconLabel('trash', isDelArmed ? tr('studioConfirmDel', 'Confirm?', '¿Seguro?') : tr('studioDelete', 'Delete', 'Eliminar'), { size: 14 }))
             )
           );
         })
       )
       : el('div', { class: 'studio-empty card center-stage' },
-        el('div', { class: 'big-emoji', text: '✨' }),
+        el('div', { class: 'big-emoji big-icon' }, iconSvg('sparkle', { size: 42 })),
         el('p', { class: 'subtitle', text: loadingPacks
           ? tr('studioLoading', 'Loading episodes…', 'Cargando episodios…')
           : tr('studioNoPacks', 'No custom episodes yet — create your first one!', 'Aún no hay episodios propios — ¡crea el primero!') }),
         el('button', {
           type: 'button',
-          class: 'btn btn-primary btn-chip',
-          text: `+ ${tr('studioCreateFirst', 'Create Episode', 'Crear Episodio')}`,
+          class: 'btn btn-primary btn-chip btn-comic-square',
           onClick: () => {
             draft = normalizeDraftFromPack({ game_id: filterGame !== 'all' ? filterGame : 'quip_clash', items: [emptyItem(filterGame !== 'all' ? filterGame : 'quip_clash')] });
             activeTab = 'edit';
             renderDialogBody();
           }
-        })
+        }, iconLabel('plus', tr('studioCreateFirst', 'Create Episode', 'Crear Episodio'), { size: 15 }))
       );
 
     return el('div', { class: 'studio-panel' }, toolbar, listWrap);
@@ -672,7 +670,7 @@ export function createCustomStudio({
       ...GAME_ORDER.map((gid) => el('option', {
         value: gid,
         selected: draft.game_id === gid,
-        text: `${(GAME_META[gid] && GAME_META[gid].icon) || ''} ${gameTitle(gid)}`.trim()
+        text: gameTitle(gid)
       }))
     );
 
@@ -708,7 +706,7 @@ export function createCustomStudio({
       ...TIMER_MODES.map((m) => el('option', {
         value: m,
         selected: draft.timer_mode === m,
-        text: `${TIMER_META[m].icon} ${lang() === 'es' ? TIMER_META[m].es : TIMER_META[m].en}`
+        text: lang() === 'es' ? TIMER_META[m].es : TIMER_META[m].en
       }))
     );
 
@@ -727,7 +725,7 @@ export function createCustomStudio({
           onChange: (e) => { draft.quip_finale_mode = e.target.value; }
         },
           el('option', { value: 'thriplash', selected: draft.quip_finale_mode !== 'last_lash', text: '3× Thriplash' }),
-          el('option', { value: 'last_lash', selected: draft.quip_finale_mode === 'last_lash', text: '🏅 Last Lash (Gold/Silver/Bronze)' })
+          el('option', { value: 'last_lash', selected: draft.quip_finale_mode === 'last_lash', text: 'Last Lash (Gold/Silver/Bronze)' })
         )
       )
       : null;
@@ -800,20 +798,19 @@ export function createCustomStudio({
           el('div', { class: 'studio-item-head' },
             el('span', { class: 'pill pill-amber', text: `#${idx + 1}` }),
             el('div', { class: 'studio-item-tools' },
-              el('label', { class: 'btn btn-secondary btn-chip studio-file-btn' },
-                `📷 ${tr('studioUploadPhoto', 'Upload Photo', 'Subir Foto')}`,
+              el('label', { class: 'btn btn-secondary btn-chip btn-comic-square studio-file-btn' },
+                iconLabel('camera', tr('studioUploadPhoto', 'Upload Photo', 'Subir Foto'), { size: 15 }),
                 photoInput
               ),
               draft.items.length > 1 ? el('button', {
                 type: 'button',
-                class: 'btn btn-ghost btn-chip',
-                text: '🗑',
+                class: 'btn btn-ghost btn-chip btn-comic-square',
                 'aria-label': tr('studioRemoveItem', 'Remove item', 'Quitar ítem'),
                 onClick: () => {
                   draft.items.splice(idx, 1);
                   renderDialogBody();
                 }
-              }) : null
+              }, iconSvg('trash', { size: 16 })) : null
             )
           ),
           photoStatus,
@@ -846,16 +843,14 @@ export function createCustomStudio({
     validationBanner = el('div', { class: 'studio-validation', role: 'status', 'aria-live': 'polite' });
     saveBtn = el('button', {
       type: 'button',
-      class: 'btn btn-secondary',
-      text: `💾 ${tr('studioSave', 'Save Episode', 'Guardar Episodio')}`,
+      class: 'btn btn-secondary btn-comic-square',
       onClick: (e) => savePack(false, e.currentTarget)
-    });
+    }, iconLabel('save', tr('studioSave', 'Save Episode', 'Guardar Episodio'), { size: 16 }));
     saveEquipBtn = el('button', {
       type: 'button',
-      class: 'btn btn-primary',
-      text: `▶ ${tr('studioSaveEquip', 'Save & Equip', 'Guardar y Equipar')}`,
+      class: 'btn btn-primary btn-comic-square',
       onClick: (e) => savePack(true, e.currentTarget)
-    });
+    }, iconLabel('next', tr('studioSaveEquip', 'Save & Equip', 'Guardar y Equipar'), { size: 16 }));
 
     const view = el('div', { class: 'studio-panel studio-editor' },
       el('div', { class: 'studio-meta-grid' },
@@ -878,17 +873,16 @@ export function createCustomStudio({
         el('div', { class: 'btn-row' },
           el('button', {
             type: 'button',
-            class: 'btn btn-secondary btn-chip',
-            text: `+ ${tr('studioAddItem', 'Add Item', 'Agregar Ítem')}`,
+            class: 'btn btn-secondary btn-chip btn-comic-square',
             disabled: draft.items.length >= 120,
             onClick: () => {
               draft.items.push(emptyItem(draft.game_id));
               renderDialogBody();
             }
-          }),
+          }, iconLabel('plus', tr('studioAddItem', 'Add Item', 'Agregar Ítem'), { size: 15 })),
           el('button', {
             type: 'button',
-            class: 'btn btn-ghost btn-chip',
+            class: 'btn btn-ghost btn-chip btn-comic-square',
             text: tr('studioNewBlank', 'New Blank', 'Nuevo'),
             onClick: () => {
               draft = normalizeDraftFromPack({ game_id: draft.game_id, items: [emptyItem(draft.game_id)] });
@@ -912,17 +906,20 @@ export function createCustomStudio({
     if (tabBrowseBtn) {
       tabBrowseBtn.classList.toggle('is-active', activeTab === 'browse');
       tabBrowseBtn.setAttribute('aria-selected', activeTab === 'browse' ? 'true' : 'false');
-      tabBrowseBtn.textContent = `📚 ${tr('studioTabBrowse', 'Browse Episodes', 'Explorar Episodios')}`;
+      setButtonIconLabel(tabBrowseBtn, 'book', tr('studioTabBrowse', 'Browse Episodes', 'Explorar Episodios'), { size: 16 });
     }
     if (tabEditBtn) {
       tabEditBtn.classList.toggle('is-active', activeTab === 'edit');
       tabEditBtn.setAttribute('aria-selected', activeTab === 'edit' ? 'true' : 'false');
-      tabEditBtn.textContent = draft.id
-        ? `✏️ ${tr('studioTabEdit', 'Edit Episode', 'Editar Episodio')}`
-        : `➕ ${tr('studioTabCreate', 'Create Episode', 'Crear Episodio')}`;
+      setButtonIconLabel(
+        tabEditBtn,
+        draft.id ? 'edit' : 'plus',
+        draft.id ? tr('studioTabEdit', 'Edit Episode', 'Editar Episodio') : tr('studioTabCreate', 'Create Episode', 'Crear Episodio'),
+        { size: 16 }
+      );
     }
     const titleNode = document.getElementById('custom-studio-title');
-    if (titleNode) titleNode.textContent = `✨ ${tr('studioTitle', 'Custom Episode Studio', 'Estudio de Episodios')}`;
+    if (titleNode) replaceChildrenSafe(titleNode, iconLabel('sparkle', tr('studioTitle', 'Custom Episode Studio', 'Estudio de Episodios'), { size: 20 }));
     replaceChildrenSafe(bodyHost, activeTab === 'edit' ? buildEditView() : buildBrowseView());
   }
 
@@ -944,11 +941,10 @@ export function createCustomStudio({
     });
     const closeBtn = el('button', {
       type: 'button',
-      class: 'btn btn-ghost btn-chip studio-close-btn',
+      class: 'btn btn-ghost btn-chip btn-comic-square studio-close-btn',
       'aria-label': tr('drmCloseZoom', 'Close', 'Cerrar'),
-      text: '✕',
       onClick: close
-    });
+    }, iconSvg('close', { size: 18 }));
     bodyHost = el('div', { class: 'studio-body' });
 
     const dlg = el('dialog', {
@@ -958,7 +954,7 @@ export function createCustomStudio({
       'aria-labelledby': 'custom-studio-title'
     },
       el('header', { class: 'studio-header' },
-        el('h1', { id: 'custom-studio-title', class: 'studio-title', text: `✨ ${tr('studioTitle', 'Custom Episode Studio', 'Estudio de Episodios')}` }),
+        el('h1', { id: 'custom-studio-title', class: 'studio-title' }, iconLabel('sparkle', tr('studioTitle', 'Custom Episode Studio', 'Estudio de Episodios'), { size: 20 })),
         closeBtn
       ),
       el('div', { class: 'studio-tabs', role: 'tablist' }, tabBrowseBtn, tabEditBtn),
@@ -1027,17 +1023,17 @@ export function createCustomStudio({
         'aria-label': tr('studioEpisodeLabel', 'Episode pack', 'Episodio'),
         onChange: (e) => sendAction('set_room_config', { custom_pack_id: e.target.value })
       },
-        el('option', { value: '', selected: !curPackId, text: `📦 ${tr('studioOfficialShort', 'Official', 'Oficial')}` }),
+        el('option', { value: '', selected: !curPackId, text: tr('studioOfficialShort', 'Official', 'Oficial') }),
         ...matchingPacks.map((p) => el('option', {
           value: asStr(p.id),
           selected: curPackId === asStr(p.id),
-          text: `✨ ${lang() === 'es' ? asStr(p.title_es || p.title_en) : asStr(p.title_en || p.title_es)}`
+          text: lang() === 'es' ? asStr(p.title_es || p.title_en) : asStr(p.title_en || p.title_es)
         })),
         curPackId && !matchingPacks.some((p) => asStr(p.id) === curPackId)
-          ? el('option', { value: curPackId, selected: true, text: `✨ ${tr('studioCustomActive', 'Custom Pack', 'Pack Custom')}` })
+          ? el('option', { value: curPackId, selected: true, text: tr('studioCustomActive', 'Custom Pack', 'Pack Custom') })
           : null
       )
-      : (curPackId ? el('span', { class: 'mode-chip is-static', text: `✨ ${tr('studioCustomActive', 'Custom', 'Custom')}` }) : null);
+      : (curPackId ? el('span', { class: 'mode-chip is-static' }, iconLabel('sparkle', tr('studioCustomActive', 'Custom', 'Custom'), { size: 14 })) : null);
 
     const nextTimer = () => {
       const idx = TIMER_MODES.indexOf(curTimer);
@@ -1049,31 +1045,28 @@ export function createCustomStudio({
         type: 'button',
         class: `mode-chip mode-chip-timer is-${curTimer}`,
         'aria-label': tr('studioTimerPace', 'Timer Pace', 'Ritmo del Reloj'),
-        text: `${tmMeta.icon} ${lang() === 'es' ? tmMeta.es : tmMeta.en}`,
         onClick: () => sendAction('set_room_config', { timer_mode: nextTimer() })
-      })
-      : el('span', { class: `mode-chip is-static is-${curTimer}`, text: `${tmMeta.icon} ${lang() === 'es' ? tmMeta.es : tmMeta.en}` });
+      }, iconLabel(tmMeta.icon, lang() === 'es' ? tmMeta.es : tmMeta.en, { size: 14 }))
+      : el('span', { class: `mode-chip is-static is-${curTimer}` }, iconLabel(tmMeta.icon, lang() === 'es' ? tmMeta.es : tmMeta.en, { size: 14 }));
 
     const finaleChip = selGid === 'quip_clash'
       ? (canEdit
         ? el('button', {
           type: 'button',
           class: `mode-chip mode-chip-finale ${curFinale === 'last_lash' ? 'is-lastlash' : ''}`,
-          text: curFinale === 'last_lash' ? '🏅 Last Lash' : '3× Thriplash',
           onClick: () => sendAction('set_room_config', {
             quip_finale_mode: curFinale === 'last_lash' ? 'thriplash' : 'last_lash'
           })
-        })
-        : el('span', { class: 'mode-chip is-static', text: curFinale === 'last_lash' ? '🏅 Last Lash' : '3× Thriplash' }))
+        }, curFinale === 'last_lash' ? iconLabel('medal_gold', 'Last Lash', { size: 14 }) : '3× Thriplash')
+        : el('span', { class: 'mode-chip is-static' }, curFinale === 'last_lash' ? iconLabel('medal_gold', 'Last Lash', { size: 14 }) : '3× Thriplash'))
       : null;
 
     const studioBtn = canEdit
       ? el('button', {
         type: 'button',
         class: 'mode-chip mode-chip-studio',
-        text: `✨ ${tr('studioShort', 'Studio', 'Estudio')}`,
         onClick: () => open(selGid)
-      })
+      }, iconLabel('sparkle', tr('studioShort', 'Studio', 'Estudio'), { size: 14 }))
       : null;
 
     return el('div', { class: `lobby-mode-bar ${isTv ? 'is-tv' : 'is-phone'}` },

@@ -48,6 +48,8 @@ import {
 import { createCustomStudio } from './js/custom_studio.js';
 import { renderClassicGame } from './js/renderers_classic.js';
 import { renderOriginalGame } from './js/renderers_original.js';
+import { iconSvg, iconLabel, setButtonIconLabel, buildAvatarFallbackSvg } from './js/icons.js';
+import { updateClueSpiralWheel } from './js/clue_wheel.js';
 
 void appendChildSafe;
 void MARATON_CATS;
@@ -126,8 +128,11 @@ void createDrawingWidget;
     pollAbortCtrl: null,
     pollFailCount: 0,
     autoRejoinAttempted: '',
-    ddLastVotes: { c: 0, r: 0 }
+    ddLastVotes: { c: 0, r: 0 },
+    audioEnabled: true
   };
+
+  let openLeaveDialog = () => {};
 
   const { t, gameTitle, minPlayersForGame, genreTag, gameHook } = createTranslator(() => app.lang);
 
@@ -246,7 +251,9 @@ void createDrawingWidget;
         el('img', { class: 'avatar-img', src: url, alt: '', decoding: 'async' })
       );
     }
-    return el('span', { class: cls.join(' '), style, 'aria-hidden': 'true', text: asStr(player && player.avatar, '😀') });
+    return el('span', { class: cls.join(' '), style, 'aria-hidden': 'true' },
+      buildAvatarFallbackSvg(player && player.avatar, player && player.color)
+    );
   }
 
   function resolveSlideVisualIdx(v) {
@@ -294,17 +301,19 @@ void createDrawingWidget;
   }
 
   function buildFleaItemArt(item, sizeClass = '') {
-    const emoji = asStr(item && item.emoji, '📦');
-    if (!hasPartyAssets()) return el('div', { class: 'market-emoji', 'aria-hidden': 'true', text: emoji });
+    const fallbackBox = () => el('div', { class: 'market-emoji', 'aria-hidden': 'true' },
+      iconSvg('box', { size: 42, className: 'big-svg-icon' })
+    );
+    if (!hasPartyAssets()) return fallbackBox();
     const items = window.PartyAssets.fleaItems();
-    if (!items || !items.length) return el('div', { class: 'market-emoji', 'aria-hidden': 'true', text: emoji });
-    const key = asStr((item && (item.desc || item.name)) || emoji);
+    if (!items || !items.length) return fallbackBox();
+    const key = asStr((item && (item.desc || item.name || item.emoji)) || 'item');
     const chosen = items[stableHash(key) % items.length];
-    if (!chosen || !chosen.url) return el('div', { class: 'market-emoji', 'aria-hidden': 'true', text: emoji });
+    if (!chosen || !chosen.url) return fallbackBox();
     const alt = app.lang === 'es' ? asStr(chosen.hint_es) : asStr(chosen.hint_en);
     return el('div', { class: `market-art-frame ${sizeClass}`.trim() },
       el('img', { class: 'market-art-img', src: chosen.url, alt, decoding: 'async' }),
-      el('span', { class: 'market-art-badge', 'aria-hidden': 'true', text: emoji })
+      el('span', { class: 'market-art-badge', 'aria-hidden': 'true' }, iconSvg('curio', { size: 15 }))
     );
   }
 
@@ -514,13 +523,13 @@ void createDrawingWidget;
     const badges = [];
     if (num) badges.push(el('span', { class: 'pill pill-amber', text: `#${num}` }));
     if (isStoryteller) badges.push(el('span', { class: 'pill pill-amber' }, buildDreamCrownMiniSvg(), ` ${t('drmStoryteller')}`));
-    if (isPhantom) badges.push(el('span', { class: 'pill pill-ghost', text: `👻 ${t('drmPhantom')}` }));
+    if (isPhantom) badges.push(el('span', { class: 'pill pill-ghost' }, iconLabel('ghost', t('drmPhantom'), { size: 14 })));
     if (ownerLabel && !isPhantom) badges.push(el('span', { class: 'pill pill-teal', text: ownerLabel }));
     if (voteSummary) badges.push(el('span', { class: 'pill pill-ghost', text: voteSummary }));
 
     const header = el('form', { method: 'dialog', class: 'dream-lightbox-head' },
       el('div', { class: 'badge-row' }, badges),
-      el('button', { type: 'submit', class: 'btn btn-secondary btn-chip dream-lightbox-close', autofocus: true, text: `✕ ${t('drmCloseZoom')}` })
+      el('button', { type: 'submit', class: 'btn btn-secondary btn-chip dream-lightbox-close', autofocus: true }, iconLabel('close', t('drmCloseZoom'), { size: 15 }))
     );
     const frameCls = ['dream-lightbox-frame'];
     if (isStoryteller) frameCls.push('is-storyteller-win');
@@ -693,12 +702,53 @@ void createDrawingWidget;
     playSfx: (name) => AudioEngine.playSfx(name)
   });
 
+  function applyBendWorldPalette(gid) {
+    if (!BendUI || typeof BendUI.world_palette_css_vars !== 'function') return;
+    try {
+      const worldKey = (!gid || gid === 'lobby') ? 'hub' : String(gid);
+      const vars = JSON.parse(BendUI.world_palette_css_vars(worldKey));
+      const root = document.documentElement.style;
+      for (const [k, v] of Object.entries(vars)) root.setProperty(k, String(v));
+    } catch {}
+  }
+
+  function applyBendTvGrid(gridEl, itemCount) {
+    if (ROLE !== 'tv' || !gridEl || !BendUI || typeof BendUI.tv_grid_layout !== 'function') return;
+    try {
+      const count = Math.max(1, Math.min(12, Number(itemCount) || gridEl.children.length || 1));
+      const spec = JSON.parse(BendUI.tv_grid_layout(window.innerWidth, window.innerHeight, count));
+      if (spec && spec.cols) {
+        gridEl.style.setProperty('--bend-grid-cols', String(spec.cols));
+        gridEl.style.setProperty('--bend-grid-rows', String(spec.rows));
+        gridEl.style.setProperty('--bend-grid-cell-h', `${spec.cell_h}px`);
+        gridEl.style.setProperty('--bend-grid-gap', `${spec.gap}px`);
+        gridEl.style.setProperty('--bend-grid-font-px', `${spec.font_px}px`);
+      }
+    } catch {}
+  }
+
+  function syncActiveTvGrids() {
+    if (ROLE !== 'tv') return;
+    const bfGrid = document.querySelector('#stage-main .bf-tiles-grid');
+    if (bfGrid) applyBendTvGrid(bfGrid, bfGrid.querySelectorAll('.bf-tile').length);
+    const fmGrid = document.querySelector('#stage-main .fm-auction .market-grid');
+    if (fmGrid) applyBendTvGrid(fmGrid, fmGrid.querySelectorAll('.fm-lot-card').length);
+    const qcRow = document.querySelector('#stage-main .qc-duel-row');
+    if (qcRow) applyBendTvGrid(qcRow, qcRow.querySelectorAll('.qc-placard').length);
+    const hcRow = document.querySelector('#stage-main .hc-cam .options-grid');
+    if (hcRow) applyBendTvGrid(hcRow, hcRow.querySelectorAll('.hc-confessional').length);
+    const dreamRow = document.querySelector('#stage-main .dream-table-grid');
+    if (dreamRow) applyBendTvGrid(dreamRow, dreamRow.querySelectorAll('.dream-table-slot').length);
+  }
+
   function applyBendLayout() {
     try {
       const vars = JSON.parse(BendUI.layout_css_vars(ROLE === 'tv', window.innerWidth, window.innerHeight));
       const root = document.documentElement.style;
       for (const [k, v] of Object.entries(vars)) root.setProperty(k, String(v));
     } catch {}
+    applyBendWorldPalette(document.body.dataset.game || 'hub');
+    syncActiveTvGrids();
     if (tvStage3D) {
       try { tvStage3D.resize(window.innerWidth, window.innerHeight); } catch {}
     }
@@ -1039,6 +1089,11 @@ void createDrawingWidget;
       if (wrap) wrap.hidden = !(total > 0 && st.phase !== 'lobby' && st.phase !== 'gameover');
       if (fill) { fill.style.inlineSize = `${pct}%`; fill.classList.toggle('is-urgent', isUrgent); }
       if (txt) { txt.textContent = total > 0 ? `${secs}s` : '—'; applyTimerUrgentClass(txt, isUrgent, secs); }
+      const fsTimer = document.getElementById('draw-fs-timer');
+      if (fsTimer) {
+        fsTimer.textContent = txt ? txt.textContent : (total > 0 ? `${secs}s` : '—');
+        fsTimer.classList.toggle('is-urgent', total > 0 && ms > 0 && ms <= 10000);
+      }
     }
   }
 
@@ -1176,10 +1231,10 @@ void createDrawingWidget;
     const playersCount = asArr(st && st.players).length;
     const mode = asStr(st && st.party_mode).toLowerCase() || (playersCount === 2 ? 'duet' : (playersCount === 3 ? 'trio' : ''));
     if (mode === 'duet') {
-      return el('span', { class: 'pill party-mode-badge is-duet', id: 'live-party-mode-badge', text: `💑 ${tf('partyDuet', 'Duet 1v1', 'Dúo 1v1')}` });
+      return el('span', { class: 'pill party-mode-badge is-duet', id: 'live-party-mode-badge' }, iconLabel('duet', tf('partyDuet', 'Duet 1v1', 'Dúo 1v1'), { size: 14 }));
     }
     if (mode === 'trio') {
-      return el('span', { class: 'pill party-mode-badge is-trio', id: 'live-party-mode-badge', text: `🔺 ${tf('partyTrio', 'Trio 3-Way', 'Trío 3')}` });
+      return el('span', { class: 'pill party-mode-badge is-trio', id: 'live-party-mode-badge' }, iconLabel('trio', tf('partyTrio', 'Trio 3-Way', 'Trío 3'), { size: 14 }));
     }
     return null;
   }
@@ -1234,7 +1289,8 @@ void createDrawingWidget;
         return el('div', { class: cls.join(' '), dataset: { playerId: pid }, title: asStr(p.name) },
           buildAvatarDot(p, 'hub-chip-avatar'),
           el('span', { class: 'hub-chip-name', text: isCrowd ? shortName(p.name, 8) : asStr(p.name, '?') }),
-          p.is_vip ? el('span', { class: 'hub-vip-crown', 'aria-label': t('vipBadge'), text: '👑' }) : null
+          p.is_bot ? el('span', { class: 'bot-badge', 'aria-label': 'Bot' }, iconSvg('bot', { size: 14 })) : null,
+          p.is_vip ? el('span', { class: 'hub-vip-crown', 'aria-label': t('vipBadge') }, iconSvg('crown', { size: 15 })) : null
         );
       })
     );
@@ -1254,9 +1310,10 @@ void createDrawingWidget;
         return el('div', { class: cls.join(' '), dataset: { playerId: asStr(p.id || p.name) } },
           buildAvatarDot(p, '', { inlineSize: isCrowd ? '1.45rem' : '1.9rem', blockSize: isCrowd ? '1.45rem' : '1.9rem', fontSize: isCrowd ? '0.82rem' : '1rem' }),
           el('span', { text: isCrowd ? shortName(p.name, 8) : asStr(p.name, '?') }),
-          p.is_vip && !isCrowd ? el('span', { class: 'pill pill-amber', style: { fontSize: '0.68rem', paddingInline: '0.45rem' }, text: t('vipBadge') }) : null,
-          p.is_vip && isCrowd ? el('span', { 'aria-label': t('vipBadge'), text: '👑' }) : null,
-          showSubmitted && p.submitted ? el('span', { 'aria-label': t('submitted'), text: '✅' }) : null,
+          p.is_bot ? el('span', { class: 'bot-badge', 'aria-label': 'Bot' }, iconSvg('bot', { size: 14 })) : null,
+          p.is_vip && !isCrowd ? el('span', { class: 'pill pill-amber', style: { fontSize: '0.68rem', paddingInline: '0.45rem' } }, iconLabel('crown', t('vipBadge'), { size: 12 })) : null,
+          p.is_vip && isCrowd ? el('span', { 'aria-label': t('vipBadge') }, iconSvg('crown', { size: 14 })) : null,
+          showSubmitted && p.submitted ? el('span', { 'aria-label': t('submitted') }, iconSvg('check', { size: 14 })) : null,
           showScore ? el('span', { class: 'player-chip-score', text: String(asNum(p.score)) }) : null
         );
       })
@@ -1277,7 +1334,7 @@ void createDrawingWidget;
     return el('div', { class: gridCls, id: 'live-games-grid' },
       list.slice(0, 12).map((g, i) => {
         const id = asStr(g.id);
-        const meta = GAME_META[id] || { icon: '•', desc_en: '', desc_es: '', pack: 'Party', min: 2 };
+        const meta = GAME_META[id] || { icon: '', desc_en: '', desc_es: '', pack: 'Party', min: 2 };
         const styleKey = GAME_STYLE_MAP[id] || 'cartoon';
         const isSel = id === selectedGame;
         const title = gameTitle(id, g);
@@ -1303,7 +1360,7 @@ void createDrawingWidget;
           },
             el('div', { class: 'game-card-media' },
               artImg,
-              el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: isSel ? '● ' + num : num }),
+              el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: num }),
               el('span', { class: `game-card-badge ${id === 'maraton' ? 'is-new' : ''}`.trim(), text: badgeText })
             ),
             el('div', { class: 'game-card-body' },
@@ -1322,7 +1379,7 @@ void createDrawingWidget;
           el('div', { class: 'game-card-head' },
             el('span', { class: 'game-card-icon-box', 'aria-hidden': 'true' }, gameIconSvg(id)),
             el('span', { class: `game-card-badge ${id === 'maraton' ? 'is-new' : ''}`.trim(), text: badgeText }),
-            el('span', { class: 'game-index-tag', dataset: { num }, text: isSel ? '● ' + num : num })
+            el('span', { class: 'game-index-tag', dataset: { num }, text: num })
           ),
           el('div', { class: 'game-card-body' },
             el('div', { class: 'game-card-title', text: title }),
@@ -1604,7 +1661,7 @@ void createDrawingWidget;
         reveal: ['Every dream leaves a clue behind.']
       },
       maraton: {
-        pick_cat: ['Pick your best turf — or dare a ★★★ sprint!', 'La Ignorancia never stops jogging.'],
+        pick_cat: ['Pick your best turf — or dare a 3-star sprint!', 'La Ignorancia never stops jogging.'],
         answer: ['Go solo for +2 km, or take options for +1!', 'Trust the memory before peaking at A/B/C/D!'],
         steal: ['Buzz fast! One km is up for grabs!', 'Steal the spotlight before Ignorancia scores!'],
         reveal: ['Every kilometer counts on the road to 42!', 'Verified trivia keeps the crown honest.']
@@ -1670,7 +1727,7 @@ void createDrawingWidget;
         reveal: ['Cada sueño deja su señal.']
       },
       maraton: {
-        pick_cat: ['¡Elige tu fuerte o arriésgate en ★★★!', 'La Ignorancia no se detiene nunca.'],
+        pick_cat: ['¡Elige tu fuerte o arriésgate en 3 estrellas!', 'La Ignorancia no se detiene nunca.'],
         answer: ['¡Solo vale +2 km, o pide opciones por +1!', '¡Confía en tu memoria antes de ver A/B/C/D!'],
         steal: ['¡Roba rápido antes que La Ignorancia avance!', '¡1 km gratis para el más veloz!'],
         reveal: ['¡Cada kilómetro cuenta rumbo a los 42!', 'Datos verificados para jugar con orgullo.']
@@ -1723,7 +1780,7 @@ void createDrawingWidget;
     const layer = document.getElementById(targetId);
     if (!layer) return;
     if (kind === 'cheer' || kind === 'groan') {
-      const symbol = kind === 'cheer' ? '🎉' : '😬';
+      const iconName = kind === 'cheer' ? 'cheer' : 'groan';
       const spawned = [];
       for (let i = 0; i < 4; i++) {
         const node = el('span', {
@@ -1733,9 +1790,8 @@ void createDrawingWidget;
             '--fx-dx': `${Math.round((Math.random() - 0.5) * 56)}px`,
             '--fx-dur': `${860 + Math.round(Math.random() * 260)}ms`,
             '--fx-delay': `${i * 55}ms`
-          },
-          text: symbol
-        });
+          }
+        }, iconSvg(iconName, { size: 28 }));
         layer.appendChild(node);
         spawned.push(node);
       }
@@ -1955,7 +2011,9 @@ void createDrawingWidget;
         el('button', { type: 'button', class: 'btn btn-secondary btn-xl', text: t('backToLobby'), onClick: () => sendAction('back_to_lobby', {}) })
       ));
     } else if (ROLE === 'player' && me && me.is_vip && !isGameOver) {
-      actions.push(el('button', { type: 'button', class: 'btn btn-amber', text: `${t('skip')} ▶`, onClick: () => sendAction('skip_timer', {}) }));
+      actions.push(el('button', { type: 'button', class: 'btn btn-amber', onClick: () => sendAction('skip_timer', {}) },
+        el('span', { class: 'ui-icon-label' }, t('skip'), iconSvg('next', { size: 16 }))
+      ));
     }
     const ignoBanner = ignoWon
       ? el('div', { class: 'maraton-igno-victory' },
@@ -1988,7 +2046,7 @@ void createDrawingWidget;
       isGameOver && !ignoWon ? buildCornerBurstSvg('is-top-right', '#f7b731', '#f6f1e7') : null,
       isGameOver && !ignoWon ? buildSplashBanner('splash_05_champion') : null,
       ignoBanner,
-      el('div', { class: 'badge-row' }, el('span', { class: `pill ${ignoWon ? 'pill-coral' : 'pill-amber'}`, text: isGameOver ? t('finaleBadge') : '📊 ' + t('scoreboardTitle') })),
+      el('div', { class: 'badge-row' }, el('span', { class: `pill ${ignoWon ? 'pill-coral' : 'pill-amber'}` }, isGameOver ? iconLabel('trophy', t('finaleBadge'), { size: 14 }) : iconLabel('sparkle', t('scoreboardTitle'), { size: 14 }))),
       el('h1', { class: 'stage-title', text: title }),
       isGameOver && !ignoWon && winnerName ? el('p', { class: 'prompt-headline', style: { color: '#d4ff3f' }, text: t('winnerBanner', { name: winnerName }) }) : null,
       extraNote ? el('p', { class: 'subtitle', text: extraNote }) : null,
@@ -2073,7 +2131,7 @@ void createDrawingWidget;
             waitCard.dataset.lang = app.lang;
             waitCard.dataset.style = GAME_STYLE_MAP[selGid] || 'cartoon';
             const emoNode = waitCard.querySelector('.big-emoji');
-            if (emoNode) emoNode.textContent = (GAME_META[selGid] && GAME_META[selGid].icon) || '🎉';
+            if (emoNode) replaceChildrenSafe(emoNode, gameIconSvg(selGid));
             const logoNode = waitCard.querySelector('.phone-wait-logo');
             if (logoNode) replaceChildrenSafe(logoNode, buildGameLogoSvg(selGid, app.lang));
             const pillNode = waitCard.querySelector('.pill-teal');
@@ -2094,7 +2152,7 @@ void createDrawingWidget;
           btn.classList.toggle('selected', isSel);
           btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
           const idxTag = btn.querySelector('.game-index-tag');
-          if (idxTag && idxTag.dataset.num) idxTag.textContent = isSel ? `● ${idxTag.dataset.num}` : idxTag.dataset.num;
+          if (idxTag && idxTag.dataset.num) idxTag.textContent = idxTag.dataset.num;
         });
       }
       const waitVip = document.getElementById('live-wait-vip');
@@ -2152,6 +2210,10 @@ void createDrawingWidget;
     }
 
     if (gid === 'clue_babble' && ph === 'describe') {
+      const wheelEl = document.getElementById('cb-spiral-wheel');
+      if (wheelEl) {
+        updateClueSpiralWheel(wheelEl, v, st, buildRendererCtx(st, ROLE === 'tv'));
+      }
       const cList = document.getElementById('cb-clues-list');
       if (cList) {
         const clues = asArr(v.clues);
@@ -2182,7 +2244,7 @@ void createDrawingWidget;
           artImg.hidden = true; if (artFrame) artFrame.hidden = true; if (emo) emo.hidden = false;
         }
       }
-      if (emo && cs.emoji !== undefined) emo.textContent = asStr(cs.emoji, '📊');
+      if (emo) replaceChildrenSafe(emo, iconSvg('slide_deck', { size: 48 }));
       const cap = document.getElementById('ss-slide-caption');
       if (cap && cs.caption !== undefined) cap.textContent = asStr(cs.caption);
       const motifWrap = document.getElementById('ss-slide-motif');
@@ -2199,13 +2261,15 @@ void createDrawingWidget;
       const ch = document.getElementById('ss-cheers');
       if (ch) {
         const nextCheers = asNum(v.cheers); const prevCheers = ch.dataset.count !== undefined ? asNum(ch.dataset.count) : nextCheers;
-        ch.textContent = `🎉 ${nextCheers}`; ch.dataset.count = String(nextCheers);
+        replaceChildrenSafe(ch, iconSvg('cheer', { size: 18 }), el('span', { class: 'reaction-count', text: String(nextCheers) }));
+        ch.dataset.count = String(nextCheers);
         if (nextCheers > prevCheers) spawnBurstParticles('cheer', fxTarget);
       }
       const gr = document.getElementById('ss-groans');
       if (gr) {
         const nextGroans = asNum(v.groans); const prevGroans = gr.dataset.count !== undefined ? asNum(gr.dataset.count) : nextGroans;
-        gr.textContent = `😬 ${nextGroans}`; gr.dataset.count = String(nextGroans);
+        replaceChildrenSafe(gr, iconSvg('groan', { size: 18 }), el('span', { class: 'reaction-count', text: String(nextGroans) }));
+        gr.dataset.count = String(nextGroans);
         if (nextGroans > prevGroans) spawnBurstParticles('groan', fxTarget);
       }
     }
@@ -2260,18 +2324,19 @@ void createDrawingWidget;
   /* ------------------------------------------------------------------ */
   /* 10. Modular Game Dispatch                                          */
   /* ------------------------------------------------------------------ */
-  function renderGameView(st, isTv) {
+  function buildRendererCtx(st, isTv = (ROLE === 'tv')) {
     const gid = asStr(st.game_id);
     const ph = asStr(st.phase);
     const v = st.view || {};
     const me = getMe(st);
-    if (ph === 'scoreboard') return buildScoreboard(st, false);
-    if (ph === 'gameover') return buildScoreboard(st, true);
-
-    const ctx = {
+    return {
       st, isTv, gid, ph, v, me, app, t, gameTitle, assetUrl, sendAction,
       getBendUI: () => BendUI,
       playSfx: (name) => AudioEngine.playSfx(name),
+      isAudioMuted: () => AudioEngine.isMuted(),
+      toggleAudio: toggleAudioMute,
+      openLeaveDialog,
+      applyBendTvGrid,
       capCrowdGrid, buildAvatarDot, buildWaitingProgress, buildHostQuipBubble,
       buildPhoneSubmittedCard, buildPlayerChips, buildSplashBanner, animateScoreTick,
       formatBluffaloPromptNodes, isQuipClashTie, isDoodleDuelTie,
@@ -2280,7 +2345,15 @@ void createDrawingWidget;
       buildFleaItemArt, getHousemateMeta, buildHousematePortrait, buildChoreArt,
       buildDreamCardImg, buildDreamZoomBtn
     };
+  }
 
+  function renderGameView(st, isTv) {
+    const gid = asStr(st.game_id);
+    const ph = asStr(st.phase);
+    if (ph === 'scoreboard') return buildScoreboard(st, false);
+    if (ph === 'gameover') return buildScoreboard(st, true);
+
+    const ctx = buildRendererCtx(st, isTv);
     const classic = renderClassicGame(ctx);
     if (classic) return classic;
     const original = renderOriginalGame(ctx);
@@ -2295,27 +2368,81 @@ void createDrawingWidget;
   /* ------------------------------------------------------------------ */
   /* 11. TV & Phone Topbar Controls                                     */
   /* ------------------------------------------------------------------ */
+  function syncDrawFsTopControls(st) {
+    const fsTimer = document.getElementById('draw-fs-timer');
+    if (fsTimer) {
+      const phoneTimer = document.getElementById('phone-timer-text');
+      const ms = st ? Math.max(0, asNum(st.timer_ms)) : 0;
+      const total = st ? Math.max(0, asNum(st.timer_total_ms)) : 0;
+      const fallback = total > 0 ? `${Math.ceil(ms / 1000)}s` : '—';
+      fsTimer.textContent = phoneTimer && phoneTimer.textContent ? phoneTimer.textContent : fallback;
+      fsTimer.classList.toggle('is-urgent', total > 0 && ms > 0 && ms <= 10000);
+    }
+    const fsAudioBtn = document.getElementById('draw-fs-audio-btn');
+    if (fsAudioBtn) {
+      const muted = AudioEngine.isMuted();
+      app.audioEnabled = !muted;
+      replaceChildrenSafe(fsAudioBtn, iconSvg(muted ? 'sound_off' : 'sound_on', { size: 18 }));
+      fsAudioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+      fsAudioBtn.setAttribute('aria-label', muted ? t('audioOff') : t('audioOn'));
+    }
+  }
+
   function updateAudioControlButtons() {
     const muted = AudioEngine.isMuted();
+    app.audioEnabled = !muted;
     const musicMuted = AudioEngine.isMusicMuted();
     const audioBtn = document.getElementById('tv-audio-btn');
-    if (audioBtn) { audioBtn.textContent = muted ? '🔇' : '🔊'; audioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true'); audioBtn.setAttribute('aria-label', muted ? t('audioOff') : t('audioOn')); }
+    if (audioBtn) {
+      replaceChildrenSafe(audioBtn, iconSvg(muted ? 'sound_off' : 'sound_on', { size: 18 }));
+      audioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+      audioBtn.setAttribute('aria-label', muted ? t('audioOff') : t('audioOn'));
+    }
     const musicBtn = document.getElementById('tv-music-btn');
-    if (musicBtn) { musicBtn.textContent = musicMuted ? '🔕' : '🎵'; musicBtn.setAttribute('aria-pressed', musicMuted ? 'false' : 'true'); musicBtn.setAttribute('aria-label', musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On')); }
+    if (musicBtn) {
+      replaceChildrenSafe(musicBtn, iconSvg(musicMuted ? 'music_off' : 'music_on', { size: 18 }));
+      musicBtn.setAttribute('aria-pressed', musicMuted ? 'false' : 'true');
+      musicBtn.setAttribute('aria-label', musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'));
+    }
     const lobbyAudioBtn = document.getElementById('tv-lobby-audio-btn');
-    if (lobbyAudioBtn) { lobbyAudioBtn.textContent = muted ? `🔇 ${t('audioOff')}` : `🔊 ${t('audioOn')}`; lobbyAudioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true'); }
+    if (lobbyAudioBtn) {
+      setButtonIconLabel(lobbyAudioBtn, muted ? 'sound_off' : 'sound_on', muted ? t('audioOff') : t('audioOn'));
+      lobbyAudioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    }
     const lobbyMusicBtn = document.getElementById('tv-lobby-music-btn');
-    if (lobbyMusicBtn) { lobbyMusicBtn.textContent = musicMuted ? '🔕' : '🎵'; lobbyMusicBtn.setAttribute('aria-pressed', musicMuted ? 'false' : 'true'); }
+    if (lobbyMusicBtn) {
+      replaceChildrenSafe(lobbyMusicBtn, iconSvg(musicMuted ? 'music_off' : 'music_on', { size: 18 }));
+      lobbyMusicBtn.setAttribute('aria-pressed', musicMuted ? 'false' : 'true');
+      lobbyMusicBtn.setAttribute('aria-label', musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'));
+    }
     const phoneAudioBtn = document.getElementById('phone-audio-btn');
-    if (phoneAudioBtn) { phoneAudioBtn.textContent = muted ? '🔇' : '🔊'; phoneAudioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true'); }
+    if (phoneAudioBtn) {
+      replaceChildrenSafe(phoneAudioBtn, iconSvg(muted ? 'sound_off' : 'sound_on', { size: 18 }));
+      phoneAudioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+      phoneAudioBtn.setAttribute('aria-label', muted ? t('audioOff') : t('audioOn'));
+    }
+    const fsAudioBtn = document.getElementById('draw-fs-audio-btn');
+    if (fsAudioBtn) {
+      replaceChildrenSafe(fsAudioBtn, iconSvg(muted ? 'sound_off' : 'sound_on', { size: 18 }));
+      fsAudioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+      fsAudioBtn.setAttribute('aria-label', muted ? t('audioOff') : t('audioOn'));
+    }
   }
 
   function updateTvTopbarControls() {
-    const langBtn = document.getElementById('tv-lang-btn'); if (langBtn) langBtn.textContent = t('switchLang');
+    const langBtn = document.getElementById('tv-lang-btn');
+    if (langBtn) { setButtonIconLabel(langBtn, app.lang === 'es' ? 'flag_en' : 'flag_es', t('switchLang')); }
     const voiceBtn = document.getElementById('tv-voice-btn');
-    if (voiceBtn) { voiceBtn.textContent = VOICE.enabled ? '🎙️' : '🔕'; voiceBtn.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false'); voiceBtn.setAttribute('aria-label', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff')); }
+    if (voiceBtn) {
+      replaceChildrenSafe(voiceBtn, iconSvg(VOICE.enabled ? 'mic_on' : 'mic_off', { size: 18 }));
+      voiceBtn.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false');
+      voiceBtn.setAttribute('aria-label', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'));
+    }
     const lobbyVoiceBtn = document.getElementById('tv-lobby-voice-btn');
-    if (lobbyVoiceBtn) { lobbyVoiceBtn.textContent = VOICE.enabled ? `🎙️ ${t('hostVoiceOn')}` : `🔕 ${t('hostVoiceOff')}`; lobbyVoiceBtn.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false'); }
+    if (lobbyVoiceBtn) {
+      setButtonIconLabel(lobbyVoiceBtn, VOICE.enabled ? 'mic_on' : 'mic_off', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'));
+      lobbyVoiceBtn.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false');
+    }
     const skipBtn = document.getElementById('tv-skip-btn'); if (skipBtn) { skipBtn.textContent = t('skip'); skipBtn.hidden = Boolean(app.state && app.state.phase === 'gameover'); }
     const lobbyBtn = document.getElementById('tv-lobby-btn'); if (lobbyBtn) lobbyBtn.textContent = t('lobby');
     updateAudioControlButtons();
@@ -2878,8 +3005,9 @@ void createDrawingWidget;
       return el('div', { class: `cast-pod ${p.submitted ? 'is-done' : ''} ${isAct ? 'is-active' : ''}`.trim() },
         buildAvatarDot(p, 'cast-avatar'),
         el('span', { class: 'cast-name', text: density === 'crowd' ? shortName(p.name, 9) : asStr(p.name) }),
+        p.is_bot ? el('span', { class: 'bot-badge', 'aria-label': 'Bot' }, iconSvg('bot', { size: 12 })) : null,
         el('span', { class: 'cast-score', text: String(asNum(p.score)) }),
-        p.submitted ? el('span', { class: 'cast-check', 'aria-label': t('submitted'), text: '✓' }) : null
+        p.submitted ? el('span', { class: 'cast-check', 'aria-label': t('submitted') }, iconSvg('check', { size: 12 })) : null
       );
     });
     if (overflow > 0) nodes.push(el('span', { class: 'cast-more-pill', text: `+${overflow}` }));
@@ -2926,6 +3054,7 @@ void createDrawingWidget;
     const selGid = GAME_META[st.selected_game] ? st.selected_game : 'quip_clash';
     document.body.dataset.game = isLobby ? 'lobby' : gid;
     document.body.dataset.phase = isLobby ? 'lobby' : ph;
+    applyBendWorldPalette(isLobby ? 'hub' : gid);
     if (isLobby) document.body.dataset.hubFocus = selGid;
     else delete document.body.dataset.hubFocus;
     updateTvWorldScenery(isLobby ? 'lobby' : gid, isLobby ? 'lobby' : ph);
@@ -2968,11 +3097,13 @@ void createDrawingWidget;
       const joinUrl = publicBase ? `${publicBase}/?room=${app.room}` : `${proto}//${window.location.host}/?room=${app.room}`;
       const joinUrlDisplay = publicBase ? `${publicBase.replace(/^https?:\/\//, '')}/?room=${app.room}` : `${window.location.host}/?room=${app.room}`;
       const qr = buildQrSvg(joinUrl, `${t('scanToJoin')} ${joinUrl}`);
-      const langBtn = el('button', { type: 'button', id: 'tv-lobby-lang-btn', class: 'btn btn-chip btn-secondary', text: app.lang === 'es' ? '🇺🇸 EN' : '🇲🇽 ES-MX', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) });
-      const audioBtn = el('button', { type: 'button', id: 'tv-lobby-audio-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': AudioEngine.isMuted() ? 'false' : 'true', text: AudioEngine.isMuted() ? `🔇 ${t('audioOff')}` : `🔊 ${t('audioOn')}`, onClick: toggleAudioMute });
-      const musicBtn = el('button', { type: 'button', id: 'tv-lobby-music-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': AudioEngine.isMusicMuted() ? 'false' : 'true', 'aria-label': 'Toggle music', text: AudioEngine.isMusicMuted() ? '🔕' : '🎵', onClick: toggleMusicMute });
-      const voiceBtn = el('button', { type: 'button', id: 'tv-lobby-voice-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': VOICE.enabled ? 'true' : 'false', text: VOICE.enabled ? `🎙️ ${t('hostVoiceOn')}` : `🔕 ${t('hostVoiceOff')}`, onClick: toggleTvVoice });
-      const studioBtn = el('button', { type: 'button', id: 'tv-lobby-studio-btn', class: 'btn btn-chip mode-chip-studio', text: `✨ ${tf('studioShort', 'Studio', 'Estudio')}`, onClick: () => CustomStudio.open(asStr(app.state && app.state.selected_game, 'quip_clash')) });
+      const muted = AudioEngine.isMuted();
+      const musicMuted = AudioEngine.isMusicMuted();
+      const langBtn = el('button', { type: 'button', id: 'tv-lobby-lang-btn', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
+      const audioBtn = el('button', { type: 'button', id: 'tv-lobby-audio-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': muted ? 'false' : 'true', onClick: toggleAudioMute }, iconLabel(muted ? 'sound_off' : 'sound_on', muted ? t('audioOff') : t('audioOn'), { size: 16 }));
+      const musicBtn = el('button', { type: 'button', id: 'tv-lobby-music-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': musicMuted ? 'false' : 'true', 'aria-label': musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'), onClick: toggleMusicMute }, iconSvg(musicMuted ? 'music_off' : 'music_on', { size: 18 }));
+      const voiceBtn = el('button', { type: 'button', id: 'tv-lobby-voice-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': VOICE.enabled ? 'true' : 'false', onClick: toggleTvVoice }, iconLabel(VOICE.enabled ? 'mic_on' : 'mic_off', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'), { size: 16 }));
+      const studioBtn = el('button', { type: 'button', id: 'tv-lobby-studio-btn', class: 'btn btn-chip mode-chip-studio', onClick: () => CustomStudio.open(asStr(app.state && app.state.selected_game, 'quip_clash')) }, iconLabel('sparkle', tf('studioShort', 'Studio', 'Estudio'), { size: 16 }));
       const players = asArr(st.players);
       const density = playerDensity(players.length);
 
@@ -3016,11 +3147,25 @@ void createDrawingWidget;
       stageNode.classList.add('as-stage-enter');
     }
     replaceChildrenSafe(main, stageNode);
+    syncActiveTvGrids();
   }
 
   /* ------------------------------------------------------------------ */
   /* 12. Phone Controller Renderer                                      */
   /* ------------------------------------------------------------------ */
+  function isDrawFullscreenState(st) {
+    if (ROLE !== 'player' || !st) return false;
+    const gid = asStr(st.game_id);
+    const ph = asStr(st.phase);
+    if (ph === 'lobby' || gid === 'lobby') return false;
+    const me = getMe(st);
+    if (me && me.submitted) return false;
+    return (
+      (gid === 'doodle_duel' && (ph === 'draw_champ' || ph === 'draw_challenger')) ||
+      (gid === 'vibe_scale' && ph === 'create' && Boolean(st.view && st.view.mode === 'draw'))
+    );
+  }
+
   function updatePhoneTopbar(st) {
     const topbar = document.getElementById('phone-topbar');
     if (!topbar || !st) return;
@@ -3034,17 +3179,25 @@ void createDrawingWidget;
         av.classList.add('has-avatar-img');
         const existingImg = av.querySelector('img.avatar-img');
         if (!existingImg || existingImg.getAttribute('src') !== avatarUrl) replaceChildrenSafe(av, el('img', { class: 'avatar-img', src: avatarUrl, alt: '', decoding: 'async' }));
-      } else { av.classList.remove('has-avatar-img'); av.textContent = asStr(me.avatar, '😀'); }
+      } else {
+        av.classList.remove('has-avatar-img');
+        replaceChildrenSafe(av, buildAvatarFallbackSvg(me.avatar, me.color));
+      }
     }
     const nm = document.getElementById('phone-player-name'); if (nm && me) nm.textContent = asStr(me.name);
     const mt = document.getElementById('phone-player-meta'); if (mt) mt.textContent = `${app.room} · ${me && me.is_vip ? t('vipBadge') + ' · ' : ''}${gameTitle(st.game_id)}`;
     const sc = document.getElementById('phone-score-badge'); if (sc && me) sc.textContent = String(asNum(me.score));
+    const leaveBtn = document.getElementById('phone-leave-btn');
+    if (leaveBtn && !leaveBtn.querySelector('svg')) replaceChildrenSafe(leaveBtn, iconSvg('close', { size: 18 }));
     updateAudioControlButtons();
+    syncDrawFsTopControls(st);
   }
 
   function renderPhoneJoin() {
+    document.body.classList.remove('is-draw-fullscreen');
     document.body.dataset.game = 'join';
     document.body.dataset.phase = 'join';
+    applyBendWorldPalette('hub');
     const topbar = document.getElementById('phone-topbar');
     if (topbar) topbar.hidden = true;
     const main = document.getElementById('phone-main');
@@ -3092,7 +3245,7 @@ void createDrawingWidget;
     let serverBox = null;
     if (IS_TAURI || Boolean(app.serverBase)) {
       const serverIn = el('input', { type: 'text', id: 'server-url-input', name: 'server_url', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', placeholder: t('serverUrlPlaceholder'), value: app.serverBase || '' });
-      const serverStatus = el('p', { class: 'small-note', text: app.serverBase ? `→ ${app.serverBase}` : '' });
+      const serverStatus = el('p', { class: 'small-note' }, app.serverBase ? iconLabel('next', app.serverBase, { size: 13 }) : '');
       serverBox = el('details', { class: 'server-details', open: true },
         el('summary', { text: t('serverSettings') }),
         el('form', { class: 'form-stack', onSubmit: (e) => {
@@ -3101,7 +3254,7 @@ void createDrawingWidget;
           if (!raw) { saveServerBase(''); serverStatus.textContent = ''; showToast(t('serverSaved'), 'ok'); initPartyAssets(); return; }
           const cleaned = saveServerBase(raw);
           if (!cleaned) { serverStatus.textContent = t('serverUrlPlaceholder'); serverIn.setAttribute('aria-invalid', 'true'); return; }
-          serverIn.removeAttribute('aria-invalid'); serverIn.value = cleaned; serverStatus.textContent = `→ ${cleaned}`; showToast(t('serverSaved'), 'ok'); initPartyAssets();
+          serverIn.removeAttribute('aria-invalid'); serverIn.value = cleaned; replaceChildrenSafe(serverStatus, iconLabel('next', cleaned, { size: 13 })); showToast(t('serverSaved'), 'ok'); initPartyAssets();
         } },
           el('div', { class: 'field' }, el('label', { for: 'server-url-input', text: t('serverUrlLabel') }), serverIn),
           el('button', { type: 'submit', class: 'btn btn-secondary btn-block', text: t('serverSave') }),
@@ -3109,7 +3262,7 @@ void createDrawingWidget;
         )
       );
     }
-    const langToggle = el('button', { type: 'button', class: 'btn btn-ghost btn-chip', style: { alignSelf: 'center' }, text: app.lang === 'es' ? '🇺🇸 English' : '🇲🇽 Español (MX)', onClick: () => { app.lang = app.lang === 'es' ? 'en' : 'es'; document.documentElement.lang = app.lang === 'es' ? 'es-MX' : 'en'; renderPhoneJoin(); } });
+    const langToggle = el('button', { type: 'button', class: 'btn btn-ghost btn-chip', style: { alignSelf: 'center' }, onClick: () => { app.lang = app.lang === 'es' ? 'en' : 'es'; document.documentElement.lang = app.lang === 'es' ? 'es-MX' : 'en'; renderPhoneJoin(); } }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
     replaceChildrenSafe(main, form, serverBox, langToggle);
   }
 
@@ -3119,13 +3272,17 @@ void createDrawingWidget;
     const gid = asStr(st.game_id);
     const ph = asStr(st.phase);
     const isLobby = ph === 'lobby' || gid === 'lobby';
+    const isDrawFull = !isLobby && isDrawFullscreenState(st);
+    document.body.classList.toggle('is-draw-fullscreen', isDrawFull);
+    if (isLobby) document.body.classList.remove('is-draw-fullscreen');
     document.body.dataset.game = isLobby ? 'lobby' : gid;
     document.body.dataset.phase = isLobby ? 'lobby' : ph;
+    applyBendWorldPalette(isLobby ? 'hub' : gid);
     const me = getMe(st);
     updatePhoneTopbar(st);
 
     const key = computeScreenKey(st);
-    if (key === app.lastScreenKey) { patchLiveAreas(st); return; }
+    if (key === app.lastScreenKey) { patchLiveAreas(st); syncDrawFsTopControls(st); return; }
     app.lastScreenKey = key;
     try { window.scrollTo(0, 0); } catch {}
 
@@ -3141,8 +3298,8 @@ void createDrawingWidget;
         replaceChildrenSafe(main,
           el('section', { class: 'card card-amber phone-vip-card' },
             el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
-              el('span', { class: 'pill pill-amber', text: `👑 ${t('youAreVip')}` }),
-              el('button', { type: 'button', class: 'btn btn-chip btn-secondary', text: app.lang === 'es' ? '🇺🇸 EN' : '🇲🇽 ES', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) })
+              el('span', { class: 'pill pill-amber' }, iconLabel('crown', t('youAreVip'), { size: 14 })),
+              el('button', { type: 'button', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }))
             ),
             CustomStudio.buildLobbyControls(st, selGid, true, false),
             el('button', { type: 'button', id: 'phone-start-btn', class: 'btn btn-primary btn-xl btn-block', disabled: !canStart, text: canStart ? `${t('startGame')} · ${gameTitle(selGid)}` : t('needMinPlayers', { n: minNeeded }), onClick: (e) => sendAction('start_game', { game: selGid }, { btn: e.currentTarget }) })
@@ -3160,10 +3317,9 @@ void createDrawingWidget;
           )
         );
       } else {
-        const selMeta = GAME_META[selGid] || {};
         replaceChildrenSafe(main,
           el('section', { class: 'card card-accent center-stage phone-wait-card', dataset: { game: selGid, lang: app.lang, style: GAME_STYLE_MAP[selGid] || 'cartoon' } },
-            el('div', { class: 'big-emoji', text: selMeta.icon || '🎉' }),
+            el('div', { class: 'big-emoji' }, gameIconSvg(selGid)),
             el('div', { class: 'phone-wait-logo' }, buildGameLogoSvg(selGid, app.lang)),
             el('span', { class: 'pill pill-teal', text: genreTag(selGid) }),
             el('p', { class: 'subtitle', id: 'live-wait-vip', text: t('waitForVip', { vip: vip ? vip.name : 'VIP', game: gameTitle(selGid) }) })
@@ -3185,6 +3341,7 @@ void createDrawingWidget;
       stageNode.classList.add('as-stage-enter');
     }
     replaceChildrenSafe(main, stageNode);
+    syncDrawFsTopControls(st);
   }
 
   /* ------------------------------------------------------------------ */
@@ -3218,6 +3375,7 @@ void createDrawingWidget;
     const voiceBtn = document.getElementById('tv-voice-btn'); if (voiceBtn) voiceBtn.addEventListener('click', toggleTvVoice);
     const skipBtn = document.getElementById('tv-skip-btn'); if (skipBtn) skipBtn.addEventListener('click', () => sendAction('skip_timer', {}));
     const lobbyBtn = document.getElementById('tv-lobby-btn'); if (lobbyBtn) lobbyBtn.addEventListener('click', () => sendAction('back_to_lobby', {}));
+    updateTvTopbarControls();
     CustomStudio.refreshPacks();
 
     const params = new URLSearchParams(window.location.search);
@@ -3230,6 +3388,8 @@ void createDrawingWidget;
     const phoneAudioBtn = document.getElementById('phone-audio-btn');
     if (phoneAudioBtn) phoneAudioBtn.addEventListener('click', toggleAudioMute);
     const leaveBtn = document.getElementById('phone-leave-btn');
+    if (leaveBtn) replaceChildrenSafe(leaveBtn, iconSvg('close', { size: 18 }));
+    updateAudioControlButtons();
     const dialog = document.getElementById('leave-dialog');
     const cancelBtn = document.getElementById('leave-cancel-btn');
     const confirmBtn = document.getElementById('leave-confirm-btn');
@@ -3254,15 +3414,19 @@ void createDrawingWidget;
       app.drafts.joinName = prevName;
       renderPhoneJoin();
     };
-    if (leaveBtn && dialog) {
-      leaveBtn.addEventListener('click', () => {
+    openLeaveDialog = () => {
+      if (dialog) {
         document.getElementById('leave-dialog-title').textContent = t('leaveTitle');
         document.getElementById('leave-dialog-body').textContent = t('leaveBody');
-        cancelBtn.textContent = t('stay'); confirmBtn.textContent = t('leave');
+        if (cancelBtn) cancelBtn.textContent = t('stay');
+        if (confirmBtn) confirmBtn.textContent = t('leave');
         if (typeof dialog.showModal === 'function') dialog.showModal();
         else performCleanLeave();
-      });
-    }
+      } else {
+        performCleanLeave();
+      }
+    };
+    if (leaveBtn) leaveBtn.addEventListener('click', openLeaveDialog);
     if (cancelBtn && dialog) cancelBtn.addEventListener('click', () => dialog.close());
     if (confirmBtn && dialog) confirmBtn.addEventListener('click', () => {
       dialog.close();

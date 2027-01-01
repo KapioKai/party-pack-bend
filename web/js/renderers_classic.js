@@ -1,7 +1,8 @@
 /* Party Pack Bend — Renderers for Classic Games (1–5) */
-import { el, asStr, asNum, asArr, bindImeEnter } from './dom.js';
+import { el, asStr, asNum, asArr, bindImeEnter, replaceChildrenSafe } from './dom.js';
 import { buildComicBurstSvg, buildVsBoltSvg, buildMotifSvg } from './svg_art.js';
 import { createDrawingWidget, renderDrawingCanvas } from './canvas_studio.js';
+import { iconSvg, iconLabel } from './icons.js';
 
 function tf(t, lang, key, fallbackEn, fallbackEs, vars) {
   const res = typeof t === 'function' ? t(key, vars) : key;
@@ -56,6 +57,108 @@ function safeRenderDrawing(drawingJson, label, ctx, extraOpts = {}) {
   return renderDrawingCanvas(drawingJson, label, ctx.t, ctx.getBendUI, extraOpts);
 }
 
+function readAudioMuted(ctx) {
+  if (ctx && typeof ctx.isAudioMuted === 'function') {
+    try { return Boolean(ctx.isAudioMuted()); } catch {}
+  }
+  const phoneAudio = typeof document !== 'undefined' ? document.getElementById('phone-audio-btn') : null;
+  if (phoneAudio && phoneAudio.hasAttribute('aria-pressed')) {
+    return phoneAudio.getAttribute('aria-pressed') === 'false';
+  }
+  return false;
+}
+
+function buildFsTopbarControls(st, ctx, tr, extraRightNode = null) {
+  const t = ctx.t;
+  const timerVal = asNum(st && st.timer_left);
+  const timerEl = el('span', {
+    id: 'draw-fs-timer',
+    class: `draw-fs-timer${timerVal > 0 && timerVal <= 10 ? ' is-urgent' : ''}`,
+    role: 'timer',
+    'aria-live': 'off',
+    text: timerVal > 0 ? `${Math.ceil(timerVal)}s` : '--'
+  });
+
+  const syncAudioIcon = (btn) => {
+    const muted = readAudioMuted(ctx);
+    btn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    btn.setAttribute('aria-label', muted ? t('audioOff') : t('audioOn'));
+    replaceChildrenSafe(btn, iconSvg(muted ? 'sound_off' : 'sound_on', { size: 16 }));
+  };
+
+  const audioBtn = el('button', {
+    type: 'button',
+    id: 'draw-fs-audio-btn',
+    class: 'draw-fs-icon-btn',
+    'aria-label': t('audioOn'),
+    onClick: (e) => {
+      if (typeof ctx.toggleAudio === 'function') {
+        ctx.toggleAudio(e);
+      } else {
+        const fallback = document.getElementById('phone-audio-btn');
+        if (fallback) fallback.click();
+      }
+      syncAudioIcon(e.currentTarget);
+    }
+  });
+  syncAudioIcon(audioBtn);
+
+  const leaveBtn = el('button', {
+    type: 'button',
+    id: 'draw-fs-leave-btn',
+    class: 'draw-fs-icon-btn is-leave',
+    'aria-label': tr('leave', 'Leave', 'Salir'),
+    onClick: (e) => {
+      if (typeof ctx.openLeaveDialog === 'function') {
+        ctx.openLeaveDialog(e);
+      } else {
+        const fallback = document.getElementById('phone-leave-btn');
+        if (fallback) fallback.click();
+      }
+    }
+  }, iconSvg('close', { size: 16 }));
+
+  return { timerEl, extraRightNode, audioBtn, leaveBtn };
+}
+
+function buildFsPromptToggle(shortTitle, popoverChildren, { hasDot = false, ariaLabel = 'Prompt details' } = {}) {
+  const popover = el('div', { class: 'draw-fs-prompt-popover', role: 'dialog', hidden: true });
+  const promptBtn = el('button', {
+    type: 'button',
+    class: 'draw-fs-prompt-btn',
+    'aria-expanded': 'false',
+    'aria-label': ariaLabel
+  },
+    el('span', { class: 'draw-fs-prompt-text', text: shortTitle }),
+    hasDot ? el('span', { class: 'draw-fs-tagin-dot', 'aria-hidden': 'true' }) : null,
+    iconSvg('info', { size: 15, className: 'draw-fs-prompt-ico' })
+  );
+
+  const setOpen = (open) => {
+    popover.hidden = !open;
+    popover.classList.toggle('is-open', open);
+    promptBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+
+  promptBtn.addEventListener('click', () => {
+    setOpen(popover.hidden);
+  });
+
+  const closeBtn = el('button', {
+    type: 'button',
+    class: 'draw-fs-popover-close',
+    'aria-label': 'Close',
+    onClick: () => setOpen(false)
+  }, iconSvg('close', { size: 14 }));
+
+  popover.appendChild(closeBtn);
+  popoverChildren.forEach((child) => {
+    if (child) popover.appendChild(child);
+  });
+
+  return { promptBtn, popover, setOpen };
+}
+
 export function renderClassicGame(ctx) {
   const {
     st, isTv, gid, ph, v, me, app, t, assetUrl, sendAction, getBendUI,
@@ -80,14 +183,16 @@ export function renderClassicGame(ctx) {
         const waitCard = buildWaitingProgress(
           asNum(v.submitted_count),
           asNum(v.total_expected, asArr(st.players).length),
-          `${t('qcWriteTitle')} · ${isLastLash ? '🏅 LAST LASH' : t('qcMultBadge', { m: mult })}`,
+          `${t('qcWriteTitle')} · ${isLastLash ? 'LAST LASH' : t('qcMultBadge', { m: mult })}`,
           st.players,
           { gid, ph, round: st.round }
         );
         return el('div', { class: 'form-stack qc-arena' },
           isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
           isDuet ? el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
-            el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('qcDuetBotNote', '🤖 Duet 1v1 vs House Bot', '🤖 Dúo 1v1 vs Bot de la Casa') })
+            el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
+              iconLabel('bot', tr('qcDuetBotNote', 'Duet 1v1 vs House Bot', 'Dúo 1v1 vs Bot de la Casa'))
+            )
           ) : null,
           waitCard
         );
@@ -96,8 +201,12 @@ export function renderClassicGame(ctx) {
       if ((me && me.submitted) || !prompts.length) return buildPhoneSubmittedCard();
       return el('section', { class: 'form-stack' },
         el('div', { class: 'badge-row' },
-          el('span', { class: 'pill pill-amber', text: isLastLash ? '🏅 LAST LASH' : t('qcMultBadge', { m: mult }) }),
-          isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('qcDuetBotNote', '🤖 Duet 1v1 vs Bot', '🤖 Dúo 1v1 vs Bot') }) : null
+          isLastLash
+            ? el('span', { class: 'pill pill-amber' }, iconLabel('medal_gold', 'LAST LASH'))
+            : el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) }),
+          isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
+            iconLabel('bot', tr('qcDuetBotNote', 'Duet 1v1 vs Bot', 'Dúo 1v1 vs Bot'))
+          ) : null
         ),
         el('h1', { class: 'stage-title', text: t('qcWriteTitle') }),
         ...prompts.map((p) => {
@@ -107,11 +216,10 @@ export function renderClassicGame(ctx) {
           const safetyBtn = el('button', {
             type: 'button',
             class: 'btn btn-amber btn-safety',
-            text: `⚡ ${tr('qcSafetyQuip', 'Safety Quip', 'Respuesta rápida')}`,
             onClick: (e) => {
               sendAction('safety_quip', { slot: p.slot }, { btn: e.currentTarget });
             }
-          });
+          }, iconLabel('bolt', tr('qcSafetyQuip', 'Safety Quip', 'Respuesta rápida')));
 
           if (isTriple) {
             const dk1 = `qc_${st.round}_${p.slot}_1`;
@@ -225,7 +333,9 @@ export function renderClassicGame(ctx) {
         const isDuel = opts.length === 2;
         const qcCap = capCrowdGrid(opts, true, 12);
         const cards = qcCap.visible.map((o) => el('div', { class: 'option-card qc-placard' },
-          o.is_safety ? el('span', { class: 'pill pill-ghost qc-safety-pill', text: `⚡ ${tr('qcSafetyBadge', 'Safety Quip', 'Rápida')}` }) : null,
+          o.is_safety ? el('span', { class: 'pill pill-ghost qc-safety-pill' },
+            iconLabel('bolt', tr('qcSafetyBadge', 'Safety Quip', 'Rápida'))
+          ) : null,
           renderQuipTextBlock(o, 'option-text')
         ));
         if (isDuel) cards.splice(1, 0, buildVsBoltSvg('VS'));
@@ -233,11 +343,17 @@ export function renderClassicGame(ctx) {
         return el('section', { class: 'card card-accent qc-arena' },
           isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
           el('div', { class: 'badge-row' },
-            el('span', {
-              class: `pill ${(mult >= 3 || isLastLash) ? 'pill-coral qc-thriplash-ribbon' : 'pill-amber'}`,
-              text: isLastLash ? `🏅 ${tr('qcLastLashBadge', 'LAST LASH FINALE', 'FINAL LAST LASH')}` : (mult >= 3 ? t('qcThriplash') : t('qcMultBadge', { m: mult }))
-            }),
-            isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('qcDuetBotNote', '🤖 Duet 1v1', '🤖 Dúo 1v1') }) : null
+            isLastLash
+              ? el('span', { class: 'pill pill-coral qc-thriplash-ribbon' },
+                iconLabel('medal_gold', tr('qcLastLashBadge', 'LAST LASH FINALE', 'FINAL LAST LASH'))
+              )
+              : el('span', {
+                class: `pill ${mult >= 3 ? 'pill-coral qc-thriplash-ribbon' : 'pill-amber'}`,
+                text: mult >= 3 ? t('qcThriplash') : t('qcMultBadge', { m: mult })
+              }),
+            isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
+              iconLabel('bot', tr('qcDuetBotNote', 'Duet 1v1', 'Dúo 1v1'))
+            ) : null
           ),
           el('h1', { class: 'prompt-headline qc-prompt-banner', text: asStr(v.prompt) }),
           el('div', { class: `${isDuel ? 'options-grid qc-duel-row' : 'options-grid'} ${qcCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: qcCap.isCrowd ? 'true' : undefined } }, cards),
@@ -246,7 +362,12 @@ export function renderClassicGame(ctx) {
       }
 
       if (me && me.submitted) return buildPhoneSubmittedCard();
-      if (v.can_vote === false) return el('section', { class: 'card center-stage qc-phone-bubble' }, el('div', { class: 'big-emoji', text: '👀' }), el('h2', { class: 'phone-prompt', text: t('qcNoVote') }));
+      if (v.can_vote === false) {
+        return el('section', { class: 'card center-stage qc-phone-bubble' },
+          el('div', { class: 'big-emoji' }, iconSvg('eye', { size: 52, className: 'big-svg-icon' })),
+          el('h2', { class: 'phone-prompt', text: t('qcNoVote') })
+        );
+      }
 
       // Last Lash Gold / Silver / Bronze Ranked Ballot!
       if (isLastLash && opts.length >= 2) {
@@ -261,7 +382,9 @@ export function renderClassicGame(ctx) {
             sendAction('vote', { gold: picks.gold, silver: picks.silver, bronze: picks.bronze }, { btn: submitBtn });
           }
         });
-        const statusLine = el('p', { class: 'small-note ll-status-line', text: tr('qcLlPickGold', 'Tap your #1 🥇 Gold favorite first!', '¡Toca primero tu favorito 🥇 Oro!') });
+        const statusLine = el('p', { class: 'small-note ll-status-line' },
+          iconLabel('medal_gold', tr('qcLlPickGold', 'Tap your #1 Gold favorite first!', '¡Toca primero tu favorito #1 Oro!'))
+        );
         const cardBtns = new Map();
 
         const medalFor = (oid) => {
@@ -284,14 +407,22 @@ export function renderClassicGame(ctx) {
             btnNode.classList.toggle('is-bronze', m === 'bronze');
             const badge = btnNode.querySelector('.ll-rank-badge');
             if (badge) {
-              badge.textContent = m === 'gold' ? '🥇 1st' : (m === 'silver' ? '🥈 2nd' : (m === 'bronze' ? '🥉 3rd' : ''));
+              if (m === 'gold') replaceChildrenSafe(badge, iconLabel('medal_gold', '1st'));
+              else if (m === 'silver') replaceChildrenSafe(badge, iconLabel('medal_silver', '2nd'));
+              else if (m === 'bronze') replaceChildrenSafe(badge, iconLabel('medal_bronze', '3rd'));
+              else replaceChildrenSafe(badge);
               badge.hidden = !m;
             }
           });
-          if (!picks.gold) statusLine.textContent = tr('qcLlPickGold', 'Tap your #1 🥇 Gold favorite!', '¡Toca tu #1 🥇 Oro!');
-          else if (maxMedals >= 2 && !picks.silver) statusLine.textContent = tr('qcLlPickSilver', 'Now tap #2 🥈 Silver (or submit)!', '¡Ahora toca #2 🥈 Plata (o envía)!');
-          else if (maxMedals >= 3 && !picks.bronze) statusLine.textContent = tr('qcLlPickBronze', 'Now tap #3 🥉 Bronze (or submit)!', '¡Ahora toca #3 🥉 Bronce (o envía)!');
-          else statusLine.textContent = tr('qcLlReady', 'Podium locked! Hit Submit Medals!', '¡Podio listo! ¡Envía tus medallas!');
+          if (!picks.gold) {
+            replaceChildrenSafe(statusLine, iconLabel('medal_gold', tr('qcLlPickGold', 'Tap your #1 Gold favorite!', '¡Toca tu #1 Oro!')));
+          } else if (maxMedals >= 2 && !picks.silver) {
+            replaceChildrenSafe(statusLine, iconLabel('medal_silver', tr('qcLlPickSilver', 'Now tap #2 Silver (or submit)!', '¡Ahora toca #2 Plata (o envía)!')));
+          } else if (maxMedals >= 3 && !picks.bronze) {
+            replaceChildrenSafe(statusLine, iconLabel('medal_bronze', tr('qcLlPickBronze', 'Now tap #3 Bronze (or submit)!', '¡Ahora toca #3 Bronce (o envía)!')));
+          } else {
+            replaceChildrenSafe(statusLine, iconLabel('check', tr('qcLlReady', 'Podium locked! Hit Submit Medals!', '¡Podio listo! ¡Envía tus medallas!')));
+          }
         };
 
         const togglePick = (oid) => {
@@ -308,13 +439,14 @@ export function renderClassicGame(ctx) {
         const resetBtn = el('button', {
           type: 'button',
           class: 'btn btn-ghost btn-chip',
-          text: `↺ ${tr('clear', 'Clear', 'Limpiar')}`,
           onClick: () => { picks.gold = ''; picks.silver = ''; picks.bronze = ''; syncBallot(); }
-        });
+        }, iconLabel('refresh', tr('clear', 'Clear', 'Limpiar')));
 
         return el('section', { class: 'card qc-phone-bubble ll-ballot-card' },
           el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
-            el('span', { class: 'pill pill-coral qc-thriplash-ribbon', text: `🏅 ${tr('qcLastLashBadge', 'LAST LASH', 'LAST LASH')}` }),
+            el('span', { class: 'pill pill-coral qc-thriplash-ribbon' },
+              iconLabel('medal_gold', tr('qcLastLashBadge', 'LAST LASH', 'LAST LASH'))
+            ),
             resetBtn
           ),
           el('h1', { class: 'phone-prompt', text: asStr(v.prompt, t('qcVotePrompt')) }),
@@ -373,13 +505,15 @@ export function renderClassicGame(ctx) {
         const bV = asNum(o.bronze_votes);
         return el('div', { class: `option-card qc-placard ${isWin ? 'is-winner' : ''}` },
           v.is_sweep && isWin ? el('span', { class: 'qc-sweep-stamp', text: lang === 'es' ? '¡ARRASA!' : 'SWEEP!' }) : null,
-          o.is_safety ? el('span', { class: 'pill pill-ghost qc-safety-pill', text: `⚡ ${tr('qcSafetyBadge', 'Safety Quip', 'Rápida')}` }) : null,
+          o.is_safety ? el('span', { class: 'pill pill-ghost qc-safety-pill' },
+            iconLabel('bolt', tr('qcSafetyBadge', 'Safety Quip', 'Rápida'))
+          ) : null,
           renderQuipTextBlock(o, 'option-text'),
           showMedals
             ? el('div', { class: 'll-medal-pills' },
-              el('span', { class: 'pill ll-pill-gold', text: `🥇 ${gV}` }),
-              el('span', { class: 'pill ll-pill-silver', text: `🥈 ${sV}` }),
-              el('span', { class: 'pill ll-pill-bronze', text: `🥉 ${bV}` })
+              el('span', { class: 'pill ll-pill-gold' }, iconLabel('medal_gold', String(gV))),
+              el('span', { class: 'pill ll-pill-silver' }, iconLabel('medal_silver', String(sV))),
+              el('span', { class: 'pill ll-pill-bronze' }, iconLabel('medal_bronze', String(bV)))
             )
             : null,
           el('div', { class: 'gs-meter-bar qc-vote-bar', 'aria-label': `${pct}%` },
@@ -398,9 +532,11 @@ export function renderClassicGame(ctx) {
       return el('section', { class: 'card card-amber qc-arena' },
         qcSplash,
         el('div', { class: 'badge-row' },
-          el('span', { class: `pill ${(mult >= 3 || isLastLash) ? 'pill-coral qc-thriplash-ribbon' : 'pill-amber'}`, text: isLastLash ? '🏅 LAST LASH' : (mult >= 3 ? t('qcThriplash') : t('qcMultBadge', { m: mult })) }),
+          isLastLash
+            ? el('span', { class: 'pill pill-coral qc-thriplash-ribbon' }, iconLabel('medal_gold', 'LAST LASH'))
+            : el('span', { class: `pill ${mult >= 3 ? 'pill-coral qc-thriplash-ribbon' : 'pill-amber'}`, text: mult >= 3 ? t('qcThriplash') : t('qcMultBadge', { m: mult }) }),
           v.is_sweep ? buildComicBurstSvg(lang === 'es' ? '¡ARRASA!' : 'SWEEP!', 'sweep') : null,
-          v.is_sweep ? el('span', { class: 'pill pill-accent', text: `🔥 ${t('qcSweep')}` }) : null
+          v.is_sweep ? el('span', { class: 'pill pill-accent' }, iconLabel('fire', t('qcSweep'))) : null
         ),
         el('h1', { class: 'prompt-headline qc-prompt-banner', text: asStr(v.prompt) }),
         el('div', { class: `${isDuel ? 'options-grid qc-duel-row' : 'options-grid'} ${qcRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: qcRevCap.isCrowd ? 'true' : undefined } }, cards),
@@ -457,9 +593,8 @@ export function renderClassicGame(ctx) {
       const lieBtn = el('button', {
         type: 'button',
         class: 'btn btn-amber btn-lie-for-me',
-        text: `🎲 ${tr('bfLieForMe', 'Lie for Me', 'Miente por mí')}`,
         onClick: (e) => sendAction('lie_for_me', {}, { btn: e.currentTarget })
-      });
+      }, iconLabel('dice', tr('bfLieForMe', 'Lie for Me', 'Miente por mí')));
       const form = el('form', { class: 'card form-stack bf-phone-card' },
         v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
         photoFrame,
@@ -544,15 +679,14 @@ export function renderClassicGame(ctx) {
                 class: `btn ${liked ? 'btn-coral' : 'btn-ghost'} option-like-btn`,
                 disabled: Boolean(isMine || liked),
                 'aria-label': t('bfLike'),
-                text: liked ? '💖' : '🤍',
                 onClick: (e) => {
                   app.likedIds[o.id] = true;
                   e.currentTarget.className = 'btn btn-coral option-like-btn';
-                  e.currentTarget.textContent = '💖';
+                  replaceChildrenSafe(e.currentTarget, iconSvg('heart', { size: 18 }));
                   e.currentTarget.disabled = true;
                   sendAction('like', { choice: o.id });
                 }
-              })
+              }, iconSvg(liked ? 'heart' : 'heart_empty', { size: 18 }))
             );
           })
         ),
@@ -585,8 +719,12 @@ export function renderClassicGame(ctx) {
                 o.is_truth
                   ? el('span', { class: 'pill pill-lime bf-truth-ribbon', text: t('bfTruthBadge') })
                   : el('span', { class: 'pill pill-accent', text: asStr(o.owner_name, 'House') }),
-                o.is_house_assist ? el('span', { class: 'pill pill-ghost bf-assist-pill', text: `🎲 ${tr('bfHouseAssist', 'House Lie', 'Mentira Casa')}` }) : null,
-                asNum(o.likes) > 0 ? el('span', { class: 'pill pill-ghost bf-heart-tag', text: `♥ ${asNum(o.likes)}` }) : null,
+                o.is_house_assist ? el('span', { class: 'pill pill-ghost bf-assist-pill' },
+                  iconLabel('dice', tr('bfHouseAssist', 'House Lie', 'Mentira Casa'))
+                ) : null,
+                asNum(o.likes) > 0 ? el('span', { class: 'pill pill-ghost bf-heart-tag' },
+                  iconLabel('heart', String(asNum(o.likes)))
+                ) : null,
                 ptsPill
               ),
               fooledCount
@@ -633,7 +771,9 @@ export function renderClassicGame(ctx) {
         const msg = v.stage === 'challenger' || ph === 'draw_challenger' ? t('ddStageChallenger') : t('ddStageChamp');
         return el('div', { class: 'dd-ring' },
           isDuet ? el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
-            el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('ddDuetBanner', '⚔️ Duet 1v1 Showdown', '⚔️ Duelo 1v1') })
+            el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
+              iconLabel('sword', tr('ddDuetBanner', 'Duet 1v1 Showdown', 'Duelo 1v1'))
+            )
           ) : null,
           buildWaitingProgress(asNum(v.done_count), asNum(v.total_count, asArr(st.players).length), msg, st.players, { gid, ph, round: st.round })
         );
@@ -641,8 +781,58 @@ export function renderClassicGame(ctx) {
       if (me && me.submitted) return buildPhoneSubmittedCard();
       const isCh = ph === 'draw_challenger' || v.role === 'challenger';
       const dk = `dd_${st.round}_${ph}_${v.swapped ? 1 : 0}`;
-      const draw = safeCreateDrawing(dk, ctx, { transparent: true });
+      const draw = safeCreateDrawing(dk, ctx, { transparent: true, fullscreen: true });
       const nameKey = `ddname_${st.round}_${ph}`;
+      const promptTitle = asStr(v.title, t('ddDrawTitle'));
+      const roleLabel = (isCh ? t('ddChallengerRole') : t('ddChampRole')).toUpperCase();
+
+      const tagInCard = (!isCh && v.can_tag_in)
+        ? el('div', { class: 'dd-tagin-card' },
+          v.prev_champ_drawing ? el('div', { class: 'dd-tagin-thumb' }, safeRenderDrawing(v.prev_champ_drawing, tr('ddTagInTitle', 'Defending Champ', 'Campeón Defensor'), ctx, { transparent: true })) : null,
+          el('div', { class: 'dd-tagin-copy' },
+            el('strong', null, iconLabel('trophy', tr('ddTagInTitle', 'Defending Champ Ready!', '¡Campeón Defensor Listo!'))),
+            el('p', { class: 'small-note', text: tr('ddTagInDesc', 'Reuse last round’s winner with the belt!', '¡Reutiliza al campeón de la ronda anterior!') }),
+            el('button', {
+              type: 'button',
+              class: 'btn btn-amber btn-chip',
+              onClick: (e) => sendAction('tag_in', {}, { btn: e.currentTarget })
+            }, iconLabel('trophy', tr('ddTagInBtn', 'Tag In Champ', 'Meter al Campeón')))
+          )
+        )
+        : null;
+
+      const swapBtn = (isCh && v.can_swap && !v.swapped)
+        ? el('button', {
+          type: 'button',
+          class: 'draw-fs-icon-btn draw-fs-swap-btn',
+          'aria-label': t('ddSwapBtn'),
+          title: t('ddSwapBtn'),
+          onClick: (e) => sendAction('swap', {}, { btn: e.currentTarget })
+        }, iconSvg('refresh', { size: 16 }))
+        : null;
+
+      const promptUi = buildFsPromptToggle(
+        promptTitle,
+        [
+          el('div', { class: 'badge-row' },
+            el('span', { class: `pill ${isCh ? 'pill-coral' : 'pill-teal'}`, text: roleLabel }),
+            v.swapped ? el('span', { class: 'pill pill-amber', text: t('ddSwapped') }) : null,
+            isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
+              iconLabel('sword', tr('ddDuetBanner', 'Duet 1v1', 'Dúo 1v1'))
+            ) : null
+          ),
+          el('h2', { class: 'draw-fs-popover-title', text: promptTitle }),
+          v.subtitle ? el('p', { class: 'small-note', text: asStr(v.subtitle) }) : null,
+          tagInCard
+        ],
+        { hasDot: Boolean(tagInCard), ariaLabel: promptTitle }
+      );
+
+      const topControls = buildFsTopbarControls(st, ctx, tr, swapBtn);
+
+      const stage1BudgetText = draw.controls.budgetText;
+      stage1BudgetText.classList.add('visually-hidden');
+
       const nameErr = el('p', { id: 'dd-name-err', class: 'field-error', role: 'alert', hidden: true });
       const nameIn = el('input', {
         type: 'text',
@@ -662,7 +852,6 @@ export function renderClassicGame(ctx) {
       const randBtn = el('button', {
         type: 'button',
         class: 'btn btn-chip dd-rand-name-btn',
-        text: `🎲 ${tr('ddRandomNameBtn', 'Random', 'Al azar')}`,
         onClick: () => {
           const pool = lang === 'es' ? DD_RANDOM_NAMES_ES : DD_RANDOM_NAMES_EN;
           let idx = Math.floor(Math.random() * pool.length);
@@ -674,55 +863,112 @@ export function renderClassicGame(ctx) {
           nameErr.hidden = true;
           if (typeof ctx.playSfx === 'function') ctx.playSfx('brush_pop');
         }
-      });
+      }, iconLabel('dice', tr('ddRandomNameBtn', 'Random', 'Al azar')));
+
       const nameCard = el('div', { class: 'dd-name-card' },
-        el('label', { class: 'dd-name-label', for: 'dd-name-in', text: `🏷️ ${tr('ddNameStepTitle', 'Name Your Fighter!', '¡Ponle Nombre a tu Luchador!')}` }),
+        el('label', { class: 'dd-name-label', for: 'dd-name-in' },
+          iconLabel('tag', tr('ddNameStepTitle', 'Name Your Fighter!', '¡Ponle Nombre a tu Luchador!'))
+        ),
         el('div', { class: 'dd-name-row' }, nameIn, randBtn),
         nameErr
       );
 
-      const tagInCard = (!isCh && v.can_tag_in)
-        ? el('div', { class: 'dd-tagin-card' },
-          v.prev_champ_drawing ? el('div', { class: 'dd-tagin-thumb' }, safeRenderDrawing(v.prev_champ_drawing, tr('ddTagInTitle', 'Defending Champ', 'Campeón Defensor'), ctx, { transparent: true })) : null,
-          el('div', { class: 'dd-tagin-copy' },
-            el('strong', { text: `🏆 ${tr('ddTagInTitle', 'Defending Champ Ready!', '¡Campeón Defensor Listo!')}` }),
-            el('p', { class: 'small-note', text: tr('ddTagInDesc', 'Reuse last round’s winner with the belt!', '¡Reutiliza al campeón de la ronda anterior!') }),
-            el('button', {
-              type: 'button',
-              class: 'btn btn-amber btn-chip',
-              text: `🏆 ${tr('ddTagInBtn', 'Tag In Champ', 'Meter al Campeón')}`,
-              onClick: (e) => sendAction('tag_in', {}, { btn: e.currentTarget })
-            })
-          )
-        )
-        : null;
+      const previewCanvas = el('canvas', {
+        class: 'dd-name-preview',
+        width: 320,
+        height: 320,
+        role: 'img',
+        'aria-label': tr('ddFighterPreview', 'Fighter cutout preview', 'Vista previa del luchador')
+      });
 
-      const btn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('submit') });
-      const form = el('form', { class: 'card form-stack dd-ring', novalidate: true },
-        el('div', { class: 'badge-row' },
-          el('span', { class: `pill ${isCh ? 'pill-coral' : 'pill-teal'} dd-corner-tag`, text: (isCh ? t('ddChallengerRole') : t('ddChampRole')).toUpperCase() }),
-          v.swapped ? el('span', { class: 'pill pill-amber', text: t('ddSwapped') }) : null,
-          isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('ddDuetBanner', '⚔️ Duet 1v1', '⚔️ Dúo 1v1') }) : null
-        ),
-        el('h1', { class: 'phone-prompt', text: asStr(v.title, t('ddDrawTitle')) }),
-        v.subtitle ? el('p', { class: 'muted', text: asStr(v.subtitle) }) : null,
-        el('div', { class: 'dd-step-bar' },
-          el('span', { class: 'pill pill-ghost', text: tr('ddDrawStepBadge', '1. Draw', '1. Dibuja') }),
-          el('span', { class: 'pill pill-amber', text: tr('ddNameStepBadge', '2. Name', '2. Nombre') })
-        ),
-        tagInCard,
-        isCh && v.can_swap && !v.swapped
-          ? el('button', {
-            type: 'button',
-            class: 'btn btn-amber btn-chip',
-            text: `🔄 ${t('ddSwapBtn')}`,
-            onClick: (e) => sendAction('swap', {}, { btn: e.currentTarget })
-          })
-          : null,
-        draw.root,
-        nameCard,
-        btn
+      const lockBtn = el('button', {
+        type: 'submit',
+        class: 'btn btn-primary btn-xl dd-lock-btn'
+      }, iconLabel('check', tr('ddLockFighter', 'LOCK IN FIGHTER!', '¡FIJAR LUCHADOR!')));
+
+      const openNameSheet = () => {
+        promptUi.setOpen(false);
+        draw.paintPreview(previewCanvas);
+        nameSheet.hidden = false;
+        nameSheet.classList.add('is-open');
+        stage1Shell.hidden = true;
+        try {
+          if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(() => { try { nameIn.focus(); } catch {} });
+          } else {
+            nameIn.focus();
+          }
+        } catch {}
+      };
+
+      const closeNameSheet = () => {
+        nameSheet.classList.remove('is-open');
+        nameSheet.hidden = true;
+        stage1Shell.hidden = false;
+      };
+
+      const nextNameBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-primary dd-next-name-btn',
+        onClick: openNameSheet
+      },
+        el('span', { text: tr('ddNextName', 'Next: Name', 'Sig: Nombre') }),
+        iconSvg('next', { size: 17 })
       );
+
+      const backDrawBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-secondary dd-back-draw-btn',
+        onClick: closeNameSheet
+      }, iconLabel('back', tr('ddBackToDraw', 'Edit Drawing', 'Editar Dibujo')));
+
+      const stage1Shell = el('div', { class: 'draw-fs-shell dd-ring' },
+        el('header', { class: 'draw-fs-top' },
+          el('div', { class: 'draw-fs-top-left' },
+            el('span', { class: `pill ${isCh ? 'pill-coral' : 'pill-teal'} dd-corner-tag draw-fs-role-pill`, text: roleLabel })
+          ),
+          el('div', { class: 'draw-fs-top-right' },
+            topControls.timerEl,
+            topControls.extraRightNode,
+            draw.controls.clearLayerBtn,
+            draw.controls.clearAllBtn,
+            topControls.audioBtn,
+            topControls.leaveBtn
+          ),
+          promptUi.popover
+        ),
+        el('div', { class: 'draw-fs-prompt-strip' },
+          promptUi.promptBtn
+        ),
+        el('div', { class: 'draw-fs-stage' },
+          draw.canvasWrap,
+          el('div', { class: 'draw-fs-budget-pin' }, draw.controls.budgetBar, stage1BudgetText)
+        ),
+        el('footer', { class: 'draw-fs-dock' },
+          draw.controls.swatchRow,
+          el('div', { class: 'draw-fs-tools' },
+            draw.controls.layerRow,
+            el('div', { class: 'draw-fs-widths', role: 'group', 'aria-label': t('canvasBrushSize') }, draw.controls.widthBtns),
+            draw.controls.undoBtn,
+            draw.controls.flipBtn
+          ),
+          el('div', { class: 'draw-fs-cta-row' }, nextNameBtn)
+        )
+      );
+
+      const nameSheet = el('form', { class: 'dd-name-sheet', hidden: true, novalidate: true },
+        el('div', { class: 'dd-name-sheet-head' },
+          el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+            el('span', { class: 'pill pill-amber', text: tr('ddWeighInTitle', 'WEIGH-IN', 'PESAJE') }),
+            el('span', { class: `pill ${isCh ? 'pill-coral' : 'pill-teal'} dd-corner-tag`, text: roleLabel })
+          ),
+          el('h1', { class: 'phone-prompt', text: promptTitle })
+        ),
+        el('div', { class: 'dd-name-preview-stage' }, previewCanvas),
+        nameCard,
+        el('div', { class: 'dd-name-actions' }, backDrawBtn, lockBtn)
+      );
+
       const submit = () => {
         const fighterName = nameIn.value.trim();
         if (!fighterName) {
@@ -733,24 +979,29 @@ export function renderClassicGame(ctx) {
           void nameCard.offsetWidth;
           nameCard.classList.add('is-shaking');
           nameIn.focus();
-          try { nameIn.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch {}
           return;
         }
         sendAction('submit', { name: fighterName, drawing: draw.getValue() }, {
-          btn,
+          btn: lockBtn,
           onSuccess: () => { delete app.drafts[nameKey]; delete app.drawingDrafts[dk]; }
         });
       };
       bindImeEnter(nameIn, submit);
-      form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
-      return form;
+      nameSheet.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
+
+      return el('div', { class: 'draw-fs-root dd-fs-root' }, stage1Shell, nameSheet);
     }
 
     if (ph === 'vote') {
       const ch = v.champ || {};
       const cr = v.challenger || {};
       if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
-      if (!isTv && v.can_vote === false) return el('section', { class: 'card center-stage dd-ring' }, el('div', { class: 'big-emoji', text: '⚔️' }), el('h2', { class: 'phone-prompt', text: t('qcNoVote') }));
+      if (!isTv && v.can_vote === false) {
+        return el('section', { class: 'card center-stage dd-ring' },
+          el('div', { class: 'big-emoji' }, iconSvg('sword', { size: 52, className: 'big-svg-icon' })),
+          el('h2', { class: 'phone-prompt', text: t('qcNoVote') })
+        );
+      }
       const liveCh = asNum(v.live_champ_votes);
       const liveCr = asNum(v.live_chall_votes);
       const liveTotal = liveCh + liveCr;
@@ -771,15 +1022,23 @@ export function renderClassicGame(ctx) {
         el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
           buildComicBurstSvg(lang === 'es' ? '¡PUM!' : 'POW!', 'pow'),
           el('span', { class: 'pill pill-amber', text: lang === 'es' ? 'ARENA CÓMIC' : 'COMIC ARENA' }),
-          isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('ddDuetBanner', '⚔️ Duet 1v1', '⚔️ Dúo 1v1') }) : null,
-          v.champ_tagged_in ? el('span', { class: 'pill pill-lime dd-belt-badge', text: `🏆 ${tr('ddBeltDefend', 'DEFENDING BELT', 'CINTURÓN EN JUEGO')}` }) : null,
+          isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
+            iconLabel('sword', tr('ddDuetBanner', 'Duet 1v1', 'Dúo 1v1'))
+          ) : null,
+          v.champ_tagged_in ? el('span', { class: 'pill pill-lime dd-belt-badge' },
+            iconLabel('trophy', tr('ddBeltDefend', 'DEFENDING BELT', 'CINTURÓN EN JUEGO'))
+          ) : null,
           buildComicBurstSvg(lang === 'es' ? '¡ZAS!' : 'ZAP!', 'zap')
         ),
         el('h1', { class: 'prompt-headline dd-title-banner', text: asStr(v.title, t('ddVotePrompt')) }),
         tugBar,
         el('div', { class: 'duel-grid dd-matchup' },
           el('div', { class: 'option-card dd-corner-champ' },
-            el('span', { class: 'pill pill-teal dd-corner-tag', text: v.champ_tagged_in ? `🏆 ${lang === 'es' ? 'CAMPEÓN' : 'CHAMPION'}` : (lang === 'es' ? 'CAMPEÓN' : 'CHAMPION') }),
+            el('span', { class: 'pill pill-teal dd-corner-tag' },
+              v.champ_tagged_in
+                ? iconLabel('trophy', lang === 'es' ? 'CAMPEÓN' : 'CHAMPION')
+                : (lang === 'es' ? 'CAMPEÓN' : 'CHAMPION')
+            ),
             buildFighterStage(ch.drawing, asStr(ch.name), 'champ'),
             el('h2', { class: 'section-title dd-fighter-nameplate', text: asStr(ch.name, 'Champ') }),
             !isTv ? el('button', { type: 'button', class: 'btn btn-teal btn-xl btn-block', text: t('voteFor', { name: asStr(ch.name, t('ddChampRole')) }), onClick: (e) => sendAction('vote', { choice: 'champ' }, { btn: e.currentTarget }) }) : null
@@ -819,9 +1078,11 @@ export function renderClassicGame(ctx) {
         ddSplash,
         el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
           !isTie ? buildComicBurstSvg(lang === 'es' ? '¡KO!' : 'KO!', 'ko') : buildComicBurstSvg(lang === 'es' ? '¡ZAS!' : 'ZAP!', 'zap'),
-          v.champ_tagged_in ? el('span', { class: 'pill pill-lime dd-belt-badge', text: `🏆 ${tr('ddBeltDefend', 'DEFENDING BELT', 'CINTURÓN')}` }) : null,
+          v.champ_tagged_in ? el('span', { class: 'pill pill-lime dd-belt-badge' },
+            iconLabel('trophy', tr('ddBeltDefend', 'DEFENDING BELT', 'CINTURÓN'))
+          ) : null,
           v.underdog_won ? el('span', { class: 'pill pill-coral dd-underdog-stamp', text: lang === 'es' ? '¡NUEVO CAMPEÓN!' : 'NEW CHAMP!' }) : null,
-          v.underdog_won ? el('span', { class: 'pill pill-amber', text: `🔥 ${t('ddUnderdog')}` }) : null
+          v.underdog_won ? el('span', { class: 'pill pill-amber' }, iconLabel('fire', t('ddUnderdog'))) : null
         ),
         el('h1', { class: 'prompt-headline dd-title-banner', text: asStr(v.title) }),
         el('div', { class: 'duel-grid dd-matchup' },
@@ -867,8 +1128,76 @@ export function renderClassicGame(ctx) {
       if (me && me.submitted) return buildPhoneSubmittedCard();
       const isDraw = v.mode === 'draw';
       const dk = `vs_${st.round}`;
-      const draw = isDraw ? safeCreateDrawing(dk, ctx) : null;
-      const textIn = !isDraw ? el('input', {
+      const targetVal = asNum(v.target);
+      const targetLabel = `${targetVal}${maxS === 100 ? '%' : ` / ${maxS}`}`;
+
+      if (isDraw) {
+        const draw = safeCreateDrawing(dk, ctx, { transparent: false, fullscreen: true });
+        draw.controls.budgetText.classList.add('visually-hidden');
+        const submitBtn = el('button', {
+          type: 'submit',
+          class: 'btn btn-primary vs-fs-submit-btn'
+        }, iconLabel('check', t('submit')));
+        const promptTitle = asStr(v.prompt);
+        const promptUi = buildFsPromptToggle(
+          promptTitle,
+          [
+            el('div', { class: 'vs-dial-wrap vs-dial-compact' },
+              buildVibeDialSvg(targetVal, minS, maxS),
+              el('span', { class: 'pill pill-amber', text: `${t('vsSecretTarget')}: ${targetLabel}` })
+            ),
+            el('h2', { class: 'draw-fs-popover-title', text: promptTitle }),
+            el('div', { class: 'vibe-ends' },
+              el('span', null, iconLabel('back', asStr(v.low_label))),
+              el('span', null, el('span', { text: asStr(v.high_label) }), ' ', iconSvg('next', { size: 12 }))
+            )
+          ],
+          { ariaLabel: promptTitle }
+        );
+        const topControls = buildFsTopbarControls(st, ctx, tr);
+        const form = el('form', { class: 'draw-fs-shell vs-lab', novalidate: true },
+          el('header', { class: 'draw-fs-top' },
+            el('div', { class: 'draw-fs-top-left' },
+              el('span', { class: 'pill pill-amber draw-fs-role-pill vs-target-pill' },
+                iconLabel('sparkle', targetLabel)
+              )
+            ),
+            el('div', { class: 'draw-fs-top-right' },
+              topControls.timerEl,
+              draw.controls.clearLayerBtn,
+              draw.controls.clearAllBtn,
+              topControls.audioBtn,
+              topControls.leaveBtn
+            ),
+            promptUi.popover
+          ),
+          el('div', { class: 'draw-fs-prompt-strip' }, promptUi.promptBtn),
+          el('div', { class: 'draw-fs-stage' },
+            draw.canvasWrap,
+            el('div', { class: 'draw-fs-budget-pin' }, draw.controls.budgetBar, draw.controls.budgetText)
+          ),
+          el('footer', { class: 'draw-fs-dock' },
+            draw.controls.swatchRow,
+            el('div', { class: 'draw-fs-tools' },
+              draw.controls.layerRow,
+              el('div', { class: 'draw-fs-widths', role: 'group', 'aria-label': t('canvasBrushSize') }, draw.controls.widthBtns),
+              draw.controls.undoBtn,
+              draw.controls.flipBtn
+            ),
+            el('div', { class: 'draw-fs-cta-row' }, submitBtn)
+          )
+        );
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          sendAction('submit', { text: '', drawing: draw.getValue() }, {
+            btn: submitBtn,
+            onSuccess: () => { delete app.drafts[dk]; delete app.drawingDrafts[dk]; }
+          });
+        });
+        return form;
+      }
+
+      const textIn = el('input', {
         type: 'text',
         id: 'vs-clue-in',
         maxlength: 100,
@@ -876,29 +1205,31 @@ export function renderClassicGame(ctx) {
         value: app.drafts[dk] || '',
         placeholder: t('vsClueLabel'),
         onInput: (e) => { app.drafts[dk] = e.target.value; }
-      }) : null;
+      });
       const btn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('submit') });
-      const targetVal = asNum(v.target);
       const form = el('form', { class: 'card form-stack vs-lab vs-clipboard' },
         el('div', { class: 'vs-dial-wrap' },
           buildVibeDialSvg(targetVal, minS, maxS),
           el('div', { class: 'target-dial vs-meter-target' },
             el('span', { class: 'pill pill-amber', text: t('vsSecretTarget') }),
-            el('div', { class: 'target-dial-num', text: `${targetVal}${maxS === 100 ? '%' : ` / ${maxS}`}` })
+            el('div', { class: 'target-dial-num', text: targetLabel })
           )
         ),
         el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
-        el('div', { class: 'vibe-ends' }, el('span', { text: `◀\u00A0${asStr(v.low_label)}` }), el('span', { text: `${asStr(v.high_label)}\u00A0▶` })),
-        isDraw ? draw.root : el('div', { class: 'field' }, el('label', { for: 'vs-clue-in', text: t('vsWriteClue') }), textIn),
+        el('div', { class: 'vibe-ends' },
+          el('span', null, iconLabel('back', asStr(v.low_label))),
+          el('span', null, el('span', { text: asStr(v.high_label) }), ' ', iconSvg('next', { size: 12 }))
+        ),
+        el('div', { class: 'field' }, el('label', { for: 'vs-clue-in', text: t('vsWriteClue') }), textIn),
         btn
       );
       const submit = () => {
-        sendAction('submit', { text: textIn ? textIn.value.trim() : '', drawing: draw ? draw.getValue() : '' }, {
+        sendAction('submit', { text: textIn.value.trim(), drawing: '' }, {
           btn,
           onSuccess: () => { delete app.drafts[dk]; delete app.drawingDrafts[dk]; }
         });
       };
-      if (textIn) bindImeEnter(textIn, submit);
+      bindImeEnter(textIn, submit);
       form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
       return form;
     }
@@ -914,12 +1245,21 @@ export function renderClassicGame(ctx) {
           el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
           clueNode,
           el('div', { class: 'vs-dial-wrap' }, buildVibeDialSvg(mid, minS, maxS)),
-          el('div', { class: 'vibe-ends' }, el('span', { text: `◀\u00A0${asStr(v.low_label)} (${minS})` }), el('span', { text: `${asStr(v.high_label)} (${maxS})\u00A0▶` })),
+          el('div', { class: 'vibe-ends' },
+            el('span', null, iconLabel('back', `${asStr(v.low_label)} (${minS})`)),
+            el('span', null, el('span', { text: `${asStr(v.high_label)} (${maxS})` }), ' ', iconSvg('next', { size: 12 }))
+          ),
           buildHostQuipBubble(gid, ph, st.round)
         );
       }
       if (me && me.submitted) return buildPhoneSubmittedCard();
-      if (v.is_author) return el('section', { class: 'card center-stage vs-lab vs-clipboard' }, el('div', { class: 'big-emoji', text: '🤫' }), el('h2', { class: 'phone-prompt', text: t('vsAuthorWait') }), clueNode);
+      if (v.is_author) {
+        return el('section', { class: 'card center-stage vs-lab vs-clipboard' },
+          el('div', { class: 'big-emoji' }, iconSvg('quiet', { size: 52, className: 'big-svg-icon' })),
+          el('h2', { class: 'phone-prompt', text: t('vsAuthorWait') }),
+          clueNode
+        );
+      }
       const sk = `vsg_${st.round}_${v.cursor ?? 0}`;
       const initVal = app.drafts[sk] !== undefined ? Number(app.drafts[sk]) : mid;
       const readout = el('div', { class: 'vibe-slider-readout', text: `${initVal}${maxS === 100 ? '%' : ''}` });
@@ -988,7 +1328,7 @@ export function renderClassicGame(ctx) {
         el('div', { class: 'spectrum-wrap', style: { paddingBlockEnd: `${2.4 + Math.min(rowCount, 4) * 2.15}rem` } },
           el('div', { class: 'spectrum-track' },
             el('div', { class: `spectrum-pin spectrum-pin-target${targetEdge}`, style: { insetInlineStart: `${targetPct}%` } },
-              el('span', { class: 'pin-tag', text: `★ ${targetVal}` }),
+              el('span', { class: 'pin-tag' }, iconLabel('star', String(targetVal))),
               el('span', { class: 'pin-dot' })
             ),
             ...placedGuesses.slice(0, isTv && guesses.length > 8 ? 12 : placedGuesses.length).map(({ g, pct, row, edgeCls }) =>
@@ -1018,7 +1358,7 @@ export function renderClassicGame(ctx) {
       const titles = asArr(v.titles);
       if (isTv || !v.is_presenter) {
         return el('section', { class: 'card card-accent center-stage ss-projector' },
-          el('div', { class: 'big-emoji', text: '🎤' }),
+          el('div', { class: 'big-emoji' }, iconSvg('mic_on', { size: 52, className: 'big-svg-icon' })),
           el('h1', { class: 'stage-title', text: t('ssWaitTitle', { name: asStr(v.presenter_name, '?') }) }),
           isTv ? buildHostQuipBubble(gid, ph, st.round) : null
         );
@@ -1069,13 +1409,19 @@ export function renderClassicGame(ctx) {
               hidden: !hasSlideImg
             })
           ),
-          el('div', { class: 'slide-emoji', id: 'ss-slide-emoji', hidden: hasSlideImg, text: asStr(cs.emoji, '📊') }),
+          el('div', { class: 'slide-emoji', id: 'ss-slide-emoji', hidden: hasSlideImg },
+            iconSvg('slide_deck', { size: 48, className: 'slide-deck-svg-icon' })
+          ),
           el('div', { class: 'slide-caption', id: 'ss-slide-caption', text: asStr(cs.caption) })
         ),
         el('div', { class: 'ss-slide-footer', style: { position: 'relative', zIndex: '1' } },
           el('div', { class: 'reaction-strip' },
-            el('span', { class: 'reaction-pill', id: 'ss-cheers', dataset: { count: String(cheersNum) }, text: `🎉 ${cheersNum}` }),
-            el('span', { class: 'reaction-pill', id: 'ss-groans', dataset: { count: String(groansNum) }, text: `😬 ${groansNum}` })
+            el('span', { class: 'reaction-pill', id: 'ss-cheers', dataset: { count: String(cheersNum) } },
+              iconLabel('cheer', String(cheersNum))
+            ),
+            el('span', { class: 'reaction-pill', id: 'ss-groans', dataset: { count: String(groansNum) } },
+              iconLabel('groan', String(groansNum))
+            )
           )
         )
       );
@@ -1084,8 +1430,8 @@ export function renderClassicGame(ctx) {
         return el('section', { class: 'form-stack' },
           deckCard,
           el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
-            el('span', { class: 'pill pill-teal', text: `🎤 ${asStr(v.presenter_name)}` }),
-            el('span', { class: 'pill pill-coral', text: `😈 ${asStr(v.assistant_name)}` })
+            el('span', { class: 'pill pill-teal' }, iconLabel('mic_on', asStr(v.presenter_name))),
+            el('span', { class: 'pill pill-coral' }, iconLabel('mask', asStr(v.assistant_name)))
           ),
           buildHostQuipBubble(gid, ph, st.round)
         );
@@ -1125,8 +1471,10 @@ export function renderClassicGame(ctx) {
                 },
                   thumbUrl
                     ? el('img', { class: 'slide-choice-thumb', src: thumbUrl, alt: '', decoding: 'sync' })
-                    : el('span', { class: 'slide-choice-emoji', 'aria-hidden': 'true', text: asStr(vc.emoji, '🖼️') }),
-                  el('span', { class: 'slide-choice-label', text: `${asStr(vc.emoji)} ${labelText}`.trim() })
+                    : el('span', { class: 'slide-choice-emoji', 'aria-hidden': 'true' },
+                      iconSvg('slide_deck', { size: 22 })
+                    ),
+                  el('span', { class: 'slide-choice-label', text: labelText.trim() })
                 );
               })
             ),
@@ -1144,9 +1492,8 @@ export function renderClassicGame(ctx) {
             el('button', {
               type: 'button',
               class: 'btn btn-amber btn-xl btn-block ss-clicker-btn',
-              text: `⏭️ ${tr('ssNextSlideBtn', 'Next Slide', 'Siguiente diapositiva')}`,
               onClick: (e) => sendAction('next_slide', {}, { btn: e.currentTarget })
-            })
+            }, iconLabel('next', tr('ssNextSlideBtn', 'Next Slide', 'Siguiente diapositiva')))
           )
         );
       }
@@ -1155,8 +1502,12 @@ export function renderClassicGame(ctx) {
         el('span', { class: 'pill pill-peri', text: t('ssAudienceRole') }),
         deckCard,
         el('div', { class: 'btn-row ss-audience-paddles' },
-          el('button', { type: 'button', class: 'btn btn-teal btn-xl', text: `🎉 ${t('ssCheer')}`, onClick: () => sendAction('react', { kind: 'cheer' }) }),
-          el('button', { type: 'button', class: 'btn btn-coral btn-xl', text: `😬 ${t('ssGroan')}`, onClick: () => sendAction('react', { kind: 'groan' }) })
+          el('button', { type: 'button', class: 'btn btn-teal btn-xl', onClick: () => sendAction('react', { kind: 'cheer' }) },
+            iconLabel('cheer', t('ssCheer'))
+          ),
+          el('button', { type: 'button', class: 'btn btn-coral btn-xl', onClick: () => sendAction('react', { kind: 'groan' }) },
+            iconLabel('groan', t('ssGroan'))
+          )
         )
       );
     }
@@ -1166,8 +1517,8 @@ export function renderClassicGame(ctx) {
       return el('section', { class: 'card card-amber center-stage ss-projector' },
         el('h1', { class: 'prompt-headline', text: asStr(v.talk_title) }),
         el('div', { class: 'reaction-strip' },
-          el('span', { class: 'reaction-pill', text: `🎉 ${asNum(v.cheers)}` }),
-          el('span', { class: 'reaction-pill', text: `😬 ${asNum(v.groans)}` })
+          el('span', { class: 'reaction-pill' }, iconLabel('cheer', String(asNum(v.cheers)))),
+          el('span', { class: 'reaction-pill' }, iconLabel('groan', String(asNum(v.groans))))
         ),
         el('h2', { class: 'section-title', text: t('ssAwardPrompt') }),
         !isTv && v.can_vote !== false ? el('div', { class: 'btn-row ss-audience-paddles', style: { inlineSize: '100%' } },

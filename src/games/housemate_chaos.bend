@@ -184,9 +184,9 @@ def is_npc_id(+pid: String) -> Bool:
 
 def housemate_name(+players: List<&2, T.Player>, +owner: String, +lang: T.Lang) -> String:
   U.if_lazy(String, String.eq(owner, "__NPC1__"),
-    _ => U.lang_text(lang, "🤖 Drama Bot", "🤖 Don Drama"),
+    _ => U.lang_text(lang, "Drama Bot", "Don Drama"),
     _ => U.if_lazy(String, String.eq(owner, "__NPC2__"),
-      _ => U.lang_text(lang, "🤖 Nosy Neighbor", "🤖 La Vecina Chismosa"),
+      _ => U.lang_text(lang, "Nosy Neighbor", "La Vecina Chismosa"),
       _ => U.player_name(players, owner)))
 
 def npc1_line_go(+m: U32, lang: T.Lang) -> String:
@@ -424,12 +424,12 @@ def render_boom_entries_all(+players: List<&2, T.Player>, +votes: List<&2, T.Vot
   +base = render_boom_entries(players, votes, ep)
   +is_duet = U32.is_eq(U.players_count(players), 2)
   +npc1 = J.obj([
-    J.field_str("player_name", U.lang_text(lang, "🤖 Drama Bot", "🤖 Don Drama")),
+    J.field_str("player_name", U.lang_text(lang, "Drama Bot", "Don Drama")),
     J.field_u32("votes", U.count_votes_choice(votes, ep, "__NPC1__", 0)),
     J.field_u32("bravos", U.count_votes_choice(votes, bravo_slot(ep), "__NPC1__", 0))
   ])
   +npc2 = J.obj([
-    J.field_str("player_name", U.lang_text(lang, "🤖 Nosy Neighbor", "🤖 La Vecina Chismosa")),
+    J.field_str("player_name", U.lang_text(lang, "Nosy Neighbor", "La Vecina Chismosa")),
     J.field_u32("votes", U.count_votes_choice(votes, ep, "__NPC2__", 0)),
     J.field_u32("bravos", U.count_votes_choice(votes, bravo_slot(ep), "__NPC2__", 0))
   ])

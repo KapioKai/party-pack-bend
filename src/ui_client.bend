@@ -7,13 +7,28 @@ import ./ui_scene3d.bend as S3
 import ./ui_canvas.bend as CV
 import ./ui_audio.bend as AU
 import ./ui_custom.bend as CU
+import ./ui_spiral.bend as SP
+import ./ui_palette.bend as PAL
 
-# --- Exported Layout & 3D Scene Helpers ---
+# --- Exported Layout, Palette & 3D Scene Helpers ---
 def layout_css_vars(is_tv: Bool, vw: U32, vh: U32) -> String:
   L.layout_css_vars(is_tv, vw, vh)
 
+def world_palette_css_vars(game_id: String) -> String:
+  PAL.world_palette_css_vars(game_id)
+
+def tv_grid_layout(vw: U32, vh: U32, item_count: U32) -> String:
+  L.tv_grid_layout(vw, vh, item_count)
+
 def scene3d_state(state_json: String, vw: U32, vh: U32) -> String:
   S3.scene3d_json(state_json, vw, vh)
+
+# --- Exported Clue Spiral Layout Helpers ---
+def clue_spiral_slot_count() -> U32:
+  SP.clue_spiral_slot_count()
+
+def clue_spiral_layout(clue_count: U32, guess_count: U32) -> String:
+  SP.clue_spiral_layout(clue_count, guess_count)
 
 # --- Exported 2-Layer Canvas Studio Helpers ---
 def canvas_max_bytes() -> U32: CV.canvas_max_bytes()

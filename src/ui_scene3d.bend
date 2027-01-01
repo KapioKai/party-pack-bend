@@ -182,7 +182,7 @@ def ped_to_json(ped: Pedestal, avatar: String) -> String:
 
 def build_player_ped_json(+idx: U32, +total: U32, +is_podium: Bool, +max_sc: U32, +pj: J.JVal) -> String:
   +name = J.get_str(pj, "name", "Player")
-  +avatar = J.get_str(pj, "avatar", "😀")
+  +avatar = J.get_str(pj, "avatar", "star")
   +color = J.get_str(pj, "color", default_color(idx))
   +score = J.get_u32(pj, "score", 0)
   +submitted = J.get_bool(pj, "submitted", False{})

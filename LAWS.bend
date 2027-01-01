@@ -19,6 +19,8 @@ import ./src/custom_packs.bend as CP
 import ./src/ui_audio.bend as AU
 import ./src/engine.bend as Eng
 import ./src/asset_path.bend as AP
+import ./src/ui_spiral.bend as SP
+import ./src/ui_palette.bend as PAL
 
 # --- 1. Viewport & Non-Overlapping UI (src/ui_layout.bend) ---
 
@@ -856,3 +858,48 @@ law rejoin_by_normalized_name_finds_player:
     player_maybe_is_id(Eng.find_player_by_name(sample_players_2(), "  ana "), "p1"),
     player_maybe_is_none(Eng.find_player_by_name(sample_players_2(), "Nobody"))
   ) == True{} : Bool}
+
+# --- 13. Clue Spiral Layout Laws (src/ui_spiral.bend) ---
+
+law spiral_all_18_slots_in_bounds:
+  {SP.all_slots_valid() == True{} : Bool}
+
+law spiral_clears_center_hub:
+  {SP.all_slots_clear_hub() == True{} : Bool}
+
+law spiral_descends_downward:
+  {SP.outer_descends_below_inner() == True{} : Bool}
+
+# --- 14. Contrast Palette, TV Space-Fill & Adaptive Grid Laws ---
+
+law palette_all_worlds_wcag_aa:
+  {PAL.all_worlds_wcag_aa() == True{} : Bool}
+
+law palette_all_plaques_wcag_aaa:
+  {PAL.all_plaques_wcag_aaa() == True{} : Bool}
+
+law tv_stage_utilization_ge_78pct:
+  {L.bool_and_lazy(L.tv_stage_fills_viewport(1280, 720), _ =>
+   L.bool_and_lazy(L.tv_stage_fills_viewport(1920, 1080), _ =>
+   L.tv_stage_fills_viewport(3840, 2160))) == True{} : Bool}
+
+def tv_grids_ok_for_vp(+vw: U32, +vh: U32) -> Bool:
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 2), _ =>
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 3), _ =>
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 4), _ =>
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 5), _ =>
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 6), _ =>
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 7), _ =>
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 8), _ =>
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 9), _ =>
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 10), _ =>
+  L.bool_and_lazy(L.tv_grid_valid(vw, vh, 11), _ =>
+  L.tv_grid_valid(vw, vh, 12)))))))))))
+
+law tv_grid_non_overlapping_all_counts:
+  {L.bool_and_lazy(tv_grids_ok_for_vp(1280, 720), _ =>
+   tv_grids_ok_for_vp(1920, 1080)) == True{} : Bool}
+
+law tv_adaptive_text_bounds:
+  {L.bool_and_lazy(L.tv_adaptive_text_ok(1280, 720), _ =>
+   L.tv_adaptive_text_ok(1920, 1080)) == True{} : Bool}

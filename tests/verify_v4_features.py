@@ -560,7 +560,7 @@ def capture_browser_checks_and_screenshots(base: str, api: Api) -> None:
         page.on("pageerror", lambda e: page_errors.append(f"[{tag}] {e}"))
 
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(args=["--disable-dev-shm-usage"])
         try:
             # 1. Verify BendUI exports live + TV Hub + Duet badge + Custom Studio dialog
             room = api.create_room("en")
@@ -647,8 +647,14 @@ def capture_browser_checks_and_screenshots(base: str, api: Api) -> None:
             c_page.goto(f"{base}/", wait_until="domcontentloaded")
             c_page.wait_for_selector(".draw-layer-row", timeout=8000)
             c_page.wait_for_selector(".draw-canvas-wrap.is-transparent-studio", timeout=8000)
-            c_page.wait_for_selector(".dd-name-card", timeout=8000)
             c_page.wait_for_selector(".draw-flip-btn", timeout=8000)
+            c_page.wait_for_selector(".dd-next-name-btn", timeout=8000)
+            fs_check = c_page.evaluate("""() => ({
+                isFs: document.body.classList.contains('is-draw-fullscreen'),
+                sh: document.documentElement.scrollHeight,
+                ih: window.innerHeight
+            })""")
+            assert fs_check["isFs"] and fs_check["sh"] <= fs_check["ih"] + 2, f"Expected zero-scroll fullscreen draw: {fs_check}"
             box = c_page.locator(".draw-canvas").bounding_box()
             assert box is not None
             # Draw cartoon fighter head/body on Contour layer
@@ -670,18 +676,23 @@ def capture_browser_checks_and_screenshots(base: str, api: Api) -> None:
             c_page.mouse.up()
             # Test Flip button mirrors strokes cleanly
             c_page.locator(".draw-flip-btn").click()
+            c_page.wait_for_timeout(150)
+            c_page.screenshot(path=str(ART / "v4_canvas_2layer.png"))
+            # Open Stage 2 Fighter Weigh-In Naming Sheet!
+            c_page.locator(".dd-next-name-btn").click()
+            c_page.wait_for_selector(".dd-name-sheet:not([hidden])", timeout=5000)
+            c_page.wait_for_selector(".dd-name-card", timeout=5000)
             # Verify blank fighter name triggers validation error before allowing submit!
-            c_page.locator("button[type='submit']").click()
+            c_page.locator(".dd-name-sheet button[type='submit']").click()
             c_page.wait_for_selector("#dd-name-err:not([hidden])", timeout=3000)
             # Click random fighter name dice button!
             c_page.locator(".dd-rand-name-btn").click()
             picked_name = c_page.locator("#dd-name-in").input_value().strip()
             assert len(picked_name) > 0, "Random fighter name button did not fill name"
             c_page.wait_for_timeout(200)
-            c_page.screenshot(path=str(ART / "v4_canvas_2layer.png"))
-            log(f"PASS captured v4_canvas_2layer.png (transparent studio + Fill/Contour + Flip + name='{picked_name}')")
+            log(f"PASS captured v4_canvas_2layer.png (fullscreen + Stage 2 name='{picked_name}')")
             # Submit Champ #1 from phone UI
-            c_page.locator("button[type='submit']").click()
+            c_page.locator(".dd-name-sheet button[type='submit']").click()
             c_page.wait_for_timeout(400)
             c_ctx.close()
 
@@ -721,7 +732,21 @@ def capture_browser_checks_and_screenshots(base: str, api: Api) -> None:
             log(f"PASS captured v4_doodle_dynamic_tv.png ({dd_diag})")
             dtv_ctx.close()
 
-            # Quip Clash Round 3 Thriplash 3-box + Last Lash Medals screenshots
+            try:
+                g_ctx.close()
+            except Exception:
+                pass
+            try:
+                tv_ctx.close()
+            except Exception:
+                pass
+
+            # Quip Clash Round 3 Thriplash 3-box + Last Lash Medals screenshots (clean browser avoids compositor memory pressure)
+        finally:
+            browser.close()
+
+        browser_qc = p.chromium.launch(args=["--disable-dev-shm-usage"])
+        try:
             for mode, shot_name in [("thriplash", "v4_quip_thriplash_3box.png"), ("last_lash", "v4_quip_last_lash_medals.png")]:
                 rq = api.create_room("en")
                 qp = [api.join(rq, n) for n in ("Ana", "Leo", "Mia", "Sam")]
@@ -740,7 +765,7 @@ def capture_browser_checks_and_screenshots(base: str, api: Api) -> None:
                             api.skip(rq, qp[0])
                     else:
                         api.skip(rq, qp[0])
-                q_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+                q_ctx = browser_qc.new_context(viewport={"width": 390, "height": 844})
                 q_page = q_ctx.new_page()
                 watch(q_page, f"phone-qc-{mode}")
                 q_page.add_init_script(f"sessionStorage.setItem('partyPackBend.session', {json.dumps(json.dumps({'room': rq, 'player_id': qp[0]['player_id'], 'token': qp[0]['token'], 'name': 'Ana'}))});")
@@ -749,15 +774,12 @@ def capture_browser_checks_and_screenshots(base: str, api: Api) -> None:
                     q_page.wait_for_selector(".qc-triple-grid", timeout=8000)
                 else:
                     q_page.wait_for_selector(".ll-ballot-card", timeout=8000)
-                q_page.wait_for_timeout(250)
+                q_page.wait_for_timeout(300)
                 q_page.screenshot(path=str(ART / shot_name), animations="disabled", timeout=45000)
                 log(f"PASS captured {shot_name}")
                 q_ctx.close()
-
-            g_ctx.close()
-            tv_ctx.close()
         finally:
-            browser.close()
+            browser_qc.close()
 
     if console_errors:
         raise AssertionError(f"Browser console errors: {console_errors}")

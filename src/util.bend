@@ -403,7 +403,7 @@ def shuffle_strings(xs: List<&2, String>, seed: U32) -> U32 & List<&2, String>:
 
 # --- Player helpers ---
 def empty_player() -> T.Player:
-  T.PlayerRec{"", "", "", "😀", "#ff5e7e", 0, False{}}
+  T.PlayerRec{"", "", "", "star", "#ff5e7e", 0, False{}}
 
 def find_player_if(p: T.Player, rest: Unit -> Maybe<&2, T.Player>, eq: Bool) -> Maybe<&2, T.Player>:
   match eq:
