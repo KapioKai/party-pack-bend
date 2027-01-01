@@ -1,0 +1,349 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c02_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <filter id="c02_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="c02_soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="c02_sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#140d33"/>
+      <stop offset="40%" stop-color="#2e2163"/>
+      <stop offset="76%" stop-color="#60489e"/>
+      <stop offset="100%" stop-color="#b594cf"/>
+    </linearGradient>
+    <linearGradient id="c02_beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3f6ff" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#9ad4f7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c9a8e8" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="c02_moon_halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff9e3" stop-opacity="0.82"/>
+      <stop offset="42%" stop-color="#ffe7ad" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2e2163" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c02_lantern_glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffefad" stop-opacity="0.92"/>
+      <stop offset="40%" stop-color="#ffaa42" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ff7a33" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c02_glass_front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f9ff" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#7ec8f2" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#4e79c7" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="c02_glass_back" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5d7ec4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#87bde8" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="c02_cloud1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5d7f5"/>
+      <stop offset="100%" stop-color="#7c63a8"/>
+    </linearGradient>
+    <linearGradient id="c02_cloud2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3b3e8"/>
+      <stop offset="100%" stop-color="#4c3d82"/>
+    </linearGradient>
+    <linearGradient id="c02_frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dceeff"/>
+      <stop offset="48%" stop-color="#8aa8d9"/>
+      <stop offset="100%" stop-color="#f2e4ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="360" height="500" fill="#14102b"/>
+  <g clip-path="url(#c02_clip)">
+
+    <!-- Layer 1: Twilight Periwinkle-Violet Sky -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c02_sky)"/>
+    <circle cx="256" cy="108" r="96" fill="url(#c02_moon_halo)"/>
+    <circle cx="262.3" cy="241.4" r="1.1" fill="#ffeec2" opacity="0.55"/>
+    <circle cx="148.2" cy="44.8" r="1.1" fill="#ffeec2" opacity="0.69"/>
+    <circle cx="125.7" cy="105.3" r="1.4" fill="#ffeec2" opacity="0.85"/>
+    <circle cx="187.2" cy="316.2" r="1.0" fill="#d9f0ff" opacity="0.52"/>
+    <circle cx="256.6" cy="302.6" r="1.4" fill="#d9f0ff" opacity="0.73"/>
+    <circle cx="163.4" cy="317.9" r="1.2" fill="#ffffff" opacity="0.96"/>
+    <circle cx="295.2" cy="283.4" r="0.6" fill="#ffffff" opacity="0.59"/>
+    <circle cx="90.5" cy="93.4" r="1.0" fill="#ffeec2" opacity="0.92"/>
+    <circle cx="270.8" cy="92.1" r="1.8" fill="#ffeec2" opacity="0.61"/>
+    <circle cx="133.4" cy="125.8" r="1.0" fill="#ffffff" opacity="0.69"/>
+    <circle cx="328.2" cy="282.8" r="1.3" fill="#d9f0ff" opacity="0.87"/>
+    <circle cx="186.6" cy="217.3" r="1.0" fill="#ffeec2" opacity="0.53"/>
+    <circle cx="298.1" cy="322.1" r="0.7" fill="#d9f0ff" opacity="0.56"/>
+    <circle cx="28.7" cy="345.7" r="1.8" fill="#d9f0ff" opacity="0.66"/>
+    <circle cx="56.8" cy="332.8" r="0.8" fill="#ffeec2" opacity="0.91"/>
+    <circle cx="179.8" cy="263.5" r="1.8" fill="#ffffff" opacity="0.80"/>
+    <circle cx="198.6" cy="247.8" r="1.2" fill="#ffffff" opacity="0.68"/>
+    <circle cx="77.6" cy="268.4" r="1.1" fill="#ffffff" opacity="0.85"/>
+    <circle cx="32.2" cy="59.8" r="1.3" fill="#ffffff" opacity="0.53"/>
+    <circle cx="299.2" cy="294.9" r="1.6" fill="#d9f0ff" opacity="0.50"/>
+    <circle cx="26.0" cy="91.1" r="1.4" fill="#ffffff" opacity="0.87"/>
+    <circle cx="152.6" cy="347.2" r="1.7" fill="#d9f0ff" opacity="0.58"/>
+    <circle cx="179.9" cy="288.3" r="0.9" fill="#d9f0ff" opacity="0.80"/>
+    <circle cx="317.6" cy="83.7" r="0.9" fill="#ffffff" opacity="0.70"/>
+    <circle cx="49.8" cy="95.4" r="0.7" fill="#ffffff" opacity="0.96"/>
+    <circle cx="225.9" cy="195.1" r="1.6" fill="#ffeec2" opacity="0.82"/>
+    <circle cx="224.3" cy="325.9" r="1.1" fill="#d9f0ff" opacity="0.90"/>
+    <circle cx="120.9" cy="109.4" r="0.7" fill="#ffeec2" opacity="0.74"/>
+    <circle cx="265.7" cy="176.0" r="1.1" fill="#d9f0ff" opacity="0.74"/>
+    <circle cx="280.3" cy="108.0" r="1.7" fill="#ffeec2" opacity="0.80"/>
+    <circle cx="286.3" cy="343.6" r="1.4" fill="#ffffff" opacity="0.92"/>
+    <circle cx="138.6" cy="165.6" r="1.2" fill="#ffeec2" opacity="0.48"/>
+    <circle cx="260.0" cy="93.1" r="1.2" fill="#ffffff" opacity="0.63"/>
+    <circle cx="254.5" cy="219.3" r="0.9" fill="#ffeec2" opacity="0.95"/>
+    <circle cx="104.1" cy="328.7" r="1.6" fill="#ffffff" opacity="0.61"/>
+    <circle cx="310.5" cy="173.9" r="1.4" fill="#d9f0ff" opacity="0.82"/>
+    <circle cx="129.2" cy="72.6" r="1.7" fill="#d9f0ff" opacity="0.84"/>
+    <circle cx="28.5" cy="38.9" r="1.6" fill="#d9f0ff" opacity="0.82"/>
+    <circle cx="67.5" cy="51.9" r="0.7" fill="#d9f0ff" opacity="0.75"/>
+    <circle cx="322.3" cy="325.9" r="1.7" fill="#d9f0ff" opacity="0.59"/>
+    <circle cx="125.6" cy="257.8" r="0.9" fill="#ffeec2" opacity="0.85"/>
+    <circle cx="90.6" cy="247.4" r="1.6" fill="#ffeec2" opacity="0.69"/>
+    <path d="M255.3,115.6 L256.3,120.4 L261.1,121.4 L256.3,122.4 L255.3,127.1 L254.3,122.4 L249.6,121.4 L254.3,120.4 Z" fill="#ffeec2" opacity="0.92"/>
+    <path d="M185.7,172.8 L186.4,176.0 L189.6,176.7 L186.4,177.3 L185.7,180.5 L185.1,177.3 L181.9,176.7 L185.1,176.0 Z" fill="#ffffff" opacity="0.92"/>
+    <path d="M193.6,135.7 L194.5,140.1 L199.0,141.1 L194.5,142.0 L193.6,146.5 L192.7,142.0 L188.2,141.1 L192.7,140.1 Z" fill="#ffffff" opacity="0.92"/>
+    <path d="M187.8,260.2 L188.6,264.3 L192.8,265.2 L188.6,266.0 L187.8,270.2 L186.9,266.0 L182.8,265.2 L186.9,264.3 Z" fill="#d9f0ff" opacity="0.92"/>
+    <path d="M120.7,143.9 L121.4,147.3 L124.7,148.0 L121.4,148.7 L120.7,152.1 L120.0,148.7 L116.6,148.0 L120.0,147.3 Z" fill="#d9f0ff" opacity="0.92"/>
+    <path d="M209.0,281.3 L209.7,284.9 L213.3,285.6 L209.7,286.3 L209.0,289.9 L208.2,286.3 L204.7,285.6 L208.2,284.9 Z" fill="#d9f0ff" opacity="0.92"/>
+    <!-- Central rising starlight beam -->
+    <path d="M126,430 L218,108 L266,108 L228,430 Z" fill="url(#c02_beam)"/>
+
+    <!-- Layer 2: Paper Moon -->
+
+    <g filter="url(#c02_soft)">
+      <polygon points="210,112 232,70 268,60 300,86 304,126 276,154 236,150"
+               fill="#f7ecd2" stroke="#cbb892" stroke-width="1"/>
+      <polygon points="210,112 232,70 252,102" fill="#fffdf2"/>
+      <polygon points="232,70 268,60 252,102" fill="#f0e2c2"/>
+      <polygon points="268,60 300,86 272,96 252,102" fill="#fff9e6"/>
+      <polygon points="300,86 304,126 272,96" fill="#e6d4b1"/>
+      <polygon points="304,126 276,154 268,126 272,96" fill="#d8c39b"/>
+      <polygon points="276,154 236,150 252,102 268,126" fill="#e8d8b5"/>
+      <polygon points="236,150 210,112 252,102" fill="#dfd0ae"/>
+      <!-- Subtle folded paper creases -->
+      <polyline points="232,70 252,102 268,126 276,154" fill="none" stroke="#c7b289" stroke-width="0.9"/>
+      <polyline points="268,60 272,96 304,126" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.8"/>
+    </g>
+    <!-- Subtle swirling ribbon arc behind stairs -->
+    <path d="M36,196 Q116,136 184,184 Q248,228 326,154" fill="none" stroke="#dceeff" stroke-width="1.2" opacity="0.32" stroke-dasharray="4 5"/>
+
+    <!-- Layer 3: Back Spiral Staircase -->
+    <polygon points="166.1,309.4 112.7,308.8 112.7,314.0 166.1,313.6" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="112.7" y1="308.8" x2="112.7" y2="293.2" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="169.4,298.8 121.0,296.3 121.0,301.5 169.4,303.0" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="121.0" y1="296.3" x2="121.0" y2="281.0" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="174.0,288.5 134.7,284.4 134.7,289.6 174.0,292.7" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="134.7" y1="284.4" x2="134.7" y2="269.4" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="179.5,278.5 152.4,273.3 152.4,278.5 179.5,282.7" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="152.4" y1="273.3" x2="152.4" y2="258.5" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="185.7,269.1 172.7,263.2 172.7,268.4 185.7,273.3" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="172.7" y1="263.2" x2="172.7" y2="248.6" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="192.0,260.1 193.7,254.1 193.7,259.3 192.0,264.3" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="193.7" y1="254.1" x2="193.7" y2="239.7" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="198.1,251.7 213.8,246.1 213.8,251.3 198.1,255.9" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="213.8" y1="246.1" x2="213.8" y2="232.0" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="203.6,243.8 231.3,239.1 231.3,244.3 203.6,248.0" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="231.3" y1="239.1" x2="231.3" y2="225.2" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="208.1,236.3 244.8,232.9 244.8,238.1 208.1,240.5" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="244.8" y1="232.9" x2="244.8" y2="219.2" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="211.5,229.1 253.6,227.2 253.6,232.4 211.5,233.3" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="253.6" y1="227.2" x2="253.6" y2="213.8" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="213.7,222.0 257.2,221.8 257.2,227.0 213.7,226.2" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="257.2" y1="221.8" x2="257.2" y2="208.7" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="208.4,125.0 176.3,124.4 176.3,129.6 208.4,129.2" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="176.3" y1="124.4" x2="176.3" y2="113.9" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="211.3,114.8 182.6,112.7 182.6,117.9 211.3,119.0" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="182.6" y1="112.7" x2="182.6" y2="102.5" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <polygon points="214.8,104.8 192.0,101.5 192.0,106.7 214.8,109.0" fill="url(#c02_glass_back)" stroke="#c7e8ff" stroke-width="0.6" opacity="0.72"/>
+    <line x1="192.0" y1="101.5" x2="192.0" y2="91.5" stroke="#d1ebff" stroke-width="0.6" opacity="0.45"/>
+    <!-- Central slender glass spire axis -->
+    <line x1="166" y1="406" x2="222" y2="108" stroke="#e8f8ff" stroke-width="2.2" opacity="0.7"/>
+    <!-- Front Spiral Staircase -->
+    <polygon points="185.5,399.7 247.4,401.5 247.4,406.7 185.5,403.9" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="247.4" y1="401.5" x2="247.4" y2="383.5" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="247.4" cy="383.5" r="1.2" fill="#fff7d6"/>
+    <polygon points="184.6,392.8 238.2,396.5 238.2,401.7 184.6,397.0" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="238.2" y1="396.5" x2="238.2" y2="378.7" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="238.2" cy="378.7" r="1.2" fill="#fff7d6"/>
+    <polygon points="182.3,385.6 223.1,390.7 223.1,395.9 182.3,389.8" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="223.1" y1="390.7" x2="223.1" y2="373.2" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="223.1" cy="373.2" r="1.2" fill="#fff7d6"/>
+    <polygon points="178.9,377.9 203.8,384.1 203.8,389.3 178.9,382.1" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="203.8" y1="384.1" x2="203.8" y2="366.8" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="203.8" cy="366.8" r="1.2" fill="#fff7d6"/>
+    <polygon points="175.1,369.5 182.3,376.2 182.3,381.4 175.1,373.7" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="182.3" y1="376.2" x2="182.3" y2="359.2" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="182.3" cy="359.2" r="1.2" fill="#fff7d6"/>
+    <polygon points="171.2,360.6 160.7,367.2 160.7,372.4 171.2,364.8" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="160.7" y1="367.2" x2="160.7" y2="350.4" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="160.7" cy="350.4" r="1.2" fill="#fff7d6"/>
+    <polygon points="167.8,351.1 141.2,357.0 141.2,362.2 167.8,355.3" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="141.2" y1="357.0" x2="141.2" y2="340.5" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="141.2" cy="340.5" r="1.2" fill="#fff7d6"/>
+    <polygon points="165.3,341.2 125.5,345.8 125.5,351.0 165.3,345.4" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="125.5" y1="345.8" x2="125.5" y2="329.5" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="125.5" cy="329.5" r="1.2" fill="#fff7d6"/>
+    <polygon points="164.1,330.8 115.0,333.8 115.0,339.0 164.1,335.0" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="115.0" y1="333.8" x2="115.0" y2="317.8" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="115.0" cy="317.8" r="1.2" fill="#fff7d6"/>
+    <polygon points="164.3,320.1 110.6,321.4 110.6,326.6 164.3,324.3" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="110.6" y1="321.4" x2="110.6" y2="305.6" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="110.6" cy="305.6" r="1.2" fill="#fff7d6"/>
+    <polygon points="214.6,214.9 255.7,216.4 255.7,221.6 214.6,219.1" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="255.7" y1="216.4" x2="255.7" y2="203.5" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="255.7" cy="203.5" r="1.2" fill="#fff7d6"/>
+    <polygon points="214.4,207.7 249.5,210.7 249.5,215.9 214.4,211.9" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="249.5" y1="210.7" x2="249.5" y2="198.0" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="249.5" cy="198.0" r="1.2" fill="#fff7d6"/>
+    <polygon points="213.3,200.1 239.7,204.3 239.7,209.5 213.3,204.3" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="239.7" y1="204.3" x2="239.7" y2="191.9" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="239.7" cy="191.9" r="1.2" fill="#fff7d6"/>
+    <polygon points="211.7,192.1 227.3,197.1 227.3,202.3 211.7,196.3" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="227.3" y1="197.1" x2="227.3" y2="185.0" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="227.3" cy="185.0" r="1.2" fill="#fff7d6"/>
+    <polygon points="209.7,183.7 213.8,189.1 213.8,194.3 209.7,187.9" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="213.8" y1="189.1" x2="213.8" y2="177.1" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="213.8" cy="177.1" r="1.2" fill="#fff7d6"/>
+    <polygon points="207.9,174.8 200.7,180.0 200.7,185.2 207.9,179.0" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="200.7" y1="180.0" x2="200.7" y2="168.3" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="200.7" cy="168.3" r="1.2" fill="#fff7d6"/>
+    <polygon points="206.4,165.4 189.1,170.0 189.1,175.2 206.4,169.6" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="189.1" y1="170.0" x2="189.1" y2="158.6" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="189.1" cy="158.6" r="1.2" fill="#fff7d6"/>
+    <polygon points="205.5,155.6 180.3,159.3 180.3,164.5 205.5,159.8" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="180.3" y1="159.3" x2="180.3" y2="148.1" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="180.3" cy="148.1" r="1.2" fill="#fff7d6"/>
+    <polygon points="205.6,145.5 175.0,147.9 175.0,153.1 205.6,149.7" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="175.0" y1="147.9" x2="175.0" y2="136.9" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="175.0" cy="136.9" r="1.2" fill="#fff7d6"/>
+    <polygon points="206.5,135.3 173.6,136.2 173.6,141.4 206.5,139.5" fill="url(#c02_glass_front)" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="173.6" y1="136.2" x2="173.6" y2="125.4" stroke="#e8f9ff" stroke-width="0.85" opacity="0.85"/>
+    <circle cx="173.6" cy="125.4" r="1.2" fill="#fff7d6"/>
+
+    <!-- Floating Golden Paper Lanterns -->
+
+      <circle cx="72" cy="138" r="24.0" fill="url(#c02_lantern_glow)"/>
+      <line x1="72" y1="104.0" x2="72" y2="129.0" stroke="#ffe6ad" stroke-width="0.7" opacity="0.65"/>
+      <rect x="65.0" y="129.0" width="14.0" height="18.0" rx="5.0" fill="#ffbe55" stroke="#b85a1c" stroke-width="0.9"/>
+      <ellipse cx="72" cy="138" rx="3.8" ry="6.5" fill="#fff9d6"/>
+      <rect x="67.0" y="127.0" width="10.0" height="2.4" fill="#4d2817"/>
+      <rect x="67.0" y="146.5" width="10.0" height="2.4" fill="#4d2817"/>
+      <circle cx="118" cy="86" r="17.3" fill="url(#c02_lantern_glow)"/>
+      <line x1="118" y1="61.5" x2="118" y2="79.5" stroke="#ffe6ad" stroke-width="0.7" opacity="0.65"/>
+      <rect x="113.0" y="79.5" width="10.1" height="13.0" rx="3.6" fill="#ffbe55" stroke="#b85a1c" stroke-width="0.9"/>
+      <ellipse cx="118" cy="86" rx="2.7" ry="4.7" fill="#fff9d6"/>
+      <rect x="114.4" y="78.1" width="7.2" height="1.7" fill="#4d2817"/>
+      <rect x="114.4" y="92.1" width="7.2" height="1.7" fill="#4d2817"/>
+      <circle cx="288" cy="224" r="22.1" fill="url(#c02_lantern_glow)"/>
+      <line x1="288" y1="192.7" x2="288" y2="215.7" stroke="#ffe6ad" stroke-width="0.7" opacity="0.65"/>
+      <rect x="281.6" y="215.7" width="12.9" height="16.6" rx="4.6" fill="#ffbe55" stroke="#b85a1c" stroke-width="0.9"/>
+      <ellipse cx="288" cy="224" rx="3.5" ry="6.0" fill="#fff9d6"/>
+      <rect x="283.4" y="213.9" width="9.2" height="2.2" fill="#4d2817"/>
+      <rect x="283.4" y="231.8" width="9.2" height="2.2" fill="#4d2817"/>
+      <circle cx="82" cy="272" r="20.4" fill="url(#c02_lantern_glow)"/>
+      <line x1="82" y1="243.1" x2="82" y2="264.4" stroke="#ffe6ad" stroke-width="0.7" opacity="0.65"/>
+      <rect x="76.0" y="264.4" width="11.9" height="15.3" rx="4.2" fill="#ffbe55" stroke="#b85a1c" stroke-width="0.9"/>
+      <ellipse cx="82" cy="272" rx="3.2" ry="5.5" fill="#fff9d6"/>
+      <rect x="77.8" y="262.6" width="8.5" height="2.0" fill="#4d2817"/>
+      <rect x="77.8" y="279.2" width="8.5" height="2.0" fill="#4d2817"/>
+      <circle cx="274" cy="304" r="16.3" fill="url(#c02_lantern_glow)"/>
+      <line x1="274" y1="280.9" x2="274" y2="297.9" stroke="#ffe6ad" stroke-width="0.7" opacity="0.65"/>
+      <rect x="269.2" y="297.9" width="9.5" height="12.2" rx="3.4" fill="#ffbe55" stroke="#b85a1c" stroke-width="0.9"/>
+      <ellipse cx="274" cy="304" rx="2.6" ry="4.4" fill="#fff9d6"/>
+      <rect x="270.6" y="296.5" width="6.8" height="1.6" fill="#4d2817"/>
+      <rect x="270.6" y="309.8" width="6.8" height="1.6" fill="#4d2817"/>
+      <circle cx="154" cy="178" r="13.4" fill="url(#c02_lantern_glow)"/>
+      <line x1="154" y1="159.0" x2="154" y2="173.0" stroke="#ffe6ad" stroke-width="0.7" opacity="0.65"/>
+      <rect x="150.1" y="173.0" width="7.8" height="10.1" rx="2.8" fill="#ffbe55" stroke="#b85a1c" stroke-width="0.9"/>
+      <ellipse cx="154" cy="178" rx="2.1" ry="3.6" fill="#fff9d6"/>
+      <rect x="151.2" y="171.8" width="5.6" height="1.3" fill="#4d2817"/>
+      <rect x="151.2" y="182.8" width="5.6" height="1.3" fill="#4d2817"/>
+
+    <!-- Layer 4: Swirling Cloud Sea Foreground -->
+    <path d="M18,390 C44,358 84,356 108,376 C132,350 184,350 208,378 C236,348 288,348 318,374 C330,368 338,374 342,380 L342,482 L18,482 Z"
+          fill="url(#c02_cloud2)" opacity="0.88"/>
+    <path d="M18,420 C52,386 98,392 126,414 C156,388 210,390 236,418 C264,394 308,396 342,422 L342,482 L18,482 Z"
+          fill="url(#c02_cloud1)"/>
+    <path d="M30,424 C66,400 100,406 126,422 M162,418 C188,398 220,402 242,422 M268,422 C294,404 322,408 338,426"
+          fill="none" stroke="#fff7ff" stroke-width="2" stroke-linecap="round" opacity="0.62"/>
+    <path d="M18,452 C80,432 146,458 214,442 C264,430 308,448 342,442 L342,482 L18,482 Z"
+          fill="#3f2f70" opacity="0.72"/>
+  </g>
+
+    <g id="c02_frame_group">
+      <!-- Outer inked surround -->
+      <path d="M0,0 H360 V500 H0 Z M18,32 A14,14 0 0,1 32,18 H328 A14,14 0 0,1 342,32 V468 A14,14 0 0,1 328,482 H32 A14,14 0 0,1 18,468 Z"
+            fill="#14102b" fill-rule="evenodd"/>
+      <!-- Double metallic/parchment borders -->
+      <rect x="6" y="6" width="348" height="488" rx="19" fill="none" stroke="url(#c02_frame)" stroke-width="2.6"/>
+      <rect x="12" y="12" width="336" height="476" rx="16" fill="none" stroke="#e8f3ff" stroke-width="0.9" opacity="0.72"/>
+      <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#120e26" stroke-width="2.2"/>
+      <rect x="20" y="20" width="320" height="460" rx="12.5" fill="none" stroke="url(#c02_frame)" stroke-width="1.3" opacity="0.9"/>
+      
+      <g transform="translate(0,0) scale(1,1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c02_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#b9d8ff" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#b9d8ff" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c02_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#120e26" stroke="#b9d8ff" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#b9d8ff"/>
+        <circle cx="18" cy="48" r="1.8" fill="#b9d8ff"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8f3ff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8f3ff" opacity="0.7"/>
+      </g>
+      <g transform="translate(360,0) scale(-1,1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c02_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#b9d8ff" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#b9d8ff" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c02_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#120e26" stroke="#b9d8ff" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#b9d8ff"/>
+        <circle cx="18" cy="48" r="1.8" fill="#b9d8ff"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8f3ff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8f3ff" opacity="0.7"/>
+      </g>
+      <g transform="translate(0,500) scale(1,-1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c02_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#b9d8ff" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#b9d8ff" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c02_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#120e26" stroke="#b9d8ff" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#b9d8ff"/>
+        <circle cx="18" cy="48" r="1.8" fill="#b9d8ff"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8f3ff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8f3ff" opacity="0.7"/>
+      </g>
+      <g transform="translate(360,500) scale(-1,-1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c02_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#b9d8ff" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#b9d8ff" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c02_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#120e26" stroke="#b9d8ff" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#b9d8ff"/>
+        <circle cx="18" cy="48" r="1.8" fill="#b9d8ff"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8f3ff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8f3ff" opacity="0.7"/>
+      </g>
+      
+      <path d="M180,9 L190,15 L180,21 L170,15 Z" fill="url(#c02_frame)" stroke="#120e26" stroke-width="1.2"/>
+      <circle cx="180" cy="15" r="2.2" fill="#e8f3ff"/>
+      <path d="M142,15 L164,15 M196,15 L218,15" stroke="#b9d8ff" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M180,479 L190,485 L180,491 L170,485 Z" fill="url(#c02_frame)" stroke="#120e26" stroke-width="1.2"/>
+      <circle cx="180" cy="485" r="2.2" fill="#e8f3ff"/>
+      <path d="M142,485 L164,485 M196,485 L218,485" stroke="#b9d8ff" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M11,250 L16,241 L21,250 L16,259 Z" fill="url(#c02_frame)" stroke="#120e26" stroke-width="1.1"/>
+      <path d="M339,250 L344,241 L349,250 L344,259 Z" fill="url(#c02_frame)" stroke="#120e26" stroke-width="1.1"/>
+    
+    </g>
+</svg>

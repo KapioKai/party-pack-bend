@@ -32,7 +32,7 @@ import BendUI from './ui_bend.mjs';
   const I18N = {
     en: {
       appTitle: 'Party Pack Bend',
-      lobbyTag: '10 original offline party games for your living room',
+      lobbyTag: '11 original offline party games for your living room',
       roomCode: 'Room Code',
       scanToJoin: 'Scan with your phone or visit:',
       playersJoined: 'Players',
@@ -237,11 +237,57 @@ import BendUI from './ui_bend.mjs';
       cfMvp: 'Chore MVP: {name}',
       cfMostSelfish: 'Most Selfish: {name}',
       cfRecentFeed: 'House Feed',
-      cfNoFeed: 'Quiet… for now.'
+      cfNoFeed: 'Quiet… for now.',
+      // Dream Deck
+      drmStoryteller: 'Storyteller',
+      drmStorytellerYou: 'You are the Storyteller!',
+      drmDeckCount: '{n} cards left',
+      drmWaitClue: '{name} is dreaming up a clue…',
+      drmWaitClueSub: 'Admire your hand while you wait!',
+      drmPickCardClue: 'Pick a card & write a clue',
+      drmClueLabel: 'Poetic clue',
+      drmCluePlaceholder: 'A fleeting whisper or phrase…',
+      drmSendClue: 'Send Clue',
+      drmNeedCard: 'Pick a card from your hand first.',
+      drmNeedClue: 'Write a short clue for your card.',
+      drmPickDecoy: 'Pick a card that matches the clue!',
+      drmPlayDecoy: 'Play Decoy',
+      drmWaitDecoys: 'Players are picking matching cards…',
+      drmDecoySent: 'Decoy locked in — watch the table!',
+      drmProgressSubmitted: '{done} / {total} cards in',
+      drmProgressVotes: '{done} / {total} votes in',
+      drmVotePrompt: 'Which card belongs to the Storyteller?',
+      drmWaitVotes: 'Players are guessing the Storyteller’s card…',
+      drmVoteBtn: 'Vote #{n}',
+      drmYourCard: 'Your Card',
+      drmVoted: 'Vote locked in!',
+      drmStorytellerWaitVote: 'Your clue is out — watch the guesses roll in!',
+      drmPhantom: 'Phantom',
+      drmRevealTitle: 'The Dream Revealed',
+      drmOutcomeSweet: 'Sweet Spot! Storyteller & finders score!',
+      drmOutcomeAll: 'Too Easy! Everyone found it (+2 to others)',
+      drmOutcomeNone: 'Too Cryptic! Nobody found it (+2 to others)',
+      drmOutcomeDuoHit: 'Mind Sync! Direct Hit (+3 each)',
+      drmOutcomeDuoMiss: 'Missed Connection! (+2 Phantom)',
+      drmZoomCard: 'Zoom card',
+      drmCloseZoom: 'Close',
+      drmCardNum: 'Card #{n}',
+      drmNoVotes: 'No votes',
+      drmRoundPts: 'Round',
+      // Android APK Download
+      apkCardTitle: 'Android App',
+      apkCardDesc: 'Scan or tap for APK',
+      apkCardBadge: 'APK',
+      apkDialogTitle: 'Download Android App',
+      apkDialogBody: 'Scan with your Android camera or tap Download to install the standalone Party Pack Bend controller.',
+      apkDownloadBtn: 'Download APK',
+      apkShowQr: 'Share QR',
+      apkInstallHint: 'If Android asks, enable “Install unknown apps” for your browser. (Optional — web play works with zero install!)',
+      apkClose: 'Close'
     },
     es: {
       appTitle: 'Party Pack Bend',
-      lobbyTag: '10 juegos originales de fiesta sin internet para tu sala',
+      lobbyTag: '11 juegos originales de fiesta sin internet para tu sala',
       roomCode: 'Código de Sala',
       scanToJoin: 'Escanea con tu cel o entra a:',
       playersJoined: 'Jugadores',
@@ -446,7 +492,53 @@ import BendUI from './ui_bend.mjs';
       cfMvp: 'MVP de Tareas: {name}',
       cfMostSelfish: 'Más Egoísta: {name}',
       cfRecentFeed: 'Actividad en Casa',
-      cfNoFeed: 'Todo tranquilo… por ahora.'
+      cfNoFeed: 'Todo tranquilo… por ahora.',
+      // Dream Deck / Baraja de Sueños
+      drmStoryteller: 'Narrador',
+      drmStorytellerYou: '¡Eres el Narrador!',
+      drmDeckCount: '{n} cartas restantes',
+      drmWaitClue: '{name} está imaginando una pista…',
+      drmWaitClueSub: '¡Observa tus cartas mientras esperas!',
+      drmPickCardClue: 'Elige una carta y escribe una pista',
+      drmClueLabel: 'Pista poética',
+      drmCluePlaceholder: 'Un susurro o frase fugaz…',
+      drmSendClue: 'Enviar Pista',
+      drmNeedCard: 'Primero elige una carta de tu mano.',
+      drmNeedClue: 'Escribe una pista corta para tu carta.',
+      drmPickDecoy: '¡Elige una carta que combine con la pista!',
+      drmPlayDecoy: 'Jugar Señuelo',
+      drmWaitDecoys: 'Los jugadores eligen su carta señuelo…',
+      drmDecoySent: '¡Señuelo listo — mira la mesa!',
+      drmProgressSubmitted: '{done} / {total} cartas listas',
+      drmProgressVotes: '{done} / {total} votos listos',
+      drmVotePrompt: '¿Cuál carta es la del Narrador?',
+      drmWaitVotes: 'Los jugadores votan por la carta del Narrador…',
+      drmVoteBtn: 'Votar #{n}',
+      drmYourCard: 'Tu Carta',
+      drmVoted: '¡Voto registrado!',
+      drmStorytellerWaitVote: 'Tu pista está en la mesa — ¡mira cómo votan!',
+      drmPhantom: 'Fantasma',
+      drmRevealTitle: 'El Sueño Revelado',
+      drmOutcomeSweet: '¡En el punto exacto! ¡Narrador y acertantes suman!',
+      drmOutcomeAll: '¡Muy fácil! Todos acertaron (+2 a los demás)',
+      drmOutcomeNone: '¡Muy difícil! Nadie acertó (+2 a los demás)',
+      drmOutcomeDuoHit: '¡Mentes conectadas! Acierto (+3 c/u)',
+      drmOutcomeDuoMiss: '¡Sin conexión! (+2 Fantasma)',
+      drmZoomCard: 'Ampliar carta',
+      drmCloseZoom: 'Cerrar',
+      drmCardNum: 'Carta #{n}',
+      drmNoVotes: 'Sin votos',
+      drmRoundPts: 'Ronda',
+      // Android APK Download
+      apkCardTitle: 'App Android',
+      apkCardDesc: 'Escanea o toca el APK',
+      apkCardBadge: 'APK',
+      apkDialogTitle: 'Descargar App Android',
+      apkDialogBody: 'Escanea con la cámara de tu Android o toca Descargar para instalar el control de Party Pack Bend.',
+      apkDownloadBtn: 'Descargar APK',
+      apkShowQr: 'Ver QR',
+      apkInstallHint: 'Si Android lo pide, activa “Instalar apps desconocidas” para tu navegador. (¡Opcional: en el navegador no hace falta instalar nada!)',
+      apkClose: 'Cerrar'
     }
   };
 
@@ -460,7 +552,8 @@ import BendUI from './ui_bend.mjs';
     flea_market:     { icon: '🏷️', title_en: 'Flea Market', title_es: 'Mercado de Curiosidades', pack: 'Pitch', min: 2, desc_en: 'Haggle & hype junk items', desc_es: 'Regatea y vende chacharas' },
     housemate_chaos: { icon: '🎭', title_en: 'Housemate Chaos', title_es: 'Caos de Roomies', pack: 'Drama', min: 2, desc_en: 'Reality-TV secret traits', desc_es: 'Drama con rasgos secretos' },
     sort_sprint:     { icon: '📶', title_en: 'Sort Sprint', title_es: 'Carrera de Orden', pack: 'Team', min: 2, desc_en: 'Team timeline ranking', desc_es: 'Ordena en equipo' },
-    chores_from_hell:{ icon: '🧹', title_en: 'Chores from Hell', title_es: 'Tareas del Caos', pack: 'Co-op', min: 2, desc_en: 'Co-op tasks vs. greed', desc_es: 'Tareas vs. tentación' }
+    chores_from_hell:{ icon: '🧹', title_en: 'Chores from Hell', title_es: 'Tareas del Caos', pack: 'Co-op', min: 2, desc_en: 'Co-op tasks vs. greed', desc_es: 'Tareas vs. tentación' },
+    dream_deck:      { icon: '🌙', title_en: 'Dream Deck', title_es: 'Baraja de Sueños', pack: 'Story', min: 2, desc_en: 'Poetic clues & dream cards', desc_es: 'Pistas poéticas y cartas' }
   };
   const GAME_ORDER = Object.keys(GAME_META);
 
@@ -1059,11 +1152,22 @@ import BendUI from './ui_bend.mjs';
   function updateTvBackdrop(st) {
     if (ROLE !== 'tv') return;
     const img = document.getElementById('tv-stage-backdrop');
-    if (!img || !hasPartyAssets()) return;
+    if (!img) return;
     const isLobby = !st || st.phase === 'lobby' || st.game_id === 'lobby';
-    const nextUrl = isLobby
-      ? asStr(window.PartyAssets.lobbyBanner())
-      : asStr(window.PartyAssets.stageBg(asStr(st.game_id)));
+    const gid = asStr(st && st.game_id);
+    let nextUrl = '';
+    if (isLobby) {
+      nextUrl = hasPartyAssets() ? asStr(window.PartyAssets.lobbyBanner()) : '';
+    } else if (hasPartyAssets()) {
+      const candidate = asStr(window.PartyAssets.stageBg(gid));
+      const lobbyFallback = asStr(window.PartyAssets.lobbyBanner());
+      if (candidate && (gid !== 'dream_deck' || candidate !== lobbyFallback)) {
+        nextUrl = candidate;
+      }
+    }
+    if (!nextUrl && gid === 'dream_deck') {
+      nextUrl = assetUrl('/dream_cards/stage_bg.svg');
+    }
     if (nextUrl) {
       if (img.getAttribute('src') !== nextUrl) {
         img.setAttribute('src', nextUrl);
@@ -1623,6 +1727,230 @@ import BendUI from './ui_bend.mjs';
     return app.serverBase ? `${app.serverBase}${path}` : path;
   }
 
+  function assetUrl(path) {
+    const raw = asStr(path).trim();
+    if (!raw) return '';
+    if (/^(https?:|data:|blob:|tauri:|file:)/i.test(raw)) return raw;
+    const norm = raw.startsWith('/') ? raw : `/${raw}`;
+    if (!app.serverBase && (window.location.protocol === 'file:' || IS_TAURI)) {
+      return `.${norm}`;
+    }
+    return apiUrl(norm);
+  }
+
+  function dreamLocalFallbackPath(path) {
+    const raw = asStr(path).trim();
+    if (!raw || /^(https?:|data:|blob:|tauri:|file:)/i.test(raw)) return '';
+    return `.${raw.startsWith('/') ? raw : `/${raw}`}`;
+  }
+
+  function buildDreamCardImg(rawPath, alt = '', cls = 'dream-card-img') {
+    const src = assetUrl(rawPath);
+    const localSrc = dreamLocalFallbackPath(rawPath);
+    const img = el('img', {
+      class: cls,
+      src,
+      alt,
+      decoding: 'sync',
+      draggable: 'false'
+    });
+    if (localSrc && IS_TAURI && src !== localSrc) {
+      img.addEventListener('error', () => {
+        if (!img.dataset.fellBackLocal) {
+          img.dataset.fellBackLocal = '1';
+          img.setAttribute('src', localSrc);
+        }
+      }, { once: true });
+    }
+    return img;
+  }
+
+  let dreamLightboxEl = null;
+
+  function ensureDreamLightbox() {
+    if (dreamLightboxEl && dreamLightboxEl.isConnected) return dreamLightboxEl;
+    const dlg = el('dialog', {
+      id: 'dream-card-lightbox',
+      class: 'dream-lightbox',
+      closedby: 'any',
+      'aria-label': t('drmZoomCard')
+    });
+    // Light-dismiss fallback for browsers lacking HTMLDialogElement.prototype.closedBy (e.g. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dlg.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
+      dlg.addEventListener('pointerup', (e) => { if (pressedOutside && isOutside(e)) dlg.close(); });
+    }
+    document.body.appendChild(dlg);
+    dreamLightboxEl = dlg;
+    return dlg;
+  }
+
+  function buildDreamMoonSvg(cls = 'dream-pill-icon') {
+    return svgEl('svg', { viewBox: '0 0 24 24', class: cls, fill: 'currentColor', 'aria-hidden': 'true' },
+      svgEl('path', { d: 'M14.5 2.5a9.5 9.5 0 1 0 7 15.9A8 8 0 0 1 14.5 2.5z' }));
+  }
+
+  function buildDreamSparkSvg(cls = 'dream-pill-icon') {
+    return svgEl('svg', { viewBox: '0 0 24 24', class: cls, fill: 'currentColor', 'aria-hidden': 'true' },
+      svgEl('path', { d: 'M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z' }));
+  }
+
+  function buildDreamCrownMiniSvg(cls = 'dream-pill-icon') {
+    return svgEl('svg', { viewBox: '0 0 24 24', class: cls, fill: 'currentColor', 'aria-hidden': 'true' },
+      svgEl('path', { d: 'M3 18l1.6-10 4.6 4 2.8-5.5 2.8 5.5 4.6-4L21 18H3zm1 2h16v2H4v-2z' }));
+  }
+
+  function apkDownloadUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const publicBase = sanitizeServerBase(params.get('public'));
+    const proto = window.location.protocol === 'https:' ? 'https:' : 'http:';
+    const base = publicBase || app.serverBase || `${proto}//${window.location.host}`;
+    return `${base.replace(/\/+$/, '')}/download/party-pack-bend.apk`;
+  }
+
+  let apkQrDialogEl = null;
+  function ensureApkQrDialog() {
+    if (apkQrDialogEl && document.body.contains(apkQrDialogEl)) return apkQrDialogEl;
+    const dlg = el('dialog', { id: 'apk-qr-dialog', class: 'dream-lightbox apk-qr-dialog', closedby: 'any', 'aria-label': t('apkDialogTitle') });
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      dlg.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
+      dlg.addEventListener('pointerup', (e) => { if (pressedOutside && isOutside(e)) dlg.close(); });
+    }
+    document.body.appendChild(dlg);
+    apkQrDialogEl = dlg;
+    return dlg;
+  }
+
+  function openApkQrDialog() {
+    const dlg = ensureApkQrDialog();
+    const url = apkDownloadUrl();
+    const displayUrl = url.replace(/^https?:\/\//, '');
+    dlg.setAttribute('aria-label', t('apkDialogTitle'));
+    const closeBtn = el('button', {
+      type: 'submit',
+      class: 'btn btn-secondary btn-chip',
+      autofocus: true,
+      text: `✕ ${t('apkClose')}`
+    });
+    const header = el('form', { method: 'dialog', class: 'dream-lightbox-head' },
+      el('div', { class: 'badge-row' },
+        el('span', { class: 'pill pill-teal', text: t('apkCardBadge') }),
+        el('strong', { class: 'apk-dialog-title', text: t('apkDialogTitle') })
+      ),
+      closeBtn
+    );
+    const body = el('div', { class: 'apk-dialog-body' },
+      el('p', { class: 'apk-dialog-desc', text: t('apkDialogBody') }),
+      el('div', { class: 'qr-frame apk-qr-frame-lg' }, buildQrSvg(url, `${t('apkDialogTitle')} ${url}`)),
+      el('p', { class: 'join-url-hint apk-url-hint', text: displayUrl }),
+      el('a', {
+        href: url,
+        download: 'party-pack-bend.apk',
+        class: 'btn btn-primary btn-block'
+      }, `⬇ ${t('apkDownloadBtn')}`),
+      el('p', { class: 'small-note apk-install-note', text: t('apkInstallHint') })
+    );
+    replaceChildrenSafe(dlg, header, body);
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function openDreamLightbox({ image, num, whisper, ownerLabel, isStoryteller, isPhantom, voteSummary }) {
+    const dlg = ensureDreamLightbox();
+    dlg.setAttribute('aria-label', num ? t('drmCardNum', { n: num }) : t('drmZoomCard'));
+    const badges = [];
+    if (num) badges.push(el('span', { class: 'pill pill-amber', text: `#${num}` }));
+    if (isStoryteller) badges.push(el('span', { class: 'pill pill-amber' }, buildDreamCrownMiniSvg(), ` ${t('drmStoryteller')}`));
+    if (isPhantom) badges.push(el('span', { class: 'pill pill-ghost', text: `👻 ${t('drmPhantom')}` }));
+    if (ownerLabel && !isPhantom) badges.push(el('span', { class: 'pill pill-teal', text: ownerLabel }));
+    if (voteSummary) badges.push(el('span', { class: 'pill pill-ghost', text: voteSummary }));
+
+    const closeBtn = el('button', {
+      type: 'submit',
+      class: 'btn btn-secondary btn-chip dream-lightbox-close',
+      autofocus: true,
+      text: `✕ ${t('drmCloseZoom')}`
+    });
+    const header = el('form', { method: 'dialog', class: 'dream-lightbox-head' },
+      el('div', { class: 'badge-row' }, badges),
+      closeBtn
+    );
+    const frameCls = ['dream-lightbox-frame'];
+    if (isStoryteller) frameCls.push('is-storyteller-win');
+    if (isPhantom) frameCls.push('is-phantom');
+    const body = el('div', { class: frameCls.join(' ') },
+      buildDreamCardImg(image, whisper || (num ? t('drmCardNum', { n: num }) : ''), 'dream-lightbox-img')
+    );
+    const footer = whisper
+      ? el('p', { class: 'dream-lightbox-whisper', text: `“${whisper}”` })
+      : null;
+
+    replaceChildrenSafe(dlg, header, body, footer);
+    if (typeof dlg.showModal === 'function') {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+  }
+
+  function buildZoomIconSvg() {
+    return svgEl('svg', {
+      viewBox: '0 0 24 24',
+      class: 'dream-zoom-svg',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': 2.4,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'aria-hidden': 'true'
+    },
+      svgEl('circle', { cx: 11, cy: 11, r: 7 }),
+      svgEl('line', { x1: 16.5, y1: 16.5, x2: 21, y2: 21 }),
+      svgEl('line', { x1: 11, y1: 8, x2: 11, y2: 14 }),
+      svgEl('line', { x1: 8, y1: 11, x2: 14, y2: 11 })
+    );
+  }
+
+  function buildDreamZoomBtn(cardInfo) {
+    return el('button', {
+      type: 'button',
+      class: 'dream-zoom-btn',
+      'aria-label': t('drmZoomCard'),
+      title: t('drmZoomCard'),
+      onClick: (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openDreamLightbox(cardInfo);
+      }
+    }, buildZoomIconSvg());
+  }
+
+  function buildDreamCrownSvg() {
+    return svgEl('svg', {
+      viewBox: '0 0 24 24',
+      class: 'dream-crown-svg',
+      'aria-hidden': 'true'
+    },
+      svgEl('path', {
+        d: 'M3 18L2 7l5.5 4.5L12 5l4.5 6.5L22 7l-1 11H3z',
+        fill: '#f7b731',
+        stroke: '#070606',
+        'stroke-width': 1.8,
+        'stroke-linejoin': 'round'
+      }),
+      svgEl('rect', { x: 3.5, y: 18, width: 17, height: 2.5, rx: 0.8, fill: '#070606' })
+    );
+  }
+
   function applyBendLayout() {
     try {
       const raw = BendUI.layout_css_vars(ROLE === 'tv', window.innerWidth, window.innerHeight);
@@ -2003,6 +2331,12 @@ import BendUI from './ui_bend.mjs';
         if (ph === 'day') return 'chores_from_hell_day';
         if (ph === 'day_summary') return 'chores_from_hell_end';
         break;
+      case 'dream_deck':
+        if (ph === 'clue') return 'dream_deck_clue';
+        if (ph === 'decoy') return '';
+        if (ph === 'vote') return 'dream_deck_vote';
+        if (ph === 'reveal') return 'reveal_time';
+        break;
       default:
         break;
     }
@@ -2233,15 +2567,25 @@ import BendUI from './ui_bend.mjs';
       if (gid === 'sort_sprint' && ph === 'place') {
         parts.push(`cur:${asStr(v.current_item)}:${asArr(v.placed).length}`);
       }
+      if (gid === 'dream_deck') {
+        parts.push(`ist:${v.is_storyteller ? 1 : 0}`);
+        if (ph === 'decoy') parts.push(`hs:${v.has_submitted ? 1 : 0}`);
+        if (ph === 'vote') parts.push(`hv:${v.has_voted ? 1 : 0}`, `tc:${asArr(v.table_cards).length}`);
+        if (ph === 'clue') parts.push(`hn:${asArr(v.hand).length}`);
+      }
       // NOTE: Deliberately EXCLUDE live feeds from screen key:
       // clue_babble (clues, guesses), slide_sabotage (cheers, groans, current_slide),
-      // chores_from_hell (family_score, selfish_count, selfish_alert, partner_clue, recent_feed).
+      // chores_from_hell (family_score, selfish_count, selfish_alert, partner_clue, recent_feed),
+      // dream_deck (submitted_count, votes_count, needed_count).
     } else {
       if (v.cursor !== undefined) parts.push(`c:${v.cursor}`);
       if (v.stage !== undefined) parts.push(`st:${v.stage}`);
       if (v.slide_num !== undefined) parts.push(`sl:${v.slide_num}`);
       if (gid === 'sort_sprint' && ph === 'place') {
         parts.push(`cur:${asStr(v.current_item)}:${asArr(v.placed).length}`);
+      }
+      if (gid === 'dream_deck' && ph === 'vote') {
+        parts.push(`tc:${asArr(v.table_cards).length}`);
       }
     }
     return parts.join('|');
@@ -2315,6 +2659,12 @@ import BendUI from './ui_bend.mjs';
           svgEl('rect', { x: 4, y: 14, width: 4, height: 6, rx: 0.5 }),
           svgEl('rect', { x: 10, y: 9, width: 4, height: 11, rx: 0.5 }),
           svgEl('rect', { x: 16, y: 4, width: 4, height: 16, rx: 0.5 }));
+      case 'dream_deck':
+        return svgEl('svg', base,
+          svgEl('rect', { x: 5, y: 3, width: 14, height: 18, rx: 2 }),
+          svgEl('path', { d: 'M13.5 8.5a3.8 3.8 0 1 0 0 6.5 3.1 3.1 0 1 1 0-6.5z', fill: 'currentColor' }),
+          svgEl('circle', { cx: 15.2, cy: 7.4, r: 0.75, fill: 'currentColor', stroke: 'none' }),
+          svgEl('line', { x1: 8.5, y1: 17.5, x2: 15.5, y2: 17.5 }));
       case 'chores_from_hell':
       default:
         return svgEl('svg', base,
@@ -2335,9 +2685,28 @@ import BendUI from './ui_bend.mjs';
         const title = app.lang === 'es' ? asStr(g.title_es, meta.title_es || id) : asStr(g.title_en, meta.title_en || id);
         const desc = app.lang === 'es' ? meta.desc_es : meta.desc_en;
         const num = String(i + 1).padStart(2, '0');
-        const cardUrl = hasPartyAssets() ? asStr(window.PartyAssets.gameCard(id)) : '';
+        const partyCardUrl = hasPartyAssets() ? asStr(window.PartyAssets.gameCard(id)) : '';
+        const cardUrl = partyCardUrl || (id === 'dream_deck' ? assetUrl('/dream_cards/lobby_card.svg') : '');
         const descText = compactPhone ? `${desc} · ${t('minPlayers', { n: asNum(g.min_players, meta.min) })}` : desc;
         if (cardUrl) {
+          const artImg = el('img', {
+            class: 'game-card-art',
+            src: cardUrl,
+            alt: '',
+            decoding: id === 'dream_deck' ? 'sync' : 'async',
+            loading: compactPhone ? 'lazy' : false
+          });
+          if (id === 'dream_deck' && !partyCardUrl && IS_TAURI) {
+            const localCardUrl = dreamLocalFallbackPath('/dream_cards/lobby_card.svg');
+            if (localCardUrl && cardUrl !== localCardUrl) {
+              artImg.addEventListener('error', () => {
+                if (!artImg.dataset.fellBackLocal) {
+                  artImg.dataset.fellBackLocal = '1';
+                  artImg.setAttribute('src', localCardUrl);
+                }
+              }, { once: true });
+            }
+          }
           return el('button', {
             type: 'button',
             class: `game-card as-press has-art ${isSel ? 'is-selected' : ''}`,
@@ -2346,13 +2715,7 @@ import BendUI from './ui_bend.mjs';
             onClick: () => onSelect(id)
           },
             el('div', { class: 'game-card-media' },
-              el('img', {
-                class: 'game-card-art',
-                src: cardUrl,
-                alt: '',
-                decoding: 'async',
-                loading: compactPhone ? 'lazy' : false
-              }),
+              artImg,
               el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: isSel ? '● ' + num : num })
             ),
             el('div', { class: 'game-card-body' },
@@ -2377,7 +2740,23 @@ import BendUI from './ui_bend.mjs';
             el('div', { class: 'game-card-desc', text: descText })
           )
         );
-      })
+      }),
+      !compactPhone
+        ? el('button', {
+          type: 'button',
+          id: 'tv-apk-slot-btn',
+          class: 'apk-slot-card as-press',
+          'aria-label': `${t('apkDialogTitle')} — ${t('apkCardDesc')}`,
+          onClick: () => openApkQrDialog()
+        },
+          el('span', { class: 'apk-slot-badge', text: t('apkCardBadge') }),
+          el('div', { class: 'apk-slot-qr' }, buildQrSvg(apkDownloadUrl(), `${t('apkDialogTitle')} ${apkDownloadUrl()}`)),
+          el('div', { class: 'apk-slot-body' },
+            el('div', { class: 'apk-slot-title', text: t('apkCardTitle') }),
+            el('div', { class: 'apk-slot-desc', text: t('apkCardDesc') })
+          )
+        )
+        : null
     );
   }
 
@@ -2850,10 +3229,33 @@ import BendUI from './ui_bend.mjs';
           : el('li', { class: 'muted', text: t('cfNoFeed') }));
       }
     }
+
+    // Dream Deck live decoy/vote progress counters
+    if (gid === 'dream_deck' && (ph === 'decoy' || ph === 'vote')) {
+      const done = ph === 'decoy' ? asNum(v.submitted_count) : asNum(v.votes_count);
+      const total = Math.max(1, asNum(v.needed_count, 1));
+      const pct = Math.max(0, Math.min(100, (done / total) * 100));
+      const txt = document.getElementById('dd-progress-text');
+      if (txt) {
+        txt.textContent = t(ph === 'decoy' ? 'drmProgressSubmitted' : 'drmProgressVotes', { done, total: asNum(v.needed_count) });
+      }
+      const fill = document.getElementById('dd-progress-fill');
+      if (fill) {
+        fill.style.inlineSize = `${pct}%`;
+        fill.classList.toggle('is-success', done >= asNum(v.needed_count) && asNum(v.needed_count) > 0);
+      }
+      const bar = document.getElementById('dd-progress-bar');
+      if (bar) {
+        bar.setAttribute('aria-valuenow', String(done));
+        bar.setAttribute('aria-valuemax', String(asNum(v.needed_count)));
+      }
+      const pGrid = document.getElementById('live-players-grid');
+      if (pGrid) pGrid.replaceWith(buildPlayerChips(st.players, true, true));
+    }
   }
 
   /* ------------------------------------------------------------------ */
-  /* 12. All 10 Games Renderers (TV & Phone)                            */
+  /* 12. All 11 Games Renderers (TV & Phone)                            */
   /* ------------------------------------------------------------------ */
   function renderGameView(st, isTv) {
     const gid = asStr(st.game_id);
@@ -4027,6 +4429,440 @@ import BendUI from './ui_bend.mjs';
       }
     }
 
+    /* ---- 11. DREAM DECK (Baraja de Sueños) ---- */
+    if (gid === 'dream_deck') {
+      const roundNum = asNum(st.round, 1);
+      const buildClueBanner = (clueText, storytellerName, rightMeta = null) =>
+        el('div', { class: 'dream-clue-banner' },
+          el('div', { class: 'dream-clue-meta' },
+            el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${t('drmStoryteller')}: ${asStr(storytellerName, '?')}`),
+            rightMeta
+          ),
+          el('p', { class: 'dream-clue-text', text: `“${asStr(clueText)}”` })
+        );
+
+      const buildProgressInline = (done, total, i18nKey, compact = false) => {
+        const safeTotal = Math.max(1, asNum(total, 1));
+        const pct = Math.max(0, Math.min(100, (asNum(done) / safeTotal) * 100));
+        return el('div', { class: `dream-progress-wrap ${compact ? 'is-compact' : ''}` },
+          el('div', {
+            id: 'dd-progress-bar',
+            class: `progress-bar-lg ${compact ? 'dream-progress-bar-sm' : ''}`,
+            role: 'progressbar',
+            'aria-valuenow': asNum(done),
+            'aria-valuemin': 0,
+            'aria-valuemax': asNum(total)
+          },
+            el('div', {
+              id: 'dd-progress-fill',
+              class: `progress-bar-fill ${asNum(done) >= asNum(total) && asNum(total) > 0 ? 'is-success' : ''}`,
+              style: { inlineSize: `${pct}%` }
+            })
+          ),
+          el('span', {
+            id: 'dd-progress-text',
+            class: compact ? 'pill pill-teal dream-progress-pill' : 'progress-stat',
+            'aria-live': 'polite',
+            text: t(i18nKey, { done: asNum(done), total: asNum(total) })
+          })
+        );
+      };
+
+      const buildHandGrid = (hand, interactive, selectedIdx, onPick) =>
+        el('div', { class: 'dream-hand-grid', role: interactive ? 'group' : undefined },
+          asArr(hand).map((card) => {
+            const idx = asNum(card.idx);
+            const isPicked = interactive && selectedIdx !== null && Number(selectedIdx) === idx;
+            const whisper = asStr(card.whisper);
+            const cardInfo = { image: asStr(card.image), whisper, num: null };
+            const inner = [
+              el('div', { class: 'dream-card-art-wrap' },
+                buildDreamCardImg(card.image, whisper || t('drmCardNum', { n: idx + 1 }), 'dream-card-img'),
+                isPicked ? el('span', { class: 'dream-picked-badge', 'aria-hidden': 'true', text: '✓' }) : null
+              ),
+              whisper ? el('span', { class: 'dream-card-whisper', text: whisper }) : null
+            ];
+            return el('div', { class: `dream-hand-slot ${isPicked ? 'is-picked' : ''}`, dataset: { cardIdx: String(idx) } },
+              interactive
+                ? el('button', {
+                  type: 'button',
+                  class: 'dream-hand-card',
+                  'aria-pressed': isPicked ? 'true' : 'false',
+                  onClick: () => onPick(idx, card)
+                }, inner)
+                : el('div', { class: 'dream-hand-card is-readonly' }, inner),
+              buildDreamZoomBtn(cardInfo)
+            );
+          })
+        );
+
+      const syncHandSelection = (gridEl, pickedIdx, previewEl, pickedCard) => {
+        gridEl.querySelectorAll('.dream-hand-slot').forEach((slot) => {
+          const match = Number(slot.dataset.cardIdx) === Number(pickedIdx);
+          slot.classList.toggle('is-picked', match);
+          const btn = slot.querySelector('.dream-hand-card');
+          if (btn) btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+          const wrap = slot.querySelector('.dream-card-art-wrap');
+          const oldBadge = wrap ? wrap.querySelector('.dream-picked-badge') : null;
+          if (match && wrap && !oldBadge) {
+            wrap.appendChild(el('span', { class: 'dream-picked-badge', 'aria-hidden': 'true', text: '✓' }));
+          } else if (!match && oldBadge) {
+            oldBadge.remove();
+          }
+        });
+        if (previewEl) {
+          const w = pickedCard ? asStr(pickedCard.whisper) : '';
+          previewEl.textContent = w ? `“${w}”` : '';
+          previewEl.hidden = !w;
+        }
+      };
+
+      const buildDecorativeFan = () =>
+        el('div', { class: 'dream-fan-stage', 'aria-hidden': 'true' },
+          el('div', { class: 'dream-fan-card is-left' },
+            svgEl('svg', { viewBox: '0 0 120 166', class: 'dream-back-svg' },
+              svgEl('rect', { x: 4, y: 4, width: 112, height: 158, rx: 6, fill: '#1b1917', stroke: '#f7b731', 'stroke-width': 3 }),
+              svgEl('rect', { x: 12, y: 12, width: 96, height: 142, rx: 3, fill: 'none', stroke: 'rgba(246,241,231,0.35)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }),
+              svgEl('circle', { cx: 60, cy: 83, r: 22, fill: 'none', stroke: '#d4ff3f', 'stroke-width': 2 }),
+              svgEl('path', { d: 'M60 51l6 20 20 6-20 6-6 20-6-20-20-6 20-6z', fill: '#f7b731' })
+            )
+          ),
+          el('div', { class: 'dream-fan-card is-center' },
+            svgEl('svg', { viewBox: '0 0 120 166', class: 'dream-back-svg' },
+              svgEl('rect', { x: 4, y: 4, width: 112, height: 158, rx: 6, fill: '#221f1c', stroke: '#d4ff3f', 'stroke-width': 3.5 }),
+              svgEl('rect', { x: 12, y: 12, width: 96, height: 142, rx: 3, fill: 'none', stroke: '#f7b731', 'stroke-width': 1.8 }),
+              svgEl('path', { d: 'M72 56a28 28 0 1 0 0 54 22 22 0 1 1 0-54z', fill: '#f7b731', stroke: '#070606', 'stroke-width': 2 }),
+              svgEl('circle', { cx: 78, cy: 52, r: 4, fill: '#d4ff3f' }),
+              svgEl('circle', { cx: 88, cy: 70, r: 2.6, fill: '#f6f1e7' }),
+              svgEl('circle', { cx: 38, cy: 118, r: 3, fill: '#f04e23' })
+            )
+          ),
+          el('div', { class: 'dream-fan-card is-right' },
+            svgEl('svg', { viewBox: '0 0 120 166', class: 'dream-back-svg' },
+              svgEl('rect', { x: 4, y: 4, width: 112, height: 158, rx: 6, fill: '#1b1917', stroke: '#f04e23', 'stroke-width': 3 }),
+              svgEl('rect', { x: 12, y: 12, width: 96, height: 142, rx: 3, fill: 'none', stroke: 'rgba(246,241,231,0.35)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }),
+              svgEl('polygon', { points: '60,44 82,83 60,122 38,83', fill: 'none', stroke: '#f04e23', 'stroke-width': 2.5 }),
+              svgEl('circle', { cx: 60, cy: 83, r: 10, fill: '#f6f1e7' })
+            )
+          )
+        );
+
+      if (ph === 'clue') {
+        const deckPill = el('span', { class: 'pill pill-ghost', text: t('drmDeckCount', { n: asNum(v.deck_count) }) });
+        if (isTv) {
+          return el('section', { class: 'card card-amber dream-stage-card center-stage' },
+            el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+              el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${t('drmStoryteller')}`),
+              deckPill
+            ),
+            buildDecorativeFan(),
+            el('h1', { class: 'prompt-headline', text: t('drmWaitClue', { name: asStr(v.storyteller_name, '?') }) }),
+            buildPlayerChips(st.players, false, true)
+          );
+        }
+        const hand = asArr(v.hand);
+        if (!v.is_storyteller) {
+          return el('section', { class: 'form-stack dream-phone-shell' },
+            el('div', { class: 'card card-accent center-stage dream-compact-card' },
+              el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+                el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${asStr(v.storyteller_name, '?')}`),
+                deckPill
+              ),
+              el('h1', { class: 'phone-prompt', text: t('drmWaitClue', { name: asStr(v.storyteller_name, '?') }) }),
+              el('p', { class: 'small-note', text: t('drmWaitClueSub') })
+            ),
+            hand.length ? buildHandGrid(hand, false, null, null) : null
+          );
+        }
+        const cardDraftKey = `dd_card_${roundNum}`;
+        const clueDraftKey = `dd_clue_${roundNum}`;
+        let selectedIdx = app.drafts[cardDraftKey] !== undefined ? Number(app.drafts[cardDraftKey]) : null;
+        if (selectedIdx !== null && !hand.some((c) => asNum(c.idx) === selectedIdx)) selectedIdx = null;
+        const pickedInit = selectedIdx !== null ? hand.find((c) => asNum(c.idx) === selectedIdx) : null;
+        const previewEl = el('p', {
+          class: 'dream-picked-whisper',
+          hidden: !(pickedInit && pickedInit.whisper),
+          text: pickedInit && pickedInit.whisper ? `“${asStr(pickedInit.whisper)}”` : ''
+        });
+        const errBox = el('div', { class: 'field-error', role: 'alert', hidden: true });
+        const clueIn = el('input', {
+          type: 'text',
+          id: 'dd-clue-input',
+          maxlength: 100,
+          autocomplete: 'off',
+          value: asStr(app.drafts[clueDraftKey]),
+          placeholder: t('drmCluePlaceholder'),
+          onInput: (e) => {
+            app.drafts[clueDraftKey] = e.target.value;
+            clueIn.removeAttribute('aria-invalid');
+            errBox.hidden = true;
+          }
+        });
+        const submitBtn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('drmSendClue') });
+        const handGrid = buildHandGrid(hand, true, selectedIdx, (idx, card) => {
+          selectedIdx = idx;
+          app.drafts[cardDraftKey] = idx;
+          errBox.hidden = true;
+          syncHandSelection(handGrid, idx, previewEl, card);
+        });
+        const doSubmit = () => {
+          const clue = clueIn.value.trim();
+          if (selectedIdx === null) {
+            errBox.hidden = false;
+            errBox.textContent = t('drmNeedCard');
+            return;
+          }
+          if (!clue) {
+            errBox.hidden = false;
+            errBox.textContent = t('drmNeedClue');
+            clueIn.setAttribute('aria-invalid', 'true');
+            clueIn.focus();
+            return;
+          }
+          errBox.hidden = true;
+          clueIn.removeAttribute('aria-invalid');
+          sendAction('submit_clue', { card_idx: Number(selectedIdx), clue }, {
+            btn: submitBtn,
+            onSuccess: () => {
+              delete app.drafts[cardDraftKey];
+              delete app.drafts[clueDraftKey];
+            }
+          });
+        };
+        bindImeEnter(clueIn, doSubmit);
+        const form = el('form', { class: 'card form-stack dream-clue-form', onSubmit: (e) => { e.preventDefault(); doSubmit(); } },
+          previewEl,
+          el('div', { class: 'field' },
+            el('label', { for: 'dd-clue-input', text: t('drmClueLabel') }),
+            clueIn
+          ),
+          errBox,
+          submitBtn
+        );
+        return el('section', { class: 'form-stack dream-phone-shell' },
+          el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
+            el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${t('drmStorytellerYou')}`),
+            deckPill
+          ),
+          el('h1', { class: 'phone-prompt', text: t('drmPickCardClue') }),
+          handGrid,
+          form
+        );
+      }
+
+      if (ph === 'decoy') {
+        const subCount = asNum(v.submitted_count);
+        const needCount = asNum(v.needed_count);
+        if (isTv) {
+          return el('section', { class: 'card card-accent dream-stage-card center-stage' },
+            buildClueBanner(v.clue, v.storyteller_name),
+            el('h1', { class: 'section-title', text: t('drmWaitDecoys') }),
+            buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false),
+            buildPlayerChips(st.players, true, true)
+          );
+        }
+        if (v.is_storyteller) {
+          return el('section', { class: 'card card-amber center-stage form-stack' },
+            buildClueBanner(v.clue, v.storyteller_name),
+            el('p', { class: 'phone-prompt', text: t('drmWaitDecoys') }),
+            buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false)
+          );
+        }
+        if (v.has_submitted) {
+          return el('section', { class: 'card card-teal center-stage form-stack' },
+            el('div', { class: 'broadcast-stamp-wrap as-stamp', 'aria-hidden': 'true' }, buildSubmittedStampSvg()),
+            el('h1', { class: 'stage-title', text: t('drmDecoySent') }),
+            buildClueBanner(v.clue, v.storyteller_name),
+            buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false)
+          );
+        }
+        const hand = asArr(v.hand);
+        const decoyDraftKey = `dd_decoy_${roundNum}`;
+        let selectedIdx = app.drafts[decoyDraftKey] !== undefined ? Number(app.drafts[decoyDraftKey]) : null;
+        if (selectedIdx !== null && !hand.some((c) => asNum(c.idx) === selectedIdx)) selectedIdx = null;
+        const pickedInit = selectedIdx !== null ? hand.find((c) => asNum(c.idx) === selectedIdx) : null;
+        const previewEl = el('p', {
+          class: 'dream-picked-whisper',
+          hidden: !(pickedInit && pickedInit.whisper),
+          text: pickedInit && pickedInit.whisper ? `“${asStr(pickedInit.whisper)}”` : ''
+        });
+        const errBox = el('div', { class: 'field-error', role: 'alert', hidden: true });
+        const playBtn = el('button', {
+          type: 'button',
+          class: 'btn btn-primary btn-xl btn-block',
+          text: t('drmPlayDecoy'),
+          onClick: () => {
+            if (selectedIdx === null) {
+              errBox.hidden = false;
+              errBox.textContent = t('drmNeedCard');
+              return;
+            }
+            errBox.hidden = true;
+            sendAction('submit_decoy', { card_idx: Number(selectedIdx) }, {
+              btn: playBtn,
+              onSuccess: () => { delete app.drafts[decoyDraftKey]; }
+            });
+          }
+        });
+        const handGrid = buildHandGrid(hand, true, selectedIdx, (idx, card) => {
+          selectedIdx = idx;
+          app.drafts[decoyDraftKey] = idx;
+          errBox.hidden = true;
+          syncHandSelection(handGrid, idx, previewEl, card);
+        });
+        return el('section', { class: 'form-stack dream-phone-shell' },
+          buildClueBanner(v.clue, v.storyteller_name, buildProgressInline(subCount, needCount, 'drmProgressSubmitted', true)),
+          el('h1', { class: 'phone-prompt', text: t('drmPickDecoy') }),
+          handGrid,
+          el('div', { class: 'card form-stack dream-action-bar' },
+            previewEl,
+            errBox,
+            playBtn
+          )
+        );
+      }
+
+      if (ph === 'vote') {
+        const tableCards = asArr(v.table_cards);
+        const voteCount = asNum(v.votes_count);
+        const needCount = asNum(v.needed_count);
+        const canVote = !isTv && !v.is_storyteller && !v.has_voted;
+        const gallery = el('div', {
+          class: `dream-gallery ${isTv ? 'dream-gallery-tv' : 'dream-gallery-phone'}`,
+          dataset: { count: String(tableCards.length) }
+        },
+          tableCards.map((card, idx) => {
+            const num = idx + 1;
+            const isMine = !isTv && Boolean(card.is_mine);
+            const cardInfo = {
+              image: asStr(card.image),
+              num,
+              whisper: '',
+              ownerLabel: isMine ? t('drmYourCard') : ''
+            };
+            const frameCls = ['dream-card-frame'];
+            if (isMine) frameCls.push('is-mine');
+            return el('div', { class: 'dream-table-slot' },
+              el('div', { class: frameCls.join(' ') },
+                buildDreamCardImg(card.image, t('drmCardNum', { n: num }), 'dream-card-img'),
+                el('span', { class: 'dream-num-stamp', text: `#${num}` }),
+                isMine ? el('span', { class: 'dream-mine-stamp', text: t('drmYourCard') }) : null,
+                buildDreamZoomBtn(cardInfo)
+              ),
+              canVote
+                ? el('button', {
+                  type: 'button',
+                  class: isMine ? 'btn btn-ghost btn-block dream-vote-btn' : 'btn btn-peri btn-block dream-vote-btn',
+                  disabled: isMine,
+                  text: isMine ? t('drmYourCard') : t('drmVoteBtn', { n: num }),
+                  onClick: (e) => sendAction('vote', { choice: card.id }, { btn: e.currentTarget })
+                })
+                : null
+            );
+          })
+        );
+        if (isTv) {
+          return el('section', { class: 'card card-accent dream-stage-card dream-tv-board' },
+            buildClueBanner(v.clue, v.storyteller_name, buildProgressInline(voteCount, needCount, 'drmProgressVotes', true)),
+            gallery
+          );
+        }
+        return el('section', { class: 'form-stack dream-phone-shell' },
+          buildClueBanner(v.clue, v.storyteller_name, buildProgressInline(voteCount, needCount, 'drmProgressVotes', true)),
+          v.is_storyteller
+            ? el('p', { class: 'pill pill-amber pill-wrap dream-status-pill' }, buildDreamMoonSvg(), ` ${t('drmStorytellerWaitVote')}`)
+            : v.has_voted
+              ? el('p', { class: 'pill pill-lime pill-wrap dream-status-pill', text: `✓ ${t('drmVoted')}` })
+              : el('h1', { class: 'phone-prompt', text: t('drmVotePrompt') }),
+          gallery
+        );
+      }
+
+      if (ph === 'reveal') {
+        const tableCards = asArr(v.table_cards);
+        const deltas = asArr(v.round_deltas);
+        const outcomeMap = {
+          sweet: { cls: 'is-sweet', svgIcon: buildDreamSparkSvg, label: t('drmOutcomeSweet') },
+          all: { cls: 'is-miss', icon: '😅', label: t('drmOutcomeAll') },
+          none: { cls: 'is-miss', icon: '🌫️', label: t('drmOutcomeNone') },
+          duo_hit: { cls: 'is-sweet', svgIcon: buildDreamSparkSvg, label: t('drmOutcomeDuoHit') },
+          duo_miss: { cls: 'is-miss', icon: '🌑', label: t('drmOutcomeDuoMiss') }
+        };
+        const out = outcomeMap[asStr(v.outcome)] || outcomeMap.sweet;
+        const gallery = el('div', {
+          class: `dream-gallery dream-gallery-reveal ${isTv ? 'dream-gallery-tv' : 'dream-gallery-phone'}`,
+          dataset: { count: String(tableCards.length) }
+        },
+          tableCards.map((card, idx) => {
+            const num = idx + 1;
+            const isSt = Boolean(card.is_storyteller);
+            const isPh = Boolean(card.is_phantom);
+            const votes = asArr(card.votes);
+            const vc = asNum(card.vote_count, votes.length);
+            const ownerText = isPh ? t('drmPhantom') : asStr(card.owner_name, '?');
+            const voteText = vc === 0 ? t('drmNoVotes') : (vc === 1 ? t('voteSingle') : t('votesCount', { n: vc }));
+            const frameCls = ['dream-card-frame'];
+            if (isSt) frameCls.push('is-storyteller-win', 'as-stamp');
+            if (isPh) frameCls.push('is-phantom');
+            const cardInfo = {
+              image: asStr(card.image),
+              num,
+              whisper: '',
+              ownerLabel: ownerText,
+              isStoryteller: isSt,
+              isPhantom: isPh,
+              voteSummary: voteText
+            };
+            return el('div', { class: 'dream-table-slot dream-reveal-slot' },
+              el('div', { class: frameCls.join(' ') },
+                buildDreamCardImg(card.image, t('drmCardNum', { n: num }), 'dream-card-img'),
+                el('span', { class: 'dream-num-stamp', text: `#${num}` }),
+                isSt ? el('span', { class: 'dream-crown-badge', title: t('drmStoryteller') }, buildDreamCrownSvg()) : null,
+                isPh ? el('span', { class: 'dream-phantom-stamp', text: `👻 ${t('drmPhantom')}` }) : null,
+                buildDreamZoomBtn(cardInfo)
+              ),
+              el('div', { class: 'dream-reveal-meta' },
+                isSt
+                  ? el('span', { class: 'pill pill-amber dream-owner-pill' }, buildDreamCrownMiniSvg(), ` ${ownerText}`)
+                  : el('span', { class: `pill ${isPh ? 'pill-ghost' : 'pill-teal'} dream-owner-pill`, text: ownerText }),
+                el('div', { class: 'dream-voters-strip' },
+                  votes.length
+                    ? votes.map((vp) => el('span', { class: 'dream-voter-pill', title: asStr(vp.name) },
+                      buildAvatarDot(vp, 'dream-voter-avatar'),
+                      el('span', { class: 'dream-voter-name', text: asStr(vp.name) })
+                    ))
+                    : el('span', { class: 'dream-no-votes', text: t('drmNoVotes') })
+                )
+              )
+            );
+          })
+        );
+        const deltasRow = deltas.length
+          ? el('div', { class: 'dream-deltas-row', 'aria-label': t('drmRoundPts') },
+            deltas.map((d) => {
+              const dv = asNum(d.delta);
+              return el('div', { class: `dream-delta-pill ${dv > 0 ? 'is-plus' : ''}` },
+                buildAvatarDot(d, 'dream-delta-avatar'),
+                el('span', { class: 'dream-delta-name', text: asStr(d.name) }),
+                el('strong', { class: 'dream-delta-val', text: dv > 0 ? `+${dv}` : String(dv) })
+              );
+            })
+          )
+          : null;
+        return el('section', { class: `card ${out.cls === 'is-sweet' ? 'card-amber' : 'card-coral'} dream-stage-card dream-tv-board` },
+          el('div', { class: 'dream-reveal-head' },
+            buildClueBanner(v.clue, v.storyteller_name),
+            el('div', { class: `dream-outcome-banner ${out.cls}` },
+              out.svgIcon ? out.svgIcon() : el('span', { 'aria-hidden': 'true', text: out.icon }),
+              el('span', { text: out.label })
+            )
+          ),
+          gallery,
+          deltasRow
+        );
+      }
+    }
+
     /* Fallback generic view if a phase name is unexpected */
     return el('section', { class: 'card center-stage' },
       el('h1', { class: 'stage-title', text: asStr(st.game_title, gameTitle(gid)) }),
@@ -4404,6 +5240,24 @@ import BendUI from './ui_bend.mjs';
       );
     }
 
+    const apkBar = !IS_TAURI
+      ? el('div', { class: 'apk-phone-bar', id: 'phone-apk-bar' },
+        el('a', {
+          href: apkDownloadUrl(),
+          download: 'party-pack-bend.apk',
+          id: 'phone-apk-download-link',
+          class: 'btn btn-teal'
+        }, `⬇ ${t('apkDownloadBtn')}`),
+        el('button', {
+          type: 'button',
+          id: 'phone-apk-qr-btn',
+          class: 'btn btn-secondary apk-share-btn',
+          text: t('apkShowQr'),
+          onClick: () => openApkQrDialog()
+        })
+      )
+      : null;
+
     const langToggle = el('button', {
       type: 'button',
       class: 'btn btn-ghost btn-chip',
@@ -4411,7 +5265,7 @@ import BendUI from './ui_bend.mjs';
       text: app.lang === 'es' ? '🇺🇸 English' : '🇲🇽 Español (MX)',
       onClick: () => { app.lang = app.lang === 'es' ? 'en' : 'es'; document.documentElement.lang = app.lang === 'es' ? 'es-MX' : 'en'; renderPhoneJoin(); }
     });
-    replaceChildrenSafe(main, form, serverBox, langToggle);
+    replaceChildrenSafe(main, form, apkBar, serverBox, langToggle);
   }
 
   function renderPhone(st) {

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c40_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <linearGradient id="c40_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E2B4F"/>
+      <stop offset="42%" stop-color="#4A5680"/>
+      <stop offset="78%" stop-color="#B6818E"/>
+      <stop offset="100%" stop-color="#F0C5A2"/>
+    </linearGradient>
+    <linearGradient id="c40_sea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1F6B75"/>
+      <stop offset="35%" stop-color="#124B5B"/>
+      <stop offset="75%" stop-color="#0B2E3E"/>
+      <stop offset="100%" stop-color="#071E2A"/>
+    </linearGradient>
+    <linearGradient id="c40_shell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C7A652"/>
+      <stop offset="45%" stop-color="#2B7A69"/>
+      <stop offset="100%" stop-color="#174242"/>
+    </linearGradient>
+    <linearGradient id="c40_skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4D8A78"/>
+      <stop offset="55%" stop-color="#2E6058"/>
+      <stop offset="100%" stop-color="#1B3B3B"/>
+    </linearGradient>
+    <linearGradient id="c40_water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D8F9FA" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#6ED6DE" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#B8F5F7" stop-opacity="0.2"/>
+    </linearGradient>
+    <radialGradient id="c40_lantern" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="45%" stop-color="#FFBD55" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#E87A3A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c40_hill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#659C5F"/>
+      <stop offset="60%" stop-color="#356B4E"/>
+      <stop offset="100%" stop-color="#1F443A"/>
+    </linearGradient>
+    <filter id="c40_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#c40_clip)">
+    <!-- Layer 1: Twilight Sky & Horizon Mist -->
+    <rect x="18" y="18" width="324" height="260" fill="url(#c40_sky)"/>
+    <circle cx="88" cy="76" r="1.4" fill="#FFF7DF"/>
+    <circle cx="136" cy="54" r="1.8" fill="#FFF7DF"/>
+    <circle cx="242" cy="64" r="1.5" fill="#FFF7DF"/>
+    <circle cx="292" cy="96" r="2.0" fill="#FFF7DF"/>
+    <circle cx="56" cy="118" r="1.2" fill="#FFF7DF"/>
+    <path d="M 278,52 A 16,16 0 1 0 298,74 A 13,13 0 1 1 278,52 Z" fill="#FFF4D8" opacity="0.85"/>
+    <!-- Floating glowing sky lanterns rising from village -->
+    <g filter="url(#c40_glow)">
+      <circle cx="148" cy="112" r="9" fill="url(#c40_lantern)"/>
+      <rect x="145.5" y="109" width="5" height="6" rx="1.5" fill="#FFE69A"/>
+      <circle cx="222" cy="94" r="8" fill="url(#c40_lantern)"/>
+      <rect x="219.5" y="91" width="5" height="6" rx="1.5" fill="#FFE69A"/>
+      <circle cx="196" cy="68" r="6" fill="url(#c40_lantern)"/>
+      <rect x="194" y="66" width="4" height="4.5" rx="1" fill="#FFE69A"/>
+    </g>
+
+    <!-- Layer 2: Serene Misty Teal-to-Emerald Sea -->
+    <rect x="18" y="268" width="324" height="214" fill="url(#c40_sea)"/>
+    <path d="M 18,268 Q 98,258 180,268 Q 262,278 342,268 L 342,292 Q 180,282 18,292 Z" fill="#F0C5A2" opacity="0.22"/>
+    <path d="M 18,314 Q 90,304 166,314 Q 254,324 342,312" fill="none" stroke="#85E0DE" stroke-width="1.2" opacity="0.28"/>
+    <path d="M 18,396 Q 112,386 202,398 Q 274,408 342,396" fill="none" stroke="#85E0DE" stroke-width="1.4" opacity="0.24"/>
+    <path d="M 18,442 Q 124,432 224,444 Q 288,452 342,440" fill="none" stroke="#62C7CC" stroke-width="1.2" opacity="0.22"/>
+
+    <!-- Bioluminescent floating jellyfish in foreground water -->
+    <g opacity="0.82">
+      <path d="M 54,424 A 12,10 0 0 1 78,424 Z" fill="#9AF7FF" filter="url(#c40_glow)"/>
+      <path d="M 58,424 Q 55,440 60,452 M 66,424 Q 68,444 63,456 M 74,424 Q 77,438 72,450" fill="none" stroke="#88EBF5" stroke-width="0.9"/>
+      <path d="M 284,412 A 10,8 0 0 1 304,412 Z" fill="#A6F5FF" filter="url(#c40_glow)"/>
+      <path d="M 288,412 Q 286,426 290,436 M 294,412 Q 296,428 292,440 M 300,412 Q 302,424 298,434" fill="none" stroke="#88EBF5" stroke-width="0.8"/>
+    </g>
+
+    <!-- Layer 3: Ancient Swimming Sea Turtle -->
+    <g id="c40_turtle">
+      <!-- Hind flippers -->
+      <path d="M 122,360 C 98,370 84,386 92,396 C 108,396 128,382 142,368 Z" fill="url(#c40_skin)" stroke="#0E2626" stroke-width="1.2"/>
+      <!-- Front right flipper (far) -->
+      <path d="M 254,352 C 284,354 306,368 310,382 C 292,386 266,374 244,364 Z" fill="#214D4A" stroke="#0E2626" stroke-width="1.1"/>
+      <!-- Majestic gentle turtle head & neck -->
+      <path d="M 256,336 C 280,322 304,310 318,318 C 330,325 330,340 316,348 C 298,354 274,350 256,352 Z" fill="url(#c40_skin)" stroke="#0E2626" stroke-width="1.3"/>
+      <circle cx="308" cy="328" r="3.4" fill="#132121"/>
+      <circle cx="309" cy="327" r="1.2" fill="#FFF7DC"/>
+      <path d="M 310,340 Q 320,339 325,335" fill="none" stroke="#152E2C" stroke-width="1.0"/>
+      <!-- Turtle mosaic shell base -->
+      <path d="M 94,354 C 98,274 274,274 276,354 C 242,374 128,374 94,354 Z" fill="url(#c40_shell)" stroke="#122B2B" stroke-width="1.8"/>
+      <!-- Mosaic tiles -->
+      <polygon points="161.0,286.0 168.6,294.0 161.0,302.0 153.4,294.0" fill="#E8B75A" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="179.0,286.0 186.6,294.0 179.0,302.0 171.4,294.0" fill="#2C8E7D" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="197.0,286.0 204.6,294.0 197.0,302.0 189.4,294.0" fill="#4AB3A3" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="215.0,286.0 222.6,294.0 215.0,302.0 207.4,294.0" fill="#C77D4A" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="145.0,304.0 154.2,312.0 145.0,320.0 135.8,312.0" fill="#4AB3A3" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="167.0,304.0 176.2,312.0 167.0,320.0 157.8,312.0" fill="#C77D4A" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="189.0,304.0 198.2,312.0 189.0,320.0 179.8,312.0" fill="#377B69" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="211.0,304.0 220.2,312.0 211.0,320.0 201.8,312.0" fill="#F0CF7F" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="233.0,304.0 242.2,312.0 233.0,320.0 223.8,312.0" fill="#E8B75A" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="133.6,322.0 145.0,330.0 133.6,338.0 122.2,330.0" fill="#377B69" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="160.8,322.0 172.2,330.0 160.8,338.0 149.4,330.0" fill="#F0CF7F" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="188.0,322.0 199.4,330.0 188.0,338.0 176.6,330.0" fill="#E8B75A" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="215.2,322.0 226.6,330.0 215.2,338.0 203.8,330.0" fill="#2C8E7D" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="242.4,322.0 253.8,330.0 242.4,338.0 231.0,330.0" fill="#4AB3A3" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="144.5,340.0 156.7,348.0 144.5,356.0 132.3,348.0" fill="#E8B75A" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="173.5,340.0 185.7,348.0 173.5,356.0 161.3,348.0" fill="#2C8E7D" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="202.5,340.0 214.7,348.0 202.5,356.0 190.3,348.0" fill="#4AB3A3" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <polygon points="231.5,340.0 243.7,348.0 231.5,356.0 219.3,348.0" fill="#C77D4A" stroke="#122B2E" stroke-width="1.0" opacity="0.88"/>
+      <!-- Shell rim scalloped skirt -->
+      <path d="M 90,350 Q 186,382 280,348 Q 272,366 250,368 Q 184,386 112,366 Q 94,362 90,350 Z" fill="#E8C06C" stroke="#142C2C" stroke-width="1.2"/>
+      <!-- Sweeping foreground left flipper -->
+      <path d="M 218,360 C 202,386 184,412 162,422 C 174,400 184,380 188,362 Z" fill="url(#c40_skin)" stroke="#0E2626" stroke-width="1.3"/>
+      <path d="M 186,396 Q 198,390 206,376" fill="none" stroke="#85C7B2" stroke-width="1.0" opacity="0.5"/>
+    </g>
+
+    <!-- Layer 4: Terraced Village Perched on the Shell -->
+    <g id="c40_village">
+      <!-- Mossy curved hillside terraces -->
+      <path d="M 104,284 Q 184,226 266,284 L 258,298 Q 184,282 112,298 Z" fill="url(#c40_hill)" stroke="#1B3A30" stroke-width="1.1"/>
+      <path d="M 122,258 Q 184,202 246,258 Z" fill="#467E53" stroke="#1B3A30" stroke-width="1.0"/>
+      <!-- Waterfalls spilling gracefully off shell rim into sea -->
+      <path d="M 118,296 Q 112,334 106,376 L 116,376 Q 120,336 126,296 Z" fill="url(#c40_water)"/>
+      <ellipse cx="111" cy="378" rx="14" ry="4" fill="#D5FBFC" opacity="0.68"/>
+      <path d="M 244,296 Q 250,334 256,374 L 246,374 Q 242,336 236,296 Z" fill="url(#c40_water)"/>
+      <ellipse cx="251" cy="376" rx="13" ry="4" fill="#D5FBFC" opacity="0.65"/>
+
+      <!-- Arched wooden footbridge spanning upper terrace -->
+      <path d="M 148,256 Q 184,240 220,256" fill="none" stroke="#6E3D26" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M 148,252 Q 184,236 220,252" fill="none" stroke="#D9985A" stroke-width="1.4"/>
+
+      <!-- Blooming cherry blossom trees (pink clouds) -->
+      <g>
+        <path d="M 124,274 Q 126,262 120,252" fill="none" stroke="#4D2B26" stroke-width="2.6"/>
+        <circle cx="114" cy="246" r="11" fill="#F29DB4"/>
+        <circle cx="126" cy="240" r="10" fill="#F8BACB"/>
+        <circle cx="120" cy="252" r="8" fill="#E37C9A"/>
+        <path d="M 242,268 Q 240,256 248,246" fill="none" stroke="#4D2B26" stroke-width="2.4"/>
+        <circle cx="246" cy="242" r="10" fill="#F4A5BA"/>
+        <circle cx="256" cy="248" r="8.5" fill="#F9C6D4"/>
+      </g>
+      <!-- Sculptural dark pine tree -->
+      <polygon points="228,236 218,256 238,256" fill="#234A42"/>
+      <polygon points="228,224 220,242 236,242" fill="#2D5E52"/>
+
+      <!-- Main tiered pagoda cottage at crown -->
+      <rect x="166" y="198" width="36" height="28" fill="#EAD6BA" stroke="#3D261C" stroke-width="1"/>
+      <path d="M 152,202 Q 184,188 216,202 Q 204,190 184,180 Q 164,190 152,202 Z" fill="#9E3B39" stroke="#3B1A18" stroke-width="1.1"/>
+      <rect x="172" y="168" width="24" height="20" fill="#EAD6BA" stroke="#3D261C" stroke-width="1"/>
+      <path d="M 160,170 Q 184,158 208,170 Q 196,158 184,148 Q 172,158 160,170 Z" fill="#8C3130" stroke="#3B1A18" stroke-width="1.1"/>
+      <line x1="184" y1="148" x2="184" y2="136" stroke="#F0C76B" stroke-width="1.6"/>
+      <circle cx="184" cy="135" r="2.2" fill="#FFE69A" filter="url(#c40_glow)"/>
+
+      <!-- Left & right cozy cottages -->
+      <rect x="134" y="256" width="24" height="18" fill="#E6CFAF" stroke="#3A241A" stroke-width="0.9"/>
+      <path d="M 126,258 Q 146,244 166,258 Z" fill="#2D6169" stroke="#18343A" stroke-width="1"/>
+      <rect x="206" y="258" width="26" height="18" fill="#E6CFAF" stroke="#3A241A" stroke-width="0.9"/>
+      <path d="M 198,260 Q 219,246 240,260 Z" fill="#9E3B39" stroke="#3B1A18" stroke-width="1"/>
+
+      <!-- Glowing warm amber lantern windows -->
+      <g filter="url(#c40_glow)">
+        <rect x="176" y="206" width="6" height="9" rx="1" fill="#FFE79A"/>
+        <rect x="187" y="206" width="6" height="9" rx="1" fill="#FFE79A"/>
+        <rect x="180" y="174" width="8" height="7" rx="1" fill="#FFE79A"/>
+        <rect x="142" y="262" width="6" height="6" rx="1" fill="#FFE082"/>
+        <rect x="216" y="264" width="7" height="6" rx="1" fill="#FFE082"/>
+        <circle cx="164" cy="252" r="2.6" fill="#FFD56B"/>
+        <circle cx="204" cy="252" r="2.6" fill="#FFD56B"/>
+      </g>
+    </g>
+
+    <!-- Foreground gentle water ripples -->
+    <ellipse cx="184" cy="390" rx="86" ry="7" fill="none" stroke="#B7F6FA" stroke-width="1.2" opacity="0.35"/>
+    <ellipse cx="184" cy="404" rx="112" ry="9" fill="none" stroke="#85E2EB" stroke-width="1.0" opacity="0.24"/>
+  </g>
+  <!-- Art-Nouveau Double-Inked Border -->
+  <g id="c40_border">
+    <path d="M 0,0 H 360 V 500 H 0 Z M 32,18 H 328 A 14,14 0 0 1 342,32 V 468 A 14,14 0 0 1 328,482 H 32 A 14,14 0 0 1 18,468 V 32 A 14,14 0 0 1 32,18 Z" fill="#143038" fill-rule="evenodd"/>
+    <rect x="6" y="6" width="348" height="488" rx="18" fill="none" stroke="#0A1B20" stroke-width="2.0"/>
+    <rect x="11" y="11" width="338" height="478" rx="16" fill="none" stroke="#E4BE6F" stroke-width="1.15" opacity="0.9"/>
+    <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#0A1B20" stroke-width="2.2"/>
+    <rect x="21.5" y="21.5" width="317" height="457" rx="11.5" fill="none" stroke="#E4BE6F" stroke-width="0.9" opacity="0.7"/>
+    <!-- Corners -->
+    <g>
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#E4BE6F" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#F29DB4" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#E4BE6F" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#E4BE6F" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#143038"/>
+      <circle cx="28" cy="28" r="2.1" fill="#F29DB4"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#E4BE6F" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#E4BE6F" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#E4BE6F"/>
+      <circle cx="18" cy="71" r="1.7" fill="#E4BE6F"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#E4BE6F" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#E4BE6F" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#98F0F5"/></g>
+    <g transform="translate(360,0) scale(-1,1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#E4BE6F" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#F29DB4" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#E4BE6F" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#E4BE6F" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#143038"/>
+      <circle cx="28" cy="28" r="2.1" fill="#F29DB4"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#E4BE6F" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#E4BE6F" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#E4BE6F"/>
+      <circle cx="18" cy="71" r="1.7" fill="#E4BE6F"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#E4BE6F" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#E4BE6F" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#98F0F5"/></g>
+    <g transform="translate(0,500) scale(1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#E4BE6F" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#F29DB4" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#E4BE6F" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#E4BE6F" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#143038"/>
+      <circle cx="28" cy="28" r="2.1" fill="#F29DB4"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#E4BE6F" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#E4BE6F" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#E4BE6F"/>
+      <circle cx="18" cy="71" r="1.7" fill="#E4BE6F"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#E4BE6F" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#E4BE6F" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#98F0F5"/></g>
+    <g transform="translate(360,500) scale(-1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#E4BE6F" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#F29DB4" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#E4BE6F" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#E4BE6F" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#143038"/>
+      <circle cx="28" cy="28" r="2.1" fill="#F29DB4"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#E4BE6F" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#E4BE6F" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#E4BE6F"/>
+      <circle cx="18" cy="71" r="1.7" fill="#E4BE6F"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#E4BE6F" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#E4BE6F" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#98F0F5"/></g>
+    <!-- Mid-edge clasps -->
+    <g>
+      <path d="M 164,14 L 180,8 L 196,14 L 180,22 Z" fill="#143038" stroke="#E4BE6F" stroke-width="1.2"/>
+      <polygon points="180,10.5 184,15 180,19.5 176,15" fill="#98F0F5"/>
+      <circle cx="156" cy="14" r="1.4" fill="#E4BE6F"/>
+      <circle cx="204" cy="14" r="1.4" fill="#E4BE6F"/>
+      <path d="M 164,486 L 180,478 L 196,486 L 180,492 Z" fill="#143038" stroke="#E4BE6F" stroke-width="1.2"/>
+      <polygon points="180,480.5 184,485 180,489.5 176,485" fill="#98F0F5"/>
+      <circle cx="156" cy="486" r="1.4" fill="#E4BE6F"/>
+      <circle cx="204" cy="486" r="1.4" fill="#E4BE6F"/>
+      <polygon points="14,242 18.5,250 14,258 9.5,250" fill="#143038" stroke="#E4BE6F" stroke-width="1.2"/>
+      <circle cx="14" cy="250" r="2.0" fill="#98F0F5"/>
+      <polygon points="346,242 350.5,250 346,258 341.5,250" fill="#143038" stroke="#E4BE6F" stroke-width="1.2"/>
+      <circle cx="346" cy="250" r="2.0" fill="#98F0F5"/>
+    </g>
+  </g>
+</svg>

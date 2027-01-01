@@ -443,10 +443,10 @@ def stream_bin_after_hdr(f: File, sr: Socket & Result<&1, &1, (U32 & String) & L
       close_sock_and_file((sock2, f))
     case Done{_}:
       do IO<Unit>:
-        pair : Socket & File <- stream_bin_chunks(128n, sock2, f)
+        pair : Socket & File <- stream_bin_chunks(1024n, sock2, f)
         close_sock_and_file(pair)
 
-def stream_bin_size_handle(sock: Socket, mime: String, r: File & Result<&1, &1, U32 & String, U32>) -> IO(Unit):
+def stream_bin_size_hdr(sock: Socket, mime: String, extra_hdr: String, r: File & Result<&1, &1, U32 & String, U32>) -> IO(Unit):
   (f2, res) = r
   match res:
     case Fail{_}:
@@ -455,23 +455,28 @@ def stream_bin_size_handle(sock: Socket, mime: String, r: File & Result<&1, &1, 
         send_not_found_close(sock)
     case Done{sz}:
       do IO<Unit>:
-        hdr : String <- IO.pure(String, build_headers(status_ok(), mime, sz, "Cache-Control: public, max-age=86400\r\n"))
+        hdr : String <- IO.pure(String, build_headers(status_ok(), mime, sz, extra_hdr))
         sr : Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit> <- TCP.send(sock, hdr)
         stream_bin_after_hdr(f2, sr)
 
-def stream_bin_open_handle(sock: Socket, mime: String, r: Result<&1, &1, U32 & String, File>) -> IO(Unit):
+def stream_bin_open_hdr(sock: Socket, mime: String, extra_hdr: String, r: Result<&1, &1, U32 & String, File>) -> IO(Unit):
   match r:
     case Fail{_}:
       send_not_found_close(sock)
     case Done{f}:
       do IO<Unit>:
         szr : File & Result<&1, &1, U32 & String, U32> <- File.size(f)
-        stream_bin_size_handle(sock, mime, szr)
+        stream_bin_size_hdr(sock, mime, extra_hdr, szr)
 
 def send_file_binary(sock: Socket, fpath: String, mime: String) -> IO(Unit):
   do IO<Unit>:
     r : Result<&1, &1, U32 & String, File> <- File.open(fpath, "r")
-    stream_bin_open_handle(sock, mime, r)
+    stream_bin_open_hdr(sock, mime, "Cache-Control: public, max-age=86400\r\n", r)
+
+def send_file_download(sock: Socket, fpath: String, mime: String, filename: String) -> IO(Unit):
+  do IO<Unit>:
+    r : Result<&1, &1, U32 & String, File> <- File.open(fpath, "r")
+    stream_bin_open_hdr(sock, mime, "Content-Disposition: attachment; filename=\"" ++ filename ++ "\"\r\nCache-Control: no-cache\r\n", r)
 
 # --- Strictly whitelisted static routes ---
 def static_route(+path: String) -> Maybe<&2, T.KV>:

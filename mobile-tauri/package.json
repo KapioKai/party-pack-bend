@@ -4,6 +4,7 @@
   "private": true,
   "description": "Tauri v2 mobile & desktop phone controller wrapper for Party Pack Bend",
   "scripts": {
+    "tauri": "tauri",
     "sync-web": "bash scripts/sync-web.sh",
     "dev": "bash scripts/sync-web.sh && tauri dev",
     "android:init": "bash scripts/sync-web.sh && tauri android init",

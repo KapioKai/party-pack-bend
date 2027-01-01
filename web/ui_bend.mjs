@@ -4385,8 +4385,10 @@ function $types_game_id_to_str(_g_0) {
     return "housemate_chaos";
   } else if (_g_0.$ === "G_SortSprint") {
     return "sort_sprint";
-  } else {
+  } else if (_g_0.$ === "G_ChoresFromHell") {
     return "chores_from_hell";
+  } else {
+    return "dream_deck";
   }
 }
 
@@ -4400,7 +4402,8 @@ function $types_gid_or(_hit_0, _g_0, _rest_0) {
 
 function $types_game_id_from_str(_s_0) {
   const _ls_0 = $$String_to_lower($$String_trim(_s_0));
-  const _g10_0 = $$types_gid_or($$String_eq(_ls_0, "chores_from_hell"), {$: "G_ChoresFromHell"}, {$: "G_Lobby"});
+  const _g11_0 = $$types_gid_or($$String_eq(_ls_0, "dream_deck"), {$: "G_DreamDeck"}, {$: "G_Lobby"});
+  const _g10_0 = $$types_gid_or($$String_eq(_ls_0, "chores_from_hell"), {$: "G_ChoresFromHell"}, _g11_0);
   const _g9_0 = $$types_gid_or($$String_eq(_ls_0, "sort_sprint"), {$: "G_SortSprint"}, _g10_0);
   const _g8_0 = $$types_gid_or($$String_eq(_ls_0, "housemate_chaos"), {$: "G_HousemateChaos"}, _g9_0);
   const _g7_0 = $$types_gid_or($$String_eq(_ls_0, "flea_market"), {$: "G_FleaMarket"}, _g8_0);
@@ -4472,6 +4475,12 @@ function $types_game_title(_g_0, _lang_0) {
       return "Chores from Hell";
     } else {
       return "Tareas del Caos";
+    }
+  } else if (_g_0.$ === "G_DreamDeck") {
+    if (_lang_0.$ === "LangEN") {
+      return "Dream Deck";
+    } else {
+      return "Baraja de Sueños";
     }
   } else {
     if (_lang_0.$ === "LangEN") {
@@ -4918,11 +4927,11 @@ function $util_list_get_u32_go(_xs_0, _idx_0, _defv_0) {
   } else {
     const _h_0 = _xs_0["head"];
     const _t_0 = _xs_0["tail"];
-    return $util_list_get_u32_if(_h_0, run_clo($util_list_get_u32_go_c0(_defv_0,_t_0,_idx_0)), (_idx_0 === 0));
+    return $util_list_get_u32_if(_h_0, run_clo($util_list_get_u32_go_c0(_idx_0,_defv_0,_t_0)), (_idx_0 === 0));
   }
 }
 
-function $util_list_get_u32_go_c0(_defv_0,_t_0,_idx_0) {
+function $util_list_get_u32_go_c0(_idx_0,_defv_0,_t_0) {
   return (_x_0) => {
     return $util_list_get_u32_go(_t_0, ((_idx_0 - 1) >>> 0), _defv_0);
   }
@@ -4945,11 +4954,11 @@ function $util_list_take_u32(_xs_0, _n_0) {
   } else {
     const _h_0 = _xs_0["head"];
     const _t_0 = _xs_0["tail"];
-    return $util_list_take_if(_h_0, run_clo($util_list_take_u32_c0(_t_0,_n_0)), (_n_0 === 0));
+    return $util_list_take_if(_h_0, run_clo($util_list_take_u32_c0(_n_0,_t_0)), (_n_0 === 0));
   }
 }
 
-function $util_list_take_u32_c0(_t_0,_n_0) {
+function $util_list_take_u32_c0(_n_0,_t_0) {
   return (_x_0) => {
     return $util_list_take_u32(_t_0, ((_n_0 - 1) >>> 0));
   }
@@ -4968,11 +4977,11 @@ function $util_list_drop_u32(_xs_0, _n_0) {
   } else {
     const _h_0 = _xs_0["head"];
     const _t_0 = _xs_0["tail"];
-    return $util_list_drop_if(_h_0, _t_0, run_clo($util_list_drop_u32_c0(_t_0,_n_0)), (_n_0 === 0));
+    return $util_list_drop_if(_h_0, _t_0, run_clo($util_list_drop_u32_c0(_n_0,_t_0)), (_n_0 === 0));
   }
 }
 
-function $util_list_drop_u32_c0(_t_0,_n_0) {
+function $util_list_drop_u32_c0(_n_0,_t_0) {
   return (_x_0) => {
     return $util_list_drop_u32(_t_0, ((_n_0 - 1) >>> 0));
   }
@@ -4991,11 +5000,11 @@ function $util_list_remove_u32(_xs_0, _idx_0) {
   } else {
     const _h_0 = _xs_0["head"];
     const _t_0 = _xs_0["tail"];
-    return $util_list_rem_if(_h_0, _t_0, run_clo($util_list_remove_u32_c0(_t_0,_idx_0)), (_idx_0 === 0));
+    return $util_list_rem_if(_h_0, _t_0, run_clo($util_list_remove_u32_c0(_idx_0,_t_0)), (_idx_0 === 0));
   }
 }
 
-function $util_list_remove_u32_c0(_t_0,_idx_0) {
+function $util_list_remove_u32_c0(_idx_0,_t_0) {
   return (_x_0) => {
     return $util_list_remove_u32(_t_0, ((_idx_0 - 1) >>> 0));
   }
@@ -5035,11 +5044,11 @@ function $util_insert_keyed(_sorted_0, _item_0) {
     const _t_1 = _sorted_0["tail"];
     const _ki_0 = _item_0["k"];
     const _vi_0 = _item_0["v"];
-    return $util_insert_keyed_if(_ki_0, _vi_0, _kh_0, _vh_0, _t_1, run_clo($util_insert_keyed_c0(_ki_0,_t_1,_vi_0)), (_ki_0 <= _kh_0));
+    return $util_insert_keyed_if(_ki_0, _vi_0, _kh_0, _vh_0, _t_1, run_clo($util_insert_keyed_c0(_vi_0,_t_1,_ki_0)), (_ki_0 <= _kh_0));
   }
 }
 
-function $util_insert_keyed_c0(_ki_0,_t_1,_vi_0) {
+function $util_insert_keyed_c0(_vi_0,_t_1,_ki_0) {
   return (_x_0) => {
     return $util_insert_keyed(_t_1, {$: "KPair", "k": _ki_0, "v": _vi_0});
   }
@@ -5091,11 +5100,11 @@ function $util_kv_get(_kvs_0, _key_0, _defv_0) {
     const _k_0 = _t_0["k"];
     const _v_0 = _t_0["v"];
     const _t_1 = _kvs_0["tail"];
-    return $util_kv_get_if(_v_0, run_clo($util_kv_get_c0(_key_0,_t_1,_defv_0)), $$String_eq(_k_0, _key_0));
+    return $util_kv_get_if(_v_0, run_clo($util_kv_get_c0(_defv_0,_t_1,_key_0)), $$String_eq(_k_0, _key_0));
   }
 }
 
-function $util_kv_get_c0(_key_0,_t_1,_defv_0) {
+function $util_kv_get_c0(_defv_0,_t_1,_key_0) {
   return (_x_0) => {
     return $util_kv_get(_t_1, _key_0, _defv_0);
   }
@@ -5219,11 +5228,11 @@ function $util_find_player(_players_0, _pid_0) {
     const _sc_0 = _t_0["score"];
     const _vip_0 = _t_0["is_vip"];
     const _t_1 = _players_0["tail"];
-    return $util_find_player_if({$: "PlayerRec", "id": _id_0, "name": _nm_0, "token": _tok_0, "avatar": _av_0, "color": _col_0, "score": _sc_0, "is_vip": _vip_0}, run_clo($util_find_player_c0(_pid_0,_t_1)), $$String_eq(_id_0, _pid_0));
+    return $util_find_player_if({$: "PlayerRec", "id": _id_0, "name": _nm_0, "token": _tok_0, "avatar": _av_0, "color": _col_0, "score": _sc_0, "is_vip": _vip_0}, run_clo($util_find_player_c0(_t_1,_pid_0)), $$String_eq(_id_0, _pid_0));
   }
 }
 
-function $util_find_player_c0(_pid_0,_t_1) {
+function $util_find_player_c0(_t_1,_pid_0) {
   return (_x_0) => {
     return $util_find_player(_t_1, _pid_0);
   }
@@ -5291,11 +5300,11 @@ function $util_add_score(_players_0, _pid_0, _delta_0) {
     const _sc_0 = _t_0["score"];
     const _vip_0 = _t_0["is_vip"];
     const _t_1 = _players_0["tail"];
-    return $util_add_score_if(_id_0, _nm_0, _tok_0, _av_0, _col_0, _sc_0, _vip_0, _t_1, _delta_0, run_clo($util_add_score_c0(_pid_0,_t_1,_delta_0)), $$String_eq(_id_0, _pid_0));
+    return $util_add_score_if(_id_0, _nm_0, _tok_0, _av_0, _col_0, _sc_0, _vip_0, _t_1, _delta_0, run_clo($util_add_score_c0(_delta_0,_t_1,_pid_0)), $$String_eq(_id_0, _pid_0));
   }
 }
 
-function $util_add_score_c0(_pid_0,_t_1,_delta_0) {
+function $util_add_score_c0(_delta_0,_t_1,_pid_0) {
   return (_x_0) => {
     return $util_add_score(_t_1, _pid_0, _delta_0);
   }
@@ -5403,11 +5412,11 @@ function $util_has_entry_owner_slot(_entries_0, _owner_0, _slot_0) {
     const _ow_0 = _t_0["owner"];
     const _s_0 = _t_0["slot"];
     const _t_1 = _entries_0["tail"];
-    return $util_bool_or_lazy($$Bool_and((_s_0 === _slot_0), $$String_eq(_ow_0, _owner_0)), run_clo($util_has_entry_owner_slot_c0(_owner_0,_t_1,_slot_0)));
+    return $util_bool_or_lazy($$Bool_and((_s_0 === _slot_0), $$String_eq(_ow_0, _owner_0)), run_clo($util_has_entry_owner_slot_c0(_slot_0,_t_1,_owner_0)));
   }
 }
 
-function $util_has_entry_owner_slot_c0(_owner_0,_t_1,_slot_0) {
+function $util_has_entry_owner_slot_c0(_slot_0,_t_1,_owner_0) {
   return (_x_0) => {
     return $util_has_entry_owner_slot(_t_1, _owner_0, _slot_0);
   }
@@ -5434,11 +5443,11 @@ function $util_find_entry_owner_slot(_entries_0, _owner_0, _slot_0) {
     const _fl_0 = _t_0["flag"];
     const _t_1 = _entries_0["tail"];
     const _hit_0 = $$Bool_and((_s_0 === _slot_0), $$String_eq(_ow_0, _owner_0));
-    return $util_find_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, run_clo($util_find_entry_owner_slot_c0(_t_1,_slot_0,_owner_0)), _hit_0);
+    return $util_find_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, run_clo($util_find_entry_owner_slot_c0(_owner_0,_t_1,_slot_0)), _hit_0);
   }
 }
 
-function $util_find_entry_owner_slot_c0(_t_1,_slot_0,_owner_0) {
+function $util_find_entry_owner_slot_c0(_owner_0,_t_1,_slot_0) {
   return (_x_0) => {
     return $util_find_entry_owner_slot(_t_1, _owner_0, _slot_0);
   }
@@ -5456,11 +5465,11 @@ function $util_find_entry_by_id(_entries_0, _eid_0) {
     const _num_0 = _t_0["num"];
     const _fl_0 = _t_0["flag"];
     const _t_1 = _entries_0["tail"];
-    return $util_find_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, run_clo($util_find_entry_by_id_c0(_eid_0,_t_1)), $$String_eq(_id_0, _eid_0));
+    return $util_find_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, run_clo($util_find_entry_by_id_c0(_t_1,_eid_0)), $$String_eq(_id_0, _eid_0));
   }
 }
 
-function $util_find_entry_by_id_c0(_eid_0,_t_1) {
+function $util_find_entry_by_id_c0(_t_1,_eid_0) {
   return (_x_0) => {
     return $util_find_entry_by_id(_t_1, _eid_0);
   }
@@ -5487,11 +5496,11 @@ function $util_replace_entry_by_owner_slot(_entries_0, _owner_0, _slot_0, _new_e
     const _fl_0 = _t_0["flag"];
     const _t_1 = _entries_0["tail"];
     const _hit_0 = $$Bool_and((_s_0 === _slot_0), $$String_eq(_ow_0, _owner_0));
-    return $util_replace_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, _new_e_0, _t_1, run_clo($util_replace_entry_by_owner_slot_c0(_slot_0,_t_1,_new_e_0,_owner_0)), _hit_0);
+    return $util_replace_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, _new_e_0, _t_1, run_clo($util_replace_entry_by_owner_slot_c0(_owner_0,_new_e_0,_slot_0,_t_1)), _hit_0);
   }
 }
 
-function $util_replace_entry_by_owner_slot_c0(_slot_0,_t_1,_new_e_0,_owner_0) {
+function $util_replace_entry_by_owner_slot_c0(_owner_0,_new_e_0,_slot_0,_t_1) {
   return (_x_0) => {
     return $util_replace_entry_by_owner_slot(_t_1, _owner_0, _slot_0, _new_e_0);
   }
@@ -5504,11 +5513,11 @@ function $util_has_voted_slot(_votes_0, _voter_0, _slot_0) {
     const _v_0 = _t_0["voter"];
     const _s_0 = _t_0["slot"];
     const _t_1 = _votes_0["tail"];
-    return $util_bool_or_lazy($$Bool_and((_s_0 === _slot_0), $$String_eq(_v_0, _voter_0)), run_clo($util_has_voted_slot_c0(_slot_0,_t_1,_voter_0)));
+    return $util_bool_or_lazy($$Bool_and((_s_0 === _slot_0), $$String_eq(_v_0, _voter_0)), run_clo($util_has_voted_slot_c0(_voter_0,_slot_0,_t_1)));
   }
 }
 
-function $util_has_voted_slot_c0(_slot_0,_t_1,_voter_0) {
+function $util_has_voted_slot_c0(_voter_0,_slot_0,_t_1) {
   return (_x_0) => {
     return $util_has_voted_slot(_t_1, _voter_0, _slot_0);
   }
@@ -5605,11 +5614,11 @@ function $util_find_prompt_idx(_prompts_0, _idx_0) {
     const _es2_0 = _t_0["extra_es"];
     const _tag_0 = _t_0["tag"];
     const _t_1 = _prompts_0["tail"];
-    return $util_find_prompt_if({$: "PRef", "idx": _i_0, "p1": _p1_0, "p2": _p2_0, "en": _en_0, "es": _es_0, "sub_en": _se_0, "sub_es": _ss_0, "extra_en": _ee_0, "extra_es": _es2_0, "tag": _tag_0}, run_clo($util_find_prompt_idx_c0(_idx_0,_t_1)), (_i_0 === _idx_0));
+    return $util_find_prompt_if({$: "PRef", "idx": _i_0, "p1": _p1_0, "p2": _p2_0, "en": _en_0, "es": _es_0, "sub_en": _se_0, "sub_es": _ss_0, "extra_en": _ee_0, "extra_es": _es2_0, "tag": _tag_0}, run_clo($util_find_prompt_idx_c0(_t_1,_idx_0)), (_i_0 === _idx_0));
   }
 }
 
-function $util_find_prompt_idx_c0(_idx_0,_t_1) {
+function $util_find_prompt_idx_c0(_t_1,_idx_0) {
   return (_x_0) => {
     return $util_find_prompt_idx(_t_1, _idx_0);
   }
@@ -5677,10 +5686,10 @@ function $ui_layout_bool_and_lazy(_b_0, _rest_0) {
 }
 
 function $ui_layout_u32_add_le(_a_0, _b_0, _limit_0) {
-  return $ui_layout_bool_and_lazy((_a_0 <= _limit_0), run_clo($ui_layout_u32_add_le_c0(_limit_0,_a_0,_b_0)));
+  return $ui_layout_bool_and_lazy((_a_0 <= _limit_0), run_clo($ui_layout_u32_add_le_c0(_b_0,_limit_0,_a_0)));
 }
 
-function $ui_layout_u32_add_le_c0(_limit_0,_a_0,_b_0) {
+function $ui_layout_u32_add_le_c0(_b_0,_limit_0,_a_0) {
   return (_x_0) => {
     const _x_1 = ((_limit_0 - _a_0) >>> 0);
     return (_b_0 <= _x_1);
@@ -5700,12 +5709,12 @@ function $ui_layout_rect_is_empty_c0(_h_0) {
 function $ui_layout_rect_inside_go(_ox_0, _oy_0, _ow_0, _oh_0, _ix_0, _iy_0, _iw_0, _ih_0) {
   const _x_ge_0 = (_ix_0 >= _ox_0);
   const _y_ge_0 = (_iy_0 >= _oy_0);
-  const _x_ok_0 = $$ui_layout_bool_and_lazy(_x_ge_0, run_clo($ui_layout_rect_inside_go_c0(_iw_0,_ow_0,_ox_0,_ix_0)));
+  const _x_ok_0 = $$ui_layout_bool_and_lazy(_x_ge_0, run_clo($ui_layout_rect_inside_go_c0(_ix_0,_ox_0,_iw_0,_ow_0)));
   const _y_ok_0 = $$ui_layout_bool_and_lazy(_y_ge_0, run_clo($ui_layout_rect_inside_go_c1(_iy_0,_oy_0,_ih_0,_oh_0)));
   return $ui_layout_bool_and_lazy(_x_ok_0, run_clo($ui_layout_rect_inside_go_c2(_y_ok_0)));
 }
 
-function $ui_layout_rect_inside_go_c0(_iw_0,_ow_0,_ox_0,_ix_0) {
+function $ui_layout_rect_inside_go_c0(_ix_0,_ox_0,_iw_0,_ow_0) {
   return (_x_0) => {
     return $ui_layout_u32_add_le(((_ix_0 - _ox_0) >>> 0), _iw_0, _ow_0);
   }
@@ -5740,7 +5749,7 @@ function $ui_layout_rect_disjoint_coords(_ax_0, _ay_0, _aw_0, _ah_0, _bx_0, _by_
   const _sep_right_0 = $$ui_layout_u32_add_le(_bx_0, _bw_0, _ax_0);
   const _sep_above_0 = $$ui_layout_u32_add_le(_ay_0, _ah_0, _by_0);
   const _sep_below_0 = $$ui_layout_u32_add_le(_by_0, _bh_0, _ay_0);
-  return $util_bool_or_lazy(_any_empty_0, run_clo($ui_layout_rect_disjoint_coords_c3(_sep_below_0,_sep_right_0,_sep_left_0,_sep_above_0)));
+  return $util_bool_or_lazy(_any_empty_0, run_clo($ui_layout_rect_disjoint_coords_c3(_sep_above_0,_sep_left_0,_sep_below_0,_sep_right_0)));
 }
 
 function $ui_layout_rect_disjoint_coords_c0(_ah_0) {
@@ -5758,17 +5767,17 @@ function $ui_layout_rect_disjoint_coords_c2(_b_empty_0) {
     return _b_empty_0;
   }
 }
-function $ui_layout_rect_disjoint_coords_c3(_sep_below_0,_sep_right_0,_sep_left_0,_sep_above_0) {
+function $ui_layout_rect_disjoint_coords_c3(_sep_above_0,_sep_left_0,_sep_below_0,_sep_right_0) {
   return (_x_3) => {
-    return $util_bool_or_lazy(_sep_left_0, run_clo($ui_layout_rect_disjoint_coords_c4(_sep_below_0,_sep_right_0,_sep_above_0)));
+    return $util_bool_or_lazy(_sep_left_0, run_clo($ui_layout_rect_disjoint_coords_c4(_sep_above_0,_sep_below_0,_sep_right_0)));
   }
 }
-function $ui_layout_rect_disjoint_coords_c4(_sep_below_0,_sep_right_0,_sep_above_0) {
+function $ui_layout_rect_disjoint_coords_c4(_sep_above_0,_sep_below_0,_sep_right_0) {
   return (_x_4) => {
-    return $util_bool_or_lazy(_sep_right_0, run_clo($ui_layout_rect_disjoint_coords_c5(_sep_below_0,_sep_above_0)));
+    return $util_bool_or_lazy(_sep_right_0, run_clo($ui_layout_rect_disjoint_coords_c5(_sep_above_0,_sep_below_0)));
   }
 }
-function $ui_layout_rect_disjoint_coords_c5(_sep_below_0,_sep_above_0) {
+function $ui_layout_rect_disjoint_coords_c5(_sep_above_0,_sep_below_0) {
   return (_x_5) => {
     return $util_bool_or_lazy(_sep_above_0, run_clo($ui_layout_rect_disjoint_coords_c6(_sep_below_0)));
   }
@@ -5938,50 +5947,50 @@ function $ui_layout_layout_all_valid(_ls_0) {
   const _c9_0 = $$ui_layout_rect_disjoint(_left_0, _right_0);
   const _c10_0 = (_canvas_px_0 <= _vw_0);
   const _c11_0 = (_btn_h_0 >= 48);
-  return $ui_layout_bool_and_lazy(_c1_0, run_clo($ui_layout_layout_all_valid_c0(_c7_0,_c3_0,_c11_0,_c9_0,_c5_0,_c8_0,_c4_0,_c2_0,_c10_0,_c6_0)));
+  return $ui_layout_bool_and_lazy(_c1_0, run_clo($ui_layout_layout_all_valid_c0(_c6_0,_c2_0,_c10_0,_c8_0,_c4_0,_c7_0,_c3_0,_c11_0,_c9_0,_c5_0)));
 }
 
-function $ui_layout_layout_all_valid_c0(_c7_0,_c3_0,_c11_0,_c9_0,_c5_0,_c8_0,_c4_0,_c2_0,_c10_0,_c6_0) {
+function $ui_layout_layout_all_valid_c0(_c6_0,_c2_0,_c10_0,_c8_0,_c4_0,_c7_0,_c3_0,_c11_0,_c9_0,_c5_0) {
   return (_x_0) => {
-    return $ui_layout_bool_and_lazy(_c2_0, run_clo($ui_layout_layout_all_valid_c1(_c7_0,_c3_0,_c11_0,_c9_0,_c5_0,_c8_0,_c4_0,_c10_0,_c6_0)));
+    return $ui_layout_bool_and_lazy(_c2_0, run_clo($ui_layout_layout_all_valid_c1(_c6_0,_c10_0,_c8_0,_c4_0,_c7_0,_c3_0,_c11_0,_c9_0,_c5_0)));
   }
 }
-function $ui_layout_layout_all_valid_c1(_c7_0,_c3_0,_c11_0,_c9_0,_c5_0,_c8_0,_c4_0,_c10_0,_c6_0) {
+function $ui_layout_layout_all_valid_c1(_c6_0,_c10_0,_c8_0,_c4_0,_c7_0,_c3_0,_c11_0,_c9_0,_c5_0) {
   return (_x_1) => {
-    return $ui_layout_bool_and_lazy(_c3_0, run_clo($ui_layout_layout_all_valid_c2(_c7_0,_c11_0,_c9_0,_c5_0,_c8_0,_c4_0,_c10_0,_c6_0)));
+    return $ui_layout_bool_and_lazy(_c3_0, run_clo($ui_layout_layout_all_valid_c2(_c6_0,_c10_0,_c8_0,_c4_0,_c7_0,_c11_0,_c9_0,_c5_0)));
   }
 }
-function $ui_layout_layout_all_valid_c2(_c7_0,_c11_0,_c9_0,_c5_0,_c8_0,_c4_0,_c10_0,_c6_0) {
+function $ui_layout_layout_all_valid_c2(_c6_0,_c10_0,_c8_0,_c4_0,_c7_0,_c11_0,_c9_0,_c5_0) {
   return (_x_2) => {
-    return $ui_layout_bool_and_lazy(_c4_0, run_clo($ui_layout_layout_all_valid_c3(_c7_0,_c11_0,_c9_0,_c5_0,_c8_0,_c10_0,_c6_0)));
+    return $ui_layout_bool_and_lazy(_c4_0, run_clo($ui_layout_layout_all_valid_c3(_c6_0,_c10_0,_c8_0,_c7_0,_c11_0,_c9_0,_c5_0)));
   }
 }
-function $ui_layout_layout_all_valid_c3(_c7_0,_c11_0,_c9_0,_c5_0,_c8_0,_c10_0,_c6_0) {
+function $ui_layout_layout_all_valid_c3(_c6_0,_c10_0,_c8_0,_c7_0,_c11_0,_c9_0,_c5_0) {
   return (_x_3) => {
-    return $ui_layout_bool_and_lazy(_c5_0, run_clo($ui_layout_layout_all_valid_c4(_c7_0,_c11_0,_c9_0,_c8_0,_c10_0,_c6_0)));
+    return $ui_layout_bool_and_lazy(_c5_0, run_clo($ui_layout_layout_all_valid_c4(_c6_0,_c10_0,_c8_0,_c7_0,_c11_0,_c9_0)));
   }
 }
-function $ui_layout_layout_all_valid_c4(_c7_0,_c11_0,_c9_0,_c8_0,_c10_0,_c6_0) {
+function $ui_layout_layout_all_valid_c4(_c6_0,_c10_0,_c8_0,_c7_0,_c11_0,_c9_0) {
   return (_x_4) => {
-    return $ui_layout_bool_and_lazy(_c6_0, run_clo($ui_layout_layout_all_valid_c5(_c7_0,_c11_0,_c9_0,_c8_0,_c10_0)));
+    return $ui_layout_bool_and_lazy(_c6_0, run_clo($ui_layout_layout_all_valid_c5(_c10_0,_c8_0,_c7_0,_c11_0,_c9_0)));
   }
 }
-function $ui_layout_layout_all_valid_c5(_c7_0,_c11_0,_c9_0,_c8_0,_c10_0) {
+function $ui_layout_layout_all_valid_c5(_c10_0,_c8_0,_c7_0,_c11_0,_c9_0) {
   return (_x_5) => {
-    return $ui_layout_bool_and_lazy(_c7_0, run_clo($ui_layout_layout_all_valid_c6(_c11_0,_c9_0,_c8_0,_c10_0)));
+    return $ui_layout_bool_and_lazy(_c7_0, run_clo($ui_layout_layout_all_valid_c6(_c10_0,_c8_0,_c11_0,_c9_0)));
   }
 }
-function $ui_layout_layout_all_valid_c6(_c11_0,_c9_0,_c8_0,_c10_0) {
+function $ui_layout_layout_all_valid_c6(_c10_0,_c8_0,_c11_0,_c9_0) {
   return (_x_6) => {
-    return $ui_layout_bool_and_lazy(_c8_0, run_clo($ui_layout_layout_all_valid_c7(_c11_0,_c9_0,_c10_0)));
+    return $ui_layout_bool_and_lazy(_c8_0, run_clo($ui_layout_layout_all_valid_c7(_c10_0,_c11_0,_c9_0)));
   }
 }
-function $ui_layout_layout_all_valid_c7(_c11_0,_c9_0,_c10_0) {
+function $ui_layout_layout_all_valid_c7(_c10_0,_c11_0,_c9_0) {
   return (_x_7) => {
-    return $ui_layout_bool_and_lazy(_c9_0, run_clo($ui_layout_layout_all_valid_c8(_c11_0,_c10_0)));
+    return $ui_layout_bool_and_lazy(_c9_0, run_clo($ui_layout_layout_all_valid_c8(_c10_0,_c11_0)));
   }
 }
-function $ui_layout_layout_all_valid_c8(_c11_0,_c10_0) {
+function $ui_layout_layout_all_valid_c8(_c10_0,_c11_0) {
   return (_x_8) => {
     return $ui_layout_bool_and_lazy(_c10_0, run_clo($ui_layout_layout_all_valid_c9(_c11_0)));
   }
@@ -6213,7 +6222,8 @@ function $ui_scene3d_fmt_shifted_cm(_cm_0) {
 }
 
 function $ui_scene3d_palette_for_game(_gid_0) {
-  const _p10_0 = $$util_pick_a($$String_eq(_gid_0, "chores_from_hell"), {$: "Pal", "bg": "#1a110e", "primary": "#f04e23", "accent": "#f7b731"}, {$: "Pal", "bg": "#11100f", "primary": "#d4ff3f", "accent": "#f04e23"});
+  const _p11_0 = $$util_pick_a($$String_eq(_gid_0, "dream_deck"), {$: "Pal", "bg": "#141222", "primary": "#f7b731", "accent": "#ff6b6b"}, {$: "Pal", "bg": "#11100f", "primary": "#d4ff3f", "accent": "#f04e23"});
+  const _p10_0 = $$util_pick_a($$String_eq(_gid_0, "chores_from_hell"), {$: "Pal", "bg": "#1a110e", "primary": "#f04e23", "accent": "#f7b731"}, _p11_0);
   const _p9_0 = $$util_pick_a($$String_eq(_gid_0, "sort_sprint"), {$: "Pal", "bg": "#101512", "primary": "#24d17e", "accent": "#d4ff3f"}, _p10_0);
   const _p8_0 = $$util_pick_a($$String_eq(_gid_0, "housemate_chaos"), {$: "Pal", "bg": "#181210", "primary": "#f04e23", "accent": "#f6f1e7"}, _p9_0);
   const _p7_0 = $$util_pick_a($$String_eq(_gid_0, "flea_market"), {$: "Pal", "bg": "#17130e", "primary": "#f7b731", "accent": "#f04e23"}, _p8_0);
@@ -6310,7 +6320,7 @@ function $ui_scene3d_players_to_peds_json(_players_0, _idx_0, _total_0, _is_podi
     const _h_0 = _players_0["head"];
     const _t_0 = _players_0["tail"];
     const _is_over_0 = (_idx_0 >= 8);
-    return $util_if_lazy(_is_over_0, run_clo($ui_scene3d_players_to_peds_json_c0()), run_clo($ui_scene3d_players_to_peds_json_c1(_h_0,_is_podium_0,_idx_0,_t_0,_max_sc_0,_total_0)));
+    return $util_if_lazy(_is_over_0, run_clo($ui_scene3d_players_to_peds_json_c0()), run_clo($ui_scene3d_players_to_peds_json_c1(_idx_0,_h_0,_is_podium_0,_total_0,_t_0,_max_sc_0)));
   }
 }
 
@@ -6319,7 +6329,7 @@ function $ui_scene3d_players_to_peds_json_c0() {
     return {$: "Nil"};
   }
 }
-function $ui_scene3d_players_to_peds_json_c1(_h_0,_is_podium_0,_idx_0,_t_0,_max_sc_0,_total_0) {
+function $ui_scene3d_players_to_peds_json_c1(_idx_0,_h_0,_is_podium_0,_total_0,_t_0,_max_sc_0) {
   return (_x_1) => {
     return {$: "Con", "head": $$ui_scene3d_build_player_ped_json(_idx_0, _total_0, _is_podium_0, _max_sc_0, _h_0), "tail": $$ui_scene3d_players_to_peds_json(_t_0, ((_idx_0 + 1) >>> 0), _total_0, _is_podium_0, _max_sc_0)};
   }
@@ -6574,7 +6584,8 @@ function $extract_view_cursor(_v_0) {
   const _c7_0 = $$add_field_cursor(_c6_0, _v_0, "role", "rl");
   const _c8_0 = $$add_field_cursor(_c7_0, _v_0, "is_presenter", "ip");
   const _c9_0 = $$add_field_cursor(_c8_0, _v_0, "is_assistant", "ia");
-  return $util_pick_str($$String_is_empty(_c9_0), "0", _c9_0);
+  const _c10_0 = $$add_field_cursor(_c9_0, _v_0, "is_storyteller", "ist");
+  return $util_pick_str($$String_is_empty(_c10_0), "0", _c10_0);
 }
 
 function $screen_key(_state_json_0, _my_pid_0) {
@@ -6642,9 +6653,9 @@ function $speech_for_phase(_phase_0, _is_es_0, _winner_0, _line_0) {
   const _is_vote_0 = $$util_bool_or_lazy($$String_eq(_phase_0, "vote"), run_clo($speech_for_phase_c2(_phase_0)));
   const _is_write_0 = $$util_bool_or_lazy($$String_eq(_phase_0, "write"), run_clo($speech_for_phase_c6(_phase_0)));
   const _is_lobby_0 = $$String_eq(_phase_0, "lobby");
-  const _x_13 = (_winner_0 + "!");
-  const _x_14 = (_winner_0 + "!");
-  const _over_msg_0 = $$util_pick_str(_is_es_0, $$util_pick_str($$String_is_empty(_winner_0), "¡Fin del juego! ¡Gran partida!", ("¡Fin del juego! ¡Felicidades, " + _x_13)), $$util_pick_str($$String_is_empty(_winner_0), "Game over! Great match!", ("Game over! Congrats, " + _x_14)));
+  const _x_15 = (_winner_0 + "!");
+  const _x_16 = (_winner_0 + "!");
+  const _over_msg_0 = $$util_pick_str(_is_es_0, $$util_pick_str($$String_is_empty(_winner_0), "¡Fin del juego! ¡Gran partida!", ("¡Fin del juego! ¡Felicidades, " + _x_15)), $$util_pick_str($$String_is_empty(_winner_0), "Game over! Great match!", ("Game over! Congrats, " + _x_16)));
   const _sb_msg_0 = $$util_pick_str(_is_es_0, "¡Veamos el marcador!", "Time for the scoreboard!");
   const _rev_msg_0 = $$util_pick_str(_is_es_0, $$util_pick_str($$String_is_empty(_line_0), "¡Momento de la verdad!", ("¡Momento de la verdad! " + _line_0)), $$util_pick_str($$String_is_empty(_line_0), "Big reveal!", ("Big reveal! " + _line_0)));
   const _vote_msg_0 = $$util_pick_str(_is_es_0, $$util_pick_str($$String_is_empty(_line_0), "¡Hora de votar!", ("¡Hora de votar! " + _line_0)), $$util_pick_str($$String_is_empty(_line_0), "Time to vote!", ("Time to vote! " + _line_0)));
@@ -6715,6 +6726,16 @@ function $speech_for_phase_c11(_phase_0) {
 }
 function $speech_for_phase_c12(_phase_0) {
   return (_x_12) => {
+    return $util_bool_or_lazy($$String_eq(_phase_0, "clue"), run_clo($speech_for_phase_c13(_phase_0)));
+  }
+}
+function $speech_for_phase_c13(_phase_0) {
+  return (_x_13) => {
+    return $util_bool_or_lazy($$String_eq(_phase_0, "decoy"), run_clo($speech_for_phase_c14(_phase_0)));
+  }
+}
+function $speech_for_phase_c14(_phase_0) {
+  return (_x_14) => {
     return $String_eq(_phase_0, "prep");
   }
 }
@@ -6727,10 +6748,22 @@ function $host_speech(_state_json_0) {
   const _winner_0 = $$json_get_str(_v_0, "winner_name", "");
   const _is_rev_0 = $$String_eq(_phase_0, "reveal");
   const _secret_fb_0 = $$util_pick_str(_is_rev_0, $$json_get_str(_v_0, "secret_word", ""), "");
-  const _line_0 = $$first_nonempty($$json_get_str(_v_0, "prompt", ""), $$first_nonempty($$json_get_str(_v_0, "title", ""), _secret_fb_0));
+  const _is_clue_ph_0 = $$util_bool_or_lazy($$String_eq(_phase_0, "decoy"), run_clo($host_speech_c0(_phase_0)));
+  const _clue_fb_0 = $$util_pick_str(_is_clue_ph_0, $$json_get_str(_v_0, "clue", ""), "");
+  const _line_0 = $$first_nonempty($$json_get_str(_v_0, "prompt", ""), $$first_nonempty($$json_get_str(_v_0, "title", ""), $$first_nonempty(_clue_fb_0, _secret_fb_0)));
   return $speech_for_phase(_phase_0, _is_es_0, _winner_0, _line_0);
 }
 
+function $host_speech_c0(_phase_0) {
+  return (_x_0) => {
+    return $util_bool_or_lazy($$String_eq(_phase_0, "vote"), run_clo($host_speech_c1(_phase_0)));
+  }
+}
+function $host_speech_c1(_phase_0) {
+  return (_x_1) => {
+    return $String_eq(_phase_0, "reveal");
+  }
+}
 function $Char_is_eq(_a_0, _b_0) {
   const _x_0 = char_code(_a_0);
   const _y_0 = char_code(_b_0);

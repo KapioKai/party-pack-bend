@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c43_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <linearGradient id="c43_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6A82C4"/>
+      <stop offset="38%" stop-color="#9FB6E2"/>
+      <stop offset="70%" stop-color="#E5C6C8"/>
+      <stop offset="100%" stop-color="#FCD6A2"/>
+    </linearGradient>
+    <radialGradient id="c43_sun_glow" cx="50%" cy="78%" r="52%">
+      <stop offset="0%" stop-color="#FFF7DE" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#FAD09A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9FB6E2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c43_cloud_l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="58%" stop-color="#F7E2D4"/>
+      <stop offset="100%" stop-color="#B8A9D4"/>
+    </linearGradient>
+    <linearGradient id="c43_cloud_r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="58%" stop-color="#F7E2D4"/>
+      <stop offset="100%" stop-color="#B8A9D4"/>
+    </linearGradient>
+    <linearGradient id="c43_mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7AD9C5"/>
+      <stop offset="55%" stop-color="#49A89B"/>
+      <stop offset="100%" stop-color="#2E736D"/>
+    </linearGradient>
+    <linearGradient id="c43_scarf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8B73"/>
+      <stop offset="100%" stop-color="#C94741"/>
+    </linearGradient>
+    <filter id="c43_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#c43_clip)">
+    <!-- Layer 1: Dreamlike Periwinkle-to-Peach Horizon Sky -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c43_sky)"/>
+    <circle cx="180" cy="390" r="185" fill="url(#c43_sun_glow)"/>
+    <!-- Subtle sunlit cloud bands -->
+    <path d="M 60,118 Q 140,104 220,120 Q 150,128 60,118 Z" fill="#FFFFFF" opacity="0.34"/>
+    <path d="M 150,368 Q 220,358 290,370 Q 220,376 150,368 Z" fill="#FFF3D9" opacity="0.48"/>
+    <!-- Soaring distant swallow silhouettes -->
+    <path d="M 122,126 Q 128,118 134,126 Q 140,118 146,126" fill="none" stroke="#53608C" stroke-width="1.4" opacity="0.72"/>
+    <path d="M 224,104 Q 229,97 234,104 Q 239,97 244,104" fill="none" stroke="#53608C" stroke-width="1.2" opacity="0.65"/>
+    <path d="M 184,398 Q 189,392 194,398 Q 199,392 204,398" fill="none" stroke="#7A627D" stroke-width="1.1" opacity="0.58"/>
+
+    <!-- Layer 2: Taut Curving Clothesline Across the Sky Chasm -->
+    <path d="M 38,256 Q 180,292 322,256" fill="none" stroke="#523F38" stroke-width="2.0"/>
+    <path d="M 38,256 Q 180,292 322,256" fill="none" stroke="#FFF1D4" stroke-width="0.8" opacity="0.5" transform="translate(0,-1)"/>
+    <!-- Tiny wooden clothespins clipped along the line -->
+    <g fill="#B88354" stroke="#543822" stroke-width="0.7">
+      <rect x="86" y="258" width="4" height="14" rx="1" transform="rotate(-12 88 265)"/>
+      <rect x="108" y="262" width="4" height="14" rx="1" transform="rotate(6 110 269)"/>
+      <rect x="262" y="261" width="4" height="14" rx="1" transform="rotate(14 264 268)"/>
+      <rect x="282" y="256" width="4" height="14" rx="1" transform="rotate(-10 284 263)"/>
+    </g>
+    <!-- Whimsical fluttering linen handkerchief pinned on far left -->
+    <path d="M 88,268 L 109,272 Q 100,288 86,298 Q 82,284 88,268 Z" fill="#FFF8EE" stroke="#9C8476" stroke-width="0.9" opacity="0.92"/>
+
+    <!-- Layer 3: Mint-Green Vintage Cruiser Bicycle Riding on the Line -->
+    <g id="c43_bicycle" transform="translate(180,242) rotate(-2)">
+      <!-- Flowing dramatic coral-red scarf trailing behind -->
+      <path d="M -12,-34 C -42,-52 -74,-34 -116,-56 C -98,-26 -62,-26 -16,-24 Z" fill="url(#c43_scarf)" stroke="#8F2E2B" stroke-width="1.0"/>
+      <path d="M -28,-28 C -56,-14 -82,-22 -106,-8 C -86,-2 -58,-8 -16,-22 Z" fill="#F06A59" stroke="#8F2E2B" stroke-width="0.9"/>
+
+      <!-- Spoked wheels resting cleanly on clothesline -->
+      <circle cx="-42" cy="4" r="28" fill="none" stroke="#2D3642" stroke-width="4.2"/>
+      <circle cx="-42" cy="4" r="25.5" fill="none" stroke="#F8F3E8" stroke-width="1.5"/>
+      <line x1="-42.0" y1="4.0" x2="-16.0" y2="4.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-19.5" y2="17.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-29.0" y2="26.5" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-42.0" y2="30.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-55.0" y2="26.5" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-64.5" y2="17.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-68.0" y2="4.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-64.5" y2="-9.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-55.0" y2="-18.5" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-42.0" y2="-22.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-29.0" y2="-18.5" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="-42.0" y1="4.0" x2="-19.5" y2="-9.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <circle cx="-42" cy="4" r="3.6" fill="#C9A25B" stroke="#4D371B" stroke-width="0.8"/>
+      <circle cx="42" cy="4" r="28" fill="none" stroke="#2D3642" stroke-width="4.2"/>
+      <circle cx="42" cy="4" r="25.5" fill="none" stroke="#F8F3E8" stroke-width="1.5"/>
+      <line x1="42.0" y1="4.0" x2="68.0" y2="4.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="64.5" y2="17.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="55.0" y2="26.5" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="42.0" y2="30.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="29.0" y2="26.5" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="19.5" y2="17.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="16.0" y2="4.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="19.5" y2="-9.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="29.0" y2="-18.5" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="42.0" y2="-22.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="55.0" y2="-18.5" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <line x1="42.0" y1="4.0" x2="64.5" y2="-9.0" stroke="#E5E9F0" stroke-width="0.8" opacity="0.85"/>
+      <circle cx="42" cy="4" r="3.6" fill="#C9A25B" stroke="#4D371B" stroke-width="0.8"/>
+      <!-- Rear & front fenders -->
+      <path d="M -70,-2 A 30,30 0 0 1 -14,-6" fill="none" stroke="url(#c43_mint)" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M 14,-6 A 30,30 0 0 1 70,-2" fill="none" stroke="url(#c43_mint)" stroke-width="4.2" stroke-linecap="round"/>
+
+      <!-- Vintage step-through cruiser frame -->
+      <line x1="-42" y1="4" x2="-8" y2="4" stroke="url(#c43_mint)" stroke-width="4.0" stroke-linecap="round"/>
+      <line x1="-42" y1="4" x2="-22" y2="-32" stroke="url(#c43_mint)" stroke-width="3.6" stroke-linecap="round"/>
+      <line x1="-8" y1="4" x2="-24" y2="-38" stroke="url(#c43_mint)" stroke-width="4.0" stroke-linecap="round"/>
+      <path d="M -8,4 Q 10,-6 24,-34" fill="none" stroke="url(#c43_mint)" stroke-width="4.0" stroke-linecap="round"/>
+      <path d="M -21,-22 Q 4,-16 26,-38" fill="none" stroke="url(#c43_mint)" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="26" y1="-44" x2="42" y2="4" stroke="url(#c43_mint)" stroke-width="3.8" stroke-linecap="round"/>
+      <!-- Chain guard & crank -->
+      <ellipse cx="-22" cy="4" rx="16" ry="5.5" fill="url(#c43_mint)" stroke="#235752" stroke-width="0.9"/>
+      <circle cx="-8" cy="4" r="7.5" fill="none" stroke="#C9A25B" stroke-width="2.0"/>
+      <!-- Brown leather vintage saddle -->
+      <path d="M -36,-40 Q -24,-44 -12,-38 Q -22,-34 -34,-36 Z" fill="#6E3D22" stroke="#3B1E10" stroke-width="1"/>
+      <!-- Swept chrome handlebars -->
+      <path d="M 26,-44 Q 24,-58 10,-58" fill="none" stroke="#E8EDF2" stroke-width="3.4" stroke-linecap="round"/>
+      <line x1="10" y1="-58" x2="4" y2="-56" stroke="#6E3D22" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- Tiny glowing brass headlight -->
+      <circle cx="34" cy="-32" r="4.5" fill="#E8BE6E" stroke="#6E4B18" stroke-width="0.9"/>
+      <circle cx="37" cy="-32" r="3.2" fill="#FFF8CF" filter="url(#c43_glow)"/>
+      <!-- Woven wicker flower basket overflowing with wildflowers -->
+      <polygon points="32,-48 56,-48 52,-26 35,-26" fill="#D9A362" stroke="#7A4F22" stroke-width="1.1"/>
+      <line x1="34" y1="-40" x2="54" y2="-40" stroke="#9C6A33" stroke-width="0.9"/>
+      <line x1="34" y1="-33" x2="53" y2="-33" stroke="#9C6A33" stroke-width="0.9"/>
+      <!-- Wildflowers -->
+      <circle cx="36" cy="-52" r="4.5" fill="#FF7B73"/>
+      <circle cx="44" cy="-56" r="5.0" fill="#FFE07D"/>
+      <circle cx="52" cy="-51" r="4.2" fill="#FFF8ED"/>
+      <circle cx="44" cy="-56" r="1.8" fill="#D9822B"/>
+      <circle cx="36" cy="-52" r="1.6" fill="#FFF2B8"/>
+      <circle cx="40" cy="-49" r="3.5" fill="#63A86E"/>
+      <circle cx="50" cy="-48" r="3.5" fill="#63A86E"/>
+    </g>
+
+    <!-- Layer 4: Grand Puffy Sculpted Sunlit Cloud Banks (Left & Right) -->
+    <g id="c43_clouds">
+      <path d="M 18,162 C 42,158 58,176 52,196 C 72,198 84,222 70,242 C 92,250 96,282 74,298 C 90,320 74,352 46,358 L 18,366 Z" fill="url(#c43_cloud_l)" stroke="#FFFFFF" stroke-width="1.2"/>
+      <path d="M 18,224 C 44,230 58,256 48,284 C 60,304 46,336 18,348 Z" fill="#C4B4DA" opacity="0.32"/>
+
+      <path d="M 342,158 C 316,156 300,174 306,196 C 286,198 274,222 288,242 C 266,252 262,284 286,300 C 272,324 288,354 316,360 L 342,368 Z" fill="url(#c43_cloud_r)" stroke="#FFFFFF" stroke-width="1.2"/>
+      <path d="M 342,226 C 314,234 302,262 312,290 C 300,310 314,338 342,352 Z" fill="#C4B4DA" opacity="0.32"/>
+    </g>
+
+    <!-- Layer 5: Floating Bottom Horizon Cloud Bed -->
+    <path d="M 18,434 C 58,412 106,420 132,442 C 166,416 218,418 248,442 C 278,418 318,422 342,438 V 482 H 18 Z" fill="#FFF7EC" opacity="0.88"/>
+    <path d="M 18,458 C 88,442 156,466 232,452 C 286,444 318,454 342,462 V 482 H 18 Z" fill="#E3BFC8" opacity="0.48"/>
+  </g>
+  <!-- Art-Nouveau Double-Inked Border -->
+  <g id="c43_border">
+    <path d="M 0,0 H 360 V 500 H 0 Z M 32,18 H 328 A 14,14 0 0 1 342,32 V 468 A 14,14 0 0 1 328,482 H 32 A 14,14 0 0 1 18,468 V 32 A 14,14 0 0 1 32,18 Z" fill="#3B4A78" fill-rule="evenodd"/>
+    <rect x="6" y="6" width="348" height="488" rx="18" fill="none" stroke="#1E2642" stroke-width="2.0"/>
+    <rect x="11" y="11" width="338" height="478" rx="16" fill="none" stroke="#F2CFA0" stroke-width="1.15" opacity="0.9"/>
+    <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#1E2642" stroke-width="2.2"/>
+    <rect x="21.5" y="21.5" width="317" height="457" rx="11.5" fill="none" stroke="#F2CFA0" stroke-width="0.9" opacity="0.7"/>
+    <!-- Corners -->
+    <g>
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#F2CFA0" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#7AD9C5" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#F2CFA0" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#F2CFA0" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#3B4A78"/>
+      <circle cx="28" cy="28" r="2.1" fill="#7AD9C5"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#F2CFA0" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#F2CFA0" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#F2CFA0"/>
+      <circle cx="18" cy="71" r="1.7" fill="#F2CFA0"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#F2CFA0" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#F2CFA0" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FF9B85"/></g>
+    <g transform="translate(360,0) scale(-1,1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#F2CFA0" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#7AD9C5" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#F2CFA0" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#F2CFA0" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#3B4A78"/>
+      <circle cx="28" cy="28" r="2.1" fill="#7AD9C5"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#F2CFA0" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#F2CFA0" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#F2CFA0"/>
+      <circle cx="18" cy="71" r="1.7" fill="#F2CFA0"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#F2CFA0" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#F2CFA0" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FF9B85"/></g>
+    <g transform="translate(0,500) scale(1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#F2CFA0" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#7AD9C5" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#F2CFA0" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#F2CFA0" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#3B4A78"/>
+      <circle cx="28" cy="28" r="2.1" fill="#7AD9C5"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#F2CFA0" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#F2CFA0" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#F2CFA0"/>
+      <circle cx="18" cy="71" r="1.7" fill="#F2CFA0"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#F2CFA0" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#F2CFA0" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FF9B85"/></g>
+    <g transform="translate(360,500) scale(-1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#F2CFA0" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#7AD9C5" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#F2CFA0" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#F2CFA0" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#3B4A78"/>
+      <circle cx="28" cy="28" r="2.1" fill="#7AD9C5"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#F2CFA0" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#F2CFA0" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#F2CFA0"/>
+      <circle cx="18" cy="71" r="1.7" fill="#F2CFA0"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#F2CFA0" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#F2CFA0" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FF9B85"/></g>
+    <!-- Mid-edge clasps -->
+    <g>
+      <path d="M 164,14 L 180,8 L 196,14 L 180,22 Z" fill="#3B4A78" stroke="#F2CFA0" stroke-width="1.2"/>
+      <polygon points="180,10.5 184,15 180,19.5 176,15" fill="#FF9B85"/>
+      <circle cx="156" cy="14" r="1.4" fill="#F2CFA0"/>
+      <circle cx="204" cy="14" r="1.4" fill="#F2CFA0"/>
+      <path d="M 164,486 L 180,478 L 196,486 L 180,492 Z" fill="#3B4A78" stroke="#F2CFA0" stroke-width="1.2"/>
+      <polygon points="180,480.5 184,485 180,489.5 176,485" fill="#FF9B85"/>
+      <circle cx="156" cy="486" r="1.4" fill="#F2CFA0"/>
+      <circle cx="204" cy="486" r="1.4" fill="#F2CFA0"/>
+      <polygon points="14,242 18.5,250 14,258 9.5,250" fill="#3B4A78" stroke="#F2CFA0" stroke-width="1.2"/>
+      <circle cx="14" cy="250" r="2.0" fill="#FF9B85"/>
+      <polygon points="346,242 350.5,250 346,258 341.5,250" fill="#3B4A78" stroke="#F2CFA0" stroke-width="1.2"/>
+      <circle cx="346" cy="250" r="2.0" fill="#FF9B85"/>
+    </g>
+  </g>
+</svg>

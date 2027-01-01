@@ -93,11 +93,18 @@ def match_asset_or_api(sock: Socket, state: T.ServerState, req: H.HttpReq, ar: A
     case AP.AR_None{} False{}:
       dispatch_http_api(sock, state, req, burst)
 
-def match_static_or_api(sock: Socket, state: T.ServerState, req: H.HttpReq, m_static: Maybe<&2, T.KV>, ar: AP.AssetRoute, is_asset_prefix: Bool, burst: U32) -> IO(T.ServerState & U32):
-  match req m_static:
-    case H.Req{_, path, _, _, _} Some{_}:
+def dispatch_apk_download(sock: Socket, state: T.ServerState, burst: U32) -> IO(T.ServerState & U32):
+  do IO<T.ServerState & U32>:
+    _ : Unit <- H.send_file_download(sock, "releases/party-pack-bend.apk", "application/vnd.android.package-archive", "party-pack-bend.apk")
+    return maybe_tick(state, U32.add(burst, 1))
+
+def match_static_or_api(sock: Socket, state: T.ServerState, req: H.HttpReq, m_static: Maybe<&2, T.KV>, is_apk: Bool, ar: AP.AssetRoute, is_asset_prefix: Bool, burst: U32) -> IO(T.ServerState & U32):
+  match req m_static is_apk:
+    case H.Req{_, path, _, _, _} Some{_} _:
       dispatch_http_static(sock, state, path, burst)
-    case r None{}:
+    case _ None{} True{}:
+      dispatch_apk_download(sock, state, burst)
+    case r None{} False{}:
       match_asset_or_api(sock, state, r, ar, is_asset_prefix, burst)
 
 def handle_req_route(sock: Socket, state: T.ServerState, req: H.HttpReq, burst: U32) -> IO(T.ServerState & U32):
@@ -105,9 +112,10 @@ def handle_req_route(sock: Socket, state: T.ServerState, req: H.HttpReq, burst: 
     case H.Req{+method, +path, qs, body, +ok}:
       +is_get = Bool.and(ok, String.eq(method, "GET"))
       m_static = U.if_lazy(Maybe<&2, T.KV>, is_get, _ => H.static_route(path), _ => None{})
+      is_apk = Bool.and(is_get, String.eq(path, "/download/party-pack-bend.apk"))
       ar = U.if_lazy(AP.AssetRoute, is_get, _ => AP.resolve_asset_route(path), _ => AP.AR_None{})
-      is_ap = Bool.and(is_get, String.starts_with(path, "/assets/"))
-      match_static_or_api(sock, state, H.Req{method, path, qs, body, ok}, m_static, ar, is_ap, burst)
+      is_ap = Bool.and(is_get, Bool.or(String.starts_with(path, "/assets/"), String.starts_with(path, "/dream_cards/")))
+      match_static_or_api(sock, state, H.Req{method, path, qs, body, ok}, m_static, is_apk, ar, is_ap, burst)
 
 def handle_conn_pair(pair: Socket & H.HttpReq, state: T.ServerState, burst: U32) -> IO(T.ServerState & U32):
   (sock2, req) = pair
@@ -150,7 +158,7 @@ def main() -> IO(Unit):
     rr : Result<&1, &1, U32 & String, U32> <- IO.random_u32()
     +bank : T.PromptBank <- P.load_all()
     +pcount : U32 <- IO.pure(U32, P.total_count(bank))
-    _ : Unit <- IO.print("Loaded " ++ U32.show(pcount) ++ " bilingual prompts across 10 games.")
+    _ : Unit <- IO.print("Loaded " ++ U32.show(pcount) ++ " bilingual prompts across 11 games.")
     listener : Listener <- IO.try(Listener, TCP.listen("0.0.0.0", port))
     +ps : String <- IO.pure(String, U32.show(port))
     _ : Unit <- IO.print("Party Pack Bend listening on http://0.0.0.0:" ++ ps)

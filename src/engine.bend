@@ -14,6 +14,7 @@ import ./games/flea_market.bend as GFleaMarket
 import ./games/housemate_chaos.bend as GHousemateChaos
 import ./games/sort_sprint.bend as GSortSprint
 import ./games/chores_from_hell.bend as GChoresFromHell
+import ./games/dream_deck.bend as GDreamDeck
 
 # --- JSON response helpers ---
 def err_json(code: String, msg: String) -> String:
@@ -55,26 +56,28 @@ def lobby_view_json(selected: T.GameId) -> String:
     game_meta_json("flea_market", "Flea Market", "Mercado de Curiosidades", "original", 2),
     game_meta_json("housemate_chaos", "Housemate Chaos", "Caos de Roomies", "original", 2),
     game_meta_json("sort_sprint", "Sort Sprint", "Carrera de Orden", "original", 2),
-    game_meta_json("chores_from_hell", "Chores from Hell", "Tareas del Caos", "original", 2)
+    game_meta_json("chores_from_hell", "Chores from Hell", "Tareas del Caos", "original", 2),
+    game_meta_json("dream_deck", "Dream Deck", "Baraja de Sueños", "original", 2)
   ])
   J.obj([
     J.field_str("selected_game", T.game_id_to_str(selected)),
     J.field("games", games)
   ])
 
-# --- Game dispatchers (all 10 modules) ---
+# --- Game dispatchers (all 11 modules) ---
 def prompts_for(bank: T.PromptBank, g: T.GameId) -> List<&2, T.PromptItem>:
   match bank g:
-    case T.PBank{p1, _, _, _, _, _, _, _, _, _} T.G_QuipClash{}: p1
-    case T.PBank{_, p2, _, _, _, _, _, _, _, _} T.G_Bluffalo{}: p2
-    case T.PBank{_, _, p3, _, _, _, _, _, _, _} T.G_DoodleDuel{}: p3
-    case T.PBank{_, _, _, p4, _, _, _, _, _, _} T.G_VibeScale{}: p4
-    case T.PBank{_, _, _, _, p5, _, _, _, _, _} T.G_SlideSabotage{}: p5
-    case T.PBank{_, _, _, _, _, p6, _, _, _, _} T.G_ClueBabble{}: p6
-    case T.PBank{_, _, _, _, _, _, p7, _, _, _} T.G_FleaMarket{}: p7
-    case T.PBank{_, _, _, _, _, _, _, p8, _, _} T.G_HousemateChaos{}: p8
-    case T.PBank{_, _, _, _, _, _, _, _, p9, _} T.G_SortSprint{}: p9
-    case T.PBank{_, _, _, _, _, _, _, _, _, p10} T.G_ChoresFromHell{}: p10
+    case T.PBank{p1, _, _, _, _, _, _, _, _, _, _} T.G_QuipClash{}: p1
+    case T.PBank{_, p2, _, _, _, _, _, _, _, _, _} T.G_Bluffalo{}: p2
+    case T.PBank{_, _, p3, _, _, _, _, _, _, _, _} T.G_DoodleDuel{}: p3
+    case T.PBank{_, _, _, p4, _, _, _, _, _, _, _} T.G_VibeScale{}: p4
+    case T.PBank{_, _, _, _, p5, _, _, _, _, _, _} T.G_SlideSabotage{}: p5
+    case T.PBank{_, _, _, _, _, p6, _, _, _, _, _} T.G_ClueBabble{}: p6
+    case T.PBank{_, _, _, _, _, _, p7, _, _, _, _} T.G_FleaMarket{}: p7
+    case T.PBank{_, _, _, _, _, _, _, p8, _, _, _} T.G_HousemateChaos{}: p8
+    case T.PBank{_, _, _, _, _, _, _, _, p9, _, _} T.G_SortSprint{}: p9
+    case T.PBank{_, _, _, _, _, _, _, _, _, p10, _} T.G_ChoresFromHell{}: p10
+    case T.PBank{_, _, _, _, _, _, _, _, _, _, p11} T.G_DreamDeck{}: p11
     case _ T.G_Lobby{}: Nil{}
 
 def dispatch_init(g: T.GameId, players: List<&2, T.Player>, bank: T.PromptBank, seed: U32) -> T.GameInit:
@@ -90,6 +93,7 @@ def dispatch_init(g: T.GameId, players: List<&2, T.Player>, bank: T.PromptBank, 
     case T.G_HousemateChaos{}: GHousemateChaos.init(players, prompts_for(bank, T.G_HousemateChaos{}), seed)
     case T.G_SortSprint{}: GSortSprint.init(players, prompts_for(bank, T.G_SortSprint{}), seed)
     case T.G_ChoresFromHell{}: GChoresFromHell.init(players, prompts_for(bank, T.G_ChoresFromHell{}), seed)
+    case T.G_DreamDeck{}: GDreamDeck.init(players, prompts_for(bank, T.G_DreamDeck{}), seed)
 
 def dispatch_on_action(g: T.GameId, state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
   match g:
@@ -104,6 +108,7 @@ def dispatch_on_action(g: T.GameId, state: T.GameState, players: List<&2, T.Play
     case T.G_HousemateChaos{}: GHousemateChaos.on_action(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
     case T.G_SortSprint{}: GSortSprint.on_action(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
     case T.G_ChoresFromHell{}: GChoresFromHell.on_action(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
+    case T.G_DreamDeck{}: GDreamDeck.on_action(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
 
 def dispatch_on_tick(g: T.GameId, state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, dt_ms: U32) -> T.GameStep:
   match g:
@@ -118,6 +123,7 @@ def dispatch_on_tick(g: T.GameId, state: T.GameState, players: List<&2, T.Player
     case T.G_HousemateChaos{}: GHousemateChaos.on_tick(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
     case T.G_SortSprint{}: GSortSprint.on_tick(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
     case T.G_ChoresFromHell{}: GChoresFromHell.on_tick(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
+    case T.G_DreamDeck{}: GDreamDeck.on_tick(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
 
 def dispatch_render_view(g: T.GameId, state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String, selected: T.GameId) -> String:
   match g:
@@ -132,6 +138,7 @@ def dispatch_render_view(g: T.GameId, state: T.GameState, players: List<&2, T.Pl
     case T.G_HousemateChaos{}: GHousemateChaos.render_view(state, players, phase, round, total_rounds, lang, is_tv, viewer_id)
     case T.G_SortSprint{}: GSortSprint.render_view(state, players, phase, round, total_rounds, lang, is_tv, viewer_id)
     case T.G_ChoresFromHell{}: GChoresFromHell.render_view(state, players, phase, round, total_rounds, lang, is_tv, viewer_id)
+    case T.G_DreamDeck{}: GDreamDeck.render_view(state, players, phase, round, total_rounds, lang, is_tv, viewer_id)
 
 def dispatch_has_submitted(g: T.GameId, state: T.GameState, phase: String, pid: String) -> Bool:
   match g:
@@ -146,6 +153,7 @@ def dispatch_has_submitted(g: T.GameId, state: T.GameState, phase: String, pid: 
     case T.G_HousemateChaos{}: GHousemateChaos.has_submitted(state, phase, pid)
     case T.G_SortSprint{}: GSortSprint.has_submitted(state, phase, pid)
     case T.G_ChoresFromHell{}: GChoresFromHell.has_submitted(state, phase, pid)
+    case T.G_DreamDeck{}: GDreamDeck.has_submitted(state, phase, pid)
 
 # --- Random room codes (24 unambiguous uppercase letters, no I/O/0/1) & hex tokens ---
 def code_char_go(m: U32) -> Char:

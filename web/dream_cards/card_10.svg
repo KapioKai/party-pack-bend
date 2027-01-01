@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c10_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <filter id="c10_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="c10_soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="c10_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1130"/>
+      <stop offset="48%" stop-color="#232c66"/>
+      <stop offset="85%" stop-color="#5a65ad"/>
+      <stop offset="100%" stop-color="#9ca6e0"/>
+    </linearGradient>
+    <radialGradient id="c10_moon_halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff8e3" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#b8c9f5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#232c66" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c10_moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffcf2"/>
+      <stop offset="55%" stop-color="#ebdfc5"/>
+      <stop offset="100%" stop-color="#b2c2db"/>
+    </linearGradient>
+    <linearGradient id="c10_cat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5a256"/>
+      <stop offset="58%" stop-color="#d46c2f"/>
+      <stop offset="100%" stop-color="#8c3b16"/>
+    </linearGradient>
+    <linearGradient id="c10_cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#92a0cc"/>
+    </linearGradient>
+    <linearGradient id="c10_frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2e6c9"/>
+      <stop offset="50%" stop-color="#9faee0"/>
+      <stop offset="100%" stop-color="#fff2d6"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="360" height="500" fill="#101533"/>
+  <g clip-path="url(#c10_clip)">
+
+    <!-- Layer 1: Velvet Midnight-to-Periwinkle Sky -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c10_sky)"/>
+    <circle cx="176" cy="242" r="144" fill="url(#c10_moon_halo)"/>
+    <circle cx="233.4" cy="294.7" r="0.9" fill="#ffefc4" opacity="0.49"/>
+    <circle cx="152.6" cy="69.0" r="1.6" fill="#ffffff" opacity="0.92"/>
+    <circle cx="284.2" cy="185.1" r="1.2" fill="#cfe0ff" opacity="0.98"/>
+    <circle cx="240.7" cy="147.9" r="1.3" fill="#cfe0ff" opacity="0.84"/>
+    <circle cx="47.8" cy="190.7" r="1.3" fill="#cfe0ff" opacity="0.60"/>
+    <circle cx="333.8" cy="69.5" r="1.8" fill="#cfe0ff" opacity="0.54"/>
+    <circle cx="31.9" cy="335.6" r="0.7" fill="#cfe0ff" opacity="0.86"/>
+    <circle cx="313.0" cy="32.9" r="1.2" fill="#cfe0ff" opacity="0.77"/>
+    <circle cx="205.4" cy="113.0" r="0.8" fill="#ffffff" opacity="0.92"/>
+    <circle cx="236.2" cy="203.8" r="0.9" fill="#ffffff" opacity="0.73"/>
+    <circle cx="130.1" cy="125.4" r="1.4" fill="#ffefc4" opacity="0.81"/>
+    <circle cx="325.4" cy="36.6" r="0.8" fill="#cfe0ff" opacity="0.78"/>
+    <circle cx="229.6" cy="163.5" r="0.9" fill="#ffefc4" opacity="0.51"/>
+    <circle cx="218.0" cy="59.9" r="1.6" fill="#ffffff" opacity="0.97"/>
+    <circle cx="303.5" cy="39.9" r="1.7" fill="#ffefc4" opacity="0.71"/>
+    <circle cx="300.2" cy="135.1" r="1.0" fill="#cfe0ff" opacity="0.98"/>
+    <circle cx="24.0" cy="236.8" r="0.7" fill="#cfe0ff" opacity="0.96"/>
+    <circle cx="200.1" cy="269.7" r="1.4" fill="#ffffff" opacity="0.58"/>
+    <circle cx="99.1" cy="91.3" r="1.4" fill="#ffefc4" opacity="0.87"/>
+    <circle cx="218.0" cy="91.8" r="0.9" fill="#ffffff" opacity="0.56"/>
+    <circle cx="163.0" cy="223.1" r="1.4" fill="#ffffff" opacity="0.68"/>
+    <circle cx="30.0" cy="224.0" r="1.3" fill="#cfe0ff" opacity="0.88"/>
+    <circle cx="68.2" cy="209.6" r="1.3" fill="#ffffff" opacity="0.50"/>
+    <circle cx="306.2" cy="243.7" r="1.4" fill="#cfe0ff" opacity="0.62"/>
+    <circle cx="119.1" cy="237.3" r="1.1" fill="#cfe0ff" opacity="0.86"/>
+    <circle cx="301.4" cy="253.8" r="1.2" fill="#cfe0ff" opacity="0.46"/>
+    <circle cx="143.7" cy="250.9" r="0.7" fill="#ffefc4" opacity="0.74"/>
+    <circle cx="56.3" cy="38.2" r="1.7" fill="#ffefc4" opacity="0.87"/>
+    <circle cx="49.2" cy="321.3" r="1.5" fill="#ffffff" opacity="0.64"/>
+    <circle cx="118.4" cy="185.8" r="0.9" fill="#ffefc4" opacity="0.93"/>
+    <circle cx="230.5" cy="257.5" r="1.8" fill="#ffffff" opacity="0.93"/>
+    <circle cx="176.6" cy="232.0" r="1.1" fill="#ffefc4" opacity="0.75"/>
+    <circle cx="247.4" cy="327.5" r="1.0" fill="#cfe0ff" opacity="0.66"/>
+    <circle cx="54.0" cy="189.9" r="1.6" fill="#cfe0ff" opacity="0.62"/>
+    <circle cx="190.1" cy="317.1" r="1.2" fill="#ffffff" opacity="0.62"/>
+    <circle cx="285.8" cy="293.5" r="1.5" fill="#cfe0ff" opacity="0.94"/>
+    <circle cx="119.3" cy="217.5" r="1.0" fill="#ffefc4" opacity="0.81"/>
+    <circle cx="65.7" cy="329.6" r="1.2" fill="#ffefc4" opacity="0.56"/>
+    <circle cx="122.7" cy="190.4" r="1.4" fill="#ffffff" opacity="0.49"/>
+    <circle cx="182.2" cy="218.0" r="1.4" fill="#ffffff" opacity="0.83"/>
+    <circle cx="314.4" cy="332.4" r="1.8" fill="#ffffff" opacity="0.46"/>
+    <circle cx="234.0" cy="198.6" r="1.2" fill="#cfe0ff" opacity="0.70"/>
+    <circle cx="93.2" cy="203.9" r="0.8" fill="#ffffff" opacity="0.61"/>
+    <circle cx="199.1" cy="204.0" r="1.2" fill="#ffffff" opacity="0.81"/>
+    <path d="M119.1,218.3 L120.1,223.3 L125.1,224.3 L120.1,225.3 L119.1,230.3 L118.1,225.3 L113.1,224.3 L118.1,223.3 Z" fill="#ffffff" opacity="0.92"/>
+    <path d="M317.0,332.2 L318.0,337.1 L322.8,338.1 L318.0,339.1 L317.0,343.9 L316.0,339.1 L311.1,338.1 L316.0,337.1 Z" fill="#cfe0ff" opacity="0.92"/>
+    <path d="M80.4,116.8 L81.0,120.1 L84.3,120.8 L81.0,121.5 L80.4,124.8 L79.7,121.5 L76.4,120.8 L79.7,120.1 Z" fill="#cfe0ff" opacity="0.92"/>
+    <path d="M191.0,83.1 L192.1,88.3 L197.2,89.3 L192.1,90.4 L191.0,95.5 L190.0,90.4 L184.8,89.3 L190.0,88.3 Z" fill="#ffefc4" opacity="0.92"/>
+    <path d="M194.6,209.5 L195.4,213.5 L199.4,214.3 L195.4,215.1 L194.6,219.1 L193.8,215.1 L189.8,214.3 L193.8,213.5 Z" fill="#ffefc4" opacity="0.92"/>
+    <!-- Dangling Brass Stars on Threads -->
+    <line x1="56" y1="18" x2="56" y2="108" stroke="#f5d98a" stroke-width="0.9" opacity="0.72"/>    <circle cx="56" cy="90" r="1.8" fill="#f5d98a"/>    <path d="M56.0,100.5 L57.9,105.5 L63.1,105.7 L59.0,109.0 L60.4,114.1 L56.0,111.2 L51.6,114.1 L53.0,109.0 L48.9,105.7 L54.1,105.5 Z" fill="#ffe89c" stroke="#9e7424" stroke-width="0.7"/>    <line x1="96" y1="18" x2="96" y2="74" stroke="#f5d98a" stroke-width="0.9" opacity="0.72"/>    <circle cx="96" cy="56" r="1.8" fill="#f5d98a"/>    <path d="M96.0,68.5 L97.4,72.1 L101.2,72.3 L98.2,74.7 L99.2,78.4 L96.0,76.3 L92.8,78.4 L93.8,74.7 L90.8,72.3 L94.6,72.1 Z" fill="#ffe89c" stroke="#9e7424" stroke-width="0.7"/>    <line x1="144" y1="18" x2="144" y2="96" stroke="#f5d98a" stroke-width="0.9" opacity="0.72"/>    <circle cx="144" cy="78" r="1.8" fill="#f5d98a"/>    <path d="M144.0,89.5 L145.6,93.8 L150.2,94.0 L146.6,96.8 L147.8,101.3 L144.0,98.7 L140.2,101.3 L141.4,96.8 L137.8,94.0 L142.4,93.8 Z" fill="#ffe89c" stroke="#9e7424" stroke-width="0.7"/>    <line x1="222" y1="18" x2="222" y2="68" stroke="#f5d98a" stroke-width="0.9" opacity="0.72"/>    <circle cx="222" cy="50" r="1.8" fill="#f5d98a"/>    <path d="M222.0,62.0 L223.5,66.0 L227.7,66.1 L224.4,68.8 L225.5,72.9 L222.0,70.5 L218.5,72.9 L219.6,68.8 L216.3,66.1 L220.5,66.0 Z" fill="#ffe89c" stroke="#9e7424" stroke-width="0.7"/>    <line x1="266" y1="18" x2="266" y2="118" stroke="#f5d98a" stroke-width="0.9" opacity="0.72"/>    <circle cx="266" cy="100" r="1.8" fill="#f5d98a"/>    <path d="M266.0,110.2 L267.9,115.3 L273.4,115.6 L269.1,119.0 L270.6,124.3 L266.0,121.3 L261.4,124.3 L262.9,119.0 L258.6,115.6 L264.1,115.3 Z" fill="#ffe89c" stroke="#9e7424" stroke-width="0.7"/>    <line x1="308" y1="18" x2="308" y2="86" stroke="#f5d98a" stroke-width="0.9" opacity="0.72"/>    <circle cx="308" cy="68" r="1.8" fill="#f5d98a"/>    <path d="M308.0,80.2 L309.4,84.0 L313.5,84.2 L310.3,86.8 L311.4,90.7 L308.0,88.4 L304.6,90.7 L305.7,86.8 L302.5,84.2 L306.6,84.0 Z" fill="#ffe89c" stroke="#9e7424" stroke-width="0.7"/>
+
+    <!-- Layer 2: Soft Cloud Cushions behind Moon -->
+    <path d="M18,370 C54,326 112,332 138,360 C166,332 222,330 250,358 C278,334 318,338 342,366 L342,482 L18,482 Z"
+          fill="#7884bf" opacity="0.58"/>
+
+    <!-- Layer 3: Glowing Mother-of-Pearl Crescent Moon Cradle -->
+    <path d="M168,128 C92,134 46,204 62,282 C78,358 156,406 232,386 C276,374 304,344 314,312 C272,344 202,348 154,306 C106,264 106,184 168,128 Z"
+          fill="url(#c10_moon)" stroke="#9daec9" stroke-width="1.6" filter="url(#c10_soft)"/>
+    <!-- Subtle luminous craters on moon -->
+    <g fill="#c9d3e6" opacity="0.45">
+      <circle cx="102" cy="296" r="11"/><circle cx="132" cy="342" r="7.5"/>
+      <circle cx="84" cy="236" r="6"/><circle cx="206" cy="364" r="9"/>
+    </g>
+    <!-- Crisp pearl highlight rim -->
+    <path d="M158,136 C96,146 62,210 76,278 C90,342 152,386 222,374" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Layer 3b: Curled Sleeping Ginger-and-Cream Cat -->
+    <!-- Soft shadow inside moon cradle -->
+    <ellipse cx="192" cy="316" rx="70" ry="18" fill="#8292b5" opacity="0.48"/>
+    <!-- Fluffy curled tabby tail draped over moon edge -->
+    <path d="M240,296 C268,292 292,310 296,334 C300,352 280,354 276,338 C272,324 256,316 234,316 Z"
+          fill="url(#c10_cat)" stroke="#4f220e" stroke-width="1.5"/>
+    <path d="M266,298 L262,318 M280,308 L272,326" stroke="#7d3210" stroke-width="2" opacity="0.65"/>
+    <path d="M282,334 C290,334 296,338 296,344 C292,352 278,352 276,340 Z" fill="#fff3de"/>
+    <!-- Rounded sleeping back & torso -->
+    <path d="M132,272 C136,226 184,210 226,226 C260,240 272,274 256,304 C240,330 176,338 144,312 C132,302 128,288 132,272 Z"
+          fill="url(#c10_cat)" stroke="#4f220e" stroke-width="1.8"/>
+    <!-- Soft ginger tabby stripes -->
+    <g stroke="#7d3210" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.42">
+      <path d="M188,220 C190,236 198,248 212,256"/>
+      <path d="M214,224 C216,240 224,252 238,260"/>
+      <path d="M238,238 C238,252 246,262 254,268"/>
+    </g>
+    <!-- Cream belly tucked curl -->
+    <path d="M158,288 C178,308 214,314 238,300 C228,318 192,328 162,314 Z" fill="#fff3de"/>
+    <!-- Cozy knitted striped rose & teal scarf -->
+    <path d="M168,254 C180,276 196,294 202,314 L186,320 C176,298 162,278 152,262 Z" fill="#c94c5b" stroke="#4f1b24" stroke-width="1.2"/>
+    <path d="M160,274 L178,268 M168,288 L188,282 M178,302 L196,296" stroke="#4d9e9b" stroke-width="4"/>
+    <path d="M134,262 C152,276 176,274 188,260 L192,270 C178,288 150,290 130,276 Z" fill="#c94c5b" stroke="#4f1b24" stroke-width="1.2"/>
+    <path d="M148,274 L144,284 M168,276 L166,286" stroke="#4d9e9b" stroke-width="4"/>
+    <!-- Resting cat head tucked onto paws -->
+    <ellipse cx="152" cy="248" rx="28" ry="23" fill="url(#c10_cat)" stroke="#4f220e" stroke-width="1.7"/>
+    <!-- Ears -->
+    <polygon points="130,236 126,210 148,226" fill="url(#c10_cat)" stroke="#4f220e" stroke-width="1.5"/>
+    <polygon points="132,232 130,218 143,228" fill="#f7b7a3"/>
+    <polygon points="154,226 168,208 174,234" fill="url(#c10_cat)" stroke="#4f220e" stroke-width="1.5"/>
+    <polygon points="158,226 166,215 170,231" fill="#f7b7a3"/>
+    <!-- Cream muzzle, peaceful closed eyes, pink nose -->
+    <path d="M128,252 C138,246 154,248 164,258 C154,268 134,268 128,252 Z" fill="#fff3de"/>
+    <path d="M134,246 Q140,252 146,246" fill="none" stroke="#36180a" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M150,248 Q156,254 162,248" fill="none" stroke="#36180a" stroke-width="1.7" stroke-linecap="round"/>
+    <polygon points="146,254 152,254 149,258" fill="#e67e8a"/>
+    <path d="M126,254 L112,252 M126,258 L112,262 M162,256 L176,254" stroke="#fff3de" stroke-width="0.9"/>
+    <!-- Curled front paws under chin -->
+    <ellipse cx="144" cy="284" rx="13" ry="8" fill="#fff3de" stroke="#4f220e" stroke-width="1.2"/>
+    <ellipse cx="164" cy="294" rx="11" ry="7" fill="#fff3de" stroke="#4f220e" stroke-width="1.2"/>
+
+    <!-- Layer 4: Fluffy Foreground Cloud Cushions -->
+    <path d="M18,412 C48,376 92,380 116,408 C148,374 206,374 236,408 C264,380 310,382 342,414 L342,482 L18,482 Z"
+          fill="url(#c10_cloud)"/>
+    <path d="M26,422 C60,394 94,400 118,418 M152,416 C182,390 218,394 242,418 M274,418 C298,398 326,404 340,422"
+          fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.76"/>
+  </g>
+
+    <g id="c10_frame_group">
+      <!-- Outer inked surround -->
+      <path d="M0,0 H360 V500 H0 Z M18,32 A14,14 0 0,1 32,18 H328 A14,14 0 0,1 342,32 V468 A14,14 0 0,1 328,482 H32 A14,14 0 0,1 18,468 Z"
+            fill="#101533" fill-rule="evenodd"/>
+      <!-- Double metallic/parchment borders -->
+      <rect x="6" y="6" width="348" height="488" rx="19" fill="none" stroke="url(#c10_frame)" stroke-width="2.6"/>
+      <rect x="12" y="12" width="336" height="476" rx="16" fill="none" stroke="#e8edff" stroke-width="0.9" opacity="0.72"/>
+      <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#0c1026" stroke-width="2.2"/>
+      <rect x="20" y="20" width="320" height="460" rx="12.5" fill="none" stroke="url(#c10_frame)" stroke-width="1.3" opacity="0.9"/>
+      
+      <g transform="translate(0,0) scale(1,1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c10_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#f2e6c9" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#f2e6c9" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c10_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#0c1026" stroke="#f2e6c9" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#f2e6c9"/>
+        <circle cx="18" cy="48" r="1.8" fill="#f2e6c9"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8edff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8edff" opacity="0.7"/>
+      </g>
+      <g transform="translate(360,0) scale(-1,1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c10_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#f2e6c9" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#f2e6c9" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c10_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#0c1026" stroke="#f2e6c9" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#f2e6c9"/>
+        <circle cx="18" cy="48" r="1.8" fill="#f2e6c9"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8edff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8edff" opacity="0.7"/>
+      </g>
+      <g transform="translate(0,500) scale(1,-1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c10_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#f2e6c9" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#f2e6c9" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c10_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#0c1026" stroke="#f2e6c9" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#f2e6c9"/>
+        <circle cx="18" cy="48" r="1.8" fill="#f2e6c9"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8edff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8edff" opacity="0.7"/>
+      </g>
+      <g transform="translate(360,500) scale(-1,-1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c10_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#f2e6c9" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#f2e6c9" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c10_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#0c1026" stroke="#f2e6c9" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#f2e6c9"/>
+        <circle cx="18" cy="48" r="1.8" fill="#f2e6c9"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8edff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8edff" opacity="0.7"/>
+      </g>
+      
+      <path d="M180,9 L190,15 L180,21 L170,15 Z" fill="url(#c10_frame)" stroke="#0c1026" stroke-width="1.2"/>
+      <circle cx="180" cy="15" r="2.2" fill="#e8edff"/>
+      <path d="M142,15 L164,15 M196,15 L218,15" stroke="#f2e6c9" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M180,479 L190,485 L180,491 L170,485 Z" fill="url(#c10_frame)" stroke="#0c1026" stroke-width="1.2"/>
+      <circle cx="180" cy="485" r="2.2" fill="#e8edff"/>
+      <path d="M142,485 L164,485 M196,485 L218,485" stroke="#f2e6c9" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M11,250 L16,241 L21,250 L16,259 Z" fill="url(#c10_frame)" stroke="#0c1026" stroke-width="1.1"/>
+      <path d="M339,250 L344,241 L349,250 L344,259 Z" fill="url(#c10_frame)" stroke="#0c1026" stroke-width="1.1"/>
+    
+    </g>
+</svg>

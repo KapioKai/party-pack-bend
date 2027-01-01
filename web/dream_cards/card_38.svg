@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c38_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <linearGradient id="c38_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A2A1B"/>
+      <stop offset="34%" stop-color="#9C5B2E"/>
+      <stop offset="65%" stop-color="#E2A65B"/>
+      <stop offset="100%" stop-color="#FDE7BD"/>
+    </linearGradient>
+    <radialGradient id="c38_halo" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFF3CD" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#F7C46C" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9C5B2E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c38_table" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5B321F"/>
+      <stop offset="40%" stop-color="#3D1F13"/>
+      <stop offset="100%" stop-color="#24110B"/>
+    </linearGradient>
+    <linearGradient id="c38_cobalt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D5BA8"/>
+      <stop offset="45%" stop-color="#1B3B78"/>
+      <stop offset="85%" stop-color="#10234E"/>
+      <stop offset="100%" stop-color="#284E93"/>
+    </linearGradient>
+    <linearGradient id="c38_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE9A6"/>
+      <stop offset="40%" stop-color="#DBA242"/>
+      <stop offset="80%" stop-color="#9B681B"/>
+      <stop offset="100%" stop-color="#F5CA6D"/>
+    </linearGradient>
+    <radialGradient id="c38_crema" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#241008"/>
+      <stop offset="48%" stop-color="#4B2312"/>
+      <stop offset="80%" stop-color="#8B4E24"/>
+      <stop offset="100%" stop-color="#C8894B"/>
+    </radialGradient>
+    <linearGradient id="c38_stone" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7D563B"/>
+      <stop offset="40%" stop-color="#D8B388"/>
+      <stop offset="75%" stop-color="#B88A5F"/>
+      <stop offset="100%" stop-color="#5B3A24"/>
+    </linearGradient>
+    <linearGradient id="c38_steam" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FFF4D9" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#FFE8BA" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFF9EC" stop-opacity="0.0"/>
+    </linearGradient>
+    <filter id="c38_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#c38_clip)">
+    <!-- Layer 1: Warm Storybook Café Backdrop -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c38_bg)"/>
+    <circle cx="180" cy="200" r="175" fill="url(#c38_halo)"/>
+    <!-- Subtle arched café window tracery -->
+    <path d="M 52,368 V 156 A 128,128 0 0 1 308,156 V 368" fill="none" stroke="#F6D195" stroke-width="1.6" opacity="0.22"/>
+    <path d="M 74,368 V 162 A 106,106 0 0 1 286,162 V 368" fill="none" stroke="#F6D195" stroke-width="1.0" opacity="0.16"/>
+    <!-- Soft café bokeh lights -->
+    <circle cx="68" cy="112" r="16" fill="#FFE6A3" opacity="0.16"/>
+    <circle cx="294" cy="128" r="22" fill="#FFE6A3" opacity="0.14"/>
+    <circle cx="82" cy="242" r="12" fill="#FFD98E" opacity="0.15"/>
+    <circle cx="282" cy="236" r="14" fill="#FFD98E" opacity="0.14"/>
+
+    <!-- Layer 2: Walnut Café Tabletop -->
+    <rect x="18" y="366" width="324" height="116" fill="url(#c38_table)"/>
+    <line x1="18" y1="366" x2="342" y2="366" stroke="#E0A865" stroke-width="1.4" opacity="0.5"/>
+    <path d="M 18,408 Q 180,398 342,412" fill="none" stroke="#6B3D24" stroke-width="1.2" opacity="0.35"/>
+    <path d="M 18,448 Q 180,440 342,452" fill="none" stroke="#1E0E08" stroke-width="1.5" opacity="0.45"/>
+
+    <!-- Layer 3: Back Steam Ribbons Behind Tower -->
+    <path d="M 134,332 C 88,286 118,224 146,184 C 174,144 108,108 136,56 C 148,88 186,128 158,176 C 132,222 108,278 148,324 Z" fill="url(#c38_steam)" opacity="0.65"/>
+    <path d="M 226,330 C 276,280 246,214 218,172 C 194,134 252,96 226,48 C 216,84 182,126 208,170 C 234,212 258,272 214,322 Z" fill="url(#c38_steam)" opacity="0.6"/>
+
+    <!-- Layer 4: Foreground Cobalt-and-Gold Espresso Cup, Saucer & Spoon -->
+    <g id="c38_cup">
+      <!-- Contact shadow on walnut table -->
+      <ellipse cx="180" cy="434" rx="112" ry="18" fill="#160904" opacity="0.65"/>
+      <!-- Gold spoon resting beside saucer -->
+      <g transform="rotate(-10 264 436)">
+        <ellipse cx="298" cy="434" rx="18" ry="6.5" fill="url(#c38_gold)" stroke="#6D4612" stroke-width="0.9"/>
+        <path d="M 224,433 Q 254,430 282,433 L 282,436 Q 254,434 224,436 Z" fill="url(#c38_gold)" stroke="#6D4612" stroke-width="0.7"/>
+        <circle cx="222" cy="434.5" r="3.5" fill="url(#c38_gold)"/>
+      </g>
+      <!-- Ceramic saucer -->
+      <ellipse cx="180" cy="414" rx="106" ry="25" fill="url(#c38_cobalt)" stroke="#0C1736" stroke-width="1.6"/>
+      <ellipse cx="180" cy="411" rx="98" ry="21" fill="none" stroke="url(#c38_gold)" stroke-width="2.0"/>
+      <ellipse cx="180" cy="410" rx="68" ry="14" fill="#162F63" stroke="#EBC163" stroke-width="0.9" opacity="0.7"/>
+      <!-- Curved ear handle -->
+      <path d="M 250,350 C 288,342 292,390 246,396" fill="none" stroke="url(#c38_cobalt)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M 250,350 C 288,342 292,390 246,396" fill="none" stroke="url(#c38_gold)" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Cup bowl body -->
+      <path d="M 104,334 C 104,394 128,414 180,414 C 232,414 256,394 256,334 Z" fill="url(#c38_cobalt)" stroke="#0C1736" stroke-width="1.6"/>
+      <!-- Gold filigree band on cup -->
+      <path d="M 110,368 Q 145,384 180,384 Q 215,384 250,368" fill="none" stroke="url(#c38_gold)" stroke-width="1.8"/>
+      <path d="M 116,378 Q 134,392 152,380 Q 166,394 180,386 Q 194,394 208,380 Q 226,392 244,378" fill="none" stroke="#F6D178" stroke-width="1.1" opacity="0.9"/>
+      <circle cx="145" cy="390" r="2.2" fill="#F8D88A"/>
+      <circle cx="180" cy="396" r="2.6" fill="#F8D88A"/>
+      <circle cx="215" cy="390" r="2.2" fill="#F8D88A"/>
+      <!-- Cup specular highlight -->
+      <path d="M 116,348 C 118,378 128,392 142,400" fill="none" stroke="#7DA5E8" stroke-width="3.0" opacity="0.35" stroke-linecap="round"/>
+      <!-- Gold rim & swirling dark espresso crema -->
+      <ellipse cx="180" cy="334" rx="76" ry="18" fill="url(#c38_gold)" stroke="#6D4612" stroke-width="1.2"/>
+      <ellipse cx="180" cy="334" rx="70" ry="14.5" fill="url(#c38_crema)"/>
+      <path d="M 132,334 Q 156,324 180,334 Q 204,344 228,334" fill="none" stroke="#E0A562" stroke-width="1.3" opacity="0.65"/>
+      <path d="M 142,339 Q 180,348 218,338" fill="none" stroke="#F0C284" stroke-width="1.0" opacity="0.5"/>
+    </g>
+
+    <!-- Layer 5: Spiral Library Tower Emerging From Espresso Crema -->
+    <g id="c38_tower">
+      <path d="M 142.0,346.0 L 145.0,326.0 Q 180.0,319.0 215.0,326.0 L 218.0,346.0 Q 180.0,353.0 142.0,346.0 Z" fill="url(#c38_stone)" stroke="#3D2415" stroke-width="1.1"/>
+      <ellipse cx="180.0" cy="346.0" rx="41.0" ry="5.5" fill="#704427" stroke="#3A2012" stroke-width="0.9"/>
+      <rect x="151.2" y="333.4" width="5.8" height="11.6" rx="1" fill="#B83A3E" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="152.2" y1="336.4" x2="156.0" y2="336.4" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="158.4" y="330.2" width="5.8" height="14.8" rx="1" fill="#2F6F65" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="159.4" y1="333.2" x2="163.2" y2="333.2" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="165.6" y="333.4" width="5.8" height="11.6" rx="1" fill="#D49B35" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="166.6" y1="336.4" x2="170.4" y2="336.4" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="172.8" y="330.2" width="5.8" height="14.8" rx="1" fill="#5B3F7A" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="173.8" y1="333.2" x2="177.6" y2="333.2" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="180.0" y="333.4" width="5.8" height="11.6" rx="1" fill="#3B5E98" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="181.0" y1="336.4" x2="184.8" y2="336.4" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="187.2" y="330.2" width="5.8" height="14.8" rx="1" fill="#C8623B" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="188.2" y1="333.2" x2="192.0" y2="333.2" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="194.4" y="333.4" width="5.8" height="11.6" rx="1" fill="#6D8C49" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="195.4" y1="336.4" x2="199.2" y2="336.4" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="201.6" y="330.2" width="5.8" height="14.8" rx="1" fill="#8E3B59" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="202.6" y1="333.2" x2="206.4" y2="333.2" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <path d="M 192.7,338.0 V 331.0 A 4,4 0 0 1 200.7,331.0 V 338.0 Z" fill="#FFE89E" stroke="#472814" stroke-width="0.9" filter="url(#c38_glow)"/>
+      <path d="M 140.0,313.0 L 143.0,294.0 Q 174.0,287.0 205.0,294.0 L 208.0,313.0 Q 174.0,320.0 140.0,313.0 Z" fill="url(#c38_stone)" stroke="#3D2415" stroke-width="1.1"/>
+      <ellipse cx="174.0" cy="313.0" rx="37.0" ry="5.5" fill="#704427" stroke="#3A2012" stroke-width="0.9"/>
+      <rect x="148.8" y="297.9" width="5.8" height="14.1" rx="1" fill="#5B3F7A" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="149.8" y1="300.9" x2="153.6" y2="300.9" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="156.0" y="301.0" width="5.8" height="11.0" rx="1" fill="#3B5E98" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="157.0" y1="304.0" x2="160.8" y2="304.0" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="163.2" y="297.9" width="5.8" height="14.1" rx="1" fill="#C8623B" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="164.2" y1="300.9" x2="168.0" y2="300.9" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="170.4" y="301.0" width="5.8" height="11.0" rx="1" fill="#6D8C49" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="171.4" y1="304.0" x2="175.2" y2="304.0" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="177.6" y="297.9" width="5.8" height="14.1" rx="1" fill="#8E3B59" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="178.6" y1="300.9" x2="182.4" y2="300.9" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="184.8" y="301.0" width="5.8" height="11.0" rx="1" fill="#B83A3E" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="185.8" y1="304.0" x2="189.6" y2="304.0" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="192.0" y="297.9" width="5.8" height="14.1" rx="1" fill="#2F6F65" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="193.0" y1="300.9" x2="196.8" y2="300.9" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <path d="M 155.0,306.0 V 299.0 A 4,4 0 0 1 163.0,299.0 V 306.0 Z" fill="#FFE89E" stroke="#472814" stroke-width="0.9" filter="url(#c38_glow)"/>
+      <path d="M 154.0,281.0 L 157.0,263.0 Q 184.0,256.0 211.0,263.0 L 214.0,281.0 Q 184.0,288.0 154.0,281.0 Z" fill="url(#c38_stone)" stroke="#3D2415" stroke-width="1.1"/>
+      <ellipse cx="184.0" cy="281.0" rx="33.0" ry="5.5" fill="#704427" stroke="#3A2012" stroke-width="0.9"/>
+      <rect x="162.4" y="269.6" width="5.8" height="10.4" rx="1" fill="#6D8C49" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="163.4" y1="272.6" x2="167.2" y2="272.6" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="169.6" y="266.7" width="5.8" height="13.3" rx="1" fill="#8E3B59" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="170.6" y1="269.7" x2="174.4" y2="269.7" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="176.8" y="269.6" width="5.8" height="10.4" rx="1" fill="#B83A3E" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="177.8" y1="272.6" x2="181.6" y2="272.6" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="184.0" y="266.7" width="5.8" height="13.3" rx="1" fill="#2F6F65" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="185.0" y1="269.7" x2="188.8" y2="269.7" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="191.2" y="269.6" width="5.8" height="10.4" rx="1" fill="#D49B35" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="192.2" y1="272.6" x2="196.0" y2="272.6" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="198.4" y="266.7" width="5.8" height="13.3" rx="1" fill="#5B3F7A" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="199.4" y1="269.7" x2="203.2" y2="269.7" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <path d="M 193.2,275.0 V 268.0 A 4,4 0 0 1 201.2,268.0 V 275.0 Z" fill="#FFE89E" stroke="#472814" stroke-width="0.9" filter="url(#c38_glow)"/>
+      <path d="M 150.0,249.0 L 153.0,232.0 Q 176.0,225.0 199.0,232.0 L 202.0,249.0 Q 176.0,256.0 150.0,249.0 Z" fill="url(#c38_stone)" stroke="#3D2415" stroke-width="1.1"/>
+      <ellipse cx="176.0" cy="249.0" rx="29.0" ry="5.5" fill="#704427" stroke="#3A2012" stroke-width="0.9"/>
+      <rect x="158.0" y="235.4" width="5.8" height="12.6" rx="1" fill="#2F6F65" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="159.0" y1="238.4" x2="162.8" y2="238.4" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="165.2" y="238.1" width="5.8" height="9.9" rx="1" fill="#D49B35" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="166.2" y1="241.1" x2="170.0" y2="241.1" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="172.4" y="235.4" width="5.8" height="12.6" rx="1" fill="#5B3F7A" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="173.4" y1="238.4" x2="177.2" y2="238.4" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="179.6" y="238.1" width="5.8" height="9.9" rx="1" fill="#3B5E98" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="180.6" y1="241.1" x2="184.4" y2="241.1" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="186.8" y="235.4" width="5.8" height="12.6" rx="1" fill="#C8623B" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="187.8" y1="238.4" x2="191.6" y2="238.4" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <path d="M 160.6,244.0 V 237.0 A 4,4 0 0 1 168.6,237.0 V 244.0 Z" fill="#FFE89E" stroke="#472814" stroke-width="0.9" filter="url(#c38_glow)"/>
+      <path d="M 161.0,218.0 L 164.0,202.0 Q 183.0,195.0 202.0,202.0 L 205.0,218.0 Q 183.0,225.0 161.0,218.0 Z" fill="url(#c38_stone)" stroke="#3D2415" stroke-width="1.1"/>
+      <ellipse cx="183.0" cy="218.0" rx="25.0" ry="5.5" fill="#704427" stroke="#3A2012" stroke-width="0.9"/>
+      <rect x="168.6" y="207.7" width="5.8" height="9.3" rx="1" fill="#3B5E98" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="169.6" y1="210.7" x2="173.4" y2="210.7" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="175.8" y="205.2" width="5.8" height="11.8" rx="1" fill="#C8623B" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="176.8" y1="208.2" x2="180.6" y2="208.2" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="183.0" y="207.7" width="5.8" height="9.3" rx="1" fill="#6D8C49" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="184.0" y1="210.7" x2="187.8" y2="210.7" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="190.2" y="205.2" width="5.8" height="11.8" rx="1" fill="#8E3B59" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="191.2" y1="208.2" x2="195.0" y2="208.2" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <path d="M 188.7,214.0 V 207.0 A 4,4 0 0 1 196.7,207.0 V 214.0 Z" fill="#FFE89E" stroke="#472814" stroke-width="0.9" filter="url(#c38_glow)"/>
+      <path d="M 159.0,188.0 L 162.0,173.0 Q 177.0,166.0 192.0,173.0 L 195.0,188.0 Q 177.0,195.0 159.0,188.0 Z" fill="url(#c38_stone)" stroke="#3D2415" stroke-width="1.1"/>
+      <ellipse cx="177.0" cy="188.0" rx="21.0" ry="5.5" fill="#704427" stroke="#3A2012" stroke-width="0.9"/>
+      <rect x="162.6" y="175.9" width="5.8" height="11.1" rx="1" fill="#8E3B59" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="163.6" y1="178.9" x2="167.4" y2="178.9" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="169.8" y="178.3" width="5.8" height="8.7" rx="1" fill="#B83A3E" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="170.8" y1="181.3" x2="174.6" y2="181.3" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="177.0" y="175.9" width="5.8" height="11.1" rx="1" fill="#2F6F65" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="178.0" y1="178.9" x2="181.8" y2="178.9" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="184.2" y="178.3" width="5.8" height="8.7" rx="1" fill="#D49B35" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="185.2" y1="181.3" x2="189.0" y2="181.3" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <path d="M 165.1,185.0 V 178.0 A 4,4 0 0 1 173.1,178.0 V 185.0 Z" fill="#FFE89E" stroke="#472814" stroke-width="0.9" filter="url(#c38_glow)"/>
+      <path d="M 167.0,159.0 L 170.0,145.0 Q 181.0,138.0 192.0,145.0 L 195.0,159.0 Q 181.0,166.0 167.0,159.0 Z" fill="url(#c38_stone)" stroke="#3D2415" stroke-width="1.1"/>
+      <ellipse cx="181.0" cy="159.0" rx="17.0" ry="5.5" fill="#704427" stroke="#3A2012" stroke-width="0.9"/>
+      <rect x="170.2" y="149.9" width="5.8" height="8.1" rx="1" fill="#D49B35" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="171.2" y1="152.9" x2="175.0" y2="152.9" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="177.4" y="147.6" width="5.8" height="10.4" rx="1" fill="#5B3F7A" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="178.4" y1="150.6" x2="182.2" y2="150.6" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <rect x="184.6" y="149.9" width="5.8" height="8.1" rx="1" fill="#3B5E98" stroke="#2A170D" stroke-width="0.5"/>
+      <line x1="185.6" y1="152.9" x2="189.4" y2="152.9" stroke="#FFE39F" stroke-width="0.6" opacity="0.7"/>
+      <path d="M 183.2,157.0 V 150.0 A 4,4 0 0 1 191.2,150.0 V 157.0 Z" fill="#FFE89E" stroke="#472814" stroke-width="0.9" filter="url(#c38_glow)"/>
+      <!-- Tiny sloped wooden ladders linking tiers -->
+      <line x1="142" y1="322" x2="148" y2="294" stroke="#3D2212" stroke-width="1.4"/>
+      <line x1="146" y1="322" x2="152" y2="294" stroke="#3D2212" stroke-width="1.4"/>
+      <line x1="214" y1="262" x2="206" y2="233" stroke="#3D2212" stroke-width="1.4"/>
+      <line x1="218" y1="262" x2="210" y2="233" stroke="#3D2212" stroke-width="1.4"/>
+      <line x1="156" y1="201" x2="162" y2="173" stroke="#3D2212" stroke-width="1.4"/>
+      <line x1="160" y1="201" x2="166" y2="173" stroke="#3D2212" stroke-width="1.4"/>
+      <!-- Stepped cobalt/copper domed observatory roof -->
+      <path d="M 160,143 Q 180,104 200,143 Q 180,150 160,143 Z" fill="url(#c38_cobalt)" stroke="#101E42" stroke-width="1.2"/>
+      <path d="M 168,142 Q 180,112 184,142" fill="none" stroke="#F4CD73" stroke-width="0.9" opacity="0.8"/>
+      <line x1="180" y1="112" x2="180" y2="86" stroke="url(#c38_gold)" stroke-width="2.0"/>
+      <circle cx="180" cy="84" r="3.6" fill="url(#c38_gold)" filter="url(#c38_glow)"/>
+      <!-- Tiny stacked floating roof books -->
+      <rect x="134" y="160" width="16" height="5" rx="1" fill="#C44542" transform="rotate(-14 142 162)" stroke="#2A170D" stroke-width="0.6"/>
+      <rect x="216" y="182" width="15" height="5" rx="1" fill="#2F6F65" transform="rotate(16 223 184)" stroke="#2A170D" stroke-width="0.6"/>
+    </g>
+
+    <!-- Front swirling crema collar hugging the rising tower base -->
+    <path d="M 136,340 Q 158,348 180,342 Q 202,348 224,340" fill="none" stroke="#E0A562" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
+    <path d="M 142,345 Q 180,354 218,345" fill="none" stroke="#F5CA8C" stroke-width="1.3" stroke-linecap="round" opacity="0.72"/>
+
+
+    <!-- Front curling wisp of glowing steam wrapping around lower tower -->
+    <path d="M 118,332 C 134,306 168,298 188,284 C 216,264 236,248 232,226 C 224,254 192,272 168,286 C 140,302 112,312 118,332 Z" fill="url(#c38_steam)" opacity="0.7"/>
+    <polygon points="119.50,210.00 115.01,211.01 114.00,215.50 112.99,211.01 108.50,210.00 112.99,208.99 114.00,204.50 115.01,208.99" fill="#FFF7D6" opacity="0.92"/>
+    <polygon points="254.20,198.00 249.14,199.14 248.00,204.20 246.86,199.14 241.80,198.00 246.86,196.86 248.00,191.80 249.14,196.86" fill="#FFF7D6" opacity="0.92"/>
+    <polygon points="136.80,134.00 132.88,134.88 132.00,138.80 131.12,134.88 127.20,134.00 131.12,133.12 132.00,129.20 132.88,133.12" fill="#FFF7D6" opacity="0.92"/>
+    <polygon points="241.20,128.00 236.96,128.96 236.00,133.20 235.04,128.96 230.80,128.00 235.04,127.04 236.00,122.80 236.96,127.04" fill="#FFF7D6" opacity="0.92"/>
+    <polygon points="170.00,88.00 165.10,89.10 164.00,94.00 162.90,89.10 158.00,88.00 162.90,86.90 164.00,82.00 165.10,86.90" fill="#FFF7D6" opacity="0.92"/>
+    <polygon points="210.50,76.00 206.83,76.83 206.00,80.50 205.17,76.83 201.50,76.00 205.17,75.17 206.00,71.50 206.83,75.17" fill="#FFF7D6" opacity="0.92"/>
+    <polygon points="108.00,276.00 104.74,276.74 104.00,280.00 103.26,276.74 100.00,276.00 103.26,275.26 104.00,272.00 104.74,275.26" fill="#FFF7D6" opacity="0.92"/>
+    <polygon points="262.20,268.00 258.77,268.77 258.00,272.20 257.23,268.77 253.80,268.00 257.23,267.23 258.00,263.80 258.77,267.23" fill="#FFF7D6" opacity="0.92"/>
+  </g>
+  <!-- Art-Nouveau Double-Inked Border -->
+  <g id="c38_border">
+    <path d="M 0,0 H 360 V 500 H 0 Z M 32,18 H 328 A 14,14 0 0 1 342,32 V 468 A 14,14 0 0 1 328,482 H 32 A 14,14 0 0 1 18,468 V 32 A 14,14 0 0 1 32,18 Z" fill="#2A1812" fill-rule="evenodd"/>
+    <rect x="6" y="6" width="348" height="488" rx="18" fill="none" stroke="#140B08" stroke-width="2.0"/>
+    <rect x="11" y="11" width="338" height="478" rx="16" fill="none" stroke="#E5B45C" stroke-width="1.15" opacity="0.9"/>
+    <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#140B08" stroke-width="2.2"/>
+    <rect x="21.5" y="21.5" width="317" height="457" rx="11.5" fill="none" stroke="#E5B45C" stroke-width="0.9" opacity="0.7"/>
+    <!-- Corners -->
+    <g>
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#E5B45C" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#3A6BC2" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#E5B45C" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#E5B45C" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#2A1812"/>
+      <circle cx="28" cy="28" r="2.1" fill="#3A6BC2"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#E5B45C" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#E5B45C" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#E5B45C"/>
+      <circle cx="18" cy="71" r="1.7" fill="#E5B45C"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#E5B45C" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#E5B45C" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE6A0"/></g>
+    <g transform="translate(360,0) scale(-1,1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#E5B45C" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#3A6BC2" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#E5B45C" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#E5B45C" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#2A1812"/>
+      <circle cx="28" cy="28" r="2.1" fill="#3A6BC2"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#E5B45C" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#E5B45C" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#E5B45C"/>
+      <circle cx="18" cy="71" r="1.7" fill="#E5B45C"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#E5B45C" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#E5B45C" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE6A0"/></g>
+    <g transform="translate(0,500) scale(1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#E5B45C" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#3A6BC2" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#E5B45C" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#E5B45C" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#2A1812"/>
+      <circle cx="28" cy="28" r="2.1" fill="#3A6BC2"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#E5B45C" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#E5B45C" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#E5B45C"/>
+      <circle cx="18" cy="71" r="1.7" fill="#E5B45C"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#E5B45C" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#E5B45C" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE6A0"/></g>
+    <g transform="translate(360,500) scale(-1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#E5B45C" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#3A6BC2" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#E5B45C" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#E5B45C" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#2A1812"/>
+      <circle cx="28" cy="28" r="2.1" fill="#3A6BC2"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#E5B45C" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#E5B45C" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#E5B45C"/>
+      <circle cx="18" cy="71" r="1.7" fill="#E5B45C"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#E5B45C" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#E5B45C" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE6A0"/></g>
+    <!-- Mid-edge clasps -->
+    <g>
+      <path d="M 164,14 L 180,8 L 196,14 L 180,22 Z" fill="#2A1812" stroke="#E5B45C" stroke-width="1.2"/>
+      <polygon points="180,10.5 184,15 180,19.5 176,15" fill="#FFE6A0"/>
+      <circle cx="156" cy="14" r="1.4" fill="#E5B45C"/>
+      <circle cx="204" cy="14" r="1.4" fill="#E5B45C"/>
+      <path d="M 164,486 L 180,478 L 196,486 L 180,492 Z" fill="#2A1812" stroke="#E5B45C" stroke-width="1.2"/>
+      <polygon points="180,480.5 184,485 180,489.5 176,485" fill="#FFE6A0"/>
+      <circle cx="156" cy="486" r="1.4" fill="#E5B45C"/>
+      <circle cx="204" cy="486" r="1.4" fill="#E5B45C"/>
+      <polygon points="14,242 18.5,250 14,258 9.5,250" fill="#2A1812" stroke="#E5B45C" stroke-width="1.2"/>
+      <circle cx="14" cy="250" r="2.0" fill="#FFE6A0"/>
+      <polygon points="346,242 350.5,250 346,258 341.5,250" fill="#2A1812" stroke="#E5B45C" stroke-width="1.2"/>
+      <circle cx="346" cy="250" r="2.0" fill="#FFE6A0"/>
+    </g>
+  </g>
+</svg>

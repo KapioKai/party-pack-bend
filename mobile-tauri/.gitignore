@@ -1,0 +1,9 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+build-out/
+dist/
+*.jks
+*.keystore
+keystore.properties
+.DS_Store
