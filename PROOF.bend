@@ -285,3 +285,17 @@ def Laws.clue_babble_guesser_hides_secret():
 
 def Laws.clue_babble_tv_hides_secret():
   {==}
+
+# --- 7. Asset Path Safety & Binary/Text Classification Proofs ---
+
+def Laws.asset_route_blocks_traversal():
+  {==}
+
+def Laws.asset_route_classifies_media():
+  {==}
+
+def Laws.asset_dotdot_prefix_rejected(rest):
+  {==}
+
+def Laws.asset_double_slash_prefix_rejected(rest):
+  {==}

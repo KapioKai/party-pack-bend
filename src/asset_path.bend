@@ -1,0 +1,84 @@
+# src/asset_path.bend — Pure, formally-verified /assets/<rel> path sanitizer & MIME router
+import Base
+import ./util.bend as U
+
+type AssetRoute is Data:
+  AR_None{}
+  AR_Text{fpath: String, mime: String}
+  AR_Bin{fpath: String, mime: String}
+
+# Allowlist: [A-Za-z0-9_./-] ONLY (rejects NUL, backslash, %, ?, #, spaces, control chars)
+def is_valid_asset_char(+c: U32) -> Bool:
+  is_upper = Bool.and(U32.is_ge(c, 65), U32.is_le(c, 90))
+  is_lower = Bool.and(U32.is_ge(c, 97), U32.is_le(c, 122))
+  is_digit = Bool.and(U32.is_ge(c, 48), U32.is_le(c, 57))
+  is_punct = Bool.or(
+    Bool.or(U32.is_eq(c, 45), U32.is_eq(c, 46)),
+    Bool.or(U32.is_eq(c, 47), U32.is_eq(c, 95))
+  )
+  Bool.or(Bool.or(is_upper, is_lower), Bool.or(is_digit, is_punct))
+
+def all_valid_asset_chars(s: String) -> Bool:
+  match s:
+    case SNil{}:
+      True{}
+    case SCon{Chr{c}, t}:
+      U.if_lazy(Bool, is_valid_asset_char(c), _ => all_valid_asset_chars(t), _ => False{})
+
+def has_char_pair_go(s: String, +prev: U32, +a: U32, +b: U32) -> Bool:
+  match s:
+    case SNil{}:
+      False{}
+    case SCon{Chr{+c}, t}:
+      hit = Bool.and(U32.is_eq(prev, a), U32.is_eq(c, b))
+      U.if_lazy(Bool, hit, _ => True{}, _ => has_char_pair_go(t, c, a, b))
+
+def has_char_pair(s: String, a: U32, b: U32) -> Bool:
+  has_char_pair_go(s, 0, a, b)
+
+def rel_starts_bad(s: String) -> Bool:
+  match s:
+    case SNil{}:
+      True{}
+    case SCon{Chr{+c}, _}:
+      Bool.or(U32.is_eq(c, 46), U32.is_eq(c, 47))
+
+def is_safe_asset_rel(+rel: String) -> Bool:
+  bad_head = rel_starts_bad(rel)
+  U.if_lazy(Bool, bad_head,
+    _ => False{},
+    _ => U.if_lazy(Bool, U.bool_not(all_valid_asset_chars(rel)),
+      _ => False{},
+      _ => U.if_lazy(Bool, has_char_pair(rel, 46, 46),
+        _ => False{},
+        _ => U.if_lazy(Bool, has_char_pair(rel, 47, 47),
+          _ => False{},
+          _ => U.bool_not(has_char_pair(rel, 47, 46))))))
+
+def str_ends_with(s: String, sfx: String) -> Bool:
+  String.starts_with(String.reverse(s), String.reverse(sfx))
+
+def classify_asset_rel(+rel: String) -> AssetRoute:
+  +low = String.to_lower(rel)
+  +fpath = "web/assets/" ++ rel
+  U.if_lazy(AssetRoute, Bool.or(str_ends_with(low, ".jpg"), str_ends_with(low, ".jpeg")),
+    _ => AR_Bin{fpath, "image/jpeg"},
+    _ => U.if_lazy(AssetRoute, str_ends_with(low, ".mp3"),
+      _ => AR_Bin{fpath, "audio/mpeg"},
+      _ => U.if_lazy(AssetRoute, str_ends_with(low, ".svg"),
+        _ => AR_Text{fpath, "image/svg+xml; charset=utf-8"},
+        _ => U.if_lazy(AssetRoute, str_ends_with(low, ".json"),
+          _ => AR_Text{fpath, "application/json; charset=utf-8"},
+          _ => U.if_lazy(AssetRoute, str_ends_with(low, ".js"),
+            _ => AR_Text{fpath, "application/javascript; charset=utf-8"},
+            _ => AR_None{})))))
+
+def resolve_asset_rel(+rel: String) -> AssetRoute:
+  U.if_lazy(AssetRoute, is_safe_asset_rel(rel),
+    _ => classify_asset_rel(rel),
+    _ => AR_None{})
+
+def resolve_asset_route(+path: String) -> AssetRoute:
+  U.if_lazy(AssetRoute, String.starts_with(path, "/assets/"),
+    _ => resolve_asset_rel(String.drop(path, 8n)),
+    _ => AR_None{})

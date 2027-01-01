@@ -8,6 +8,7 @@ import ./src/ui_client.bend as C
 import ./src/games/bluffalo.bend as GB
 import ./src/games/vibe_scale.bend as GV
 import ./src/games/clue_babble.bend as GC
+import ./src/asset_path.bend as AP
 
 # --- 1. Viewport & Non-Overlapping UI (src/ui_layout.bend) ---
 
@@ -190,3 +191,70 @@ law clue_babble_guesser_hides_secret:
 
 law clue_babble_tv_hides_secret:
   {String.contains(GC.render_view(sample_clue_state(), sample_players_2(), "describe", 1, 2, T.LangES{}, True{}, ""), "Tostador") == False{} : Bool}
+
+# --- 7. Asset Path Safety & Binary/Text Classification Laws (src/asset_path.bend) ---
+
+def asset_route_is_none(r: AP.AssetRoute) -> Bool:
+  match r:
+    case AP.AR_None{}: True{}
+    case _: False{}
+
+def asset_route_is_bin(r: AP.AssetRoute, fpath: String, mime: String) -> Bool:
+  match r:
+    case AP.AR_Bin{fp, mm}: Bool.and(String.eq(fp, fpath), String.eq(mm, mime))
+    case _: False{}
+
+def asset_route_is_text(r: AP.AssetRoute, fpath: String, mime: String) -> Bool:
+  match r:
+    case AP.AR_Text{fp, mm}: Bool.and(String.eq(fp, fpath), String.eq(mm, mime))
+    case _: False{}
+
+law asset_route_blocks_traversal:
+  {Bool.and(
+    asset_route_is_none(AP.resolve_asset_route("/assets/../src/main.bend")),
+    Bool.and(
+      asset_route_is_none(AP.resolve_asset_route("/assets/images/../../README.md")),
+      Bool.and(
+        asset_route_is_none(AP.resolve_asset_route("/assets/..")),
+        Bool.and(
+          asset_route_is_none(AP.resolve_asset_route("/assets/.hidden.json")),
+          Bool.and(
+            asset_route_is_none(AP.resolve_asset_route("/assets/images/.secret.jpg")),
+            Bool.and(
+              asset_route_is_none(AP.resolve_asset_route("/assets//images/lobby_banner.jpg")),
+              Bool.and(
+                asset_route_is_none(AP.resolve_asset_route("/assets/foo%2e%2e/bar.jpg")),
+                Bool.and(
+                  asset_route_is_none(AP.resolve_asset_route("/assets/")),
+                  asset_route_is_none(AP.resolve_asset_route("/assets/run.sh"))
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  ) == True{} : Bool}
+
+law asset_route_classifies_media:
+  {Bool.and(
+    asset_route_is_bin(AP.resolve_asset_route("/assets/images/lobby_banner.jpg"), "web/assets/images/lobby_banner.jpg", "image/jpeg"),
+    Bool.and(
+      asset_route_is_bin(AP.resolve_asset_route("/assets/sfx/reveal_sting.mp3"), "web/assets/sfx/reveal_sting.mp3", "audio/mpeg"),
+      Bool.and(
+        asset_route_is_text(AP.resolve_asset_route("/assets/images/avatars/avatar_01_axolotl.svg"), "web/assets/images/avatars/avatar_01_axolotl.svg", "image/svg+xml; charset=utf-8"),
+        Bool.and(
+          asset_route_is_text(AP.resolve_asset_route("/assets/assets_manifest.json"), "web/assets/assets_manifest.json", "application/json; charset=utf-8"),
+          asset_route_is_text(AP.resolve_asset_route("/assets/audio_helper.js"), "web/assets/audio_helper.js", "application/javascript; charset=utf-8")
+        )
+      )
+    )
+  ) == True{} : Bool}
+
+law asset_dotdot_prefix_rejected:
+  for rest: String
+  {asset_route_is_none(AP.resolve_asset_route("/assets/.." ++ rest)) == True{} : Bool}
+
+law asset_double_slash_prefix_rejected:
+  for rest: String
+  {asset_route_is_none(AP.resolve_asset_route("/assets//" ++ rest)) == True{} : Bool}

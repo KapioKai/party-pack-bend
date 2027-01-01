@@ -8,10 +8,13 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2311100f'/%3E%3Crect x='10' y='10' width='44' height='44' rx='4' fill='%23d4ff3f'/%3E%3Cpath d='M22 44V20h13c6 0 10 3.5 10 8.5 0 3.2-1.8 5.8-4.8 7l5.8 8.5h-7l-5-7.5h-5V44h-7zm7-13h5.2c2.4 0 3.8-1.1 3.8-3s-1.4-2.8-3.8-2.8H29V31z' fill='%2311100f'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./antislop-motion.css">
   <link rel="stylesheet" href="./style.css">
+  <script src="/assets/audio_helper.js"></script>
   <script type="module" src="./app.js"></script>
 </head>
 <body class="role-tv" data-role="tv">
   <div class="stage-bg" aria-hidden="true">
+    <img id="tv-stage-backdrop" class="stage-backdrop-img" alt="" hidden fetchpriority="high" decoding="async">
+    <div class="stage-scrim"></div>
     <div class="stage-grid"></div>
     <div class="stage-vignette"></div>
   </div>

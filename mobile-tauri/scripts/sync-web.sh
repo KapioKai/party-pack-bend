@@ -26,5 +26,10 @@ else
   echo "note: ${WEB_DIR}/ui_bend.mjs not present yet; run bend src/ui_client.bend -o web/ui_bend.mjs before bundling." >&2
 fi
 
+if [[ -f "${WEB_DIR}/assets/audio_helper.js" ]]; then
+  mkdir -p "${DIST_DIR}/assets"
+  cp "${WEB_DIR}/assets/audio_helper.js" "${DIST_DIR}/assets/audio_helper.js"
+fi
+
 echo "Synced phone web assets to ${DIST_DIR}:"
 ls -1 "${DIST_DIR}"
