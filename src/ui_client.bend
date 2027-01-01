@@ -9,6 +9,7 @@ import ./ui_audio.bend as AU
 import ./ui_custom.bend as CU
 import ./ui_spiral.bend as SP
 import ./ui_palette.bend as PAL
+import ./ui_scaling.bend as SC
 
 # --- Exported Layout, Palette & 3D Scene Helpers ---
 def layout_css_vars(is_tv: Bool, vw: U32, vh: U32) -> String:
@@ -22,6 +23,20 @@ def tv_grid_layout(vw: U32, vh: U32, item_count: U32) -> String:
 
 def scene3d_state(state_json: String, vw: U32, vh: U32) -> String:
   S3.scene3d_json(state_json, vw, vh)
+
+# --- Exported Large-Group Scaling & Slide Column Helpers ---
+def ui_scaling_mode_id(mode: String) -> U32: SC.scaling_mode_id(mode)
+def ui_scaling_mode_from_id(id: U32) -> String: SC.scaling_mode_from_id(id)
+def ui_scaling_clamp_team_count(n: U32) -> U32: SC.clamp_team_count(n)
+def ui_scaling_recommended_team_count(player_count: U32) -> U32: SC.recommended_team_count(player_count)
+def ui_scaling_assign_team(player_index: U32, team_count: U32) -> U32: SC.assign_team(player_index, team_count)
+def ui_scaling_team_size(player_count: U32, team_count: U32, team_idx: U32) -> U32: SC.team_size(player_count, team_count, team_idx)
+def ui_scaling_is_active_cast(player_index: U32, mode_id: U32) -> U32: SC.is_active_cast(player_index, mode_id)
+def ui_scaling_active_cast_count(player_count: U32, mode_id: U32) -> U32: SC.active_cast_count(player_count, mode_id)
+def ui_scaling_audience_count(player_count: U32, mode_id: U32) -> U32: SC.audience_count(player_count, mode_id)
+def ui_scaling_suggest_large_group(player_count: U32, mode_id: U32) -> U32: SC.suggest_large_group(player_count, mode_id)
+def ui_scaling_clamp_column_height(h: U32) -> U32: SC.clamp_column_height(h)
+def ui_scaling_slide_column_tier(height: U32) -> U32: SC.slide_column_tier(height)
 
 # --- Exported Clue Spiral Layout Helpers ---
 def clue_spiral_slot_count() -> U32:

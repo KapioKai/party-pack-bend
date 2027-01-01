@@ -116,19 +116,20 @@ export function paintDrawing(canvas, parsed, getBendUI, opts = {}) {
   if (!bg.length && !fg.length) return;
   const pw = Number(parsed.w) > 0 ? Number(parsed.w) : DRAW_LOGICAL_SIZE;
   const ph = Number(parsed.h) > 0 ? Number(parsed.h) : DRAW_LOGICAL_SIZE;
-  const sx = w / pw;
-  const sy = h / ph;
-  const sw = (sx + sy) * 0.5;
+  const s = Math.min(w / pw, h / ph);
+  const ox = (w - pw * s) * 0.5;
+  const oy = (h - ph * s) * 0.5;
   ctx.save();
   if (flipX) {
     ctx.translate(w, 0);
     ctx.scale(-1, 1);
   }
+  ctx.translate(ox, oy);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   // Always paint Fill (bg under-layer) first, then Contour (s top-layer)
-  paintLayer(ctx, bg, false, sx, sy, sw, getBendUI);
-  paintLayer(ctx, fg, true, sx, sy, sw, getBendUI);
+  paintLayer(ctx, bg, false, s, s, s, getBendUI);
+  paintLayer(ctx, fg, true, s, s, s, getBendUI);
   ctx.restore();
 }
 
@@ -190,6 +191,23 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       ...fgStrokes.map(() => 's')
     ];
 
+  const nowMs = () => (typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now());
+
+  const initialLogicalH = (() => {
+    if (existing && Number.isFinite(existing.logicalH) && existing.logicalH >= DRAW_LOGICAL_SIZE) {
+      return Math.min(720, Math.round(existing.logicalH));
+    }
+    if (fullscreen && typeof window !== 'undefined' && window.innerWidth > 0 && window.innerHeight > 0) {
+      return Math.max(DRAW_LOGICAL_SIZE, Math.min(720, Math.round(DRAW_LOGICAL_SIZE * (window.innerHeight / window.innerWidth))));
+    }
+    return DRAW_LOGICAL_SIZE;
+  })();
+
+  const logicalW = DRAW_LOGICAL_SIZE;
+  let logicalH = initialLogicalH;
+
   let activeLayer = existing && (existing.activeLayer === 'bg' || existing.activeLayer === 's')
     ? existing.activeLayer
     : 's';
@@ -202,10 +220,13 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
   let activeStroke = null;
   let lastX = 0;
   let lastY = 0;
+  let lastSfxX = 0;
+  let lastSfxY = 0;
+  let lastSfxAt = 0;
   let inkFull = false;
 
   const serialize = () => {
-    const payload = { w: DRAW_LOGICAL_SIZE, h: DRAW_LOGICAL_SIZE, s: fgStrokes };
+    const payload = { w: logicalW, h: logicalH, s: fgStrokes };
     if (bgStrokes.length > 0) payload.bg = bgStrokes;
     return JSON.stringify(payload);
   };
@@ -214,7 +235,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
     if (!targetCanvas) return;
     paintDrawing(
       targetCanvas,
-      { w: DRAW_LOGICAL_SIZE, h: DRAW_LOGICAL_SIZE, bg: bgStrokes, s: fgStrokes },
+      { w: logicalW, h: logicalH, bg: bgStrokes, s: fgStrokes },
       getBendUI,
       { transparent: true }
     );
@@ -224,14 +245,14 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
 
   const saveDraft = () => {
     if (store && draftKey) {
-      store[draftKey] = { bgStrokes, fgStrokes, history, activeLayer, colorIdx, widthIdx };
+      store[draftKey] = { bgStrokes, fgStrokes, history, activeLayer, colorIdx, widthIdx, logicalW, logicalH };
     }
   };
 
   const canvas = el('canvas', {
     class: 'draw-canvas',
-    width: 640,
-    height: 640,
+    width: logicalW * 2,
+    height: logicalH * 2,
     'aria-label': translate('ddDrawTitle')
   });
 
@@ -256,6 +277,8 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
 
   const widthDots = [0, 1, 2].map(() => el('span', { class: 'width-dot' }));
 
+  const colorsDot = el('span', { class: 'draw-colors-dot', 'aria-hidden': 'true' });
+
   const updateWidthDots = () => {
     const isContour = activeLayer === 's';
     for (let i = 0; i < 3; i++) {
@@ -265,6 +288,8 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       widthDots[i].style.backgroundColor = INK_COLORS[colorIdx];
       widthDots[i].style.border = colorIdx === INK_COLORS.length - 1 ? '1.5px solid #181330' : 'none';
     }
+    colorsDot.style.backgroundColor = INK_COLORS[colorIdx];
+    colorsDot.style.borderColor = colorIdx === INK_COLORS.length - 1 ? '#181330' : 'rgba(255,255,255,0.75)';
   };
 
   const updateLayerUi = () => {
@@ -279,7 +304,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
   };
 
   const refresh = () => {
-    paintDrawing(canvas, { w: DRAW_LOGICAL_SIZE, h: DRAW_LOGICAL_SIZE, bg: bgStrokes, s: fgStrokes }, getBendUI, { transparent });
+    paintDrawing(canvas, { w: logicalW, h: logicalH, bg: bgStrokes, s: fgStrokes }, getBendUI, { transparent });
     const json = serialize();
     const bytes = utf8ByteLen(json);
     const withinBend = checkBendWithinLimit(json, getBendUI);
@@ -298,6 +323,47 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
     clearLayerBtn.disabled = (activeLayer === 'bg' ? bgStrokes.length : fgStrokes.length) === 0;
     clearAllBtn.disabled = isEmpty();
     saveDraft();
+  };
+
+  const computeFullscreenLogicalH = () => {
+    const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
+    let rw = rect && rect.width > 16 ? rect.width : 0;
+    let rh = rect && rect.height > 16 ? rect.height : 0;
+    if (!rw || !rh) {
+      rw = typeof window !== 'undefined' && window.innerWidth > 0 ? window.innerWidth : 360;
+      rh = typeof window !== 'undefined' && window.innerHeight > 0 ? window.innerHeight : 640;
+    }
+    return Math.max(DRAW_LOGICAL_SIZE, Math.min(720, Math.round(logicalW * (rh / rw))));
+  };
+
+  const syncFullscreenSize = () => {
+    if (!fullscreen) return;
+    const measuredH = computeFullscreenLogicalH();
+    let nextH = measuredH;
+    // Never clip existing strokes if viewport shrinks (e.g. keyboard or rotation)
+    if (nextH < logicalH && !isEmpty()) {
+      let maxY = 0;
+      for (let l = 0; l < 2; l++) {
+        const arr = l === 0 ? bgStrokes : fgStrokes;
+        for (let k = 0; k < arr.length; k++) {
+          const st = arr[k];
+          for (let i = 3; i < st.length; i += 2) {
+            if (st[i] > maxY) maxY = st[i];
+          }
+        }
+      }
+      if (maxY > nextH) {
+        nextH = Math.max(nextH, Math.min(720, Math.ceil(maxY + 4)));
+      }
+    }
+    const targetW = logicalW * 2;
+    const targetH = nextH * 2;
+    const changed = Math.abs(nextH - logicalH) >= 2 || canvas.width !== targetW || canvas.height !== targetH;
+    if (!changed) return;
+    logicalH = nextH;
+    canvas.width = targetW;
+    canvas.height = targetH;
+    refresh();
   };
 
   const switchLayer = (layer) => {
@@ -337,8 +403,8 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
     const rect = canvas.getBoundingClientRect();
     const rw = rect.width || 1;
     const rh = rect.height || 1;
-    const x = Math.round(Math.max(0, Math.min(DRAW_LOGICAL_SIZE, ((ev.clientX - rect.left) / rw) * DRAW_LOGICAL_SIZE)));
-    const y = Math.round(Math.max(0, Math.min(DRAW_LOGICAL_SIZE, ((ev.clientY - rect.top) / rh) * DRAW_LOGICAL_SIZE)));
+    const x = Math.round(Math.max(0, Math.min(logicalW, ((ev.clientX - rect.left) / rw) * logicalW)));
+    const y = Math.round(Math.max(0, Math.min(logicalH, ((ev.clientY - rect.top) / rh) * logicalH)));
     return [x, y];
   };
 
@@ -359,6 +425,10 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
     history.push(activeLayer);
     lastX = x;
     lastY = y;
+    lastSfxX = x;
+    lastSfxY = y;
+    lastSfxAt = nowMs();
+    playSfx('draw_stroke');
     refresh();
   });
 
@@ -379,7 +449,16 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
     activeStroke.push(x, y);
     lastX = x;
     lastY = y;
-    paintDrawing(canvas, { w: DRAW_LOGICAL_SIZE, h: DRAW_LOGICAL_SIZE, bg: bgStrokes, s: fgStrokes }, getBendUI, { transparent });
+    const sdx = x - lastSfxX;
+    const sdy = y - lastSfxY;
+    const tNow = nowMs();
+    if (sdx * sdx + sdy * sdy >= 36 && tNow - lastSfxAt >= 135) {
+      lastSfxX = x;
+      lastSfxY = y;
+      lastSfxAt = tNow;
+      playSfx('draw_stroke');
+    }
+    paintDrawing(canvas, { w: logicalW, h: logicalH, bg: bgStrokes, s: fgStrokes }, getBendUI, { transparent });
   });
 
   const endStroke = () => {
@@ -428,7 +507,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
     for (let k = 0; k < arr.length; k++) {
       const st = arr[k];
       for (let i = 2; i < st.length; i += 2) {
-        st[i] = Math.round(Math.max(0, Math.min(DRAW_LOGICAL_SIZE, DRAW_LOGICAL_SIZE - st[i])));
+        st[i] = Math.round(Math.max(0, Math.min(logicalW, logicalW - st[i])));
       }
     }
   };
@@ -494,6 +573,21 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
   }, buildIconBtnChildren('trash', clearAllLabel, 15, fullscreen));
 
   const swatchRow = el('div', { class: 'swatch-row', role: 'group', 'aria-label': translate('canvasColors') }, swatchBtns);
+  const paletteRow = el('div', { class: 'draw-palette-row' }, swatchRow);
+  const colorsBtn = el('button', {
+    type: 'button',
+    class: `btn btn-secondary btn-chip draw-colors-btn${fullscreen ? ' is-fs-btn' : ''}`,
+    'aria-label': translate('canvasColors'),
+    'aria-expanded': 'true',
+    onClick: () => {
+      const isHidden = paletteRow.hidden;
+      paletteRow.hidden = !isHidden;
+      swatchRow.classList.toggle('is-palette-collapsed', !isHidden);
+      colorsBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      playSfx('ui_tap');
+    }
+  }, colorsDot, iconSvg('palette', { size: 15, className: 'draw-btn-ico' }));
+
   const widthRow = el('div', { class: 'width-row', role: 'group', 'aria-label': translate('canvasBrushSize') },
     widthBtns,
     fullscreen ? null : flipBtn,
@@ -519,6 +613,40 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       )
     );
 
+  if (fullscreen) {
+    let ro = null;
+    const onWinResize = () => {
+      if (canvas.isConnected === false && ro) {
+        ro.disconnect();
+        ro = null;
+        if (typeof window !== 'undefined') window.removeEventListener('resize', onWinResize);
+        return;
+      }
+      syncFullscreenSize();
+    };
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        syncFullscreenSize();
+        if (typeof ResizeObserver !== 'undefined') {
+          try {
+            ro = new ResizeObserver(() => {
+              if (canvas.isConnected === false) {
+                ro.disconnect();
+                ro = null;
+                return;
+              }
+              syncFullscreenSize();
+            });
+            ro.observe(canvas);
+          } catch {}
+        }
+      });
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', onWinResize);
+    }
+  }
+
   updateLayerUi();
   refresh();
 
@@ -531,6 +659,8 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       fillBtn,
       contourBtn,
       swatchRow,
+      paletteRow,
+      colorsBtn,
       widthBtns,
       flipBtn,
       undoBtn,
@@ -542,6 +672,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       widthRow
     },
     getValue: () => serialize(),
+    getLogicalSize: () => ({ w: logicalW, h: logicalH }),
     isEmpty,
     isFull: () => inkFull,
     clear: () => {

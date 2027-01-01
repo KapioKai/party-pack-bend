@@ -419,6 +419,133 @@ const ICONS = {
     r(15.8, 4.4, 2.8, 15.2, 1.2, { fill: '#facc15', stroke: INK, 'stroke-width': '1.8' }),
     p('M6.8 14.8l1.6 4.8h3l-1.4-4.2', { fill: '#f59e0b', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
     p('M20.4 9.5a4 4 0 0 1 0 5', { stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', fill: 'none' })
+  ],
+
+  // Team Mascot Emblems (Large-Group Scaling: 2 / 4 / 6 Balanced Teams)
+  team_axolotl: [
+    p('M6.2 9.4l-3.4-1.8M5.4 12.2H2.2M6.2 15l-3.4 1.6', { stroke: '#ec4899', 'stroke-width': '2.3', 'stroke-linecap': 'round', fill: 'none' }),
+    p('M17.8 9.4l3.4-1.8M18.6 12.2h3.2M17.8 15l3.4 1.6', { stroke: '#ec4899', 'stroke-width': '2.3', 'stroke-linecap': 'round', fill: 'none' }),
+    elps(12, 12.4, 6.9, 5.8, { fill: '#fbcfe8', stroke: INK, 'stroke-width': '1.9' }),
+    elps(12, 9.8, 4.2, 2.1, { fill: '#fdf2f8', opacity: '0.65' }),
+    c(9.3, 11.9, 1.15, { fill: INK }),
+    c(14.7, 11.9, 1.15, { fill: INK }),
+    c(8.8, 11.5, 0.4, { fill: '#ffffff' }),
+    c(14.2, 11.5, 0.4, { fill: '#ffffff' }),
+    c(7.4, 13.7, 1.0, { fill: '#f472b6', opacity: '0.8' }),
+    c(16.6, 13.7, 1.0, { fill: '#f472b6', opacity: '0.8' }),
+    p('M9.6 14.5c1.3 1.4 3.5 1.4 4.8 0', { fill: 'none', stroke: INK, 'stroke-width': '1.7', 'stroke-linecap': 'round' })
+  ],
+  team_capybara: [
+    c(6.6, 7.2, 2.1, { fill: '#92400e', stroke: INK, 'stroke-width': '1.7' }),
+    c(17.4, 7.2, 2.1, { fill: '#92400e', stroke: INK, 'stroke-width': '1.7' }),
+    r(4.5, 7, 15, 11.8, 5.2, { fill: '#b45309', stroke: INK, 'stroke-width': '1.9' }),
+    elps(12, 15.2, 4.6, 3.3, { fill: '#fde68a', stroke: INK, 'stroke-width': '1.6' }),
+    p('M8.2 10.7h2.4M13.4 10.7h2.4', { stroke: INK, 'stroke-width': '1.8', 'stroke-linecap': 'round' }),
+    ln(10.8, 14.4, 11.4, 15.1, { stroke: INK, 'stroke-width': '1.5', 'stroke-linecap': 'round' }),
+    ln(13.2, 14.4, 12.6, 15.1, { stroke: INK, 'stroke-width': '1.5', 'stroke-linecap': 'round' }),
+    p('M10.4 16.6c1 .7 2.2.7 3.2 0', { fill: 'none', stroke: INK, 'stroke-width': '1.5', 'stroke-linecap': 'round' }),
+    c(12, 5.2, 2.3, { fill: '#f97316', stroke: INK, 'stroke-width': '1.6' }),
+    p('M12 3.1l1.6-1.2', { stroke: '#16a34a', 'stroke-width': '1.8', 'stroke-linecap': 'round' })
+  ],
+  team_jaguar: [
+    poly('5.2,10.5 6.4,4.2 10.4,7.6', { fill: '#f59e0b', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    poly('18.8,10.5 17.6,4.2 13.6,7.6', { fill: '#f59e0b', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    poly('5,11 7.6,7 16.4,7 19,11 17.5,17.8 12,20.5 6.5,17.8', { fill: '#fbbf24', stroke: INK, 'stroke-width': '1.9', 'stroke-linejoin': 'round' }),
+    elps(12, 16.2, 3.6, 2.6, { fill: '#fef3c7', stroke: INK, 'stroke-width': '1.5' }),
+    c(9.2, 12.1, 1.35, { fill: '#10b981', stroke: INK, 'stroke-width': '1.2' }),
+    c(14.8, 12.1, 1.35, { fill: '#10b981', stroke: INK, 'stroke-width': '1.2' }),
+    poly('10.6,14.8 13.4,14.8 12,16.5', { fill: INK }),
+    c(12, 9.2, 1.0, { fill: INK }),
+    c(8.2, 9.4, 0.85, { fill: INK }),
+    c(15.8, 9.4, 0.85, { fill: INK })
+  ],
+  team_quetzal: [
+    p('M8.5 7.5c0-3.2 2.2-5 4.8-4.5-1.2 1.2-1.2 2.4-.2 3.2 1.2-1.6 3.2-1.6 4.4-.2-1.4.8-1.9 1.9-1.7 3.2', { fill: '#10b981', stroke: INK, 'stroke-width': '1.7', 'stroke-linejoin': 'round' }),
+    p('M15.8 17.2c2.2 1.4 4.2 3.2 5.4 4.5-2.6-.2-5.2-.9-7-2.6', { fill: '#059669', stroke: INK, 'stroke-width': '1.6', 'stroke-linejoin': 'round' }),
+    c(11.6, 11.4, 5.2, { fill: '#10b981', stroke: INK, 'stroke-width': '1.9' }),
+    p('M7.8 14.2a4.6 4.6 0 0 0 7.6 0v3.2a4.6 4.6 0 0 1-7.6 0z', { fill: '#ef4444', stroke: INK, 'stroke-width': '1.7', 'stroke-linejoin': 'round' }),
+    poly('7.2,10.5 3.3,12.1 7.2,13.6', { fill: '#facc15', stroke: INK, 'stroke-width': '1.7', 'stroke-linejoin': 'round' }),
+    c(10, 10.6, 1.2, { fill: INK }),
+    c(9.7, 10.3, 0.4, { fill: '#ffffff' })
+  ],
+  team_toucan: [
+    p('M4.5 18.5c0-7.5 3-13.2 8.2-13.2 3.5 0 5.4 2.4 5.4 6.2v7H4.5z', { fill: '#1e293b', stroke: INK, 'stroke-width': '1.9', 'stroke-linejoin': 'round' }),
+    p('M10.8 11.2c2.5-1.1 5.6-1 8.8 1.2 1.2.8 1.7 2.2 1.4 3.4l-9.8-1.1z', { fill: '#facc15', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    p('M11.1 14.4l9.9 1.1c-.4 1-1.3 1.7-2.6 1.7l-7.6-.8z', { fill: '#f97316', stroke: INK, 'stroke-width': '1.7', 'stroke-linejoin': 'round' }),
+    p('M18.4 11.8c1 .6 2 1.7 2.6 3.7l-2.6-.3z', { fill: '#0ea5e9', stroke: INK, 'stroke-width': '1.3', 'stroke-linejoin': 'round' }),
+    c(10, 10.4, 2.3, { fill: '#38bdf8', stroke: INK, 'stroke-width': '1.5' }),
+    c(10.3, 10.4, 1.0, { fill: INK }),
+    p('M6.5 14.8a3.2 3.2 0 0 0 3.8 3.6H6.2z', { fill: '#fde68a' })
+  ],
+  team_ocelot: [
+    poly('5.6,10 6.8,4.3 10.4,7.6', { fill: '#d97706', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    poly('18.4,10 17.2,4.3 13.6,7.6', { fill: '#d97706', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    elps(12, 13.2, 7.2, 6.2, { fill: '#fcd34d', stroke: INK, 'stroke-width': '1.9' }),
+    elps(12, 15.6, 3.6, 2.4, { fill: '#fffbeb', stroke: INK, 'stroke-width': '1.4' }),
+    ln(10, 8.6, 10.8, 10.6, { stroke: INK, 'stroke-width': '1.7', 'stroke-linecap': 'round' }),
+    ln(14, 8.6, 13.2, 10.6, { stroke: INK, 'stroke-width': '1.7', 'stroke-linecap': 'round' }),
+    p('M6.4 12.2l1.8.8M17.6 12.2l-1.8.8', { stroke: '#78350f', 'stroke-width': '1.9', 'stroke-linecap': 'round' }),
+    c(9.2, 12.4, 1.25, { fill: '#0284c7', stroke: INK, 'stroke-width': '1.1' }),
+    c(14.8, 12.4, 1.25, { fill: '#0284c7', stroke: INK, 'stroke-width': '1.1' }),
+    poly('10.9,14.8 13.1,14.8 12,16.1', { fill: '#fb7185', stroke: INK, 'stroke-width': '1.2', 'stroke-linejoin': 'round' })
+  ],
+
+  // v6.0.0 UI & Gameplay Motif Icons
+  column_pillar: [
+    r(5, 3.2, 14, 2.8, 0.9, { fill: '#f8fafc', stroke: INK, 'stroke-width': '1.8' }),
+    c(5.8, 6.6, 1.7, { fill: '#e2e8f0', stroke: INK, 'stroke-width': '1.6' }),
+    c(18.2, 6.6, 1.7, { fill: '#e2e8f0', stroke: INK, 'stroke-width': '1.6' }),
+    r(7.2, 6, 9.6, 12.2, 0.4, { fill: '#f1f5f9', stroke: INK, 'stroke-width': '1.8' }),
+    ln(10, 6.4, 10, 17.8, { stroke: '#94a3b8', 'stroke-width': '1.5', 'stroke-linecap': 'round' }),
+    ln(12, 6.4, 12, 17.8, { stroke: '#cbd5e1', 'stroke-width': '1.5', 'stroke-linecap': 'round' }),
+    ln(14, 6.4, 14, 17.8, { stroke: '#94a3b8', 'stroke-width': '1.5', 'stroke-linecap': 'round' }),
+    r(5.2, 18, 13.6, 2.2, 0.6, { fill: '#e2e8f0', stroke: INK, 'stroke-width': '1.8' }),
+    r(3.6, 20.1, 16.8, 2.1, 0.6, { fill: '#cbd5e1', stroke: INK, 'stroke-width': '1.8' })
+  ],
+  laurel_wreath: [
+    p('M9.4 18.8C5.4 16.6 4 11.4 6.4 6.4', { fill: 'none', stroke: '#15803d', 'stroke-width': '2', 'stroke-linecap': 'round' }),
+    p('M14.6 18.8c4-2.2 5.4-7.4 3-12.4', { fill: 'none', stroke: '#15803d', 'stroke-width': '2', 'stroke-linecap': 'round' }),
+    elps(5.8, 14.8, 2.2, 1.1, { fill: '#4ade80', stroke: INK, 'stroke-width': '1.3', transform: 'rotate(-36 5.8 14.8)' }),
+    elps(5.0, 10.6, 2.2, 1.1, { fill: '#86efac', stroke: INK, 'stroke-width': '1.3', transform: 'rotate(-16 5.0 10.6)' }),
+    elps(7.2, 6.8, 2.1, 1.1, { fill: '#4ade80', stroke: INK, 'stroke-width': '1.3', transform: 'rotate(24 7.2 6.8)' }),
+    elps(18.2, 14.8, 2.2, 1.1, { fill: '#4ade80', stroke: INK, 'stroke-width': '1.3', transform: 'rotate(36 18.2 14.8)' }),
+    elps(19.0, 10.6, 2.2, 1.1, { fill: '#86efac', stroke: INK, 'stroke-width': '1.3', transform: 'rotate(16 19.0 10.6)' }),
+    elps(16.8, 6.8, 2.1, 1.1, { fill: '#4ade80', stroke: INK, 'stroke-width': '1.3', transform: 'rotate(-24 16.8 6.8)' }),
+    r(9.2, 18.2, 5.6, 2.6, 1, { fill: '#facc15', stroke: INK, 'stroke-width': '1.6' })
+  ],
+  audience_crowd: [
+    c(6.6, 9.8, 2.5, { fill: '#bae6fd', stroke: INK, 'stroke-width': '1.7' }),
+    p('M2.5 18.5c0-2.6 1.8-4.4 4.1-4.4s4.1 1.8 4.1 4.4', { fill: '#38bdf8', stroke: INK, 'stroke-width': '1.7', 'stroke-linejoin': 'round' }),
+    c(17.4, 9.8, 2.5, { fill: '#fbcfe8', stroke: INK, 'stroke-width': '1.7' }),
+    p('M13.3 18.5c0-2.6 1.8-4.4 4.1-4.4s4.1 1.8 4.1 4.4', { fill: '#f472b6', stroke: INK, 'stroke-width': '1.7', 'stroke-linejoin': 'round' }),
+    c(12, 7.6, 3.1, { fill: '#fde68a', stroke: INK, 'stroke-width': '1.9' }),
+    p('M6.8 20c0-3.4 2.2-5.6 5.2-5.6s5.2 2.2 5.2 5.6z', { fill: '#f59e0b', stroke: INK, 'stroke-width': '1.9', 'stroke-linejoin': 'round' })
+  ],
+  teams_banner: [
+    p('M4.5 3.5h7.5v17.2l-3.75-2.6-3.75 2.6z', { fill: '#38bdf8', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    p('M12 3.5h7.5v17.2l-3.75-2.6L12 20.7z', { fill: '#fb7185', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    ln(12, 3.5, 12, 20.7, { stroke: INK, 'stroke-width': '1.9' }),
+    poly('12,7.2 13.3,10 16.4,10.3 14.1,12.3 14.8,15.2 12,13.6 9.2,15.2 9.9,12.3 7.6,10.3 10.7,10', { fill: '#facc15', stroke: INK, 'stroke-width': '1.4', 'stroke-linejoin': 'round' })
+  ],
+  spotlight_beam: [
+    poly('10.2,8.4 13.8,8.4 20.8,21.2 3.2,21.2', { fill: '#fef08a', opacity: '0.88', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    elps(12, 21, 8.8, 1.5, { fill: '#facc15', stroke: INK, 'stroke-width': '1.4' }),
+    r(8.4, 3.4, 7.2, 5.2, 1.8, { fill: '#334155', stroke: INK, 'stroke-width': '1.9' }),
+    ln(12, 1.8, 12, 3.4, { stroke: INK, 'stroke-width': '2.2', 'stroke-linecap': 'round' })
+  ],
+  curtain_stage: [
+    r(3, 3.5, 18, 17, 1.2, { fill: '#fef3c7', stroke: INK, 'stroke-width': '1.8' }),
+    p('M3 3.5h7.2c-.3 5.5-2.6 10.4-7.2 12.6V3.5z', { fill: '#be123c', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    p('M21 3.5h-7.2c.3 5.5 2.6 10.4 7.2 12.6V3.5z', { fill: '#be123c', stroke: INK, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+    p('M3 16.1l3.6 4.4H3zM21 16.1l-3.6 4.4H21z', { fill: '#9f1239', stroke: INK, 'stroke-width': '1.5', 'stroke-linejoin': 'round' }),
+    r(2.4, 2.8, 19.2, 2.8, 1, { fill: '#facc15', stroke: INK, 'stroke-width': '1.7' })
+  ],
+  chart_curve: [
+    r(3, 3.5, 18, 17, 2, { fill: '#f8fafc', stroke: INK, 'stroke-width': '1.8' }),
+    p('M5.5 17.5V6.5M5.5 17.5h13', { fill: 'none', stroke: '#64748b', 'stroke-width': '1.6', 'stroke-linecap': 'round' }),
+    p('M6.5 15.8c2-1 3.2-7.8 5.8-7.4 2.2.3 2.8 5.4 5.5 3.6', { fill: 'none', stroke: '#0ea5e9', 'stroke-width': '2.4', 'stroke-linecap': 'round' }),
+    c(12.3, 8.4, 2.1, { fill: '#facc15', stroke: INK, 'stroke-width': '1.5' }),
+    c(17.8, 12.0, 1.5, { fill: '#f43f5e', stroke: INK, 'stroke-width': '1.3' })
   ]
 };
 

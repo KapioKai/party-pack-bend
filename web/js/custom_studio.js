@@ -23,6 +23,166 @@ const TIMER_META = {
   turbo:   { icon: 'bolt',   en: 'Turbo',   es: 'Turbo' }
 };
 
+const SCALING_MODES = ['brackets', 'teams', 'audience'];
+const TEAM_COUNTS = [2, 4, 6];
+
+const SCALING_META = {
+  brackets: {
+    icon: 'layers',
+    labelKey: 'scalingBrackets',
+    descKey: 'scalingBracketsDesc',
+    en: 'Brackets',
+    es: 'Llaves',
+    descEn: 'Everyone plays individually in fair rotating heats.',
+    descEs: 'Todos juegan individualmente en rondas rotativas justas.'
+  },
+  teams: {
+    icon: 'teams_banner',
+    labelKey: 'scalingTeams',
+    descKey: 'scalingTeamsDesc',
+    en: 'Teams',
+    es: 'Equipos',
+    descEn: 'Split into 2, 4, or 6 balanced mascot squads.',
+    descEs: 'Divídanse en 2, 4 o 6 equipos equilibrados con mascota.'
+  },
+  audience: {
+    icon: 'audience_crowd',
+    labelKey: 'scalingAudience',
+    descKey: 'scalingAudienceDesc',
+    en: 'Cast + Audience',
+    es: 'Elenco + Público',
+    descEn: 'Up to 8 on stage while the rest vote live together.',
+    descEs: 'Hasta 8 en escena mientras el resto vota en vivo.'
+  }
+};
+
+function normalizeScalingMode(v) {
+  const s = asStr(v).trim().toLowerCase();
+  return SCALING_MODES.includes(s) ? s : 'brackets';
+}
+
+function normalizeTeamCount(v, fallback = 2) {
+  const n = Math.round(asNum(v, fallback));
+  if (TEAM_COUNTS.includes(n)) return n;
+  return TEAM_COUNTS.includes(fallback) ? fallback : 2;
+}
+
+function recommendedTeamCountFor(playerCount, cfg = {}) {
+  const raw = asNum(cfg && cfg.recommended_team_count, 0);
+  if (TEAM_COUNTS.includes(raw)) return raw;
+  if (playerCount >= 21) return 6;
+  if (playerCount >= 13) return 4;
+  return 2;
+}
+
+const dismissedSuggestionKeys = new Set();
+
+function resolveLangFromState(st, explicitLang) {
+  if (explicitLang === 'es' || explicitLang === 'en') return explicitLang;
+  if (st && (st.lang === 'es' || st.lang === 'en')) return st.lang;
+  return 'en';
+}
+
+export function renderLargeGroupBanner(st, opts = {}) {
+  const {
+    isTv = false,
+    isVip = false,
+    sendAction = null,
+    t = null,
+    iconSvg: iconSvgOverride = null,
+    lang = ''
+  } = opts || {};
+
+  if (!isVip && !isTv) return null;
+
+  const cfg = (st && st.room_config) || {};
+  const players = asArr(st && st.players);
+  const pCount = players.length;
+  const curMode = normalizeScalingMode(cfg.group_scaling);
+  const shouldSuggest = (pCount >= 9 && curMode === 'brackets')
+    || (cfg.suggest_large_group === true && curMode === 'brackets');
+
+  if (!shouldSuggest) return null;
+
+  const roomKey = `${asStr(st && (st.room_code || st.code), 'room')}:${curMode}`;
+  if (dismissedSuggestionKeys.has(roomKey)) return null;
+
+  const useLang = resolveLangFromState(st, lang);
+  const tr = (key, en, es, vars) => tf(t, useLang, key, en, es, vars);
+  const renderIcon = typeof iconSvgOverride === 'function' ? iconSvgOverride : iconSvg;
+  const recTeams = recommendedTeamCountFor(pCount, cfg);
+  const altTeams = recTeams === 2 ? 4 : 2;
+
+  const buildChipContent = (iconName, label) => el('span', { class: 'ui-icon-label' },
+    renderIcon(iconName, { size: 16 }),
+    el('span', { text: label })
+  );
+
+  const banner = el('aside', {
+    class: `large-group-banner card card-amber ${isTv ? 'is-tv' : 'is-vip'}`,
+    role: 'region',
+    'aria-label': tr('scalingSuggestTitle', 'Big Party Detected ({n} players)', '¡Fiesta Grande! ({n} jugadores)', { n: pCount }),
+    dataset: { scalingSuggest: 'true', recommendedTeams: String(recTeams) }
+  },
+    el('div', { class: 'large-group-banner-head' },
+      el('div', { class: 'large-group-banner-badge' },
+        renderIcon('audience_crowd', { size: 22 })
+      ),
+      el('div', { class: 'large-group-banner-copy' },
+        el('div', { class: 'badge-row' },
+          el('span', { class: 'pill pill-amber', text: `${pCount} / 32` }),
+          el('strong', {
+            class: 'large-group-banner-title',
+            text: tr('scalingSuggestTitle', 'Big Party Detected ({n} players)', '¡Fiesta Grande! ({n} jugadores)', { n: pCount })
+          })
+        ),
+        el('p', {
+          class: 'large-group-banner-body small-note',
+          text: tr(
+            'scalingSuggestBody',
+            'Switch to balanced mascot teams or an 8-player cast with a live Audience Bloc to keep everyone engaged.',
+            'Cambia a equipos equilibrados o a un elenco de 8 con Público en vivo para que todos sigan en la acción.'
+          )
+        })
+      )
+    ),
+    isVip && typeof sendAction === 'function'
+      ? el('div', { class: 'large-group-banner-actions btn-row' },
+        el('button', {
+          type: 'button',
+          class: 'btn btn-primary btn-chip btn-comic-square',
+          onClick: () => sendAction('set_room_config', { group_scaling: 'teams', team_count: recTeams })
+        }, buildChipContent('teams_banner', tr('scalingSwitchTeams', 'Switch to {n} Teams', 'Cambiar a {n} Equipos', { n: recTeams }))),
+        pCount >= 9
+          ? el('button', {
+            type: 'button',
+            class: 'btn btn-secondary btn-chip btn-comic-square',
+            onClick: () => sendAction('set_room_config', { group_scaling: 'teams', team_count: altTeams })
+          }, buildChipContent('teams_banner', tr('scalingNTeams', '{n} Teams', '{n} Equipos', { n: altTeams })))
+          : null,
+        el('button', {
+          type: 'button',
+          class: 'btn btn-secondary btn-chip btn-comic-square',
+          onClick: () => sendAction('set_room_config', { group_scaling: 'audience', team_count: recTeams })
+        }, buildChipContent('audience_crowd', tr('scalingSwitchAudience', 'Cast + Audience', 'Elenco + Público'))),
+        el('button', {
+          type: 'button',
+          class: 'btn btn-ghost btn-chip btn-comic-square',
+          onClick: () => {
+            dismissedSuggestionKeys.add(roomKey);
+            banner.remove();
+          }
+        }, buildChipContent('layers', tr('scalingKeepAll', 'Keep All (Brackets)', 'Todos (Llaves)')))
+      )
+      : el('div', { class: 'large-group-banner-preview badge-row' },
+        el('span', { class: 'pill pill-teal' }, buildChipContent('teams_banner', tr('scalingSwitchTeams', 'Switch to {n} Teams', 'Cambiar a {n} Equipos', { n: recTeams }))),
+        el('span', { class: 'pill pill-peri' }, buildChipContent('audience_crowd', tr('scalingSwitchAudience', 'Cast + Audience', 'Elenco + Público')))
+      )
+  );
+
+  return banner;
+}
+
 const ROUND_TYPE_OPTIONS = {
   quip_clash: [
     { value: '', en: 'Standard (1×/2×)', es: 'Normal (1×/2×)' },
@@ -234,6 +394,8 @@ export function createCustomStudio({
   let statusMsg = '';
   let statusKind = '';
   let draft = normalizeDraftFromPack({ game_id: 'quip_clash', items: [emptyItem('quip_clash')] });
+  let liveScalingMode = 'brackets';
+  let liveTeamCount = 2;
   let bodyHost = null;
   let tabBrowseBtn = null;
   let tabEditBtn = null;
@@ -243,6 +405,16 @@ export function createCustomStudio({
 
   const lang = () => (typeof getLang === 'function' ? getLang() : 'en');
   const tr = (key, en, es, vars) => tf(t, lang(), key, en, es, vars);
+
+  function setScalingConfig(nextMode, nextTeams) {
+    const group_scaling = normalizeScalingMode(nextMode);
+    const team_count = normalizeTeamCount(nextTeams, liveTeamCount);
+    liveScalingMode = group_scaling;
+    liveTeamCount = team_count;
+    if (typeof sendAction === 'function') {
+      sendAction('set_room_config', { group_scaling, team_count });
+    }
+  }
 
   function buildPayload(src) {
     return {
@@ -866,6 +1038,54 @@ export function createCustomStudio({
           el('label', { class: 'studio-check-label' }, mixCb, el('span', { text: tr('studioMixBuiltin', 'Mix with built-in prompts', 'Mezclar con prompts oficiales') })),
           finaleSel,
           maratonGoalIn
+        ),
+        el('div', { class: 'studio-scaling-block', role: 'group', 'aria-label': tr('scalingTitle', 'Group Scaling Rule', 'Regla de Grupo') },
+          el('div', { class: 'studio-scaling-head' },
+            el('span', { class: 'studio-scaling-title', text: tr('scalingTitle', 'Group Scaling Rule', 'Regla de Grupo') }),
+            el('span', {
+              class: 'small-note',
+              text: tr(
+                SCALING_META[liveScalingMode].descKey,
+                SCALING_META[liveScalingMode].descEn,
+                SCALING_META[liveScalingMode].descEs
+              )
+            })
+          ),
+          el('div', { class: 'studio-scaling-modes btn-row' },
+            ...SCALING_MODES.map((mode) => {
+              const meta = SCALING_META[mode];
+              const active = liveScalingMode === mode;
+              return el('button', {
+                type: 'button',
+                class: `btn btn-chip btn-comic-square studio-scaling-btn ${active ? 'btn-primary is-active' : 'btn-ghost'}`,
+                'aria-pressed': active ? 'true' : 'false',
+                dataset: { scalingMode: mode },
+                onClick: () => {
+                  setScalingConfig(mode, liveTeamCount);
+                  renderDialogBody();
+                }
+              }, iconLabel(meta.icon, tr(meta.labelKey, meta.en, meta.es), { size: 15 }));
+            })
+          ),
+          liveScalingMode === 'teams'
+            ? el('div', { class: 'studio-team-count-row btn-row', role: 'group', 'aria-label': tr('scalingTeamCount', 'Team Count', 'Número de Equipos') },
+              el('span', { class: 'small-note studio-team-count-label', text: tr('scalingTeamCount', 'Team Count', 'Número de Equipos') }),
+              ...TEAM_COUNTS.map((cnt) => {
+                const active = liveTeamCount === cnt;
+                return el('button', {
+                  type: 'button',
+                  class: `btn btn-chip btn-comic-square studio-team-count-btn ${active ? 'btn-secondary is-active' : 'btn-ghost'}`,
+                  'aria-pressed': active ? 'true' : 'false',
+                  dataset: { teamCount: String(cnt) },
+                  text: tr('scalingNTeams', '{n} Teams', '{n} Equipos', { n: cnt }),
+                  onClick: () => {
+                    setScalingConfig('teams', cnt);
+                    renderDialogBody();
+                  }
+                });
+              })
+            )
+            : null
         )
       ),
       el('div', { class: 'studio-items-header' },
@@ -1013,7 +1233,12 @@ export function createCustomStudio({
     const curPackId = asStr(cfg.custom_pack_id);
     const curTimer = TIMER_MODES.includes(cfg.timer_mode) ? cfg.timer_mode : 'normal';
     const curFinale = cfg.quip_finale_mode === 'last_lash' ? 'last_lash' : 'thriplash';
+    const curScaling = normalizeScalingMode(cfg.group_scaling);
+    const curTeams = normalizeTeamCount(cfg.team_count, recommendedTeamCountFor(asArr(st && st.players).length, cfg));
+    liveScalingMode = curScaling;
+    liveTeamCount = curTeams;
     const tmMeta = TIMER_META[curTimer];
+    const scMeta = SCALING_META[curScaling];
     const matchingPacks = packs.filter((p) => p.game_id === selGid);
     const canEdit = Boolean(isVip || isTv);
 
@@ -1069,11 +1294,61 @@ export function createCustomStudio({
       }, iconLabel('sparkle', tr('studioShort', 'Studio', 'Estudio'), { size: 14 }))
       : null;
 
+    const scalingControls = canEdit
+      ? el('div', {
+        class: 'lobby-scaling-controls',
+        role: 'group',
+        'aria-label': tr('scalingTitle', 'Group Scaling Rule', 'Regla de Grupo')
+      },
+        el('div', { class: 'lobby-scaling-modes' },
+          ...SCALING_MODES.map((mode) => {
+            const meta = SCALING_META[mode];
+            const active = curScaling === mode;
+            return el('button', {
+              type: 'button',
+              class: `mode-chip mode-chip-scaling is-${mode} ${active ? 'is-active' : ''}`,
+              'aria-pressed': active ? 'true' : 'false',
+              dataset: { scalingMode: mode },
+              onClick: () => setScalingConfig(mode, curTeams)
+            }, iconLabel(meta.icon, tr(meta.labelKey, meta.en, meta.es), { size: 14 }));
+          })
+        ),
+        curScaling === 'teams'
+          ? el('div', {
+            class: 'lobby-team-counts',
+            role: 'group',
+            'aria-label': tr('scalingTeamCount', 'Team Count', 'Número de Equipos')
+          },
+            ...TEAM_COUNTS.map((cnt) => {
+              const active = curTeams === cnt;
+              return el('button', {
+                type: 'button',
+                class: `mode-chip mode-chip-team-count ${active ? 'is-active' : ''}`,
+                'aria-pressed': active ? 'true' : 'false',
+                dataset: { teamCount: String(cnt) },
+                text: tr('scalingNTeams', '{n} Teams', '{n} Equipos', { n: cnt }),
+                onClick: () => setScalingConfig('teams', cnt)
+              });
+            })
+          )
+          : null
+      )
+      : el('span', { class: `mode-chip is-static mode-chip-scaling is-${curScaling}` },
+        iconLabel(
+          scMeta.icon,
+          curScaling === 'teams'
+            ? `${tr(scMeta.labelKey, scMeta.en, scMeta.es)} · ${tr('scalingNTeams', '{n} Teams', '{n} Equipos', { n: curTeams })}`
+            : tr(scMeta.labelKey, scMeta.en, scMeta.es),
+          { size: 14 }
+        )
+      );
+
     return el('div', { class: `lobby-mode-bar ${isTv ? 'is-tv' : 'is-phone'}` },
       epControl,
       timerChip,
       finaleChip,
-      studioBtn
+      studioBtn,
+      scalingControls
     );
   }
 

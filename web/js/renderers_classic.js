@@ -1,8 +1,15 @@
 /* Party Pack Bend — Renderers for Classic Games (1–5) */
-import { el, asStr, asNum, asArr, bindImeEnter, replaceChildrenSafe } from './dom.js';
+import { el, svgEl, asStr, asNum, asArr, bindImeEnter, replaceChildrenSafe } from './dom.js';
 import { buildComicBurstSvg, buildVsBoltSvg, buildMotifSvg } from './svg_art.js';
 import { createDrawingWidget, renderDrawingCanvas } from './canvas_studio.js';
-import { iconSvg, iconLabel } from './icons.js';
+import { iconSvg, iconLabel, buildAvatarFallbackSvg } from './icons.js';
+import { buildRomanColumnWidget, buildReactionGraphCard } from './roman_column.js';
+
+function makeVsBolt(label = 'VS') {
+  const bolt = buildVsBoltSvg(label);
+  if (bolt && bolt.classList) bolt.classList.add('as-enter-vs');
+  return bolt;
+}
 
 function tf(t, lang, key, fallbackEn, fallbackEs, vars) {
   const res = typeof t === 'function' ? t(key, vars) : key;
@@ -159,6 +166,164 @@ function buildFsPromptToggle(shortTitle, popoverChildren, { hasDot = false, aria
   return { promptBtn, popover, setOpen };
 }
 
+function triggerSfx(ctx, name) {
+  try {
+    if (ctx && typeof ctx.playSfx === 'function') ctx.playSfx(name);
+    else if (ctx && ctx.audio && typeof ctx.audio.playSfx === 'function') ctx.audio.playSfx(name);
+    else if (ctx && typeof ctx.onSfx === 'function') ctx.onSfx(name);
+  } catch {}
+}
+
+function launchQuipLetterOverlay(ctx, me, lang) {
+  if (typeof document === 'undefined' || !document.body) return;
+  triggerSfx(ctx, 'letter_fold');
+  setTimeout(() => triggerSfx(ctx, 'wax_seal'), 220);
+  setTimeout(() => triggerSfx(ctx, 'letter_whoosh'), 420);
+
+  const reduced = typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  const existing = document.querySelector('.qc-letter-overlay');
+  if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+
+  const sealedText = lang === 'es' ? '¡SELLADA!' : 'SEALED!';
+  const avatarNode = (ctx && typeof ctx.buildAvatarDot === 'function' && me)
+    ? ctx.buildAvatarDot(me, 'qc-letter-avatar-dot')
+    : buildAvatarFallbackSvg(me && me.avatar, (me && me.color) || '#f59e0b');
+
+  const envelopeSvg = svgEl('svg', {
+    class: 'qc-letter-envelope-svg',
+    viewBox: '0 0 220 148',
+    role: 'img',
+    'aria-label': sealedText
+  },
+    svgEl('rect', {
+      x: 10, y: 18, width: 200, height: 120, rx: 10,
+      fill: '#fff7e0', stroke: '#181330', 'stroke-width': 5, 'stroke-linejoin': 'round'
+    }),
+    svgEl('path', {
+      d: 'M14 134 L110 74 L206 134',
+      fill: '#f5e7c2', stroke: '#181330', 'stroke-width': 4, 'stroke-linejoin': 'round'
+    }),
+    svgEl('path', {
+      d: 'M14 24 L92 84 L14 132 Z',
+      fill: '#faeecd', stroke: '#181330', 'stroke-width': 3.5, 'stroke-linejoin': 'round'
+    }),
+    svgEl('path', {
+      d: 'M206 24 L128 84 L206 132 Z',
+      fill: '#faeecd', stroke: '#181330', 'stroke-width': 3.5, 'stroke-linejoin': 'round'
+    })
+  );
+
+  const flapSvg = svgEl('svg', {
+    class: 'qc-letter-flap',
+    viewBox: '0 0 220 92',
+    'aria-hidden': 'true'
+  },
+    svgEl('path', {
+      d: 'M12 6 L110 82 L208 6 Z',
+      fill: '#fde68a', stroke: '#181330', 'stroke-width': 5, 'stroke-linejoin': 'round'
+    })
+  );
+
+  const speedLinesSvg = svgEl('svg', {
+    class: 'qc-letter-speedlines',
+    viewBox: '0 0 180 90',
+    'aria-hidden': 'true'
+  },
+    svgEl('line', { x1: 30, y1: 12, x2: 30, y2: 78, stroke: '#fde047', 'stroke-width': 5, 'stroke-linecap': 'round' }),
+    svgEl('line', { x1: 68, y1: 4, x2: 68, y2: 86, stroke: '#ff3e6c', 'stroke-width': 4, 'stroke-linecap': 'round' }),
+    svgEl('line', { x1: 112, y1: 4, x2: 112, y2: 86, stroke: '#22d3ee', 'stroke-width': 4, 'stroke-linecap': 'round' }),
+    svgEl('line', { x1: 150, y1: 12, x2: 150, y2: 78, stroke: '#fde047', 'stroke-width': 5, 'stroke-linecap': 'round' })
+  );
+
+  const sealNode = el('div', { class: 'qc-letter-seal', 'aria-hidden': 'true' },
+    el('span', { class: 'qc-letter-seal-text', text: sealedText })
+  );
+
+  const envelope = el('div', { class: 'qc-letter-envelope' },
+    envelopeSvg,
+    flapSvg,
+    sealNode
+  );
+
+  const avatarCarrier = el('div', { class: 'qc-letter-avatar' },
+    avatarNode
+  );
+
+  const overlay = el('div', {
+    class: 'qc-letter-overlay',
+    'aria-live': 'polite',
+    'aria-label': lang === 'es' ? '¡Enviando tu respuesta!' : 'Sending your quip!'
+  },
+    speedLinesSvg,
+    el('div', { class: 'qc-letter-stage' },
+      envelope,
+      avatarCarrier
+    )
+  );
+
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.classList.add('is-sealed'), 220);
+  setTimeout(() => overlay.classList.add('is-launch'), 420);
+  setTimeout(() => {
+    if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+  }, 820);
+}
+
+function createFsHudController(tr, promptUi) {
+  let fsRoot = null;
+  let topbarEl = null;
+  let dockEl = null;
+  let hudHidden = false;
+
+  const hideLabel = tr('drawHideTools', 'Hide', 'Ocultar');
+  const showLabel = tr('drawShowTools', 'Tools', 'Herr.');
+
+  const hudToggleBtn = el('button', {
+    type: 'button',
+    class: 'draw-fs-icon-btn draw-fs-hud-toggle',
+    'aria-label': tr('drawHideToolsAria', 'Hide tools', 'Ocultar herramientas'),
+    title: tr('drawHideToolsAria', 'Hide tools', 'Ocultar herramientas'),
+    'aria-pressed': 'false',
+    onClick: () => setHidden(!hudHidden)
+  }, iconSvg('eye', { size: 16 }));
+
+  const restorePill = el('button', {
+    type: 'button',
+    class: 'draw-fs-hud-toggle draw-fs-restore-pill',
+    hidden: true,
+    'aria-label': tr('drawShowToolsAria', 'Show tools', 'Mostrar herramientas'),
+    'aria-pressed': 'true',
+    onClick: () => setHidden(false)
+  }, iconSvg('palette', { size: 16 }), el('span', { text: showLabel }));
+
+  const setHidden = (next) => {
+    hudHidden = Boolean(next);
+    if (fsRoot) fsRoot.classList.toggle('is-hud-hidden', hudHidden);
+    if (topbarEl) topbarEl.hidden = hudHidden;
+    if (dockEl) dockEl.hidden = hudHidden;
+    restorePill.hidden = !hudHidden;
+    hudToggleBtn.setAttribute('aria-pressed', hudHidden ? 'true' : 'false');
+    hudToggleBtn.setAttribute('aria-label', hudHidden ? showLabel : hideLabel);
+    if (hudHidden && promptUi) promptUi.setOpen(false);
+  };
+
+  return {
+    hudToggleBtn,
+    restorePill,
+    attach: (root, topbar, dock) => {
+      fsRoot = root;
+      topbarEl = topbar;
+      dockEl = dock;
+    },
+    setHidden,
+    isHidden: () => hudHidden
+  };
+}
+
 export function renderClassicGame(ctx) {
   const {
     st, isTv, gid, ph, v, me, app, t, assetUrl, sendAction, getBendUI,
@@ -199,6 +364,15 @@ export function renderClassicGame(ctx) {
       }
       const prompts = asArr(v.prompts);
       if ((me && me.submitted) || !prompts.length) return buildPhoneSubmittedCard();
+      let lastQuillAt = 0;
+      const playQuill = () => {
+        const now = (typeof performance !== 'undefined' && typeof performance.now === 'function')
+          ? performance.now()
+          : Date.now();
+        if (now - lastQuillAt < 120) return;
+        lastQuillAt = now;
+        triggerSfx(ctx, 'quill_scratch');
+      };
       return el('section', { class: 'form-stack' },
         el('div', { class: 'badge-row' },
           isLastLash
@@ -232,7 +406,7 @@ export function renderClassicGame(ctx) {
               autocomplete: 'off',
               value: app.drafts[dk1] || '',
               placeholder: `${tr('qcTripleItem', 'Quip #{n}', 'Remate #{n}', { n: 1 })}…`,
-              onInput: (e) => { app.drafts[dk1] = e.target.value; }
+              onInput: (e) => { app.drafts[dk1] = e.target.value; playQuill(); }
             });
             const in2 = el('input', {
               type: 'text',
@@ -241,7 +415,7 @@ export function renderClassicGame(ctx) {
               autocomplete: 'off',
               value: app.drafts[dk2] || '',
               placeholder: `${tr('qcTripleItem', 'Quip #{n}', 'Remate #{n}', { n: 2 })}…`,
-              onInput: (e) => { app.drafts[dk2] = e.target.value; }
+              onInput: (e) => { app.drafts[dk2] = e.target.value; playQuill(); }
             });
             const in3 = el('input', {
               type: 'text',
@@ -250,7 +424,7 @@ export function renderClassicGame(ctx) {
               autocomplete: 'off',
               value: app.drafts[dk3] || '',
               placeholder: `${tr('qcTripleItem', 'Quip #{n}', 'Remate #{n}', { n: 3 })}…`,
-              onInput: (e) => { app.drafts[dk3] = e.target.value; }
+              onInput: (e) => { app.drafts[dk3] = e.target.value; playQuill(); }
             });
             const submitTriple = () => {
               const v1 = in1.value.trim();
@@ -266,6 +440,7 @@ export function renderClassicGame(ctx) {
               }
               err.hidden = true;
               [in1, in2, in3].forEach((n) => n.removeAttribute('aria-invalid'));
+              launchQuipLetterOverlay(ctx, me, lang);
               sendAction('submit', { slot: p.slot, text: v1, text2: v2, text3: v3 }, {
                 btn,
                 onSuccess: () => { delete app.drafts[dk1]; delete app.drafts[dk2]; delete app.drafts[dk3]; }
@@ -304,13 +479,14 @@ export function renderClassicGame(ctx) {
             autocomplete: 'off',
             value: app.drafts[dk] || '',
             placeholder: t('qcWriteHint'),
-            onInput: (e) => { app.drafts[dk] = e.target.value; }
+            onInput: (e) => { app.drafts[dk] = e.target.value; playQuill(); }
           });
           const submit = () => {
             const val = input.value.trim();
             if (!val) { err.hidden = false; err.textContent = t('qcWriteHint'); input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
             err.hidden = true;
             input.removeAttribute('aria-invalid');
+            launchQuipLetterOverlay(ctx, me, lang);
             sendAction('submit', { slot: p.slot, text: val }, {
               btn,
               onSuccess: () => { delete app.drafts[dk]; }
@@ -332,17 +508,22 @@ export function renderClassicGame(ctx) {
       if (isTv) {
         const isDuel = opts.length === 2;
         const qcCap = capCrowdGrid(opts, true, 12);
-        const cards = qcCap.visible.map((o) => el('div', { class: 'option-card qc-placard' },
+        const cards = qcCap.visible.map((o, idx) => el('div', {
+          class: 'option-card qc-placard as-enter-placard',
+          style: { '--sibling-index': String(idx) }
+        },
           o.is_safety ? el('span', { class: 'pill pill-ghost qc-safety-pill' },
             iconLabel('bolt', tr('qcSafetyBadge', 'Safety Quip', 'Rápida'))
           ) : null,
           renderQuipTextBlock(o, 'option-text')
         ));
-        if (isDuel) cards.splice(1, 0, buildVsBoltSvg('VS'));
+        if (isDuel) cards.splice(1, 0, makeVsBolt('VS'));
         if (qcCap.overflow > 0) cards.push(el('span', { class: 'crowd-more-pill', text: `+${qcCap.overflow}` }));
+        const quipNode = buildHostQuipBubble(gid, ph, st.round);
+        if (quipNode && quipNode.classList) quipNode.classList.add('as-enter-quip');
         return el('section', { class: 'card card-accent qc-arena' },
           isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
-          el('div', { class: 'badge-row' },
+          el('div', { class: 'badge-row as-enter-banner' },
             isLastLash
               ? el('span', { class: 'pill pill-coral qc-thriplash-ribbon' },
                 iconLabel('medal_gold', tr('qcLastLashBadge', 'LAST LASH FINALE', 'FINAL LAST LASH'))
@@ -355,9 +536,9 @@ export function renderClassicGame(ctx) {
               iconLabel('bot', tr('qcDuetBotNote', 'Duet 1v1', 'Dúo 1v1'))
             ) : null
           ),
-          el('h1', { class: 'prompt-headline qc-prompt-banner', text: asStr(v.prompt) }),
+          el('h1', { class: 'prompt-headline qc-prompt-banner as-enter-banner', text: asStr(v.prompt) }),
           el('div', { class: `${isDuel ? 'options-grid qc-duel-row' : 'options-grid'} ${qcCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: qcCap.isCrowd ? 'true' : undefined } }, cards),
-          buildHostQuipBubble(gid, ph, st.round)
+          quipNode
         );
       }
 
@@ -494,7 +675,7 @@ export function renderClassicGame(ctx) {
       const qcRevCap = capCrowdGrid(opts, isTv, 12, (o) => asNum(o.votes) === maxVotes && maxVotes > 0);
       const showMedals = isLastLash || opts.some((o) => asNum(o.gold_votes) + asNum(o.silver_votes) + asNum(o.bronze_votes) > 0);
 
-      const cards = qcRevCap.visible.map((o) => {
+      const cards = qcRevCap.visible.map((o, idx) => {
         const votes = asNum(o.votes);
         const isWin = votes === maxVotes && maxVotes > 0;
         const pct = Math.round((votes / totalVotes) * 100);
@@ -503,8 +684,11 @@ export function renderClassicGame(ctx) {
         const gV = asNum(o.gold_votes);
         const sV = asNum(o.silver_votes);
         const bV = asNum(o.bronze_votes);
-        return el('div', { class: `option-card qc-placard ${isWin ? 'is-winner' : ''}` },
-          v.is_sweep && isWin ? el('span', { class: 'qc-sweep-stamp', text: lang === 'es' ? '¡ARRASA!' : 'SWEEP!' }) : null,
+        return el('div', {
+          class: `option-card qc-placard ${isWin ? 'is-winner as-enter-stamp' : 'as-enter-placard'}`,
+          style: { '--sibling-index': String(idx) }
+        },
+          v.is_sweep && isWin ? el('span', { class: 'qc-sweep-stamp as-enter-stamp', text: lang === 'es' ? '¡ARRASA!' : 'SWEEP!' }) : null,
           o.is_safety ? el('span', { class: 'pill pill-ghost qc-safety-pill' },
             iconLabel('bolt', tr('qcSafetyBadge', 'Safety Quip', 'Rápida'))
           ) : null,
@@ -527,20 +711,22 @@ export function renderClassicGame(ctx) {
           )
         );
       });
-      if (isDuel) cards.splice(1, 0, buildVsBoltSvg('VS'));
+      if (isDuel) cards.splice(1, 0, makeVsBolt('VS'));
       if (qcRevCap.overflow > 0) cards.push(el('span', { class: 'crowd-more-pill', text: `+${qcRevCap.overflow}` }));
+      const qcQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (qcQuip && qcQuip.classList) qcQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-amber qc-arena' },
         qcSplash,
-        el('div', { class: 'badge-row' },
+        el('div', { class: 'badge-row as-enter-banner' },
           isLastLash
             ? el('span', { class: 'pill pill-coral qc-thriplash-ribbon' }, iconLabel('medal_gold', 'LAST LASH'))
             : el('span', { class: `pill ${mult >= 3 ? 'pill-coral qc-thriplash-ribbon' : 'pill-amber'}`, text: mult >= 3 ? t('qcThriplash') : t('qcMultBadge', { m: mult }) }),
           v.is_sweep ? buildComicBurstSvg(lang === 'es' ? '¡ARRASA!' : 'SWEEP!', 'sweep') : null,
-          v.is_sweep ? el('span', { class: 'pill pill-accent' }, iconLabel('fire', t('qcSweep'))) : null
+          v.is_sweep ? el('span', { class: 'pill pill-accent as-enter-stamp' }, iconLabel('fire', t('qcSweep'))) : null
         ),
-        el('h1', { class: 'prompt-headline qc-prompt-banner', text: asStr(v.prompt) }),
+        el('h1', { class: 'prompt-headline qc-prompt-banner as-enter-banner', text: asStr(v.prompt) }),
         el('div', { class: `${isDuel ? 'options-grid qc-duel-row' : 'options-grid'} ${qcRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: qcRevCap.isCrowd ? 'true' : undefined } }, cards),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        qcQuip
       );
     }
   }
@@ -561,7 +747,7 @@ export function renderClassicGame(ctx) {
           isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
           v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
           photoFrame,
-          el('div', { class: 'bf-monitor' },
+          el('div', { class: 'bf-monitor as-enter-banner' },
             el('h1', { class: 'prompt-headline' }, ...formatBluffaloPromptNodes(asStr(v.prompt, t('bfWriteTitle'))))
           ),
           buildWaitingProgress(asArr(st.players).filter((p) => p.submitted).length, asArr(st.players).length, t('bfWriteTitle'), st.players, { gid, ph, round: st.round })
@@ -638,21 +824,26 @@ export function renderClassicGame(ctx) {
       const balancedCls = (opts.length === 5 || opts.length === 3) ? 'options-grid options-grid-balanced' : 'options-grid';
       if (isTv) {
         const bfCap = capCrowdGrid(opts, true, 12);
+        const bfQuip = buildHostQuipBubble(gid, ph, st.round);
+        if (bfQuip && bfQuip.classList) bfQuip.classList.add('as-enter-quip');
         return el('section', { class: 'card card-accent bf-studio' },
           isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
-          v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
+          v.is_double ? el('span', { class: 'pill pill-accent as-enter-banner', text: t('bfDouble') }) : null,
           photoFrame,
-          el('div', { class: 'bf-monitor' },
+          el('div', { class: 'bf-monitor as-enter-banner' },
             el('h1', { class: 'prompt-headline' }, ...formatBluffaloPromptNodes(asStr(v.prompt)))
           ),
           el('div', { class: `${balancedCls} bf-tiles-grid gs-stagger ${bfCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: bfCap.isCrowd ? 'true' : undefined } },
-            bfCap.visible.map((o, idx) => el('div', { class: 'option-card bf-tile' },
+            bfCap.visible.map((o, idx) => el('div', {
+              class: 'option-card bf-tile as-enter-placard',
+              style: { '--sibling-index': String(idx) }
+            },
               el('span', { class: 'bf-tile-letter', 'aria-hidden': 'true', text: String.fromCharCode(65 + (idx % 26)) }),
               el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') })
             )),
             bfCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${bfCap.overflow}` }) : null
           ),
-          buildHostQuipBubble(gid, ph, st.round)
+          bfQuip
         );
       }
       if (me && me.submitted) return buildPhoneSubmittedCard();
@@ -698,22 +889,27 @@ export function renderClassicGame(ctx) {
       const opts = asArr(v.options);
       const balancedCls = (opts.length === 5 || opts.length === 3) ? 'options-grid options-grid-balanced' : 'options-grid';
       const bfRevCap = capCrowdGrid(opts, isTv, 12, (o) => Boolean(o.is_truth) || asArr(o.fooled_names).length > 0);
+      const bfRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (bfRevQuip && bfRevQuip.classList) bfRevQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-teal bf-studio' },
         photoFrame,
-        el('div', { class: 'bf-monitor' },
+        el('div', { class: 'bf-monitor as-enter-banner' },
           el('h1', { class: 'prompt-headline' }, ...formatBluffaloPromptNodes(asStr(v.prompt)))
         ),
-        el('div', { class: 'badge-row' },
-          el('span', { class: 'pill pill-lime bf-truth-ribbon', text: `${t('bfTruthBadge')}: ${asStr(v.truth_text)}${v.truth_text2 ? ' / ' + asStr(v.truth_text2) : ''}` })
+        el('div', { class: 'badge-row as-enter-banner' },
+          el('span', { class: 'pill pill-lime bf-truth-ribbon as-enter-stamp', text: `${t('bfTruthBadge')}: ${asStr(v.truth_text)}${v.truth_text2 ? ' / ' + asStr(v.truth_text2) : ''}` })
         ),
         el('div', { class: `${balancedCls} bf-tiles-grid gs-stagger ${bfRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: bfRevCap.isCrowd ? 'true' : undefined } },
           bfRevCap.visible.map((o, idx) => {
             const fooledCount = asArr(o.fooled_names).length;
             const ptsPill = el('span', { class: 'pill pill-amber', text: `+${asNum(o.points)}` });
             if (isTv && asNum(o.points) > 0) animateScoreTick(ptsPill, asNum(o.points), '+');
-            return el('div', { class: `option-card bf-tile ${o.is_truth ? 'is-truth gs-tile-flip as-stamp' : 'as-card-rise'}` },
+            return el('div', {
+              class: `option-card bf-tile ${o.is_truth ? 'is-truth gs-tile-flip as-stamp as-enter-stamp' : 'as-card-rise as-enter-placard'}`,
+              style: { '--sibling-index': String(idx) }
+            },
               el('span', { class: 'bf-tile-letter', 'aria-hidden': 'true', text: String.fromCharCode(65 + (idx % 26)) }),
-              !o.is_truth && fooledCount > 0 ? el('span', { class: 'bf-fooled-stamp', text: lang === 'es' ? '¡ENGAÑÓ!' : 'FOOLED!' }) : null,
+              !o.is_truth && fooledCount > 0 ? el('span', { class: 'bf-fooled-stamp as-enter-stamp', text: lang === 'es' ? '¡ENGAÑÓ!' : 'FOOLED!' }) : null,
               el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') }),
               el('div', { class: 'badge-row' },
                 o.is_truth
@@ -734,7 +930,7 @@ export function renderClassicGame(ctx) {
           }),
           bfRevCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${bfRevCap.overflow}` }) : null
         ),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        bfRevQuip
       );
     }
   }
@@ -759,7 +955,7 @@ export function renderClassicGame(ctx) {
       return el('div', { id: stageId, class: `dd-fighter-stage ${sideCls} ${outcomeCls}`.trim() },
         el('div', { class: 'dd-fighter-spotlight', 'aria-hidden': 'true' }),
         el('div', { class: 'dd-fighter-shadow', 'aria-hidden': 'true' }),
-        el('div', { id: spriteId, class: `dd-fighter-sprite ${sideCls} ${outcomeCls}`.trim() },
+        el('div', { id: spriteId, class: `dd-fighter-sprite is-hero ${sideCls} ${outcomeCls}`.trim() },
           safeRenderDrawing(drawingJson, label, ctx, { transparent: true })
         ),
         showKo ? el('span', { class: 'dd-ko-label', 'aria-hidden': 'true', text: 'K.O.!' }) : null
@@ -886,12 +1082,18 @@ export function renderClassicGame(ctx) {
         class: 'btn btn-primary btn-xl dd-lock-btn'
       }, iconLabel('check', tr('ddLockFighter', 'LOCK IN FIGHTER!', '¡FIJAR LUCHADOR!')));
 
+      const hudCtrl = createFsHudController(tr, promptUi);
+
       const openNameSheet = () => {
         promptUi.setOpen(false);
         draw.paintPreview(previewCanvas);
         nameSheet.hidden = false;
         nameSheet.classList.add('is-open');
-        stage1Shell.hidden = true;
+        fsRoot.classList.add('is-name-step');
+        stageEl.hidden = true;
+        topbarEl.hidden = true;
+        dockEl.hidden = true;
+        hudCtrl.restorePill.hidden = true;
         try {
           if (typeof requestAnimationFrame === 'function') {
             requestAnimationFrame(() => { try { nameIn.focus(); } catch {} });
@@ -904,7 +1106,9 @@ export function renderClassicGame(ctx) {
       const closeNameSheet = () => {
         nameSheet.classList.remove('is-open');
         nameSheet.hidden = true;
-        stage1Shell.hidden = false;
+        fsRoot.classList.remove('is-name-step');
+        stageEl.hidden = false;
+        hudCtrl.setHidden(hudCtrl.isHidden());
       };
 
       const nextNameBtn = el('button', {
@@ -922,38 +1126,37 @@ export function renderClassicGame(ctx) {
         onClick: closeNameSheet
       }, iconLabel('back', tr('ddBackToDraw', 'Edit Drawing', 'Editar Dibujo')));
 
-      const stage1Shell = el('div', { class: 'draw-fs-shell dd-ring' },
-        el('header', { class: 'draw-fs-top' },
-          el('div', { class: 'draw-fs-top-left' },
-            el('span', { class: `pill ${isCh ? 'pill-coral' : 'pill-teal'} dd-corner-tag draw-fs-role-pill`, text: roleLabel })
-          ),
-          el('div', { class: 'draw-fs-top-right' },
-            topControls.timerEl,
-            topControls.extraRightNode,
-            draw.controls.clearLayerBtn,
-            draw.controls.clearAllBtn,
-            topControls.audioBtn,
-            topControls.leaveBtn
-          ),
-          promptUi.popover
-        ),
-        el('div', { class: 'draw-fs-prompt-strip' },
+      const topbarEl = el('header', { class: 'draw-fs-top draw-fs-topbar' },
+        el('div', { class: 'draw-fs-top-left' },
+          el('span', { class: `pill ${isCh ? 'pill-coral' : 'pill-teal'} dd-corner-tag draw-fs-role-pill`, text: roleLabel }),
           promptUi.promptBtn
         ),
-        el('div', { class: 'draw-fs-stage' },
-          draw.canvasWrap,
-          el('div', { class: 'draw-fs-budget-pin' }, draw.controls.budgetBar, stage1BudgetText)
+        el('div', { class: 'draw-fs-top-right' },
+          topControls.timerEl,
+          hudCtrl.hudToggleBtn,
+          topControls.extraRightNode,
+          draw.controls.clearLayerBtn,
+          draw.controls.clearAllBtn,
+          topControls.audioBtn,
+          topControls.leaveBtn
         ),
-        el('footer', { class: 'draw-fs-dock' },
-          draw.controls.swatchRow,
-          el('div', { class: 'draw-fs-tools' },
-            draw.controls.layerRow,
-            el('div', { class: 'draw-fs-widths', role: 'group', 'aria-label': t('canvasBrushSize') }, draw.controls.widthBtns),
-            draw.controls.undoBtn,
-            draw.controls.flipBtn
-          ),
-          el('div', { class: 'draw-fs-cta-row' }, nextNameBtn)
-        )
+        promptUi.popover
+      );
+
+      const stageEl = el('div', { class: 'draw-fs-stage' },
+        draw.canvasWrap,
+        el('div', { class: 'draw-fs-budget-pin' }, draw.controls.budgetBar, stage1BudgetText)
+      );
+
+      const dockEl = el('footer', { class: 'draw-fs-dock' },
+        draw.controls.swatchRow,
+        el('div', { class: 'draw-fs-tools' },
+          draw.controls.layerRow,
+          el('div', { class: 'draw-fs-widths', role: 'group', 'aria-label': t('canvasBrushSize') }, draw.controls.widthBtns),
+          draw.controls.undoBtn,
+          draw.controls.flipBtn
+        ),
+        el('div', { class: 'draw-fs-cta-row' }, nextNameBtn)
       );
 
       const nameSheet = el('form', { class: 'dd-name-sheet', hidden: true, novalidate: true },
@@ -989,7 +1192,15 @@ export function renderClassicGame(ctx) {
       bindImeEnter(nameIn, submit);
       nameSheet.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
 
-      return el('div', { class: 'draw-fs-root dd-fs-root' }, stage1Shell, nameSheet);
+      const fsRoot = el('div', { class: 'draw-fs-root dd-fs-root draw-fs-shell dd-ring' },
+        stageEl,
+        topbarEl,
+        dockEl,
+        hudCtrl.restorePill,
+        nameSheet
+      );
+      hudCtrl.attach(fsRoot, topbarEl, dockEl);
+      return fsRoot;
     }
 
     if (ph === 'vote') {
@@ -1018,8 +1229,10 @@ export function renderClassicGame(ctx) {
         )
         : null;
 
+      const ddVoteQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (ddVoteQuip && ddVoteQuip.classList) ddVoteQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-accent dd-ring' },
-        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+        el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
           buildComicBurstSvg(lang === 'es' ? '¡PUM!' : 'POW!', 'pow'),
           el('span', { class: 'pill pill-amber', text: lang === 'es' ? 'ARENA CÓMIC' : 'COMIC ARENA' }),
           isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
@@ -1030,10 +1243,10 @@ export function renderClassicGame(ctx) {
           ) : null,
           buildComicBurstSvg(lang === 'es' ? '¡ZAS!' : 'ZAP!', 'zap')
         ),
-        el('h1', { class: 'prompt-headline dd-title-banner', text: asStr(v.title, t('ddVotePrompt')) }),
+        el('h1', { class: 'prompt-headline dd-title-banner as-enter-banner', text: asStr(v.title, t('ddVotePrompt')) }),
         tugBar,
         el('div', { class: 'duel-grid dd-matchup' },
-          el('div', { class: 'option-card dd-corner-champ' },
+          el('div', { class: 'option-card dd-corner-champ as-enter-fighter-l' },
             el('span', { class: 'pill pill-teal dd-corner-tag' },
               v.champ_tagged_in
                 ? iconLabel('trophy', lang === 'es' ? 'CAMPEÓN' : 'CHAMPION')
@@ -1043,15 +1256,15 @@ export function renderClassicGame(ctx) {
             el('h2', { class: 'section-title dd-fighter-nameplate', text: asStr(ch.name, 'Champ') }),
             !isTv ? el('button', { type: 'button', class: 'btn btn-teal btn-xl btn-block', text: t('voteFor', { name: asStr(ch.name, t('ddChampRole')) }), onClick: (e) => sendAction('vote', { choice: 'champ' }, { btn: e.currentTarget }) }) : null
           ),
-          buildVsBoltSvg('VS'),
-          el('div', { class: 'option-card dd-corner-challenger' },
+          makeVsBolt('VS'),
+          el('div', { class: 'option-card dd-corner-challenger as-enter-fighter-r' },
             el('span', { class: 'pill pill-coral dd-corner-tag', text: lang === 'es' ? 'RETADOR' : 'CHALLENGER' }),
             buildFighterStage(cr.drawing, asStr(cr.name), 'chall'),
             el('h2', { class: 'section-title dd-fighter-nameplate', text: asStr(cr.name, 'Challenger') }),
             !isTv ? el('button', { type: 'button', class: 'btn btn-coral btn-xl btn-block', text: t('voteFor', { name: asStr(cr.name, t('ddChallengerRole')) }), onClick: (e) => sendAction('vote', { choice: 'challenger' }, { btn: e.currentTarget }) }) : null
           )
         ),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        ddVoteQuip
       );
     }
 
@@ -1074,19 +1287,21 @@ export function renderClassicGame(ctx) {
       if (isTv && asNum(cr.points) > 0) animateScoreTick(crPts, asNum(cr.points), `${lang === 'es' ? 'RETADOR' : 'CHALLENGER'} · +`);
       const cOutcome = isTie ? '' : (cWin ? 'is-winner' : 'is-loser');
       const rOutcome = isTie ? '' : (!cWin ? 'is-winner' : 'is-loser');
+      const ddRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (ddRevQuip && ddRevQuip.classList) ddRevQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-amber dd-ring' },
         ddSplash,
-        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+        el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
           !isTie ? buildComicBurstSvg(lang === 'es' ? '¡KO!' : 'KO!', 'ko') : buildComicBurstSvg(lang === 'es' ? '¡ZAS!' : 'ZAP!', 'zap'),
           v.champ_tagged_in ? el('span', { class: 'pill pill-lime dd-belt-badge' },
             iconLabel('trophy', tr('ddBeltDefend', 'DEFENDING BELT', 'CINTURÓN'))
           ) : null,
-          v.underdog_won ? el('span', { class: 'pill pill-coral dd-underdog-stamp', text: lang === 'es' ? '¡NUEVO CAMPEÓN!' : 'NEW CHAMP!' }) : null,
-          v.underdog_won ? el('span', { class: 'pill pill-amber' }, iconLabel('fire', t('ddUnderdog'))) : null
+          v.underdog_won ? el('span', { class: 'pill pill-coral dd-underdog-stamp as-enter-stamp', text: lang === 'es' ? '¡NUEVO CAMPEÓN!' : 'NEW CHAMP!' }) : null,
+          v.underdog_won ? el('span', { class: 'pill pill-amber as-enter-stamp' }, iconLabel('fire', t('ddUnderdog'))) : null
         ),
-        el('h1', { class: 'prompt-headline dd-title-banner', text: asStr(v.title) }),
+        el('h1', { class: 'prompt-headline dd-title-banner as-enter-banner', text: asStr(v.title) }),
         el('div', { class: 'duel-grid dd-matchup' },
-          el('div', { class: `option-card dd-corner-champ ${cWin ? 'is-winner' : ''}` },
+          el('div', { class: `option-card dd-corner-champ as-enter-fighter-l ${cWin ? 'is-winner' : ''}` },
             cWin && !isTie ? buildComicBurstSvg(lang === 'es' ? '¡PUM!' : 'POW!', 'pow', 'dd-card-burst') : null,
             cPts,
             buildFighterStage(ch.drawing, asStr(ch.name), 'champ', cOutcome, !cWin && !isTie),
@@ -1097,8 +1312,8 @@ export function renderClassicGame(ctx) {
             ),
             el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(ch.artist, '?') })} · ${cVotes === 1 ? t('voteSingle') : t('votesCount', { n: cVotes })}` })
           ),
-          buildVsBoltSvg('VS'),
-          el('div', { class: `option-card dd-corner-challenger ${!cWin ? 'is-winner' : ''}` },
+          makeVsBolt('VS'),
+          el('div', { class: `option-card dd-corner-challenger as-enter-fighter-r ${!cWin ? 'is-winner' : ''}` },
             !cWin && !isTie ? buildComicBurstSvg(lang === 'es' ? '¡KO!' : 'KO!', 'ko', 'dd-card-burst') : null,
             crPts,
             buildFighterStage(cr.drawing, asStr(cr.name), 'chall', rOutcome, cWin && !isTie),
@@ -1110,7 +1325,7 @@ export function renderClassicGame(ctx) {
             el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(cr.artist, '?') })} · ${crVotes === 1 ? t('voteSingle') : t('votesCount', { n: crVotes })}` })
           )
         ),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        ddRevQuip
       );
     }
   }
@@ -1155,38 +1370,45 @@ export function renderClassicGame(ctx) {
           { ariaLabel: promptTitle }
         );
         const topControls = buildFsTopbarControls(st, ctx, tr);
-        const form = el('form', { class: 'draw-fs-shell vs-lab', novalidate: true },
-          el('header', { class: 'draw-fs-top' },
-            el('div', { class: 'draw-fs-top-left' },
-              el('span', { class: 'pill pill-amber draw-fs-role-pill vs-target-pill' },
-                iconLabel('sparkle', targetLabel)
-              )
+        const hudCtrl = createFsHudController(tr, promptUi);
+        const topbarEl = el('header', { class: 'draw-fs-top draw-fs-topbar' },
+          el('div', { class: 'draw-fs-top-left' },
+            el('span', { class: 'pill pill-amber draw-fs-role-pill vs-target-pill' },
+              iconLabel('sparkle', targetLabel)
             ),
-            el('div', { class: 'draw-fs-top-right' },
-              topControls.timerEl,
-              draw.controls.clearLayerBtn,
-              draw.controls.clearAllBtn,
-              topControls.audioBtn,
-              topControls.leaveBtn
-            ),
-            promptUi.popover
+            promptUi.promptBtn
           ),
-          el('div', { class: 'draw-fs-prompt-strip' }, promptUi.promptBtn),
-          el('div', { class: 'draw-fs-stage' },
-            draw.canvasWrap,
-            el('div', { class: 'draw-fs-budget-pin' }, draw.controls.budgetBar, draw.controls.budgetText)
+          el('div', { class: 'draw-fs-top-right' },
+            topControls.timerEl,
+            hudCtrl.hudToggleBtn,
+            draw.controls.clearLayerBtn,
+            draw.controls.clearAllBtn,
+            topControls.audioBtn,
+            topControls.leaveBtn
           ),
-          el('footer', { class: 'draw-fs-dock' },
-            draw.controls.swatchRow,
-            el('div', { class: 'draw-fs-tools' },
-              draw.controls.layerRow,
-              el('div', { class: 'draw-fs-widths', role: 'group', 'aria-label': t('canvasBrushSize') }, draw.controls.widthBtns),
-              draw.controls.undoBtn,
-              draw.controls.flipBtn
-            ),
-            el('div', { class: 'draw-fs-cta-row' }, submitBtn)
-          )
+          promptUi.popover
         );
+        const stageEl = el('div', { class: 'draw-fs-stage' },
+          draw.canvasWrap,
+          el('div', { class: 'draw-fs-budget-pin' }, draw.controls.budgetBar, draw.controls.budgetText)
+        );
+        const dockEl = el('footer', { class: 'draw-fs-dock' },
+          draw.controls.swatchRow,
+          el('div', { class: 'draw-fs-tools' },
+            draw.controls.layerRow,
+            el('div', { class: 'draw-fs-widths', role: 'group', 'aria-label': t('canvasBrushSize') }, draw.controls.widthBtns),
+            draw.controls.undoBtn,
+            draw.controls.flipBtn
+          ),
+          el('div', { class: 'draw-fs-cta-row' }, submitBtn)
+        );
+        const form = el('form', { class: 'draw-fs-root draw-fs-shell vs-fs-root vs-lab', novalidate: true },
+          stageEl,
+          topbarEl,
+          dockEl,
+          hudCtrl.restorePill
+        );
+        hudCtrl.attach(form, topbarEl, dockEl);
         form.addEventListener('submit', (e) => {
           e.preventDefault();
           sendAction('submit', { text: '', drawing: draw.getValue() }, {
@@ -1236,20 +1458,22 @@ export function renderClassicGame(ctx) {
 
     if (ph === 'guess') {
       const clueNode = v.mode === 'draw'
-        ? el('div', { class: 'vs-specimen' }, safeRenderDrawing(v.clue_drawing, asStr(v.prompt), ctx))
-        : el('div', { class: 'option-card card-teal vs-specimen', style: { textAlign: 'center' } }, el('p', { class: 'prompt-headline', text: asStr(v.clue_text) }));
+        ? el('div', { class: `vs-specimen${isTv ? ' as-enter-pin' : ''}` }, safeRenderDrawing(v.clue_drawing, asStr(v.prompt), ctx))
+        : el('div', { class: `option-card card-teal vs-specimen${isTv ? ' as-enter-pin' : ''}`, style: { textAlign: 'center' } }, el('p', { class: 'prompt-headline', text: asStr(v.clue_text) }));
       const mid = Math.round((minS + maxS) / 2);
       if (isTv) {
+        const vsGuessQuip = buildHostQuipBubble(gid, ph, st.round);
+        if (vsGuessQuip && vsGuessQuip.classList) vsGuessQuip.classList.add('as-enter-quip');
         return el('section', { class: 'card card-accent vs-lab vs-clipboard' },
-          el('span', { class: 'pill pill-teal', text: t('vsAuthorBy', { name: asStr(v.author_name, '?') }) }),
-          el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+          el('span', { class: 'pill pill-teal as-enter-banner', text: t('vsAuthorBy', { name: asStr(v.author_name, '?') }) }),
+          el('h1', { class: 'prompt-headline as-enter-chalk', text: asStr(v.prompt) }),
           clueNode,
-          el('div', { class: 'vs-dial-wrap' }, buildVibeDialSvg(mid, minS, maxS)),
-          el('div', { class: 'vibe-ends' },
+          el('div', { class: 'vs-dial-wrap vs-dial-floating as-enter-dial' }, buildVibeDialSvg(mid, minS, maxS, null, { floating: true, phase: ph })),
+          el('div', { class: 'vibe-ends as-enter-ends' },
             el('span', null, iconLabel('back', `${asStr(v.low_label)} (${minS})`)),
             el('span', null, el('span', { text: `${asStr(v.high_label)} (${maxS})` }), ' ', iconSvg('next', { size: 12 }))
           ),
-          buildHostQuipBubble(gid, ph, st.round)
+          vsGuessQuip
         );
       }
       if (me && me.submitted) return buildPhoneSubmittedCard();
@@ -1315,17 +1539,19 @@ export function renderClassicGame(ctx) {
       const rowCount = Math.max(1, rowLastPct.length);
       const vsSorted = [...guesses].sort((a, b) => asNum(b.points) - asNum(a.points));
       const vsCap = capCrowdGrid(vsSorted, isTv, 12);
+      const vsRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (vsRevQuip && vsRevQuip.classList) vsRevQuip.classList.add('as-enter-quip');
       return el('section', { class: 'card card-amber vs-lab vs-clipboard' },
-        el('div', { class: 'badge-row' },
+        el('div', { class: `badge-row${isTv ? ' as-enter-banner' : ''}` },
           el('span', { class: 'pill pill-amber', text: t('vsTargetWas', { n: `${targetVal}${maxS === 100 ? '%' : ''}` }) }),
           el('span', { class: 'pill pill-teal', text: t('vsAuthorBonus', { n: asNum(v.author_bonus) }) })
         ),
-        el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
-        el('div', { class: 'vs-dial-wrap' }, buildVibeDialSvg(targetVal, minS, maxS, targetVal)),
-        el('div', { class: 'vs-specimen' },
+        el('h1', { class: `prompt-headline${isTv ? ' as-enter-chalk' : ''}`, text: asStr(v.prompt) }),
+        el('div', { class: `vs-dial-wrap${isTv ? ' vs-dial-floating as-enter-dial' : ''}` }, buildVibeDialSvg(targetVal, minS, maxS, targetVal, isTv ? { floating: true, phase: ph } : undefined)),
+        el('div', { class: `vs-specimen${isTv ? ' as-enter-pin' : ''}` },
           v.mode === 'draw' ? safeRenderDrawing(v.clue_drawing, asStr(v.prompt), ctx) : el('p', { class: 'section-title', text: `“${asStr(v.clue_text)}”` })
         ),
-        el('div', { class: 'spectrum-wrap', style: { paddingBlockEnd: `${2.4 + Math.min(rowCount, 4) * 2.15}rem` } },
+        el('div', { class: `spectrum-wrap${isTv ? ' as-enter-dial' : ''}`, style: { paddingBlockEnd: `${2.4 + Math.min(rowCount, 4) * 2.15}rem` } },
           el('div', { class: 'spectrum-track' },
             el('div', { class: `spectrum-pin spectrum-pin-target${targetEdge}`, style: { insetInlineStart: `${targetPct}%` } },
               el('span', { class: 'pin-tag' }, iconLabel('star', String(targetVal))),
@@ -1339,15 +1565,15 @@ export function renderClassicGame(ctx) {
             )
           )
         ),
-        el('div', { class: 'vibe-ends' }, el('span', { text: asStr(v.low_label) }), el('span', { text: asStr(v.high_label) })),
+        el('div', { class: `vibe-ends${isTv ? ' as-enter-ends' : ''}` }, el('span', { text: asStr(v.low_label) }), el('span', { text: asStr(v.high_label) })),
         el('ol', { class: `standings-list ${vsCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: vsCap.isCrowd ? 'true' : undefined } },
-          vsCap.visible.map((g) => el('li', { class: 'standing-row' },
+          vsCap.visible.map((g, idx) => el('li', { class: 'standing-row as-enter-placard', style: { '--sibling-index': String(idx) } },
             el('span', { class: 'standing-name', text: `${asStr(g.player_name)} → ${asNum(g.value)}` }),
             el('span', { class: 'standing-score', text: `+${asNum(g.points)}` })
           )),
           vsCap.overflow > 0 ? el('li', { class: 'crowd-more-pill', text: `+${vsCap.overflow}` }) : null
         ),
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        vsRevQuip
       );
     }
   }
@@ -1427,13 +1653,21 @@ export function renderClassicGame(ctx) {
       );
 
       if (isTv) {
-        return el('section', { class: 'form-stack' },
-          deckCard,
-          el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+        deckCard.classList.add('as-enter-placard');
+        const colWidget = buildRomanColumnWidget(v, t);
+        if (colWidget && colWidget.classList) colWidget.classList.add('as-enter-dial');
+        const ssQuip = buildHostQuipBubble(gid, ph, st.round);
+        if (ssQuip && ssQuip.classList) ssQuip.classList.add('as-enter-quip');
+        return el('section', { class: 'form-stack ss-present-shell' },
+          el('div', { class: 'ss-present-stage' },
+            deckCard,
+            colWidget
+          ),
+          el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
             el('span', { class: 'pill pill-teal' }, iconLabel('mic_on', asStr(v.presenter_name))),
             el('span', { class: 'pill pill-coral' }, iconLabel('mask', asStr(v.assistant_name)))
           ),
-          buildHostQuipBubble(gid, ph, st.round)
+          ssQuip
         );
       }
 
@@ -1514,18 +1748,21 @@ export function renderClassicGame(ctx) {
 
     if (ph === 'awards') {
       if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
-      return el('section', { class: 'card card-amber center-stage ss-projector' },
-        el('h1', { class: 'prompt-headline', text: asStr(v.talk_title) }),
-        el('div', { class: 'reaction-strip' },
+      const ssAwardsQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
+      if (ssAwardsQuip && ssAwardsQuip.classList) ssAwardsQuip.classList.add('as-enter-quip');
+      return el('section', { class: 'card card-amber center-stage ss-projector ss-awards-stage' },
+        el('h1', { class: 'prompt-headline as-enter-banner', text: asStr(v.talk_title) }),
+        el('div', { class: 'reaction-strip as-enter-banner' },
           el('span', { class: 'reaction-pill' }, iconLabel('cheer', String(asNum(v.cheers)))),
           el('span', { class: 'reaction-pill' }, iconLabel('groan', String(asNum(v.groans))))
         ),
-        el('h2', { class: 'section-title', text: t('ssAwardPrompt') }),
+        isTv ? buildReactionGraphCard(v, t) : null,
+        el('h2', { class: 'section-title as-enter-banner', text: t('ssAwardPrompt') }),
         !isTv && v.can_vote !== false ? el('div', { class: 'btn-row ss-audience-paddles', style: { inlineSize: '100%' } },
           el('button', { type: 'button', class: 'btn btn-teal btn-xl', text: t('ssVotePresenter', { name: asStr(v.presenter_name, '?') }), onClick: (e) => sendAction('vote_award', { choice: 'presenter' }, { btn: e.currentTarget }) }),
           el('button', { type: 'button', class: 'btn btn-coral btn-xl', text: t('ssVoteAssistant', { name: asStr(v.assistant_name, '?') }), onClick: (e) => sendAction('vote_award', { choice: 'assistant' }, { btn: e.currentTarget }) })
         ) : null,
-        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+        ssAwardsQuip
       );
     }
   }

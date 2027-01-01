@@ -92,12 +92,27 @@
     0.762 56%, 0.747 59.4%, 0.758 62.4%, 0.793 65.6%, 0.999 77.4%,
     0.961 81.2%, 0.949 84.8%, 0.956 88%, 0.993 95.5%, 1
   );
+  --ease-spring-taste: linear(
+    0, 0.018 1.2%, 0.072 2.5%, 0.285 5.4%, 0.915 13.8%, 1.112 18.2%,
+    1.148 21.4%, 1.118 25.1%, 1.032 32.5%, 0.985 39.2%, 0.978 44.8%,
+    0.996 55.6%, 1.006 67.2%, 1.001 82%, 1
+  );
+  --ease-bounce-comic: linear(
+    0, 0.165 8.2%, 0.542 18.4%, 0.998 31.5%, 0.842 39.8%, 0.785 45.2%,
+    0.822 50.8%, 0.999 63.4%, 0.948 70.6%, 0.942 75.1%, 0.999 86.2%,
+    0.986 92.8%, 1
+  );
+  --ease-snap-curtain: linear(
+    0, 0.042 4.5%, 0.195 11.2%, 0.628 24.5%, 0.962 42.1%, 1.024 52.8%,
+    1.011 66.5%, 0.998 81.2%, 1
+  );
   --dur-press: 90ms;
   --dur-fast: 150ms;
   --dur-reveal: 260ms;
   --dur-pop: 380ms;
   --dur-flip: 520ms;
   --dur-stinger: 850ms;
+  --dur-transition: 920ms;
 
   /* Sizing */
   --touch-min: 48px;
@@ -114,6 +129,9 @@
   :root {
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-taste: cubic-bezier(0.22, 1.38, 0.36, 1);
+    --ease-bounce-comic: cubic-bezier(0.34, 1.62, 0.56, 1);
+    --ease-snap-curtain: cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
@@ -783,3 +801,1557 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* =====================================================================
+ * v6.0.0 — Harmonic Role-Distinct Entrances & Sibling Staggers
+ * Compositor-only (transform, opacity, clip-path); zero transition: all.
+ * All @keyframes strictly inside @media (prefers-reduced-motion: no-preference).
+ * ===================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes as-enter-banner-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -34px, 0) scale(0.95);
+    }
+    62% {
+      opacity: 1;
+      transform: translate3d(0, 5px, 0) scale(1.015);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes as-enter-chalk-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0) scale(0.97);
+      clip-path: inset(0 100% 0 0);
+    }
+    45% {
+      opacity: 0.92;
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes as-enter-pin-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -18px, 0) skewX(-8deg) scale(0.84);
+    }
+    66% {
+      opacity: 1;
+      transform: translate3d(0, 2px, 0) skewX(3deg) scale(1.06);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) skewX(0deg) scale(1);
+    }
+  }
+
+  @keyframes as-enter-dial-kf {
+    0% {
+      opacity: 0;
+      transform: scale(0.72) translate3d(0, 18px, 0);
+    }
+    64% {
+      opacity: 1;
+      transform: scale(1.04) translate3d(0, -3px, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes as-enter-ends-l-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(-26px, 0, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes as-enter-ends-r-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(26px, 0, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes as-enter-fighter-l-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(-120px, -42px, 0) rotate(-12deg) scale(0.84);
+    }
+    60% {
+      opacity: 1;
+      transform: translate3d(10px, 2px, 0) rotate(2.5deg) scale(1.04, 0.96);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes as-enter-fighter-r-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(120px, -42px, 0) rotate(12deg) scale(0.84);
+    }
+    60% {
+      opacity: 1;
+      transform: translate3d(-10px, 2px, 0) rotate(-2.5deg) scale(1.04, 0.96);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes as-enter-vs-kf {
+    0% {
+      opacity: 0;
+      transform: scale(2.1) rotate(-22deg);
+    }
+    58% {
+      opacity: 1;
+      transform: scale(0.92) rotate(-4deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(-6deg);
+    }
+  }
+
+  @keyframes as-enter-placard-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.95) rotate(-1.5deg);
+    }
+    68% {
+      opacity: 1;
+      transform: translate3d(0, -3px, 0) scale(1.015) rotate(0.4deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(var(--tilt, 0deg));
+    }
+  }
+
+  @keyframes as-enter-stamp-kf {
+    0% {
+      opacity: 0;
+      transform: scale(1.75) rotate(-15deg);
+    }
+    64% {
+      opacity: 1;
+      transform: scale(0.94) rotate(-6deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(var(--stamp-rot, -6deg));
+    }
+  }
+
+  @keyframes as-enter-quip-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.84) rotate(-2deg);
+    }
+    68% {
+      opacity: 1;
+      transform: translate3d(0, -3px, 0) scale(1.05) rotate(0.5deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(var(--quip-tilt, -0.8deg));
+    }
+  }
+
+  /* Role-distinct harmonic entrance classes */
+  .as-enter-banner {
+    animation: as-enter-banner-kf 440ms var(--ease-spring-taste) both;
+  }
+
+  .as-enter-chalk {
+    animation: as-enter-chalk-kf 380ms var(--ease-out) both;
+  }
+
+  .as-enter-pin {
+    animation: as-enter-pin-kf 360ms var(--ease-bounce-comic) both;
+  }
+
+  .as-enter-dial {
+    transform-origin: bottom center;
+    animation: as-enter-dial-kf 460ms var(--ease-spring-taste) both;
+  }
+
+  .as-enter-ends {
+    animation: as-enter-ends-l-kf 360ms var(--ease-spring-taste) both;
+  }
+
+  .as-enter-ends > :first-child {
+    animation: as-enter-ends-l-kf 360ms var(--ease-spring-taste) both;
+  }
+
+  .as-enter-ends > :last-child:not(:first-child) {
+    animation: as-enter-ends-r-kf 360ms var(--ease-spring-taste) both;
+  }
+
+  .as-enter-fighter-l {
+    transform-origin: 50% 92%;
+    animation: as-enter-fighter-l-kf 520ms var(--ease-bounce-comic) both;
+  }
+
+  .as-enter-fighter-r {
+    transform-origin: 50% 92%;
+    animation: as-enter-fighter-r-kf 520ms var(--ease-bounce-comic) both;
+  }
+
+  .as-enter-vs {
+    transform-origin: center center;
+    animation: as-enter-vs-kf 400ms var(--ease-bounce-comic) 80ms both;
+  }
+
+  .as-enter-placard {
+    animation: as-enter-placard-kf 400ms var(--ease-spring-taste) both;
+  }
+
+  .as-enter-stamp {
+    transform-origin: center center;
+    animation: as-enter-stamp-kf 360ms var(--ease-bounce-comic) both;
+  }
+
+  .as-enter-quip {
+    transform-origin: bottom left;
+    animation: as-enter-quip-kf 340ms var(--ease-bounce-comic) 90ms both;
+  }
+
+  /* Staggered sibling entrance using sibling-index() with --sibling-index & :nth-child fallback */
+  .as-stagger > * {
+    --as-stagger-step: 52ms;
+    animation-delay: calc((var(--sibling-index, 1) - 1) * var(--as-stagger-step));
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .as-stagger > * {
+      animation-delay: calc((sibling-index() - 1) * var(--as-stagger-step));
+    }
+  }
+
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .as-stagger > *:nth-child(1) { --sibling-index: 1; }
+    .as-stagger > *:nth-child(2) { --sibling-index: 2; }
+    .as-stagger > *:nth-child(3) { --sibling-index: 3; }
+    .as-stagger > *:nth-child(4) { --sibling-index: 4; }
+    .as-stagger > *:nth-child(5) { --sibling-index: 5; }
+    .as-stagger > *:nth-child(6) { --sibling-index: 6; }
+    .as-stagger > *:nth-child(7) { --sibling-index: 7; }
+    .as-stagger > *:nth-child(8) { --sibling-index: 8; }
+    .as-stagger > *:nth-child(9) { --sibling-index: 9; }
+    .as-stagger > *:nth-child(10) { --sibling-index: 10; }
+    .as-stagger > *:nth-child(11) { --sibling-index: 11; }
+    .as-stagger > *:nth-child(12) { --sibling-index: 12; }
+  }
+}
+
+/* =====================================================================
+ * v6.0.0 — 12 Thematic Full-Screen Stage Transitions (#tv-stage-transition)
+ * Layer sits cleanly above TV stage (z-index: 95), pointer-events: none.
+ * ===================================================================== */
+.tv-stage-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tv-stage-transition > * {
+  pointer-events: none;
+}
+
+/* Shared centered crest/emblem inside transitions */
+.tr-crest {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.45rem;
+  border: 4px solid #070606;
+  background: #ffd23f;
+  color: #11100f;
+  box-shadow: 7px 7px 0 #070606;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1rem + 1.8vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 6;
+}
+
+/* 1. Quip Clash — Velvet Crimson Pleated Theater Curtains */
+.tr-curtain-l,
+.tr-curtain-r {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 54%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #5c0b16 0%,
+      #8f1628 7%,
+      #b91c34 11%,
+      #6d0f1d 16%,
+      #4a0811 20%
+    );
+  border-inline-end: 6px solid #f5b041;
+  box-shadow: inset -18px 0 36px rgba(0, 0, 0, 0.55);
+  will-change: transform;
+  z-index: 3;
+}
+
+.tr-curtain-l {
+  inset-inline-start: 0;
+  transform: translateX(-104%);
+}
+
+.tr-curtain-r {
+  inset-inline-end: 0;
+  border-inline-end: 0;
+  border-inline-start: 6px solid #f5b041;
+  box-shadow: inset 18px 0 36px rgba(0, 0, 0, 0.55);
+  transform: translateX(104%);
+}
+
+.tr-curtain-valance {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 16%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #3f060e 0 42px,
+      #7c1020 42px 84px
+    );
+  border-block-end: 6px solid #f5b041;
+  clip-path: polygon(
+    0 0, 100% 0, 100% 68%, 92% 100%, 84% 72%, 75% 100%, 66% 72%,
+    58% 100%, 50% 68%, 42% 100%, 34% 72%, 25% 100%, 16% 72%, 8% 100%, 0 68%
+  );
+  transform: translateY(-105%);
+  z-index: 5;
+}
+
+/* 2. Bluffalo — 1970s CRT Amber Shutter Wipe */
+.tr-crt-top,
+.tr-crt-bottom {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 52%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(234, 179, 8, 0.08) 0 2px,
+      rgba(0, 0, 0, 0.35) 2px 5px
+    ),
+    #1f1209;
+  z-index: 3;
+}
+
+.tr-crt-top {
+  inset-block-start: 0;
+  border-block-end: 5px solid #eab308;
+  transform: translateY(-104%);
+}
+
+.tr-crt-bottom {
+  inset-block-end: 0;
+  border-block-start: 5px solid #eab308;
+  transform: translateY(104%);
+}
+
+.tr-crt-beam,
+.tr-crt-wipe,
+.tr-crt-scan {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  block-size: 14px;
+  transform: translateY(-50%) scaleX(0);
+  background: linear-gradient(90deg, #c2410c, #fde047, #ffffff, #fde047, #c2410c);
+  box-shadow: 0 0 28px rgba(253, 224, 71, 0.85);
+  z-index: 5;
+}
+
+/* 3. Doodle Duel — Crossed Spotlights + Diagonal Comic Slash */
+.tr-dd-spot-l,
+.tr-dd-spot-r {
+  position: absolute;
+  inset-block: -10%;
+  inline-size: 62%;
+  opacity: 0;
+  z-index: 3;
+}
+
+.tr-dd-spot-l {
+  inset-inline-start: -10%;
+  background: linear-gradient(115deg, rgba(29, 140, 248, 0.92) 0%, rgba(14, 23, 56, 0.96) 65%);
+  clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
+  transform: translateX(-105%);
+}
+
+.tr-dd-spot-r {
+  inset-inline-end: -10%;
+  background: linear-gradient(245deg, rgba(255, 51, 85, 0.92) 0%, rgba(28, 12, 34, 0.96) 65%);
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  transform: translateX(105%);
+}
+
+.tr-dd-slash {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: -15%;
+  block-size: 18px;
+  background: #ffd23f;
+  border-block: 4px solid #070606;
+  transform: translateY(-50%) rotate(-14deg) scaleX(0);
+  z-index: 5;
+}
+
+/* 4. Vibe Scale — Diagonal Wooden Chalkboard Eraser + Dust Wisps */
+.tr-vs-wipe,
+.tr-vs-board {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.14), transparent 55%),
+    #173a32;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  z-index: 2;
+}
+
+.tr-vs-eraser {
+  position: absolute;
+  inset-block: -15%;
+  inset-inline-start: 0;
+  inline-size: 112px;
+  background: linear-gradient(90deg, #4b2f1c 0 38%, #8a5733 38% 72%, #d6d3d1 72% 100%);
+  border-inline: 4px solid #070606;
+  box-shadow: 10px 0 28px rgba(244, 247, 242, 0.45);
+  transform: translateX(-140%) rotate(8deg);
+  z-index: 5;
+}
+
+.tr-vs-dust {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 28% 36%, rgba(244, 247, 242, 0.55), transparent 22%),
+    radial-gradient(circle at 62% 62%, rgba(254, 240, 138, 0.35), transparent 26%),
+    radial-gradient(circle at 74% 28%, rgba(103, 232, 249, 0.3), transparent 20%);
+  opacity: 0;
+  z-index: 4;
+}
+
+/* 5. Slide Sabotage — Mechanical Projector Aperture Blades */
+.tr-ss-iris,
+.tr-ss-blade-ring {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      #0f172a 0deg 38deg,
+      #1e293b 38deg 45deg
+    );
+  clip-path: circle(0% at 50% 50%);
+  opacity: 0;
+  z-index: 4;
+}
+
+.tr-ss-blade {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 140vmax;
+  block-size: 140vmax;
+  margin-block-start: -70vmax;
+  margin-inline-start: -70vmax;
+  border-radius: 50%;
+  border: 6px solid #cbd5e1;
+  background: radial-gradient(circle, transparent 0 28%, #0f172a 28.5% 100%);
+  opacity: 0;
+  transform: scale(2.1) rotate(0deg);
+  z-index: 3;
+}
+
+/* 6. Clue Babble — Spinning Spiral Turntable Vortex */
+.tr-cb-vortex,
+.tr-cb-disc {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 150vmax;
+  block-size: 150vmax;
+  margin-block-start: -75vmax;
+  margin-inline-start: -75vmax;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      #0b242c 0deg 22.5deg,
+      #165363 22.5deg 36deg,
+      #fef08a 36deg 45deg
+    );
+  opacity: 0;
+  transform: scale(0.05) rotate(0deg);
+  z-index: 4;
+}
+
+.tr-cb-ring {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 110px;
+  block-size: 110px;
+  margin-block-start: -55px;
+  margin-inline-start: -55px;
+  border-radius: 50%;
+  border: 8px solid #fff8ea;
+  background: #0d2a33;
+  opacity: 0;
+  transform: scale(0.4);
+  z-index: 5;
+}
+
+/* 7. Flea Market — Circus Striped Awning Drop + Gavel Strike */
+.tr-fm-awning {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #7f1d1d 0 64px,
+      #fef3c7 64px 128px
+    );
+  border-block-end: 10px solid #ca8a04;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  transform: translateY(-105%);
+  z-index: 4;
+}
+
+.tr-fm-gavel {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%) scale(0.4) rotate(-32deg);
+  opacity: 0;
+  z-index: 6;
+}
+
+/* 8. Housemate Chaos — VHS REC Glitch + Golden Boomerang Spin */
+.tr-hc-frame,
+.tr-hc-glitch {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 79, 163, 0.16) 0 4px,
+      rgba(18, 6, 32, 0.94) 4px 10px
+    );
+  opacity: 0;
+  z-index: 3;
+}
+
+.tr-hc-rec {
+  position: absolute;
+  inset-block-start: 6%;
+  inset-inline-start: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  background: #070606;
+  color: #f8fafc;
+  border: 2.5px solid #ff4fa3;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  z-index: 6;
+}
+
+.tr-hc-rang {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%) scale(0.4) rotate(-180deg);
+  opacity: 0;
+  z-index: 6;
+}
+
+/* 9. Sort Sprint — Hydraulic Hazard-Stripe Blast Doors */
+.tr-so-door-l,
+.tr-so-door-r {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 52%;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      #facc15 0 24px,
+      #111827 24px 48px
+    );
+  border-inline-end: 8px solid #070606;
+  z-index: 4;
+}
+
+.tr-so-door-l {
+  inset-inline-start: 0;
+  transform: translateX(-104%);
+}
+
+.tr-so-door-r {
+  inset-inline-end: 0;
+  border-inline-end: 0;
+  border-inline-start: 8px solid #070606;
+  transform: translateX(104%);
+}
+
+.tr-so-stripe {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  block-size: 16px;
+  background: #0f172a;
+  border-block: 3px solid #facc15;
+  opacity: 0;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+/* 10. Chores From Hell — 1950s Atomic Starburst Iris */
+.tr-cfh-iris {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      #dc2626 0deg 15deg,
+      #fef2f2 15deg 30deg
+    );
+  clip-path: circle(0% at 50% 50%);
+  opacity: 0;
+  z-index: 4;
+}
+
+.tr-cfh-burst {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 160px;
+  block-size: 160px;
+  margin-block-start: -80px;
+  margin-inline-start: -80px;
+  background: #ffd166;
+  border: 4px solid #070606;
+  clip-path: polygon(
+    50% 0%, 60% 34%, 95% 22%, 70% 48%, 100% 62%, 68% 66%,
+    78% 98%, 50% 74%, 22% 98%, 32% 66%, 0% 62%, 30% 48%, 5% 22%, 40% 34%
+  );
+  opacity: 0;
+  transform: scale(0.3) rotate(-35deg);
+  z-index: 6;
+}
+
+/* 11. Dream Deck — Starlit Velvet Storybook Veil */
+.tr-ddk-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(253, 230, 138, 0.25), transparent 28%),
+    radial-gradient(circle at 76% 68%, rgba(167, 139, 250, 0.28), transparent 34%),
+    linear-gradient(160deg, #0f0a21 0%, #241345 55%, #090616 100%);
+  opacity: 0;
+  z-index: 4;
+}
+
+.tr-ddk-stars,
+.tr-ddk-moon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%) scale(0.75);
+  opacity: 0;
+  z-index: 6;
+}
+
+/* 12. Maratón — Papel Picado Garland Cascade + Checkered Flag */
+.tr-mr-garland {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #ec4899 0 16.66%,
+      #f59e0b 16.66% 33.33%,
+      #06b6d4 33.33% 50%,
+      #84cc16 50% 66.66%,
+      #f97316 66.66% 83.33%,
+      #a855f7 83.33% 100%
+    );
+  transform: translateY(-105%);
+  z-index: 4;
+}
+
+.tr-mr-flag {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  block-size: 48px;
+  background:
+    repeating-conic-gradient(
+      #11100f 0% 25%,
+      #fff8ea 0% 50%
+    ) 0 0 / 32px 32px;
+  border-block: 4px solid #070606;
+  transform: translateY(-50%) scaleX(0);
+  opacity: 0;
+  z-index: 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tr-curtain-l-kf {
+    0% { transform: translateX(-104%); }
+    26% { transform: translateX(0%); }
+    56% { transform: translateX(0%); }
+    100% { transform: translateX(-104%); }
+  }
+
+  @keyframes tr-curtain-r-kf {
+    0% { transform: translateX(104%); }
+    26% { transform: translateX(0%); }
+    56% { transform: translateX(0%); }
+    100% { transform: translateX(104%); }
+  }
+
+  @keyframes tr-valance-kf {
+    0% { transform: translateY(-105%); }
+    30% { transform: translateY(0%); }
+    56% { transform: translateY(0%); }
+    100% { transform: translateY(-105%); }
+  }
+
+  @keyframes tr-crest-kf {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55) rotate(-6deg); }
+    28% { opacity: 1; transform: translate(-50%, -50%) scale(1.06) rotate(1deg); }
+    60% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.86) rotate(4deg); }
+  }
+
+  @keyframes tr-crt-top-kf {
+    0% { transform: translateY(-104%); }
+    34% { transform: translateY(0%); }
+    54% { transform: translateY(0%); }
+    100% { transform: translateY(-104%); }
+  }
+
+  @keyframes tr-crt-bottom-kf {
+    0% { transform: translateY(104%); }
+    34% { transform: translateY(0%); }
+    54% { transform: translateY(0%); }
+    100% { transform: translateY(104%); }
+  }
+
+  @keyframes tr-crt-beam-kf {
+    0% { opacity: 0; transform: translateY(-50%) scaleX(0); }
+    30% { opacity: 1; transform: translateY(-50%) scaleX(1); }
+    62% { opacity: 1; transform: translateY(-50%) scaleX(1); }
+    100% { opacity: 0; transform: translateY(-50%) scaleX(0.1); }
+  }
+
+  @keyframes tr-dd-spot-l-kf {
+    0% { opacity: 0; transform: translateX(-105%); }
+    32% { opacity: 1; transform: translateX(0%); }
+    56% { opacity: 1; transform: translateX(0%); }
+    100% { opacity: 0; transform: translateX(-105%); }
+  }
+
+  @keyframes tr-dd-spot-r-kf {
+    0% { opacity: 0; transform: translateX(105%); }
+    32% { opacity: 1; transform: translateX(0%); }
+    56% { opacity: 1; transform: translateX(0%); }
+    100% { opacity: 0; transform: translateX(105%); }
+  }
+
+  @keyframes tr-dd-slash-kf {
+    0% { opacity: 0; transform: translateY(-50%) rotate(-14deg) scaleX(0); }
+    36% { opacity: 1; transform: translateY(-50%) rotate(-14deg) scaleX(1); }
+    60% { opacity: 1; transform: translateY(-50%) rotate(-14deg) scaleX(1); }
+    100% { opacity: 0; transform: translateY(-50%) rotate(-14deg) scaleX(0); }
+  }
+
+  @keyframes tr-vs-eraser-kf {
+    0% { transform: translateX(-140%) rotate(8deg); }
+    46% { transform: translateX(52vw) rotate(8deg); }
+    100% { transform: translateX(120vw) rotate(8deg); }
+  }
+
+  @keyframes tr-vs-wipe-kf {
+    0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); opacity: 0.96; }
+    42% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 0.96; }
+    62% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 0.92; }
+    100% { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); opacity: 0; }
+  }
+
+  @keyframes tr-vs-dust-kf {
+    0% { opacity: 0; transform: scale(0.92); }
+    45% { opacity: 0.9; transform: scale(1.04); }
+    100% { opacity: 0; transform: scale(1.16); }
+  }
+
+  @keyframes tr-ss-iris-kf {
+    0% { opacity: 0; clip-path: circle(0% at 50% 50%); }
+    35% { opacity: 1; clip-path: circle(85% at 50% 50%); }
+    56% { opacity: 1; clip-path: circle(85% at 50% 50%); }
+    100% { opacity: 0; clip-path: circle(0% at 50% 50%); }
+  }
+
+  @keyframes tr-ss-blade-kf {
+    0% { opacity: 0; transform: scale(2.1) rotate(0deg); }
+    42% { opacity: 1; transform: scale(0.45) rotate(72deg); }
+    58% { opacity: 1; transform: scale(0.45) rotate(72deg); }
+    100% { opacity: 0; transform: scale(2.2) rotate(144deg); }
+  }
+
+  @keyframes tr-cb-vortex-kf {
+    0% { opacity: 0; transform: scale(0.05) rotate(0deg); }
+    40% { opacity: 0.96; transform: scale(1.05) rotate(140deg); }
+    58% { opacity: 0.96; transform: scale(1.05) rotate(210deg); }
+    100% { opacity: 0; transform: scale(0.05) rotate(360deg); }
+  }
+
+  @keyframes tr-cb-ring-kf {
+    0% { opacity: 0; transform: scale(0.35); }
+    42% { opacity: 1; transform: scale(1.25); }
+    100% { opacity: 0; transform: scale(0.2); }
+  }
+
+  @keyframes tr-fm-awning-kf {
+    0% { transform: translateY(-105%); }
+    34% { transform: translateY(0%); }
+    54% { transform: translateY(0%); }
+    100% { transform: translateY(-105%); }
+  }
+
+  @keyframes tr-fm-gavel-kf {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45) rotate(-42deg); }
+    32% { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(6deg); }
+    48% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-8deg); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.7) rotate(22deg); }
+  }
+
+  @keyframes tr-hc-glitch-kf {
+    0% { opacity: 0; transform: translateX(0); }
+    25% { opacity: 0.96; transform: translateX(-8px); }
+    42% { opacity: 0.94; transform: translateX(8px); }
+    62% { opacity: 0.92; transform: translateX(-3px); }
+    100% { opacity: 0; transform: translateX(0); }
+  }
+
+  @keyframes tr-hc-rec-kf {
+    0% { opacity: 0; transform: scale(0.85); }
+    25% { opacity: 1; transform: scale(1); }
+    72% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.9); }
+  }
+
+  @keyframes tr-hc-rang-kf {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-180deg); }
+    40% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(12deg); }
+    64% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(180deg); }
+  }
+
+  @keyframes tr-so-door-l-kf {
+    0% { transform: translateX(-104%); }
+    34% { transform: translateX(0%); }
+    56% { transform: translateX(0%); }
+    100% { transform: translateX(-104%); }
+  }
+
+  @keyframes tr-so-door-r-kf {
+    0% { transform: translateX(104%); }
+    34% { transform: translateX(0%); }
+    56% { transform: translateX(0%); }
+    100% { transform: translateX(104%); }
+  }
+
+  @keyframes tr-so-stripe-kf {
+    0% { opacity: 0; transform: translateY(-50%) scaleX(0.3); }
+    36% { opacity: 1; transform: translateY(-50%) scaleX(1); }
+    58% { opacity: 1; transform: translateY(-50%) scaleX(1); }
+    100% { opacity: 0; transform: translateY(-50%) scaleX(0.3); }
+  }
+
+  @keyframes tr-cfh-iris-kf {
+    0% { opacity: 0; clip-path: circle(0% at 50% 50%); }
+    36% { opacity: 0.96; clip-path: circle(85% at 50% 50%); }
+    56% { opacity: 0.96; clip-path: circle(85% at 50% 50%); }
+    100% { opacity: 0; clip-path: circle(0% at 50% 50%); }
+  }
+
+  @keyframes tr-cfh-burst-kf {
+    0% { opacity: 0; transform: scale(0.25) rotate(-45deg); }
+    38% { opacity: 1; transform: scale(1.2) rotate(12deg); }
+    60% { opacity: 1; transform: scale(1.05) rotate(0deg); }
+    100% { opacity: 0; transform: scale(0.3) rotate(55deg); }
+  }
+
+  @keyframes tr-ddk-veil-kf {
+    0% { opacity: 0; transform: scale(1.04); }
+    36% { opacity: 0.96; transform: scale(1); }
+    58% { opacity: 0.96; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.98); }
+  }
+
+  @keyframes tr-ddk-moon-kf {
+    0% { opacity: 0; transform: translate(-50%, -44%) scale(0.68); }
+    38% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    64% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -56%) scale(0.86); }
+  }
+
+  @keyframes tr-mr-garland-kf {
+    0% { transform: translateY(-105%); }
+    36% { transform: translateY(0%); }
+    56% { transform: translateY(0%); }
+    100% { transform: translateY(105%); }
+  }
+
+  @keyframes tr-mr-flag-kf {
+    0% { opacity: 0; transform: translateY(-50%) scaleX(0); }
+    34% { opacity: 1; transform: translateY(-50%) scaleX(1); }
+    60% { opacity: 1; transform: translateY(-50%) scaleX(1); }
+    100% { opacity: 0; transform: translateY(-50%) scaleX(0); }
+  }
+
+  .tv-stage-transition .tr-curtain-l {
+    animation: tr-curtain-l-kf var(--dur-transition, 920ms) var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-curtain-r {
+    animation: tr-curtain-r-kf var(--dur-transition, 920ms) var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-curtain-valance {
+    animation: tr-valance-kf var(--dur-transition, 920ms) var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-crest {
+    animation: tr-crest-kf var(--dur-transition, 920ms) var(--ease-spring-taste) both;
+  }
+  .tv-stage-transition .tr-crt-top {
+    animation: tr-crt-top-kf 820ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-crt-bottom {
+    animation: tr-crt-bottom-kf 820ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-crt-beam,
+  .tv-stage-transition .tr-crt-wipe,
+  .tv-stage-transition .tr-crt-scan {
+    animation: tr-crt-beam-kf 820ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-dd-spot-l {
+    animation: tr-dd-spot-l-kf 860ms var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-dd-spot-r {
+    animation: tr-dd-spot-r-kf 860ms var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-dd-slash {
+    animation: tr-dd-slash-kf 860ms var(--ease-bounce-comic) both;
+  }
+  .tv-stage-transition .tr-vs-eraser {
+    animation: tr-vs-eraser-kf 860ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-vs-wipe,
+  .tv-stage-transition .tr-vs-board {
+    animation: tr-vs-wipe-kf 860ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-vs-dust {
+    animation: tr-vs-dust-kf 860ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-ss-iris,
+  .tv-stage-transition .tr-ss-blade-ring {
+    animation: tr-ss-iris-kf 840ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-ss-blade {
+    animation: tr-ss-blade-kf 840ms var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-cb-vortex,
+  .tv-stage-transition .tr-cb-disc {
+    animation: tr-cb-vortex-kf 900ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-cb-ring {
+    animation: tr-cb-ring-kf 900ms var(--ease-spring-taste) both;
+  }
+  .tv-stage-transition .tr-fm-awning {
+    animation: tr-fm-awning-kf 880ms var(--ease-bounce-comic) both;
+  }
+  .tv-stage-transition .tr-fm-gavel {
+    animation: tr-fm-gavel-kf 880ms var(--ease-bounce-comic) both;
+  }
+  .tv-stage-transition .tr-hc-frame,
+  .tv-stage-transition .tr-hc-glitch {
+    animation: tr-hc-glitch-kf 820ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-hc-rec {
+    animation: tr-hc-rec-kf 820ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-hc-rang {
+    animation: tr-hc-rang-kf 820ms var(--ease-spring-taste) both;
+  }
+  .tv-stage-transition .tr-so-door-l {
+    animation: tr-so-door-l-kf 820ms var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-so-door-r {
+    animation: tr-so-door-r-kf 820ms var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-so-stripe {
+    animation: tr-so-stripe-kf 820ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-cfh-iris {
+    animation: tr-cfh-iris-kf 860ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-cfh-burst {
+    animation: tr-cfh-burst-kf 860ms var(--ease-bounce-comic) both;
+  }
+  .tv-stage-transition .tr-ddk-veil {
+    animation: tr-ddk-veil-kf 940ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-ddk-stars,
+  .tv-stage-transition .tr-ddk-moon {
+    animation: tr-ddk-moon-kf 940ms var(--ease-spring-taste) both;
+  }
+  .tv-stage-transition .tr-mr-garland {
+    animation: tr-mr-garland-kf 900ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-mr-flag {
+    animation: tr-mr-flag-kf 900ms var(--ease-bounce-comic) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-enter-banner,
+  .as-enter-chalk,
+  .as-enter-pin,
+  .as-enter-dial,
+  .as-enter-ends,
+  .as-enter-ends > *,
+  .as-enter-fighter-l,
+  .as-enter-fighter-r,
+  .as-enter-vs,
+  .as-enter-placard,
+  .as-enter-stamp,
+  .as-enter-quip,
+  .as-stagger > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  .tv-stage-transition {
+    display: none;
+  }
+}
+
+/* =====================================================================
+ * v6.0.0 — Exact Selector Alignment for web/js/transitions.js
+ * ===================================================================== */
+.tv-stage-transition svg.tr-curtain-svg,
+.tv-stage-transition svg.tr-valance-svg,
+.tv-stage-transition svg.tr-crt-svg,
+.tv-stage-transition svg.tr-spot-svg,
+.tv-stage-transition svg.tr-slash-svg,
+.tv-stage-transition svg.tr-eraser-svg,
+.tv-stage-transition svg.tr-dust-svg,
+.tv-stage-transition svg.tr-lens-svg,
+.tv-stage-transition svg.tr-vinyl-svg,
+.tv-stage-transition svg.tr-awning-svg,
+.tv-stage-transition svg.tr-gavel-svg,
+.tv-stage-transition svg.tr-rang-svg,
+.tv-stage-transition svg.tr-door-svg,
+.tv-stage-transition svg.tr-star-svg,
+.tv-stage-transition svg.tr-dream-svg,
+.tv-stage-transition svg.tr-garlands-svg,
+.tv-stage-transition svg.tr-flag-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tr-crest-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tr-crest-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.tr-crest-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1rem + 1.8vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tr-crest-marquee,
+.tr-crest-velvet { background: #7f1d1d; color: #fef3c7; border-color: #f59e0b; }
+.tr-crest-crt { background: #26140c; color: #fde047; border-color: #eab308; }
+.tr-crest-ring { background: #ffd23f; color: #0f1018; border-color: #070606; }
+.tr-crest-chalk { background: #14362f; color: #f4f7f2; border-color: #d4a24c; }
+.tr-crest-projector { background: #fcfaf2; color: #162447; border-color: #070606; }
+.tr-crest-vinyl { background: #0d2a33; color: #fef08a; border-color: #f4f8fa; }
+.tr-crest-market { background: #7f1d1d; color: #fef3c7; border-color: #ca8a04; }
+.tr-crest-vhs { background: #1e0826; color: #ff4fa3; border-color: #ffbe0b; }
+.tr-crest-hazard { background: #facc15; color: #111827; border-color: #070606; }
+.tr-crest-atomic { background: #dc2626; color: #fef2f2; border-color: #ffd166; }
+.tr-crest-dream { background: #1b1033; color: #fde68a; border-color: #d4a24c; }
+.tr-crest-maraton { background: #2e1065; color: #fde047; border-color: #ec4899; }
+
+.tr-crt-bot {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 52%;
+  background: #1f1209;
+  border-block-start: 5px solid #eab308;
+  transform: translateY(104%);
+  z-index: 3;
+}
+
+.tr-crt-ch {
+  position: absolute;
+  inset-block-start: 6%;
+  inset-inline-end: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.72rem;
+  background: #120905;
+  color: #fde047;
+  border: 2.5px solid #eab308;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  opacity: 0;
+  z-index: 6;
+}
+
+.tr-crt-ch-dot {
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.tr-vs-veil {
+  position: absolute;
+  inset: 0;
+  background: #173a32;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  opacity: 0;
+  z-index: 2;
+}
+
+.tr-ss-blade-l,
+.tr-ss-blade-r {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 54%;
+  background: #0f172a;
+  z-index: 4;
+}
+
+.tr-ss-blade-l {
+  inset-inline-start: 0;
+  border-inline-end: 5px solid #cbd5e1;
+  transform: translateX(-104%);
+}
+
+.tr-ss-blade-r {
+  inset-inline-end: 0;
+  border-inline-start: 5px solid #cbd5e1;
+  transform: translateX(104%);
+}
+
+.tr-ss-lens {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 260px;
+  block-size: 260px;
+  margin-block-start: -130px;
+  margin-inline-start: -130px;
+  opacity: 0;
+  transform: scale(0.5);
+  z-index: 5;
+}
+
+.tr-hc-band {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 12%;
+  inset-block-start: 44%;
+  background: rgba(255, 79, 163, 0.35);
+  opacity: 0;
+  z-index: 4;
+}
+
+.tr-hc-corner {
+  position: absolute;
+  inline-size: 46px;
+  block-size: 46px;
+  border: 4px solid #ffffff;
+  opacity: 0;
+  z-index: 6;
+}
+
+.tr-so-door-t,
+.tr-so-door-b {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 52%;
+  background: repeating-linear-gradient(-45deg, #facc15 0 24px, #111827 24px 48px);
+  z-index: 4;
+}
+
+.tr-so-door-t {
+  inset-block-start: 0;
+  border-block-end: 8px solid #070606;
+  transform: translateY(-104%);
+}
+
+.tr-so-door-b {
+  inset-block-end: 0;
+  border-block-start: 8px solid #070606;
+  transform: translateY(104%);
+}
+
+.tr-cfh-star {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 120vmax;
+  block-size: 120vmax;
+  margin-block-start: -60vmax;
+  margin-inline-start: -60vmax;
+  opacity: 0;
+  transform: scale(0.2) rotate(-25deg);
+  z-index: 4;
+}
+
+.tr-mr-garlands {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-105%);
+  z-index: 4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tv-stage-transition .tr-crt-bot {
+    animation: tr-crt-bottom-kf 820ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-crt-ch {
+    animation: tr-hc-rec-kf 820ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-vs-veil {
+    animation: tr-vs-wipe-kf 860ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-ss-blade-l {
+    animation: tr-curtain-l-kf 840ms var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-ss-blade-r {
+    animation: tr-curtain-r-kf 840ms var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-ss-lens {
+    animation: tr-cb-ring-kf 840ms var(--ease-spring-taste) both;
+  }
+  .tv-stage-transition .tr-hc-band,
+  .tv-stage-transition .tr-hc-corner {
+    animation: tr-hc-glitch-kf 820ms var(--ease-out) both;
+  }
+  .tv-stage-transition .tr-so-door-t {
+    animation: tr-crt-top-kf 820ms var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-so-door-b {
+    animation: tr-crt-bottom-kf 820ms var(--ease-snap-curtain) both;
+  }
+  .tv-stage-transition .tr-cfh-star {
+    animation: tr-cfh-burst-kf 860ms var(--ease-bounce-comic) both;
+  }
+  .tv-stage-transition .tr-mr-garlands {
+    animation: tr-mr-garland-kf 900ms var(--ease-out) both;
+  }
+}
+
+/* =====================================================================
+ * v6: Quip Clash Letter-Fold, Wax Seal Stamp & Animated Avatar Send
+ * Compositor-only (transform, opacity, clip-path); zero transition: all.
+ * All @keyframes strictly inside @media (prefers-reduced-motion: no-preference).
+ * ===================================================================== */
+.qc-letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgba(14, 18, 34, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  overflow: hidden;
+}
+
+.qc-letter-envelope {
+  position: relative;
+  inline-size: min(76vw, 290px);
+  aspect-ratio: 1.52 / 1;
+  background: linear-gradient(175deg, #fffdf8 0%, #f5ebd4 100%);
+  border: 4px solid #070606;
+  border-radius: 6px;
+  box-shadow: 7px 7px 0 #070606;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 60%;
+}
+
+.qc-letter-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top right, transparent 49.4%, #d6c5a3 49.5%, #070606 50.5%, transparent 51%),
+    linear-gradient(to top left, transparent 49.4%, #d6c5a3 49.5%, #070606 50.5%, transparent 51%);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.qc-letter-flap {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline: -2px;
+  block-size: 56%;
+  background: linear-gradient(180deg, #fff8e6 0%, #eadbbf 100%);
+  border-block-start: 3px solid #070606;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0%;
+  filter: drop-shadow(0 3px 0 #070606);
+  z-index: 3;
+}
+
+.qc-letter-seal {
+  position: absolute;
+  inset-block-start: 46%;
+  inset-inline-start: 50%;
+  inline-size: 54px;
+  block-size: 54px;
+  margin-block-start: -27px;
+  margin-inline-start: -27px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f43f5e 0%, #be123c 58%, #881337 100%);
+  border: 3px solid #070606;
+  outline: 2px solid #fde047;
+  outline-offset: -6px;
+  box-shadow: 0 3px 0 #070606;
+  display: grid;
+  place-items: center;
+  color: #fef08a;
+  font-family: var(--font-comic, 'Bangers', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  z-index: 4;
+}
+
+.qc-letter-avatar {
+  position: absolute;
+  inset-block-end: -14px;
+  inset-inline-start: 50%;
+  inline-size: 68px;
+  block-size: 68px;
+  margin-inline-start: -34px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(3px 3px 0 #070606);
+  transform-origin: 50% 90%;
+}
+
+.qc-letter-speedlines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 18px,
+      rgba(253, 224, 71, 0.55) 18px 22px,
+      transparent 22px 46px,
+      rgba(255, 248, 234, 0.45) 46px 49px
+    );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes qc-letter-overlay-fade {
+    0% { opacity: 0; }
+    12%, 82% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes qc-letter-envelope-launch {
+    0% {
+      opacity: 0;
+      transform: translateY(28px) scale(0.84) rotate(-4deg);
+    }
+    20% {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+    }
+    52% {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+    }
+    64% {
+      opacity: 1;
+      transform: translateY(16px) scale(1.04, 0.92) rotate(-1.5deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-115dvh) scale(0.76, 1.12) rotate(5deg);
+    }
+  }
+
+  @keyframes qc-letter-flap-fold {
+    0%, 16% {
+      transform: perspective(500px) rotateX(175deg);
+    }
+    38%, 100% {
+      transform: perspective(500px) rotateX(0deg);
+    }
+  }
+
+  @keyframes qc-letter-seal-stamp {
+    0%, 34% {
+      opacity: 0;
+      transform: scale(2.4) rotate(-22deg);
+    }
+    46% {
+      opacity: 1;
+      transform: scale(0.88) rotate(4deg);
+    }
+    54%, 100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes qc-letter-avatar-hop {
+    0% {
+      opacity: 0;
+      transform: translateY(24px) scale(0.7);
+    }
+    26% {
+      opacity: 1;
+      transform: translateY(-14px) scale(1.08, 0.92);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(0) scale(0.94, 1.06);
+    }
+    56% {
+      opacity: 1;
+      transform: translateY(-22px) scale(1.04) rotate(-6deg);
+    }
+    68% {
+      opacity: 1;
+      transform: translateY(8px) scale(1.12, 0.86);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-118dvh) scale(0.85, 1.15) rotate(8deg);
+    }
+  }
+
+  @keyframes qc-letter-speedlines-rush {
+    0%, 56% {
+      opacity: 0;
+      transform: translateY(-10%) scaleY(0.8);
+    }
+    68% {
+      opacity: 0.9;
+      transform: translateY(0%) scaleY(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(35%) scaleY(1.2);
+    }
+  }
+
+  .qc-letter-overlay {
+    animation: qc-letter-overlay-fade 1250ms var(--ease-out, ease-out) both;
+  }
+
+  .qc-letter-envelope {
+    animation: qc-letter-envelope-launch 1250ms var(--ease-out, ease-out) both;
+  }
+
+  .qc-letter-flap {
+    animation: qc-letter-flap-fold 1250ms var(--ease-spring-taste, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+
+  .qc-letter-seal {
+    animation: qc-letter-seal-stamp 1250ms var(--ease-bounce-comic, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+  }
+
+  .qc-letter-avatar {
+    animation: qc-letter-avatar-hop 1250ms var(--ease-out, ease-out) both;
+  }
+
+  .qc-letter-speedlines {
+    animation: qc-letter-speedlines-rush 1250ms linear both;
+  }
+}
+
+
+

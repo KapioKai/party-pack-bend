@@ -154,7 +154,9 @@ type RoomConfig is Data:
     timer_mode: String,
     quip_finale_mode: String,
     mix_builtin: Bool,
-    maraton_goal: U32
+    maraton_goal: U32,
+    group_scaling: String,
+    team_count: U32
   }
 
 type CustomPack is Data:
@@ -200,7 +202,7 @@ type ServerState is Data:
   }
 
 def default_room_config() -> RoomConfig:
-  RConfig{"", "normal", "thriplash", True{}, 42}
+  RConfig{"", "normal", "thriplash", True{}, 42, "brackets", 2}
 
 def lang_to_str(lang: Lang) -> String:
   match lang:

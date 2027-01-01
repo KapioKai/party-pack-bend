@@ -21,6 +21,8 @@ import ./src/engine.bend as Eng
 import ./src/asset_path.bend as AP
 import ./src/ui_spiral.bend as SP
 import ./src/ui_palette.bend as PAL
+import ./src/ui_scaling.bend as SC
+import ./src/games/slide_sabotage.bend as GSSab
 
 # --- 1. Viewport & Non-Overlapping UI (src/ui_layout.bend) ---
 
@@ -903,3 +905,208 @@ law tv_grid_non_overlapping_all_counts:
 law tv_adaptive_text_bounds:
   {L.bool_and_lazy(L.tv_adaptive_text_ok(1280, 720), _ =>
    L.tv_adaptive_text_ok(1920, 1080)) == True{} : Bool}
+
+# --- 15. Large-Group Scaling & Slide Sabotage Roman Column Laws ---
+
+law scaling_mode_roundtrip:
+  {L.bool_and_lazy(U32.is_eq(SC.scaling_mode_id("brackets"), 0), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.scaling_mode_id("teams"), 1), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.scaling_mode_id("audience"), 2), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.scaling_mode_id("bogus"), 0), _ =>
+   L.bool_and_lazy(String.eq(SC.scaling_mode_from_id(0), "brackets"), _ =>
+   L.bool_and_lazy(String.eq(SC.scaling_mode_from_id(1), "teams"), _ =>
+   L.bool_and_lazy(String.eq(SC.scaling_mode_from_id(2), "audience"), _ =>
+   String.eq(SC.scaling_mode_from_id(99), "brackets")))))))) == True{} : Bool}
+
+law scaling_clamp_and_recommend:
+  {L.bool_and_lazy(U32.is_eq(SC.clamp_team_count(0), 2), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_team_count(2), 2), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_team_count(3), 4), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_team_count(4), 4), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_team_count(5), 6), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_team_count(32), 6), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.recommended_team_count(10), 2), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.recommended_team_count(11), 4), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.recommended_team_count(20), 4), _ =>
+   U32.is_eq(SC.recommended_team_count(32), 6)))))))))) == True{} : Bool}
+
+def team2_balanced(+n: U32) -> Bool:
+  +s0 = SC.team_size(n, 2, 0)
+  +s1 = SC.team_size(n, 2, 1)
+  +sum_ok = U32.is_eq(U32.add(s0, s1), n)
+  +diff_ok = U32.is_le(U.u32_abs_diff(s0, s1), 1)
+  Bool.and(sum_ok, diff_ok)
+
+law scaling_team_balance_2:
+  {L.bool_and_lazy(team2_balanced(2), _ =>
+   L.bool_and_lazy(team2_balanced(7), _ =>
+   L.bool_and_lazy(team2_balanced(10), _ =>
+   L.bool_and_lazy(team2_balanced(15), _ =>
+   L.bool_and_lazy(team2_balanced(31), _ =>
+   team2_balanced(32)))))) == True{} : Bool}
+
+def team4_balanced(+n: U32) -> Bool:
+  +s0 = SC.team_size(n, 4, 0)
+  +s1 = SC.team_size(n, 4, 1)
+  +s2 = SC.team_size(n, 4, 2)
+  +s3 = SC.team_size(n, 4, 3)
+  +hi = U.u32_max(U.u32_max(s0, s1), U.u32_max(s2, s3))
+  +lo = U.u32_min(U.u32_min(s0, s1), U.u32_min(s2, s3))
+  +sum = U32.add(U32.add(s0, s1), U32.add(s2, s3))
+  Bool.and(U32.is_eq(sum, n), U32.is_le(U32.sub(hi, lo), 1))
+
+law scaling_team_balance_4:
+  {L.bool_and_lazy(team4_balanced(4), _ =>
+   L.bool_and_lazy(team4_balanced(9), _ =>
+   L.bool_and_lazy(team4_balanced(13), _ =>
+   L.bool_and_lazy(team4_balanced(18), _ =>
+   L.bool_and_lazy(team4_balanced(31), _ =>
+   team4_balanced(32)))))) == True{} : Bool}
+
+def team6_balanced(+n: U32) -> Bool:
+  +s0 = SC.team_size(n, 6, 0)
+  +s1 = SC.team_size(n, 6, 1)
+  +s2 = SC.team_size(n, 6, 2)
+  +s3 = SC.team_size(n, 6, 3)
+  +s4 = SC.team_size(n, 6, 4)
+  +s5 = SC.team_size(n, 6, 5)
+  +hi = U.u32_max(U.u32_max(U.u32_max(s0, s1), U.u32_max(s2, s3)), U.u32_max(s4, s5))
+  +lo = U.u32_min(U.u32_min(U.u32_min(s0, s1), U.u32_min(s2, s3)), U.u32_min(s4, s5))
+  +sum = U32.add(U32.add(U32.add(s0, s1), U32.add(s2, s3)), U32.add(s4, s5))
+  Bool.and(U32.is_eq(sum, n), U32.is_le(U32.sub(hi, lo), 1))
+
+law scaling_team_balance_6:
+  {L.bool_and_lazy(team6_balanced(6), _ =>
+   L.bool_and_lazy(team6_balanced(11), _ =>
+   L.bool_and_lazy(team6_balanced(20), _ =>
+   L.bool_and_lazy(team6_balanced(25), _ =>
+   L.bool_and_lazy(team6_balanced(31), _ =>
+   team6_balanced(32)))))) == True{} : Bool}
+
+law scaling_team_idx_oob_zero:
+  {L.bool_and_lazy(U32.is_eq(SC.team_size(32, 2, 2), 0), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.team_size(32, 4, 4), 0), _ =>
+   U32.is_eq(SC.team_size(32, 6, 6), 0))) == True{} : Bool}
+
+def aud_sum_ok(+n: U32, +mid: U32) -> Bool:
+  +ac = SC.active_cast_count(n, mid)
+  +au = SC.audience_count(n, mid)
+  U32.is_eq(U32.add(ac, au), n)
+
+law scaling_audience_cap_and_sum:
+  {L.bool_and_lazy(U32.is_le(SC.active_cast_count(12, 2), 8), _ =>
+   L.bool_and_lazy(U32.is_le(SC.active_cast_count(20, 2), 8), _ =>
+   L.bool_and_lazy(U32.is_le(SC.active_cast_count(32, 2), 8), _ =>
+   L.bool_and_lazy(aud_sum_ok(4, 2), _ =>
+   L.bool_and_lazy(aud_sum_ok(8, 2), _ =>
+   L.bool_and_lazy(aud_sum_ok(12, 2), _ =>
+   L.bool_and_lazy(aud_sum_ok(20, 2), _ =>
+   L.bool_and_lazy(aud_sum_ok(32, 2), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.is_active_cast(7, 2), 1), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.is_active_cast(8, 2), 0), _ =>
+   U32.is_eq(SC.is_active_cast(8, 0), 1))))))))))) == True{} : Bool}
+
+law scaling_suggest_large_group_rules:
+  {L.bool_and_lazy(U32.is_eq(SC.suggest_large_group(4, 0), 0), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.suggest_large_group(8, 0), 0), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.suggest_large_group(9, 0), 1), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.suggest_large_group(12, 0), 1), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.suggest_large_group(32, 0), 1), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.suggest_large_group(12, 1), 0), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.suggest_large_group(32, 1), 0), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.suggest_large_group(12, 2), 0), _ =>
+   U32.is_eq(SC.suggest_large_group(32, 2), 0))))))))) == True{} : Bool}
+
+law slide_column_tier_boundaries:
+  {L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(0), 0), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(19), 0), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(20), 1), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(44), 1), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(45), 2), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(69), 2), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(70), 3), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(89), 3), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.slide_column_tier(90), 4), _ =>
+   U32.is_eq(SC.slide_column_tier(100), 4)))))))))) == True{} : Bool}
+
+law slide_column_clamp_bounds:
+  {L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(150), 100), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(100), 100), _ =>
+   L.bool_and_lazy(U32.is_eq(SC.clamp_column_height(35), 35), _ =>
+   U32.is_eq(SC.clamp_column_height(0), 0)))) == True{} : Bool}
+
+def sample_slide_sab_state() -> T.GameState:
+  T.GS_SlideSabotage{
+    Nil{},
+    Nil{},
+    Nil{},
+    1,
+    [
+      T.KVPair{"presenter_id", "p1"},
+      T.KVPair{"assistant_id", "p2"},
+      T.KVPair{"cheers", "4"},
+      T.KVPair{"groans", "1"},
+      T.KVPair{"col_h", "72"},
+      T.KVPair{"peak_h", "84"},
+      T.KVPair{"timeline", "35,47,59,72"},
+      T.KVPair{"slide_marks", "0,2"}
+    ]
+  }
+
+def slide_sab_telemetry_ok() -> Bool:
+  +pres = GSSab.render_view(sample_slide_sab_state(), sample_players_2(), "present", 1, 2, T.LangEN{}, True{}, "")
+  +awd = GSSab.render_view(sample_slide_sab_state(), sample_players_2(), "awards", 1, 2, T.LangEN{}, True{}, "")
+  L.bool_and_lazy(String.contains(pres, "\"column_height\":72"), _ =>
+  L.bool_and_lazy(String.contains(pres, "\"peak_height\":84"), _ =>
+  L.bool_and_lazy(String.contains(pres, "\"column_tier\":3"), _ =>
+  L.bool_and_lazy(String.contains(pres, "\"timeline\":[35,47,59,72]"), _ =>
+  L.bool_and_lazy(String.contains(pres, "\"slide_marks\":[0,2]"), _ =>
+  L.bool_and_lazy(String.contains(awd, "\"column_height\":72"), _ =>
+  L.bool_and_lazy(String.contains(awd, "\"peak_tier\":3"), _ =>
+  String.contains(awd, "\"slide_marks\":[0,2]"))))))))
+
+law slide_sabotage_telemetry_fields:
+  {slide_sab_telemetry_ok() == True{} : Bool}
+
+# --- 16. Maratón Accent Folding, Fuzzy Matching, Smart Pinning & Jury Laws ---
+
+law maraton_accent_case_norm:
+  {L.bool_and_lazy(U.text_eq_norm("MÉXICO", "mexico"), _ =>
+   L.bool_and_lazy(String.eq(U.norm_text("MÉXICO"), "mexico"), _ =>
+   L.bool_and_lazy(String.eq(U.norm_text("Cartagena"), "cartagena"), _ =>
+   L.bool_and_lazy(String.eq(U.norm_text("ÇàâäãåÊëÎïÔöõÛü"), "caaaaaeeiiooouu"), _ =>
+   U.text_eq_norm("Crème Brûlée", "creme brulee"))))) == True{} : Bool}
+
+law maraton_fuzzy_positives:
+  {L.bool_and_lazy(U.fuzzy_match_norm("Cartajena", "Cartagena"), _ =>
+   L.bool_and_lazy(U.fuzzy_match_norm("Einstien", "Einstein"), _ =>
+   L.bool_and_lazy(U.edit_dist_le(1, "einstien", "einstein"), _ =>
+   U.fuzzy_match_norm("Einstein", "Albert Einstein")))) == True{} : Bool}
+
+law maraton_fuzzy_negatives:
+  {L.bool_and_lazy(Bool.not(U.fuzzy_match_norm("Mars", "Jupiter")), _ =>
+   L.bool_and_lazy(Bool.not(U.fuzzy_match_norm("a", "Argentina")), _ =>
+   L.bool_and_lazy(Bool.not(U.fuzzy_match_norm("ab", "abcdef")), _ =>
+   Bool.not(U.fuzzy_match_norm("Mars", "Mars"))))) == True{} : Bool}
+
+law maraton_pin_last_option:
+  {L.bool_and_lazy(GM.is_pin_last_option("All of the above"), _ =>
+   L.bool_and_lazy(GM.is_pin_last_option("None of the above"), _ =>
+   L.bool_and_lazy(GM.is_pin_last_option("Todas las anteriores"), _ =>
+   L.bool_and_lazy(GM.is_pin_last_option("Ninguna de las anteriores"), _ =>
+   Bool.not(GM.is_pin_last_option("Jupiter")))))) == True{} : Bool}
+
+def pin_at_slot3(+sub: String, +pidx: U32, +want_raw: U32) -> Bool:
+  U32.is_eq(U.list_get_u32(U32, GM.smart_perm_list(sub, pidx), 3, 99), want_raw)
+
+law maraton_smart_perm_pins_slot3:
+  {L.bool_and_lazy(pin_at_slot3("All of the above|Mars|Venus|Jupiter", 0, 0), _ =>
+   L.bool_and_lazy(pin_at_slot3("All of the above|Mars|Venus|Jupiter", 1, 0), _ =>
+   L.bool_and_lazy(pin_at_slot3("All of the above|Mars|Venus|Jupiter", 2, 0), _ =>
+   L.bool_and_lazy(pin_at_slot3("All of the above|Mars|Venus|Jupiter", 3, 0), _ =>
+   L.bool_and_lazy(pin_at_slot3("All of the above|Mars|Venus|Jupiter", 4, 0), _ =>
+   pin_at_slot3("All of the above|Mars|Venus|Jupiter", 5, 0)))))) == True{} : Bool}
+
+law maraton_fuzzy_vote_no_leak:
+  {L.bool_and_lazy(Bool.not(GM.maraton_can_reveal_answer("fuzzy_vote")), _ =>
+   Bool.not(maraton_view_leaks(GM.render_view(sample_maraton_state(), sample_players_2(), "fuzzy_vote", 1, 10, T.LangEN{}, False{}, "p2")))) == True{} : Bool}

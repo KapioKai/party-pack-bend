@@ -96,26 +96,53 @@ def fold_accent_code(+c: U32) -> U32:
     case 225: 97
     case 193: 97
     case 224: 97
+    case 192: 97
+    case 226: 97
+    case 194: 97
     case 228: 97
+    case 196: 97
+    case 227: 97
+    case 195: 97
+    case 229: 97
+    case 197: 97
     case 233: 101
     case 201: 101
     case 232: 101
+    case 200: 101
+    case 234: 101
+    case 202: 101
     case 235: 101
+    case 203: 101
     case 237: 105
     case 205: 105
     case 236: 105
+    case 204: 105
+    case 238: 105
+    case 206: 105
     case 239: 105
+    case 207: 105
     case 243: 111
     case 211: 111
     case 242: 111
+    case 210: 111
+    case 244: 111
+    case 212: 111
     case 246: 111
+    case 214: 111
+    case 245: 111
+    case 213: 111
     case 250: 117
     case 218: 117
     case 249: 117
+    case 217: 117
+    case 251: 117
+    case 219: 117
     case 252: 117
     case 220: 117
     case 241: 110
     case 209: 110
+    case 231: 99
+    case 199: 99
     case other: other
 
 def norm_char_code(+c: U32) -> U32:
@@ -507,6 +534,86 @@ def bool_or_lazy(b: Bool, rest: Unit -> Bool) -> Bool:
   match b:
     case True{}: True{}
     case False{}: rest(Unit{})
+
+def bool_and_lazy(b: Bool, rest: Unit -> Bool) -> Bool:
+  match b:
+    case True{}: rest(Unit{})
+    case False{}: False{}
+
+# --- Bounded fuzzy matching (Damerau-Levenshtein + substring) ---
+def str_tail(s: String) -> String:
+  match s:
+    case SNil{}: SNil{}
+    case SCon{_, t}: t
+
+def is_adj_swap(+ca: U32, +cb: U32, ta: String, tb: String) -> Bool:
+  match ta tb:
+    case SCon{Chr{+ca2}, _} SCon{Chr{+cb2}, _}:
+      Bool.and(U32.is_eq(ca, cb2), U32.is_eq(ca2, cb))
+    case _ _:
+      False{}
+
+def edit_dist_le_go(fuel: Nat, +budget: U32, a: String, b: String) -> Bool:
+  match fuel a b:
+    case 0n _ _:
+      False{}
+    case 1n+_ SNil{} SNil{}:
+      True{}
+    case 1n+_ SNil{} bb:
+      U32.is_le(str_len_u32(bb), budget)
+    case 1n+_ aa SNil{}:
+      U32.is_le(str_len_u32(aa), budget)
+    case 1n+f SCon{Chr{+ca}, +ta} SCon{Chr{+cb}, +tb}:
+      +fu = f
+      +aa = {SCon{Chr{ca}, ta} : String}
+      +bb = {SCon{Chr{cb}, tb} : String}
+      +b1 = u32_sub_sat(budget, 1)
+      if_lazy(Bool, U32.is_eq(ca, cb),
+        _ => edit_dist_le_go(fu, budget, ta, tb),
+        _ => if_lazy(Bool, U32.is_zero(budget),
+          _ => False{},
+          _ => bool_or_lazy(
+            bool_and_lazy(is_adj_swap(ca, cb, ta, tb), _ => edit_dist_le_go(fu, b1, str_tail(ta), str_tail(tb))),
+            _ => bool_or_lazy(
+              edit_dist_le_go(fu, b1, ta, tb),
+              _ => bool_or_lazy(
+                edit_dist_le_go(fu, b1, ta, bb),
+                _ => edit_dist_le_go(fu, b1, aa, tb))))))
+
+def edit_dist_le(+budget: U32, +a: String, +b: String) -> Bool:
+  +la = str_len_u32(a)
+  +lb = str_len_u32(b)
+  +diff = u32_abs_diff(la, lb)
+  +fuel = U32.to_nat(u32_min(U32.add(U32.add(la, lb), 2), 96))
+  if_lazy(Bool, U32.is_gt(diff, budget),
+    _ => False{},
+    _ => edit_dist_le_go(fuel, budget, a, b))
+
+def str_contains_norm(hay: String, +needle: String) -> Bool:
+  match hay:
+    case SNil{}:
+      String.is_empty(needle)
+    case SCon{+c, +t}:
+      +full = {SCon{c, t} : String}
+      bool_or_lazy(String.starts_with(full, needle), _ => str_contains_norm(t, needle))
+
+def fuzzy_match_norm(a: String, b: String) -> Bool:
+  +na = strip_article(a)
+  +nb = strip_article(b)
+  +la = str_len_u32(na)
+  +lb = str_len_u32(nb)
+  +minl = u32_min(la, lb)
+  +maxl = u32_max(la, lb)
+  +budget = pick_u32(U32.is_lt(minl, 6), 1, 2)
+  +sub_ok = Bool.and(U32.is_ge(minl, 5), U32.is_ge(U32.mul(minl, 2), maxl))
+  if_lazy(Bool, Bool.or(U32.is_lt(la, 4), U32.is_lt(lb, 4)),
+    _ => False{},
+    _ => if_lazy(Bool, String.eq(na, nb),
+      _ => False{},
+      _ => bool_or_lazy(
+        edit_dist_le(budget, na, nb),
+        _ => bool_and_lazy(sub_ok, _ =>
+          bool_or_lazy(str_contains_norm(nb, na), _ => str_contains_norm(na, nb))))))
 
 def has_entry_owner_slot(entries: List<&2, T.Entry>, +owner: String, +slot: U32) -> Bool:
   match entries:

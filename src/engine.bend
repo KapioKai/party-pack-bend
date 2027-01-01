@@ -5,6 +5,7 @@ import ./json.bend as J
 import ./util.bend as U
 import ./http.bend as H
 import ./custom_packs.bend as CP
+import ./ui_scaling.bend as SC
 import ./games/quip_clash.bend as GQuipClash
 import ./games/bluffalo.bend as GBluffalo
 import ./games/doodle_duel.bend as GDoodleDuel
@@ -39,32 +40,49 @@ def party_mode_for_count(+cnt: U32) -> String:
 # --- Room config & timer scaling helpers ---
 def cfg_timer_mode(cfg: T.RoomConfig) -> String:
   match cfg:
-    case T.RConfig{_, tm, _, _, _}: tm
+    case T.RConfig{_, tm, _, _, _, _, _}: tm
 
 def cfg_finale_mode(cfg: T.RoomConfig) -> String:
   match cfg:
-    case T.RConfig{_, _, qf, _, _}: qf
+    case T.RConfig{_, _, qf, _, _, _, _}: qf
 
 def cfg_maraton_goal(cfg: T.RoomConfig) -> U32:
   match cfg:
-    case T.RConfig{_, _, _, _, mg}: mg
+    case T.RConfig{_, _, _, _, mg, _, _}: mg
+
+def cfg_group_scaling(cfg: T.RoomConfig) -> String:
+  match cfg:
+    case T.RConfig{_, _, _, _, _, gs, _}: SC.normalize_scaling_mode(gs, "brackets")
+
+def cfg_team_count(cfg: T.RoomConfig) -> U32:
+  match cfg:
+    case T.RConfig{_, _, _, _, _, _, tc}: SC.clamp_team_count(tc)
 
 def pack_title_or_empty(mp: Maybe<&2, T.CustomPack>, lang: T.Lang) -> String:
   match mp:
     case None{}: ""
     case Some{p}: CP.pack_title_for_lang(p, lang)
 
-def room_config_json(cfg: T.RoomConfig, cpacks: List<&2, T.CustomPack>, lang: T.Lang) -> String:
+def room_config_json(cfg: T.RoomConfig, cpacks: List<&2, T.CustomPack>, lang: T.Lang, +player_cnt: U32) -> String:
   match cfg:
-    case T.RConfig{+cpid, tm, qf, mb, mg}:
+    case T.RConfig{+cpid, tm, qf, mb, mg, gs, tc}:
       title = pack_title_or_empty(CP.find_pack(cpacks, cpid), lang)
+      +gs_norm = SC.normalize_scaling_mode(gs, "brackets")
+      +mid = SC.scaling_mode_id(gs_norm)
+      +tc_clamped = SC.clamp_team_count(tc)
       J.obj([
         J.field_str("custom_pack_id", cpid),
         J.field_str("custom_pack_title", title),
         J.field_str("timer_mode", tm),
         J.field_str("quip_finale_mode", qf),
         J.field_bool("mix_builtin", mb),
-        J.field_u32("maraton_goal", mg)
+        J.field_u32("maraton_goal", mg),
+        J.field_str("group_scaling", gs_norm),
+        J.field_u32("team_count", tc_clamped),
+        J.field_bool("suggest_large_group", U32.is_eq(SC.suggest_large_group(player_cnt, mid), 1)),
+        J.field_u32("recommended_team_count", SC.recommended_team_count(player_cnt)),
+        J.field_u32("active_cast_count", SC.active_cast_count(player_cnt, mid)),
+        J.field_u32("audience_count", SC.audience_count(player_cnt, mid))
       ])
 
 def scale_init_timers(gi: T.GameInit, +tm_mode: String) -> T.GameInit:
@@ -457,17 +475,37 @@ def join_ok_json(room_code: String, p: T.Player, reconnected: Bool) -> String:
       ])
 
 # --- State JSON builder ---
-def players_json_go(players: List<&2, T.Player>, +g: T.GameId, +gs: T.GameState, +ph: String) -> List<&2, String>:
+def player_json_scaled(p: T.Player, submitted: Bool, team_idx: U32, is_audience: Bool) -> String:
+  match p:
+    case T.PlayerRec{id, nm, _, av, col, sc, vip}:
+      J.obj([
+        J.field_str("id", id),
+        J.field_str("name", nm),
+        J.field_str("avatar", av),
+        J.field_str("color", col),
+        J.field_u32("score", sc),
+        J.field_bool("is_vip", vip),
+        J.field_bool("submitted", submitted),
+        J.field_u32("team_idx", team_idx),
+        J.field_bool("is_audience", is_audience)
+      ])
+
+def players_json_go(players: List<&2, T.Player>, +g: T.GameId, +gs: T.GameState, +ph: String, +idx: U32, +mode_id: U32, +team_cnt: U32) -> List<&2, String>:
   match players:
     case Nil{}:
       Nil{}
     case Con{T.PlayerRec{+id, nm, tok, av, col, sc, vip}, t}:
       sub = dispatch_has_submitted(g, gs, ph, id)
-      Con{U.player_json_basic(T.PlayerRec{id, nm, tok, av, col, sc, vip}, sub), players_json_go(t, g, gs, ph)}
+      tidx = SC.assign_team(idx, team_cnt)
+      is_aud = U32.is_zero(SC.is_active_cast(idx, mode_id))
+      Con{player_json_scaled(T.PlayerRec{id, nm, tok, av, col, sc, vip}, sub, tidx, is_aud), players_json_go(t, g, gs, ph, U32.add(idx, 1), mode_id, team_cnt)}
 
 def state_full_json(r: T.Room, is_tv: Bool, viewer_id: String, +cpacks: List<&2, T.CustomPack>) -> String:
   match r:
-    case T.RoomRec{code, ver, +lang, +sg, +ag, +ph, +rd, +tr, tm, tt, +ps, +gs, _, _, cfg}:
+    case T.RoomRec{code, ver, +lang, +sg, +ag, +ph, +rd, +tr, tm, tt, +ps, +gs, _, _, +cfg}:
+      +pcnt = U.players_count(ps)
+      +mid = SC.scaling_mode_id(cfg_group_scaling(cfg))
+      +tc = SC.clamp_team_count(cfg_team_count(cfg))
       view = dispatch_render_view(ag, gs, ps, ph, rd, tr, lang, is_tv, viewer_id, sg, cpacks)
       J.obj([
         J.field_bool("ok", True{}),
@@ -483,8 +521,8 @@ def state_full_json(r: T.Room, is_tv: Bool, viewer_id: String, +cpacks: List<&2,
         J.field_u32("total_rounds", tr),
         J.field_u32("timer_ms", tm),
         J.field_u32("timer_total_ms", tt),
-        J.field("room_config", room_config_json(cfg, cpacks, lang)),
-        J.field("players", J.arr(players_json_go(ps, ag, gs, ph))),
+        J.field("room_config", room_config_json(cfg, cpacks, lang, pcnt)),
+        J.field("players", J.arr(players_json_go(ps, ag, gs, ph, 0, mid, tc))),
         J.field("view", view)
       ])
 
@@ -704,7 +742,7 @@ def action_set_lang(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +c
 
 def merge_room_config(cfg: T.RoomConfig, +payload: J.JVal) -> T.RoomConfig:
   match cfg:
-    case T.RConfig{+cpid, +tm, +qf, +mb, +mg}:
+    case T.RConfig{+cpid, +tm, +qf, +mb, +mg, +gs, +tc}:
       ncpid = U.if_lazy(String, J.has(payload, "custom_pack_id"),
         _ => String.trim(J.get_str(payload, "custom_pack_id", "")),
         _ => cpid)
@@ -720,7 +758,16 @@ def merge_room_config(cfg: T.RoomConfig, +payload: J.JVal) -> T.RoomConfig:
       nmg = U.if_lazy(U32, J.has(payload, "maraton_goal"),
         _ => CP.normalize_maraton_goal(J.get_u32(payload, "maraton_goal", mg)),
         _ => mg)
-      T.RConfig{ncpid, ntm, nqf, nmb, nmg}
+      ngs = U.if_lazy(String, J.has(payload, "group_scaling"),
+        _ => SC.normalize_scaling_mode(J.get_str(payload, "group_scaling", gs), gs),
+        _ => gs)
+      +raw_tc = U.if_lazy(U32, J.has(payload, "team_count"),
+        _ => J.get_u32(payload, "team_count", 0),
+        _ => 0)
+      ntc = U.if_lazy(U32, U32.is_gt(raw_tc, 0),
+        _ => SC.clamp_team_count(raw_tc),
+        _ => tc)
+      T.RConfig{ncpid, ntm, nqf, nmb, nmg, ngs, ntc}
 
 def apply_set_room_config(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, payload: J.JVal) -> T.ServerState & String:
   ncfg = merge_room_config(cfg, payload)
