@@ -1,0 +1,3994 @@
+/* game-themes-1.css — Shared Game-Show Chrome & Bespoke Worlds (Games 1–5)
+ * Loaded after antislop-motion.css & style.css (via game-themes.css).
+ *
+ * Worlds:
+ *   1. quip_clash      — Electric Comedy Arena (cobalt / marigold / bone-cream speech placards)
+ *   2. bluffalo        — 1970s Retro TV Game Show (espresso / walnut / brass keycaps / cream index cards)
+ *   3. doodle_duel     — Pro-Wrestling Comic Fight Poster (navy / crimson / blue vs red corners)
+ *   4. vibe_scale      — Retro-Futuristic Lab Meter (lab teal / cream graph clipboard / analog gauge)
+ *   5. slide_sabotage  — Corporate Keynote Projector (bright ivory slide / laser dot / AV sabotage booth)
+ */
+
+/* =====================================================================
+ * 0. SHARED GAME-SHOW CHROME & FX OVERLAYS
+ * ===================================================================== */
+
+.tv-fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.fx-confetti {
+  position: absolute;
+  inset-block-start: -24px;
+  inset-inline-start: var(--fx-x, 50%);
+  inline-size: var(--fx-size, 12px);
+  block-size: calc(var(--fx-size, 12px) * 0.56);
+  border-radius: 2px;
+  background: var(--fx-color, #ffd23f);
+  border: 1.5px solid #070606;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.fx-confetti.is-gold { --fx-color: #ffd23f; }
+.fx-confetti.is-coral { --fx-color: #ff4f6d; }
+.fx-confetti.is-cyan { --fx-color: #22d3ee; }
+.fx-confetti.is-lime { --fx-color: #4ade80; }
+.fx-confetti.is-cream { --fx-color: #fff8ea; }
+
+.fx-confetti.is-round {
+  border-radius: 50%;
+  block-size: var(--fx-size, 12px);
+}
+
+.fx-react-float {
+  position: absolute;
+  inset-block-end: 6vh;
+  inset-inline-start: var(--fx-x, 50%);
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem);
+  line-height: 1;
+  filter: drop-shadow(2px 3px 0 #070606);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-confetti {
+    animation: gs-confetti-fall var(--fx-dur, 2.4s) var(--ease-out) var(--fx-delay, 0s) forwards;
+  }
+
+  .fx-react-float {
+    animation: gs-react-rise var(--fx-dur, 1.8s) var(--ease-out) var(--fx-delay, 0s) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-confetti,
+  .fx-react-float {
+    display: none;
+  }
+}
+
+/* Full-screen skewed TV bumper stinger (850ms) */
+.tv-stage-stinger {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: clip;
+}
+
+.stinger-banner {
+  --stinger-bg: #ffd23f;
+  --stinger-ink: #11100f;
+  --stinger-stripe: #e11d48;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  max-inline-size: min(92vw, 760px);
+  padding: clamp(0.75rem, 2vw, 1.35rem) clamp(1.6rem, 4vw, 3rem);
+  background: var(--stinger-bg);
+  color: var(--stinger-ink);
+  border: 5px solid #070606;
+  outline: 4px solid var(--stinger-stripe);
+  outline-offset: -10px;
+  border-radius: 10px;
+  box-shadow: 10px 10px 0 #070606;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.2rem + 3.2vw, 3.6rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  transform: skewX(-10deg);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stinger-banner {
+    animation: gs-stinger-bumper var(--dur-stinger, 850ms) var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stinger-banner {
+    display: none;
+  }
+}
+
+/* Comic Host Quip Speech Bubble */
+.host-quip-bubble {
+  --quip-bg: #fff8ea;
+  --quip-ink: #121114;
+  --quip-accent: #ffd23f;
+  --quip-tilt: -0.8deg;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  align-self: center;
+  max-inline-size: min(100%, 760px);
+  padding: 0.55rem 1rem 0.55rem 0.85rem;
+  background: var(--quip-bg);
+  color: var(--quip-ink);
+  border: 3px solid #070606;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 #070606;
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 0.82rem + 0.35vw, 1.05rem);
+  font-weight: 850;
+  line-height: 1.28;
+  transform: rotate(var(--quip-tilt));
+}
+
+.host-quip-bubble::before {
+  content: "";
+  position: absolute;
+  inset-block-end: -12px;
+  inset-inline-start: 24px;
+  inline-size: 16px;
+  block-size: 12px;
+  background: #070606;
+  clip-path: polygon(0 0, 100% 0, 22% 100%);
+  pointer-events: none;
+}
+
+.host-quip-bubble::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -7px;
+  inset-inline-start: 27px;
+  inline-size: 11px;
+  block-size: 8px;
+  background: var(--quip-bg);
+  clip-path: polygon(0 0, 100% 0, 22% 100%);
+  pointer-events: none;
+}
+
+.host-quip-bubble .quip-icon,
+.host-quip-bubble > svg {
+  flex: 0 0 auto;
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .host-quip-bubble {
+    animation: gs-quip-enter 320ms var(--ease-spring) both;
+  }
+}
+
+/* Animated Vote / Percentage Meter Bar */
+.gs-meter-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 28px;
+  border-radius: 999px;
+  background: var(--meter-track, #1b1917);
+  border: 3px solid #070606;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.35), 2px 2px 0 #070606;
+  overflow: clip;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-meter-fill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  block-size: 100%;
+  min-block-size: 22px;
+  padding-inline: 0.6rem;
+  background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.16) 0 8px,
+      transparent 8px 16px
+    ),
+    var(--meter-fill, #ffd23f);
+  color: var(--meter-ink, #11100f);
+  border-inline-end: 2px solid #070606;
+  white-space: nowrap;
+  transition: inline-size 420ms var(--ease-out), width 420ms var(--ease-out);
+}
+
+.gs-meter-label {
+  position: relative;
+  z-index: 2;
+  padding-inline: 0.6rem;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gs-meter-fill {
+    animation: gs-meter-wipe 460ms var(--ease-out) both;
+  }
+}
+
+/* Jagged Comic VS Lightning Emblem */
+.gs-vs-bolt {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: clamp(54px, 5vw, 76px);
+  block-size: clamp(54px, 5vw, 76px);
+  flex: 0 0 auto;
+  align-self: center;
+  justify-self: center;
+  color: #11100f;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.55rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  transform: rotate(-6deg);
+  filter: drop-shadow(4px 4px 0 #070606);
+  z-index: 6;
+}
+
+.gs-vs-bolt::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background: #070606;
+  clip-path: polygon(
+    52% 0%, 66% 24%, 98% 18%, 76% 48%, 100% 66%,
+    68% 72%, 56% 100%, 38% 74%, 4% 82%, 25% 52%,
+    0% 30%, 34% 28%
+  );
+  z-index: -2;
+}
+
+.gs-vs-bolt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg var(--in-oklab), #ffe766 0%, #ff9f1c 100%);
+  clip-path: polygon(
+    52% 0%, 66% 24%, 98% 18%, 76% 48%, 100% 66%,
+    68% 72%, 56% 100%, 38% 74%, 4% 82%, 25% 52%,
+    0% 30%, 34% 28%
+  );
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gs-vs-bolt {
+    animation: gs-bolt-jolt 420ms var(--ease-spring) both;
+  }
+}
+
+/* Updated Compact TV Game Brand Pill (#tv-brand-badge) */
+.game-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.72rem;
+  border: 2.5px solid #070606;
+  border-radius: 999px;
+  background: var(--brand-pill-bg, #ffd23f);
+  color: var(--brand-pill-ink, #11100f);
+  box-shadow: 2.5px 2.5px 0 #070606;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.game-brand-pill svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: 0 0 auto;
+}
+
+/* Keep stage backdrop vibrant & readable inside themed games */
+body[data-game] .stage-backdrop-img {
+  opacity: 0.88;
+  filter: saturate(1.1) contrast(1.05);
+}
+
+body[data-game] .stage-vignette {
+  background: radial-gradient(ellipse 92% 84% at 50% 45%, transparent 48%, rgba(7, 6, 6, 0.56) 100%);
+}
+
+/* Compact TV layout helper so every game breathes at 1280×720 */
+body.role-tv[data-game="quip_clash"] .tv-main,
+body.role-tv[data-game="bluffalo"] .tv-main,
+body.role-tv[data-game="doodle_duel"] .tv-main,
+body.role-tv[data-game="vibe_scale"] .tv-main,
+body.role-tv[data-game="slide_sabotage"] .tv-main {
+  padding-block: 0.55rem 0.75rem;
+  gap: 0.6rem;
+}
+
+body.role-tv[data-game="quip_clash"] .splash-banner,
+body.role-tv[data-game="bluffalo"] .splash-banner,
+body.role-tv[data-game="doodle_duel"] .splash-banner {
+  max-block-size: 76px;
+}
+
+/* =====================================================================
+ * 1. QUIP CLASH — Electric Comedy Arena (Quiplash 3)
+ * ===================================================================== */
+
+body[data-game="quip_clash"] {
+  --qc-cobalt: #132568;
+  --qc-indigo: #1b174a;
+  --qc-cream: #fff8ea;
+  --qc-ink: #11100f;
+  --qc-gold: #ffd23f;
+  --qc-coral: #e11d48;
+  --qc-cyan: #22d3ee;
+  --brand-pill-bg: #ffd23f;
+  --brand-pill-ink: #11100f;
+  --focus-ring: 3px solid #ffd23f;
+  --meter-track: #101944;
+  --meter-fill: #22d3ee;
+  --meter-ink: #08242b;
+  --bg-stage: #101b4e;
+}
+
+body[data-game="quip_clash"] .stinger-banner {
+  --stinger-bg: #ffd23f;
+  --stinger-ink: #11100f;
+  --stinger-stripe: #e11d48;
+}
+
+body[data-game="quip_clash"] .stage-backdrop-img {
+  opacity: 0.92;
+  filter: saturate(1.16) contrast(1.06);
+}
+
+body[data-game="quip_clash"] .stage-scrim {
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    rgba(16, 28, 86, 0.34) 0%,
+    rgba(24, 18, 66, 0.28) 52%,
+    rgba(11, 16, 52, 0.46) 100%
+  );
+}
+
+body.role-player[data-game="quip_clash"] .stage-bg-phone {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 79, 109, 0.38), transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(34, 211, 238, 0.28), transparent 46%),
+    radial-gradient(circle, rgba(255, 210, 63, 0.1) 1.5px, transparent 2px) 0 0 / 22px 22px,
+    linear-gradient(165deg var(--in-oklab), #1b2f80 0%, #16184c 58%, #0e1336 100%);
+}
+
+body.role-tv[data-game="quip_clash"] .topbar,
+body.role-player[data-game="quip_clash"] .phone-topbar {
+  background: #101c52;
+  border-block-end: 3px solid #ffd23f;
+  box-shadow: 0 3px 0 #070606;
+}
+
+body[data-game="quip_clash"] .room-mini-chip {
+  background: #233380;
+  border-color: #ffd23f;
+  color: #fff8ea;
+}
+
+body[data-game="quip_clash"] .timer-fill {
+  background: #ffd23f;
+}
+
+body[data-game="quip_clash"] .timer-text {
+  color: #ffd23f;
+}
+
+/* Theatrical transparent stage wrapper (no grey web card!) */
+body[data-game="quip_clash"] .qc-arena {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.85rem, 1.8dvb, 1.35rem);
+  inline-size: 100%;
+  max-inline-size: 1180px;
+  margin-inline: auto;
+  padding: clamp(0.25rem, 1dvb, 0.75rem);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+body.role-tv[data-game="quip_clash"] .card.card-accent,
+body.role-tv[data-game="quip_clash"] .card.card-amber {
+  background: rgba(16, 26, 76, 0.56);
+  border: 3px solid #ffd23f;
+  box-shadow: 0 6px 0 #070606;
+  backdrop-filter: blur(4px);
+}
+
+/* Slanted gold-outlined comedy marquee */
+body[data-game="quip_clash"] .qc-prompt-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  inline-size: min(100%, 980px);
+  margin-inline: auto;
+  padding: clamp(0.85rem, 2dvb, 1.35rem) clamp(1.25rem, 3vw, 2.2rem);
+  background:
+    radial-gradient(circle, #ffd23f 2.2px, transparent 2.8px) 10px 6px / 28px 12px repeat-x,
+    radial-gradient(circle, #ffd23f 2.2px, transparent 2.8px) 10px calc(100% - 6px) / 28px 12px repeat-x,
+    linear-gradient(135deg var(--in-oklab), #192b78 0%, #24195e 100%);
+  color: #fff8ea;
+  border: 4px solid #ffd23f;
+  outline: 3px solid #070606;
+  border-radius: 12px;
+  box-shadow: 0 7px 0 #070606, 0 0 26px rgba(255, 210, 63, 0.24);
+  text-align: center;
+  transform: skewX(-3deg) rotate(-0.5deg);
+}
+
+body[data-game="quip_clash"] .qc-prompt-banner .prompt-headline,
+body[data-game="quip_clash"] .qc-prompt-banner h1,
+body[data-game="quip_clash"] .qc-prompt-banner h2 {
+  color: #fff8ea;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1rem + 1.45vw, 2.15rem);
+  letter-spacing: -0.02em;
+  text-shadow: 3px 3px 0 #070606;
+  transform: skewX(3deg);
+}
+
+/* 2-column Duel Row with centered VS Bolt */
+body[data-game="quip_clash"] .qc-duel-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 2.8vw, 2.6rem);
+  align-items: stretch;
+  inline-size: 100%;
+  padding-inline: 0.4rem;
+}
+
+body[data-game="quip_clash"] .qc-duel-row:has(> .gs-vs-bolt) {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(0.75rem, 1.8vw, 1.4rem);
+}
+
+@media (max-width: 720px) {
+  body[data-game="quip_clash"] .qc-duel-row,
+  body[data-game="quip_clash"] .qc-duel-row:has(> .gs-vs-bolt) {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+}
+
+/* Bright bone-cream angled speech-bubble placards */
+body[data-game="quip_clash"] .qc-placard {
+  --tilt: -1.2deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  min-block-size: clamp(148px, 23dvb, 210px);
+  padding: clamp(1rem, 2.2vw, 1.5rem) clamp(1.1rem, 2.4vw, 1.65rem);
+  background:
+    radial-gradient(circle, rgba(225, 29, 72, 0.08) 2px, transparent 2.5px) 0 0 / 16px 16px,
+    #fff8ea;
+  color: #11100f;
+  border: 4px solid #070606;
+  border-radius: 18px;
+  box-shadow: 7px 7px 0 #070606;
+  transform: rotate(var(--tilt));
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-out);
+}
+
+body[data-game="quip_clash"] .qc-placard:nth-of-type(even),
+body[data-game="quip_clash"] .qc-duel-row > .qc-placard:last-child {
+  --tilt: 1.2deg;
+}
+
+/* Speech-bubble pointer tail */
+body[data-game="quip_clash"] .qc-placard::before {
+  content: "";
+  position: absolute;
+  inset-block-end: -22px;
+  inset-inline-start: 34px;
+  inline-size: 28px;
+  block-size: 22px;
+  background: #070606;
+  clip-path: polygon(0 0, 100% 0, 20% 100%);
+  pointer-events: none;
+}
+
+body[data-game="quip_clash"] .qc-placard::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -14px;
+  inset-inline-start: 38px;
+  inline-size: 20px;
+  block-size: 16px;
+  background: #fff8ea;
+  clip-path: polygon(0 0, 100% 0, 20% 100%);
+  pointer-events: none;
+}
+
+body[data-game="quip_clash"] .qc-placard:nth-of-type(even)::before,
+body[data-game="quip_clash"] .qc-duel-row > .qc-placard:last-child::before {
+  inset-inline-start: auto;
+  inset-inline-end: 34px;
+  clip-path: polygon(0 0, 100% 0, 80% 100%);
+}
+
+body[data-game="quip_clash"] .qc-placard:nth-of-type(even)::after,
+body[data-game="quip_clash"] .qc-duel-row > .qc-placard:last-child::after {
+  inset-inline-start: auto;
+  inset-inline-end: 38px;
+  clip-path: polygon(0 0, 100% 0, 80% 100%);
+}
+
+body[data-game="quip_clash"] .qc-placard .option-text,
+body[data-game="quip_clash"] .qc-placard p,
+body[data-game="quip_clash"] .qc-placard strong,
+body[data-game="quip_clash"] .qc-placard h2 {
+  color: #11100f;
+}
+
+body[data-game="quip_clash"] .qc-placard .muted {
+  color: #4a403a;
+  font-weight: 700;
+}
+
+body[data-game="quip_clash"] .qc-placard .option-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.85rem);
+  line-height: 1.18;
+}
+
+/* Winner Placard — Radiant Marigold Spotlight */
+body[data-game="quip_clash"] .qc-placard.is-winner {
+  background: linear-gradient(155deg var(--in-oklab), #fff3b0 0%, #ffd23f 100%);
+  border-color: #070606;
+  box-shadow: 0 0 0 5px #ffd23f, 0 0 32px rgba(255, 210, 63, 0.72), 9px 9px 0 #070606;
+  transform: rotate(0deg) scale(1.03);
+  z-index: 4;
+}
+
+body[data-game="quip_clash"] .qc-placard.is-winner::after {
+  background: #ffd23f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-game="quip_clash"] .qc-duel-row > .qc-placard:first-child {
+    animation: gs-tilt-left-in 380ms var(--ease-spring) both;
+  }
+  body[data-game="quip_clash"] .qc-duel-row > .qc-placard:last-child {
+    animation: gs-tilt-right-in 380ms var(--ease-spring) 70ms both;
+  }
+  body[data-game="quip_clash"] .qc-placard.is-winner {
+    animation: gs-pop-in 420ms var(--ease-bounce) both;
+  }
+}
+
+/* Legacy fallback styling if option-card is rendered inside quip_clash */
+body.role-tv[data-game="quip_clash"] .option-card:not(.qc-placard) {
+  background: #fff8ea;
+  color: #11100f;
+  border: 4px solid #070606;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 #070606;
+}
+
+body.role-tv[data-game="quip_clash"] .option-card:not(.qc-placard) .option-text {
+  color: #11100f;
+}
+
+body.role-tv[data-game="quip_clash"] .option-card:not(.qc-placard) .muted {
+  color: #4a403a;
+}
+
+body.role-tv[data-game="quip_clash"] .option-card.is-winner:not(.qc-placard) {
+  background: linear-gradient(155deg var(--in-oklab), #fff3b0 0%, #ffd23f 100%);
+  box-shadow: 0 0 0 4px #ffd23f, 7px 7px 0 #070606;
+}
+
+/* Vote Bar inside/below Placard */
+body[data-game="quip_clash"] .qc-vote-bar {
+  position: relative;
+  inline-size: 100%;
+  block-size: 26px;
+  background: #141c4a;
+  border: 3px solid #070606;
+  border-radius: 999px;
+  overflow: clip;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+body[data-game="quip_clash"] .qc-vote-fill {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  block-size: 100%;
+  padding-inline: 0.55rem;
+  background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.2) 0 7px,
+      transparent 7px 14px
+    ),
+    #22d3ee;
+  color: #08242b;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+body[data-game="quip_clash"] .qc-placard.is-winner .qc-vote-fill {
+  background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.25) 0 7px,
+      transparent 7px 14px
+    ),
+    #e11d48;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-game="quip_clash"] .qc-vote-fill {
+    animation: gs-meter-wipe 520ms var(--ease-out) both;
+  }
+}
+
+/* Fiery Diagonal QUIP SWEEP Rubber Stamp */
+body[data-game="quip_clash"] .qc-sweep-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  align-self: center;
+  padding: 0.42rem 1.15rem;
+  background: #e11d48;
+  color: #ffffff;
+  border: 4px solid #070606;
+  outline: 2.5px dashed #ffd23f;
+  outline-offset: -7px;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 #070606;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.9rem + 0.7vw, 1.45rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-game="quip_clash"] .qc-sweep-stamp {
+    animation: gs-slam-in 420ms var(--ease-bounce) both;
+  }
+}
+
+/* Phone Speech-Bubble Input Card */
+body[data-game="quip_clash"] .qc-phone-bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.15rem 1.1rem 1.25rem;
+  background: #fff8ea;
+  color: #11100f;
+  border: 4px solid #070606;
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 #070606;
+}
+
+body[data-game="quip_clash"] .qc-phone-bubble::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -13px;
+  inset-inline-start: 28px;
+  inline-size: 20px;
+  block-size: 13px;
+  background: #fff8ea;
+  border-inline-start: 4px solid #070606;
+  border-block-end: 4px solid #070606;
+  transform: skewX(-22deg) rotate(-18deg);
+  pointer-events: none;
+}
+
+body[data-game="quip_clash"] .qc-phone-bubble .phone-prompt,
+body[data-game="quip_clash"] .qc-phone-bubble label {
+  color: #11100f;
+}
+
+body[data-game="quip_clash"] .qc-phone-bubble input[type="text"],
+body[data-game="quip_clash"] .qc-phone-bubble textarea {
+  background: #ffffff;
+  color: #11100f;
+  border: 3px solid #070606;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 0 rgba(17, 16, 15, 0.08);
+  font-weight: 700;
+}
+
+body[data-game="quip_clash"] .qc-phone-bubble input::placeholder,
+body[data-game="quip_clash"] .qc-phone-bubble textarea::placeholder {
+  color: #6b6158;
+}
+
+body[data-game="quip_clash"] .qc-phone-bubble .field-error {
+  color: #be123c;
+}
+
+body[data-game="quip_clash"] .btn-primary {
+  background: #ffd23f;
+  color: #11100f;
+  border: 3px solid #070606;
+  box-shadow: 0 5px 0 #070606;
+}
+
+body[data-game="quip_clash"] .btn-peri {
+  background: #fff8ea;
+  color: #11100f;
+  border: 3.5px solid #070606;
+  box-shadow: 0 5px 0 #070606;
+}
+
+body[data-game="quip_clash"] .btn-peri:hover:not(:disabled) {
+  background: #ffe999;
+}
+
+/* =====================================================================
+ * 2. BLUFFALO — 1970s Retro TV Game Show (Fibbage 4)
+ * ===================================================================== */
+
+body[data-game="bluffalo"] {
+  --bf-espresso: #2b160a;
+  --bf-walnut: #5c2d14;
+  --bf-burnt: #c2410c;
+  --bf-orange: #e85d24;
+  --bf-mustard: #eab308;
+  --bf-cream: #faf1dc;
+  --bf-ink: #1f140d;
+  --bf-emerald: #15803d;
+  --brand-pill-bg: #eab308;
+  --brand-pill-ink: #1f140d;
+  --focus-ring: 3px solid #eab308;
+  --meter-track: #2b160a;
+  --meter-fill: #eab308;
+  --meter-ink: #1f140d;
+  --bg-stage: #241208;
+}
+
+body[data-game="bluffalo"] .stinger-banner {
+  --stinger-bg: #eab308;
+  --stinger-ink: #1f140d;
+  --stinger-stripe: #c2410c;
+}
+
+body[data-game="bluffalo"] .stage-backdrop-img {
+  opacity: 0.88;
+  filter: saturate(1.08) sepia(0.14) contrast(1.06);
+}
+
+body[data-game="bluffalo"] .stage-scrim {
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    rgba(43, 22, 10, 0.36) 0%,
+    rgba(43, 22, 10, 0.28) 50%,
+    rgba(26, 13, 6, 0.46) 100%
+  );
+}
+
+body.role-player[data-game="bluffalo"] .stage-bg-phone {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(234, 179, 8, 0.22), transparent 54%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 45, 20, 0.22) 0 18px,
+      rgba(43, 22, 10, 0.22) 18px 36px
+    ),
+    linear-gradient(180deg var(--in-oklab), #3b1e0e 0%, #241208 100%);
+}
+
+body.role-tv[data-game="bluffalo"] .topbar,
+body.role-player[data-game="bluffalo"] .phone-topbar {
+  background: #241208;
+  border-block-end: 3px solid #eab308;
+  box-shadow: 0 3px 0 #070606;
+}
+
+body[data-game="bluffalo"] .room-mini-chip {
+  background: #472411;
+  border-color: #eab308;
+  color: #faf1dc;
+}
+
+body[data-game="bluffalo"] .timer-fill {
+  background: #eab308;
+}
+
+body[data-game="bluffalo"] .timer-text {
+  color: #facc15;
+}
+
+body[data-game="bluffalo"] .bf-studio {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.6dvb, 1.2rem);
+  inline-size: 100%;
+  max-inline-size: 1120px;
+  margin-inline: auto;
+  padding: clamp(0.2rem, 0.9dvb, 0.65rem);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+body.role-tv[data-game="bluffalo"] .card.card-accent,
+body.role-tv[data-game="bluffalo"] .card.card-teal {
+  background: rgba(43, 22, 10, 0.72);
+  border: 4px solid #eab308;
+  box-shadow: 0 8px 0 #070606;
+  backdrop-filter: blur(4px);
+}
+
+/* Retro cream/mustard CRT Studio Marquee Question Board */
+body[data-game="bluffalo"] .bf-monitor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  inline-size: min(100%, 980px);
+  margin-inline: auto;
+  padding: clamp(1rem, 2.2dvb, 1.5rem) clamp(1.2rem, 3vw, 2.2rem);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(31, 20, 13, 0.035) 0 2px,
+      transparent 2px 5px
+    ),
+    radial-gradient(ellipse at 50% 0%, #fffbf0 0%, #faf1dc 68%, #eed9aa 100%);
+  color: #1f140d;
+  border: 7px solid #6b3416;
+  outline: 3.5px solid #070606;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 0 4px #eab308,
+    inset 0 0 24px rgba(107, 52, 22, 0.16),
+    0 9px 0 #070606,
+    0 0 32px rgba(234, 179, 8, 0.22);
+  text-align: center;
+}
+
+body[data-game="bluffalo"] .bf-monitor .prompt-headline,
+body[data-game="bluffalo"] .bf-monitor h1,
+body[data-game="bluffalo"] .bf-monitor h2,
+body[data-game="bluffalo"] .bf-monitor p {
+  color: #1f140d;
+}
+
+body[data-game="bluffalo"] .bf-monitor .prompt-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1rem + 1.3vw, 2.05rem);
+  line-height: 1.28;
+}
+
+/* Glowing underlined blank slot pill inside prompt */
+body[data-game="bluffalo"] .bf-blank-slot {
+  display: inline-block;
+  min-inline-size: 5.5ch;
+  padding: 0.04em 0.55em 0.08em;
+  margin-inline: 0.18em;
+  background: #fff8d6;
+  color: #9a3412;
+  border-radius: 6px;
+  border: 2px solid #c2410c;
+  border-block-end: 5px solid #c2410c;
+  box-shadow: 0 2px 0 rgba(234, 179, 8, 0.65);
+  font-family: var(--font-mono);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+/* Index Card Tiles Grid */
+body[data-game="bluffalo"] .bf-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: clamp(0.65rem, 1.3vw, 1rem);
+  inline-size: 100%;
+  max-inline-size: 1040px;
+  margin-inline: auto;
+}
+
+/* Tactile Retro Cream Index Card */
+body[data-game="bluffalo"] .bf-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem 0.95rem;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 25px,
+      rgba(194, 65, 12, 0.09) 25px 26px
+    ),
+    #faf1dc;
+  color: #1f140d;
+  border: 3.5px solid #070606;
+  border-block-start: 8px solid #c2410c;
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 #070606;
+  text-align: start;
+}
+
+body[data-game="bluffalo"] .bf-tile .option-text,
+body[data-game="bluffalo"] .bf-tile p,
+body[data-game="bluffalo"] .bf-tile strong {
+  color: #1f140d;
+}
+
+body[data-game="bluffalo"] .bf-tile .bf-meta-note,
+body[data-game="bluffalo"] .bf-tile .small-note {
+  color: #51321f;
+  font-weight: 750;
+}
+
+/* Brass Mechanical Typewriter Keycap Letter Badge (A..F) */
+body[data-game="bluffalo"] .bf-tile-letter {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 6px;
+  background: linear-gradient(180deg var(--in-oklab), #fde047 0%, #eab308 65%, #ca8a04 100%);
+  color: #1f140d;
+  border: 2.5px solid #070606;
+  box-shadow: 0 3px 0 #5b3706, inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Truth Reveal — Vivid Emerald Flip */
+body[data-game="bluffalo"] .bf-tile.is-truth {
+  background: linear-gradient(160deg var(--in-oklab), #ecfdf5 0%, #bbf7d0 100%);
+  color: #052e16;
+  border-color: #070606;
+  border-block-start: 10px solid #15803d;
+  box-shadow: 0 0 0 4px #15803d, 0 0 24px rgba(34, 197, 94, 0.45), 6px 6px 0 #070606;
+}
+
+body[data-game="bluffalo"] .bf-tile.is-truth .bf-tile-letter {
+  background: #15803d;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #052e16;
+}
+
+body[data-game="bluffalo"] .bf-tile.is-truth .option-text,
+body[data-game="bluffalo"] .bf-tile.is-truth .bf-meta-note,
+body[data-game="bluffalo"] .bf-tile.is-truth p {
+  color: #052e16;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-game="bluffalo"] .bf-tile.is-truth {
+    animation: gs-flip-in var(--dur-flip) var(--ease-out) both;
+  }
+}
+
+/* Legacy option-card fallback inside bluffalo */
+body.role-tv[data-game="bluffalo"] .option-card:not(.bf-tile) {
+  background: #faf1dc;
+  color: #1f140d;
+  border: 3.5px solid #070606;
+  border-block-start: 7px solid #c2410c;
+  box-shadow: 5px 5px 0 #070606;
+}
+
+body.role-tv[data-game="bluffalo"] .option-card:not(.bf-tile) .option-text,
+body.role-tv[data-game="bluffalo"] .option-card:not(.bf-tile) .bf-meta-note {
+  color: #1f140d;
+}
+
+body.role-tv[data-game="bluffalo"] .option-card.is-truth:not(.bf-tile) {
+  background: #dcfce7;
+  color: #052e16;
+  border-block-start-color: #15803d;
+  box-shadow: 0 0 0 3px #15803d, 5px 5px 0 #070606;
+}
+
+/* Tilted comic burnt-orange FOOLED! stamp */
+body[data-game="bluffalo"] .bf-fooled-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  align-self: flex-start;
+  padding: 0.24rem 0.62rem;
+  background: #c2410c;
+  color: #ffffff;
+  border: 2.5px solid #070606;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #070606;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-game="bluffalo"] .bf-fooled-stamp {
+    animation: gs-slam-in 380ms var(--ease-bounce) both;
+  }
+}
+
+/* Retro Like/Heart Counter Tag */
+body[data-game="bluffalo"] .bf-heart-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  background: #be123c;
+  color: #ffffff;
+  border: 2px solid #070606;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 #070606;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vintage Cream Trivia Desk Card on Phone */
+body[data-game="bluffalo"] .bf-phone-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.15rem 1.05rem;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 27px,
+      rgba(194, 65, 12, 0.08) 27px 28px
+    ),
+    #faf1dc;
+  color: #1f140d;
+  border: 5px solid #6b3416;
+  outline: 2.5px solid #070606;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2.5px #eab308, 6px 6px 0 #070606;
+}
+
+body[data-game="bluffalo"] .bf-phone-card .phone-prompt,
+body[data-game="bluffalo"] .bf-phone-card label,
+body[data-game="bluffalo"] .bf-phone-card .muted,
+body[data-game="bluffalo"] .bf-phone-card .small-note {
+  color: #1f140d;
+}
+
+body[data-game="bluffalo"] .bf-phone-card input[type="text"] {
+  background: #fffdf7;
+  color: #1f140d;
+  border: 3px solid #6b3416;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+body[data-game="bluffalo"] .bf-phone-card input::placeholder {
+  color: #7c5c43;
+}
+
+body[data-game="bluffalo"] .bf-phone-card .field-error {
+  color: #9a3412;
+  background: #ffedd5;
+  border: 2px solid #c2410c;
+  padding: 0.38rem 0.6rem;
+  border-radius: 6px;
+}
+
+body[data-game="bluffalo"] .btn-primary {
+  background: #eab308;
+  color: #1f140d;
+  border: 3px solid #070606;
+  box-shadow: 0 5px 0 #070606;
+}
+
+body[data-game="bluffalo"] .btn-peri {
+  background: #faf1dc;
+  color: #1f140d;
+  border: 3px solid #070606;
+  box-shadow: 0 4px 0 #070606;
+}
+
+/* =====================================================================
+ * 3. DOODLE DUEL — Pro-Wrestling Comic Fight Poster (Champ'd Up)
+ * ===================================================================== */
+
+body[data-game="doodle_duel"] {
+  --dd-navy: #0e1738;
+  --dd-crimson: #c81e3b;
+  --dd-blue: #1d8cf8;
+  --dd-blue-ink: #0b5ed7;
+  --dd-red: #ff3355;
+  --dd-red-ink: #be123c;
+  --dd-gold: #ffd23f;
+  --brand-pill-bg: #c81e3b;
+  --brand-pill-ink: #ffffff;
+  --focus-ring: 3px solid #ffd23f;
+  --meter-track: #0f1018;
+  --meter-fill: #ffd23f;
+  --meter-ink: #0f1018;
+  --bg-stage: #0e1738;
+}
+
+body[data-game="doodle_duel"] .stinger-banner {
+  --stinger-bg: #ffd23f;
+  --stinger-ink: #0f1018;
+  --stinger-stripe: #c81e3b;
+}
+
+body[data-game="doodle_duel"] .stage-backdrop-img {
+  opacity: 0.92;
+  filter: saturate(1.12) contrast(1.06);
+}
+
+body[data-game="doodle_duel"] .stage-scrim {
+  background:
+    repeating-linear-gradient(
+      -35deg,
+      rgba(29, 140, 248, 0.08) 0 18px,
+      transparent 18px 36px,
+      rgba(255, 51, 85, 0.08) 36px 54px,
+      transparent 54px 72px
+    ),
+    linear-gradient(
+      180deg var(--in-oklab),
+      rgba(14, 23, 56, 0.28) 0%,
+      rgba(14, 23, 56, 0.34) 55%,
+      rgba(22, 12, 34, 0.44) 100%
+    );
+}
+
+body.role-player[data-game="doodle_duel"] .stage-bg-phone {
+  background:
+    repeating-linear-gradient(
+      -32deg,
+      rgba(29, 140, 248, 0.16) 0 22px,
+      rgba(200, 30, 59, 0.14) 22px 44px
+    ),
+    linear-gradient(160deg var(--in-oklab), #101b48 0%, #2a1026 100%);
+}
+
+body.role-tv[data-game="doodle_duel"] .topbar,
+body.role-player[data-game="doodle_duel"] .phone-topbar {
+  background: #0c1430;
+  border-block-end: 4px solid transparent;
+  border-image: linear-gradient(90deg, #1d8cf8 0 50%, #ff3355 50% 100%) 1;
+}
+
+body[data-game="doodle_duel"] .room-mini-chip {
+  background: #172554;
+  border-color: #ffd23f;
+  color: #fffdf7;
+}
+
+body[data-game="doodle_duel"] .timer-fill {
+  background: linear-gradient(90deg var(--in-oklch), #1d8cf8, #ffd23f, #ff3355);
+}
+
+/* Main Fight Ring Wrapper — tight fit for 1280×720 */
+body[data-game="doodle_duel"] .dd-ring {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.55rem, 1.3dvb, 0.9rem);
+  inline-size: 100%;
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  padding: clamp(0.15rem, 0.8dvb, 0.5rem);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+body.role-tv[data-game="doodle_duel"] .card.card-accent,
+body.role-tv[data-game="doodle_duel"] .card.card-amber {
+  background: rgba(14, 23, 56, 0.55);
+  border: 3px solid #ffd23f;
+  box-shadow: 0 6px 0 #070606;
+  padding: 0.7rem 0.9rem;
+  gap: 0.55rem;
+}
+
+/* Championship Fight Poster Title Banner */
+body[data-game="doodle_duel"] .dd-title-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  align-self: center;
+  max-inline-size: min(96%, 900px);
+  padding: 0.5rem 1.45rem;
+  background: #ffd23f;
+  color: #0f1018;
+  border: 4px solid #070606;
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 #c81e3b, 9px 9px 0 #070606;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 0.95rem + 1.1vw, 1.78rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transform: skewX(-6deg) rotate(-0.8deg);
+}
+
+body[data-game="doodle_duel"] .dd-title-banner .prompt-headline,
+body[data-game="doodle_duel"] .dd-title-banner h1 {
+  color: #0f1018;
+  font-size: inherit;
+  transform: skewX(6deg);
+}
+
+/* Side-by-side fighters with centered jagged VS bolt */
+body[data-game="doodle_duel"] .dd-matchup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2.2rem);
+  align-items: stretch;
+  inline-size: 100%;
+  padding-inline: 0.35rem;
+}
+
+body[data-game="doodle_duel"] .dd-matchup:has(> .gs-vs-bolt) {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(0.6rem, 1.5vw, 1.25rem);
+}
+
+@media (max-width: 720px) {
+  body[data-game="doodle_duel"] .dd-matchup,
+  body[data-game="doodle_duel"] .dd-matchup:has(> .gs-vs-bolt) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* BLUE CORNER (Champion) & RED CORNER (Challenger) */
+body[data-game="doodle_duel"] .dd-corner-champ,
+body[data-game="doodle_duel"] .dd-corner-challenger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: clamp(0.65rem, 1.4vw, 0.95rem);
+  border-radius: 12px;
+  color: #0f1018;
+  outline: 3.5px solid #070606;
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-out);
+}
+
+body[data-game="doodle_duel"] .dd-corner-champ {
+  --tilt: -1.5deg;
+  background:
+    radial-gradient(circle, rgba(29, 140, 248, 0.14) 2px, transparent 2.6px) 0 0 / 14px 14px,
+    linear-gradient(155deg var(--in-oklab), #eef7ff 0%, #c6e4ff 100%);
+  border: 6px solid #1d8cf8;
+  box-shadow: -7px 7px 0 #070606;
+  transform: rotate(var(--tilt));
+}
+
+body[data-game="doodle_duel"] .dd-corner-challenger {
+  --tilt: 1.5deg;
+  background:
+    radial-gradient(circle, rgba(255, 51, 85, 0.14) 2px, transparent 2.6px) 0 0 / 14px 14px,
+    linear-gradient(205deg var(--in-oklab), #fff1f3 0%, #ffcbd5 100%);
+  border: 6px solid #ff3355;
+  box-shadow: 7px 7px 0 #070606;
+  transform: rotate(var(--tilt));
+}
+
+body[data-game="doodle_duel"] .dd-corner-champ.is-winner,
+body[data-game="doodle_duel"] .dd-corner-challenger.is-winner {
+  box-shadow: 0 0 0 5px #ffd23f, 0 0 30px rgba(255, 210, 63, 0.72), 8px 8px 0 #070606;
+  transform: rotate(0deg) scale(1.03);
+  z-index: 4;
+}
+
+body[data-game="doodle_duel"] .dd-corner-champ h2,
+body[data-game="doodle_duel"] .dd-corner-champ .section-title,
+body[data-game="doodle_duel"] .dd-corner-champ .subtitle,
+body[data-game="doodle_duel"] .dd-corner-challenger h2,
+body[data-game="doodle_duel"] .dd-corner-challenger .section-title,
+body[data-game="doodle_duel"] .dd-corner-challenger .subtitle {
+  color: #0f1018;
+  text-align: center;
+}
+
+body[data-game="doodle_duel"] .dd-corner-champ .subtitle,
+body[data-game="doodle_duel"] .dd-corner-challenger .subtitle {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+/* CHAMPION / CHALLENGER Pennant Ribbon Tag */
+body[data-game="doodle_duel"] .dd-corner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.95rem 0.24rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2.5px solid #070606;
+  box-shadow: 3px 3px 0 #070606;
+  clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%);
+  padding-inline-end: 1.25rem;
+}
+
+body[data-game="doodle_duel"] .dd-corner-champ .dd-corner-tag,
+body[data-game="doodle_duel"] .dd-corner-tag.is-champ {
+  background: #0b5ed7;
+  color: #ffffff;
+}
+
+body[data-game="doodle_duel"] .dd-corner-challenger .dd-corner-tag,
+body[data-game="doodle_duel"] .dd-corner-tag.is-challenger {
+  background: #be123c;
+  color: #ffffff;
+}
+
+/* Crisp White Bristol-Board Drawing Canvas Frame */
+body[data-game="doodle_duel"] .draw-preview,
+body[data-game="doodle_duel"] .draw-view-frame {
+  inline-size: 100%;
+  max-inline-size: min(280px, 100%);
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border: 4px solid #070606;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 #070606;
+  overflow: clip;
+}
+
+body.role-tv[data-game="doodle_duel"] .draw-preview,
+body.role-tv[data-game="doodle_duel"] .draw-view-frame {
+  max-inline-size: min(240px, 33dvb);
+  max-block-size: min(240px, 33dvb);
+}
+
+/* Fight Meter Vote Bar */
+body[data-game="doodle_duel"] .dd-vote-bar {
+  position: relative;
+  inline-size: 100%;
+  block-size: 24px;
+  background: #0f1018;
+  border: 3px solid #070606;
+  border-radius: 6px;
+  overflow: clip;
+}
+
+body[data-game="doodle_duel"] .dd-vote-fill {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  block-size: 100%;
+  padding-inline: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+body[data-game="doodle_duel"] .dd-corner-champ .dd-vote-fill {
+  background: #1d8cf8;
+  color: #071529;
+}
+
+body[data-game="doodle_duel"] .dd-corner-challenger .dd-vote-fill {
+  background: #be123c;
+  color: #ffffff;
+}
+
+body[data-game="doodle_duel"] .is-winner .dd-vote-fill {
+  background: #ffd23f;
+  color: #0f1018;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-game="doodle_duel"] .dd-corner-champ {
+    animation: gs-tilt-left-in 380ms var(--ease-spring) both;
+  }
+  body[data-game="doodle_duel"] .dd-corner-challenger {
+    animation: gs-tilt-right-in 380ms var(--ease-spring) 70ms both;
+  }
+  body[data-game="doodle_duel"] .dd-vote-fill {
+    animation: gs-meter-wipe 500ms var(--ease-out) both;
+  }
+}
+
+/* Blazing Angled NEW CHAMP! / UNDERDOG! Belt Stamp */
+body[data-game="doodle_duel"] .dd-underdog-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  align-self: center;
+  padding: 0.38rem 1.05rem;
+  background: #ffd23f;
+  color: #0f1018;
+  border: 4px solid #070606;
+  outline: 3px solid #c81e3b;
+  outline-offset: -7px;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 #070606;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.3rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-game="doodle_duel"] .dd-underdog-stamp {
+    animation: gs-slam-in 420ms var(--ease-bounce) both;
+  }
+}
+
+body.role-player[data-game="doodle_duel"] .draw-canvas-wrap {
+  border: 5px solid #ffd23f;
+  outline: 3px solid #070606;
+  box-shadow: 6px 6px 0 #070606;
+}
+
+body[data-game="doodle_duel"] .btn-teal {
+  background: #1d8cf8;
+  color: #061326;
+  border: 3px solid #070606;
+}
+
+body[data-game="doodle_duel"] .btn-coral {
+  background: #be123c;
+  color: #ffffff;
+  border: 3px solid #070606;
+}
+
+/* =====================================================================
+ * 4. VIBE SCALE — Retro-Futuristic Lab Meter (Nonsensory)
+ * ===================================================================== */
+
+body[data-game="vibe_scale"] {
+  --vs-teal-deep: #0b2c34;
+  --vs-teal: #0f4c5c;
+  --vs-cyan: #22d3ee;
+  --vs-pink: #f43f8e;
+  --vs-paper: #f5f2e4;
+  --vs-ink: #0c2c33;
+  --vs-gold: #ffd23f;
+  --brand-pill-bg: #22d3ee;
+  --brand-pill-ink: #08242b;
+  --focus-ring: 3px solid #22d3ee;
+  --meter-track: #08242b;
+  --meter-fill: #22d3ee;
+  --meter-ink: #08242b;
+  --bg-stage: #0b2c34;
+}
+
+body[data-game="vibe_scale"] .stinger-banner {
+  --stinger-bg: #22d3ee;
+  --stinger-ink: #08242b;
+  --stinger-stripe: #0f4c5c;
+}
+
+body[data-game="vibe_scale"] .stage-backdrop-img {
+  opacity: 0.85;
+  filter: saturate(1.06) hue-rotate(-14deg) contrast(1.05);
+}
+
+body[data-game="vibe_scale"] .stage-scrim {
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    rgba(11, 44, 52, 0.42) 0%,
+    rgba(11, 44, 52, 0.28) 50%,
+    rgba(8, 32, 38, 0.46) 100%
+  );
+}
+
+body.role-player[data-game="vibe_scale"] .stage-bg-phone {
+  background:
+    linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(circle at 50% 10%, rgba(34, 211, 238, 0.22), transparent 55%),
+    #0b2c34;
+}
+
+body.role-tv[data-game="vibe_scale"] .topbar,
+body.role-player[data-game="vibe_scale"] .phone-topbar {
+  background: #08242b;
+  border-block-end: 3px solid #22d3ee;
+  box-shadow: 0 3px 0 #070606;
+}
+
+body[data-game="vibe_scale"] .room-mini-chip {
+  background: #0f4c5c;
+  border-color: #22d3ee;
+  color: #f5f2e4;
+}
+
+body[data-game="vibe_scale"] .timer-fill {
+  background: #22d3ee;
+}
+
+body[data-game="vibe_scale"] .timer-text {
+  color: #67e8f9;
+}
+
+body[data-game="vibe_scale"] .vs-lab {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.7rem, 1.5dvb, 1.1rem);
+  inline-size: 100%;
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  padding: clamp(0.2rem, 0.9dvb, 0.6rem);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Warm Cream Graph-Paper Clipboard */
+body[data-game="vibe_scale"] .vs-clipboard,
+body.role-tv[data-game="vibe_scale"] .card.card-accent,
+body.role-tv[data-game="vibe_scale"] .card.card-amber {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.35rem, 2.5dvb, 1.75rem) clamp(1rem, 2.4vw, 1.65rem) clamp(0.95rem, 2dvb, 1.35rem);
+  background:
+    linear-gradient(rgba(15, 76, 92, 0.14) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, rgba(15, 76, 92, 0.14) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(rgba(15, 76, 92, 0.08) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(15, 76, 92, 0.08) 1px, transparent 1px) 0 0 / 20px 20px,
+    #f5f2e4;
+  color: #0c2c33;
+  border: 4px solid #070606;
+  border-radius: 10px;
+  box-shadow: 7px 7px 0 #070606;
+}
+
+/* Brushed steel clipboard clip decoration at top center */
+body[data-game="vibe_scale"] .vs-clipboard::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -14px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  inline-size: min(140px, 38%);
+  block-size: 22px;
+  background: linear-gradient(180deg var(--in-oklab), #cbd5e1 0%, #94a3b8 55%, #64748b 100%);
+  border: 3px solid #070606;
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(7, 6, 6, 0.65);
+  pointer-events: none;
+}
+
+body[data-game="vibe_scale"] .vs-clipboard h1,
+body[data-game="vibe_scale"] .vs-clipboard h2,
+body[data-game="vibe_scale"] .vs-clipboard .prompt-headline,
+body[data-game="vibe_scale"] .vs-clipboard .section-title,
+body[data-game="vibe_scale"] .vs-clipboard .vibe-ends,
+body[data-game="vibe_scale"] .vs-clipboard p,
+body.role-tv[data-game="vibe_scale"] .card .prompt-headline,
+body.role-tv[data-game="vibe_scale"] .card .section-title,
+body.role-tv[data-game="vibe_scale"] .card .vibe-ends {
+  color: #0c2c33;
+}
+
+body[data-game="vibe_scale"] .standing-row {
+  background: #ffffff;
+  color: #0c2c33;
+  border: 2.5px solid #070606;
+  box-shadow: 3px 3px 0 #070606;
+}
+
+body[data-game="vibe_scale"] .standing-score {
+  color: #0f766e;
+}
+
+/* Stamped Lab Specimen Clue Card */
+body[data-game="vibe_scale"] .vs-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  inline-size: min(100%, 720px);
+  margin-inline: auto;
+  padding: 0.85rem 1.25rem;
+  background: #ffffff;
+  color: #0c2c33;
+  border: 3px dashed #0f4c5c;
+  outline: 2.5px solid #070606;
+  outline-offset: 2px;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 rgba(12, 44, 51, 0.25);
+  text-align: center;
+}
+
+body[data-game="vibe_scale"] .vs-specimen .prompt-headline,
+body[data-game="vibe_scale"] .vs-specimen p {
+  color: #0c2c33;
+  font-family: var(--font-display);
+}
+
+/* Analog Lab Dial Gauge Housing & Needle */
+body[data-game="vibe_scale"] .vs-dial-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  inline-size: min(100%, 420px);
+  margin-inline: auto;
+  padding: 0.75rem 1rem 0.65rem;
+  background: #08242b;
+  color: #f5f2e4;
+  border: 4px solid #070606;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 2px #22d3ee, 5px 5px 0 #070606;
+}
+
+body[data-game="vibe_scale"] .vs-dial-svg {
+  inline-size: 100%;
+  max-inline-size: 360px;
+  block-size: auto;
+  overflow: visible;
+}
+
+body[data-game="vibe_scale"] .vs-dial-needle {
+  transform-box: view-box;
+  transform-origin: 120px 116px;
+  transition: transform 680ms var(--ease-spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-game="vibe_scale"] .vs-dial-needle {
+    transition: none;
+  }
+}
+
+/* Retro Dial Target Readout on Phone */
+body[data-game="vibe_scale"] .vs-meter-target,
+body[data-game="vibe_scale"] .target-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.9rem 1.25rem;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(34, 211, 238, 0.05) 0 2px,
+      transparent 2px 4px
+    ),
+    #08242b;
+  color: #ffd23f;
+  border: 4px solid #22d3ee;
+  outline: 3px solid #070606;
+  border-radius: 12px;
+  box-shadow: inset 0 0 20px rgba(34, 211, 238, 0.2), 5px 5px 0 #070606;
+}
+
+body[data-game="vibe_scale"] .vs-meter-target .target-dial-num,
+body[data-game="vibe_scale"] .target-dial .target-dial-num {
+  color: #ffd23f;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px rgba(255, 210, 63, 0.35);
+}
+
+body[data-game="vibe_scale"] .vibe-slider {
+  accent-color: #22d3ee;
+}
+
+body[data-game="vibe_scale"] .vibe-slider-readout {
+  color: #67e8f9;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Enamel Lab Pins on Spectrum Track (preserve collision-free inline packing!) */
+body[data-game="vibe_scale"] .spectrum-wrap {
+  position: relative;
+  padding-inline: 1.25rem;
+}
+
+body[data-game="vibe_scale"] .spectrum-track {
+  block-size: 28px;
+  border: 3.5px solid #070606;
+  border-radius: 999px;
+  background: linear-gradient(90deg var(--in-oklch), #f59e0b 0%, #22d3ee 50%, #e11d48 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 3px 3px 0 #070606;
+}
+
+body[data-game="vibe_scale"] .pin-dot {
+  border: 3px solid #070606;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 3px 0 rgba(7, 6, 6, 0.7);
+  background: #22d3ee;
+}
+
+body[data-game="vibe_scale"] .spectrum-pin-target .pin-dot {
+  background: #ffd23f;
+  border: 3px solid #070606;
+}
+
+body[data-game="vibe_scale"] .pin-tag {
+  border: 2.5px solid #070606;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 #070606;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-game="vibe_scale"] .spectrum-pin-target .pin-tag {
+  background: #ffd23f;
+  color: #0c2c33;
+  border-color: #070606;
+}
+
+body[data-game="vibe_scale"] .spectrum-pin-guess .pin-tag {
+  background: #0c2c33;
+  color: #f5f2e4;
+  border-color: #070606;
+}
+
+/* =====================================================================
+ * 5. SLIDE SABOTAGE — Bright Corporate Keynote Projector (Talking Points)
+ * ===================================================================== */
+
+body[data-game="slide_sabotage"] {
+  --ss-navy: #162447;
+  --ss-ivory: #fcfaf2;
+  --ss-graphite: #334155;
+  --ss-aluminum: #cbd5e1;
+  --ss-yellow: #ffd23f;
+  --ss-coral: #e11d48;
+  --ss-cheer: #10b981;
+  --brand-pill-bg: #fcfaf2;
+  --brand-pill-ink: #162447;
+  --focus-ring: 3px solid #ffd23f;
+  --meter-track: #0f172a;
+  --meter-fill: #10b981;
+  --meter-ink: #052e16;
+  --bg-stage: #121e3b;
+}
+
+body[data-game="slide_sabotage"] .stinger-banner {
+  --stinger-bg: #fcfaf2;
+  --stinger-ink: #162447;
+  --stinger-stripe: #e11d48;
+}
+
+body[data-game="slide_sabotage"] .stage-backdrop-img {
+  opacity: 0.92;
+  filter: saturate(1.08) contrast(1.05);
+}
+
+body[data-game="slide_sabotage"] .stage-scrim {
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    rgba(22, 36, 71, 0.34) 0%,
+    rgba(18, 30, 59, 0.26) 52%,
+    rgba(12, 20, 42, 0.44) 100%
+  );
+}
+
+body.role-player[data-game="slide_sabotage"] .stage-bg-phone {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(180deg var(--in-oklab), #1e293b 0%, #0f172a 100%);
+}
+
+body.role-tv[data-game="slide_sabotage"] .topbar,
+body.role-player[data-game="slide_sabotage"] .phone-topbar {
+  background: #121e3b;
+  border-block-end: 3px solid #cbd5e1;
+  box-shadow: 0 3px 0 #070606;
+}
+
+body[data-game="slide_sabotage"] .room-mini-chip {
+  background: #1e2f56;
+  border-color: #cbd5e1;
+  color: #fcfaf2;
+}
+
+/* BRIGHT IVORY Keynote Projector Slide */
+body[data-game="slide_sabotage"] .slide-deck,
+body[data-game="slide_sabotage"] .slide-deck.ss-projector {
+  position: relative;
+  background: #fcfaf2;
+  color: #162447;
+  border: 8px solid #334155;
+  outline: 3.5px solid #070606;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px #cbd5e1,
+    0 10px 0 #070606,
+    0 20px 38px rgba(0, 0, 0, 0.42);
+  padding: clamp(1rem, 2.2dvb, 1.5rem) clamp(1rem, 2.4vw, 1.85rem);
+  gap: 0.65rem;
+}
+
+/* Top corporate keynote accent stripe */
+body[data-game="slide_sabotage"] .slide-deck::before,
+body[data-game="slide_sabotage"] .slide-deck.ss-projector::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 9px;
+  background: linear-gradient(90deg, #162447 0 64%, #e11d48 64% 84%, #eab308 84% 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+body[data-game="slide_sabotage"] .slide-motif {
+  opacity: 0.08;
+  color: #162447;
+}
+
+body[data-game="slide_sabotage"] .slide-caption,
+body[data-game="slide_sabotage"] .slide-deck.has-slide-art .slide-caption {
+  color: #162447;
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-shadow: none;
+}
+
+body[data-game="slide_sabotage"] .slide-art-frame {
+  background: #0f172a;
+  border: 4px solid #162447;
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 rgba(22, 36, 71, 0.25);
+}
+
+body.role-tv[data-game="slide_sabotage"] .slide-art-frame {
+  max-block-size: min(286px, 39dvb);
+  inline-size: min(100%, 520px);
+}
+
+body[data-game="slide_sabotage"] .slide-deck .pill-amber {
+  background: #162447;
+  color: #fcfaf2;
+  border: 2px solid #070606;
+}
+
+body[data-game="slide_sabotage"] .slide-deck .pill-ghost {
+  background: #e2e8f0;
+  color: #162447;
+  border: 2px solid #64748b;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-game="slide_sabotage"] .reaction-pill {
+  background: #162447;
+  color: #fcfaf2;
+  border: 2.5px solid #070606;
+  box-shadow: 3px 3px 0 rgba(22, 36, 71, 0.28);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Red Laser-Pointer Corner Dot (slow opacity pulse, << 3 flashes/sec) */
+body[data-game="slide_sabotage"] .ss-laser-dot {
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline-end: 20px;
+  z-index: 4;
+  inline-size: 13px;
+  block-size: 13px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 1.5px solid #7f1d1d;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.32), 0 0 12px rgba(239, 68, 68, 0.9);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-game="slide_sabotage"] .ss-laser-dot {
+    animation: gs-laser-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+/* Phone Assistant AV Sabotage Control Booth */
+body[data-game="slide_sabotage"] .ss-booth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  padding: 1rem 0.95rem 1.1rem;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(180deg var(--in-oklab), #273244 0%, #111827 100%);
+  color: #f8fafc;
+  border: 4px solid #64748b;
+  outline: 3px solid #070606;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), 6px 6px 0 #070606;
+}
+
+body[data-game="slide_sabotage"] .ss-booth-card .section-title {
+  color: #ffd23f;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body[data-game="slide_sabotage"] .ss-booth-card .btn-secondary {
+  background: #334155;
+  color: #f8fafc;
+  border: 2.5px solid #070606;
+  box-shadow: 0 3px 0 #070606;
+}
+
+body[data-game="slide_sabotage"] .ss-booth-card .btn-amber {
+  background: #ffd23f;
+  color: #111827;
+  border: 3px solid #070606;
+  box-shadow: 0 5px 0 #070606;
+}
+
+body[data-game="slide_sabotage"] .ss-booth-card .btn-coral {
+  background: #e11d48;
+  color: #ffffff;
+  border: 3px solid #070606;
+  box-shadow: 0 5px 0 #070606;
+}
+
+body[data-game="slide_sabotage"] .slide-choice-card {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2.5px solid #475569;
+  box-shadow: 3px 3px 0 #070606;
+}
+
+body[data-game="slide_sabotage"] .slide-choice-card .slide-choice-label {
+  color: #e2e8f0;
+}
+
+body[data-game="slide_sabotage"] .slide-choice-card.is-selected {
+  background: #1e293b;
+  border-color: #ffd23f;
+  box-shadow: 0 0 0 2px #ffd23f, 4px 4px 0 #070606;
+}
+
+/* Chunky Side-by-Side Arcade CHEER / GROAN Paddles */
+body[data-game="slide_sabotage"] .ss-audience-paddles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  inline-size: 100%;
+}
+
+body[data-game="slide_sabotage"] .ss-audience-paddles > .btn,
+body[data-game="slide_sabotage"] .ss-audience-paddles > button {
+  min-block-size: 74px;
+  border: 4px solid #070606;
+  border-radius: 14px;
+  box-shadow: 0 7px 0 #070606;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 90ms var(--ease-out), box-shadow 90ms var(--ease-out), filter 120ms var(--ease-out);
+}
+
+body[data-game="slide_sabotage"] .ss-audience-paddles > :first-child {
+  background: #10b981;
+  color: #052e16;
+}
+
+body[data-game="slide_sabotage"] .ss-audience-paddles > :last-child {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+body[data-game="slide_sabotage"] .ss-audience-paddles > .btn:active:not(:disabled),
+body[data-game="slide_sabotage"] .ss-audience-paddles > button:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #070606;
+}
+
+/* =====================================================================
+ * Accessibility Floors (Forced Colors & High Contrast)
+ * ===================================================================== */
+
+@media (forced-colors: active) {
+  body[data-game] .qc-placard,
+  body[data-game] .qc-prompt-banner,
+  body[data-game] .bf-monitor,
+  body[data-game] .bf-tile,
+  body[data-game] .dd-corner-champ,
+  body[data-game] .dd-corner-challenger,
+  body[data-game] .vs-clipboard,
+  body[data-game] .vs-specimen,
+  body[data-game] .slide-deck.ss-projector,
+  body[data-game] .ss-booth-card,
+  body[data-game] .host-quip-bubble,
+  body[data-game] .stinger-banner,
+  body[data-game] .game-brand-pill {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  body[data-game] .stage-scrim {
+    background: rgba(7, 6, 6, 0.72);
+  }
+}
+
+/* game-themes-2.css — Bespoke TV & Phone Game-Show Worlds (Games 6–11)
+ *
+ * Worlds:
+ *   6. clue_babble      — Magnetic Fridge-Poetry Board (brushed teal steel & pastel magnets)
+ *   7. flea_market      — Eccentric Antique Auction House (velvet burgundy, brass & parchment)
+ *   8. housemate_chaos  — Reality-TV Confessional Broadcast (sunset pop, camcorder HUD & chyron)
+ *   9. sort_sprint      — Arcade Factory Conveyor Chute (industrial slate, hazard tape & crates)
+ *  10. chores_from_hell — 1950s Retro Kitchen Fridge Chart (checker awning, enamel & devil deals)
+ *  11. dream_deck       — Candlelit Storybook Velvet Tabletop (plum velvet & antique gold filigree)
+ *
+ * Invariants:
+ *   - Uses base tokens from ./antislop-motion.css (--border-ink, --accent-*, --ease-spring, --ease-bounce, --dur-*)
+ *   - All animations strictly gated inside @media (prefers-reduced-motion: no-preference)
+ *   - Zero `transition: all` (explicit composited properties only)
+ *   - >= 4.5:1 contrast on every surface (dark ink on bright paper/yellow/cream, bone cream on deep surfaces)
+ *   - Never overrides .visually-hidden (.native-meter.visually-hidden remains strictly hidden)
+ *   - Preserves Dream Deck structural/layout contracts (.dream-gallery-tv, .dream-hand-grid,
+ *     .dream-card-frame, .dream-crown-badge, .dream-delta-pill, .dream-mine-stamp,
+ *     .dream-zoom-btn, dialog.dream-lightbox)
+ */
+
+/* =====================================================================
+ * GAME 6: CLUE BABBLE — Magnetic Fridge-Poetry Board
+ * ===================================================================== */
+body[data-game="clue_babble"] {
+  --world-bg: #143b47;
+  --world-bg-deep: #0b242c;
+  --world-chrome: #dce5ea;
+  --world-chrome-mid: #9fb0ba;
+  --world-chrome-dark: #4f636e;
+  --world-ink: #152028;
+  --world-cream: #f4f8fa;
+  background-color: var(--world-bg);
+  color: var(--world-cream);
+}
+
+body[data-game="clue_babble"] .stage-bg {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 4px
+    ),
+    radial-gradient(ellipse 90% 70% at 22% 18%, rgba(86, 178, 198, 0.28), transparent 60%),
+    linear-gradient(155deg, #1b5060 0%, #143b47 48%, #0d2a33 100%);
+}
+
+body[data-game="clue_babble"] .stage-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 36, 44, 0.34) 0%,
+    rgba(14, 43, 52, 0.22) 50%,
+    rgba(9, 28, 34, 0.56) 100%
+  );
+}
+
+body[data-game="clue_babble"] .stage-backdrop-img {
+  opacity: 0.28;
+  filter: saturate(0.75) hue-rotate(-10deg) contrast(1.05);
+}
+
+body[data-game="clue_babble"] .topbar,
+body[data-game="clue_babble"] .phone-topbar {
+  background: #0d2a33;
+  border-block-end: 3px solid var(--border-ink);
+  box-shadow: 0 3px 0 rgba(212, 232, 238, 0.22);
+}
+
+body[data-game="clue_babble"] .cb-board {
+  position: relative;
+  border: 6px solid var(--world-chrome-mid);
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(21, 32, 40, 0.03) 0 1px,
+      transparent 1px 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0 2px,
+      transparent 2px 6px
+    ),
+    linear-gradient(145deg, #f3f7f9 0%, #e1edf1 52%, #d3e3e8 100%);
+  color: var(--world-ink);
+  box-shadow:
+    inset 0 0 0 3px var(--world-chrome-dark),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    6px 6px 0 var(--border-ink);
+  padding: clamp(0.8rem, 1.8vw, 1.2rem);
+  overflow-x: clip;
+  gap: 0.7rem;
+}
+
+/* Subtle brushed-chrome refrigerator handle accent */
+body[data-game="clue_babble"] .cb-board::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.85rem;
+  inline-size: 46px;
+  block-size: 8px;
+  border-radius: 4px;
+  border: 2px solid var(--border-ink);
+  background: linear-gradient(180deg, #ffffff 0%, #b5c5cf 60%, #7d929e 100%);
+  box-shadow: 2px 2px 0 rgba(21, 32, 40, 0.3);
+  pointer-events: none;
+}
+
+/* Dark crisp ink for headings/notes placed directly on bright whiteboard */
+body.role-tv[data-game="clue_babble"] .cb-board .section-title,
+body.role-tv[data-game="clue_babble"] .cb-board .prompt-headline,
+body.role-tv[data-game="clue_babble"] .cb-board .stage-title,
+body[data-game="clue_babble"] .cb-board .duel-grid > .card .field-label,
+body[data-game="clue_babble"] .cb-board .duel-grid > .card label {
+  color: var(--world-ink);
+}
+
+body.role-tv[data-game="clue_babble"] .cb-board .muted,
+body.role-tv[data-game="clue_babble"] .cb-board .small-note {
+  color: #364f5a;
+}
+
+body.role-player[data-game="clue_babble"] .cb-board .field-label,
+body.role-player[data-game="clue_babble"] .cb-board label {
+  color: #f6f1e7;
+}
+
+body[data-game="clue_babble"] .cb-board .pill-ghost {
+  background: #cfe0e6;
+  color: var(--world-ink);
+  border: 1.5px solid var(--world-chrome-dark);
+}
+
+/* Inner column panels inside TV board */
+body[data-game="clue_babble"] .cb-board .duel-grid > .card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 2.5px dashed #698692;
+  border-radius: 8px;
+  color: var(--world-ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9);
+  padding: 0.75rem 0.9rem;
+}
+
+body[data-game="clue_babble"].role-tv .cb-board {
+  padding: 0.75rem 1rem;
+  gap: 0.55rem;
+}
+
+body[data-game="clue_babble"] .clue-feed,
+body[data-game="clue_babble"] .guess-feed {
+  gap: 0.55rem;
+}
+
+/* Fridge-Poetry Pastel Magnet Clues */
+body[data-game="clue_babble"] .cb-magnet-clue,
+body[data-game="clue_babble"] .clue-feed > .feed-item:not(.feed-item-guess) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  max-inline-size: 100%;
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  border: 2px solid var(--border-ink);
+  border-inline-start: 2px solid var(--border-ink);
+  background: #fff6c8;
+  color: var(--world-ink);
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(0.94rem, 0.86rem + 0.35vw, 1.12rem);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 4px 0 #1f2e37,
+    2px 6px 0 rgba(7, 6, 6, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.78);
+  transform: rotate(-1.1deg);
+  overflow-wrap: anywhere;
+}
+
+body[data-game="clue_babble"] .cb-magnet-clue:nth-child(4n + 2),
+body[data-game="clue_babble"] .clue-feed > .feed-item:not(.feed-item-guess):nth-child(4n + 2) {
+  background: #d8f3dc;
+  transform: rotate(1.1deg);
+}
+
+body[data-game="clue_babble"] .cb-magnet-clue:nth-child(4n + 3),
+body[data-game="clue_babble"] .clue-feed > .feed-item:not(.feed-item-guess):nth-child(4n + 3) {
+  background: #fce1e4;
+  transform: rotate(-0.8deg);
+}
+
+body[data-game="clue_babble"] .cb-magnet-clue:nth-child(4n + 4),
+body[data-game="clue_babble"] .clue-feed > .feed-item:not(.feed-item-guess):nth-child(4n + 4) {
+  background: #e0f2fe;
+  transform: rotate(1.2deg);
+}
+
+/* Keep tilt gentler on narrow phones to prevent edge crowding */
+@media (max-width: 520px) {
+  body[data-game="clue_babble"] .cb-magnet-clue,
+  body[data-game="clue_babble"] .cb-magnet-clue:nth-child(n),
+  body[data-game="clue_babble"] .cb-sticky-guess,
+  body[data-game="clue_babble"] .cb-sticky-guess:nth-child(n) {
+    transform: rotate(-0.45deg);
+  }
+  body[data-game="clue_babble"] .cb-magnet-clue:nth-child(2n),
+  body[data-game="clue_babble"] .cb-sticky-guess:nth-child(2n) {
+    transform: rotate(0.45deg);
+  }
+}
+
+/* Canary-Yellow Sticky-Note Guesses with masking tape strip */
+body[data-game="clue_babble"] .cb-sticky-guess,
+body[data-game="clue_babble"] .guess-feed > .feed-item-guess {
+  position: relative;
+  padding: 0.62rem 0.85rem 0.5rem;
+  margin-block-start: 0.25rem;
+  border-radius: 2px 2px 6px 2px;
+  border: 2px solid #997900;
+  border-inline-start: 5px solid #c99700;
+  background: linear-gradient(165deg, #fff099 0%, #ffe97f 65%, #f8da57 100%);
+  color: var(--world-ink);
+  font-weight: 850;
+  font-size: 0.96rem;
+  box-shadow:
+    3px 4px 0 rgba(21, 32, 40, 0.42),
+    inset 0 -3px 0 rgba(168, 128, 0, 0.18);
+  transform: rotate(0.9deg);
+  overflow-wrap: anywhere;
+}
+
+body[data-game="clue_babble"] .cb-sticky-guess:nth-child(2n),
+body[data-game="clue_babble"] .guess-feed > .feed-item-guess:nth-child(2n) {
+  transform: rotate(-0.85deg);
+  background: linear-gradient(165deg, #fff3a6 0%, #ffe570 70%, #f5d24d 100%);
+}
+
+body[data-game="clue_babble"] .cb-sticky-guess::before,
+body[data-game="clue_babble"] .guess-feed > .feed-item-guess::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-start: 50%;
+  inline-size: 46px;
+  block-size: 13px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 252, 235, 0.78);
+  border: 1px solid rgba(133, 110, 62, 0.42);
+  box-shadow: 0 1px 1px rgba(21, 32, 40, 0.16);
+  pointer-events: none;
+}
+
+/* Secret Word Amber/Cream Plaque */
+body[data-game="clue_babble"] .cb-secret-card {
+  position: relative;
+  border: 3px solid var(--border-ink);
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(247, 183, 49, 0.12) 0 8px,
+      transparent 8px 16px
+    ),
+    linear-gradient(180deg, #fff7d6 0%, #ffe99e 100%);
+  color: #1f1408;
+  box-shadow:
+    inset 0 0 0 2px #c2870e,
+    5px 5px 0 var(--border-ink);
+  padding: 0.9rem 1.05rem;
+}
+
+body[data-game="clue_babble"] .cb-secret-card .stage-title,
+body[data-game="clue_babble"] .cb-secret-card .brand-display,
+body[data-game="clue_babble"] .cb-secret-card .prompt-headline {
+  color: #1f1408;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+body[data-game="clue_babble"] .cb-secret-card .small-note,
+body[data-game="clue_babble"] .cb-secret-card .muted {
+  color: #4a3515;
+}
+
+body[data-game="clue_babble"] .secret-code-box {
+  background: #fffcf0;
+  color: #152028;
+  border: 3px solid var(--border-ink);
+  box-shadow: inset 0 2px 5px rgba(21, 32, 40, 0.12), 3px 3px 0 #0b242c;
+}
+
+/* Tactile Phone Magnet Word-Bank Tiles */
+body[data-game="clue_babble"] .cb-phone-magnets .pill-picker,
+body[data-game="clue_babble"] .cb-phone-magnets {
+  gap: 0.48rem;
+}
+
+body[data-game="clue_babble"] .cb-phone-magnets .word-pill,
+body[data-game="clue_babble"] .word-pill {
+  border-radius: 4px;
+  border: 2px solid var(--border-ink);
+  background: #f6fbff;
+  color: #0f2329;
+  font-weight: 900;
+  box-shadow:
+    0 4px 0 #1f333d,
+    2px 5px 0 rgba(7, 6, 6, 0.35),
+    inset 0 2px 0 #ffffff;
+  transition:
+    transform var(--dur-press, 90ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-press, 90ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+body[data-game="clue_babble"] .cb-phone-magnets .word-pill:nth-child(3n + 2),
+body[data-game="clue_babble"] .word-pill:nth-child(3n + 2) {
+  background: #e2f7e7;
+}
+
+body[data-game="clue_babble"] .cb-phone-magnets .word-pill:nth-child(3n + 3),
+body[data-game="clue_babble"] .word-pill:nth-child(3n + 3) {
+  background: #ffe9ec;
+}
+
+body[data-game="clue_babble"] .cb-phone-magnets .word-pill.is-template,
+body[data-game="clue_babble"] .word-pill.is-template {
+  background: #fff2b2;
+  color: #1f1408;
+  border-color: var(--border-ink);
+  box-shadow:
+    0 4px 0 #8f6b00,
+    2px 5px 0 rgba(7, 6, 6, 0.35),
+    inset 0 2px 0 #fffbe6;
+}
+
+body[data-game="clue_babble"] .word-pill:hover:not(:disabled) {
+  transform: translateY(-2px) rotate(-1deg);
+  filter: none;
+  background-color: #ffffff;
+}
+
+body[data-game="clue_babble"] .word-pill:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1f333d;
+}
+
+body[data-game="clue_babble"].role-player .card {
+  background: #10323c;
+  border-color: #8eb5c2;
+  color: var(--world-cream);
+}
+
+body[data-game="clue_babble"].role-player .card.cb-secret-card {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(247, 183, 49, 0.12) 0 8px,
+      transparent 8px 16px
+    ),
+    linear-gradient(180deg, #fff7d6 0%, #ffe99e 100%);
+  border-color: var(--border-ink);
+  color: #1f1408;
+}
+
+/* =====================================================================
+ * GAME 7: FLEA MARKET — Eccentric Antique Auction House
+ * ===================================================================== */
+body[data-game="flea_market"] {
+  --world-velvet: #34111c;
+  --world-velvet-deep: #1d0910;
+  --world-brass: #dca028;
+  --world-brass-dark: #8f6110;
+  --world-parchment: #f8edd4;
+  --world-parchment-deep: #ebd9b4;
+  --world-ink: #24170c;
+  --world-cream: #faf0dc;
+  background-color: var(--world-velvet-deep);
+  color: var(--world-cream);
+}
+
+body[data-game="flea_market"] .stage-bg {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 24%, rgba(220, 160, 40, 0.2), transparent 62%),
+    radial-gradient(ellipse 90% 80% at 50% 85%, rgba(16, 4, 8, 0.72), transparent 70%),
+    linear-gradient(180deg, #3b1320 0%, #34111c 38%, #1d0910 100%);
+}
+
+body[data-game="flea_market"] .stage-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(29, 9, 16, 0.34) 0%,
+    rgba(52, 17, 28, 0.2) 50%,
+    rgba(19, 6, 11, 0.62) 100%
+  );
+}
+
+body[data-game="flea_market"] .stage-backdrop-img {
+  opacity: 0.3;
+  filter: sepia(0.35) saturate(0.9);
+}
+
+body[data-game="flea_market"] .topbar,
+body[data-game="flea_market"] .phone-topbar {
+  background: #220a12;
+  border-block-end: 3px solid var(--world-brass);
+}
+
+/* Gilded Auction Stage Frame */
+body[data-game="flea_market"] .fm-auction {
+  position: relative;
+  border: 4px solid var(--world-brass);
+  border-radius: 8px;
+  outline: 2px solid var(--border-ink);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(220, 160, 40, 0.14), transparent 55%),
+    linear-gradient(180deg, #38121e 0%, #240b13 100%);
+  color: var(--world-cream);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 224, 150, 0.35),
+    inset 0 0 28px rgba(10, 2, 5, 0.45),
+    6px 6px 0 var(--border-ink);
+  padding: clamp(0.75rem, 1.8vw, 1.15rem);
+  overflow-x: clip;
+  gap: 0.7rem;
+}
+
+body[data-game="flea_market"] .fm-auction .prompt-headline,
+body[data-game="flea_market"] .fm-auction .stage-title {
+  color: #fde8b4;
+  text-shadow: 2px 2px 0 var(--border-ink);
+}
+
+body[data-game="flea_market"] .market-grid {
+  gap: 0.75rem;
+}
+
+/* Aged Warm Parchment Auction Lot Card */
+body[data-game="flea_market"] .fm-lot-card,
+body[data-game="flea_market"] .market-card {
+  position: relative;
+  border: 3px solid var(--world-brass);
+  border-radius: 5px;
+  outline: 2px solid var(--world-ink);
+  outline-offset: -7px;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.55), transparent 65%),
+    linear-gradient(165deg, #fbf3df 0%, var(--world-parchment) 60%, var(--world-parchment-deep) 100%);
+  color: var(--world-ink);
+  padding: 0.9rem 0.95rem 0.85rem;
+  box-shadow:
+    0 0 0 2px var(--border-ink),
+    4px 5px 0 var(--border-ink);
+  gap: 0.45rem;
+  overflow: clip;
+}
+
+body[data-game="flea_market"] .fm-lot-card .section-title,
+body[data-game="flea_market"] .fm-lot-card .phone-prompt,
+body[data-game="flea_market"] .market-card .section-title,
+body[data-game="flea_market"] .market-card .phone-prompt {
+  color: var(--world-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+body[data-game="flea_market"] .fm-lot-card .small-note,
+body[data-game="flea_market"] .fm-lot-card .muted,
+body[data-game="flea_market"] .market-card .small-note,
+body[data-game="flea_market"] .market-card .muted {
+  color: #543a24;
+}
+
+body[data-game="flea_market"] .fm-lot-card .feed-item,
+body[data-game="flea_market"] .market-card .feed-item {
+  background: rgba(143, 97, 16, 0.12);
+  border-inline-start: 3px solid var(--world-brass-dark);
+  color: var(--world-ink);
+  font-size: 0.86rem;
+  padding: 0.35rem 0.55rem;
+}
+
+body[data-game="flea_market"] .market-card .pill-ghost {
+  background: #e5d2aa;
+  color: var(--world-ink);
+  border: 1.5px solid #8f6110;
+}
+
+/* Crisp antique image mat frame */
+body[data-game="flea_market"] .market-art-frame {
+  background: #24120c;
+  border: 3px solid var(--world-brass-dark);
+  outline: 4px solid #fff8e8;
+  outline-offset: -4px;
+  padding: 4px;
+  box-shadow: 0 3px 0 rgba(36, 23, 12, 0.38);
+}
+
+/* LOT #1 Riveted Brass Plaque */
+body[data-game="flea_market"] .fm-lot-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.35rem;
+  padding: 0.22rem 0.72rem;
+  border-radius: 3px;
+  border: 2px solid var(--border-ink);
+  background: linear-gradient(180deg, #f3c65f 0%, var(--world-brass) 55%, #b57d16 100%);
+  color: #1f1406;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.75),
+    2px 2px 0 var(--border-ink);
+}
+
+body[data-game="flea_market"] .fm-lot-badge::before,
+body[data-game="flea_market"] .fm-lot-badge::after {
+  content: "";
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: #4e3508;
+  border: 1px solid rgba(255, 245, 210, 0.65);
+  flex-shrink: 0;
+}
+
+/* Punched Manila String Price Tag */
+body[data-game="flea_market"] .fm-tag,
+body[data-game="flea_market"] .price-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.42rem;
+  padding: 0.28rem 0.78rem 0.28rem 1.25rem;
+  border-radius: 3px 6px 6px 3px;
+  border: 2px solid var(--world-ink);
+  background: linear-gradient(160deg, #fae5aa 0%, #f5d88e 70%, #e7c267 100%);
+  color: var(--world-ink);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 2px 3px 0 rgba(36, 23, 12, 0.48);
+  transform: rotate(-1.5deg);
+}
+
+body[data-game="flea_market"] .fm-tag::before,
+body[data-game="flea_market"] .price-tag::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.42rem;
+  inset-block-start: 50%;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: #fff9ea;
+  border: 2px solid #754e10;
+  transform: translateY(-50%);
+}
+
+/* Haggled Markdown Slash + Bright Emerald Discount Badge */
+body[data-game="flea_market"] .fm-tag.is-haggled {
+  background: linear-gradient(160deg, #f3e6c4 0%, #e8d29e 100%);
+  border-color: #9f1212;
+  padding-inline-end: 0.65rem;
+  background-image:
+    linear-gradient(
+      -12deg,
+      transparent 45%,
+      rgba(198, 32, 32, 0.78) 46%,
+      rgba(198, 32, 32, 0.78) 54%,
+      transparent 55%
+    ),
+    linear-gradient(160deg, #f3e6c4 0%, #e8d29e 100%);
+}
+
+body[data-game="flea_market"] .fm-tag.is-haggled::after {
+  content: "DEAL!";
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.36rem;
+  border-radius: 2px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--accent-emerald, #24d17e);
+  color: #092416;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  transform: rotate(3deg);
+  box-shadow: 1px 1px 0 var(--border-ink);
+}
+
+/* Bold Diagonal Crimson SOLD! Rubber Appraisal Stamp */
+body[data-game="flea_market"] .fm-sold-stamp {
+  position: absolute;
+  inset-block-start: 0.65rem;
+  inset-inline-end: 0.55rem;
+  z-index: 3;
+  padding: 0.24rem 0.6rem;
+  border: 3.5px solid #b41d1d;
+  outline: 1.5px dashed rgba(180, 29, 29, 0.65);
+  outline-offset: -4px;
+  border-radius: 4px;
+  background: rgba(255, 248, 232, 0.92);
+  color: #9e1515;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 rgba(36, 23, 12, 0.35);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* Compact TV Auction Row Fit */
+body[data-game="flea_market"].role-tv .fm-auction {
+  padding: 0.7rem 0.95rem;
+  gap: 0.5rem;
+}
+
+body[data-game="flea_market"].role-tv .market-art-frame {
+  max-inline-size: 112px;
+}
+
+body[data-game="flea_market"].role-tv .market-card {
+  padding: 0.68rem 0.78rem;
+  gap: 0.35rem;
+}
+
+body[data-game="flea_market"].role-player .card {
+  border-color: var(--world-brass);
+  background: #2b0f18;
+  color: var(--world-cream);
+}
+
+body[data-game="flea_market"].role-player .market-card.market-card-inline {
+  background: linear-gradient(165deg, #fbf3df 0%, var(--world-parchment) 100%);
+  color: var(--world-ink);
+}
+
+/* =====================================================================
+ * GAME 8: HOUSEMATE CHAOS — Reality-TV Confessional Broadcast
+ * ===================================================================== */
+body[data-game="housemate_chaos"] {
+  --hc-magenta: #ff2e63;
+  --hc-magenta-deep: #c41243;
+  --hc-turquoise: #08d9d6;
+  --hc-turquoise-ink: #042526;
+  --hc-gold: #ffbe0b;
+  --hc-gold-ink: #1a1004;
+  --hc-plum: #1b0c1c;
+  --hc-card: #fff9fb;
+  --hc-ink: #1f0e1a;
+  background-color: var(--hc-plum);
+  color: #fff6fa;
+}
+
+body[data-game="housemate_chaos"] .stage-bg {
+  background:
+    radial-gradient(ellipse 68% 55% at 15% 18%, rgba(255, 46, 99, 0.42), transparent 62%),
+    radial-gradient(ellipse 62% 52% at 88% 22%, rgba(8, 217, 214, 0.32), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 50% 96%, rgba(255, 190, 11, 0.24), transparent 62%),
+    linear-gradient(155deg, #2d0e28 0%, #1b0c1c 52%, #0e1e26 100%);
+}
+
+body[data-game="housemate_chaos"] .stage-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(27, 12, 28, 0.32) 0%,
+    rgba(27, 12, 28, 0.2) 50%,
+    rgba(14, 24, 30, 0.56) 100%
+  );
+}
+
+body[data-game="housemate_chaos"] .stage-backdrop-img {
+  opacity: 0.3;
+  filter: saturate(1.18) contrast(1.06);
+}
+
+body[data-game="housemate_chaos"] .topbar,
+body[data-game="housemate_chaos"] .phone-topbar {
+  background: #1a0b1b;
+  border-block-end: 3px solid var(--hc-magenta);
+  box-shadow: 0 3px 0 rgba(8, 217, 214, 0.45);
+}
+
+/* Broadcast Monitor Wrapper with Camcorder Viewfinder L-Brackets */
+body[data-game="housemate_chaos"] .hc-cam {
+  position: relative;
+  border: 3px solid var(--hc-turquoise);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(27, 12, 28, 0.88) 0%, rgba(18, 22, 32, 0.9) 100%);
+  color: #fff6fa;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 46, 99, 0.28),
+    6px 6px 0 var(--border-ink);
+  padding: clamp(0.85rem, 1.9vw, 1.25rem);
+  overflow-x: clip;
+  gap: 0.65rem;
+}
+
+body[data-game="housemate_chaos"] .hc-cam::before,
+body[data-game="housemate_chaos"] .hc-cam::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+body[data-game="housemate_chaos"] .hc-cam::before {
+  background:
+    linear-gradient(var(--hc-gold), var(--hc-gold)) top left / 22px 3px no-repeat,
+    linear-gradient(var(--hc-gold), var(--hc-gold)) top left / 3px 22px no-repeat,
+    linear-gradient(var(--hc-gold), var(--hc-gold)) top right / 22px 3px no-repeat,
+    linear-gradient(var(--hc-gold), var(--hc-gold)) top right / 3px 22px no-repeat;
+}
+
+body[data-game="housemate_chaos"] .hc-cam::after {
+  background:
+    linear-gradient(var(--hc-turquoise), var(--hc-turquoise)) bottom left / 22px 3px no-repeat,
+    linear-gradient(var(--hc-turquoise), var(--hc-turquoise)) bottom left / 3px 22px no-repeat,
+    linear-gradient(var(--hc-turquoise), var(--hc-turquoise)) bottom right / 22px 3px no-repeat,
+    linear-gradient(var(--hc-turquoise), var(--hc-turquoise)) bottom right / 3px 22px no-repeat;
+}
+
+body[data-game="housemate_chaos"].role-tv .hc-cam {
+  padding: 0.72rem 1rem;
+  gap: 0.5rem;
+}
+
+/* Live Broadcast REC Chyron Bar */
+body[data-game="housemate_chaos"] .hc-rec-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  padding: 0.34rem 0.65rem;
+  border-radius: 3px;
+  border: 2.5px solid var(--border-ink);
+  border-inline-start: 8px solid var(--hc-magenta-deep);
+  background: var(--hc-card);
+  color: var(--hc-ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--border-ink);
+}
+
+body[data-game="housemate_chaos"] .hc-rec-bar > :first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 2px;
+  border: 2px solid var(--border-ink);
+  background: var(--hc-magenta-deep);
+  color: #ffffff;
+}
+
+body[data-game="housemate_chaos"] .hc-rec-dot {
+  display: inline-block;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: #ff476f;
+  border: 1.5px solid #ffffff;
+}
+
+body[data-game="housemate_chaos"] .hc-rec-bar .pill-coral {
+  background: var(--hc-magenta-deep);
+  color: #ffffff;
+  border-color: var(--border-ink);
+}
+
+body[data-game="housemate_chaos"] .hc-rec-bar .pill-amber {
+  background: var(--hc-gold);
+  color: var(--hc-gold-ink);
+}
+
+/* Confessional Gossip Quote Cards */
+body[data-game="housemate_chaos"] .hc-confessional,
+body[data-game="housemate_chaos"] .option-card {
+  position: relative;
+  border: 3px solid var(--border-ink);
+  border-block-start: 6px solid var(--hc-magenta);
+  border-radius: 6px;
+  background: var(--hc-card);
+  color: var(--hc-ink);
+  padding: 0.78rem 0.9rem;
+  box-shadow: 4px 4px 0 var(--hc-turquoise), 6px 6px 0 var(--border-ink);
+  gap: 0.48rem;
+}
+
+body[data-game="housemate_chaos"] .hc-confessional .option-text,
+body[data-game="housemate_chaos"] .option-card .option-text {
+  color: var(--hc-ink);
+  font-weight: 850;
+  line-height: 1.28;
+}
+
+body[data-game="housemate_chaos"] .hc-confessional .small-note,
+body[data-game="housemate_chaos"] .hc-confessional .muted,
+body[data-game="housemate_chaos"] .option-card .small-note,
+body[data-game="housemate_chaos"] .option-card .muted {
+  color: #5b2e49;
+  font-style: italic;
+}
+
+body[data-game="housemate_chaos"] .hc-confessional .pill-peri,
+body[data-game="housemate_chaos"] .option-card .pill-peri {
+  background: var(--hc-turquoise);
+  color: var(--hc-turquoise-ink);
+  border: 1.5px solid var(--border-ink);
+}
+
+body[data-game="housemate_chaos"] .hc-confessional .pill-ghost,
+body[data-game="housemate_chaos"] .option-card .pill-ghost {
+  background: #f5d8e4;
+  color: var(--hc-ink);
+  border: 1.5px solid #9c3863;
+}
+
+body[data-game="housemate_chaos"] .housemate-art-img {
+  border: 3px solid var(--border-ink);
+  outline: 2px solid var(--hc-gold);
+  outline-offset: -3px;
+  background: #230f22;
+}
+
+body[data-game="housemate_chaos"] .housemate-trait-card {
+  background: var(--hc-card);
+  color: var(--hc-ink);
+  border: 3px solid var(--border-ink);
+  border-inline-start: 6px solid var(--hc-gold);
+  box-shadow: 4px 4px 0 var(--border-ink);
+}
+
+body[data-game="housemate_chaos"] .housemate-trait-card .small-note {
+  color: #4f2540;
+}
+
+body[data-game="housemate_chaos"] .housemate-trait-card .feed-item-warn {
+  background: #fff0c2;
+  color: #2b1a02;
+  border-inline-start-color: var(--hc-magenta-deep);
+}
+
+body[data-game="housemate_chaos"] .housemate-trait-card .pill-ghost {
+  background: var(--hc-magenta-deep);
+  color: #ffffff;
+  border: 1.5px solid var(--border-ink);
+}
+
+/* Pop-Art Boomerang Comeback Plaque */
+body[data-game="housemate_chaos"] .hc-boomerang-card {
+  position: relative;
+  border: 4px solid var(--border-ink);
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.14) 0 12px,
+      transparent 12px 24px
+    ),
+    linear-gradient(135deg, #ffe066 0%, var(--hc-gold) 52%, #ff9f1c 100%);
+  color: var(--hc-gold-ink);
+  box-shadow:
+    0 0 0 3px var(--hc-turquoise),
+    7px 7px 0 var(--border-ink);
+  padding: 0.9rem 1.1rem;
+}
+
+body[data-game="housemate_chaos"] .hc-boomerang-card .prompt-headline,
+body[data-game="housemate_chaos"] .hc-boomerang-card .subtitle {
+  color: var(--hc-gold-ink);
+}
+
+body[data-game="housemate_chaos"] .hc-boomerang-card .standing-row {
+  background: var(--hc-card);
+  color: var(--hc-ink);
+  border: 2px solid var(--border-ink);
+}
+
+body[data-game="housemate_chaos"] .hc-boomerang-card .standing-name {
+  color: var(--hc-ink);
+}
+
+/* Vote-Out & Bravo Action Buttons */
+body[data-game="housemate_chaos"] .hc-voteout-btn {
+  background: var(--hc-magenta-deep);
+  color: #ffffff;
+  border: 2.5px solid var(--border-ink);
+  box-shadow: 0 4px 0 var(--border-ink);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+body[data-game="housemate_chaos"] .hc-voteout-btn:hover:not(:disabled) {
+  background: #a30d36;
+}
+
+body[data-game="housemate_chaos"] .hc-bravo-btn {
+  background: var(--hc-gold);
+  color: var(--hc-gold-ink);
+  border: 2.5px solid var(--border-ink);
+  box-shadow: 0 4px 0 var(--border-ink);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+body[data-game="housemate_chaos"] .hc-bravo-btn:hover:not(:disabled) {
+  background: #ffd13b;
+}
+
+/* =====================================================================
+ * GAME 9: SORT SPRINT — Arcade Factory Conveyor Chute
+ * ===================================================================== */
+body[data-game="sort_sprint"] {
+  --sp-steel: #171c22;
+  --sp-steel-mid: #28313b;
+  --sp-steel-light: #475569;
+  --sp-yellow: #facc15;
+  --sp-crate-bg: #f4efe2;
+  --sp-ink: #141414;
+  background-color: var(--sp-steel);
+  color: #f4efe2;
+}
+
+body[data-game="sort_sprint"] .stage-bg {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 32px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 32px
+    ),
+    linear-gradient(180deg, #212831 0%, #171c22 55%, #0f1317 100%);
+}
+
+body[data-game="sort_sprint"] .stage-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(23, 28, 34, 0.36) 0%,
+    rgba(23, 28, 34, 0.24) 50%,
+    rgba(12, 16, 20, 0.62) 100%
+  );
+}
+
+body[data-game="sort_sprint"] .stage-backdrop-img {
+  opacity: 0.22;
+  filter: saturate(0.55) contrast(1.1);
+}
+
+body[data-game="sort_sprint"] .topbar,
+body[data-game="sort_sprint"] .phone-topbar {
+  background: #12161b;
+  border-block-end: 3px solid var(--sp-yellow);
+}
+
+/* Safety-Yellow Hazard Diagonal Stripe Bar */
+body[data-game="sort_sprint"] .sp-hazard-bar {
+  block-size: 14px;
+  inline-size: 100%;
+  border-radius: 2px;
+  border: 2px solid var(--border-ink);
+  background: repeating-linear-gradient(
+    -45deg,
+    #facc15 0 14px,
+    #171c22 0 28px
+  );
+  box-shadow: 0 2px 0 var(--border-ink);
+  flex-shrink: 0;
+}
+
+/* Factory Floor Frame */
+body[data-game="sort_sprint"] .sp-factory {
+  position: relative;
+  border: 3px solid #64748b;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 12px 12px, #475569 0 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 12px) 12px, #475569 0 3px, transparent 3.5px),
+    linear-gradient(180deg, #222933 0%, #171c22 100%);
+  color: #f4efe2;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    6px 6px 0 var(--border-ink);
+  padding: clamp(0.75rem, 1.8vw, 1.1rem);
+  overflow-x: clip;
+  gap: 0.65rem;
+}
+
+body[data-game="sort_sprint"].role-tv .sp-factory {
+  padding: 0.68rem 0.95rem;
+  gap: 0.45rem;
+}
+
+body[data-game="sort_sprint"].role-tv .sp-belt,
+body[data-game="sort_sprint"].role-tv .sort-track {
+  padding: 0.48rem 0.78rem;
+  gap: 0.34rem;
+}
+
+body[data-game="sort_sprint"].role-tv .sp-crate,
+body[data-game="sort_sprint"].role-tv .sort-item {
+  padding: 0.42rem 0.75rem;
+}
+
+/* Suspended Safety-Yellow Crane Card */
+body[data-game="sort_sprint"] .sp-crane-card {
+  position: relative;
+  margin-block-start: 0.85rem;
+  border: 3px solid var(--border-ink);
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(20, 20, 20, 0.04) 0 20px,
+      transparent 20px 40px
+    ),
+    linear-gradient(180deg, #fef5a4 0%, #fef08a 60%, #facc15 100%);
+  color: var(--sp-ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 5px 0 var(--border-ink);
+  padding: 0.72rem 1rem;
+  align-items: center;
+  text-align: center;
+}
+
+body[data-game="sort_sprint"] .sp-crane-card::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  inline-size: 6px;
+  block-size: 14px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    -45deg,
+    #cbd5e1 0 3px,
+    #475569 3px 6px
+  );
+  border-inline: 1.5px solid var(--border-ink);
+  pointer-events: none;
+}
+
+body[data-game="sort_sprint"] .sp-crane-card .phone-prompt,
+body[data-game="sort_sprint"] .sp-crane-card .prompt-headline,
+body[data-game="sort_sprint"] .sp-crane-card .section-title {
+  color: var(--sp-ink);
+  font-weight: 900;
+}
+
+body[data-game="sort_sprint"] .sp-crane-card .pill-amber {
+  background: #141414;
+  color: #fef08a;
+  border: 1.5px solid var(--border-ink);
+}
+
+/* Riveted Metallic Conveyor Track */
+body[data-game="sort_sprint"] .sp-belt,
+body[data-game="sort_sprint"] .sort-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 5px;
+  border: 3px solid var(--border-ink);
+  background:
+    radial-gradient(circle at 6px 50%, #64748b 0 2.5px, #11161c 3px, transparent 3.5px) left center / 14px 36px repeat-y,
+    radial-gradient(circle at calc(100% - 6px) 50%, #64748b 0 2.5px, #11161c 3px, transparent 3.5px) right center / 14px 36px repeat-y,
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05) 0 4px,
+      rgba(0, 0, 0, 0.25) 4px 8px
+    ),
+    #212830;
+  box-shadow: inset 0 0 0 2px #3b4754, 0 4px 0 var(--border-ink);
+}
+
+/* Chunky Beveled Conveyor Crate Items */
+body[data-game="sort_sprint"] .sp-crate,
+body[data-game="sort_sprint"] .sort-item {
+  position: relative;
+  padding: 0.58rem 0.85rem;
+  border-radius: 4px;
+  border: 2.5px solid var(--border-ink);
+  background: linear-gradient(180deg, #faf6ec 0%, var(--sp-crate-bg) 100%);
+  color: var(--sp-ink);
+  font-family: var(--font-sans);
+  font-weight: 900;
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -3px 0 #c9bfa9,
+    0 3px 0 var(--border-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+body[data-game="sort_sprint"] .sp-crate .pill-ghost,
+body[data-game="sort_sprint"] .sort-item .pill-ghost {
+  background: #171c22;
+  color: #fef08a;
+  border: 1.5px solid var(--border-ink);
+  font-family: var(--font-mono);
+}
+
+body[data-game="sort_sprint"] .sp-crate.is-good,
+body[data-game="sort_sprint"] .sort-item.is-good {
+  background: linear-gradient(180deg, #ecfdf3 0%, #d1fae5 100%);
+  border-color: #15803d;
+  color: #0b3b1e;
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -3px 0 #86efac,
+    0 3px 0 var(--border-ink);
+}
+
+body[data-game="sort_sprint"] .sp-crate.is-bad,
+body[data-game="sort_sprint"] .sort-item.is-bad {
+  background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+  border-color: #dc2626;
+  color: #5c0d0d;
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -3px 0 #fca5a5,
+    0 3px 0 var(--border-ink);
+}
+
+/* Magnetic Chute Drop Slot Buttons (Phone) */
+body[data-game="sort_sprint"] .sp-drop-btn,
+body[data-game="sort_sprint"] .sort-insert-btn {
+  appearance: none;
+  font: inherit;
+  min-block-size: 46px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  border: 2.5px dashed #facc15;
+  background: #0f2933;
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(8, 217, 214, 0.35);
+  cursor: pointer;
+  transition:
+    transform var(--dur-press, 90ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+body[data-game="sort_sprint"] .sp-drop-btn:hover:not(:disabled),
+body[data-game="sort_sprint"] .sort-insert-btn:hover:not(:disabled) {
+  background: #143f4d;
+  border-color: #2dd4bf;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+body[data-game="sort_sprint"] .sp-drop-btn:active:not(:disabled),
+body[data-game="sort_sprint"] .sort-insert-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* =====================================================================
+ * GAME 10: CHORES FROM HELL — 1950s Retro Kitchen Fridge Chart
+ * ===================================================================== */
+body[data-game="chores_from_hell"] {
+  --ch-mint: #e6f7f2;
+  --ch-mint-deep: #c5e8de;
+  --ch-coral: #d6361f;
+  --ch-crimson: #c62828;
+  --ch-cream: #fdf6e3;
+  --ch-ink: #182927;
+  --ch-yellow: #fff3a8;
+  --ch-yellow-ink: #241b09;
+  background-color: #133b3b;
+  color: #fdf6e3;
+}
+
+body[data-game="chores_from_hell"] .stage-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(230, 247, 242, 0.16), transparent 62%),
+    linear-gradient(180deg, #1b4f4e 0%, #133b3b 52%, #0c2627 100%);
+}
+
+body[data-game="chores_from_hell"] .stage-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(19, 59, 59, 0.3) 0%,
+    rgba(19, 59, 59, 0.18) 50%,
+    rgba(11, 34, 35, 0.56) 100%
+  );
+}
+
+body[data-game="chores_from_hell"] .stage-backdrop-img {
+  opacity: 0.25;
+}
+
+body[data-game="chores_from_hell"] .topbar,
+body[data-game="chores_from_hell"] .phone-topbar {
+  background: #103232;
+  border-block-end: 3px solid var(--ch-coral);
+}
+
+/* Retro Checkered Crimson-and-Cream Diner Awning Bar */
+body[data-game="chores_from_hell"] .ch-checker-bar {
+  block-size: 20px;
+  inline-size: 100%;
+  border: 2.5px solid var(--border-ink);
+  border-radius: 4px 4px 0 0;
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    #c62828 0deg 90deg,
+    #fdf6e3 90deg 180deg
+  );
+  background-size: 20px 20px;
+  box-shadow: 0 2px 0 var(--border-ink);
+  flex-shrink: 0;
+}
+
+/* Enamel Cream/Mint Fridge-Door Command Center */
+body[data-game="chores_from_hell"] .ch-fridge {
+  position: relative;
+  border: 4px solid var(--border-ink);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 18%),
+    linear-gradient(160deg, #effaf7 0%, var(--ch-mint) 55%, var(--ch-mint-deep) 100%);
+  color: var(--ch-ink);
+  box-shadow:
+    inset 0 0 0 3px #ffffff,
+    inset 0 -6px 0 rgba(24, 41, 39, 0.14),
+    6px 6px 0 var(--border-ink);
+  padding: clamp(0.75rem, 1.8vw, 1.15rem);
+  overflow-x: clip;
+  gap: 0.65rem;
+}
+
+body[data-game="chores_from_hell"].role-tv .ch-fridge {
+  padding: 0.7rem 1rem;
+  gap: 0.5rem;
+}
+
+body[data-game="chores_from_hell"] .ch-fridge .stage-title,
+body[data-game="chores_from_hell"] .ch-fridge .section-title,
+body[data-game="chores_from_hell"] .ch-fridge .prompt-headline,
+body[data-game="chores_from_hell"] .ch-fridge .phone-prompt,
+body[data-game="chores_from_hell"] .ch-fridge .field-label,
+body[data-game="chores_from_hell"] .ch-fridge label,
+body[data-game="chores_from_hell"] .ch-fridge .progress-stat {
+  color: var(--ch-ink);
+}
+
+body[data-game="chores_from_hell"] .ch-fridge .muted,
+body[data-game="chores_from_hell"] .ch-fridge .small-note {
+  color: #304d49;
+}
+
+body[data-game="chores_from_hell"] .ch-fridge .pill-ghost {
+  background: #cfe8e1;
+  color: var(--ch-ink);
+  border: 1.5px solid #304d49;
+}
+
+body[data-game="chores_from_hell"] .ch-fridge .feed-item {
+  background: #fffdf5;
+  color: var(--ch-ink);
+  border: 2px solid var(--border-ink);
+  border-inline-start: 5px solid var(--ch-coral);
+  box-shadow: 2px 2px 0 rgba(24, 41, 39, 0.25);
+}
+
+body[data-game="chores_from_hell"] .chore-art-wrap {
+  border: 3px solid var(--border-ink);
+  outline: 2px solid #ffffff;
+  outline-offset: -3px;
+}
+
+/* Chunky Family Chaos Thermometer Progress Gauge */
+body[data-game="chores_from_hell"] .ch-thermo-wrap {
+  padding: 0.62rem 0.85rem;
+  border-radius: 8px;
+  border: 3px solid var(--border-ink);
+  background: #fffcf0;
+  color: var(--ch-ink);
+  box-shadow: inset 0 2px 0 #ffffff, 3px 3px 0 rgba(24, 41, 39, 0.35);
+  gap: 0.45rem;
+}
+
+body[data-game="chores_from_hell"] .ch-thermo-wrap .progress-bar-lg {
+  block-size: 28px;
+  border-radius: 999px;
+  border: 3px solid var(--border-ink);
+  background: #233332;
+  padding: 2px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+body[data-game="chores_from_hell"] .ch-thermo-wrap .progress-bar-fill {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d6361f 0%, #f59e0b 52%, #16a34a 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35);
+}
+
+body[data-game="chores_from_hell"] .ch-thermo-wrap .progress-bar-fill.is-success {
+  background: linear-gradient(90deg, #f59e0b 0%, #22c55e 45%, #16a34a 100%);
+}
+
+body[data-game="chores_from_hell"] .ch-thermo-wrap .progress-bar-fill.is-warn {
+  background: linear-gradient(90deg, #b91c1c 0%, #d6361f 58%, #f59e0b 100%);
+}
+
+body[data-game="chores_from_hell"] .selfish-banner {
+  background: #9e1b11;
+  color: #fff8eb;
+  border: 3px solid var(--border-ink);
+  box-shadow: 3px 3px 0 var(--border-ink);
+  animation: none;
+}
+
+/* Butter-Yellow Taped Sticky-Note Chore Card */
+body[data-game="chores_from_hell"] .ch-sticky-chore {
+  position: relative;
+  margin-block-start: 0.35rem;
+  border: 2.5px solid var(--border-ink);
+  border-radius: 3px 3px 10px 3px;
+  background: linear-gradient(170deg, #fff7bd 0%, var(--ch-yellow) 68%, #f8e276 100%);
+  color: var(--ch-yellow-ink);
+  box-shadow:
+    inset 0 -4px 0 rgba(161, 130, 12, 0.2),
+    4px 5px 0 rgba(24, 41, 39, 0.42);
+  padding: 0.95rem 0.95rem 0.85rem;
+  transform: rotate(-0.8deg);
+}
+
+body[data-game="chores_from_hell"] .ch-sticky-chore::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-start: 50%;
+  inline-size: 68px;
+  block-size: 16px;
+  transform: translateX(-50%) rotate(1.5deg);
+  background: rgba(255, 250, 224, 0.78);
+  border: 1.5px solid rgba(133, 110, 62, 0.45);
+  box-shadow: 0 1px 2px rgba(24, 41, 39, 0.2);
+  pointer-events: none;
+}
+
+body[data-game="chores_from_hell"] .ch-sticky-chore .phone-prompt,
+body[data-game="chores_from_hell"] .ch-sticky-chore .section-title,
+body[data-game="chores_from_hell"] .ch-sticky-chore label {
+  color: var(--ch-yellow-ink);
+}
+
+body[data-game="chores_from_hell"] .ch-sticky-chore .small-note,
+body[data-game="chores_from_hell"] .ch-sticky-chore .muted {
+  color: #544114;
+}
+
+body[data-game="chores_from_hell"] .ch-sticky-chore .secret-code-box {
+  background: #fffdf5;
+  color: #241b09;
+  border: 3px dashed #b45309;
+}
+
+@media (max-width: 520px) {
+  body[data-game="chores_from_hell"] .ch-sticky-chore {
+    transform: rotate(-0.4deg);
+  }
+}
+
+/* Wicked Crimson-Sealed DEVIL'S DEAL Temptation Card */
+body[data-game="chores_from_hell"] .ch-devil-slip {
+  position: relative;
+  border: 3px solid var(--border-ink);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.04) 0 10px,
+      transparent 10px 20px
+    ),
+    linear-gradient(155deg, #8a1c1c 0%, #6b1111 65%, #4d0a0a 100%);
+  color: #fff5e6;
+  box-shadow:
+    inset 0 0 0 2px rgba(250, 204, 21, 0.38),
+    5px 5px 0 var(--border-ink);
+  padding: 0.9rem 1rem;
+}
+
+body[data-game="chores_from_hell"] .ch-devil-slip::after {
+  content: "SEAL";
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.6rem;
+  inline-size: 38px;
+  block-size: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--border-ink);
+  background: radial-gradient(circle at 35% 30%, #facc15 0%, #d97706 72%, #92400e 100%);
+  color: #360707;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 2px 2px 0 var(--border-ink);
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+
+body[data-game="chores_from_hell"] .ch-devil-slip .subtitle,
+body[data-game="chores_from_hell"] .ch-devil-slip p {
+  color: #fff5e6;
+  padding-inline-end: 2.6rem;
+}
+
+body[data-game="chores_from_hell"] .ch-devil-slip .pill-coral {
+  background: #facc15;
+  color: #360707;
+  border-color: var(--border-ink);
+}
+
+/* Chunky Retro Appliance Push-Buttons */
+body[data-game="chores_from_hell"] .seq-btn {
+  min-block-size: 58px;
+  border-radius: 8px;
+  border: 3px solid var(--border-ink);
+  background: linear-gradient(180deg, #fffdf7 0%, #e7e1d1 100%);
+  color: #182927;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  box-shadow:
+    inset 0 3px 0 #ffffff,
+    0 5px 0 #3f4f4d,
+    0 7px 0 var(--border-ink);
+}
+
+body[data-game="chores_from_hell"] .seq-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    0 1px 0 #3f4f4d,
+    0 2px 0 var(--border-ink);
+}
+
+body[data-game="chores_from_hell"] .seq-btn.is-hit {
+  background: linear-gradient(180deg, #5ef0a8 0%, var(--accent-emerald, #24d17e) 100%);
+  color: #062517;
+  border-color: var(--border-ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    0 2px 0 #0d5e37,
+    0 4px 0 var(--border-ink);
+}
+
+/* =====================================================================
+ * GAME 11: DREAM DECK — Candlelit Storybook Velvet Tabletop
+ * ===================================================================== */
+body[data-game="dream_deck"] {
+  --drm-velvet: #211938;
+  --drm-velvet-deep: #120d21;
+  --drm-gold: #f5c75d;
+  --drm-gold-dim: #b68a32;
+  --drm-parchment: #fbf0d3;
+  --drm-ink: #1e1530;
+  --drm-cream: #f6f1e7;
+  background-color: var(--drm-velvet-deep);
+  color: var(--drm-cream);
+}
+
+body[data-game="dream_deck"] .stage-bg {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 35%, rgba(245, 199, 93, 0.14), transparent 62%),
+    radial-gradient(ellipse 100% 90% at 50% 50%, rgba(33, 25, 56, 0.55) 20%, rgba(18, 13, 33, 0.96) 100%);
+}
+
+/* Let stage_bg.svg glow warmly behind the velvet tabletop */
+body[data-game="dream_deck"] .stage-backdrop-img {
+  opacity: 0.62;
+  filter: saturate(1.06) brightness(0.95);
+}
+
+body[data-game="dream_deck"] .stage-scrim {
+  background: radial-gradient(
+    ellipse 82% 72% at 50% 42%,
+    rgba(33, 25, 56, 0.22) 0%,
+    rgba(18, 13, 33, 0.64) 100%
+  );
+}
+
+body[data-game="dream_deck"] .topbar,
+body[data-game="dream_deck"] .phone-topbar {
+  background: rgba(18, 13, 33, 0.94);
+  border-block-end: 2px solid var(--drm-gold-dim);
+}
+
+/* Gold-Piped Velvet Board (translucent so stage_bg.svg breathes through) */
+body[data-game="dream_deck"] .drm-velvet-stage {
+  position: relative;
+  border: 3px solid var(--drm-gold);
+  border-radius: 12px;
+  outline: 2px solid rgba(245, 199, 93, 0.35);
+  outline-offset: -7px;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 38%,
+    rgba(40, 29, 68, 0.58) 0%,
+    rgba(18, 13, 33, 0.78) 100%
+  );
+  box-shadow:
+    inset 0 0 36px rgba(10, 6, 20, 0.45),
+    0 8px 0 rgba(10, 6, 20, 0.72);
+  overflow-x: clip;
+}
+
+/* Antique Gold Scrolled Storybook Clue Ribbon */
+body[data-game="dream_deck"] .dream-clue-banner {
+  position: relative;
+  border: 2.5px solid var(--drm-gold);
+  outline: 1.5px solid rgba(245, 199, 93, 0.45);
+  outline-offset: -5px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(46, 33, 74, 0.92) 0%, rgba(24, 17, 42, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 179, 0.32),
+    4px 4px 0 var(--border-ink);
+}
+
+body[data-game="dream_deck"] .dream-clue-text {
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  font-style: italic;
+  font-weight: 700;
+  color: #ffe399;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 0 rgba(10, 6, 20, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+body[data-game="dream_deck"] .dream-clue-text::before,
+body[data-game="dream_deck"] .dream-clue-text::after {
+  content: "◆";
+  color: var(--drm-gold);
+  font-style: normal;
+  font-size: 0.62em;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+/* Preserve dream card frame sizing while enriching tactile gilded rim */
+body[data-game="dream_deck"] .dream-card-frame {
+  border-color: #2b1f14;
+  outline: 2px solid rgba(245, 199, 93, 0.62);
+  outline-offset: -5px;
+  box-shadow: 0 5px 0 rgba(9, 6, 16, 0.82), 5px 6px 0 var(--border-ink);
+}
+
+body[data-game="dream_deck"] .dream-card-frame.is-storyteller-win {
+  border-color: var(--drm-gold);
+  outline: 2.5px solid #ffe8a3;
+  outline-offset: -5px;
+  box-shadow:
+    0 0 0 3px var(--border-ink),
+    0 0 22px rgba(245, 199, 93, 0.62),
+    5px 6px 0 var(--border-ink);
+}
+
+body[data-game="dream_deck"] .dream-hand-card {
+  background: linear-gradient(180deg, #2d234a 0%, #1d1532 100%);
+  border-color: rgba(245, 199, 93, 0.55);
+}
+
+body[data-game="dream_deck"] .dream-hand-slot.is-picked .dream-hand-card {
+  background: linear-gradient(180deg, #3c2f16 0%, #241b0c 100%);
+  border-color: var(--accent-signal);
+}
+
+/* Wooden Game-Token Voter Chips */
+body[data-game="dream_deck"] .dream-voter-pill {
+  background: linear-gradient(180deg, #f3dec0 0%, #d8b589 100%);
+  color: #1f1308;
+  border: 2px solid var(--border-ink);
+  border-radius: 999px;
+  padding: 0.1rem 0.42rem 0.1rem 0.12rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 238, 0.72),
+    0 2px 0 var(--border-ink);
+}
+
+body[data-game="dream_deck"] .dream-voter-name {
+  color: #1f1308;
+}
+
+body[data-game="dream_deck"] .dream-delta-pill {
+  background: #1b142d;
+  border-color: rgba(245, 199, 93, 0.45);
+  color: var(--drm-cream);
+}
+
+body[data-game="dream_deck"] .dream-delta-pill.is-plus {
+  background: #2b2310;
+  border-color: var(--drm-gold);
+}
+
+body[data-game="dream_deck"] .dream-delta-pill.is-plus .dream-delta-val {
+  color: #ffe399;
+}
+
+body[data-game="dream_deck"] dialog.dream-lightbox {
+  background: linear-gradient(180deg, #241b3d 0%, #151026 100%);
+  border-color: var(--drm-gold);
+}
+
+/* =====================================================================
+ * REDUCED-MOTION-GATED CHOREOGRAPHY (Games 6–11)
+ * ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hc-rec-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.25; }
+  }
+
+  /* Game 6: Magnet Snap (backwards preserves resting ±1.2deg tilt) */
+  body[data-game="clue_babble"] .cb-magnet-clue,
+  body[data-game="clue_babble"] .clue-feed > .feed-item:not(.feed-item-guess) {
+    animation: gs-magnet-snap 220ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) backwards;
+  }
+
+  body[data-game="clue_babble"] .cb-magnet-clue:nth-child(2),
+  body[data-game="clue_babble"] .clue-feed > .feed-item:not(.feed-item-guess):nth-child(2) { animation-delay: 30ms; }
+  body[data-game="clue_babble"] .cb-magnet-clue:nth-child(3),
+  body[data-game="clue_babble"] .clue-feed > .feed-item:not(.feed-item-guess):nth-child(3) { animation-delay: 60ms; }
+  body[data-game="clue_babble"] .cb-magnet-clue:nth-child(4),
+  body[data-game="clue_babble"] .clue-feed > .feed-item:not(.feed-item-guess):nth-child(4) { animation-delay: 90ms; }
+
+  /* Game 7: Auction SOLD! Stamp Thump (backwards preserves -12deg stamp angle) */
+  body[data-game="flea_market"] .fm-sold-stamp {
+    animation: gs-stamp-thump 260ms var(--ease-bounce, cubic-bezier(0.22, 1.45, 0.36, 1)) backwards;
+  }
+
+  /* Game 8: Live Tally Pulse & Boomerang Comeback Swoop */
+  body[data-game="housemate_chaos"] .hc-rec-dot {
+    animation: hc-rec-blink 1.2s steps(1, end) infinite;
+  }
+
+  body[data-game="housemate_chaos"] .hc-boomerang-card {
+    animation: gs-boomerang-swoop 320ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) backwards;
+  }
+
+  /* Game 9: Factory Conveyor Crate Drop */
+  body[data-game="sort_sprint"] .sp-crate,
+  body[data-game="sort_sprint"] .sort-item {
+    animation: gs-conveyor-drop 240ms var(--ease-bounce, cubic-bezier(0.22, 1.45, 0.36, 1)) backwards;
+  }
+
+  body[data-game="sort_sprint"] .sp-crate:nth-child(2),
+  body[data-game="sort_sprint"] .sort-item:nth-child(2) { animation-delay: 30ms; }
+  body[data-game="sort_sprint"] .sp-crate:nth-child(3),
+  body[data-game="sort_sprint"] .sort-item:nth-child(3) { animation-delay: 60ms; }
+  body[data-game="sort_sprint"] .sp-crate:nth-child(4),
+  body[data-game="sort_sprint"] .sort-item:nth-child(4) { animation-delay: 90ms; }
+  body[data-game="sort_sprint"] .sp-crate:nth-child(5),
+  body[data-game="sort_sprint"] .sort-item:nth-child(5) { animation-delay: 120ms; }
+
+  /* Game 10: Selfish Alarm Wobble */
+  body[data-game="chores_from_hell"] .ch-alarm-active {
+    animation: gs-alarm-wobble 360ms var(--ease-bounce, cubic-bezier(0.22, 1.45, 0.36, 1)) backwards;
+  }
+
+  /* Game 11: Staggered Storybook Card Deal */
+  body[data-game="dream_deck"] .gs-stagger,
+  body[data-game="dream_deck"] .dream-card-frame.gs-stagger {
+    animation: gs-card-deal 260ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) backwards;
+  }
+
+  body[data-game="dream_deck"] .dream-table-slot:nth-child(2) .dream-card-frame.gs-stagger { animation-delay: 35ms; }
+  body[data-game="dream_deck"] .dream-table-slot:nth-child(3) .dream-card-frame.gs-stagger { animation-delay: 70ms; }
+  body[data-game="dream_deck"] .dream-table-slot:nth-child(4) .dream-card-frame.gs-stagger { animation-delay: 105ms; }
+  body[data-game="dream_deck"] .dream-table-slot:nth-child(5) .dream-card-frame.gs-stagger { animation-delay: 140ms; }
+  body[data-game="dream_deck"] .dream-table-slot:nth-child(6) .dream-card-frame.gs-stagger { animation-delay: 175ms; }
+  body[data-game="dream_deck"] .dream-table-slot:nth-child(7) .dream-card-frame.gs-stagger { animation-delay: 210ms; }
+  body[data-game="dream_deck"] .dream-table-slot:nth-child(8) .dream-card-frame.gs-stagger { animation-delay: 245ms; }
+}
+
+/* =====================================================================
+ * Visual QA Polish Overrides (all 11 games crisp at 1280x720 & 390x844)
+ * ===================================================================== */
+
+/* 1. Quip Clash placard pill contrast on bone-cream / marigold winner */
+body[data-game="quip_clash"] .qc-placard .pill-ghost {
+  background: #141210;
+  color: #fff8ea;
+  border: 2px solid #070606;
+}
+
+body[data-game="quip_clash"] .qc-placard .pill-amber {
+  background: #070606;
+  color: #ffd23f;
+  border: 2px solid #070606;
+}
+
+body[data-game="quip_clash"] .qc-placard .pill-teal {
+  background: #0b4f6c;
+  color: #ffffff;
+  border: 2px solid #070606;
+}
+
+body[data-game="quip_clash"] .qc-vote-bar .gs-meter-label {
+  color: #ffffff;
+  text-shadow: 0 1px 2px #070606;
+}
+
+/* 2. Bluffalo TV: 5 index cards in one crisp horizontal row (no orphan E, fits 720px!) */
+@media (min-width: 1024px) {
+  body.role-tv[data-game="bluffalo"] .bf-tiles-grid {
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    max-inline-size: 1180px;
+    gap: 0.65rem;
+  }
+}
+
+body.role-tv[data-game="bluffalo"] .bf-studio {
+  padding: 0.7rem 1rem 0.75rem;
+  gap: 0.55rem;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-monitor {
+  padding: 0.55rem 1.05rem;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-monitor .prompt-headline {
+  font-size: clamp(1.15rem, 1rem + 0.75vw, 1.55rem);
+  line-height: 1.18;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile {
+  padding: 0.58rem 0.72rem 0.65rem;
+  gap: 0.35rem;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .option-text {
+  font-size: 0.96rem;
+  line-height: 1.2;
+}
+
+/* 3. Doodle Duel TV Reveal: compact so splash + belt + canvases fit inside 720px */
+body.role-tv[data-game="doodle_duel"] .dd-ring {
+  padding: 0.5rem 0.95rem 0.55rem;
+  gap: 0.38rem;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring .splash-banner {
+  max-block-size: 52px;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring .splash-banner-img {
+  max-block-size: 48px;
+  inline-size: auto;
+  object-fit: contain;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-title-banner {
+  padding: 0.3rem 1.05rem;
+  font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.35rem);
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger {
+  padding: 0.44rem 0.68rem 0.5rem;
+  gap: 0.28rem;
+}
+
+body.role-tv[data-game="doodle_duel"] .draw-preview,
+body.role-tv[data-game="doodle_duel"] .draw-view-frame {
+  max-inline-size: min(200px, 28dvb);
+  max-block-size: min(200px, 28dvb);
+}
+
+/* 4. Vibe Scale TV Reveal: compact clipboard + dial + horizontal standings inside 720px */
+body.role-tv[data-game="vibe_scale"] .vs-clipboard {
+  padding: 0.55rem 1.05rem 0.65rem;
+  gap: 0.38rem;
+}
+
+body.role-tv[data-game="vibe_scale"] .vs-clipboard .prompt-headline {
+  font-size: clamp(1.1rem, 0.95rem + 0.65vw, 1.48rem);
+  margin-block: 0;
+}
+
+body.role-tv[data-game="vibe_scale"] .vs-clipboard .section-title {
+  font-size: 1.04rem;
+  margin-block: 0;
+}
+
+body.role-tv[data-game="vibe_scale"] .vs-dial-wrap {
+  padding: 0.38rem 0.78rem 0.34rem;
+  max-inline-size: 270px;
+}
+
+body.role-tv[data-game="vibe_scale"] .vs-dial-svg {
+  max-inline-size: 215px;
+  max-block-size: 114px;
+}
+
+body.role-tv[data-game="vibe_scale"][data-phase="reveal"] .standings-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.38rem 0.55rem;
+}
+
+body.role-tv[data-game="vibe_scale"][data-phase="reveal"] .standing-row {
+  padding: 0.26rem 0.65rem;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+}
+
+/* 5. Flea Market haggled tag: clean slash spacing without crossing over DEAL! */
+body[data-game="flea_market"] .fm-tag.is-haggled {
+  background: linear-gradient(160deg, #f3e6c4 0%, #e8d29e 100%);
+  border-color: #9f1212;
+  gap: 0.52rem;
+  padding-inline: 1.2rem 0.52rem;
+}
+
+/* 6. Housemate Chaos Boomerang pill contrast on bright gold card */
+body[data-game="housemate_chaos"] .hc-boomerang-card .pill-amber {
+  background: #1f0e1a;
+  color: #ffbe0b;
+  border: 2px solid #070606;
+}
+
+body[data-game="housemate_chaos"] .hc-boomerang-card .standing-row {
+  gap: 0.45rem;
+}
+
+/* 7. Chores TV alarm glow when selfish_alert fires */
+body[data-game="chores_from_hell"] .ch-thermo-wrap.ch-alarm-active {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px #facc15, 0 0 22px rgba(220, 38, 38, 0.58), 5px 5px 0 #070606;
+}
+
+body[data-game="chores_from_hell"] .ch-fridge .selfish-banner {
+  background: #b91c1c;
+  color: #ffffff;
+  border: 2.5px solid #070606;
+}
+
+/* 8. Ensure Clue Babble phone dark labels always crisp cream */
+body.role-player[data-game="clue_babble"] .field-label,
+body.role-player[data-game="clue_babble"] .card:not(.cb-secret-card) label {
+  color: #f6f1e7;
+}
+
+/* 9. Ensure Vibe Scale clipboard labels stay dark teal & Housemate phone labels stay crisp cream */
+body[data-game="vibe_scale"] .vs-lab .field label,
+body[data-game="vibe_scale"] .vs-lab label {
+  color: #0b2c34;
+  font-weight: 800;
+}
+
+body.role-player[data-game="housemate_chaos"] .field label {
+  color: #fff6ea;
+  font-weight: 800;
+}
+
+/* 10. Clean vertical clearance under Bluffalo's tilted FOOLED! rubber stamp */
+body[data-game="bluffalo"] .bf-fooled-stamp {
+  margin-block: 0.1rem 0.35rem;
+  transform: rotate(-3deg);
+}

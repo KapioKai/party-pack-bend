@@ -450,7 +450,7 @@ export function initStage3D(canvasEl) {
       roughness: 0.36,
       metalness: 0.45,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.12,
       depthWrite: false,
     }),
   );
@@ -466,14 +466,14 @@ export function initStage3D(canvasEl) {
     : [floorGrid.material];
   for (let i = 0; i < gridMats.length; i += 1) {
     gridMats[i].transparent = true;
-    gridMats[i].opacity = 0.16;
+    gridMats[i].opacity = 0.08;
     gridMats[i].depthWrite = false;
     trackMat(gridMats[i]);
   }
   trackGeo(floorGrid.geometry);
   floorGroup.add(floorGrid);
 
-  // Elevated studio dais (warm carbon, slightly translucent to sit naturally over backdrop)
+  // Elevated studio dais (light glass-smoke ring letting colorful stage backdrops shine)
   const daisGeo = trackGeo(new THREE.CylinderGeometry(6.1, 6.6, 0.14, 64));
   const daisMat = trackMat(
     new THREE.MeshStandardMaterial({
@@ -481,7 +481,7 @@ export function initStage3D(canvasEl) {
       roughness: 0.32,
       metalness: 0.48,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.28,
     }),
   );
   const dais = new THREE.Mesh(daisGeo, daisMat);
