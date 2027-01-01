@@ -16,6 +16,7 @@ rm -rf "${DIST_DIR}"
 mkdir -p "${DIST_DIR}"
 
 cp "${WEB_DIR}/phone.html" "${DIST_DIR}/index.html"
+cp "${WEB_DIR}/fonts.css" "${DIST_DIR}/fonts.css"
 cp "${WEB_DIR}/antislop-motion.css" "${DIST_DIR}/antislop-motion.css"
 cp "${WEB_DIR}/style.css" "${DIST_DIR}/style.css"
 cp "${WEB_DIR}/game-themes.css" "${DIST_DIR}/game-themes.css"
@@ -30,6 +31,11 @@ fi
 if [[ -f "${WEB_DIR}/assets/audio_helper.js" ]]; then
   mkdir -p "${DIST_DIR}/assets"
   cp "${WEB_DIR}/assets/audio_helper.js" "${DIST_DIR}/assets/audio_helper.js"
+fi
+
+if [[ -d "${WEB_DIR}/fonts" ]]; then
+  rm -rf "${DIST_DIR}/fonts"
+  cp -R "${WEB_DIR}/fonts" "${DIST_DIR}/fonts"
 fi
 
 if [[ -d "${WEB_DIR}/dream_cards" ]]; then

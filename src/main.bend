@@ -114,7 +114,7 @@ def handle_req_route(sock: Socket, state: T.ServerState, req: H.HttpReq, burst: 
       m_static = U.if_lazy(Maybe<&2, T.KV>, is_get, _ => H.static_route(path), _ => None{})
       is_apk = Bool.and(is_get, String.eq(path, "/download/party-pack-bend.apk"))
       ar = U.if_lazy(AP.AssetRoute, is_get, _ => AP.resolve_asset_route(path), _ => AP.AR_None{})
-      is_ap = Bool.and(is_get, Bool.or(String.starts_with(path, "/assets/"), String.starts_with(path, "/dream_cards/")))
+      is_ap = Bool.and(is_get, Bool.or(Bool.or(String.starts_with(path, "/assets/"), String.starts_with(path, "/dream_cards/")), String.starts_with(path, "/fonts/")))
       match_static_or_api(sock, state, H.Req{method, path, qs, body, ok}, m_static, is_apk, ar, is_ap, burst)
 
 def handle_conn_pair(pair: Socket & H.HttpReq, state: T.ServerState, burst: U32) -> IO(T.ServerState & U32):

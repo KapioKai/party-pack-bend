@@ -1144,7 +1144,9 @@ import BendUI from './ui_bend.mjs';
     if (!sp || !sp.url) return null;
     const title = app.lang === 'es' ? asStr(sp.title_es) : asStr(sp.title_en);
     return el('div', { class: 'splash-banner as-stamp' },
-      el('img', { class: 'splash-banner-img', src: sp.url, alt: title, decoding: 'async' }),
+      el('span', { class: 'splash-medallion', 'aria-hidden': 'true' },
+        el('img', { class: 'splash-banner-img', src: sp.url, alt: '', decoding: 'async' })
+      ),
       title ? el('span', { class: 'splash-banner-title', text: title }) : null
     );
   }
@@ -1665,6 +1667,8 @@ import BendUI from './ui_bend.mjs';
     lastScreenKey: '',
     lastPhaseEventKey: '',
     lastStingerKey: '',
+    lastSceneryKey: '',
+    lastCastKey: '',
     stingerTimer: null,
     lastCounts: { players: 0, submitted: 0, cheers: 0, groans: 0, selfish: 0 },
     lastTickSec: -1,
@@ -2376,6 +2380,11 @@ import BendUI from './ui_bend.mjs';
     if (ROLE === 'tv') {
       const fill = document.getElementById('tv-timer-fill');
       const txt = document.getElementById('tv-timer-text');
+      const timerWrap = txt ? txt.closest('.topbar-timer') : document.querySelector('#tv-topbar .topbar-timer');
+      if (timerWrap) {
+        timerWrap.style.setProperty('--timer-pct', `${pct.toFixed(1)}%`);
+        timerWrap.classList.toggle('is-urgent', isUrgent);
+      }
       if (fill) {
         fill.style.inlineSize = `${pct}%`;
         fill.classList.toggle('is-urgent', isUrgent);
@@ -3137,11 +3146,32 @@ import BendUI from './ui_bend.mjs';
     return asStr(list[idx]);
   }
 
+  function buildHostMicSvg() {
+    return svgEl('svg', {
+      viewBox: '0 0 24 24',
+      width: 18,
+      height: 18,
+      class: 'host-quip-mic-svg',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': 2.2,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'aria-hidden': 'true'
+    },
+      svgEl('rect', { x: 9, y: 2.5, width: 6, height: 11, rx: 3, fill: 'currentColor', 'fill-opacity': 0.18 }),
+      svgEl('path', { d: 'M5.5 11a6.5 6.5 0 0 0 13 0' }),
+      svgEl('line', { x1: 12, y1: 17.5, x2: 12, y2: 21 }),
+      svgEl('line', { x1: 8.5, y1: 21, x2: 15.5, y2: 21 }),
+      svgEl('path', { d: 'M2.5 8.5a4 4 0 0 0 0 5M21.5 8.5a4 4 0 0 1 0 5', opacity: 0.72 })
+    );
+  }
+
   function buildHostQuipBubble(gid, ph, round) {
     const text = getHostQuip(gid, ph, round);
     if (!text) return null;
     return el('div', { class: 'host-quip-bubble', 'aria-live': 'off' },
-      el('span', { class: 'host-quip-icon', 'aria-hidden': 'true', text: '🎙️' }),
+      el('span', { class: 'host-quip-icon', 'aria-hidden': 'true' }, buildHostMicSvg()),
       el('span', { class: 'host-quip-text', text })
     );
   }
@@ -3356,7 +3386,7 @@ import BendUI from './ui_bend.mjs';
     const angle = vibeAngle(value, minS, maxS);
     const needle = svgNode.querySelector('.vs-dial-needle');
     if (needle) {
-      needle.setAttribute('transform', `rotate(${angle.toFixed(1)} 120 116)`);
+      needle.setAttribute('transform', `rotate(${angle.toFixed(1)})`);
       needle.dataset.angle = angle.toFixed(1);
     }
   }
@@ -3447,32 +3477,34 @@ import BendUI from './ui_bend.mjs';
     }
 
     dialChildren.push(
-      svgEl('g', {
-        class: 'vs-dial-needle',
-        transform: `rotate(${angle.toFixed(1)} ${cx} ${cy})`,
-        'data-angle': angle.toFixed(1)
-      },
-        svgEl('polygon', {
-          points: `${cx - 5},${cy} ${cx},${cy - 82} ${cx + 5},${cy}`,
-          fill: '#f04e23',
-          stroke: '#070606',
-          'stroke-width': 2.2,
-          'stroke-linejoin': 'round'
-        }),
-        svgEl('circle', {
-          cx,
-          cy,
-          r: 12,
-          fill: '#f6f1e7',
-          stroke: '#070606',
-          'stroke-width': 3.5
-        }),
-        svgEl('circle', {
-          cx,
-          cy,
-          r: 4.5,
-          fill: '#070606'
-        })
+      svgEl('g', { transform: `translate(${cx} ${cy})` },
+        svgEl('g', {
+          class: 'vs-dial-needle',
+          transform: `rotate(${angle.toFixed(1)})`,
+          'data-angle': angle.toFixed(1)
+        },
+          svgEl('polygon', {
+            points: '-5,0 0,-82 5,0',
+            fill: '#f04e23',
+            stroke: '#070606',
+            'stroke-width': 2.2,
+            'stroke-linejoin': 'round'
+          }),
+          svgEl('circle', {
+            cx: 0,
+            cy: 0,
+            r: 12,
+            fill: '#f6f1e7',
+            stroke: '#070606',
+            'stroke-width': 3.5
+          }),
+          svgEl('circle', {
+            cx: 0,
+            cy: 0,
+            r: 4.5,
+            fill: '#070606'
+          })
+        )
       )
     );
 
@@ -3824,6 +3856,7 @@ import BendUI from './ui_bend.mjs';
       const pGrid = document.getElementById('live-players-grid');
       if (pGrid) pGrid.replaceWith(buildPlayerChips(st.players, true, true));
     }
+    if (ROLE === 'tv') updateTvCastBar(st);
   }
 
   /* ------------------------------------------------------------------ */
@@ -5652,6 +5685,452 @@ import BendUI from './ui_bend.mjs';
     updateTvTopbarControls();
   }
 
+  function buildWorldScenerySvg(gid, ph) {
+    const W = 1280;
+    const H = 720;
+    const root = (children, extraCls = '') => svgEl('svg', {
+      viewBox: `0 0 ${W} ${H}`,
+      preserveAspectRatio: 'none',
+      class: `world-scenery-svg world-${gid} ${extraCls}`.trim(),
+      'aria-hidden': 'true'
+    }, ...children);
+
+    if (gid === 'quip_clash') {
+      const bulbs = [];
+      for (let i = 0; i <= 14; i++) {
+        const bx = 130 + i * 72.8;
+        const by = 40 - Math.sin((i / 14) * Math.PI) * 26;
+        bulbs.push(svgEl('circle', { cx: bx.toFixed(1), cy: by.toFixed(1), r: 10, fill: '#ffd23f', opacity: 0.28 }));
+        bulbs.push(svgEl('circle', { cx: bx.toFixed(1), cy: by.toFixed(1), r: 5, fill: '#fff8d6', opacity: 0.9 }));
+      }
+      return root([
+        // Soft spotlight cones from top
+        svgEl('polygon', { points: '220,0 560,0 440,720 120,720', fill: '#60a5fa', opacity: 0.08 }),
+        svgEl('polygon', { points: '720,0 1060,0 1160,720 840,720', fill: '#fbbf24', opacity: 0.07 }),
+        // Crimson velvet side theater curtains with scalloped folds
+        svgEl('path', { d: 'M0,0 L126,0 C110,130 92,230 56,318 C92,392 108,520 96,720 L0,720 Z', fill: '#7f1d1d' }),
+        svgEl('path', { d: 'M0,0 L94,0 C78,125 66,225 38,318 C64,395 76,520 66,720 L0,720 Z', fill: '#991b1b' }),
+        svgEl('path', { d: 'M0,0 L56,0 C48,130 38,230 22,318 C36,395 44,520 34,720 L0,720 Z', fill: '#b91c1c', opacity: 0.65 }),
+        svgEl('path', { d: 'M1280,0 L1154,0 C1170,130 1188,230 1224,318 C1188,392 1172,520 1184,720 L1280,720 Z', fill: '#7f1d1d' }),
+        svgEl('path', { d: 'M1280,0 L1186,0 C1202,125 1214,225 1242,318 C1216,395 1204,520 1214,720 L1280,720 Z', fill: '#991b1b' }),
+        svgEl('path', { d: 'M1280,0 L1224,0 C1232,130 1242,230 1258,318 C1244,395 1236,520 1246,720 L1280,720 Z', fill: '#b91c1c', opacity: 0.65 }),
+        // Gold rope tie-backs
+        svgEl('path', { d: 'M0,312 Q42,334 62,316', fill: 'none', stroke: '#f59e0b', 'stroke-width': 9, 'stroke-linecap': 'round' }),
+        svgEl('circle', { cx: 64, cy: 320, r: 8, fill: '#ffd23f' }),
+        svgEl('path', { d: 'M1280,312 Q1238,334 1218,316', fill: 'none', stroke: '#f59e0b', 'stroke-width': 9, 'stroke-linecap': 'round' }),
+        svgEl('circle', { cx: 1216, cy: 320, r: 8, fill: '#ffd23f' }),
+        // Top scalloped crimson valance & golden marquee arch
+        svgEl('path', { d: 'M0,0 L1280,0 L1280,46 Q1180,82 1080,44 Q980,82 880,44 Q760,72 640,40 Q520,72 400,44 Q300,82 200,44 Q100,82 0,46 Z', fill: '#5c1111' }),
+        svgEl('path', { d: 'M110,42 Q640,-10 1170,42', fill: 'none', stroke: '#f59e0b', 'stroke-width': 4, opacity: 0.65 }),
+        ...bulbs,
+        // Cut-paper clay stars & clouds in corners
+        svgEl('path', { d: 'M140,615 C140,590 165,578 190,590 C210,566 250,572 260,598 C286,598 298,622 284,644 L132,644 C118,634 122,616 140,615 Z', fill: '#dbeafe', opacity: 0.14 }),
+        svgEl('path', { d: 'M1000,618 C1000,596 1022,584 1044,595 C1066,574 1106,578 1118,604 C1140,604 1152,626 1138,644 L992,644 C980,636 984,619 1000,618 Z', fill: '#fef3c7', opacity: 0.14 }),
+        svgEl('path', { d: 'M158,136 L164,154 L182,160 L164,166 L158,184 L152,166 L134,160 L152,154 Z', fill: '#ffd23f', opacity: 0.72 }),
+        svgEl('path', { d: 'M1122,126 L1128,142 L1144,148 L1128,154 L1122,170 L1116,154 L1100,148 L1116,142 Z', fill: '#38bdf8', opacity: 0.7 }),
+        svgEl('path', { d: 'M1146,515 L1150,527 L1162,531 L1150,535 L1146,547 L1142,535 L1130,531 L1142,527 Z', fill: '#fb7185', opacity: 0.65 })
+      ]);
+    }
+
+    if (gid === 'bluffalo') {
+      return root([
+        // 1970s diagonal retro studio stripes in outer corners
+        svgEl('polygon', { points: '0,0 145,0 0,340', fill: '#c2410c', opacity: 0.28 }),
+        svgEl('polygon', { points: '145,0 245,0 0,560 0,340', fill: '#d97706', opacity: 0.22 }),
+        svgEl('polygon', { points: '245,0 320,0 10,720 0,720 0,560', fill: '#0f766e', opacity: 0.2 }),
+        svgEl('polygon', { points: '1280,0 1135,0 1280,340', fill: '#c2410c', opacity: 0.28 }),
+        svgEl('polygon', { points: '1135,0 1035,0 1280,560 1280,340', fill: '#d97706', opacity: 0.22 }),
+        svgEl('polygon', { points: '1035,0 960,0 1270,720 1280,720 1280,560', fill: '#0f766e', opacity: 0.2 }),
+        // Walnut studio proscenium outer frame & brass pinstripe
+        svgEl('rect', { x: 0, y: 0, width: 1280, height: 18, fill: '#26140c' }),
+        svgEl('rect', { x: 0, y: 18, width: 1280, height: 3, fill: '#d4a24c', opacity: 0.85 }),
+        svgEl('rect', { x: 0, y: 0, width: 18, height: 720, fill: '#26140c' }),
+        svgEl('rect', { x: 18, y: 18, width: 3, height: 702, fill: '#d4a24c', opacity: 0.55 }),
+        svgEl('rect', { x: 1262, y: 0, width: 18, height: 720, fill: '#26140c' }),
+        svgEl('rect', { x: 1259, y: 18, width: 3, height: 702, fill: '#d4a24c', opacity: 0.55 }),
+        // Subtle 70s rounded proscenium corners
+        svgEl('path', { d: 'M18,18 L140,18 Q18,18 18,140 Z', fill: '#26140c' }),
+        svgEl('path', { d: 'M1262,18 L1140,18 Q1262,18 1262,140 Z', fill: '#26140c' }),
+        // Chrome studio ribbon microphone silhouette (bottom-left)
+        svgEl('g', { transform: 'translate(34, 520)', opacity: 0.45 },
+          svgEl('rect', { x: 18, y: 20, width: 42, height: 68, rx: 21, fill: '#d6d3d1', stroke: '#78716c', 'stroke-width': 3 }),
+          svgEl('line', { x1: 24, y1: 36, x2: 54, y2: 36, stroke: '#44403c', 'stroke-width': 2 }),
+          svgEl('line', { x1: 24, y1: 48, x2: 54, y2: 48, stroke: '#44403c', 'stroke-width': 2 }),
+          svgEl('line', { x1: 24, y1: 60, x2: 54, y2: 60, stroke: '#44403c', 'stroke-width': 2 }),
+          svgEl('line', { x1: 24, y1: 72, x2: 54, y2: 72, stroke: '#44403c', 'stroke-width': 2 }),
+          svgEl('path', { d: 'M10,58 Q10,98 39,98 Q68,98 68,58', fill: 'none', stroke: '#a8a29e', 'stroke-width': 5 }),
+          svgEl('rect', { x: 35, y: 98, width: 8, height: 102, fill: '#78716c' })
+        ),
+        // Glowing ON AIR tube-lamp box (bottom-right)
+        svgEl('g', { transform: 'translate(1134, 608)', opacity: 0.85 },
+          svgEl('rect', { x: 0, y: 0, width: 112, height: 42, rx: 8, fill: '#3f1212', stroke: '#d4a24c', 'stroke-width': 2.5 }),
+          svgEl('rect', { x: 5, y: 5, width: 102, height: 32, rx: 5, fill: '#dc2626', opacity: 0.82 }),
+          svgEl('text', { x: 56, y: 27, 'text-anchor': 'middle', fill: '#fff8ea', 'font-family': 'Archivo Black, sans-serif', 'font-size': 15, 'letter-spacing': 1.5 }, 'ON AIR')
+        )
+      ]);
+    }
+
+    if (gid === 'doodle_duel') {
+      const rays = [];
+      for (let i = 0; i < 20; i++) {
+        const a1 = (i / 20) * Math.PI * 2;
+        const a2 = a1 + 0.09;
+        const x1 = 640 + Math.cos(a1) * 900;
+        const y1 = 360 + Math.sin(a1) * 900;
+        const x2 = 640 + Math.cos(a2) * 900;
+        const y2 = 360 + Math.sin(a2) * 900;
+        rays.push(svgEl('polygon', { points: `640,360 ${x1.toFixed(0)},${y1.toFixed(0)} ${x2.toFixed(0)},${y2.toFixed(0)}`, fill: '#ffffff', opacity: 0.055 }));
+      }
+      return root([
+        ...rays,
+        // Sweeping cyan & magenta crossed arena spotlights
+        svgEl('g', { class: 'scenery-spot-l', style: 'transform-origin: 110px 0px;' },
+          svgEl('polygon', { points: '50,-20 170,-20 690,740 310,740', fill: '#38bdf8', opacity: 0.14 })
+        ),
+        svgEl('g', { class: 'scenery-spot-r', style: 'transform-origin: 1170px 0px;' },
+          svgEl('polygon', { points: '1110,-20 1230,-20 970,740 590,740', fill: '#fb7185', opacity: 0.15 })
+        ),
+        // Wrestling ring turnbuckle ropes along left & right edges
+        svgEl('line', { x1: 0, y1: 180, x2: 1280, y2: 180, stroke: '#ffffff', 'stroke-width': 3, opacity: 0.16 }),
+        svgEl('line', { x1: 0, y1: 310, x2: 1280, y2: 310, stroke: '#ff2d6f', 'stroke-width': 3, opacity: 0.18 }),
+        svgEl('line', { x1: 0, y1: 440, x2: 1280, y2: 440, stroke: '#38bdf8', 'stroke-width': 3, opacity: 0.18 }),
+        // Roaring wrestling crowd silhouettes along bottom edge
+        svgEl('path', {
+          d: 'M0,720 L0,645 Q28,622 46,648 Q70,618 98,645 L108,595 L122,595 L126,648 Q158,615 186,646 Q216,620 246,650 Q278,618 310,648 L314,610 L328,610 L336,652 Q382,626 420,656 Q466,628 504,658 Q554,624 598,658 Q640,626 688,658 Q736,624 780,658 Q830,628 874,656 Q914,624 958,650 L968,604 L982,604 L992,650 Q1034,620 1072,648 Q1112,618 1148,648 L1162,586 L1188,586 L1192,642 Q1226,618 1256,645 L1280,636 L1280,720 Z',
+          fill: '#080714',
+          opacity: 0.72
+        }),
+        // Foam finger highlight
+        svgEl('rect', { x: 1164, y: 589, width: 10, height: 32, rx: 5, fill: '#facc15', opacity: 0.5 })
+      ]);
+    }
+
+    if (gid === 'vibe_scale') {
+      return root([
+        // Warm oak chalkboard wood molding border
+        svgEl('rect', { x: 0, y: 0, width: 1280, height: 18, fill: '#6b4226' }),
+        svgEl('rect', { x: 0, y: 18, width: 1280, height: 4, fill: '#3d2413' }),
+        svgEl('rect', { x: 0, y: 0, width: 18, height: 720, fill: '#6b4226' }),
+        svgEl('rect', { x: 1262, y: 0, width: 18, height: 720, fill: '#6b4226' }),
+        svgEl('rect', { x: 0, y: 696, width: 1280, height: 24, fill: '#5b371e' }),
+        svgEl('rect', { x: 0, y: 692, width: 1280, height: 6, fill: '#8a5733' }),
+        // Chalk sticks & felt eraser on bottom chalk tray
+        svgEl('rect', { x: 102, y: 684, width: 42, height: 8, rx: 3, fill: '#f4f7f2', opacity: 0.9 }),
+        svgEl('rect', { x: 156, y: 685, width: 32, height: 7, rx: 3, fill: '#fef08a', opacity: 0.85 }),
+        svgEl('rect', { x: 1110, y: 676, width: 68, height: 16, rx: 2, fill: '#3f2e21' }),
+        svgEl('rect', { x: 1110, y: 676, width: 68, height: 6, rx: 2, fill: '#d6d3d1', opacity: 0.75 }),
+        // Hand-drawn chalk doodles in outer left/right margins
+        svgEl('g', { fill: 'none', stroke: '#e8f4ef', 'stroke-width': 2.2, opacity: 0.24, 'stroke-linecap': 'round' },
+          // Bubbling Erlenmeyer flask (left)
+          svgEl('path', { d: 'M56,160 L82,160 M63,160 L63,188 L40,242 Q37,252 48,252 L90,252 Q101,252 98,242 L75,188 L75,160' }),
+          svgEl('circle', { cx: 66, cy: 142, r: 5 }),
+          svgEl('circle', { cx: 76, cy: 128, r: 7 }),
+          svgEl('path', { d: 'M48,232 Q68,224 90,232' }),
+          // Sine wave graph (bottom-left)
+          svgEl('line', { x1: 36, y1: 495, x2: 112, y2: 495 }),
+          svgEl('line', { x1: 36, y1: 455, x2: 36, y2: 535 }),
+          svgEl('path', { d: 'M36,495 Q55,462 74,495 T112,495', stroke: '#67e8f9' }),
+          // Protractor arc (top-right)
+          svgEl('path', { d: 'M1168,200 A44,44 0 0,1 1244,200 Z' }),
+          svgEl('line', { x1: 1206, y1: 200, x2: 1206, y2: 158 }),
+          svgEl('line', { x1: 1206, y1: 200, x2: 1236, y2: 170 }),
+          // Ruler ticks (bottom-right)
+          svgEl('rect', { x: 1188, y: 420, width: 32, height: 112, rx: 3 }),
+          svgEl('path', { d: 'M1188,438 H1202 M1188,456 H1198 M1188,474 H1204 M1188,492 H1198 M1188,510 H1204' })
+        ),
+        svgEl('text', { x: 46, y: 310, fill: '#fef08a', opacity: 0.25, 'font-family': 'Patrick Hand, cursive', 'font-size': 22, transform: 'rotate(-8 46 310)' }, 'v ~ 10?'),
+        svgEl('text', { x: 1164, y: 264, fill: '#67e8f9', opacity: 0.24, 'font-family': 'Patrick Hand, cursive', 'font-size': 20, transform: 'rotate(7 1164 264)' }, 'E = mc²'),
+        svgEl('text', { x: 1160, y: 584, fill: '#e8f4ef', opacity: 0.22, 'font-family': 'Patrick Hand, cursive', 'font-size': 20, transform: 'rotate(-6 1160 584)' }, 'Δ = 0.0')
+      ]);
+    }
+
+    if (gid === 'slide_sabotage') {
+      return root([
+        // Subtle conical projector beam from bottom-center
+        svgEl('polygon', { points: '540,720 740,720 1160,40 120,40', fill: '#fffbeb', opacity: 0.06 }),
+        // Brushed-aluminum pull-down projector screen roller housing across top
+        svgEl('rect', { x: 0, y: 0, width: 1280, height: 22, fill: '#2c313c' }),
+        svgEl('rect', { x: 84, y: 12, width: 1112, height: 20, rx: 10, fill: '#94a3b8' }),
+        svgEl('rect', { x: 84, y: 14, width: 1112, height: 6, rx: 3, fill: '#e2e8f0', opacity: 0.72 }),
+        svgEl('rect', { x: 76, y: 8, width: 16, height: 28, rx: 4, fill: '#334155' }),
+        svgEl('rect', { x: 1188, y: 8, width: 16, height: 28, rx: 4, fill: '#334155' }),
+        // Auditorium dark silhouettes along bottom edge
+        svgEl('path', {
+          d: 'M0,720 L0,664 Q42,638 82,664 Q122,630 166,668 Q210,636 254,672 Q302,642 350,676 Q394,648 440,680 L840,680 Q886,646 930,676 Q978,638 1024,672 Q1072,634 1116,668 Q1162,632 1206,664 Q1244,640 1280,662 L1280,720 Z',
+          fill: '#0a0c10',
+          opacity: 0.78
+        }),
+        // tiny glowing laptop/phone glints in auditorium
+        svgEl('circle', { cx: 185, cy: 642, r: 22, fill: '#facc15', opacity: 0.08 }),
+        svgEl('circle', { cx: 1094, cy: 642, r: 22, fill: '#38bdf8', opacity: 0.08 })
+      ]);
+    }
+
+    if (gid === 'clue_babble') {
+      return root([
+        // Retro enameled fridge outer bevel & rounded chrome door trim
+        svgEl('rect', { x: 0, y: 0, width: 1280, height: 14, fill: '#d1e7e5', opacity: 0.45 }),
+        svgEl('rect', { x: 0, y: 0, width: 14, height: 720, fill: '#d1e7e5', opacity: 0.35 }),
+        svgEl('rect', { x: 1266, y: 0, width: 14, height: 720, fill: '#0b2f32', opacity: 0.55 }),
+        svgEl('line', { x1: 22, y1: 112, x2: 1258, y2: 112, stroke: '#ffffff', 'stroke-width': 2, opacity: 0.14 }),
+        // Vertical chrome refrigerator door handle on right edge
+        svgEl('rect', { x: 1226, y: 218, width: 22, height: 22, rx: 5, fill: '#64748b' }),
+        svgEl('rect', { x: 1226, y: 472, width: 22, height: 22, rx: 5, fill: '#64748b' }),
+        svgEl('rect', { x: 1230, y: 212, width: 18, height: 286, rx: 9, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 2 }),
+        svgEl('rect', { x: 1234, y: 220, width: 5, height: 270, rx: 2.5, fill: '#ffffff', opacity: 0.85 }),
+        // Playful decorative 3D fridge magnets around outer margins
+        svgEl('g', { transform: 'translate(38, 152) rotate(-14)' },
+          svgEl('path', { d: 'M18,2 L23,13 L35,14 L26,22 L29,34 L18,27 L7,34 L10,22 L1,14 L13,13 Z', fill: '#facc15', stroke: '#854d0e', 'stroke-width': 2 })
+        ),
+        svgEl('g', { transform: 'translate(36, 360) rotate(9)' },
+          svgEl('rect', { x: 0, y: 6, width: 26, height: 26, rx: 5, fill: '#fff8ea', stroke: '#0f172a', 'stroke-width': 2 }),
+          svgEl('path', { d: 'M26,12 Q35,12 35,19 Q35,26 26,26', fill: 'none', stroke: '#fff8ea', 'stroke-width': 4 }),
+          svgEl('rect', { x: 4, y: 10, width: 18, height: 8, rx: 2, fill: '#78350f' })
+        ),
+        svgEl('g', { transform: 'translate(42, 540) rotate(-10)' },
+          svgEl('polygon', { points: '16,0 4,18 14,18 10,34 26,14 16,14', fill: '#fb7185', stroke: '#881337', 'stroke-width': 2 })
+        ),
+        svgEl('g', { transform: 'translate(1196, 130) rotate(12)' },
+          svgEl('path', { d: 'M16,28 C16,28 2,19 2,10 C2,4 7,1 12,1 C14,1 16,3 16,5 C16,3 18,1 20,1 C25,1 30,4 30,10 C30,19 16,28 16,28 Z', fill: '#f43f5e', stroke: '#881337', 'stroke-width': 2 })
+        ),
+        svgEl('g', { transform: 'translate(1188, 560) rotate(-18)' },
+          svgEl('path', { d: 'M6,28 Q26,28 32,4 Q24,14 4,20 Z', fill: '#fde047', stroke: '#854d0e', 'stroke-width': 2 })
+        )
+      ]);
+    }
+
+    if (gid === 'flea_market') {
+      const buntingColors = ['#b91c1c', '#d97706', '#fef3c7', '#15803d', '#ca8a04'];
+      const bunting = [];
+      for (let i = 0; i < 16; i++) {
+        const x1 = 40 + i * 75;
+        const x2 = x1 + 54;
+        const xm = (x1 + x2) / 2;
+        const yTop = 26 + Math.sin((i / 15) * Math.PI) * 20;
+        bunting.push(svgEl('polygon', { points: `${x1},${yTop.toFixed(0)} ${x2},${yTop.toFixed(0)} ${xm},${(yTop + 34).toFixed(0)}`, fill: buntingColors[i % buntingColors.length], opacity: 0.72 }));
+      }
+      const edisons = [];
+      for (let i = 0; i < 9; i++) {
+        const bx = 90 + i * 138;
+        const by = 28 + Math.sin((i / 8) * Math.PI) * 22;
+        edisons.push(svgEl('circle', { cx: bx, cy: by.toFixed(0), r: 16, fill: '#fcd34d', opacity: 0.2 }));
+        edisons.push(svgEl('circle', { cx: bx, cy: by.toFixed(0), r: 5.5, fill: '#fff8d6', opacity: 0.92 }));
+      }
+      return root([
+        // Warm dark-oak shop cornice top beam
+        svgEl('rect', { x: 0, y: 0, width: 1280, height: 18, fill: '#220b09' }),
+        svgEl('rect', { x: 0, y: 18, width: 1280, height: 3, fill: '#c9a24b', opacity: 0.75 }),
+        svgEl('path', { d: 'M0,26 Q640,68 1280,26', fill: 'none', stroke: '#1c1917', 'stroke-width': 2.5 }),
+        ...bunting,
+        ...edisons,
+        // Side burgundy velvet valance hints
+        svgEl('path', { d: 'M0,0 L76,0 L26,240 L0,300 Z', fill: '#3f0c18', opacity: 0.7 }),
+        svgEl('path', { d: 'M1280,0 L1204,0 L1254,240 L1280,300 Z', fill: '#3f0c18', opacity: 0.7 }),
+        // Carved antique oak shop counter across bottom
+        svgEl('rect', { x: 0, y: 660, width: 1280, height: 60, fill: '#2b140d' }),
+        svgEl('rect', { x: 0, y: 656, width: 1280, height: 6, fill: '#a16207', opacity: 0.65 }),
+        svgEl('rect', { x: 0, y: 678, width: 1280, height: 2, fill: '#57281a' })
+      ]);
+    }
+
+    if (gid === 'housemate_chaos') {
+      if (ph === 'boomerang') {
+        const rays = [];
+        for (let i = 0; i < 24; i++) {
+          const a1 = (i / 24) * Math.PI * 2;
+          const a2 = a1 + 0.13;
+          rays.push(svgEl('polygon', {
+            points: `640,360 ${(640 + Math.cos(a1) * 900).toFixed(0)},${(360 + Math.sin(a1) * 900).toFixed(0)} ${(640 + Math.cos(a2) * 900).toFixed(0)},${(360 + Math.sin(a2) * 900).toFixed(0)}`,
+            fill: '#ffbe0b',
+            opacity: i % 2 === 0 ? 0.2 : 0.08
+          }));
+        }
+        return root([
+          ...rays,
+          svgEl('rect', { x: 24, y: 24, width: 1232, height: 672, fill: 'none', stroke: '#ffffff', 'stroke-width': 2, opacity: 0.22, 'stroke-dasharray': '48 1136' })
+        ]);
+      }
+      return root([
+        // Tropical villa sunset corner palm silhouettes
+        svgEl('g', { fill: '#1e0826', opacity: 0.56 },
+          svgEl('path', { d: 'M-10,0 Q95,12 162,74 Q92,50 40,68 Q78,96 92,158 Q46,102 10,96 Q38,144 36,204 Q10,148 -10,118 Z' }),
+          svgEl('path', { d: 'M1290,0 Q1185,12 1118,74 Q1188,50 1240,68 Q1202,96 1188,158 Q1234,102 1270,96 Q1242,144 1244,204 Q1270,148 1290,118 Z' })
+        ),
+        // Subtle glossy studio sweep light
+        svgEl('ellipse', { cx: 640, cy: 140, rx: 560, ry: 260, fill: '#ff4fa3', opacity: 0.14 }),
+        // Authentic broadcast camcorder viewfinder brackets & metadata
+        svgEl('g', { fill: 'none', stroke: '#ffffff', 'stroke-width': 3, opacity: 0.48 },
+          svgEl('path', { d: 'M24,64 L24,24 L64,24' }),
+          svgEl('path', { d: 'M1216,24 L1256,24 L1256,64' }),
+          svgEl('path', { d: 'M24,656 L24,696 L64,696' }),
+          svgEl('path', { d: 'M1216,696 L1256,696 L1256,656' }),
+          svgEl('path', { d: 'M630,360 L650,360 M640,350 L640,370', 'stroke-width': 1.5, opacity: 0.35 })
+        ),
+        svgEl('text', { x: 42, y: 682, fill: '#ffffff', opacity: 0.52, 'font-family': 'Space Mono, monospace', 'font-size': 12, 'font-weight': 700 }, 'HD 60P'),
+        svgEl('g', { transform: 'translate(1196, 668)', opacity: 0.55 },
+          svgEl('rect', { x: 0, y: 0, width: 32, height: 15, rx: 2, fill: 'none', stroke: '#fff', 'stroke-width': 2 }),
+          svgEl('rect', { x: 3, y: 3, width: 20, height: 9, fill: '#4ade80' }),
+          svgEl('rect', { x: 32, y: 4, width: 3, height: 7, fill: '#fff' })
+        )
+      ]);
+    }
+
+    if (gid === 'sort_sprint') {
+      const gears = [];
+      for (let i = 0; i < 12; i++) {
+        const gx = 54 + i * 106;
+        gears.push(svgEl('g', { transform: `translate(${gx}, 694)` },
+          svgEl('g', { class: 'scenery-gear' },
+            svgEl('circle', { cx: 0, cy: 0, r: 22, fill: '#334155', stroke: '#94a3b8', 'stroke-width': 3 }),
+            svgEl('circle', { cx: 0, cy: 0, r: 7, fill: '#facc15' }),
+            svgEl('line', { x1: -16, y1: 0, x2: 16, y2: 0, stroke: '#cbd5e1', 'stroke-width': 2.5 }),
+            svgEl('line', { x1: 0, y1: -16, x2: 0, y2: 16, stroke: '#cbd5e1', 'stroke-width': 2.5 })
+          )
+        ));
+      }
+      return root([
+        // Overhead industrial steel gantry beam + trusses
+        svgEl('rect', { x: 0, y: 0, width: 1280, height: 28, fill: '#0f172a' }),
+        svgEl('rect', { x: 0, y: 24, width: 1280, height: 6, fill: '#facc15', opacity: 0.72 }),
+        // Steel I-beam side pillars with rivets
+        svgEl('rect', { x: 0, y: 28, width: 24, height: 692, fill: '#1e293b' }),
+        svgEl('rect', { x: 18, y: 28, width: 6, height: 692, fill: '#475569' }),
+        svgEl('rect', { x: 1256, y: 28, width: 24, height: 692, fill: '#1e293b' }),
+        svgEl('rect', { x: 1256, y: 28, width: 6, height: 692, fill: '#475569' }),
+        // Caution beacons left & right
+        svgEl('circle', { cx: 48, cy: 52, r: 16, fill: '#facc15', opacity: 0.2 }),
+        svgEl('circle', { cx: 48, cy: 52, r: 7, fill: '#facc15' }),
+        svgEl('circle', { cx: 1232, cy: 52, r: 16, fill: '#facc15', opacity: 0.2 }),
+        svgEl('circle', { cx: 1232, cy: 52, r: 7, fill: '#facc15' }),
+        // Conveyor belt bed & spinning steel roller gears
+        svgEl('rect', { x: 0, y: 668, width: 1280, height: 52, fill: '#0f172a' }),
+        svgEl('rect', { x: 0, y: 666, width: 1280, height: 5, fill: '#64748b' }),
+        ...gears
+      ]);
+    }
+
+    if (gid === 'chores_from_hell') {
+      // 1950s UPA mid-century scalloped gingham valance, atomic starbursts & diner floor
+      const checks = [];
+      for (let i = 0; i < 40; i++) {
+        checks.push(svgEl('rect', { x: i * 32, y: 678, width: 32, height: 22, fill: i % 2 === 0 ? '#18181b' : '#f8f4e8' }));
+        checks.push(svgEl('rect', { x: i * 32, y: 700, width: 32, height: 22, fill: i % 2 === 1 ? '#18181b' : '#f8f4e8' }));
+      }
+      const scallops = [];
+      for (let i = 0; i < 20; i++) {
+        const cx = i * 64 + 32;
+        scallops.push(svgEl('path', { d: `M${i * 64},0 L${(i + 1) * 64},0 L${(i + 1) * 64},20 Q${cx},44 ${i * 64},20 Z`, fill: i % 2 === 0 ? '#dc2626' : '#fef2f2' }));
+      }
+      return root([
+        ...scallops,
+        svgEl('line', { x1: 0, y1: 18, x2: 1280, y2: 18, stroke: '#991b1b', 'stroke-width': 2, 'stroke-dasharray': '6 4', opacity: 0.5 }),
+        // UPA mid-century atomic starbursts & boomerangs
+        svgEl('g', { stroke: '#fde68a', 'stroke-width': 3, opacity: 0.42 },
+          svgEl('line', { x1: 72, y1: 180, x2: 72, y2: 244 }),
+          svgEl('line', { x1: 40, y1: 212, x2: 104, y2: 212 }),
+          svgEl('line', { x1: 50, y1: 190, x2: 94, y2: 234 }),
+          svgEl('line', { x1: 94, y1: 190, x2: 50, y2: 234 }),
+          svgEl('circle', { cx: 72, cy: 212, r: 8, fill: '#fb7185', stroke: 'none' })
+        ),
+        svgEl('path', { d: 'M36,480 Q68,412 124,432 Q74,458 60,518 Z', fill: '#ffd166', opacity: 0.34 }),
+        svgEl('path', { d: 'M1222,420 Q1168,386 1144,442 Q1190,428 1228,472 Z', fill: '#fb7185', opacity: 0.34 }),
+        // Cute retro teal sunburst wall clock in top-right margin
+        svgEl('g', { transform: 'translate(1204, 148)', opacity: 0.8 },
+          svgEl('line', { x1: 0, y1: -44, x2: 0, y2: 44, stroke: '#ffd166', 'stroke-width': 3 }),
+          svgEl('line', { x1: -44, y1: 0, x2: 44, y2: 0, stroke: '#ffd166', 'stroke-width': 3 }),
+          svgEl('line', { x1: -32, y1: -32, x2: 32, y2: 32, stroke: '#ffd166', 'stroke-width': 2.5 }),
+          svgEl('line', { x1: -32, y1: 32, x2: 32, y2: -32, stroke: '#ffd166', 'stroke-width': 2.5 }),
+          svgEl('circle', { cx: 0, cy: 0, r: 22, fill: '#fef9c3', stroke: '#1f1912', 'stroke-width': 3 }),
+          svgEl('line', { x1: 0, y1: 0, x2: 0, y2: -13, stroke: '#1f1912', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+          svgEl('line', { x1: 0, y1: 0, x2: 10, y2: 6, stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-linecap': 'round' })
+        ),
+        // Black & white checkered diner floor strip
+        ...checks
+      ]);
+    }
+
+    if (gid === 'dream_deck') {
+      const fireflies = [
+        [88, 220, 4], [140, 420, 3], [116, 560, 5], [1180, 190, 4.5], [1140, 450, 3.5], [1204, 580, 5],
+        [320, 108, 3], [960, 118, 3.5], [220, 620, 3], [1050, 635, 3]
+      ];
+      return root([
+        // Candlelit warm radial halos
+        svgEl('circle', { cx: 90, cy: 610, r: 160, fill: '#f59e0b', opacity: 0.1 }),
+        svgEl('circle', { cx: 1190, cy: 610, r: 160, fill: '#f59e0b', opacity: 0.1 }),
+        // Draped deep-indigo velvet corner curtains with gold trim
+        svgEl('path', { d: 'M0,0 L122,0 Q92,165 44,296 L0,360 Z', fill: '#0f0a21', opacity: 0.85 }),
+        svgEl('path', { d: 'M0,0 L122,0 Q92,165 44,296', fill: 'none', stroke: '#d4a24c', 'stroke-width': 2.5, opacity: 0.65 }),
+        svgEl('path', { d: 'M1280,0 L1158,0 Q1188,165 1236,296 L1280,360 Z', fill: '#0f0a21', opacity: 0.85 }),
+        svgEl('path', { d: 'M1280,0 L1158,0 Q1188,165 1236,296', fill: 'none', stroke: '#d4a24c', 'stroke-width': 2.5, opacity: 0.65 }),
+        // Hanging brass crescent moon & star mobile pendants
+        svgEl('line', { x1: 92, y1: 0, x2: 92, y2: 120, stroke: '#e8b954', 'stroke-width': 1.5, opacity: 0.72 }),
+        svgEl('path', { d: 'M98,118 A18,18 0 1,0 98,154 A14,14 0 1,1 98,118 Z', fill: '#f5c96b' }),
+        svgEl('line', { x1: 1190, y1: 0, x2: 1190, y2: 108, stroke: '#e8b954', 'stroke-width': 1.5, opacity: 0.72 }),
+        svgEl('path', { d: 'M1190,108 L1195,122 L1209,127 L1195,132 L1190,146 L1185,132 L1171,127 L1185,122 Z', fill: '#f5c96b' }),
+        // Art-Nouveau filigree corner flourishes
+        svgEl('g', { fill: 'none', stroke: '#e8b954', 'stroke-width': 1.8, opacity: 0.42 },
+          svgEl('path', { d: 'M24,620 Q24,696 100,696' }),
+          svgEl('circle', { cx: 34, cy: 686, r: 5 }),
+          svgEl('path', { d: 'M1256,620 Q1256,696 1180,696' }),
+          svgEl('circle', { cx: 1246, cy: 686, r: 5 })
+        ),
+        // Drifting golden firefly orbs
+        ...fireflies.map(([cx, cy, r], idx) => svgEl('circle', {
+          cx,
+          cy,
+          r,
+          fill: '#fde68a',
+          class: 'scenery-firefly',
+          style: `animation-delay: ${(idx * 0.45).toFixed(2)}s;`
+        }))
+      ]);
+    }
+
+    return null;
+  }
+
+  function updateTvWorldScenery(gid, ph) {
+    if (ROLE !== 'tv') return;
+    const host = document.getElementById('tv-world-scenery');
+    if (!host) return;
+    const key = `${gid}|${ph}`;
+    if (key === app.lastSceneryKey) return;
+    app.lastSceneryKey = key;
+    if (gid === 'lobby' || ph === 'lobby' || ph === 'gameover' || ph === 'scoreboard') {
+      replaceChildrenSafe(host, null);
+      return;
+    }
+    const svg = buildWorldScenerySvg(gid, ph);
+    replaceChildrenSafe(host, svg);
+  }
+
+  function updateTvCastBar(st) {
+    if (ROLE !== 'tv') return;
+    const bar = document.getElementById('tv-cast-bar');
+    if (!bar) return;
+    const gid = asStr(st && st.game_id);
+    const ph = asStr(st && st.phase);
+    const hide = !st || gid === 'lobby' || ph === 'lobby' || ph === 'gameover' || ph === 'scoreboard';
+    bar.hidden = hide;
+    if (hide) {
+      app.lastCastKey = '';
+      return;
+    }
+    const players = asArr(st.players);
+    const key = players.map((p) => `${asStr(p.id || p.name)}:${asNum(p.score)}:${p.submitted ? 1 : 0}`).join('|');
+    if (key === app.lastCastKey) return;
+    app.lastCastKey = key;
+    replaceChildrenSafe(bar, players.slice(0, 8).map((p) => el('div', {
+      class: `cast-pod ${p.submitted ? 'is-done' : ''}`.trim()
+    },
+      buildAvatarDot(p, 'cast-avatar'),
+      el('span', { class: 'cast-name', text: asStr(p.name) }),
+      el('span', { class: 'cast-score', text: String(asNum(p.score)) }),
+      p.submitted ? el('span', { class: 'cast-check', 'aria-label': 'Ready', text: '✓' }) : null
+    )));
+  }
+
   function renderTV(st) {
     const topbar = document.getElementById('tv-topbar');
     const main = document.getElementById('stage-main');
@@ -5662,6 +6141,8 @@ import BendUI from './ui_bend.mjs';
     const isLobby = ph === 'lobby' || gid === 'lobby';
     document.body.dataset.game = isLobby ? 'lobby' : gid;
     document.body.dataset.phase = isLobby ? 'lobby' : ph;
+    updateTvWorldScenery(isLobby ? 'lobby' : gid, isLobby ? 'lobby' : ph);
+    updateTvCastBar(st);
     if (topbar) topbar.hidden = isLobby;
     if (!isLobby) {
       const bb = document.getElementById('tv-brand-badge');

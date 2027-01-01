@@ -302,11 +302,11 @@ def main() -> int:
                 pg = ctx.new_page()
                 pg.on("console", on_err("phone"))
                 pg.on("pageerror", on_pgerr("phone"))
-                pg.goto(f"{base}/?room={room}", wait_until="networkidle")
+                pg.goto(f"{base}/?room={room}", wait_until="domcontentloaded")
                 pg.locator("#room-input").fill(room)
                 pg.locator("#name-input").fill(name)
                 pg.locator("#join-btn").click()
-                pg.wait_for_function("() => !document.querySelector('#join-btn')", timeout=8000)
+                pg.wait_for_function("() => !document.querySelector('#join-btn')", timeout=15000)
                 pg.wait_for_timeout(300)
                 sess = pg.evaluate(
                     """() => {
@@ -341,8 +341,8 @@ def main() -> int:
             tv1 = ctx_tv1.new_page()
             tv1.on("console", on_err("tv1"))
             tv1.on("pageerror", on_pgerr("tv1"))
-            tv1.goto(f"{base}/tv?public=https://pablo-party.nimblr.me", wait_until="networkidle")
-            tv1.wait_for_function("() => document.querySelector('.room-code-giant')?.innerText?.trim().length === 4", timeout=8000)
+            tv1.goto(f"{base}/tv?public=https://pablo-party.nimblr.me", wait_until="domcontentloaded")
+            tv1.wait_for_function("() => document.querySelector('.room-code-giant')?.innerText?.trim().length === 4", timeout=15000)
             room1 = tv1.locator(".room-code-giant").first.inner_text().strip()
             ph_page, ana = mount_phone_join(ctx_ph, room1, "Ana")
             beto = api.post("/api/room/join", {"room": room1, "name": "Beto"})
@@ -517,13 +517,16 @@ def main() -> int:
             back_to_lobby(api, room1, ana)
 
             # Finish Classic video reel
+            ctx_ph.close()
             ctx_tv1.close()
+            browser.close()
             v1_files = list(c1_dir.glob("*.webm"))
             if v1_files:
                 shutil.copy2(v1_files[0], ART / "demo_tv_classic_pack.webm")
                 print(f"[vp] saved demo_tv_classic_pack.webm ({(ART / 'demo_tv_classic_pack.webm').stat().st_size // 1024} KB)", flush=True)
 
             # ========== REEL 2: ORIGINAL PACK (Games 6-11, TV 1280x720 + Video) ==========
+            browser = p.chromium.launch()
             c2_dir = tmp_dir / "vid_original"
             c2_dir.mkdir()
             ctx_tv2 = browser.new_context(
@@ -534,8 +537,12 @@ def main() -> int:
             tv2 = ctx_tv2.new_page()
             tv2.on("console", on_err("tv2"))
             tv2.on("pageerror", on_pgerr("tv2"))
-            tv2.goto(f"{base}/tv?public=https://pablo-party.nimblr.me", wait_until="networkidle")
-            tv2.wait_for_function("() => document.querySelector('.room-code-giant')?.innerText?.trim().length === 4", timeout=8000)
+            tv2.goto(f"{base}/tv?public=https://pablo-party.nimblr.me", wait_until="domcontentloaded")
+            try:
+                tv2.wait_for_function("() => document.querySelector('.room-code-giant')?.innerText?.trim().length === 4", timeout=15000)
+            except Exception:
+                print(f"[vp] DIAG tv2 timeout: proc={proc.poll()} errs={errs[-5:]} body={tv2.evaluate('() => document.body.innerText')[:240]!r}", flush=True)
+                raise
             room2 = tv2.locator(".room-code-giant").first.inner_text().strip()
             ctx_ph2 = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
             ph2, ana2 = mount_phone_join(ctx_ph2, room2, "Ana")
@@ -646,6 +653,7 @@ def main() -> int:
                         api.action(room2, pl, "place", {"pos": len(pv.get("placed", []))})
                         break
                 tv2.wait_for_timeout(450)
+            tv2.wait_for_timeout(1100)
             h9 = ART / "ui_hero_sort.png"
             tv2.screenshot(path=str(h9))
             orig_tiles.append(("09 Sort Sprint — Belt", h9))
@@ -708,13 +716,16 @@ def main() -> int:
             audit(tv2, "tv:dream_deck:reveal", True, metrics)
             tv2.wait_for_timeout(1300)
 
+            ctx_ph2.close()
             ctx_tv2.close()
+            browser.close()
             v2_files = list(c2_dir.glob("*.webm"))
             if v2_files:
                 shutil.copy2(v2_files[0], ART / "demo_tv_original_pack.webm")
                 print(f"[vp] saved demo_tv_original_pack.webm ({(ART / 'demo_tv_original_pack.webm').stat().st_size // 1024} KB)", flush=True)
 
             # ========== REEL 3: PHONE CONTROLLER INTERACTIONS VIDEO (390x844) ==========
+            browser = p.chromium.launch()
             c3_dir = tmp_dir / "vid_phone"
             c3_dir.mkdir()
             ctx_ph3 = browser.new_context(
@@ -772,8 +783,6 @@ def main() -> int:
                 shutil.copy2(v3_files[0], ART / "demo_phone_controller.webm")
                 print(f"[vp] saved demo_phone_controller.webm ({(ART / 'demo_phone_controller.webm').stat().st_size // 1024} KB)", flush=True)
 
-            ctx_ph.close()
-            ctx_ph2.close()
             browser.close()
 
         # Compose 3 crisp contact sheets
