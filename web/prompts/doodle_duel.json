@@ -1,0 +1,502 @@
+[
+  {
+    "id": "dd_01",
+    "en": "The Champion of Forgetting Passwords",
+    "es": "Campeón de Olvidar Contraseñas",
+    "sub_en": "Definitely tried '1234' three times already",
+    "sub_es": "Seguro ya probó '1234' tres veces seguidas",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_02",
+    "en": "The Champion of Parallel Parking",
+    "es": "Campeón de Estacionarse en Paralelo",
+    "sub_en": "Takes 14 adjustments and a spotter",
+    "sub_es": "Necesita 14 maniobras y alguien que le eche aguas",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_03",
+    "en": "The Champion of Burnt Toast",
+    "es": "Campeón del Pan Quemado",
+    "sub_en": "Calls charcoal 'extra crispy artisan'",
+    "sub_es": "Le llama al carbón 'tostado artesanal'",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_04",
+    "en": "The Champion of Snoozing Alarms",
+    "es": "Campeón de Posponer la Alarma",
+    "sub_en": "Has set 19 alarms spaced two minutes apart",
+    "sub_es": "Tiene 19 alarmas cada dos minutos",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_05",
+    "en": "The Champion of Losing the TV Remote",
+    "es": "Campeón de Perder el Control Remoto",
+    "sub_en": "Checks the fridge before checking the couch",
+    "sub_es": "Primero busca en el refri antes que en el sillón",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_06",
+    "en": "The Champion of Microwave Timing",
+    "es": "Campeón del Microondas Exacto",
+    "sub_en": "Always stops it with 0:01 left on the clock",
+    "sub_es": "Siempre lo detiene cuando falta 0:01 segundo",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_07",
+    "en": "The Champion of Untangling Earbuds",
+    "es": "Campeón de Desenredar Audífonos",
+    "sub_en": "Patient enough to defeat any pocket knot",
+    "sub_es": "Con paciencia infinita para nudos imposibles",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_08",
+    "en": "The Champion of Awkward Waves",
+    "es": "Campeón de Saludar al Vacío",
+    "sub_en": "Turns a wave into fixing their hair instantly",
+    "sub_es": "Finge que se peinaba cuando no lo saludaban",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_09",
+    "en": "The Champion of Grocery Bag Carrying",
+    "es": "Campeón de Cargar Todas las Bolsas",
+    "sub_en": "Two trips is strictly against the law",
+    "sub_es": "Dar dos vueltas al súper está prohibido",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_10",
+    "en": "The Champion of Cold Pizza Breakfasts",
+    "es": "Campeón de la Pizza Fría en el Desayuno",
+    "sub_en": "Considers the cardboard box fine china",
+    "sub_es": "Considera la caja como vajilla de lujo",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_11",
+    "en": "The Champion of Loud Sneezes",
+    "es": "Campeón de los Estornudos Sísmicos",
+    "sub_en": "Heard clearly in three neighboring zip codes",
+    "sub_es": "Lo escuchan hasta en la colonia de al lado",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_12",
+    "en": "The Champion of Forgetting Names",
+    "es": "Campeón de Olvidar Nombres",
+    "sub_en": "Calls everyone 'buddy' or 'chief' for years",
+    "sub_es": "Le dice 'jefe' o 'amigo' a todos por años",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_13",
+    "en": "The Champion of Bad Hair Days",
+    "es": "Campeón del Cabello Rebelde",
+    "sub_en": "Defies gravity, humidity, and every comb",
+    "sub_es": "Desafía la gravedad, la humedad y el peine",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_14",
+    "en": "The Champion of Unfinished Hobbies",
+    "es": "Campeón de los Hobbies a Medias",
+    "sub_en": "Owns a brand-new guitar and half a knitted scarf",
+    "sub_es": "Tiene una guitarra nueva y media bufanda tejida",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_15",
+    "en": "The Champion of Stepping on Legos",
+    "es": "Campeón de Pisar Piezas de Plástico",
+    "sub_en": "Barefoot bravery that shocks modern science",
+    "sub_es": "Un valor descalzo que sorprende a la ciencia",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_16",
+    "en": "The Champion of Opening Stubborn Jars",
+    "es": "Campeón de Abrir Frascos Imposibles",
+    "sub_en": "Powered by dramatic grunts and a dish towel",
+    "sub_es": "Con pura fuerza y un trapito de cocina",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_17",
+    "en": "The Champion of Dramatic Yawns",
+    "es": "Campeón de los Bostezos Teatrales",
+    "sub_en": "Instantly makes the entire room yawn too",
+    "sub_es": "Contagia el bostezo a toda la sala al instante",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_18",
+    "en": "The Champion of Skipping the Tutorial",
+    "es": "Campeón de Saltarse el Tutorial",
+    "sub_en": "Learns by pressing every button at once",
+    "sub_es": "Aprende apretando todos los botones a la vez",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_19",
+    "en": "The Champion of Talking to Plants",
+    "es": "Campeón de Platicar con Plantas",
+    "sub_en": "Gives pep talks to a slightly stressed fern",
+    "sub_es": "Le echa porras motivacionales a su helecho",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_20",
+    "en": "The Champion of Midnight Snacks",
+    "es": "Campeón del Asalto Nocturno al Refri",
+    "sub_en": "Knows which floorboards creak in total darkness",
+    "sub_es": "Sabe qué piso rechina en plena oscuridad",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_21",
+    "en": "The Champion of Missing High Fives",
+    "es": "Campeón de Fallar Chocarlas",
+    "sub_en": "Always goes for a fist bump during a handshake",
+    "sub_es": "Siempre da puñito cuando le estiran la mano",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_22",
+    "en": "The Champion of Overpacking for One Night",
+    "es": "Campeón de Empacar de Más",
+    "sub_en": "Brings six pairs of socks for a weekend trip",
+    "sub_es": "Lleva maleta grande para una sola noche",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_23",
+    "en": "The Champion of Hoarding Browser Tabs",
+    "es": "Campeón de Acumular Pestañas Abiertas",
+    "sub_en": "Currently keeping 142 recipes 'for later'",
+    "sub_es": "Guarda 142 pestañas abiertas 'para después'",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_24",
+    "en": "The Champion of Spilling Coffee",
+    "es": "Campeón de Tirar el Café",
+    "sub_en": "White shirts mysteriously magnetize espresso",
+    "sub_es": "Las playeras blancas atraen el café como imán",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_25",
+    "en": "The Champion of Arguing with GPS",
+    "es": "Campeón de Pelear con el GPS",
+    "sub_en": "Knows a 'shortcut' that adds twenty minutes",
+    "sub_es": "Conoce un atajo que te suma veinte minutos",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_26",
+    "en": "The Champion of Pretending to Read Terms",
+    "es": "Campeón de Aceptar Sin Leer",
+    "sub_en": "Scrolls at supersonic speed to click Agree",
+    "sub_es": "Baja a mil por hora solo para dar en Aceptar",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_27",
+    "en": "The Champion of Squeaky Sneakers",
+    "es": "Campeón de los Tenis Rechinadores",
+    "sub_en": "Stealth rating: absolute zero in any hallway",
+    "sub_es": "Cero sigilo en cualquier pasillo encerado",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_28",
+    "en": "The Champion of Guessing Wi-Fi Passwords",
+    "es": "Campeón de Adivinar la Clave del Wi-Fi",
+    "sub_en": "Squints at tiny router stickers like a hawk",
+    "sub_es": "Descifra etiquetas microscópicas del módem",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_29",
+    "en": "The Champion of Folding Fitted Sheets",
+    "es": "Campeón de Doblar Sábanas de Resorte",
+    "sub_en": "Masters the ancient art of rolling into a ball",
+    "sub_es": "Domina el arte milenario de hacerla bolita",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_30",
+    "en": "The Champion of Walking Into Glass Doors",
+    "es": "Campeón de Chocar con Puertas de Vidrio",
+    "sub_en": "Respects exceptionally clean window washing",
+    "sub_es": "Prueba en persona que sí estaba bien limpio",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_31",
+    "en": "The Champion of Dropping Ice Cubes",
+    "es": "Campeón de Patear el Hielo Bajo el Refri",
+    "sub_en": "If it goes under the fridge, it belongs to time",
+    "sub_es": "Si cayó al piso, se va directo bajo el refri",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_32",
+    "en": "The Champion of Holding the Elevator",
+    "es": "Campeón de Detener el Elevador",
+    "sub_en": "Always hits Close instead of Open by mistake",
+    "sub_es": "Aprieta Cerrar en vez de Abrir sin querer",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_33",
+    "en": "The Champion of Assembling Furniture",
+    "es": "Campeón de Armar Muebles con Sobras",
+    "sub_en": "Three mysterious screws always remain at the end",
+    "sub_es": "Siempre sobran tres tornillos misteriosos",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_34",
+    "en": "The Champion of Spicy Food Regret",
+    "es": "Campeón de Enchilarse y Decir 'No Pica'",
+    "sub_en": "Sweating profusely while claiming it's mild",
+    "sub_es": "Sudando la gota gorda pero jurando que no pica",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_35",
+    "en": "The Champion of Air Guitar Solos",
+    "es": "Campeón de Solos de Guitarra Invisible",
+    "sub_en": "Performs stadium encores using a broomstick",
+    "sub_es": "Da conciertos de estadio con una escoba",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_36",
+    "en": "The Champion of Losing One Sock",
+    "es": "Campeón de Perder Un Solo Calcetín",
+    "sub_en": "Runs a thriving charity for mismatched ankles",
+    "sub_es": "Nunca lleva un par del mismo color",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_37",
+    "en": "The Champion of Overwatering Cacti",
+    "es": "Campeón de Ahogar un Cactus",
+    "sub_en": "How is that even botanically possible?",
+    "sub_es": "Un logro botánico prácticamente imposible",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_38",
+    "en": "The Champion of Saying 'You Too'",
+    "es": "Campeón de Responder 'Igualmente'",
+    "sub_en": "Just told the waiter to enjoy their own meal",
+    "sub_es": "Le dijo 'provecho' al mesero que lo atendió",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_39",
+    "en": "The Champion of Shower Concerts",
+    "es": "Campeón de Cantar en la Regadera",
+    "sub_en": "Holds a shampoo bottle like a golden mic",
+    "sub_es": "Usa el bote de champú como micrófono de oro",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_40",
+    "en": "The Champion of Unnecessary Hats",
+    "es": "Campeón de los Sombreros Innecesarios",
+    "sub_en": "Wears a cowboy hat to buy cereal indoors",
+    "sub_es": "Se pone sombrero vaquero hasta para ir por pan",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_41",
+    "en": "The Champion of Slow Walkers",
+    "es": "Campeón de Caminar en Cámara Lenta",
+    "sub_en": "Expert at blocking the entire mall corridor",
+    "sub_es": "Bloquea todo el pasillo como por arte de magia",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_42",
+    "en": "The Champion of Wrong-Way High Speeds",
+    "es": "Campeón de Tomar la Salida Equivocada",
+    "sub_en": "Just discovered a brand-new scenic town",
+    "sub_es": "Acaba de conocer un pueblo que no conocía",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_43",
+    "en": "The Champion of Tupperware Hoarding",
+    "es": "Campeón de los Tópers Sin Tapa",
+    "sub_en": "Owns thirty bowls and exactly two matching lids",
+    "sub_es": "Tiene treinta topers y solo dos tapas que quedan",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_44",
+    "en": "The Champion of Aggressive Shushing",
+    "es": "Campeón del Silencio en el Cine",
+    "sub_en": "Glare powerful enough to mute popcorn crunches",
+    "sub_es": "Una mirada capaz de silenciar hasta las palomitas",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_45",
+    "en": "The Champion of Stubbing Pinky Toes",
+    "es": "Campeón de Pegarse en el Dedo Chiquito",
+    "sub_en": "Finds every table leg in a three-mile radius",
+    "sub_es": "Encuentra cada esquina de mesa con el pie",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_46",
+    "en": "The Champion of Reading Menus Forever",
+    "es": "Campeón de Tardarse Viendo el Menú",
+    "sub_en": "Studies the menu for 20 minutes then orders tacos",
+    "sub_es": "Lee todo el menú 20 minutos y pide lo de siempre",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_47",
+    "en": "The Champion of Squeezing Empty Toothpaste",
+    "es": "Campeón de Exprimir la Pasta Dental",
+    "sub_en": "Still getting foam out of a tube from 2022",
+    "sub_es": "Le saca espuma a un tubo plano desde hace meses",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_48",
+    "en": "The Champion of Awkward Elevators",
+    "es": "Campeón de los Elevadores Incómodos",
+    "sub_en": "Stares intensely at the glowing floor numbers",
+    "sub_es": "Mira fijamente los números del piso en silencio",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_49",
+    "en": "The Champion of Couch Potato Naps",
+    "es": "Campeón de las Siestas en el Sillón",
+    "sub_en": "Insists they were 'just resting their eyes'",
+    "sub_es": "Jura que solo estaba descansando la vista",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  },
+  {
+    "id": "dd_50",
+    "en": "The Champion of Reply-All Disasters",
+    "es": "Campeón del Correo a Todos",
+    "sub_en": "Just sent a cat meme to the whole company",
+    "sub_es": "Mandó un meme de gato a toda la oficina",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "title"
+  }
+]

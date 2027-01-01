@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Default capability for Party Pack Bend Controller",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

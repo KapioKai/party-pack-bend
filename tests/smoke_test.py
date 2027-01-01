@@ -1,0 +1,1776 @@
+#!/usr/bin/env python3
+"""End-to-end automated verifier for Party Pack Bend.
+
+Supports:
+  --wave1     Verify Wave 1 prompt decks and drive 4 players through full matches
+              of quip_clash, bluffalo, doodle_duel, and vibe_scale.
+  --all       Verify all 10 prompt decks and drive 4 players through full matches
+              of all 10 games.
+  --browser   Run headless Chromium Playwright checks on /tv (1280x720) and /
+              mobile (390x844), including live input-preservation under polling
+              and drawing canvas interaction.
+  --port N    Optional fixed port (defaults to an ephemeral free port).
+  --keep-port Keep using the specified port (defaults to 8080 if --port omitted).
+              Servers spawned by this script are always terminated on exit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import socket
+import subprocess
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+SERVER_BIN = ROOT_DIR / "party-server"
+PROMPTS_DIR = ROOT_DIR / "web" / "prompts"
+
+WAVE1_GAMES = [
+    "quip_clash",
+    "bluffalo",
+    "doodle_duel",
+    "vibe_scale",
+]
+
+ALL_GAMES = [
+    "quip_clash",
+    "bluffalo",
+    "doodle_duel",
+    "vibe_scale",
+    "slide_sabotage",
+    "clue_babble",
+    "flea_market",
+    "housemate_chaos",
+    "sort_sprint",
+    "chores_from_hell",
+]
+
+PLAYER_NAMES = ["Ana", "Beto", "Carla", "Diego"]
+SENTINEL_COORDS = "77,88,199,211"
+SENTINEL_DRAWING = '{"w":320,"h":320,"s":[[2,1,77,88,199,211]]}'
+ALT_DRAWING = '{"w":320,"h":320,"s":[[1,1,20,20,120,140]]}'
+ROOM_CODE_RE = re.compile(r"^[A-HJ-NP-Z2-9]{4}$")
+TARGET_FIELD_RE = re.compile(r'"target"\s*:\s*-?\d+')
+ANY_TARGET_KEY_RE = re.compile(r'"target"\s*:')
+
+
+class VerificationError(AssertionError):
+    """Raised when any smoke test assertion fails."""
+
+
+@dataclass
+class SimPlayer:
+    name: str
+    player_id: str
+    token: str
+    is_vip: bool
+
+
+def log(msg: str) -> None:
+    print(f"[smoke] {msg}", flush=True)
+
+
+def strip_accents(text: str) -> str:
+    nfkd = unicodedata.normalize("NFD", text)
+    return "".join(ch for ch in nfkd if unicodedata.category(ch) != "Mn")
+
+
+def norm_text(text: str) -> str:
+    cleaned = strip_accents(text).lower()
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned
+
+
+def contains_secret(secret: str, raw_json: str, parsed: Any = None, min_len: int = 4) -> bool:
+    s = secret.strip()
+    if len(s) < min_len:
+        return False
+    needle = s.lower()
+    if needle in raw_json.lower():
+        return True
+    if parsed is not None:
+        decoded = json.dumps(parsed, ensure_ascii=False).lower()
+        if needle in decoded:
+            return True
+    return False
+
+
+def pick_free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        return int(sock.getsockname()[1])
+
+
+def wait_for_server(base_url: str, proc: subprocess.Popen[bytes], timeout_s: float = 15.0) -> None:
+    deadline = time.monotonic() + timeout_s
+    last_err = ""
+    while time.monotonic() < deadline:
+        if proc.poll() is not None:
+            out = ""
+            if proc.stdout is not None:
+                out = proc.stdout.read().decode("utf-8", errors="replace")[-1000:]
+            raise VerificationError(
+                f"party-server exited early with code {proc.returncode}: {out}"
+            )
+        try:
+            req = urllib.request.Request(f"{base_url}/", method="GET")
+            with urllib.request.urlopen(req, timeout=2.0) as resp:
+                if resp.status == 200:
+                    return
+                last_err = f"HTTP {resp.status}"
+        except Exception as exc:  # noqa: BLE001
+            last_err = str(exc)
+        time.sleep(0.15)
+    raise VerificationError(f"Timed out waiting for server at {base_url}: {last_err}")
+
+
+def start_server(port: int) -> tuple[subprocess.Popen[bytes], str]:
+    if not SERVER_BIN.exists():
+        raise VerificationError(f"Missing binary: {SERVER_BIN}")
+    if not SERVER_BIN.is_file():
+        raise VerificationError(f"Not a file: {SERVER_BIN}")
+    base_url = f"http://127.0.0.1:{port}"
+    log(f"Starting {SERVER_BIN.name} on port {port}...")
+    proc = subprocess.Popen(
+        [str(SERVER_BIN), str(port)],
+        cwd=str(ROOT_DIR),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    try:
+        wait_for_server(base_url, proc)
+    except Exception:
+        stop_server(proc)
+        raise
+    log(f"Server ready at {base_url}")
+    return proc, base_url
+
+
+def stop_server(proc: subprocess.Popen[bytes] | None) -> None:
+    if proc is None:
+        return
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5.0)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=5.0)
+    if proc.stdout is not None:
+        proc.stdout.close()
+
+
+class ApiClient:
+    def __init__(self, base_url: str) -> None:
+        self.base_url = base_url.rstrip("/")
+
+    def request(
+        self,
+        method: str,
+        path: str,
+        payload: dict[str, Any] | None = None,
+        timeout: float = 10.0,
+    ) -> tuple[int, Any, str]:
+        data: bytes | None = None
+        headers: dict[str, str] = {}
+        if payload is not None:
+            data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            headers["Content-Type"] = "application/json"
+        req = urllib.request.Request(
+            f"{self.base_url}{path}",
+            data=data,
+            headers=headers,
+            method=method,
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8", errors="replace")
+                status = int(resp.status)
+        except urllib.error.HTTPError as err:
+            raw = err.read().decode("utf-8", errors="replace")
+            status = int(err.code)
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            parsed = None
+        return status, parsed, raw
+
+    def create_room(self, lang: str = "en") -> str:
+        status, data, raw = self.request("POST", "/api/room/create", {"lang": lang})
+        if status != 200 or not isinstance(data, dict) or not data.get("ok"):
+            raise VerificationError(f"create_room failed ({status}): {raw}")
+        code = str(data.get("room_code", "")).strip()
+        if not ROOM_CODE_RE.match(code):
+            raise VerificationError(f"Unexpected room_code format: {code!r}")
+        return code
+
+    def join_player(
+        self, room_code: str, name: str, token: str | None = None
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {"room": room_code, "name": name}
+        if token is not None:
+            body["token"] = token
+        status, data, raw = self.request("POST", "/api/room/join", body)
+        if status != 200 or not isinstance(data, dict) or not data.get("ok"):
+            raise VerificationError(f"join_player({name}) failed ({status}): {raw}")
+        return data
+
+    def get_state(
+        self,
+        room_code: str,
+        role: str = "tv",
+        player_id: str = "",
+        ver: int = 0,
+    ) -> tuple[dict[str, Any], str]:
+        params = {"room": room_code, "role": role, "ver": str(ver)}
+        if player_id:
+            params["player"] = player_id
+        qs = urllib.parse.urlencode(params)
+        status, data, raw = self.request("GET", f"/api/state?{qs}")
+        if status != 200 or not isinstance(data, dict) or not data.get("ok"):
+            raise VerificationError(
+                f"get_state(role={role}, player={player_id}, ver={ver}) failed ({status}): {raw}"
+            )
+        return data, raw
+
+    def action_raw(
+        self,
+        room_code: str,
+        player_id: str,
+        token: str,
+        kind: str,
+        payload: dict[str, Any] | None = None,
+    ) -> tuple[int, Any, str]:
+        body = {
+            "room": room_code,
+            "player_id": player_id,
+            "token": token,
+            "kind": kind,
+            "payload": payload if payload is not None else {},
+        }
+        return self.request("POST", "/api/action", body)
+
+    def action(
+        self,
+        room_code: str,
+        player_id: str,
+        token: str,
+        kind: str,
+        payload: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        status, data, raw = self.action_raw(room_code, player_id, token, kind, payload)
+        if status != 200 or not isinstance(data, dict) or not data.get("ok"):
+            raise VerificationError(
+                f"action({kind}, player={player_id}, payload={payload}) failed ({status}): {raw}"
+            )
+        return data
+
+    def skip_timer(self, room_code: str, vip: SimPlayer) -> None:
+        self.action(room_code, vip.player_id, vip.token, "skip_timer", {})
+
+
+def verify_prompt_decks(game_slugs: list[str]) -> dict[str, list[dict[str, Any]]]:
+    loaded: dict[str, list[dict[str, Any]]] = {}
+    for slug in game_slugs:
+        path = PROMPTS_DIR / f"{slug}.json"
+        if not path.exists():
+            raise VerificationError(f"Missing prompt deck: {path}")
+        try:
+            items = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise VerificationError(f"Invalid JSON in {path}: {exc}") from exc
+        if not isinstance(items, list):
+            raise VerificationError(f"Prompt deck {path} must be a JSON array")
+        if len(items) < 40:
+            raise VerificationError(
+                f"Prompt deck {slug} has only {len(items)} items (need >= 40)"
+            )
+
+        seen_ids: set[str] = set()
+        seen_en: set[str] = set()
+        seen_es: set[str] = set()
+        for idx, item in enumerate(items):
+            if not isinstance(item, dict):
+                raise VerificationError(f"{slug}[{idx}] is not an object")
+            for key in ("id", "en", "es"):
+                val = item.get(key)
+                if not isinstance(val, str) or not val.strip():
+                    raise VerificationError(
+                        f"{slug}[{idx}] has missing/empty required field {key!r}"
+                    )
+            for opt_key in ("sub_en", "sub_es", "extra_en", "extra_es", "tag"):
+                if opt_key in item and not isinstance(item[opt_key], str):
+                    raise VerificationError(
+                        f"{slug}[{idx}] optional field {opt_key!r} must be a string"
+                    )
+
+            pid = item["id"].strip()
+            if pid in seen_ids:
+                raise VerificationError(f"{slug}: duplicate id {pid!r}")
+            seen_ids.add(pid)
+
+            nen = norm_text(item["en"])
+            if nen in seen_en:
+                raise VerificationError(f"{slug}: duplicate EN prompt {item['en']!r}")
+            seen_en.add(nen)
+
+            nes = norm_text(item["es"])
+            if nes in seen_es:
+                raise VerificationError(f"{slug}: duplicate ES prompt {item['es']!r}")
+            seen_es.add(nes)
+
+            if slug == "bluffalo":
+                if not item.get("sub_en", "").strip() or not item.get("sub_es", "").strip():
+                    raise VerificationError(
+                        f"bluffalo[{idx}] ({pid}) missing sub_en or sub_es truth"
+                    )
+
+        if slug == "slide_sabotage":
+            tags = {it.get("tag", "") for it in items}
+            for req_tag in ("title", "slide", "visual"):
+                if req_tag not in tags:
+                    raise VerificationError(f"slide_sabotage missing tag {req_tag!r}")
+
+        loaded[slug] = items
+        log(f"Deck OK: {slug}.json ({len(items)} bilingual items, 0 duplicates)")
+    return loaded
+
+
+def setup_room_and_players(
+    api: ApiClient, game_id: str
+) -> tuple[str, list[SimPlayer]]:
+    room = api.create_room("en")
+    players: list[SimPlayer] = []
+    for idx, name in enumerate(PLAYER_NAMES):
+        joined = api.join_player(room, name)
+        sp = SimPlayer(
+            name=name,
+            player_id=str(joined["player_id"]),
+            token=str(joined["token"]),
+            is_vip=bool(joined.get("is_vip")),
+        )
+        if idx == 0 and not sp.is_vip:
+            raise VerificationError(f"First player {name} should be VIP")
+        if idx > 0 and sp.is_vip:
+            raise VerificationError(f"Non-first player {name} should not be VIP")
+        players.append(sp)
+
+    vip = players[0]
+    reconn = api.join_player(room, vip.name, token=vip.token)
+    if not reconn.get("reconnected"):
+        raise VerificationError(f"Token reconnect for {vip.name} did not set reconnected=true")
+    if reconn.get("player_id") != vip.player_id:
+        raise VerificationError(
+            f"Reconnect player_id mismatch: {reconn.get('player_id')} != {vip.player_id}"
+        )
+    if not reconn.get("is_vip"):
+        raise VerificationError(f"Reconnect for {vip.name} lost is_vip=true")
+
+    # Language toggle ES -> EN
+    api.action(room, vip.player_id, vip.token, "set_lang", {"lang": "es"})
+    st_es, _ = api.get_state(room, role="tv")
+    if st_es.get("lang") != "es":
+        raise VerificationError(f"set_lang 'es' failed: got {st_es.get('lang')!r}")
+
+    api.action(room, vip.player_id, vip.token, "set_lang", {"lang": "en"})
+    st_en, _ = api.get_state(room, role="tv")
+    if st_en.get("lang") != "en":
+        raise VerificationError(f"set_lang 'en' failed: got {st_en.get('lang')!r}")
+
+    # Select & start game
+    api.action(room, vip.player_id, vip.token, "select_game", {"game": game_id})
+    st_sel, _ = api.get_state(room, role="tv")
+    if st_sel.get("selected_game") != game_id:
+        raise VerificationError(
+            f"select_game({game_id}) failed: got {st_sel.get('selected_game')!r}"
+        )
+
+    api.action(room, vip.player_id, vip.token, "start_game", {"game": game_id})
+    st_tv, _ = api.get_state(room, role="tv")
+    if st_tv.get("unchanged") is not False:
+        raise VerificationError(f"{game_id}: initial state should have unchanged=false")
+    if st_tv.get("game_id") != game_id:
+        raise VerificationError(
+            f"{game_id}: expected game_id={game_id!r}, got {st_tv.get('game_id')!r}"
+        )
+    if st_tv.get("phase") == "lobby":
+        raise VerificationError(f"{game_id}: still in lobby after start_game")
+
+    # Verify version unchanged optimization
+    ver = int(st_tv["version"])
+    st_same, _ = api.get_state(room, role="tv", ver=ver)
+    if st_same.get("version") == ver and st_same.get("unchanged") is not True:
+        raise VerificationError(
+            f"{game_id}: GET /api/state?ver={ver} did not return unchanged=true: {st_same}"
+        )
+
+    st_p, _ = api.get_state(room, role="player", player_id=vip.player_id)
+    p_ver = int(st_p["version"])
+    st_p_same, _ = api.get_state(room, role="player", player_id=vip.player_id, ver=p_ver)
+    if st_p_same.get("version") == p_ver and st_p_same.get("unchanged") is not True:
+        raise VerificationError(
+            f"{game_id}: player GET /api/state?ver={p_ver} did not return unchanged=true"
+        )
+
+    return room, players
+
+
+def finish_and_return_to_lobby(
+    api: ApiClient, room: str, vip: SimPlayer, game_id: str, tv_state: dict[str, Any]
+) -> None:
+    if tv_state.get("phase") != "gameover":
+        raise VerificationError(f"{game_id}: expected gameover, got {tv_state.get('phase')!r}")
+    players = tv_state.get("players", [])
+    if len(players) != 4:
+        raise VerificationError(f"{game_id}: expected 4 players at gameover, got {len(players)}")
+    view = tv_state.get("view", {})
+    standings = view.get("standings")
+    if not isinstance(standings, list) or len(standings) != 4:
+        raise VerificationError(
+            f"{game_id}: expected 4 standings at gameover, got {standings!r}"
+        )
+    api.action(room, vip.player_id, vip.token, "back_to_lobby", {})
+    st_lobby, _ = api.get_state(room, role="tv")
+    if st_lobby.get("phase") != "lobby":
+        raise VerificationError(
+            f"{game_id}: back_to_lobby failed, phase={st_lobby.get('phase')!r}"
+        )
+    score_summary = ", ".join(f"{s.get('name')}:{s.get('score')}" for s in standings)
+    log(f"PASS {game_id} (standings: {score_summary})")
+
+
+def player_score_map(state: dict[str, Any]) -> dict[str, int]:
+    return {str(p["id"]): int(p.get("score", 0)) for p in state.get("players", [])}
+
+
+def drive_quip_clash(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    seen_phases: set[str] = set()
+    for _ in range(120):
+        tv, _ = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        rnd = int(tv.get("round", 0))
+        seen_phases.add(phase)
+        if phase == "gameover":
+            for req in ("write", "vote", "reveal", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"quip_clash never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "quip_clash", tv)
+            return
+        if phase == "write":
+            for p in players:
+                ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "write":
+                    break
+                for pr in ps.get("view", {}).get("prompts", []):
+                    api.action(
+                        room,
+                        p.player_id,
+                        p.token,
+                        "submit",
+                        {
+                            "slot": pr["slot"],
+                            "text": f"Quip {p.name} r{rnd} s{pr['slot']}",
+                        },
+                    )
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "write":
+                api.skip_timer(room, vip)
+        elif phase == "vote":
+            cur = tv.get("view", {}).get("cursor")
+            voted_any = False
+            for idx, p in enumerate(players):
+                ps, praw = api.get_state(room, role="player", player_id=p.player_id)
+                pv = ps.get("view", {})
+                if ps.get("phase") != "vote" or pv.get("cursor") != cur:
+                    break
+                opts = pv.get("options", [])
+                for opt in opts:
+                    if opt.get("owner") or opt.get("owner_name"):
+                        raise VerificationError(
+                            f"quip_clash leaked owner during vote: {opt}"
+                        )
+                if '"owner_name"' in praw:
+                    raise VerificationError("quip_clash leaked owner_name in vote state")
+                if pv.get("can_vote") and opts:
+                    choice = opts[idx % len(opts)]["id"]
+                    api.action(room, p.player_id, p.token, "vote", {"choice": choice})
+                    voted_any = True
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "vote" and (not voted_any or tv_after.get("view", {}).get("cursor") == cur):
+                api.skip_timer(room, vip)
+        elif phase in ("reveal", "scoreboard"):
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"quip_clash unexpected phase: {phase!r}")
+    raise VerificationError("quip_clash exceeded max step limit")
+
+
+def find_bluffalo_prompt(prompt_text: str, deck: list[dict[str, Any]]) -> dict[str, Any]:
+    target = norm_text(prompt_text)
+    for item in deck:
+        if norm_text(item["en"]) == target or norm_text(item["es"]) == target:
+            return item
+    # Fallback: match without underscores collapsing
+    target_no_blank = re.sub(r"_+", "_", target)
+    for item in deck:
+        if re.sub(r"_+", "_", norm_text(item["en"])) == target_no_blank:
+            return item
+        if re.sub(r"_+", "_", norm_text(item["es"])) == target_no_blank:
+            return item
+    raise VerificationError(
+        f"Could not match Bluffalo prompt in web/prompts/bluffalo.json: {prompt_text!r}"
+    )
+
+
+def drive_bluffalo(
+    api: ApiClient, room: str, players: list[SimPlayer], deck: list[dict[str, Any]]
+) -> None:
+    vip = players[0]
+    tested_truth_reject = False
+    tested_like = False
+    seen_phases: set[str] = set()
+    active_truth_parts: list[str] = []
+
+    for _ in range(80):
+        tv, tv_raw = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        rnd = int(tv.get("round", 0))
+        view = tv.get("view", {})
+        seen_phases.add(phase)
+        if phase == "gameover":
+            if not tested_truth_reject:
+                raise VerificationError("bluffalo never tested TRUTH_REJECTED")
+            for req in ("write", "vote", "reveal", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"bluffalo never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "bluffalo", tv)
+            return
+
+        if phase == "write":
+            item = find_bluffalo_prompt(str(view.get("prompt", "")), deck)
+            is_double = bool(view.get("is_double"))
+            sub_en = str(item.get("sub_en", "")).strip()
+            if is_double and "|" in sub_en:
+                parts = [x.strip() for x in sub_en.split("|", 1)]
+                truth1, truth2 = parts[0], parts[1]
+                active_truth_parts = [p for p in parts if len(p) >= 4]
+            else:
+                truth1, truth2 = sub_en, ""
+                active_truth_parts = [truth1] if len(truth1) >= 4 else []
+
+            # STRICT SECRET LEAK CHECK during write: truth must NOT appear in TV or ANY player state.
+            for secret in active_truth_parts:
+                if contains_secret(secret, tv_raw, tv, min_len=4):
+                    raise VerificationError(
+                        f"LEAK bluffalo write TV contains real truth {secret!r}"
+                    )
+            for p in players:
+                ps, praw = api.get_state(room, role="player", player_id=p.player_id)
+                for secret in active_truth_parts:
+                    if contains_secret(secret, praw, ps, min_len=4):
+                        raise VerificationError(
+                            f"LEAK bluffalo write player {p.name} contains real truth {secret!r}"
+                        )
+
+            # Assert TRUTH_REJECTED (HTTP 400)
+            rej_payload: dict[str, Any] = {"text": truth1}
+            if is_double:
+                rej_payload["text2"] = truth2
+            code, resp, raw = api.action_raw(
+                room, vip.player_id, vip.token, "submit", rej_payload
+            )
+            if code != 400 or not isinstance(resp, dict) or resp.get("error") != "TRUTH_REJECTED":
+                raise VerificationError(
+                    f"bluffalo TRUTH_REJECTED failed: expected HTTP 400 error='TRUTH_REJECTED', "
+                    f"got HTTP {code} {raw}"
+                )
+            tested_truth_reject = True
+
+            # Submit fake lies from all 4 players
+            for p in players:
+                lie_payload: dict[str, Any] = {"text": f"Silly decoy {p.name} r{rnd}"}
+                if is_double:
+                    lie_payload["text2"] = f"Wild second {p.name} r{rnd}"
+                api.action(room, p.player_id, p.token, "submit", lie_payload)
+
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "write":
+                api.skip_timer(room, vip)
+
+        elif phase == "vote":
+            # During vote, truth MUST appear only as one anonymous option — NEVER with
+            # identifying metadata (is_truth, truth_text, owner, owner_name, __TRUTH__).
+            forbidden_tokens = (
+                '"is_truth"',
+                '"truth_text"',
+                '"truth_text2"',
+                '"owner_name"',
+                '"owner"',
+                "__TRUTH__",
+            )
+            for tok in forbidden_tokens:
+                if tok in tv_raw:
+                    raise VerificationError(
+                        f"LEAK bluffalo vote TV contains forbidden token {tok}"
+                    )
+            for p in players:
+                ps, praw = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "vote":
+                    break
+                for tok in forbidden_tokens:
+                    if tok in praw:
+                        raise VerificationError(
+                            f"LEAK bluffalo vote player {p.name} contains forbidden token {tok}"
+                        )
+                pv = ps.get("view", {})
+                my_entry = pv.get("my_entry_id", "")
+                opts = pv.get("options", [])
+                eligible = [o for o in opts if o.get("id") != my_entry]
+                if not tested_like and eligible:
+                    api.action(
+                        room, p.player_id, p.token, "like", {"choice": eligible[0]["id"]}
+                    )
+                    tested_like = True
+                if pv.get("can_vote", True) and eligible:
+                    api.action(
+                        room, p.player_id, p.token, "vote", {"choice": eligible[0]["id"]}
+                    )
+
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "vote":
+                api.skip_timer(room, vip)
+
+        elif phase in ("reveal", "scoreboard"):
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"bluffalo unexpected phase: {phase!r}")
+
+    raise VerificationError("bluffalo exceeded max step limit")
+
+
+def drive_doodle_duel(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    swapped_once = False
+    checked_secret = False
+    seen_phases: set[str] = set()
+
+    for _ in range(120):
+        tv, tv_raw = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        rnd = int(tv.get("round", 0))
+        seen_phases.add(phase)
+
+        if phase == "gameover":
+            if not checked_secret:
+                raise VerificationError("doodle_duel never checked sentinel leak in draw_challenger")
+            if not swapped_once:
+                raise VerificationError("doodle_duel never exercised swap action")
+            for req in ("draw_champ", "draw_challenger", "vote", "reveal", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"doodle_duel never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "doodle_duel", tv)
+            return
+
+        if phase == "draw_champ":
+            for idx, p in enumerate(players):
+                drawing = SENTINEL_DRAWING if idx == 0 else ALT_DRAWING
+                api.action(
+                    room,
+                    p.player_id,
+                    p.token,
+                    "submit",
+                    {"name": f"Champ {p.name} r{rnd}", "drawing": drawing},
+                )
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "draw_champ":
+                api.skip_timer(room, vip)
+
+        elif phase == "draw_challenger":
+            if SENTINEL_COORDS in tv_raw:
+                raise VerificationError(
+                    f"LEAK doodle_duel draw_challenger TV contains sentinel {SENTINEL_COORDS}"
+                )
+            for p in players:
+                ps, praw = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "draw_challenger":
+                    break
+                if SENTINEL_COORDS in praw:
+                    raise VerificationError(
+                        f"LEAK doodle_duel draw_challenger player {p.name} contains sentinel {SENTINEL_COORDS}"
+                    )
+                pv = ps.get("view", {})
+                if not swapped_once and pv.get("can_swap"):
+                    api.action(room, p.player_id, p.token, "swap", {})
+                    ps2, praw2 = api.get_state(room, role="player", player_id=p.player_id)
+                    if ps2.get("phase") != "draw_challenger":
+                        break
+                    if SENTINEL_COORDS in praw2:
+                        raise VerificationError(
+                            f"LEAK doodle_duel after swap player {p.name} contains sentinel"
+                        )
+                    if not ps2.get("view", {}).get("swapped"):
+                        raise VerificationError("doodle_duel swap did not set swapped=true")
+                    swapped_once = True
+                api.action(
+                    room,
+                    p.player_id,
+                    p.token,
+                    "submit",
+                    {"name": f"Chal {p.name} r{rnd}", "drawing": ALT_DRAWING},
+                )
+            checked_secret = True
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "draw_challenger":
+                api.skip_timer(room, vip)
+
+        elif phase == "vote":
+            cur = tv.get("view", {}).get("cursor")
+            voted_any = False
+            for idx, p in enumerate(players):
+                ps, praw = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "vote" or ps.get("view", {}).get("cursor") != cur:
+                    break
+                if '"artist"' in praw:
+                    raise VerificationError("doodle_duel leaked artist during vote")
+                if ps.get("view", {}).get("can_vote"):
+                    choice = "challenger" if idx % 2 == 0 else "champ"
+                    api.action(room, p.player_id, p.token, "vote", {"choice": choice})
+                    voted_any = True
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "vote" and (not voted_any or tv_after.get("view", {}).get("cursor") == cur):
+                api.skip_timer(room, vip)
+
+        elif phase in ("reveal", "scoreboard"):
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"doodle_duel unexpected phase: {phase!r}")
+
+    raise VerificationError("doodle_duel exceeded max step limit")
+
+
+def drive_vibe_scale(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    seen_phases: set[str] = set()
+    checked_create_leak = False
+    checked_guess_leak = False
+
+    for _ in range(160):
+        tv, tv_raw = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        rnd = int(tv.get("round", 0))
+        seen_phases.add(phase)
+
+        if phase == "gameover":
+            if not checked_create_leak or not checked_guess_leak:
+                raise VerificationError("vibe_scale missed secret target leak assertions")
+            for req in ("create", "guess", "reveal", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"vibe_scale never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "vibe_scale", tv)
+            return
+
+        if phase == "create":
+            if TARGET_FIELD_RE.search(tv_raw) or ANY_TARGET_KEY_RE.search(tv_raw):
+                raise VerificationError(
+                    f"LEAK vibe_scale create TV contains target field: {tv_raw}"
+                )
+            for p in players:
+                ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "create":
+                    break
+                pv = ps.get("view", {})
+                if "target" not in pv:
+                    raise VerificationError(
+                        f"vibe_scale create player {p.name} missing own secret target"
+                    )
+                mode = pv.get("mode", "write")
+                if mode == "draw":
+                    api.action(
+                        room,
+                        p.player_id,
+                        p.token,
+                        "submit",
+                        {"text": "", "drawing": ALT_DRAWING},
+                    )
+                else:
+                    api.action(
+                        room,
+                        p.player_id,
+                        p.token,
+                        "submit",
+                        {"text": f"Vibe {p.name} r{rnd}", "drawing": ""},
+                    )
+            checked_create_leak = True
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "create":
+                api.skip_timer(room, vip)
+
+        elif phase == "guess":
+            if TARGET_FIELD_RE.search(tv_raw) or ANY_TARGET_KEY_RE.search(tv_raw):
+                raise VerificationError(
+                    f"LEAK vibe_scale guess TV contains target field: {tv_raw}"
+                )
+            cur = tv.get("view", {}).get("cursor")
+            max_scale = int(tv.get("view", {}).get("max_scale", 10))
+            guess_val = 5 if max_scale <= 10 else 50
+            guessed_any = False
+            for p in players:
+                ps, praw = api.get_state(room, role="player", player_id=p.player_id)
+                pv = ps.get("view", {})
+                if ps.get("phase") != "guess" or pv.get("cursor") != cur:
+                    break
+                if not pv.get("is_author"):
+                    if TARGET_FIELD_RE.search(praw) or ANY_TARGET_KEY_RE.search(praw):
+                        raise VerificationError(
+                            f"LEAK vibe_scale guess player {p.name} contains target field: {praw}"
+                        )
+                    api.action(
+                        room, p.player_id, p.token, "guess", {"value": guess_val}
+                    )
+                    guessed_any = True
+            checked_guess_leak = True
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "guess" and (not guessed_any or tv_after.get("view", {}).get("cursor") == cur):
+                api.skip_timer(room, vip)
+
+        elif phase in ("reveal", "scoreboard"):
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"vibe_scale unexpected phase: {phase!r}")
+
+    raise VerificationError("vibe_scale exceeded max step limit")
+
+
+def drive_slide_sabotage(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    seen_phases: set[str] = set()
+
+    for _ in range(120):
+        tv, _ = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        seen_phases.add(phase)
+
+        if phase == "gameover":
+            for req in ("pick_title", "present", "awards", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"slide_sabotage never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "slide_sabotage", tv)
+            return
+
+        if phase == "pick_title":
+            picked = False
+            for p in players:
+                ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("view", {}).get("is_presenter"):
+                    api.action(room, p.player_id, p.token, "pick_title", {"title_idx": 0})
+                    picked = True
+                    break
+            if not picked:
+                api.skip_timer(room, vip)
+
+        elif phase == "present":
+            cur_slide = tv.get("view", {}).get("slide_num", 0)
+            assistant_acted = False
+            for p in players:
+                ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                pv = ps.get("view", {})
+                if ps.get("phase") != "present" or pv.get("slide_num") != cur_slide:
+                    break
+                if pv.get("is_assistant"):
+                    if pv.get("slide_choices"):
+                        api.action(
+                            room, p.player_id, p.token, "pick_slide",
+                            {"idx": pv["slide_choices"][0]["idx"]},
+                        )
+                    if pv.get("visual_choices"):
+                        api.action(
+                            room, p.player_id, p.token, "pick_visual",
+                            {"idx": pv["visual_choices"][0]["idx"]},
+                        )
+                    api.action(room, p.player_id, p.token, "next_slide", {})
+                    assistant_acted = True
+                elif not pv.get("is_presenter"):
+                    api.action(room, p.player_id, p.token, "react", {"kind": "cheer"})
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "present" and (
+                not assistant_acted or tv_after.get("view", {}).get("slide_num") == cur_slide
+            ):
+                api.skip_timer(room, vip)
+
+        elif phase == "awards":
+            voted_any = False
+            for idx, p in enumerate(players):
+                ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "awards":
+                    break
+                if ps.get("view", {}).get("can_vote", True):
+                    choice = "presenter" if idx % 2 == 0 else "assistant"
+                    api.action(
+                        room, p.player_id, p.token, "vote_award", {"choice": choice}
+                    )
+                    voted_any = True
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "awards" or not voted_any:
+                if tv_after.get("phase") == "awards":
+                    api.skip_timer(room, vip)
+
+        elif phase == "scoreboard":
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"slide_sabotage unexpected phase: {phase!r}")
+
+    raise VerificationError("slide_sabotage exceeded max step limit")
+
+
+def drive_clue_babble(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    seen_phases: set[str] = set()
+    checked_match = False
+
+    for _ in range(100):
+        tv, tv_raw = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        seen_phases.add(phase)
+
+        if phase == "gameover":
+            if not checked_match:
+                raise VerificationError("clue_babble never verified instant reveal on matching guess")
+            for req in ("describe", "reveal", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"clue_babble never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "clue_babble", tv)
+            return
+
+        if phase == "describe":
+            scores_before = player_score_map(tv)
+            presenter: SimPlayer | None = None
+            secret_word = ""
+            guessers: list[SimPlayer] = []
+
+            for p in players:
+                ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                pv = ps.get("view", {})
+                if pv.get("is_presenter"):
+                    presenter = p
+                    secret_word = str(pv.get("secret_word", "")).strip()
+                else:
+                    guessers.append(p)
+
+            if presenter is None or not secret_word:
+                raise VerificationError("clue_babble missing presenter or secret_word")
+
+            # STRICT SECRET LEAK CHECK during describe
+            tv_secret = str(tv.get("view", {}).get("secret_word", "") or "")
+            if tv_secret:
+                raise VerificationError(f"LEAK clue_babble TV secret_word={tv_secret!r}")
+            if contains_secret(secret_word, tv_raw, tv, min_len=3):
+                raise VerificationError(
+                    f"LEAK clue_babble TV raw state contains secret_word {secret_word!r}"
+                )
+
+            for g in guessers:
+                gs, graw = api.get_state(room, role="player", player_id=g.player_id)
+                g_secret = str(gs.get("view", {}).get("secret_word", "") or "")
+                if g_secret:
+                    raise VerificationError(
+                        f"LEAK clue_babble guesser {g.name} secret_word={g_secret!r}"
+                    )
+                if contains_secret(secret_word, graw, gs, min_len=3):
+                    raise VerificationError(
+                        f"LEAK clue_babble guesser {g.name} raw state contains {secret_word!r}"
+                    )
+
+            api.action(
+                room,
+                presenter.player_id,
+                presenter.token,
+                "add_clue",
+                {"text": "It reminds me of fun"},
+            )
+            if len(guessers) >= 2:
+                api.action(
+                    room,
+                    guessers[0].player_id,
+                    guessers[0].token,
+                    "guess",
+                    {"text": "totally wrong xyz"},
+                )
+
+            winner = guessers[-1]
+            clean_guess = strip_accents(secret_word).lower().strip()
+            api.action(
+                room,
+                winner.player_id,
+                winner.token,
+                "guess",
+                {"text": clean_guess},
+            )
+
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") != "reveal":
+                raise VerificationError(
+                    f"clue_babble matching guess {clean_guess!r} did not transition "
+                    f"immediately to reveal (got {tv_after.get('phase')!r})"
+                )
+            scores_after = player_score_map(tv_after)
+            if scores_after.get(winner.player_id, 0) <= scores_before.get(winner.player_id, 0):
+                raise VerificationError(
+                    f"clue_babble winner {winner.name} did not gain points on match"
+                )
+            if scores_after.get(presenter.player_id, 0) <= scores_before.get(presenter.player_id, 0):
+                raise VerificationError(
+                    f"clue_babble presenter {presenter.name} did not gain points on match"
+                )
+            checked_match = True
+
+        elif phase in ("reveal", "scoreboard"):
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"clue_babble unexpected phase: {phase!r}")
+
+    raise VerificationError("clue_babble exceeded max step limit")
+
+
+def drive_flea_market(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    seen_phases: set[str] = set()
+
+    for _ in range(100):
+        tv, _ = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        seen_phases.add(phase)
+
+        if phase == "gameover":
+            for req in ("shop", "pitch", "vote", "reveal", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"flea_market never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "flea_market", tv)
+            return
+
+        if phase == "shop":
+            for p in players:
+                ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "shop":
+                    break
+                pv = ps.get("view", {})
+                items = pv.get("items", [])
+                if items:
+                    if not pv.get("haggled"):
+                        api.action_raw(
+                            room, p.player_id, p.token, "haggle", {"idx": items[0]["idx"]}
+                        )
+                        ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                        if ps.get("phase") != "shop":
+                            break
+                        pv = ps.get("view", {})
+                        items = pv.get("items", items)
+                    cash = int(pv.get("cash", 9999))
+                    affordable = [it for it in items if int(it.get("price", 0)) <= cash]
+                    chosen = affordable[0] if affordable else min(items, key=lambda x: int(x.get("price", 0)))
+                    api.action(room, p.player_id, p.token, "buy", {"idx": chosen["idx"]})
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "shop":
+                api.skip_timer(room, vip)
+
+        elif phase == "pitch":
+            for p in players:
+                api.action(
+                    room,
+                    p.player_id,
+                    p.token,
+                    "submit",
+                    {
+                        "name": f"Relic of {p.name}",
+                        "fact1": "Forged during a solar eclipse",
+                        "fact2": "Always slightly warm",
+                    },
+                )
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "pitch":
+                api.skip_timer(room, vip)
+
+        elif phase == "vote":
+            for p in players:
+                ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "vote":
+                    break
+                pv = ps.get("view", {})
+                my_id = pv.get("my_entry_id", "")
+                items = pv.get("items", [])
+                eligible = [it for it in items if it.get("id") != my_id]
+                if pv.get("can_vote", True) and eligible:
+                    api.action(
+                        room, p.player_id, p.token, "vote", {"choice": eligible[0]["id"]}
+                    )
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "vote":
+                api.skip_timer(room, vip)
+
+        elif phase in ("reveal", "scoreboard"):
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"flea_market unexpected phase: {phase!r}")
+
+    raise VerificationError("flea_market exceeded max step limit")
+
+
+def drive_housemate_chaos(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    seen_phases: set[str] = set()
+    checked_trait_leak = False
+
+    for _ in range(100):
+        tv, tv_raw = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        rnd = int(tv.get("round", 0))
+        seen_phases.add(phase)
+
+        if phase == "gameover":
+            if not checked_trait_leak:
+                raise VerificationError("housemate_chaos never verified my_trait privacy")
+            for req in ("write", "vote", "boomerang", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"housemate_chaos never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "housemate_chaos", tv)
+            return
+
+        if phase in ("write", "vote"):
+            traits: dict[str, str] = {}
+            states: dict[str, tuple[dict[str, Any], str]] = {}
+            for p in players:
+                ps, praw = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != phase:
+                    break
+                states[p.player_id] = (ps, praw)
+                traits[p.player_id] = str(ps.get("view", {}).get("my_trait", "")).strip()
+
+            ana_trait = traits.get(players[0].player_id, "")
+            if ana_trait and len(states) == len(players):
+                if contains_secret(ana_trait, tv_raw, tv, min_len=4):
+                    raise VerificationError(
+                        f"LEAK housemate_chaos {phase} TV contains Ana's trait {ana_trait!r}"
+                    )
+                for other in players[1:]:
+                    if traits.get(other.player_id, "") != ana_trait:
+                        ops, opraw = states[other.player_id]
+                        if contains_secret(ana_trait, opraw, ops, min_len=4):
+                            raise VerificationError(
+                                f"LEAK housemate_chaos {phase} {other.name} contains Ana's trait {ana_trait!r}"
+                            )
+                checked_trait_leak = True
+
+            if phase == "write":
+                for p in players:
+                    api.action(
+                        room,
+                        p.player_id,
+                        p.token,
+                        "submit",
+                        {"text": f"Drama response from {p.name} ep{rnd}"},
+                    )
+            else:
+                for p in players:
+                    if p.player_id not in states:
+                        break
+                    ps, _ = states[p.player_id]
+                    pv = ps.get("view", {})
+                    entries = pv.get("entries", [])
+                    eligible = [e for e in entries if e.get("player_id") != p.player_id]
+                    if pv.get("can_vote", True) and eligible:
+                        api.action_raw(
+                            room,
+                            p.player_id,
+                            p.token,
+                            "bravo",
+                            {"choice": eligible[-1]["player_id"]},
+                        )
+                        api.action(
+                            room,
+                            p.player_id,
+                            p.token,
+                            "vote",
+                            {"choice": eligible[0]["player_id"]},
+                        )
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == phase:
+                api.skip_timer(room, vip)
+
+        elif phase in ("boomerang", "scoreboard"):
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"housemate_chaos unexpected phase: {phase!r}")
+
+    raise VerificationError("housemate_chaos exceeded max step limit")
+
+
+def drive_sort_sprint(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    seen_phases: set[str] = set()
+    place_steps = 0
+
+    for _ in range(180):
+        tv, tv_raw = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        seen_phases.add(phase)
+
+        if phase == "gameover":
+            for req in ("place", "reveal", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"sort_sprint never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "sort_sprint", tv)
+            return
+
+        if phase == "place":
+            if '"true_rank"' in tv_raw:
+                raise VerificationError("LEAK sort_sprint place TV contains true_rank")
+            placed_one = False
+            for p in players:
+                ps, praw = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "place":
+                    break
+                if '"true_rank"' in praw:
+                    raise VerificationError(
+                        f"LEAK sort_sprint place player {p.name} contains true_rank"
+                    )
+                pv = ps.get("view", {})
+                if pv.get("is_my_turn"):
+                    placed = pv.get("placed", [])
+                    pos = 0 if place_steps % 2 == 0 else len(placed)
+                    api.action(room, p.player_id, p.token, "place", {"pos": pos})
+                    place_steps += 1
+                    placed_one = True
+                    break
+            if not placed_one:
+                api.skip_timer(room, vip)
+
+        elif phase in ("reveal", "scoreboard"):
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"sort_sprint unexpected phase: {phase!r}")
+
+    raise VerificationError("sort_sprint exceeded max step limit")
+
+
+def drive_chores_from_hell(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    seen_phases: set[str] = set()
+    coop_raised = False
+    selfish_done = False
+
+    for _ in range(100):
+        tv, _ = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        seen_phases.add(phase)
+
+        if phase == "gameover":
+            if not coop_raised:
+                raise VerificationError("chores_from_hell never raised family_score via coop task")
+            if not selfish_done:
+                raise VerificationError("chores_from_hell never verified do_selfish works")
+            for req in ("day", "day_summary"):
+                if req not in seen_phases:
+                    raise VerificationError(f"chores_from_hell never visited phase {req!r}")
+            finish_and_return_to_lobby(api, room, vip, "chores_from_hell", tv)
+            return
+
+        if phase == "day":
+            for p in players:
+                ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                if ps.get("phase") != "day":
+                    break
+                pv = ps.get("view", {})
+                selfish = pv.get("selfish_task")
+                if not selfish_done and isinstance(selfish, dict) and selfish.get("id"):
+                    api.action(
+                        room,
+                        p.player_id,
+                        p.token,
+                        "do_selfish",
+                        {"task_id": selfish["id"]},
+                    )
+                    selfish_done = True
+                    ps, _ = api.get_state(room, role="player", player_id=p.player_id)
+                    pv = ps.get("view", {})
+
+                my_task = pv.get("my_task")
+                if isinstance(my_task, dict) and my_task.get("id"):
+                    tv_pre, _ = api.get_state(room, role="tv")
+                    before_coop = int(tv_pre.get("view", {}).get("family_score", 0))
+                    kind = str(my_task.get("kind", ""))
+                    if kind == "partner_handoff":
+                        clue = pv.get("partner_clue")
+                        code = clue.get("code", "") if isinstance(clue, dict) else ""
+                        if not code:
+                            code = str(my_task.get("code", ""))
+                        api.action_raw(
+                            room, p.player_id, p.token, "complete_task", {"code": code}
+                        )
+                    elif kind == "word_code":
+                        api.action_raw(
+                            room,
+                            p.player_id,
+                            p.token,
+                            "complete_task",
+                            {"code": str(my_task.get("code", ""))},
+                        )
+                    else:
+                        api.action_raw(
+                            room,
+                            p.player_id,
+                            p.token,
+                            "complete_task",
+                            {"code": str(my_task.get("code", my_task.get("seq", "")))},
+                        )
+                    tv_mid, _ = api.get_state(room, role="tv")
+                    if int(tv_mid.get("view", {}).get("family_score", 0)) > before_coop:
+                        coop_raised = True
+
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "day":
+                api.skip_timer(room, vip)
+
+        elif phase in ("day_summary", "scoreboard"):
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"chores_from_hell unexpected phase: {phase!r}")
+
+    raise VerificationError("chores_from_hell exceeded max step limit")
+
+
+def run_game_match(
+    api: ApiClient,
+    game_id: str,
+    decks: dict[str, list[dict[str, Any]]],
+) -> None:
+    log(f"Running full 4-player match: {game_id}...")
+    room, players = setup_room_and_players(api, game_id)
+    if game_id == "quip_clash":
+        drive_quip_clash(api, room, players)
+    elif game_id == "bluffalo":
+        drive_bluffalo(api, room, players, decks["bluffalo"])
+    elif game_id == "doodle_duel":
+        drive_doodle_duel(api, room, players)
+    elif game_id == "vibe_scale":
+        drive_vibe_scale(api, room, players)
+    elif game_id == "slide_sabotage":
+        drive_slide_sabotage(api, room, players)
+    elif game_id == "clue_babble":
+        drive_clue_babble(api, room, players)
+    elif game_id == "flea_market":
+        drive_flea_market(api, room, players)
+    elif game_id == "housemate_chaos":
+        drive_housemate_chaos(api, room, players)
+    elif game_id == "sort_sprint":
+        drive_sort_sprint(api, room, players)
+    elif game_id == "chores_from_hell":
+        drive_chores_from_hell(api, room, players)
+    else:
+        raise VerificationError(f"Unknown game_id: {game_id!r}")
+
+
+STATIC_JS_ASSETS = [
+    "/ui_bend.mjs",
+    "/stage3d.js",
+    "/vendor/three.module.min.js",
+]
+
+
+def verify_static_assets(base_url: str) -> None:
+    for path in STATIC_JS_ASSETS:
+        url = f"{base_url}{path}"
+        req = urllib.request.Request(url, method="GET")
+        try:
+            with urllib.request.urlopen(req, timeout=10.0) as resp:
+                status = int(resp.status)
+                content_type = str(resp.headers.get("Content-Type", ""))
+                body = resp.read()
+        except urllib.error.HTTPError as err:
+            raise VerificationError(
+                f"Static asset {path} returned HTTP {err.code}"
+            ) from err
+        except Exception as exc:  # noqa: BLE001
+            raise VerificationError(f"Static asset {path} fetch failed: {exc}") from exc
+        if status != 200:
+            raise VerificationError(f"Static asset {path} returned HTTP {status}")
+        if not body:
+            raise VerificationError(f"Static asset {path} returned empty body")
+        if "javascript" not in content_type.lower():
+            raise VerificationError(
+                f"Static asset {path} has non-JS Content-Type: {content_type!r}"
+            )
+        log(f"Asset OK: {path} (HTTP 200, {len(body)} B, {content_type})")
+
+
+def assert_layout_geometry(page: Any, label: str) -> None:
+    report = page.evaluate(
+        """() => {
+            const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+            const scrollW = document.documentElement.scrollWidth;
+            const innerW = window.innerWidth;
+            const tags = ['header', 'main', 'footer'];
+            const boxes = [];
+            for (const tag of tags) {
+                const els = document.querySelectorAll(tag);
+                for (const el of els) {
+                    if (el.hidden) continue;
+                    const cs = window.getComputedStyle(el);
+                    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+                    const r = el.getBoundingClientRect();
+                    if (r.width <= 0 || r.height <= 0) continue;
+                    boxes.push({
+                        tag,
+                        id: el.id || '',
+                        left: r.left,
+                        top: r.top,
+                        right: r.right,
+                        bottom: r.bottom,
+                        width: r.width,
+                        height: r.height,
+                    });
+                }
+            }
+            const overlaps = [];
+            const eps = 0.5;
+            for (let i = 0; i < boxes.length; i++) {
+                for (let j = i + 1; j < boxes.length; j++) {
+                    const a = boxes[i];
+                    const b = boxes[j];
+                    if (a.tag === b.tag) continue;
+                    const disjoint =
+                        a.right <= b.left + eps ||
+                        b.right <= a.left + eps ||
+                        a.bottom <= b.top + eps ||
+                        b.bottom <= a.top + eps;
+                    if (!disjoint) {
+                        overlaps.push({ a, b });
+                    }
+                }
+            }
+            return { overflow, scrollW, innerW, boxes, overlaps };
+        }"""
+    )
+    if report["overflow"]:
+        raise VerificationError(
+            f"[{label}] Horizontal overflow: scrollWidth={report['scrollW']} > innerWidth={report['innerW']}"
+        )
+    if report["overlaps"]:
+        raise VerificationError(
+            f"[{label}] Overlapping layout regions: {report['overlaps']}"
+        )
+
+
+def run_browser_tests(base_url: str, api: ApiClient) -> None:
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        raise VerificationError(f"Playwright not available: {exc}") from exc
+
+    chrome_path = Path("/usr/bin/google-chrome")
+    launch_kwargs: dict[str, Any] = {"headless": True}
+    if chrome_path.exists():
+        launch_kwargs["executable_path"] = str(chrome_path)
+
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+
+    def attach_error_listeners(page: Any, label: str) -> None:
+        page.on(
+            "console",
+            lambda msg: console_errors.append(f"[{label}] {msg.text}")
+            if msg.type == "error"
+            else None,
+        )
+        page.on(
+            "pageerror",
+            lambda err: page_errors.append(f"[{label}] {err}"),
+        )
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(**launch_kwargs)
+        try:
+            # 1. TV Lobby test at 1280x720
+            log("Browser test: /tv at 1280x720...")
+            tv_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+            tv_page = tv_ctx.new_page()
+            attach_error_listeners(tv_page, "tv")
+            tv_page.goto(f"{base_url}/tv", wait_until="domcontentloaded")
+
+            room_code_loc = tv_page.locator(".room-code-giant").first
+            room_code_loc.wait_for(state="visible", timeout=10000)
+            tv_page.wait_for_function(
+                r"""() => {
+                    const el = document.querySelector('.room-code-giant');
+                    if (!el) return false;
+                    return /^[A-HJ-NP-Z2-9]{4}$/.test(el.textContent.trim());
+                }""",
+                timeout=10000,
+            )
+            tv_room_code = room_code_loc.inner_text().strip()
+            if not ROOM_CODE_RE.match(tv_room_code):
+                raise VerificationError(f"/tv did not display a valid room code: {tv_room_code!r}")
+            tv_state, _ = api.get_state(tv_room_code, role="tv")
+            if tv_state.get("room_code") != tv_room_code:
+                raise VerificationError(
+                    f"/tv displayed {tv_room_code!r}, API returned {tv_state.get('room_code')!r}"
+                )
+
+            svg_loc = tv_page.locator(".qr-frame svg").first
+            svg_loc.wait_for(state="visible", timeout=5000)
+            box = svg_loc.bounding_box()
+            if not box or box["width"] < 40 or box["height"] < 40:
+                raise VerificationError(f"/tv inline QR <svg> has invalid bounding box: {box}")
+
+            assert_layout_geometry(tv_page, "tv-lobby-1280x720")
+
+            before_text = tv_page.locator("body").inner_text()
+            lang_before = tv_state.get("lang", "en")
+            lang_btn = tv_page.locator(
+                "#tv-lang-btn:visible, button:has-text('ES-MX'):visible, button:has-text('🇺🇸 EN'):visible, button:has-text('🇲🇽 ES-MX'):visible"
+            ).first
+            lang_btn.wait_for(state="visible", timeout=5000)
+            lang_btn.click()
+
+            deadline = time.monotonic() + 5.0
+            lang_after = lang_before
+            while time.monotonic() < deadline:
+                st, _ = api.get_state(tv_room_code, role="tv")
+                lang_after = st.get("lang", lang_before)
+                if lang_after != lang_before:
+                    break
+                tv_page.wait_for_timeout(150)
+            if lang_after == lang_before:
+                raise VerificationError(f"/tv language toggle did not flip state.lang from {lang_before!r}")
+
+            tv_page.wait_for_timeout(500)
+            after_text = tv_page.locator("body").inner_text()
+            if after_text == before_text:
+                raise VerificationError("/tv visible text did not change after toggling ES/EN")
+            assert_layout_geometry(tv_page, "tv-lobby-after-lang-1280x720")
+            log(f"PASS /tv lobby (room={tv_room_code}, qr={box['width']:.0f}x{box['height']:.0f}, lang {lang_before}->{lang_after})")
+            tv_ctx.close()
+
+            # 2. Mobile phone / at 390x844 + anti-reset polling check
+            log("Browser test: / mobile at 390x844 (join + anti-reset polling)...")
+            room = api.create_room("en")
+            # Join Beto first via API so Beto is VIP for deterministic test orchestration.
+            beto_j = api.join_player(room, "Beto")
+            beto = SimPlayer(
+                name="Beto",
+                player_id=str(beto_j["player_id"]),
+                token=str(beto_j["token"]),
+                is_vip=bool(beto_j["is_vip"]),
+            )
+
+            ph_ctx = browser.new_context(
+                viewport={"width": 390, "height": 844},
+                is_mobile=True,
+                has_touch=True,
+            )
+            ph_page = ph_ctx.new_page()
+            attach_error_listeners(ph_page, "phone")
+            ph_page.goto(f"{base_url}/", wait_until="domcontentloaded")
+
+            assert_layout_geometry(ph_page, "phone-join-390x844")
+            ph_page.locator("#room-input").fill(room)
+            ph_page.locator("#name-input").fill("Ana")
+            ph_page.locator("#join-btn").click()
+
+            ph_page.wait_for_function(
+                """() => document.body.innerText.includes('Ana') && !document.querySelector('#join-btn')""",
+                timeout=8000,
+            )
+            assert_layout_geometry(ph_page, "phone-lobby-390x844")
+
+            # Start quip_clash via Beto (VIP)
+            api.action(room, beto.player_id, beto.token, "select_game", {"game": "quip_clash"})
+            api.action(room, beto.player_id, beto.token, "start_game", {"game": "quip_clash"})
+
+            ans_input = ph_page.locator("[id^='qc-in-']").first
+            ans_input.wait_for(state="visible", timeout=8000)
+            assert_layout_geometry(ph_page, "phone-quip-clash-390x844")
+            secret_draft = "mi respuesta secreta"
+            ans_input.fill(secret_draft)
+
+            st_before, _ = api.get_state(room, role="tv")
+            ver_before = int(st_before["version"])
+
+            # Have Beto submit an answer so room.version increments
+            beto_st, _ = api.get_state(room, role="player", player_id=beto.player_id)
+            beto_prompts = beto_st.get("view", {}).get("prompts", [])
+            if not beto_prompts:
+                raise VerificationError("Beto had no quip_clash prompts during browser test")
+            api.action(
+                room,
+                beto.player_id,
+                beto.token,
+                "submit",
+                {"slot": beto_prompts[0]["slot"], "text": "Beto answer bumps version"},
+            )
+            st_after, _ = api.get_state(room, role="tv")
+            if int(st_after["version"]) <= ver_before:
+                raise VerificationError("Room version did not increment after Beto submitted")
+
+            # Wait 3-4 poll cycles (400ms each) and assert phone input kept exact value
+            ph_page.wait_for_timeout(1500)
+            kept_val = ans_input.input_value()
+            if kept_val != secret_draft:
+                raise VerificationError(
+                    f"Phone polling reset input! expected {secret_draft!r}, got {kept_val!r}"
+                )
+            log("PASS / mobile anti-reset polling check")
+
+            # 3. Drawing canvas test in doodle_duel
+            log("Browser test: / mobile drawing canvas in doodle_duel...")
+            api.action(room, beto.player_id, beto.token, "back_to_lobby", {})
+            api.action(room, beto.player_id, beto.token, "select_game", {"game": "doodle_duel"})
+            api.action(room, beto.player_id, beto.token, "start_game", {"game": "doodle_duel"})
+
+            canvas = ph_page.locator("canvas.draw-canvas").first
+            canvas.wait_for(state="visible", timeout=8000)
+            assert_layout_geometry(ph_page, "phone-doodle-duel-390x844")
+            cbox = canvas.bounding_box()
+            if not cbox or cbox["width"] < 100 or cbox["height"] < 100:
+                raise VerificationError(f"Drawing canvas bounding box too small: {cbox}")
+
+            before_data_url = str(canvas.evaluate("el => el.toDataURL()"))
+            x0, y0 = cbox["x"] + cbox["width"] * 0.2, cbox["y"] + cbox["height"] * 0.25
+            x1, y1 = cbox["x"] + cbox["width"] * 0.8, cbox["y"] + cbox["height"] * 0.75
+            ph_page.mouse.move(x0, y0)
+            ph_page.mouse.down()
+            ph_page.mouse.move(x1, y1, steps=10)
+            ph_page.mouse.up()
+            ph_page.mouse.move(x0, y1)
+            ph_page.mouse.down()
+            ph_page.mouse.move(x1, y0, steps=10)
+            ph_page.mouse.up()
+
+            after_data_url = str(canvas.evaluate("el => el.toDataURL()"))
+            if after_data_url == before_data_url:
+                raise VerificationError("Drawing canvas did not change after pointer drag strokes")
+
+            name_input = ph_page.locator("#dd-name-in").first
+            name_input.fill("Capitan Garabato")
+            submit_btn = ph_page.locator(
+                "button[type='submit'], button:has-text('Submit'), button:has-text('Enviar'), button:has-text('Send')"
+            ).first
+            submit_btn.click()
+
+            deadline = time.monotonic() + 6.0
+            ana_submitted = False
+            while time.monotonic() < deadline:
+                st, _ = api.get_state(room, role="tv")
+                for pl in st.get("players", []):
+                    if pl.get("name") == "Ana" and pl.get("submitted"):
+                        ana_submitted = True
+                        break
+                if ana_submitted or st.get("phase") != "draw_champ":
+                    ana_submitted = True
+                    break
+                ph_page.wait_for_timeout(150)
+            if not ana_submitted:
+                raise VerificationError("Canvas fighter submit did not register Ana as submitted")
+            log("PASS / mobile drawing canvas stroke + submit")
+            ph_ctx.close()
+        finally:
+            browser.close()
+
+    if console_errors:
+        raise VerificationError(f"Browser console errors: {console_errors}")
+    if page_errors:
+        raise VerificationError(f"Browser page errors: {page_errors}")
+    log("PASS browser tests (0 console errors, 0 page errors)")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Party Pack Bend end-to-end smoke verifier")
+    parser.add_argument(
+        "--wave1",
+        action="store_true",
+        help="Verify Wave 1 prompt decks and run full matches for the 4 Wave 1 games",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Verify all 10 prompt decks and run full matches for all 10 games",
+    )
+    parser.add_argument(
+        "--browser",
+        action="store_true",
+        help="Run headless Chromium Playwright checks on /tv and / mobile",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=0,
+        help="Fixed port to bind party-server on (default: ephemeral free port)",
+    )
+    parser.add_argument(
+        "--keep-port",
+        action="store_true",
+        help="Use a fixed port (8080 if --port not given) instead of an ephemeral port",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    run_wave1 = args.wave1
+    run_all = args.all
+    run_browser = args.browser
+
+    if not (run_wave1 or run_all or run_browser):
+        run_all = True
+
+    games: list[str] = []
+    if run_all:
+        games = list(ALL_GAMES)
+    elif run_wave1:
+        games = list(WAVE1_GAMES)
+
+    decks: dict[str, list[dict[str, Any]]] = {}
+    if games:
+        decks = verify_prompt_decks(games)
+
+    if args.port > 0:
+        port = args.port
+    elif args.keep_port:
+        port = 8080
+    else:
+        port = pick_free_port()
+
+    proc: subprocess.Popen[bytes] | None = None
+    try:
+        proc, base_url = start_server(port)
+        api = ApiClient(base_url)
+
+        verify_static_assets(base_url)
+
+        for game_id in games:
+            run_game_match(api, game_id, decks)
+
+        if run_browser:
+            run_browser_tests(base_url, api)
+
+        log("ALL VERIFICATIONS PASSED!")
+        return 0
+    except VerificationError as exc:
+        print(f"[smoke] FAIL: {exc}", file=sys.stderr, flush=True)
+        return 1
+    finally:
+        stop_server(proc)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

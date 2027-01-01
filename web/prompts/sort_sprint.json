@@ -1,0 +1,462 @@
+[
+  {
+    "id": "ss_01",
+    "en": "Rank animals by typical weight",
+    "es": "Ordena los animales por peso típico",
+    "sub_en": "Lightest|Heaviest",
+    "sub_es": "Más ligero|Más pesado",
+    "extra_en": "Hummingbird|House cat|Golden retriever|Lion|African elephant|Blue whale",
+    "extra_es": "Colibrí|Gato doméstico|Golden retriever|León|Elefante africano|Ballena azul",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_02",
+    "en": "Rank time units from shortest to longest",
+    "es": "Ordena las unidades de tiempo",
+    "sub_en": "Shortest|Longest",
+    "sub_es": "Más corta|Más larga",
+    "extra_en": "Second|Minute|Hour|Day|Month|Century",
+    "extra_es": "Segundo|Minuto|Hora|Día|Mes|Siglo",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_03",
+    "en": "Rank planets by distance from the Sun",
+    "es": "Ordena los planetas desde el Sol",
+    "sub_en": "Closest|Farthest",
+    "sub_es": "Más cercano|Más lejano",
+    "extra_en": "Mercury|Venus|Earth|Mars|Jupiter|Neptune",
+    "extra_es": "Mercurio|Venus|Tierra|Marte|Júpiter|Neptuno",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_04",
+    "en": "Rank transportation by top cruising speed",
+    "es": "Ordena los transportes por velocidad",
+    "sub_en": "Slowest|Fastest",
+    "sub_es": "Más lento|Más rápido",
+    "extra_en": "Bicycle|City bus|Passenger train|Commercial jet|Space shuttle|Speed of light",
+    "extra_es": "Bicicleta|Camión urbano|Tren de pasajeros|Avión comercial|Transbordador espacial|Velocidad de la luz",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_05",
+    "en": "Rank polygon shapes by number of sides",
+    "es": "Ordena las figuras por número de lados",
+    "sub_en": "Fewest sides|Most sides",
+    "sub_es": "Menos lados|Más lados",
+    "extra_en": "Triangle|Square|Pentagon|Hexagon|Octagon|Dodecagon",
+    "extra_es": "Triángulo|Cuadrado|Pentágono|Hexágono|Octágono|Dodecágono",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_06",
+    "en": "Rank temperatures from coldest to hottest",
+    "es": "Ordena las temperaturas de fría a caliente",
+    "sub_en": "Coldest|Hottest",
+    "sub_es": "Más frío|Más caliente",
+    "extra_en": "Liquid nitrogen|Antarctic winter|Kitchen fridge|Room temperature|Boiling water|Surface of the Sun",
+    "extra_es": "Nitrógeno líquido|Invierno antártico|Refrigerador|Temperatura ambiente|Agua hirviendo|Superficie del Sol",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_07",
+    "en": "Rank distance units from smallest to largest",
+    "es": "Ordena las medidas de distancia",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más pequeña|Más grande",
+    "extra_en": "Millimeter|Centimeter|Inch|Meter|Kilometer|Light-year",
+    "extra_es": "Milímetro|Centímetro|Pulgada|Metro|Kilómetro|Año luz",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_08",
+    "en": "Rank data storage units from smallest to largest",
+    "es": "Ordena las unidades de datos",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más pequeña|Más grande",
+    "extra_en": "Bit|Byte|Kilobyte|Megabyte|Gigabyte|Terabyte",
+    "extra_es": "Bit|Byte|Kilobyte|Megabyte|Gigabyte|Terabyte",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_09",
+    "en": "Rank everyday things by height",
+    "es": "Ordena estos objetos por altura",
+    "sub_en": "Shortest|Tallest",
+    "sub_es": "Más bajo|Más alto",
+    "extra_en": "Coffee mug|Soccer ball|Kitchen counter|Giraffe|Statue of Liberty|Mount Everest",
+    "extra_es": "Taza de café|Balón de futbol|Barra de cocina|Jirafa|Estatua de la Libertad|Monte Everest",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_10",
+    "en": "Rank inventions chronologically",
+    "es": "Ordena los inventos por antigüedad",
+    "sub_en": "Oldest|Newest",
+    "sub_es": "Más antiguo|Más reciente",
+    "extra_en": "Wheel|Printing press|Telephone|Airplane|Television|Smartphone",
+    "extra_es": "Rueda|Imprenta|Teléfono|Avión|Televisión|Teléfono inteligente",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_11",
+    "en": "Rank fruits roughly by typical diameter",
+    "es": "Ordena las frutas por tamaño típico",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más pequeña|Más grande",
+    "extra_en": "Blueberry|Grape|Lime|Orange|Cantaloupe|Watermelon",
+    "extra_es": "Arándano|Uva|Limón|Naranja|Melón|Sandía",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_12",
+    "en": "Rank bodies of water by size",
+    "es": "Ordena los cuerpos de agua por tamaño",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más pequeño|Más grande",
+    "extra_en": "Puddle|Backyard pool|City pond|Lake Tahoe|Mediterranean Sea|Pacific Ocean",
+    "extra_es": "Charco|Alberca casera|Estanque|Lago de Chapala|Mar Mediterráneo|Océano Pacífico",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_13",
+    "en": "Rank sounds by typical decibel volume",
+    "es": "Ordena los sonidos por volumen",
+    "sub_en": "Quietest|Loudest",
+    "sub_es": "Más silencioso|Más ruidoso",
+    "extra_en": "Rustling leaves|Whisper|Normal conversation|Vacuum cleaner|Rock concert|Jet takeoff",
+    "extra_es": "Hojas al viento|Susurro|Plática normal|Aspiradora|Concierto de rock|Avión despegando",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_14",
+    "en": "Rank peppers by Scoville spiciness",
+    "es": "Ordena los chiles de menos a más picoso",
+    "sub_en": "Mildest|Spiciest",
+    "sub_es": "Menos picoso|Más picoso",
+    "extra_en": "Bell pepper|Poblano|Jalapeño|Serrano|Habanero|Carolina Reaper",
+    "extra_es": "Pimiento morrón|Poblano|Jalapeño|Serrano|Habanero|Carolina Reaper",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_15",
+    "en": "Rank US coins & bills by value",
+    "es": "Ordena monedas y billetes por valor",
+    "sub_en": "Lowest value|Highest value",
+    "sub_es": "Menor valor|Mayor valor",
+    "extra_en": "Penny|Nickel|Dime|Quarter|Ten-dollar bill|Hundred-dollar bill",
+    "extra_es": "1 centavo USD|5 centavos USD|10 centavos USD|25 centavos USD|Billete de 10 USD|Billete de 100 USD",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_16",
+    "en": "Rank sports balls by diameter",
+    "es": "Ordena los balones por tamaño",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más pequeño|Más grande",
+    "extra_en": "Golf ball|Tennis ball|Baseball|Softball|Soccer ball|Exercise stability ball",
+    "extra_es": "Pelota de golf|Pelota de tenis|Pelota de beisbol|Pelota de softbol|Balón de futbol|Pelota de pilates",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_17",
+    "en": "Rank school stages in order",
+    "es": "Ordena las etapas escolares",
+    "sub_en": "Earliest|Latest",
+    "sub_es": "Primera|Última",
+    "extra_en": "Preschool|Elementary school|Middle school|High school|University bachelor's|Doctorate",
+    "extra_es": "Kínder|Primaria|Secundaria|Preparatoria|Licenciatura|Doctorado",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_18",
+    "en": "Rank days of the workweek + weekend",
+    "es": "Ordena los días de la semana",
+    "sub_en": "Earliest|Latest",
+    "sub_es": "Primero|Último",
+    "extra_en": "Monday|Tuesday|Wednesday|Thursday|Friday|Sunday",
+    "extra_es": "Lunes|Martes|Miércoles|Jueves|Viernes|Domingo",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_19",
+    "en": "Rank months of the year",
+    "es": "Ordena los meses del año",
+    "sub_en": "Earliest|Latest",
+    "sub_es": "Primero|Último",
+    "extra_en": "January|March|May|July|October|December",
+    "extra_es": "Enero|Marzo|Mayo|Julio|Octubre|Diciembre",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_20",
+    "en": "Rank human life milestones",
+    "es": "Ordena las etapas de la vida",
+    "sub_en": "Youngest|Oldest",
+    "sub_es": "Más joven|Mayor",
+    "extra_en": "Newborn|Toddler|Preteen|Young adult|Middle-aged|Centenarian",
+    "extra_es": "Recién nacido|Niño pequeño|Preadolescente|Adulto joven|Mediana edad|Centenario",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_21",
+    "en": "Rank musical ensembles by player count",
+    "es": "Ordena grupos musicales por integrantes",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más pequeño|Más grande",
+    "extra_en": "Soloist|Duet|Trio|String quartet|Rock quintet|Symphony orchestra",
+    "extra_es": "Solista|Dúo|Trío|Cuarteto de cuerdas|Quinteto|Orquesta sinfónica",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_22",
+    "en": "Rank anniversaries by year",
+    "es": "Ordena aniversarios por años",
+    "sub_en": "Fewest years|Most years",
+    "sub_es": "Menos años|Más años",
+    "extra_en": "Paper (1st)|Wood (5th)|Tin (10th)|Silver (25th)|Golden (50th)|Diamond (60th)",
+    "extra_es": "Papel (1 año)|Madera (5 años)|Aluminio (10 años)|Plata (25 años)|Oro (50 años)|Diamante (60 años)",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_23",
+    "en": "Rank liquid volumes from smallest to largest",
+    "es": "Ordena medidas de volumen líquido",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Menor|Mayor",
+    "extra_en": "Teaspoon|Tablespoon|Fluid ounce|Cup|Liter|Barrel",
+    "extra_es": "Cucharadita|Cucharada|Onza líquida|Taza|Litro|Barril",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_24",
+    "en": "Rank book formats by typical word count",
+    "es": "Ordena textos por longitud típica",
+    "sub_en": "Shortest|Longest",
+    "sub_es": "Más corto|Más largo",
+    "extra_en": "Haiku|Postcard note|Short story|Novella|Novel|Encyclopedia set",
+    "extra_es": "Haikú|Postal|Cuento corto|Novela corta|Novela|Enciclopedia",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_25",
+    "en": "Rank wedding/party counts from tiny to huge",
+    "es": "Ordena reuniones por tamaño de grupo",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más pequeña|Más grande",
+    "extra_en": "Table for two|Family dinner|Classroom|Wedding reception|Music festival|World Cup stadium",
+    "extra_es": "Mesa para dos|Cena familiar|Salón de clases|Boda|Festival de música|Estadio mundialista",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_26",
+    "en": "Rank cooking steps for baking bread",
+    "es": "Ordena los pasos para hornear pan",
+    "sub_en": "First step|Last step",
+    "sub_es": "Primer paso|Último paso",
+    "extra_en": "Measure flour|Mix dough|Knead thoroughly|Let dough rise|Bake in oven|Slice to serve",
+    "extra_es": "Medir la harina|Mezclar ingredientes|Amasar bien|Dejar reposar|Hornear|Rebanar para servir",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_27",
+    "en": "Rank chess pieces by classic point value",
+    "es": "Ordena las piezas de ajedrez por valor",
+    "sub_en": "Lowest|Highest",
+    "sub_es": "Menor valor|Mayor valor",
+    "extra_en": "Pawn (1)|Knight (3)|Rook (5)|Queen (9)|Two rooks (10)|Queen plus rook (14)",
+    "extra_es": "Peón (1)|Caballo (3)|Torre (5)|Dama (9)|Dos torres (10)|Dama y torre (14)",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_28",
+    "en": "Rank space objects by diameter",
+    "es": "Ordena objetos espaciales por diámetro",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más pequeño|Más grande",
+    "extra_en": "School bus|City asteroid|Moon|Earth|Jupiter|Sun",
+    "extra_es": "Autobús escolar|Asteroide|Luna|Tierra|Júpiter|Sol",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_29",
+    "en": "Rank number prefixes from smallest to largest",
+    "es": "Ordena los prefijos numéricos",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Menor|Mayor",
+    "extra_en": "Uni-|Bi-|Tri-|Quad-|Deca-|Centi-",
+    "extra_es": "Uni-|Bi-|Tri-|Cuadri-|Deca-|Centi-",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_30",
+    "en": "Rank historical eras from oldest to newest",
+    "es": "Ordena eras históricas por antigüedad",
+    "sub_en": "Oldest|Newest",
+    "sub_es": "Más antigua|Más reciente",
+    "extra_en": "Stone Age|Bronze Age|Middle Ages|Renaissance|Industrial Revolution|Information Age",
+    "extra_es": "Edad de Piedra|Edad de Bronce|Edad Media|Renacimiento|Revolución Industrial|Era Digital",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_31",
+    "en": "Rank playing card ranks (Ace high)",
+    "es": "Ordena cartas de póker (As alto)",
+    "sub_en": "Lowest|Highest",
+    "sub_es": "Más baja|Más alta",
+    "extra_en": "Two|Five|Eight|Jack|Queen|Ace",
+    "extra_es": "Dos|Cinco|Ocho|Jota|Reina|As",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_32",
+    "en": "Rank battery sizes by width/capacity",
+    "es": "Ordena las pilas de menor a mayor tamaño",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más chica|Más grande",
+    "extra_en": "Watch coin cell|AAAA battery|AAA battery|AA battery|C battery|D battery",
+    "extra_es": "Pila de botón|Pila AAAA|Pila AAA|Pila AA|Pila C|Pila D",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_33",
+    "en": "Rank morning routine events in order",
+    "es": "Ordena la rutina de la mañana",
+    "sub_en": "First|Last",
+    "sub_es": "Primero|Último",
+    "extra_en": "Alarm rings|Wake up|Brush teeth|Make breakfast|Grab keys|Walk out the door",
+    "extra_es": "Suena la alarma|Despertar|Lavarse los dientes|Preparar desayuno|Tomar llaves|Salir de casa",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_34",
+    "en": "Rank US highway speed environments",
+    "es": "Ordena límites típicos de velocidad",
+    "sub_en": "Slowest|Fastest",
+    "sub_es": "Más lento|Más rápido",
+    "extra_en": "Parking lot|School zone|Residential street|City boulevard|Country highway|Interstate freeway",
+    "extra_es": "Estacionamiento|Zona escolar|Calle residencial|Avenida urbana|Carretera libre|Autopista",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_35",
+    "en": "Rank animal lifespans (approximate max)",
+    "es": "Ordena animales por esperanza de vida",
+    "sub_en": "Shortest|Longest",
+    "sub_es": "Más corta|Más larga",
+    "extra_en": "Housefly|Hamster|Domestic dog|Horse|Elephant|Galápagos tortoise",
+    "extra_es": "Mosca|Hámster|Perro doméstico|Caballo|Elefante|Tortuga de Galápagos",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_36",
+    "en": "Rank letter counts of English color names",
+    "es": "Ordena los colores en inglés por letras",
+    "sub_en": "Fewest letters|Most letters",
+    "sub_es": "Menos letras|Más letras",
+    "extra_en": "Red (3)|Blue (4)|Green (5)|Purple (6)|Magenta (7)|Turquoise (9)",
+    "extra_es": "Rojo / Red (3)|Azul / Blue (4)|Verde / Green (5)|Morado / Purple (6)|Magenta (7)|Turquesa / Turquoise (9)",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_37",
+    "en": "Rank video resolutions by pixel count",
+    "es": "Ordena resoluciones de video",
+    "sub_en": "Lowest|Highest",
+    "sub_es": "Menor|Mayor",
+    "extra_en": "240p|480p|720p HD|1080p Full HD|4K UHD|8K UHD",
+    "extra_es": "240p|480p|720p HD|1080p Full HD|4K UHD|8K UHD",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_38",
+    "en": "Rank continents by land area",
+    "es": "Ordena continentes por superficie",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Más pequeño|Más grande",
+    "extra_en": "Australia/Oceania|Europe|Antarctica|South America|Africa|Asia",
+    "extra_es": "Oceanía|Europa|Antártida|Sudamérica|África|Asia",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_39",
+    "en": "Rank musical notes up a C-major scale",
+    "es": "Ordena las notas de grave a aguda",
+    "sub_en": "Lowest pitch|Highest pitch",
+    "sub_es": "Más grave|Más aguda",
+    "extra_en": "Do (C)|Re (D)|Mi (E)|Fa (F)|Sol (G)|Si (B)",
+    "extra_es": "Do|Re|Mi|Fa|Sol|Si",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_40",
+    "en": "Rank Olympic medals & placements",
+    "es": "Ordena posiciones olímpicas (peor a mejor)",
+    "sub_en": "Lowest rank|Highest rank",
+    "sub_es": "Menor lugar|Primer lugar",
+    "extra_en": "6th place|5th place|4th place|Bronze (3rd)|Silver (2nd)|Gold (1st)",
+    "extra_es": "6.º lugar|5.º lugar|4.º lugar|Bronce (3.º)|Plata (2.º)|Oro (1.º)",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_41",
+    "en": "Rank Roman numerals by value",
+    "es": "Ordena números romanos por valor",
+    "sub_en": "Smallest|Largest",
+    "sub_es": "Menor|Mayor",
+    "extra_en": "I|V|X|L|C|M",
+    "extra_es": "I|V|X|L|C|M",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_42",
+    "en": "Rank layers of Earth from inside to outside",
+    "es": "Ordena capas de la Tierra (centro afuera)",
+    "sub_en": "Innermost|Outermost",
+    "sub_es": "Más interna|Más externa",
+    "extra_en": "Inner core|Outer core|Mantle|Crust|Troposphere|Exosphere",
+    "extra_es": "Núcleo interno|Núcleo externo|Manto|Corteza|Tropósfera|Exósfera",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_43",
+    "en": "Rank wind speeds by weather severity",
+    "es": "Ordena el viento por intensidad",
+    "sub_en": "Calmest|Strongest",
+    "sub_es": "Más calmo|Más fuerte",
+    "extra_en": "Calm air|Light breeze|Fresh breeze|Gale|Severe storm|Category 5 hurricane",
+    "extra_es": "Calma total|Brisa ligera|Brisa fresca|Vendaval|Tormenta fuerte|Huracán categoría 5",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_44",
+    "en": "Rank pizza slices in a standard cut",
+    "es": "Ordena porciones de una pizza",
+    "sub_en": "Least pizza|Most pizza",
+    "sub_es": "Menos pizza|Más pizza",
+    "extra_en": "One crumb|1/8 slice|1/4 two slices|1/2 half pie|3/4 pie|Whole pizza",
+    "extra_es": "Una migaja|1/8 rebanada|1/4 dos rebanadas|Media pizza|Tres cuartos|Pizza entera",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_45",
+    "en": "Rank insect/plant growth stages of a butterfly",
+    "es": "Ordena el ciclo de vida de una mariposa",
+    "sub_en": "Earliest|Latest",
+    "sub_es": "Primero|Último",
+    "extra_en": "Tiny egg|Hatchling larva|Big caterpillar|Hanging chrysalis|Emerging wings|Flying butterfly",
+    "extra_es": "Huevo diminuto|Larva recién nacida|Oruga grande|Crisálida colgada|Alas saliendo|Mariposa volando",
+    "tag": "sort"
+  },
+  {
+    "id": "ss_46",
+    "en": "Rank household appliances by typical power draw",
+    "es": "Ordena aparatos por consumo eléctrico",
+    "sub_en": "Lowest watts|Highest watts",
+    "sub_es": "Menos watts|Más watts",
+    "extra_en": "LED nightlight|Phone charger|Ceiling fan|Laptop computer|Microwave oven|Central air conditioner",
+    "extra_es": "Luz LED nocturna|Cargador de celular|Ventilador de techo|Laptop|Horno de microondas|Aire acondicionado central",
+    "tag": "sort"
+  }
+]

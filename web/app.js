@@ -1,0 +1,3548 @@
+/* Party Pack Bend — Zero-Dependency Offline TV Stage & Phone Controller */
+import BendUI from './ui_bend.mjs';
+
+(() => {
+  'use strict';
+
+  const ROLE = document.body.dataset.role === 'tv' ? 'tv' : 'player';
+  const SESSION_KEY = 'partyPackBend.session';
+  const TV_ROOM_KEY = 'partyPackBend.tvRoom';
+  const AUDIO_MUTE_KEY = 'partyPackBend.muted';
+  const SERVER_URL_KEY = 'partyPackBend.serverUrl';
+  const IS_TAURI = Boolean(
+    window.__TAURI_INTERNALS__ ||
+    window.__TAURI__ ||
+    window.location.protocol === 'tauri:' ||
+    window.location.protocol === 'file:' ||
+    window.location.hostname === 'tauri.localhost'
+  );
+  const POLL_MS = 400;
+  const MAX_DRAWING_BYTES = 7750; // Strictly under 7800 B / 8 KB server cap
+  const DRAW_LOGICAL_SIZE = 320;
+  const INK_COLORS = ['#181330', '#ff3e6c', '#00a896', '#f59e0b', '#5c4dff', '#16a34a'];
+  const STROKE_WIDTHS = [4, 8, 14];
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  let tvStage3D = null;
+  let resizeRaf = 0;
+
+  /* ------------------------------------------------------------------ */
+  /* 1. Bilingual UI Dictionary (en / es-MX)                            */
+  /* ------------------------------------------------------------------ */
+  const I18N = {
+    en: {
+      appTitle: 'Party Pack Bend',
+      lobbyTag: '10 original offline party games for your living room',
+      roomCode: 'Room Code',
+      scanToJoin: 'Scan with your phone or visit:',
+      playersJoined: 'Players',
+      waitingPlayers: 'Waiting for players to join… (min 2)',
+      chooseGame: 'Pick a Game',
+      minPlayers: '{n}+ players',
+      selectedBadge: 'Selected',
+      startGame: 'Start Game',
+      needTwoPlayers: 'Need at least 2 players to start',
+      waitForVip: 'Waiting for {vip} (VIP) to start {game}…',
+      youAreVip: 'You are the VIP host!',
+      joinTitle: 'Join the Party',
+      joinSubtitle: 'Enter the 4-letter code shown on the TV.',
+      roomLabel: 'Room Code (4 letters)',
+      roomPlaceholder: 'ABCD',
+      nameLabel: 'Your Nickname',
+      namePlaceholder: 'Alex',
+      joinBtn: 'Join Room',
+      joining: 'Joining…',
+      invalidRoom: 'Enter a 4-letter room code.',
+      invalidName: 'Enter a nickname (1–16 characters).',
+      roomExpired: 'That room expired. Enter a new code from the TV.',
+      connectionLost: 'Connection hiccup — retrying…',
+      serverSettings: 'LAN Server URL',
+      serverUrlLabel: 'Game server address',
+      serverUrlPlaceholder: 'http://192.168.1.100:8080',
+      serverSave: 'Save Server',
+      serverSaved: 'Server saved!',
+      leaveRoom: 'Leave room',
+      leaveTitle: 'Leave this room?',
+      leaveBody: 'You can rejoin anytime using the same room code.',
+      stay: 'Stay',
+      leave: 'Leave',
+      skip: 'Skip',
+      lobby: 'Lobby',
+      backToLobby: 'Back to Lobby',
+      playAgain: 'Play Again',
+      roundLabel: 'Round {r}/{t}',
+      roundSingle: 'Round {r}',
+      hostVoiceOn: 'Voice On',
+      hostVoiceOff: 'Voice Off',
+      audioOn: 'SFX On',
+      audioOff: 'Muted',
+      switchLang: 'ES',
+      submit: 'Submit',
+      send: 'Send',
+      sent: 'Sent!',
+      submitted: 'Submitted!',
+      waitingOthers: 'Waiting for everyone else…',
+      watchTv: 'Eyes on the TV!',
+      progressCount: '{done} / {total} ready',
+      votesCount: '{n} votes',
+      voteSingle: '1 vote',
+      voteBtn: 'Vote',
+      voteFor: 'Vote {name}',
+      hcVotesOut: '{n} out',
+      pts: '{n} pts',
+      winnerBanner: '{name} takes the crown!',
+      gameOverTitle: 'Final Results',
+      scoreboardTitle: 'Scoreboard',
+      rankNum: '#{r}',
+      youBadge: 'YOU',
+      vipBadge: 'VIP',
+      undo: 'Undo',
+      clear: 'Clear',
+      inkFull: 'Ink limit reached — ready to send!',
+      blankSketch: 'Blank sketch',
+      colorLabel: 'Ink color {i}',
+      widthLabel: 'Brush size {i}',
+      // Quip Clash
+      qcWriteTitle: 'Write a witty answer!',
+      qcWriteHint: 'Make the room laugh.',
+      qcYourAnswer: 'Your answer',
+      qcVotePrompt: 'Pick the funniest answer!',
+      qcMultBadge: '{m}× Points',
+      qcSweep: 'SWEEP BONUS!',
+      qcNoVote: 'Your matchup — relax and watch the votes roll in!',
+      qcBy: 'By {name}',
+      // Bluffalo
+      bfWriteTitle: 'Invent a convincing lie!',
+      bfBlank1: 'Fake answer',
+      bfBlank2: 'Second blank',
+      bfTruthRejected: 'You found the truth! Write a sneaky lie instead.',
+      bfVotePrompt: 'Spot the real truth!',
+      bfLike: 'Like',
+      bfLiked: 'Liked',
+      bfTruthBadge: 'THE TRUTH',
+      bfFooled: 'Fooled: {names}',
+      bfNoVoteSelf: 'You cannot vote for your own lie.',
+      bfDouble: 'Double Blank Finale',
+      // Doodle Duel
+      ddChampRole: 'Champion',
+      ddChallengerRole: 'Challenger',
+      ddDrawTitle: 'Draw your fighter!',
+      ddFighterName: 'Fighter name',
+      ddFighterPlaceholder: 'Captain Toast',
+      ddSwapBtn: 'Swap Title',
+      ddSwapped: 'Title swapped!',
+      ddVotePrompt: 'Who wins this ridiculous duel?',
+      ddUnderdog: 'UNDERDOG UPSET!',
+      ddArtist: 'Artist: {name}',
+      ddStageChamp: 'Champions are sketching…',
+      ddStageChallenger: 'Challengers are sketching…',
+      // Vibe Scale
+      vsSecretTarget: 'Secret Target',
+      vsWriteClue: 'Write a clue matching this spot',
+      vsDrawClue: 'Draw a clue matching this spot',
+      vsClueLabel: 'Your clue',
+      vsGuessTitle: 'Lock in your guess!',
+      vsAuthorWait: 'You wrote this clue — watch everyone guess!',
+      vsAuthorBy: 'Clue by {name}',
+      vsLockGuess: 'Lock Guess',
+      vsTargetWas: 'Target: {n}',
+      vsAuthorBonus: 'Clarity bonus: +{n}',
+      // Slide Sabotage
+      ssPickTitle: 'Pick your talk title!',
+      ssWaitTitle: '{name} is picking a talk title…',
+      ssPresenterRole: 'You are the Presenter!',
+      ssAssistantRole: 'You are the Slide Saboteur!',
+      ssAudienceRole: 'Audience',
+      ssPresenterCue: 'Pitch this slide with total confidence!',
+      ssNextSlideTitle: 'Next slide caption',
+      ssNextVisual: 'Visual mood',
+      ssNextSlideBtn: 'Next Slide ▶',
+      ssCheer: 'Cheer!',
+      ssGroan: 'Groan!',
+      ssSlideNum: 'Slide {n} / {t}',
+      ssAwardPrompt: 'Who stole the show?',
+      ssVotePresenter: 'Presenter: {name}',
+      ssVoteAssistant: 'Saboteur: {name}',
+      // Clue Babble
+      cbSecretWord: 'Secret Word',
+      cbCategory: 'Category: {cat}',
+      cbTemplates: 'Templates',
+      cbWordBank: 'Word Bank',
+      cbPreview: 'Clue draft',
+      cbSendClue: 'Post Clue',
+      cbClearDraft: 'Clear',
+      cbCluesTitle: 'Live Clues',
+      cbGuessesTitle: 'Live Guesses',
+      cbGuessLabel: 'Guess the secret word',
+      cbGuessBtn: 'Guess!',
+      cbPresenterNote: 'Build clues with the word bank — no speaking allowed!',
+      cbWinnerIs: '{name} guessed it!',
+      cbNoWinner: 'Nobody cracked it this time!',
+      cbNoCluesYet: 'Clues will appear here…',
+      cbNoGuessesYet: 'No guesses yet…',
+      // Flea Market
+      fmCash: 'Cash: ${n}',
+      fmHaggle: 'Haggle',
+      fmBuy: 'Buy',
+      fmHaggled: 'Price dropped!',
+      fmPitchTitle: 'Sell your treasure!',
+      fmItemName: 'Item name',
+      fmFact1: 'Pitch detail 1',
+      fmFact2: 'Pitch detail 2',
+      fmVotePrompt: 'Vote for the best pitch!',
+      fmRevealTitle: 'Auction Profits',
+      fmProfit: 'Profit: {n}',
+      fmValue: 'Value: ${n}',
+      fmBasePrice: 'Paid ${n}',
+      fmShopStage: 'Shoppers are bargaining…',
+      fmPitchStage: 'Vendors are writing pitches…',
+      // Housemate Chaos
+      hcEpisode: 'Episode {e}',
+      hcYourTrait: 'Secret Trait',
+      hcComeback: 'Comeback line',
+      hcWriteLabel: 'Your dramatic confession',
+      hcVotePrompt: 'Vote someone out + award a Bravo!',
+      hcVoteOut: 'Vote Out',
+      hcBravo: 'Bravo ★',
+      hcEliminated: 'Eliminated: {name}',
+      hcBravoWinner: 'Bravo Star: {name}',
+      // Sort Sprint
+      ssActiveTeam: '{team} is sorting!',
+      ssYourTurn: 'Your team is up — place this item!',
+      ssWatchTeam: 'Watch {team} sort!',
+      ssPlaceHere: '+ Place Here',
+      ssRemaining: '{n} left in stack',
+      ssCurrentItem: 'Place this item',
+      ssStreak: 'Longest streak: {n}',
+      ssTeamPoints: 'Team points: +{n}',
+      // Chores from Hell
+      cfDay: 'Day {d}',
+      cfFamilyMeter: 'Family Score',
+      cfSelfishCount: 'Selfish grabs: {n}',
+      cfSelfishAlert: 'ALERT! Someone got greedy!',
+      cfYourChore: 'Your Chore',
+      cfSelfishOffer: 'Tempting Selfish Bonus',
+      cfDoSelfish: 'Grab +{n} for me!',
+      cfCodeInput: 'Enter code',
+      cfComplete: 'Complete Chore',
+      cfSeqHint: 'Tap in order ({done}/{total})',
+      cfPartnerClue: 'Clue from {name}:',
+      cfRelayHint: 'Tell {name} this code:',
+      cfWrongStep: 'Oops — wrong order! Start from the first step.',
+      cfSurvived: 'The house SURVIVED!',
+      cfFailed: 'Total household meltdown!',
+      cfMvp: 'Chore MVP: {name}',
+      cfMostSelfish: 'Most Selfish: {name}',
+      cfRecentFeed: 'House Feed',
+      cfNoFeed: 'Quiet… for now.'
+    },
+    es: {
+      appTitle: 'Party Pack Bend',
+      lobbyTag: '10 juegos originales de fiesta sin internet para tu sala',
+      roomCode: 'Código de Sala',
+      scanToJoin: 'Escanea con tu cel o entra a:',
+      playersJoined: 'Jugadores',
+      waitingPlayers: 'Esperando jugadores… (mín. 2)',
+      chooseGame: 'Elige un Juego',
+      minPlayers: '{n}+ jug.',
+      selectedBadge: 'Elegido',
+      startGame: '¡Empezar!',
+      needTwoPlayers: 'Se necesitan al menos 2 jugadores',
+      waitForVip: 'Esperando a {vip} (VIP) para iniciar {game}…',
+      youAreVip: '¡Eres el anfitrión VIP!',
+      joinTitle: 'Únete a la Fiesta',
+      joinSubtitle: 'Escribe el código de 4 letras que ves en la TV.',
+      roomLabel: 'Código de sala (4 letras)',
+      roomPlaceholder: 'ABCD',
+      nameLabel: 'Tu Apodo',
+      namePlaceholder: 'Sofía',
+      joinBtn: 'Entrar',
+      joining: 'Entrando…',
+      invalidRoom: 'Escribe un código de 4 letras.',
+      invalidName: 'Escribe un apodo (1–16 caracteres).',
+      roomExpired: 'Esa sala expiró. Usa el nuevo código de la TV.',
+      connectionLost: 'Sin conexión — reintentando…',
+      serverSettings: 'Servidor LAN',
+      serverUrlLabel: 'Dirección del servidor',
+      serverUrlPlaceholder: 'http://192.168.1.100:8080',
+      serverSave: 'Guardar Servidor',
+      serverSaved: '¡Servidor guardado!',
+      leaveRoom: 'Salir de la sala',
+      leaveTitle: '¿Salir de la sala?',
+      leaveBody: 'Puedes volver a entrar con el mismo código.',
+      stay: 'Quedarse',
+      leave: 'Salir',
+      skip: 'Saltar',
+      lobby: 'Sala',
+      backToLobby: 'Volver a la Sala',
+      playAgain: 'Jugar de Nuevo',
+      roundLabel: 'Ronda {r}/{t}',
+      roundSingle: 'Ronda {r}',
+      hostVoiceOn: 'Voz Sí',
+      hostVoiceOff: 'Voz No',
+      audioOn: 'Sonido Sí',
+      audioOff: 'Silencio',
+      switchLang: 'EN',
+      submit: 'Enviar',
+      send: 'Mandar',
+      sent: '¡Enviado!',
+      submitted: '¡Listo!',
+      waitingOthers: 'Esperando a los demás…',
+      watchTv: '¡Ojos a la TV!',
+      progressCount: '{done} / {total} listos',
+      votesCount: '{n} votos',
+      voteSingle: '1 voto',
+      voteBtn: 'Votar',
+      voteFor: 'Votar por {name}',
+      hcVotesOut: '{n} votos',
+      pts: '{n} pts',
+      winnerBanner: '¡{name} se lleva la corona!',
+      gameOverTitle: 'Resultados Finales',
+      scoreboardTitle: 'Marcador',
+      rankNum: '#{r}',
+      youBadge: 'TÚ',
+      vipBadge: 'VIP',
+      undo: 'Deshacer',
+      clear: 'Borrar',
+      inkFull: 'Tinta al límite — ¡ya puedes enviar!',
+      blankSketch: 'Sin dibujo',
+      colorLabel: 'Color {i}',
+      widthLabel: 'Grosor {i}',
+      // Quip Clash
+      qcWriteTitle: '¡Escribe una respuesta ingeniosa!',
+      qcWriteHint: 'Haz reír a todos.',
+      qcYourAnswer: 'Tu respuesta',
+      qcVotePrompt: '¡Elige la más graciosa!',
+      qcMultBadge: 'Puntos ×{m}',
+      qcSweep: '¡ARRASA TOTAL!',
+      qcNoVote: 'Es tu duelo — ¡mira cómo llegan los votos!',
+      qcBy: 'De {name}',
+      // Bluffalo
+      bfWriteTitle: '¡Inventa una mentira creíble!',
+      bfBlank1: 'Respuesta falsa',
+      bfBlank2: 'Segundo espacio',
+      bfTruthRejected: '¡Encontraste la verdad! Escribe una mentira.',
+      bfVotePrompt: '¡Encuentra la verdad!',
+      bfLike: 'Me gusta',
+      bfLiked: 'Te gustó',
+      bfTruthBadge: 'LA VERDAD',
+      bfFooled: 'Engañó a: {names}',
+      bfNoVoteSelf: 'No puedes votar por tu propia mentira.',
+      bfDouble: 'Final de Doble Espacio',
+      // Doodle Duel
+      ddChampRole: 'Campeón',
+      ddChallengerRole: 'Retador',
+      ddDrawTitle: '¡Dibuja a tu luchador!',
+      ddFighterName: 'Nombre del luchador',
+      ddFighterPlaceholder: 'Capitán Bolillo',
+      ddSwapBtn: 'Cambiar Título',
+      ddSwapped: '¡Título cambiado!',
+      ddVotePrompt: '¿Quién gana este duelo absurdo?',
+      ddUnderdog: '¡SORPRESA DEL RETADOR!',
+      ddArtist: 'Artista: {name}',
+      ddStageChamp: 'Los campeones están dibujando…',
+      ddStageChallenger: 'Los retadores están dibujando…',
+      // Vibe Scale
+      vsSecretTarget: 'Meta Secreta',
+      vsWriteClue: 'Escribe una pista para este punto',
+      vsDrawClue: 'Dibuja una pista para este punto',
+      vsClueLabel: 'Tu pista',
+      vsGuessTitle: '¡Elige tu número!',
+      vsAuthorWait: '¡Es tu pista — mira cómo adivinan!',
+      vsAuthorBy: 'Pista de {name}',
+      vsLockGuess: 'Fijar Respuesta',
+      vsTargetWas: 'Meta: {n}',
+      vsAuthorBonus: 'Bono de claridad: +{n}',
+      // Slide Sabotage
+      ssPickTitle: '¡Elige el título de tu charla!',
+      ssWaitTitle: '{name} está eligiendo título…',
+      ssPresenterRole: '¡Eres el Expositor!',
+      ssAssistantRole: '¡Eres el Saboteador!',
+      ssAudienceRole: 'Público',
+      ssPresenterCue: '¡Defiende esta diapositiva con toda seguridad!',
+      ssNextSlideTitle: 'Título siguiente',
+      ssNextVisual: 'Visual',
+      ssNextSlideBtn: 'Siguiente Diapo ▶',
+      ssCheer: '¡Bravo!',
+      ssGroan: '¡Booo!',
+      ssSlideNum: 'Diapo {n} / {t}',
+      ssAwardPrompt: '¿Quién se robó el show?',
+      ssVotePresenter: 'Expositor: {name}',
+      ssVoteAssistant: 'Saboteador: {name}',
+      // Clue Babble
+      cbSecretWord: 'Palabra Secreta',
+      cbCategory: 'Categoría: {cat}',
+      cbTemplates: 'Plantillas',
+      cbWordBank: 'Banco de Palabras',
+      cbPreview: 'Borrador de pista',
+      cbSendClue: 'Mandar Pista',
+      cbClearDraft: 'Limpiar',
+      cbCluesTitle: 'Pistas en Vivo',
+      cbGuessesTitle: 'Intentos en Vivo',
+      cbGuessLabel: 'Adivina la palabra secreta',
+      cbGuessBtn: '¡Adivinar!',
+      cbPresenterNote: 'Arma pistas con las fichas — ¡prohibido hablar!',
+      cbWinnerIs: '¡{name} le atinó!',
+      cbNoWinner: '¡Nadie le atinó esta vez!',
+      cbNoCluesYet: 'Las pistas aparecerán aquí…',
+      cbNoGuessesYet: 'Sin intentos todavía…',
+      // Flea Market
+      fmCash: 'Efectivo: ${n}',
+      fmHaggle: 'Regatear',
+      fmBuy: 'Comprar',
+      fmHaggled: '¡Bajó el precio!',
+      fmPitchTitle: '¡Vende tu tesoro!',
+      fmItemName: 'Nombre del objeto',
+      fmFact1: 'Dato de venta 1',
+      fmFact2: 'Dato de venta 2',
+      fmVotePrompt: '¡Vota por la mejor venta!',
+      fmRevealTitle: 'Ganancias de Subasta',
+      fmProfit: 'Ganancia: {n}',
+      fmValue: 'Valor: ${n}',
+      fmBasePrice: 'Pagó ${n}',
+      fmShopStage: 'Están regateando…',
+      fmPitchStage: 'Están preparando sus ventas…',
+      // Housemate Chaos
+      hcEpisode: 'Episodio {e}',
+      hcYourTrait: 'Rasgo Secreto',
+      hcComeback: 'Frase de regreso',
+      hcWriteLabel: 'Tu confesión dramática',
+      hcVotePrompt: '¡Expulsa a alguien y da un Bravo!',
+      hcVoteOut: 'Expulsar',
+      hcBravo: 'Bravo ★',
+      hcEliminated: 'Expulsado: {name}',
+      hcBravoWinner: 'Estrella Bravo: {name}',
+      // Sort Sprint
+      ssActiveTeam: '¡Turno de {team}!',
+      ssYourTurn: '¡Tu equipo ordena — coloca este objeto!',
+      ssWatchTeam: '¡Observa a {team}!',
+      ssPlaceHere: '+ Colocar Aquí',
+      ssRemaining: '{n} restantes',
+      ssCurrentItem: 'Coloca este objeto',
+      ssStreak: 'Mejor racha: {n}',
+      ssTeamPoints: 'Puntos de equipo: +{n}',
+      // Chores from Hell
+      cfDay: 'Día {d}',
+      cfFamilyMeter: 'Medidor Familiar',
+      cfSelfishCount: 'Egoístas: {n}',
+      cfSelfishAlert: '¡ALERTA! ¡Alguien fue egoísta!',
+      cfYourChore: 'Tu Tarea',
+      cfSelfishOffer: 'Bono Egoísta Tentador',
+      cfDoSelfish: '¡Agarrar +{n} solo!',
+      cfCodeInput: 'Escribe el código',
+      cfComplete: 'Terminar Tarea',
+      cfSeqHint: 'Toca en orden ({done}/{total})',
+      cfPartnerClue: 'Pista de {name}:',
+      cfRelayHint: 'Dile a {name} este código:',
+      cfWrongStep: '¡Ups — orden incorrecto! Empieza de nuevo.',
+      cfSurvived: '¡La casa SOBREVIVIÓ!',
+      cfFailed: '¡Caos total en la casa!',
+      cfMvp: 'MVP de Tareas: {name}',
+      cfMostSelfish: 'Más Egoísta: {name}',
+      cfRecentFeed: 'Actividad en Casa',
+      cfNoFeed: 'Todo tranquilo… por ahora.'
+    }
+  };
+
+  const GAME_META = {
+    quip_clash:      { icon: '🎤', title_en: 'Quip Clash', title_es: 'Duelo de Ingenio', pack: 'Classic', min: 2, desc_en: 'Head-to-head punchlines', desc_es: 'Chistes frente a frente' },
+    bluffalo:        { icon: '🦬', title_en: 'Bluffalo', title_es: 'Búfalo de Mentiras', pack: 'Classic', min: 2, desc_en: 'Bluff weird true trivia', desc_es: 'Inventa mentiras creíbles' },
+    doodle_duel:     { icon: '✏️', title_en: 'Doodle Duel', title_es: 'Duelo de Garabatos', pack: 'Draw', min: 2, desc_en: 'Sketch & battle champions', desc_es: 'Dibuja luchadores locos' },
+    vibe_scale:      { icon: '🎚️', title_en: 'Vibe Scale', title_es: 'Escala de Vibra', pack: 'Brain', min: 2, desc_en: 'Guess the secret spectrum', desc_es: 'Adivina el número secreto' },
+    slide_sabotage:  { icon: '📊', title_en: 'Slide Sabotage', title_es: 'Sabotaje de Diapositivas', pack: 'Stage', min: 2, desc_en: 'Improv talk with wild slides', desc_es: 'Expón con diapos sorpresa' },
+    clue_babble:     { icon: '🧩', title_en: 'Clue Babble', title_es: 'Charla de Pistas', pack: 'Word', min: 2, desc_en: 'Describe with word tiles', desc_es: 'Da pistas con fichas' },
+    flea_market:     { icon: '🏷️', title_en: 'Flea Market', title_es: 'Mercado de Curiosidades', pack: 'Pitch', min: 2, desc_en: 'Haggle & hype junk items', desc_es: 'Regatea y vende chacharas' },
+    housemate_chaos: { icon: '🎭', title_en: 'Housemate Chaos', title_es: 'Caos de Roomies', pack: 'Drama', min: 2, desc_en: 'Reality-TV secret traits', desc_es: 'Drama con rasgos secretos' },
+    sort_sprint:     { icon: '📶', title_en: 'Sort Sprint', title_es: 'Carrera de Orden', pack: 'Team', min: 2, desc_en: 'Team timeline ranking', desc_es: 'Ordena en equipo' },
+    chores_from_hell:{ icon: '🧹', title_en: 'Chores from Hell', title_es: 'Tareas del Caos', pack: 'Co-op', min: 2, desc_en: 'Co-op tasks vs. greed', desc_es: 'Tareas vs. tentación' }
+  };
+  const GAME_ORDER = Object.keys(GAME_META);
+
+  /* ------------------------------------------------------------------ */
+  /* 2. Safe DOM Helpers (NO innerHTML anywhere)                       */
+  /* ------------------------------------------------------------------ */
+  function appendChildSafe(parent, child) {
+    if (child === null || child === undefined || child === false) return;
+    if (Array.isArray(child)) {
+      for (let i = 0; i < child.length; i++) appendChildSafe(parent, child[i]);
+    } else if (child instanceof Node) {
+      parent.appendChild(child);
+    } else {
+      parent.appendChild(document.createTextNode(String(child)));
+    }
+  }
+
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        if (k === 'class' || k === 'className') {
+          node.className = v;
+        } else if (k === 'text') {
+          node.textContent = String(v);
+        } else if (k === 'style' && typeof v === 'object') {
+          for (const [sk, sv] of Object.entries(v)) {
+            if (sk.startsWith('--')) node.style.setProperty(sk, String(sv));
+            else node.style[sk] = sv;
+          }
+        } else if (k === 'dataset' && typeof v === 'object') {
+          for (const [dk, dv] of Object.entries(v)) node.dataset[dk] = String(dv);
+        } else if (k.startsWith('on') && typeof v === 'function') {
+          node.addEventListener(k.slice(2).toLowerCase(), v);
+        } else if (v === true) {
+          node.setAttribute(k, '');
+        } else {
+          node.setAttribute(k, String(v));
+        }
+      }
+    }
+    appendChildSafe(node, children);
+    return node;
+  }
+
+  function svgEl(tag, attrs, ...children) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        node.setAttribute(k, String(v));
+      }
+    }
+    for (const c of children) {
+      if (c instanceof Node) node.appendChild(c);
+      else if (c !== null && c !== undefined && c !== false) node.appendChild(document.createTextNode(String(c)));
+    }
+    return node;
+  }
+
+  function clearEl(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function replaceChildrenSafe(node, ...children) {
+    clearEl(node);
+    appendChildSafe(node, children);
+  }
+
+  const asArr = (x) => (Array.isArray(x) ? x : []);
+  const asStr = (x, fallback = '') => (x === null || x === undefined ? fallback : String(x));
+  const asNum = (x, fallback = 0) => {
+    const n = Number(x);
+    return Number.isFinite(n) ? n : fallback;
+  };
+
+  /* ------------------------------------------------------------------ */
+  /* 3. Pure JS QR Code Encoder (Byte mode, V1-V4, ECC L, GF(256))      */
+  /* ------------------------------------------------------------------ */
+  const QR_VERSIONS = [
+    null,
+    { ver: 1, size: 21, dataBytes: 19, ecBytes: 7,  maxBytes: 17, align: [] },
+    { ver: 2, size: 25, dataBytes: 34, ecBytes: 10, maxBytes: 32, align: [6, 18] },
+    { ver: 3, size: 29, dataBytes: 55, ecBytes: 15, maxBytes: 53, align: [6, 22] },
+    { ver: 4, size: 33, dataBytes: 80, ecBytes: 20, maxBytes: 78, align: [6, 26] }
+  ];
+
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  (() => {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGeneratorPoly(degree) {
+    let poly = new Uint8Array([1]);
+    for (let i = 0; i < degree; i++) {
+      const next = new Uint8Array(poly.length + 1);
+      const factor = GF_EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], factor);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecCount) {
+    const gen = rsGeneratorPoly(ecCount);
+    const rem = new Uint8Array(ecCount);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ rem[0];
+      for (let j = 0; j < ecCount - 1; j++) rem[j] = rem[j + 1];
+      rem[ecCount - 1] = 0;
+      if (factor !== 0) {
+        for (let j = 0; j < ecCount; j++) {
+          rem[j] ^= gfMul(gen[j + 1], factor);
+        }
+      }
+    }
+    return rem;
+  }
+
+  function qrFormatBits(mask) {
+    // ECC Level L = 0b01; BCH(15,5) generator = 0x537; XOR mask = 0x5412
+    const data = (0b01 << 3) | (mask & 7);
+    let rem = data << 10;
+    for (let i = 14; i >= 10; i--) {
+      if ((rem >>> i) & 1) rem ^= 0x537 << (i - 10);
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function qrMaskFn(mask, r, c) {
+    switch (mask) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+      default: return false;
+    }
+  }
+
+  function qrPenalty(grid, size) {
+    let score = 0;
+    // Rule 1: runs of 5+
+    for (let r = 0; r < size; r++) {
+      let run = 1;
+      for (let c = 1; c < size; c++) {
+        if (grid[r][c] === grid[r][c - 1]) {
+          run++;
+        } else {
+          if (run >= 5) score += 3 + (run - 5);
+          run = 1;
+        }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (let c = 0; c < size; c++) {
+      let run = 1;
+      for (let r = 1; r < size; r++) {
+        if (grid[r][c] === grid[r - 1][c]) {
+          run++;
+        } else {
+          if (run >= 5) score += 3 + (run - 5);
+          run = 1;
+        }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    // Rule 2: 2x2 blocks
+    for (let r = 0; r < size - 1; r++) {
+      for (let c = 0; c < size - 1; c++) {
+        const v = grid[r][c];
+        if (grid[r][c + 1] === v && grid[r + 1][c] === v && grid[r + 1][c + 1] === v) {
+          score += 3;
+        }
+      }
+    }
+    // Rule 3: finder-like patterns
+    const patA = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+    const patB = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c <= size - 11; c++) {
+        let mA = true;
+        let mB = true;
+        for (let k = 0; k < 11; k++) {
+          const val = grid[r][c + k] ? 1 : 0;
+          if (val !== patA[k]) mA = false;
+          if (val !== patB[k]) mB = false;
+        }
+        if (mA || mB) score += 40;
+      }
+    }
+    for (let c = 0; c < size; c++) {
+      for (let r = 0; r <= size - 11; r++) {
+        let mA = true;
+        let mB = true;
+        for (let k = 0; k < 11; k++) {
+          const val = grid[r + k][c] ? 1 : 0;
+          if (val !== patA[k]) mA = false;
+          if (val !== patB[k]) mB = false;
+        }
+        if (mA || mB) score += 40;
+      }
+    }
+    // Rule 4: dark ratio balance
+    let dark = 0;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) if (grid[r][c]) dark++;
+    }
+    const pct = (dark * 100) / (size * size);
+    score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+    return score;
+  }
+
+  function encodeQRMatrix(text) {
+    const bytes = new TextEncoder().encode(text);
+    let info = null;
+    for (let v = 1; v <= 4; v++) {
+      if (bytes.length <= QR_VERSIONS[v].maxBytes) {
+        info = QR_VERSIONS[v];
+        break;
+      }
+    }
+    if (!info) return null;
+
+    // Bit buffer: mode 0100 + 8-bit length + bytes + terminator + pad
+    const bits = [];
+    const pushBits = (val, count) => {
+      for (let i = count - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, 8);
+    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    const maxDataBits = info.dataBytes * 8;
+    const term = Math.min(4, maxDataBits - bits.length);
+    for (let i = 0; i < term; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCodewords = new Uint8Array(info.dataBytes);
+    let idx = 0;
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataCodewords[idx++] = b;
+    }
+    const pads = [0xec, 0x11];
+    let pIdx = 0;
+    while (idx < info.dataBytes) {
+      dataCodewords[idx++] = pads[pIdx % 2];
+      pIdx++;
+    }
+
+    const ecCodewords = rsEncode(dataCodewords, info.ecBytes);
+    const allBits = [];
+    for (let i = 0; i < dataCodewords.length; i++) {
+      for (let b = 7; b >= 0; b--) allBits.push((dataCodewords[i] >>> b) & 1);
+    }
+    for (let i = 0; i < ecCodewords.length; i++) {
+      for (let b = 7; b >= 0; b--) allBits.push((ecCodewords[i] >>> b) & 1);
+    }
+
+    const size = info.size;
+    const base = Array.from({ length: size }, () => Array(size).fill(false));
+    const isFunc = Array.from({ length: size }, () => Array(size).fill(false));
+
+    const setFunc = (r, c, val) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        base[r][c] = !!val;
+        isFunc[r][c] = true;
+      }
+    };
+
+    const drawFinder = (top, left) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = top + dr;
+          const c = left + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const dark = inOuter && (
+            dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+            (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+          );
+          setFunc(r, c, dark);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    // Alignment patterns
+    for (const ar of info.align) {
+      for (const ac of info.align) {
+        if ((ar < 9 && ac < 9) || (ar < 9 && ac > size - 10) || (ar > size - 10 && ac < 9)) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+            setFunc(ar + dr, ac + dc, dark);
+          }
+        }
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      setFunc(6, i, i % 2 === 0);
+      setFunc(i, 6, i % 2 === 0);
+    }
+
+    // Reserve format info strips
+    for (let i = 0; i <= 8; i++) {
+      if (!isFunc[8][i]) setFunc(8, i, false);
+      if (!isFunc[i][8]) setFunc(i, 8, false);
+    }
+    for (let i = 0; i < 8; i++) {
+      setFunc(8, size - 1 - i, false);
+      if (i < 7) setFunc(size - 1 - i, 8, false);
+    }
+    // Dark module
+    setFunc(size - 8, 8, true);
+
+    // Place data bits in zig-zag order
+    let bitIdx = 0;
+    let upward = true;
+    for (let col = size - 1; col >= 1; col -= 2) {
+      if (col === 6) col--; // Skip vertical timing column
+      for (let step = 0; step < size; step++) {
+        const r = upward ? size - 1 - step : step;
+        for (let offset = 0; offset < 2; offset++) {
+          const c = col - offset;
+          if (!isFunc[r][c]) {
+            base[r][c] = bitIdx < allBits.length ? allBits[bitIdx++] === 1 : false;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    const writeFormat = (grid, mask) => {
+      const fmt = qrFormatBits(mask);
+      for (let i = 0; i <= 5; i++) grid[i][8] = Boolean((fmt >>> i) & 1);
+      grid[7][8] = Boolean((fmt >>> 6) & 1);
+      grid[8][8] = Boolean((fmt >>> 7) & 1);
+      grid[8][7] = Boolean((fmt >>> 8) & 1);
+      for (let i = 9; i < 15; i++) grid[8][14 - i] = Boolean((fmt >>> i) & 1);
+
+      for (let i = 0; i < 8; i++) grid[8][size - 1 - i] = Boolean((fmt >>> i) & 1);
+      for (let i = 8; i < 15; i++) grid[size - 15 + i][8] = Boolean((fmt >>> i) & 1);
+    };
+
+    let bestGrid = null;
+    let bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      const candidate = base.map((row, r) =>
+        row.map((val, c) => (isFunc[r][c] ? val : (qrMaskFn(m, r, c) ? !val : val)))
+      );
+      writeFormat(candidate, m);
+      const sc = qrPenalty(candidate, size);
+      if (sc < bestScore) {
+        bestScore = sc;
+        bestGrid = candidate;
+      }
+    }
+    return bestGrid;
+  }
+
+  function buildQrSvg(url, label) {
+    const grid = encodeQRMatrix(url);
+    if (!grid) {
+      return el('div', { class: 'muted', text: url });
+    }
+    const quiet = 4;
+    const size = grid.length;
+    const total = size + quiet * 2;
+    let d = '';
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (grid[r][c]) {
+          d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+        }
+      }
+    }
+    return svgEl('svg', {
+      viewBox: `0 0 ${total} ${total}`,
+      role: 'img',
+      'aria-label': label,
+      'shape-rendering': 'crispEdges'
+    },
+      svgEl('rect', { width: total, height: total, fill: '#ffffff' }),
+      svgEl('path', { d, fill: '#0e0b24' })
+    );
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 4. Web Audio API SFX Synth & Host Speech Announcer                 */
+  /* ------------------------------------------------------------------ */
+  const SFX = {
+    ctx: null,
+    muted: (() => {
+      try { return localStorage.getItem(AUDIO_MUTE_KEY) === '1'; } catch { return false; }
+    })(),
+    unlock() {
+      if (this.ctx) {
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try { this.ctx = new AC(); } catch { this.ctx = null; }
+    },
+    tone(freq, dur, type = 'triangle', gainVal = 0.12, delay = 0, slideTo = null) {
+      if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + dur);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(gainVal, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    },
+    play(name) {
+      if (this.muted || !this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      switch (name) {
+        case 'join':
+          this.tone(523, 0.11, 'triangle', 0.14, 0);
+          this.tone(659, 0.14, 'triangle', 0.14, 0.07);
+          this.tone(784, 0.18, 'triangle', 0.12, 0.14);
+          break;
+        case 'submit':
+          this.tone(440, 0.09, 'sine', 0.12, 0, 620);
+          break;
+        case 'tick':
+          this.tone(880, 0.06, 'square', 0.055, 0);
+          break;
+        case 'buzzer':
+          this.tone(155, 0.28, 'sawtooth', 0.11, 0, 120);
+          this.tone(142, 0.3, 'sawtooth', 0.08, 0.02, 108);
+          break;
+        case 'reveal':
+          this.tone(392, 0.12, 'triangle', 0.14, 0);
+          this.tone(523, 0.14, 'triangle', 0.14, 0.09);
+          this.tone(659, 0.26, 'triangle', 0.16, 0.18);
+          break;
+        case 'fanfare':
+          this.tone(523, 0.15, 'triangle', 0.16, 0);
+          this.tone(659, 0.15, 'triangle', 0.16, 0.11);
+          this.tone(784, 0.15, 'triangle', 0.16, 0.22);
+          this.tone(1046, 0.48, 'triangle', 0.18, 0.34);
+          break;
+        case 'cheer':
+          this.tone(587, 0.1, 'sine', 0.1, 0, 880);
+          this.tone(784, 0.14, 'triangle', 0.1, 0.06, 1175);
+          break;
+        case 'groan':
+          this.tone(240, 0.22, 'sawtooth', 0.08, 0, 115);
+          break;
+        default:
+          break;
+      }
+    }
+  };
+
+  const VOICE = {
+    enabled: false,
+    lastSpoken: '',
+    speak(text, lang) {
+      if (!this.enabled || !text || !('speechSynthesis' in window)) return;
+      const clean = String(text).trim();
+      if (!clean || clean === this.lastSpoken) return;
+      this.lastSpoken = clean;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = lang === 'es' ? 'es-MX' : 'en-US';
+        u.rate = 1.03;
+        u.pitch = 1.05;
+        window.speechSynthesis.speak(u);
+      } catch {
+        // Gracefully ignore speech synthesis errors offline
+      }
+    },
+    stop() {
+      this.lastSpoken = '';
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
+  };
+
+  if (ROLE === 'tv') {
+    document.addEventListener('pointerdown', () => SFX.unlock(), { once: false, passive: true });
+    document.addEventListener('keydown', () => SFX.unlock(), { once: false, passive: true });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 5. Compact Touch Drawing Canvas (<= 7750 B JSON polyline)          */
+  /* ------------------------------------------------------------------ */
+  function parseDrawingJson(jsonStr) {
+    if (!jsonStr || typeof jsonStr !== 'string') return null;
+    try {
+      const obj = JSON.parse(jsonStr);
+      if (!obj || !Array.isArray(obj.s)) return null;
+      const w = Number(obj.w) > 0 ? Number(obj.w) : DRAW_LOGICAL_SIZE;
+      const h = Number(obj.h) > 0 ? Number(obj.h) : DRAW_LOGICAL_SIZE;
+      return { w, h, s: obj.s };
+    } catch {
+      return null;
+    }
+  }
+
+  function paintDrawing(canvas, parsed) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    if (!parsed || !parsed.s.length) return;
+    const sx = w / parsed.w;
+    const sy = h / parsed.h;
+    const sw = (sx + sy) * 0.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const stroke of parsed.s) {
+      if (!Array.isArray(stroke) || stroke.length < 4) continue;
+      const color = INK_COLORS[Math.max(0, Math.min(INK_COLORS.length - 1, stroke[0] | 0))];
+      const lw = STROKE_WIDTHS[Math.max(0, Math.min(STROKE_WIDTHS.length - 1, stroke[1] | 0))] * sw;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = lw;
+      if (stroke.length === 4) {
+        ctx.beginPath();
+        ctx.arc(stroke[2] * sx, stroke[3] * sy, lw * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(stroke[2] * sx, stroke[3] * sy);
+        for (let i = 4; i + 1 < stroke.length; i += 2) {
+          ctx.lineTo(stroke[i] * sx, stroke[i + 1] * sy);
+        }
+        ctx.stroke();
+      }
+    }
+  }
+
+  function renderDrawingCanvas(drawingJson, label) {
+    const parsed = parseDrawingJson(drawingJson);
+    const frame = el('div', { class: 'draw-view-frame' });
+    if (!parsed || !parsed.s.length) {
+      frame.appendChild(el('div', { class: 'draw-view-empty', text: t('blankSketch') }));
+      return frame;
+    }
+    const c = el('canvas', {
+      class: 'draw-view',
+      width: 640,
+      height: 640,
+      role: 'img',
+      'aria-label': label || 'Player drawing'
+    });
+    paintDrawing(c, parsed);
+    frame.appendChild(c);
+    return frame;
+  }
+
+  function createDrawingWidget(draftKey) {
+    const existing = app.drawingDrafts[draftKey];
+    const strokes = existing ? existing.strokes : [];
+    let colorIdx = existing ? existing.colorIdx : 0;
+    let widthIdx = existing ? existing.widthIdx : 1;
+    let activeStroke = null;
+    let lastX = 0;
+    let lastY = 0;
+    let inkFull = false;
+
+    const encoder = new TextEncoder();
+    const serialize = () => JSON.stringify({ w: DRAW_LOGICAL_SIZE, h: DRAW_LOGICAL_SIZE, s: strokes });
+    const byteLen = (str) => encoder.encode(str).length;
+
+    const canvas = el('canvas', {
+      class: 'draw-canvas',
+      width: 640,
+      height: 640,
+      'aria-label': t('ddDrawTitle')
+    });
+    const budgetText = el('span', { class: 'small-note', text: '' });
+
+    const saveDraft = () => {
+      app.drawingDrafts[draftKey] = { strokes, colorIdx, widthIdx };
+    };
+
+    const refresh = () => {
+      paintDrawing(canvas, { w: DRAW_LOGICAL_SIZE, h: DRAW_LOGICAL_SIZE, s: strokes });
+      const json = serialize();
+      const bytes = byteLen(json);
+      let withinBendLimit = true;
+      try { withinBendLimit = Boolean(BendUI.drawing_within_limit(json)); } catch {}
+      inkFull = bytes >= MAX_DRAWING_BYTES || !withinBendLimit;
+      budgetText.textContent = inkFull
+        ? t('inkFull')
+        : `${(bytes / 1024).toFixed(1)} / 7.6 KB`;
+      budgetText.className = inkFull ? 'field-error' : 'small-note';
+      saveDraft();
+    };
+
+    const getLogicalPt = (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.round(Math.max(0, Math.min(DRAW_LOGICAL_SIZE, ((ev.clientX - rect.left) / rect.width) * DRAW_LOGICAL_SIZE)));
+      const y = Math.round(Math.max(0, Math.min(DRAW_LOGICAL_SIZE, ((ev.clientY - rect.top) / rect.height) * DRAW_LOGICAL_SIZE)));
+      return [x, y];
+    };
+
+    canvas.addEventListener('pointerdown', (ev) => {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      ev.preventDefault();
+      const curJson = serialize();
+      let withinBend = true;
+      try { withinBend = Boolean(BendUI.drawing_within_limit(curJson)); } catch {}
+      if (byteLen(curJson) >= MAX_DRAWING_BYTES - 16 || !withinBend) {
+        inkFull = true;
+        refresh();
+        return;
+      }
+      try { canvas.setPointerCapture(ev.pointerId); } catch {}
+      const [x, y] = getLogicalPt(ev);
+      activeStroke = [colorIdx, widthIdx, x, y];
+      strokes.push(activeStroke);
+      lastX = x;
+      lastY = y;
+      refresh();
+    });
+
+    canvas.addEventListener('pointermove', (ev) => {
+      if (!activeStroke) return;
+      ev.preventDefault();
+      const [x, y] = getLogicalPt(ev);
+      const dx = x - lastX;
+      const dy = y - lastY;
+      if (dx * dx + dy * dy < 16) return; // >= 4px distance thinning
+      // Fast check before committing point
+      const curJson = serialize();
+      let withinBend = true;
+      try { withinBend = Boolean(BendUI.drawing_within_limit(curJson)); } catch {}
+      if (byteLen(curJson) + 9 >= MAX_DRAWING_BYTES || !withinBend) {
+        activeStroke = null;
+        inkFull = true;
+        refresh();
+        return;
+      }
+      activeStroke.push(x, y);
+      lastX = x;
+      lastY = y;
+      paintDrawing(canvas, { w: DRAW_LOGICAL_SIZE, h: DRAW_LOGICAL_SIZE, s: strokes });
+    });
+
+    const endStroke = () => {
+      if (!activeStroke) return;
+      activeStroke = null;
+      refresh();
+    };
+    canvas.addEventListener('pointerup', endStroke);
+    canvas.addEventListener('pointercancel', endStroke);
+
+    const swatchBtns = INK_COLORS.map((hex, i) => {
+      const b = el('button', {
+        type: 'button',
+        class: 'swatch-btn',
+        'aria-label': t('colorLabel', { i: i + 1 }),
+        'aria-pressed': i === colorIdx ? 'true' : 'false',
+        style: { backgroundColor: hex },
+        onClick: () => {
+          colorIdx = i;
+          swatchBtns.forEach((sb, bi) => sb.setAttribute('aria-pressed', bi === colorIdx ? 'true' : 'false'));
+          saveDraft();
+        }
+      });
+      return b;
+    });
+
+    const widthBtns = STROKE_WIDTHS.map((w, i) => {
+      const dotSize = Math.max(8, w * 1.5);
+      const b = el('button', {
+        type: 'button',
+        class: 'width-btn',
+        'aria-label': t('widthLabel', { i: i + 1 }),
+        'aria-pressed': i === widthIdx ? 'true' : 'false',
+        onClick: () => {
+          widthIdx = i;
+          widthBtns.forEach((wb, bi) => wb.setAttribute('aria-pressed', bi === widthIdx ? 'true' : 'false'));
+          saveDraft();
+        }
+      }, el('span', { class: 'width-dot', style: { inlineSize: `${dotSize}px`, blockSize: `${dotSize}px` } }));
+      return b;
+    });
+
+    const undoBtn = el('button', {
+      type: 'button',
+      class: 'btn btn-secondary btn-chip',
+      text: `↶ ${t('undo')}`,
+      onClick: () => {
+        if (strokes.length) { strokes.pop(); refresh(); }
+      }
+    });
+
+    const clearBtn = el('button', {
+      type: 'button',
+      class: 'btn btn-ghost btn-chip',
+      text: `🗑 ${t('clear')}`,
+      onClick: () => {
+        strokes.length = 0;
+        refresh();
+      }
+    });
+
+    const widget = el('div', { class: 'draw-widget' },
+      el('div', { class: 'draw-canvas-wrap' }, canvas),
+      el('div', { class: 'draw-toolbar' },
+        el('div', { class: 'swatch-row' }, swatchBtns),
+        el('div', { class: 'width-row' }, widthBtns, undoBtn, clearBtn),
+        el('div', { style: { textAlign: 'center' } }, budgetText)
+      )
+    );
+
+    refresh();
+    return {
+      el: widget,
+      getJson: () => serialize(),
+      clear: () => { strokes.length = 0; refresh(); }
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 6. Slide Sabotage Geometric SVG Motif Generator                    */
+  /* ------------------------------------------------------------------ */
+  function buildMotifSvg(motif) {
+    const m = asStr(motif).toLowerCase();
+    const attrs = {
+      class: 'slide-motif',
+      viewBox: '0 0 640 360',
+      preserveAspectRatio: 'xMidYMid slice',
+      'aria-hidden': 'true'
+    };
+    const shapes = [];
+    if (m.includes('bar') || m.includes('chart')) {
+      for (let i = 0; i < 6; i++) {
+        const h = 70 + ((i * 53) % 190);
+        shapes.push(svgEl('rect', { x: 60 + i * 92, y: 340 - h, width: 58, height: h, rx: 10, fill: i % 2 ? '#00d9c0' : '#ffbe0b' }));
+      }
+    } else if (m.includes('wave')) {
+      shapes.push(svgEl('path', { d: 'M0,220 C160,120 320,310 480,190 C560,130 610,180 640,160 L640,360 L0,360 Z', fill: '#00d9c0' }));
+      shapes.push(svgEl('path', { d: 'M0,260 C180,330 340,170 640,240 L640,360 L0,360 Z', fill: '#ff5e7e' }));
+    } else if (m.includes('ring') || m.includes('orbit') || m.includes('target')) {
+      [150, 110, 72, 36].forEach((rad, i) => {
+        shapes.push(svgEl('circle', { cx: 520, cy: 100, r: rad, fill: 'none', stroke: i % 2 ? '#ffbe0b' : '#7c6cff', 'stroke-width': 10 }));
+      });
+      shapes.push(svgEl('circle', { cx: 90, cy: 290, r: 85, fill: 'none', stroke: '#00d9c0', 'stroke-width': 8 }));
+    } else if (m.includes('peak') || m.includes('rocket')) {
+      shapes.push(svgEl('polygon', { points: '0,360 180,110 340,360', fill: '#7c6cff' }));
+      shapes.push(svgEl('polygon', { points: '220,360 430,75 640,360', fill: '#ff5e7e' }));
+    } else if (m.includes('grid')) {
+      for (let x = 20; x < 640; x += 64) {
+        for (let y = 20; y < 360; y += 64) {
+          shapes.push(svgEl('rect', { x, y, width: 32, height: 32, rx: 8, fill: (x + y) % 128 === 0 ? '#00d9c0' : '#ffbe0b' }));
+        }
+      }
+    } else if (m.includes('burst') || m.includes('star')) {
+      for (let i = 0; i < 12; i++) {
+        const ang = (i * Math.PI) / 6;
+        shapes.push(svgEl('line', {
+          x1: 320, y1: 180,
+          x2: 320 + Math.cos(ang) * 380,
+          y2: 180 + Math.sin(ang) * 280,
+          stroke: i % 2 ? '#ffbe0b' : '#ff5e7e',
+          'stroke-width': 14
+        }));
+      }
+    } else {
+      shapes.push(svgEl('circle', { cx: 110, cy: 90, r: 90, fill: '#7c6cff' }));
+      shapes.push(svgEl('rect', { x: 430, y: 180, width: 170, height: 170, rx: 28, transform: 'rotate(18 515 265)', fill: '#00d9c0' }));
+      shapes.push(svgEl('polygon', { points: '300,40 350,130 250,130', fill: '#ffbe0b' }));
+    }
+    return svgEl('svg', attrs, ...shapes);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 7. Application State & Polling Engine                              */
+  /* ------------------------------------------------------------------ */
+  const app = {
+    lang: 'en',
+    room: '',
+    session: null, // { room, player_id, token, name }
+    state: null,   // Last full server state
+    version: 0,
+    lastScreenKey: '',
+    lastPhaseEventKey: '',
+    lastCounts: { players: 0, submitted: 0, cheers: 0, groans: 0, selfish: 0 },
+    lastTickSec: -1,
+    pollTimer: null,
+    toastTimer: null,
+    drafts: Object.create(null),
+    drawingDrafts: Object.create(null),
+    cbDraft: '',
+    choreSeqProgress: Object.create(null),
+    likedIds: Object.create(null),
+    busy: false,
+    joinError: '',
+    rawStateJson: '',
+    serverBase: ''
+  };
+
+  function sanitizeServerBase(raw) {
+    const s = String(raw || '').trim().replace(/\/+$/, '');
+    if (!s) return '';
+    try {
+      const u = new URL(s);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      return `${u.protocol}//${u.host}`;
+    } catch {
+      return '';
+    }
+  }
+
+  function loadServerBase() {
+    const params = new URLSearchParams(window.location.search);
+    const paramServer = sanitizeServerBase(params.get('server'));
+    if (paramServer) {
+      saveServerBase(paramServer);
+      return paramServer;
+    }
+    try {
+      const saved = sanitizeServerBase(localStorage.getItem(SERVER_URL_KEY));
+      if (saved) return saved;
+    } catch {}
+    return '';
+  }
+
+  function saveServerBase(base) {
+    const clean = sanitizeServerBase(base);
+    app.serverBase = clean;
+    try {
+      if (clean) localStorage.setItem(SERVER_URL_KEY, clean);
+      else localStorage.removeItem(SERVER_URL_KEY);
+    } catch {}
+    return clean;
+  }
+
+  function apiUrl(path) {
+    return app.serverBase ? `${app.serverBase}${path}` : path;
+  }
+
+  function applyBendLayout() {
+    try {
+      const raw = BendUI.layout_css_vars(ROLE === 'tv', window.innerWidth, window.innerHeight);
+      const vars = JSON.parse(raw);
+      const root = document.documentElement.style;
+      for (const [k, v] of Object.entries(vars)) {
+        root.setProperty(k, String(v));
+      }
+    } catch {}
+    if (tvStage3D) {
+      try { tvStage3D.resize(window.innerWidth, window.innerHeight); } catch {}
+    }
+  }
+
+  async function bootStage3D() {
+    if (ROLE !== 'tv') return;
+    const canvas = document.getElementById('tv-3d-stage');
+    if (!canvas) return;
+    try {
+      const mod = await import('./stage3d.js');
+      if (mod && typeof mod.initStage3D === 'function') {
+        tvStage3D = mod.initStage3D(canvas);
+        tvStage3D.resize(window.innerWidth, window.innerHeight);
+        if (app.rawStateJson) {
+          tvStage3D.update(BendUI.scene3d_state(app.rawStateJson, window.innerWidth, window.innerHeight));
+        }
+      }
+    } catch {
+      tvStage3D = null;
+    }
+  }
+
+  function t(key, vars) {
+    const dict = I18N[app.lang] || I18N.en;
+    let str = dict[key] || I18N.en[key] || key;
+    if (vars) {
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll(`{${k}}`, String(v));
+      }
+    }
+    return str;
+  }
+
+  function gameTitle(id) {
+    const meta = GAME_META[id];
+    if (!meta) return id;
+    return app.lang === 'es' ? meta.title_es : meta.title_en;
+  }
+
+  function showToast(msg, kind = 'info') {
+    const box = document.getElementById('toast-container');
+    if (!box || !msg) return;
+    clearEl(box);
+    box.appendChild(el('div', { class: `toast ${kind === 'error' ? 'is-error' : kind === 'ok' ? 'is-ok' : ''}`, text: msg }));
+    const live = document.getElementById(kind === 'error' ? 'live-alert' : 'live-status');
+    if (live) live.textContent = msg;
+    clearTimeout(app.toastTimer);
+    app.toastTimer = setTimeout(() => { clearEl(box); }, 3400);
+  }
+
+  function saveSession(sess) {
+    app.session = sess;
+    try {
+      if (sess) sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch {}
+  }
+
+  function loadSession() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (obj && obj.room && obj.player_id && obj.token) return obj;
+    } catch {}
+    return null;
+  }
+
+  function saveTvRoom(code) {
+    try {
+      if (code) sessionStorage.setItem(TV_ROOM_KEY, JSON.stringify({ room: code }));
+      else sessionStorage.removeItem(TV_ROOM_KEY);
+    } catch {}
+  }
+
+  function loadTvRoom() {
+    try {
+      const raw = sessionStorage.getItem(TV_ROOM_KEY);
+      if (!raw) return '';
+      const obj = JSON.parse(raw);
+      return obj && typeof obj.room === 'string' ? obj.room.toUpperCase() : '';
+    } catch { return ''; }
+  }
+
+  function getMe(st) {
+    if (!st || !app.session) return null;
+    return asArr(st.players).find((p) => p.id === app.session.player_id) || null;
+  }
+
+  function getVip(st) {
+    if (!st) return null;
+    return asArr(st.players).find((p) => p.is_vip) || asArr(st.players)[0] || null;
+  }
+
+  function bindImeEnter(inputEl, onSubmit) {
+    inputEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && (inputEl.tagName !== 'TEXTAREA' || !event.shiftKey)) {
+        event.preventDefault();
+        if (event.isComposing || event.keyCode === 229) return;
+        onSubmit();
+      }
+    });
+  }
+
+  async function postJson(url, body) {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    let data = {};
+    try { data = await resp.json(); } catch {}
+    return { status: resp.status, ok: resp.ok && data.ok !== false, data };
+  }
+
+  async function sendAction(kind, payload = {}, opts = {}) {
+    if (!app.room) return null;
+    const isTv = ROLE === 'tv';
+    const body = {
+      room: app.room,
+      player_id: isTv ? 'tv' : (app.session ? app.session.player_id : ''),
+      token: isTv ? '' : (app.session ? app.session.token : ''),
+      kind,
+      payload
+    };
+    if (opts.btn) opts.btn.disabled = true;
+    try {
+      const res = await postJson(apiUrl('/api/action'), body);
+      if (!res.ok) {
+        const msg = res.data.message || res.data.error || 'Action failed';
+        if (opts.onError) opts.onError(res.data, msg);
+        else showToast(msg, 'error');
+        if (res.data.error === 'TRUTH_REJECTED') {
+          if (opts.shakeTarget) {
+            opts.shakeTarget.classList.remove('is-shaking');
+            void opts.shakeTarget.offsetWidth;
+            opts.shakeTarget.classList.add('is-shaking');
+          }
+        }
+        return res;
+      }
+      if (opts.successToast) showToast(opts.successToast, 'ok');
+      if (ROLE === 'player' && opts.onSuccess) opts.onSuccess(res.data);
+      // Immediately poll for updated state without stalling
+      schedulePoll(40);
+      return res;
+    } catch {
+      showToast(t('connectionLost'), 'error');
+      return null;
+    } finally {
+      if (opts.btn && !opts.keepDisabled) opts.btn.disabled = false;
+    }
+  }
+
+  async function createTvRoom() {
+    try {
+      const res = await postJson(apiUrl('/api/room/create'), { lang: app.lang });
+      if (res.ok && res.data.room_code) {
+        app.room = String(res.data.room_code).toUpperCase();
+        app.lang = res.data.lang === 'es' ? 'es' : app.lang;
+        app.version = 0;
+        app.lastScreenKey = '';
+        saveTvRoom(app.room);
+        schedulePoll(10);
+      } else {
+        showToast(t('connectionLost'), 'error');
+        setTimeout(createTvRoom, 1200);
+      }
+    } catch {
+      showToast(t('connectionLost'), 'error');
+      setTimeout(createTvRoom, 1200);
+    }
+  }
+
+  function schedulePoll(ms = POLL_MS) {
+    clearTimeout(app.pollTimer);
+    app.pollTimer = setTimeout(pollOnce, ms);
+  }
+
+  async function pollOnce() {
+    if (!app.room) return;
+    if (ROLE === 'player' && !app.session) return;
+    const pid = ROLE === 'tv' ? '' : app.session.player_id;
+    const roleParam = ROLE === 'tv' ? 'tv' : 'player';
+    const qs = new URLSearchParams({
+      room: app.room,
+      role: roleParam,
+      ver: String(app.version || 0)
+    });
+    if (pid) qs.set('player', pid);
+
+    try {
+      const resp = await fetch(apiUrl(`/api/state?${qs.toString()}`), { cache: 'no-store' });
+      if (resp.status === 404) {
+        if (ROLE === 'tv') {
+          saveTvRoom('');
+          app.room = '';
+          app.state = null;
+          createTvRoom();
+          return;
+        }
+        saveSession(null);
+        app.room = '';
+        app.state = null;
+        app.version = 0;
+        app.lastScreenKey = '';
+        app.joinError = t('roomExpired');
+        renderPhoneJoin();
+        return;
+      }
+      if (!resp.ok) {
+        schedulePoll(900);
+        return;
+      }
+      const rawText = await resp.text();
+      let data = null;
+      try { data = JSON.parse(rawText); } catch {
+        schedulePoll(800);
+        return;
+      }
+      if (!data || data.ok === false) {
+        schedulePoll(800);
+        return;
+      }
+      if (data.unchanged) {
+        // ONLY update countdown progress bar & timer seconds in place!
+        if (app.state) {
+          app.state.timer_ms = asNum(data.timer_ms, app.state.timer_ms);
+          app.state.timer_total_ms = asNum(data.timer_total_ms, app.state.timer_total_ms);
+          updateTimerInPlace(app.state);
+        }
+        schedulePoll(POLL_MS);
+        return;
+      }
+      app.version = asNum(data.version, app.version);
+      app.lang = data.lang === 'es' ? 'es' : 'en';
+      document.documentElement.lang = app.lang === 'es' ? 'es-MX' : 'en';
+      const prevState = app.state;
+      app.rawStateJson = rawText;
+      app.state = data;
+      updateTimerInPlace(data);
+      if (ROLE === 'tv') {
+        if (tvStage3D) {
+          try {
+            tvStage3D.update(BendUI.scene3d_state(rawText, window.innerWidth, window.innerHeight));
+          } catch {}
+        }
+        handleTvSfxAndVoice(prevState, data);
+        renderTV(data);
+      } else {
+        renderPhone(data);
+      }
+    } catch {
+      // Quiet retry on transient LAN blip
+    }
+    schedulePoll(POLL_MS);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 8. Timer, SFX & Voice Transition Logic                             */
+  /* ------------------------------------------------------------------ */
+  function updateTimerInPlace(st) {
+    const ms = Math.max(0, asNum(st.timer_ms));
+    const total = Math.max(0, asNum(st.timer_total_ms));
+    const secs = Math.ceil(ms / 1000);
+    const pct = total > 0 ? Math.max(0, Math.min(100, (ms / total) * 100)) : 0;
+    const isUrgent = total > 0 && ms > 0 && ms <= 5000;
+
+    if (ROLE === 'tv') {
+      const fill = document.getElementById('tv-timer-fill');
+      const txt = document.getElementById('tv-timer-text');
+      if (fill) {
+        fill.style.inlineSize = `${pct}%`;
+        fill.classList.toggle('is-urgent', isUrgent);
+      }
+      if (txt) txt.textContent = total > 0 ? `${secs}s` : '—';
+      if (st.phase !== 'lobby' && st.phase !== 'gameover' && total > 0 && secs > 0 && secs <= 5 && secs !== app.lastTickSec) {
+        app.lastTickSec = secs;
+        SFX.play('tick');
+      } else if (secs > 5 || total === 0) {
+        app.lastTickSec = -1;
+      }
+    } else {
+      const wrap = document.getElementById('phone-timer-wrap');
+      const fill = document.getElementById('phone-timer-fill');
+      const txt = document.getElementById('phone-timer-text');
+      if (wrap) wrap.hidden = !(total > 0 && st.phase !== 'lobby' && st.phase !== 'gameover');
+      if (fill) {
+        fill.style.inlineSize = `${pct}%`;
+        fill.classList.toggle('is-urgent', isUrgent);
+      }
+      if (txt) txt.textContent = total > 0 ? `${secs}s` : '—';
+    }
+  }
+
+  function handleTvSfxAndVoice(prev, st) {
+    const playersCount = asArr(st.players).length;
+    const submittedCount = asArr(st.players).filter((p) => p.submitted).length;
+    const v = st.view || {};
+
+    let bendCue = '';
+    if (prev) {
+      try {
+        bendCue = asStr(BendUI.sfx_cue(asStr(prev.phase), asStr(st.phase), app.lastCounts.players, playersCount));
+      } catch {}
+      if (bendCue) SFX.play(bendCue);
+      else if (submittedCount > app.lastCounts.submitted && st.phase !== 'lobby') SFX.play('submit');
+      if (asNum(v.cheers) > app.lastCounts.cheers) SFX.play('cheer');
+      if (asNum(v.groans) > app.lastCounts.groans) SFX.play('groan');
+      if (asNum(v.selfish_count) > app.lastCounts.selfish && bendCue !== 'buzzer') SFX.play('buzzer');
+    }
+
+    const phaseKey = `${st.game_id}|${st.phase}|${st.round}|${v.cursor ?? ''}|${v.slide_num ?? ''}`;
+    if (phaseKey !== app.lastPhaseEventKey) {
+      app.lastPhaseEventKey = phaseKey;
+      let speech = '';
+      if (app.rawStateJson) {
+        try { speech = asStr(BendUI.host_speech(app.rawStateJson)); } catch {}
+      }
+      if (st.phase === 'gameover') {
+        if (bendCue !== 'fanfare') SFX.play('fanfare');
+        const winner = asStr(v.winner_name);
+        VOICE.speak(speech || (winner ? t('winnerBanner', { name: winner }) : t('gameOverTitle')), app.lang);
+      } else if (st.phase === 'reveal' || st.phase === 'boomerang' || st.phase === 'day_summary') {
+        if (bendCue !== 'reveal') SFX.play('reveal');
+        VOICE.speak(speech || asStr(v.prompt || v.title || v.secret_word || ''), app.lang);
+      } else if (speech) {
+        VOICE.speak(speech, app.lang);
+      } else if (st.phase === 'vote' || st.phase === 'guess') {
+        VOICE.speak(asStr(v.prompt || v.title || t('watchTv')), app.lang);
+      } else if (st.phase === 'write' && v.prompt) {
+        VOICE.speak(asStr(v.prompt), app.lang);
+      }
+    }
+
+    app.lastCounts = {
+      players: playersCount,
+      submitted: submittedCount,
+      cheers: asNum(v.cheers),
+      groans: asNum(v.groans),
+      selfish: asNum(v.selfish_count)
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 9. Screen Key Computation (BendUI Anti-Reset Guarantee)            */
+  /* ------------------------------------------------------------------ */
+  function computeScreenKey(st) {
+    const v = st.view || {};
+    const me = getMe(st);
+    const gid = asStr(st.game_id);
+    const ph = asStr(st.phase);
+    const myPid = app.session ? app.session.player_id : '';
+
+    if (ph === 'lobby' || gid === 'lobby') {
+      if (ROLE === 'tv') return `${app.lang}|tv|lobby`;
+      return `${app.lang}|player|lobby|${me ? (me.is_vip ? 'vip' : 'mem') : 'unjoined'}`;
+    }
+
+    let baseKey = '';
+    if (ROLE === 'player' && app.rawStateJson) {
+      try {
+        baseKey = asStr(BendUI.screen_key(app.rawStateJson, myPid));
+      } catch {}
+    }
+    const parts = baseKey ? [baseKey, ROLE] : [app.lang, ROLE, gid, ph, st.round ?? 0];
+    if (ROLE === 'player') {
+      if (!baseKey) {
+        parts.push(me && me.submitted ? 'sub1' : 'sub0');
+        if (v.cursor !== undefined) parts.push(`c:${v.cursor}`);
+        if (v.slide_num !== undefined) parts.push(`sl:${v.slide_num}`);
+        if (v.swapped !== undefined) parts.push(`sw:${v.swapped}`);
+        if (v.haggled !== undefined) parts.push(`hg:${v.haggled}`);
+        if (v.is_presenter !== undefined) parts.push(`ip:${v.is_presenter}`);
+        if (v.is_assistant !== undefined) parts.push(`ia:${v.is_assistant}`);
+        if (v.my_task && v.my_task.id !== undefined) parts.push(`tk:${v.my_task.id}`);
+      }
+      if (v.stage !== undefined) parts.push(`st:${v.stage}`);
+      if (v.is_author !== undefined) parts.push(`iu:${v.is_author}`);
+      if (v.is_my_turn !== undefined) parts.push(`mt:${v.is_my_turn}`);
+      if (v.can_vote !== undefined) parts.push(`cv:${v.can_vote}`);
+      if (v.my_entry_id !== undefined) parts.push(`me:${v.my_entry_id}`);
+      if (v.my_item && v.my_item.desc !== undefined) parts.push(`mi:${v.my_item.desc}`);
+      if (gid === 'quip_clash' && ph === 'write') {
+        const slots = asArr(v.prompts).map((p) => p.slot).join(',');
+        parts.push(`slots:${slots}`);
+      }
+      if (gid === 'sort_sprint' && ph === 'place') {
+        parts.push(`cur:${asStr(v.current_item)}:${asArr(v.placed).length}`);
+      }
+      // NOTE: Deliberately EXCLUDE live feeds from screen key:
+      // clue_babble (clues, guesses), slide_sabotage (cheers, groans, current_slide),
+      // chores_from_hell (family_score, selfish_count, selfish_alert, partner_clue, recent_feed).
+    } else {
+      if (v.cursor !== undefined) parts.push(`c:${v.cursor}`);
+      if (v.stage !== undefined) parts.push(`st:${v.stage}`);
+      if (v.slide_num !== undefined) parts.push(`sl:${v.slide_num}`);
+      if (gid === 'sort_sprint' && ph === 'place') {
+        parts.push(`cur:${asStr(v.current_item)}:${asArr(v.placed).length}`);
+      }
+    }
+    return parts.join('|');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 10. Shared UI Components                                           */
+  /* ------------------------------------------------------------------ */
+  function buildPlayerChips(players, showSubmitted = false, showScore = false) {
+    return el('div', { class: 'players-grid', id: 'live-players-grid' },
+      asArr(players).map((p) => {
+        const cls = ['player-chip'];
+        if (showSubmitted && p.submitted) cls.push('is-done');
+        if (p.is_vip) cls.push('is-vip');
+        return el('div', { class: cls.join(' ') },
+          el('span', {
+            class: 'avatar-dot',
+            style: { backgroundColor: asStr(p.color, '#7c6cff'), inlineSize: '1.9rem', blockSize: '1.9rem', fontSize: '1rem' },
+            'aria-hidden': 'true',
+            text: asStr(p.avatar, '😀')
+          }),
+          el('span', { text: asStr(p.name, '?') }),
+          p.is_vip ? el('span', { class: 'pill pill-amber', style: { fontSize: '0.68rem', paddingInline: '0.45rem' }, text: t('vipBadge') }) : null,
+          showSubmitted && p.submitted ? el('span', { 'aria-label': t('submitted'), text: '✅' }) : null,
+          showScore ? el('span', { class: 'player-chip-score', text: String(asNum(p.score)) }) : null
+        );
+      })
+    );
+  }
+
+  function buildGameCards(games, selectedGame, onSelect, compactPhone = false) {
+    const list = asArr(games).length
+      ? asArr(games)
+      : GAME_ORDER.map((id) => ({ id, title_en: GAME_META[id].title_en, title_es: GAME_META[id].title_es, pack: GAME_META[id].pack, min_players: GAME_META[id].min }));
+    return el('div', { class: `games-grid ${compactPhone ? 'games-grid-phone' : ''}`, id: 'live-games-grid' },
+      list.map((g) => {
+        const id = asStr(g.id);
+        const meta = GAME_META[id] || { icon: '🎲', desc_en: '', desc_es: '', pack: 'Party', min: 2 };
+        const isSel = id === selectedGame;
+        const title = app.lang === 'es' ? asStr(g.title_es, meta.title_es || id) : asStr(g.title_en, meta.title_en || id);
+        const desc = app.lang === 'es' ? meta.desc_es : meta.desc_en;
+        return el('button', {
+          type: 'button',
+          class: `game-card ${isSel ? 'is-selected' : ''}`,
+          dataset: { gameId: id },
+          'aria-pressed': isSel ? 'true' : 'false',
+          onClick: () => onSelect(id)
+        },
+          el('div', { class: 'game-card-head' },
+            el('span', { class: 'game-card-icon', 'aria-hidden': 'true', text: meta.icon }),
+            el('span', { class: `pill ${isSel ? 'pill-amber' : 'pill-ghost'}`, style: { fontSize: '0.68rem' }, text: isSel ? t('selectedBadge') : asStr(g.pack, meta.pack) })
+          ),
+          el('div', { class: 'game-card-title', text: title }),
+          el('div', { class: 'game-card-desc', text: `${desc} · ${t('minPlayers', { n: asNum(g.min_players, meta.min) })}` })
+        );
+      })
+    );
+  }
+
+  function buildWaitingProgress(done, total, subtitleText, players) {
+    const pct = total > 0 ? Math.max(0, Math.min(100, (done / total) * 100)) : 0;
+    return el('section', { class: 'card card-accent center-stage' },
+      el('div', { class: 'big-emoji', 'aria-hidden': 'true', text: '✍️' }),
+      el('h2', { class: 'stage-title', text: subtitleText }),
+      el('div', { class: 'progress-bar-lg', role: 'progressbar', 'aria-valuenow': done, 'aria-valuemin': 0, 'aria-valuemax': total },
+        el('div', { class: 'progress-bar-fill', id: 'live-wait-fill', style: { inlineSize: `${pct}%` } })
+      ),
+      el('div', { class: 'progress-stat', id: 'live-wait-text', text: t('progressCount', { done, total }) }),
+      buildPlayerChips(players, true, true)
+    );
+  }
+
+  function buildScoreboard(st, isGameOver) {
+    const v = st.view || {};
+    const standings = asArr(v.standings).length
+      ? asArr(v.standings)
+      : [...asArr(st.players)].sort((a, b) => asNum(b.score) - asNum(a.score)).map((p, i) => ({ ...p, rank: i + 1 }));
+    const title = asStr(v.title, isGameOver ? t('gameOverTitle') : t('scoreboardTitle'));
+    const winnerName = asStr(v.winner_name, standings[0] ? standings[0].name : '');
+    const extraNote = asStr(v.extra_note);
+    const me = getMe(st);
+
+    // Podium order: 2nd, 1st, 3rd
+    const podiumNodes = [];
+    if (standings.length >= 2) {
+      const order = [standings[1], standings[0], standings[2]].filter(Boolean);
+      const ranks = standings.length >= 3 ? [2, 1, 3] : [2, 1];
+      order.forEach((p, idx) => {
+        const rk = ranks[idx];
+        const medal = rk === 1 ? '👑' : rk === 2 ? '🥈' : '🥉';
+        podiumNodes.push(
+          el('div', { class: `podium-col podium-${rk}` },
+            el('span', { class: 'avatar-dot avatar-dot-lg', style: { backgroundColor: asStr(p.color, '#7c6cff') }, 'aria-hidden': 'true', text: asStr(p.avatar, '😀') }),
+            el('div', { class: 'podium-name', text: asStr(p.name) }),
+            el('div', { class: 'podium-score', text: String(asNum(p.score)) }),
+            el('div', { class: 'podium-pillar', text: medal })
+          )
+        );
+      });
+    }
+
+    const actions = [];
+    if (ROLE === 'player' && me && me.is_vip && isGameOver) {
+      actions.push(
+        el('div', { class: 'btn-row', style: { inlineSize: '100%', maxInlineSize: '460px' } },
+          el('button', { type: 'button', class: 'btn btn-primary btn-xl', text: t('playAgain'), onClick: () => sendAction('start_game', { game: st.game_id }) }),
+          el('button', { type: 'button', class: 'btn btn-secondary btn-xl', text: t('backToLobby'), onClick: () => sendAction('back_to_lobby', {}) })
+        )
+      );
+    } else if (ROLE === 'player' && me && me.is_vip && !isGameOver) {
+      actions.push(el('button', { type: 'button', class: 'btn btn-amber', text: `${t('skip')} ▶`, onClick: () => sendAction('skip_timer', {}) }));
+    }
+
+    return el('section', { class: `card ${isGameOver ? 'card-amber' : 'card-accent'} center-stage` },
+      el('div', { class: 'badge-row' },
+        el('span', { class: 'pill pill-amber', text: isGameOver ? '🏆 FINALE' : '📊 ' + t('scoreboardTitle') })
+      ),
+      el('h1', { class: 'stage-title', text: title }),
+      isGameOver && winnerName ? el('p', { class: 'prompt-headline', style: { color: '#ffbe0b' }, text: t('winnerBanner', { name: winnerName }) }) : null,
+      extraNote ? el('p', { class: 'subtitle', text: extraNote }) : null,
+      podiumNodes.length ? el('div', { class: 'podium-wrap' }, podiumNodes) : null,
+      el('ol', { class: 'standings-list' },
+        standings.map((p, i) =>
+          el('li', { class: 'standing-row' },
+            el('span', { class: 'standing-rank', text: t('rankNum', { r: asNum(p.rank, i + 1) }) }),
+            el('span', { class: 'avatar-dot', style: { backgroundColor: asStr(p.color, '#7c6cff') }, 'aria-hidden': 'true', text: asStr(p.avatar, '😀') }),
+            el('span', { class: 'standing-name', text: asStr(p.name) }),
+            el('span', { class: 'standing-score', text: t('pts', { n: asNum(p.score) }) })
+          )
+        )
+      ),
+      ...actions
+    );
+  }
+
+  function buildPhoneSubmittedCard(subtitle = t('watchTv')) {
+    return el('section', { class: 'card card-teal center-stage' },
+      el('div', { class: 'big-emoji', 'aria-hidden': 'true', text: '✅' }),
+      el('h2', { class: 'stage-title', text: t('submitted') }),
+      el('p', { class: 'subtitle', text: subtitle })
+    );
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 11. In-Place Live Patchers (Never Touch Inputs / Canvas!)          */
+  /* ------------------------------------------------------------------ */
+  function patchLiveAreas(st) {
+    const v = st.view || {};
+    const gid = asStr(st.game_id);
+    const ph = asStr(st.phase);
+
+    // Lobby players + game selection + VIP start button
+    if (ph === 'lobby' || gid === 'lobby') {
+      const pGrid = document.getElementById('live-players-grid');
+      if (pGrid) {
+        const fresh = buildPlayerChips(st.players, false, false);
+        pGrid.replaceWith(fresh);
+      }
+      const pCount = document.getElementById('live-player-count');
+      if (pCount) pCount.textContent = `${t('playersJoined')} (${asArr(st.players).length})`;
+      const gGrid = document.getElementById('live-games-grid');
+      if (gGrid) {
+        gGrid.querySelectorAll('.game-card').forEach((btn) => {
+          const isSel = btn.dataset.gameId === st.selected_game;
+          btn.classList.toggle('is-selected', isSel);
+          btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          const pill = btn.querySelector('.pill');
+          if (pill) {
+            pill.className = `pill ${isSel ? 'pill-amber' : 'pill-ghost'}`;
+            pill.textContent = isSel ? t('selectedBadge') : (GAME_META[btn.dataset.gameId]?.pack || 'Party');
+          }
+        });
+      }
+      const waitVip = document.getElementById('live-wait-vip');
+      if (waitVip) {
+        const vip = getVip(st);
+        waitVip.textContent = t('waitForVip', { vip: vip ? vip.name : 'VIP', game: gameTitle(st.selected_game) });
+      }
+      const startBtn = document.getElementById('phone-start-btn');
+      if (startBtn) {
+        const canStart = asArr(st.players).length >= 2;
+        startBtn.disabled = !canStart;
+        startBtn.textContent = canStart ? `${t('startGame')} · ${gameTitle(st.selected_game)}` : t('needTwoPlayers');
+      }
+      return;
+    }
+
+    // TV waiting progress bars
+    const waitFill = document.getElementById('live-wait-fill');
+    const waitText = document.getElementById('live-wait-text');
+    if (waitFill && waitText) {
+      const done = v.submitted_count !== undefined ? asNum(v.submitted_count) : asNum(v.done_count, asArr(st.players).filter((p) => p.submitted).length);
+      const total = v.total_expected !== undefined ? asNum(v.total_expected) : asNum(v.total_count, asArr(st.players).length);
+      const pct = total > 0 ? Math.max(0, Math.min(100, (done / total) * 100)) : 0;
+      waitFill.style.inlineSize = `${pct}%`;
+      waitText.textContent = t('progressCount', { done, total });
+      const pGrid = document.getElementById('live-players-grid');
+      if (pGrid) pGrid.replaceWith(buildPlayerChips(st.players, true, true));
+    }
+
+    // Clue Babble live clues & guesses
+    if (gid === 'clue_babble' && ph === 'describe') {
+      const cList = document.getElementById('cb-clues-list');
+      if (cList) {
+        const clues = asArr(v.clues);
+        replaceChildrenSafe(cList, clues.length
+          ? clues.map((c) => el('li', { class: 'feed-item', text: asStr(c) }))
+          : el('li', { class: 'muted', text: t('cbNoCluesYet') }));
+      }
+      const gList = document.getElementById('cb-guesses-list');
+      if (gList) {
+        const guesses = asArr(v.guesses);
+        replaceChildrenSafe(gList, guesses.length
+          ? guesses.map((g) => el('li', { class: 'feed-item feed-item-guess', text: `${asStr(g.player_name)}: ${asStr(g.text)}` }))
+          : el('li', { class: 'muted', text: t('cbNoGuessesYet') }));
+      }
+    }
+
+    // Slide Sabotage live slide & cheer/groan counters
+    if (gid === 'slide_sabotage' && ph === 'present') {
+      const cs = v.current_slide || {};
+      const emo = document.getElementById('ss-slide-emoji');
+      if (emo && cs.emoji !== undefined) emo.textContent = asStr(cs.emoji, '📊');
+      const cap = document.getElementById('ss-slide-caption');
+      if (cap && cs.caption !== undefined) cap.textContent = asStr(cs.caption);
+      const motifWrap = document.getElementById('ss-slide-motif');
+      if (motifWrap && cs.motif !== undefined) {
+        replaceChildrenSafe(motifWrap, buildMotifSvg(cs.motif));
+      }
+      const ch = document.getElementById('ss-cheers');
+      if (ch) ch.textContent = `🎉 ${asNum(v.cheers)}`;
+      const gr = document.getElementById('ss-groans');
+      if (gr) gr.textContent = `😬 ${asNum(v.groans)}`;
+    }
+
+    // Chores from Hell live family meter, selfish alert, partner clue & recent feed
+    if (gid === 'chores_from_hell' && ph === 'day') {
+      const fScore = asNum(v.family_score);
+      const fGoal = Math.max(1, asNum(v.family_goal, 100));
+      const pct = Math.max(0, Math.min(100, (fScore / fGoal) * 100));
+      const meter = document.getElementById('ch-family-meter');
+      if (meter) { meter.value = fScore; meter.max = fGoal; }
+      const bar = document.getElementById('ch-family-fill');
+      if (bar) {
+        bar.style.inlineSize = `${pct}%`;
+        bar.classList.toggle('is-success', pct >= 100);
+      }
+      const txt = document.getElementById('ch-family-text');
+      if (txt) txt.textContent = `${fScore} / ${fGoal}`;
+      const sc = document.getElementById('ch-selfish-count');
+      if (sc) sc.textContent = t('cfSelfishCount', { n: asNum(v.selfish_count) });
+      const banner = document.getElementById('ch-selfish-banner');
+      if (banner) banner.hidden = !(v.selfish_alert || asNum(v.selfish_count) > 0);
+      const clueBox = document.getElementById('ch-partner-clue-box');
+      if (clueBox && v.partner_clue && v.partner_clue.code) {
+        clueBox.hidden = false;
+        const clueText = document.getElementById('ch-partner-clue-text');
+        if (clueText) clueText.textContent = `${t('cfPartnerClue', { name: asStr(v.partner_clue.from_name, '?') })} ${asStr(v.partner_clue.code)}`;
+      }
+      const feed = document.getElementById('ch-recent-feed');
+      if (feed) {
+        const items = asArr(v.recent_feed);
+        replaceChildrenSafe(feed, items.length
+          ? items.map((it) => {
+            const str = typeof it === 'string' ? it : asStr(it && (it.text || `${asStr(it.name)} ${asStr(it.kind)}`));
+            return el('li', { class: 'feed-item feed-item-warn', text: str });
+          })
+          : el('li', { class: 'muted', text: t('cfNoFeed') }));
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 12. All 10 Games Renderers (TV & Phone)                            */
+  /* ------------------------------------------------------------------ */
+  function renderGameView(st, isTv) {
+    const gid = asStr(st.game_id);
+    const ph = asStr(st.phase);
+    const v = st.view || {};
+    const me = getMe(st);
+    if (ph === 'scoreboard') return buildScoreboard(st, false);
+    if (ph === 'gameover') return buildScoreboard(st, true);
+
+    /* ---- 1. QUIP CLASH ---- */
+    if (gid === 'quip_clash') {
+      const mult = asNum(v.round_mult, Math.min(3, asNum(st.round, 1)));
+      if (ph === 'write') {
+        if (isTv) return buildWaitingProgress(asNum(v.submitted_count), asNum(v.total_expected, asArr(st.players).length), `${t('qcWriteTitle')} · ${t('qcMultBadge', { m: mult })}`, st.players);
+        const prompts = asArr(v.prompts);
+        if ((me && me.submitted) || !prompts.length) return buildPhoneSubmittedCard();
+        return el('section', { class: 'form-stack' },
+          el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) })),
+          el('h1', { class: 'stage-title', text: t('qcWriteTitle') }),
+          ...prompts.map((p) => {
+            const dk = `qc_${st.round}_${p.slot}`;
+            const input = el('input', {
+              type: 'text',
+              id: `qc-in-${p.slot}`,
+              maxlength: 120,
+              autocomplete: 'off',
+              value: app.drafts[dk] || '',
+              placeholder: t('qcWriteHint'),
+              onInput: (e) => { app.drafts[dk] = e.target.value; }
+            });
+            const btn = el('button', { type: 'submit', class: 'btn btn-primary btn-block', text: t('submit') });
+            const err = el('p', { class: 'field-error', hidden: true });
+            const submit = () => {
+              const val = input.value.trim();
+              if (!val) { err.hidden = false; err.textContent = t('qcWriteHint'); input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+              err.hidden = true;
+              input.removeAttribute('aria-invalid');
+              sendAction('submit', { slot: p.slot, text: val }, {
+                btn,
+                onSuccess: () => { delete app.drafts[dk]; }
+              });
+            };
+            bindImeEnter(input, submit);
+            const form = el('form', { class: 'card form-stack', onSubmit: (e) => { e.preventDefault(); submit(); } },
+              el('label', { for: `qc-in-${p.slot}`, class: 'phone-prompt', text: asStr(p.text) }),
+              input,
+              err,
+              btn
+            );
+            return form;
+          })
+        );
+      }
+      if (ph === 'vote') {
+        const opts = asArr(v.options);
+        if (isTv) {
+          return el('section', { class: 'card card-accent' },
+            el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) })),
+            el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+            el('div', { class: 'options-grid' },
+              opts.map((o) => el('div', { class: 'option-card' },
+                el('p', { class: 'option-text', text: asStr(o.text) }),
+                o.text2 ? el('p', { class: 'muted', text: asStr(o.text2) }) : null
+              ))
+            )
+          );
+        }
+        if (me && me.submitted) return buildPhoneSubmittedCard();
+        if (v.can_vote === false) return el('section', { class: 'card center-stage' }, el('div', { class: 'big-emoji', text: '👀' }), el('h2', { class: 'phone-prompt', text: t('qcNoVote') }));
+        return el('section', { class: 'card' },
+          el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) }),
+          el('h1', { class: 'phone-prompt', text: asStr(v.prompt, t('qcVotePrompt')) }),
+          el('div', { class: 'options-stack' },
+            opts.map((o) => el('button', {
+              type: 'button',
+              class: 'btn btn-peri btn-xl btn-block',
+              onClick: (e) => sendAction('vote', { choice: o.id }, { btn: e.currentTarget })
+            }, asStr(o.text) + (o.text2 ? ` — ${asStr(o.text2)}` : '')))
+          )
+        );
+      }
+      if (ph === 'reveal') {
+        const opts = asArr(v.options);
+        const maxVotes = Math.max(0, ...opts.map((o) => asNum(o.votes)));
+        return el('section', { class: 'card card-amber' },
+          el('div', { class: 'badge-row' },
+            el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) }),
+            v.is_sweep ? el('span', { class: 'pill pill-accent', text: `🔥 ${t('qcSweep')}` }) : null
+          ),
+          el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+          el('div', { class: 'options-grid' },
+            opts.map((o) => el('div', { class: `option-card ${asNum(o.votes) === maxVotes && maxVotes > 0 ? 'is-winner' : ''}` },
+              el('p', { class: 'option-text', text: asStr(o.text) }),
+              o.text2 ? el('p', { class: 'muted', text: asStr(o.text2) }) : null,
+              el('div', { class: 'badge-row' },
+                el('span', { class: 'pill pill-teal', text: t('qcBy', { name: asStr(o.owner_name, '?') }) }),
+                el('span', { class: 'pill pill-ghost', text: asNum(o.votes) === 1 ? t('voteSingle') : t('votesCount', { n: asNum(o.votes) }) }),
+                el('span', { class: 'pill pill-amber', text: `+${asNum(o.points)}` })
+              )
+            ))
+          )
+        );
+      }
+    }
+
+    /* ---- 2. BLUFFALO ---- */
+    if (gid === 'bluffalo') {
+      if (ph === 'write') {
+        if (isTv) {
+          return el('section', { class: 'card card-accent center-stage' },
+            v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
+            el('h1', { class: 'prompt-headline', text: asStr(v.prompt, t('bfWriteTitle')) }),
+            buildWaitingProgress(asArr(st.players).filter((p) => p.submitted).length, asArr(st.players).length, t('bfWriteTitle'), st.players)
+          );
+        }
+        if (me && me.submitted) return buildPhoneSubmittedCard();
+        const dk1 = `bf1_${st.round}`;
+        const dk2 = `bf2_${st.round}`;
+        const in1 = el('input', {
+          type: 'text',
+          id: 'bf-in-1',
+          maxlength: 80,
+          autocomplete: 'off',
+          value: app.drafts[dk1] || '',
+          placeholder: t('bfBlank1'),
+          onInput: (e) => { app.drafts[dk1] = e.target.value; in1.removeAttribute('aria-invalid'); errBox.hidden = true; }
+        });
+        const in2 = v.is_double ? el('input', {
+          type: 'text',
+          id: 'bf-in-2',
+          maxlength: 80,
+          autocomplete: 'off',
+          value: app.drafts[dk2] || '',
+          placeholder: t('bfBlank2'),
+          onInput: (e) => { app.drafts[dk2] = e.target.value; in2.removeAttribute('aria-invalid'); errBox.hidden = true; }
+        }) : null;
+        const errBox = el('div', { id: 'bluff-error', class: 'field-error', role: 'alert', hidden: !v.rejected_hint, text: asStr(v.rejected_hint) });
+        const btn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('submit') });
+        const form = el('form', { class: 'card form-stack' },
+          v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
+          el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
+          v.prompt_after ? el('p', { class: 'muted', text: asStr(v.prompt_after) }) : null,
+          el('div', { class: 'field' }, el('label', { for: 'bf-in-1', text: t('bfBlank1') }), in1),
+          in2 ? el('div', { class: 'field' }, el('label', { for: 'bf-in-2', text: t('bfBlank2') }), in2) : null,
+          errBox,
+          btn
+        );
+        const submit = () => {
+          const text = in1.value.trim();
+          const text2 = in2 ? in2.value.trim() : '';
+          if (!text || (in2 && !text2)) {
+            errBox.hidden = false;
+            errBox.textContent = t('bfWriteTitle');
+            (text ? in2 : in1).setAttribute('aria-invalid', 'true');
+            (text ? in2 : in1).focus();
+            return;
+          }
+          sendAction('submit', { text, text2 }, {
+            btn,
+            shakeTarget: form,
+            onError: (data, msg) => {
+              errBox.hidden = false;
+              errBox.textContent = data.error === 'TRUTH_REJECTED' ? (msg || t('bfTruthRejected')) : msg;
+              in1.setAttribute('aria-invalid', 'true');
+              in1.focus();
+            },
+            onSuccess: () => { delete app.drafts[dk1]; delete app.drafts[dk2]; }
+          });
+        };
+        bindImeEnter(in1, submit);
+        if (in2) bindImeEnter(in2, submit);
+        form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
+        return form;
+      }
+      if (ph === 'vote') {
+        const opts = asArr(v.options);
+        if (isTv) {
+          return el('section', { class: 'card card-accent' },
+            v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
+            el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+            el('div', { class: 'options-grid' },
+              opts.map((o) => el('div', { class: 'option-card' },
+                el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') })
+              ))
+            )
+          );
+        }
+        if (me && me.submitted) return buildPhoneSubmittedCard();
+        return el('section', { class: 'card' },
+          el('h1', { class: 'phone-prompt', text: asStr(v.prompt, t('bfVotePrompt')) }),
+          el('div', { class: 'options-stack' },
+            opts.map((o) => {
+              const isMine = v.my_entry_id && o.id === v.my_entry_id;
+              const liked = Boolean(app.likedIds[o.id]);
+              return el('div', { class: 'option-vote-row' },
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-peri btn-vote-main',
+                  disabled: Boolean(isMine || v.can_vote === false),
+                  onClick: (e) => sendAction('vote', { choice: o.id }, { btn: e.currentTarget })
+                }, asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '')),
+                el('button', {
+                  type: 'button',
+                  class: `btn ${liked ? 'btn-coral' : 'btn-ghost'} option-like-btn`,
+                  disabled: Boolean(isMine || liked),
+                  'aria-label': t('bfLike'),
+                  text: liked ? '💖' : '🤍',
+                  onClick: (e) => {
+                    app.likedIds[o.id] = true;
+                    e.currentTarget.className = 'btn btn-coral option-like-btn';
+                    e.currentTarget.textContent = '💖';
+                    e.currentTarget.disabled = true;
+                    sendAction('like', { choice: o.id });
+                  }
+                })
+              );
+            })
+          ),
+          v.my_entry_id ? el('p', { class: 'small-note', text: t('bfNoVoteSelf') }) : null
+        );
+      }
+      if (ph === 'reveal') {
+        const opts = asArr(v.options);
+        return el('section', { class: 'card card-teal' },
+          el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+          el('div', { class: 'badge-row' },
+            el('span', { class: 'pill pill-lime', text: `${t('bfTruthBadge')}: ${asStr(v.truth_text)}${v.truth_text2 ? ' / ' + asStr(v.truth_text2) : ''}` })
+          ),
+          el('div', { class: 'options-grid' },
+            opts.map((o) => el('div', { class: `option-card ${o.is_truth ? 'is-truth' : ''}` },
+              el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') }),
+              el('div', { class: 'badge-row' },
+                o.is_truth
+                  ? el('span', { class: 'pill pill-lime', text: t('bfTruthBadge') })
+                  : el('span', { class: 'pill pill-coral', text: asStr(o.owner_name, 'House') }),
+                asNum(o.likes) > 0 ? el('span', { class: 'pill pill-ghost', text: `💖 ${asNum(o.likes)}` }) : null,
+                el('span', { class: 'pill pill-amber', text: `+${asNum(o.points)}` })
+              ),
+              asArr(o.fooled_names).length
+                ? el('p', { class: 'small-note', text: t('bfFooled', { names: asArr(o.fooled_names).join(', ') }) })
+                : null
+            ))
+          )
+        );
+      }
+    }
+
+    /* ---- 3. DOODLE DUEL ---- */
+    if (gid === 'doodle_duel') {
+      if (ph === 'draw_champ' || ph === 'draw_challenger') {
+        if (isTv) {
+          const msg = v.stage === 'challenger' || ph === 'draw_challenger' ? t('ddStageChallenger') : t('ddStageChamp');
+          return buildWaitingProgress(asNum(v.done_count), asNum(v.total_count, asArr(st.players).length), msg, st.players);
+        }
+        if (me && me.submitted) return buildPhoneSubmittedCard();
+        const isCh = ph === 'draw_challenger' || v.role === 'challenger';
+        const dk = `dd_${st.round}_${ph}_${v.swapped ? 1 : 0}`;
+        const draw = createDrawingWidget(dk);
+        const nameKey = `ddname_${st.round}_${ph}`;
+        const nameIn = el('input', {
+          type: 'text',
+          id: 'dd-name-in',
+          maxlength: 40,
+          autocomplete: 'off',
+          value: app.drafts[nameKey] || '',
+          placeholder: t('ddFighterPlaceholder'),
+          onInput: (e) => { app.drafts[nameKey] = e.target.value; }
+        });
+        const btn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('submit') });
+        const form = el('form', { class: 'card form-stack' },
+          el('div', { class: 'badge-row' },
+            el('span', { class: `pill ${isCh ? 'pill-coral' : 'pill-teal'}`, text: isCh ? t('ddChallengerRole') : t('ddChampRole') }),
+            v.swapped ? el('span', { class: 'pill pill-amber', text: t('ddSwapped') }) : null
+          ),
+          el('h1', { class: 'phone-prompt', text: asStr(v.title, t('ddDrawTitle')) }),
+          v.subtitle ? el('p', { class: 'muted', text: asStr(v.subtitle) }) : null,
+          isCh && v.can_swap && !v.swapped
+            ? el('button', {
+              type: 'button',
+              class: 'btn btn-amber btn-chip',
+              text: `🔄 ${t('ddSwapBtn')}`,
+              onClick: (e) => sendAction('swap', {}, { btn: e.currentTarget })
+            })
+            : null,
+          draw.el,
+          el('div', { class: 'field' }, el('label', { for: 'dd-name-in', text: t('ddFighterName') }), nameIn),
+          btn
+        );
+        const submit = () => {
+          sendAction('submit', { name: nameIn.value.trim() || t('ddFighterPlaceholder'), drawing: draw.getJson() }, {
+            btn,
+            onSuccess: () => { delete app.drafts[nameKey]; delete app.drawingDrafts[dk]; }
+          });
+        };
+        bindImeEnter(nameIn, submit);
+        form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
+        return form;
+      }
+      if (ph === 'vote') {
+        const ch = v.champ || {};
+        const cr = v.challenger || {};
+        if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
+        if (!isTv && v.can_vote === false) return el('section', { class: 'card center-stage' }, el('div', { class: 'big-emoji', text: '⚔️' }), el('h2', { class: 'phone-prompt', text: t('qcNoVote') }));
+        return el('section', { class: 'card card-accent' },
+          el('h1', { class: 'prompt-headline', text: asStr(v.title, t('ddVotePrompt')) }),
+          el('div', { class: 'duel-grid' },
+            el('div', { class: 'option-card' },
+              el('span', { class: 'pill pill-teal', text: t('ddChampRole') }),
+              el('h2', { class: 'section-title', text: asStr(ch.name, 'Champ') }),
+              renderDrawingCanvas(ch.drawing, asStr(ch.name)),
+              !isTv ? el('button', { type: 'button', class: 'btn btn-teal btn-xl btn-block', text: t('voteFor', { name: asStr(ch.name, t('ddChampRole')) }), onClick: (e) => sendAction('vote', { choice: 'champ' }, { btn: e.currentTarget }) }) : null
+            ),
+            el('div', { class: 'option-card' },
+              el('span', { class: 'pill pill-coral', text: t('ddChallengerRole') }),
+              el('h2', { class: 'section-title', text: asStr(cr.name, 'Challenger') }),
+              renderDrawingCanvas(cr.drawing, asStr(cr.name)),
+              !isTv ? el('button', { type: 'button', class: 'btn btn-coral btn-xl btn-block', text: t('voteFor', { name: asStr(cr.name, t('ddChallengerRole')) }), onClick: (e) => sendAction('vote', { choice: 'challenger' }, { btn: e.currentTarget }) }) : null
+            )
+          )
+        );
+      }
+      if (ph === 'reveal') {
+        const ch = v.champ || {};
+        const cr = v.challenger || {};
+        const cWin = asNum(ch.votes) >= asNum(cr.votes);
+        return el('section', { class: 'card card-amber' },
+          el('div', { class: 'badge-row' },
+            v.underdog_won ? el('span', { class: 'pill pill-coral', text: `🔥 ${t('ddUnderdog')}` }) : null
+          ),
+          el('h1', { class: 'prompt-headline', text: asStr(v.title) }),
+          el('div', { class: 'duel-grid' },
+            el('div', { class: `option-card ${cWin ? 'is-winner' : ''}` },
+              el('span', { class: 'pill pill-teal', text: `${t('ddChampRole')} · +${asNum(ch.points)}` }),
+              el('h2', { class: 'section-title', text: asStr(ch.name) }),
+              renderDrawingCanvas(ch.drawing, asStr(ch.name)),
+              el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(ch.artist, '?') })} · ${t('votesCount', { n: asNum(ch.votes) })}` })
+            ),
+            el('div', { class: `option-card ${!cWin ? 'is-winner' : ''}` },
+              el('span', { class: 'pill pill-coral', text: `${t('ddChallengerRole')} · +${asNum(cr.points)}` }),
+              el('h2', { class: 'section-title', text: asStr(cr.name) }),
+              renderDrawingCanvas(cr.drawing, asStr(cr.name)),
+              el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(cr.artist, '?') })} · ${t('votesCount', { n: asNum(cr.votes) })}` })
+            )
+          )
+        );
+      }
+    }
+
+    /* ---- 4. VIBE SCALE ---- */
+    if (gid === 'vibe_scale') {
+      const maxS = asNum(v.max_scale, 10);
+      const minS = maxS === 100 ? 0 : 1;
+      if (ph === 'create') {
+        if (isTv) return buildWaitingProgress(asArr(st.players).filter((p) => p.submitted).length, asArr(st.players).length, t('vsWriteClue'), st.players);
+        if (me && me.submitted) return buildPhoneSubmittedCard();
+        const isDraw = v.mode === 'draw';
+        const dk = `vs_${st.round}`;
+        const draw = isDraw ? createDrawingWidget(dk) : null;
+        const textIn = !isDraw ? el('input', {
+          type: 'text',
+          id: 'vs-clue-in',
+          maxlength: 100,
+          autocomplete: 'off',
+          value: app.drafts[dk] || '',
+          placeholder: t('vsClueLabel'),
+          onInput: (e) => { app.drafts[dk] = e.target.value; }
+        }) : null;
+        const btn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('submit') });
+        const form = el('form', { class: 'card form-stack' },
+          el('div', { class: 'target-dial' },
+            el('span', { class: 'pill pill-amber', text: t('vsSecretTarget') }),
+            el('div', { class: 'target-dial-num', text: `${asNum(v.target)}${maxS === 100 ? '%' : ` / ${maxS}`}` })
+          ),
+          el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
+          el('div', { class: 'vibe-ends' }, el('span', { text: `◀ ${asStr(v.low_label)}` }), el('span', { text: `${asStr(v.high_label)} ▶` })),
+          isDraw ? draw.el : el('div', { class: 'field' }, el('label', { for: 'vs-clue-in', text: t('vsWriteClue') }), textIn),
+          btn
+        );
+        const submit = () => {
+          sendAction('submit', { text: textIn ? textIn.value.trim() : '', drawing: draw ? draw.getJson() : '' }, {
+            btn,
+            onSuccess: () => { delete app.drafts[dk]; delete app.drawingDrafts[dk]; }
+          });
+        };
+        if (textIn) bindImeEnter(textIn, submit);
+        form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
+        return form;
+      }
+      if (ph === 'guess') {
+        const clueNode = v.mode === 'draw'
+          ? renderDrawingCanvas(v.clue_drawing, asStr(v.prompt))
+          : el('div', { class: 'option-card card-teal', style: { textAlign: 'center' } }, el('p', { class: 'prompt-headline', text: asStr(v.clue_text) }));
+        if (isTv) {
+          return el('section', { class: 'card card-accent' },
+            el('span', { class: 'pill pill-teal', text: t('vsAuthorBy', { name: asStr(v.author_name, '?') }) }),
+            el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+            clueNode,
+            el('div', { class: 'vibe-ends' }, el('span', { text: `◀ ${asStr(v.low_label)} (${minS})` }), el('span', { text: `${asStr(v.high_label)} (${maxS}) ▶` }))
+          );
+        }
+        if (me && me.submitted) return buildPhoneSubmittedCard();
+        if (v.is_author) return el('section', { class: 'card center-stage' }, el('div', { class: 'big-emoji', text: '🤫' }), el('h2', { class: 'phone-prompt', text: t('vsAuthorWait') }), clueNode);
+        const mid = Math.round((minS + maxS) / 2);
+        const sk = `vsg_${st.round}_${v.cursor ?? 0}`;
+        const initVal = app.drafts[sk] !== undefined ? Number(app.drafts[sk]) : mid;
+        const readout = el('div', { class: 'vibe-slider-readout', text: `${initVal}${maxS === 100 ? '%' : ''}` });
+        const slider = el('input', {
+          type: 'range',
+          id: 'vs-slider',
+          class: 'vibe-slider',
+          min: minS,
+          max: maxS,
+          value: initVal,
+          onInput: (e) => {
+            app.drafts[sk] = e.target.value;
+            readout.textContent = `${e.target.value}${maxS === 100 ? '%' : ''}`;
+          }
+        });
+        return el('section', { class: 'card form-stack' },
+          el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
+          clueNode,
+          el('label', { for: 'vs-slider', class: 'field-label', text: t('vsGuessTitle') }),
+          readout,
+          slider,
+          el('div', { class: 'vibe-ends' }, el('span', { text: `${minS}: ${asStr(v.low_label)}` }), el('span', { text: `${maxS}: ${asStr(v.high_label)}` })),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-teal btn-xl btn-block',
+            text: t('vsLockGuess'),
+            onClick: (e) => sendAction('guess', { value: Number(slider.value) }, { btn: e.currentTarget, onSuccess: () => { delete app.drafts[sk]; } })
+          })
+        );
+      }
+      if (ph === 'reveal') {
+        const span = Math.max(1, maxS - minS);
+        const toPct = (val) => 4 + (Math.max(minS, Math.min(maxS, val)) - minS) / span * 92;
+        const guesses = asArr(v.guesses);
+        return el('section', { class: 'card card-amber' },
+          el('div', { class: 'badge-row' },
+            el('span', { class: 'pill pill-amber', text: t('vsTargetWas', { n: `${asNum(v.target)}${maxS === 100 ? '%' : ''}` }) }),
+            el('span', { class: 'pill pill-teal', text: t('vsAuthorBonus', { n: asNum(v.author_bonus) }) })
+          ),
+          el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+          v.mode === 'draw' ? renderDrawingCanvas(v.clue_drawing, asStr(v.prompt)) : el('p', { class: 'section-title', text: `“${asStr(v.clue_text)}”` }),
+          el('div', { class: 'spectrum-wrap' },
+            el('div', { class: 'spectrum-track' },
+              el('div', { class: 'spectrum-pin spectrum-pin-target', style: { insetInlineStart: `${toPct(asNum(v.target))}%` } },
+                el('span', { class: 'pin-tag', text: `★ ${asNum(v.target)}` }),
+                el('span', { class: 'pin-dot' })
+              ),
+              ...guesses.map((g, idx) =>
+                el('div', { class: 'spectrum-pin spectrum-pin-guess', style: { insetInlineStart: `${toPct(asNum(g.value))}%` } },
+                  el('span', { class: 'pin-dot' }),
+                  el('span', { class: 'pin-tag', style: { transform: `translateY(${2.1 + (idx % 2) * 1.45}rem)` }, text: `${asStr(g.player_name)} (${asNum(g.value)})` })
+                )
+              )
+            )
+          ),
+          el('div', { class: 'vibe-ends' }, el('span', { text: asStr(v.low_label) }), el('span', { text: asStr(v.high_label) })),
+          el('ol', { class: 'standings-list' },
+            guesses.map((g) => el('li', { class: 'standing-row' },
+              el('span', { class: 'standing-name', text: `${asStr(g.player_name)} → ${asNum(g.value)}` }),
+              el('span', { class: 'standing-score', text: `+${asNum(g.points)}` })
+            ))
+          )
+        );
+      }
+    }
+
+    /* ---- 5. SLIDE SABOTAGE ---- */
+    if (gid === 'slide_sabotage') {
+      if (ph === 'pick_title') {
+        const titles = asArr(v.titles);
+        if (isTv || !v.is_presenter) {
+          return el('section', { class: 'card card-accent center-stage' },
+            el('div', { class: 'big-emoji', text: '🎤' }),
+            el('h1', { class: 'stage-title', text: t('ssWaitTitle', { name: asStr(v.presenter_name, '?') }) })
+          );
+        }
+        return el('section', { class: 'card' },
+          el('span', { class: 'pill pill-amber', text: t('ssPresenterRole') }),
+          el('h1', { class: 'phone-prompt', text: t('ssPickTitle') }),
+          el('div', { class: 'options-stack' },
+            titles.map((ttl, i) => el('button', {
+              type: 'button',
+              class: 'btn btn-peri btn-xl btn-block',
+              text: asStr(ttl),
+              onClick: (e) => sendAction('pick_title', { title_idx: i }, { btn: e.currentTarget })
+            }))
+          )
+        );
+      }
+      if (ph === 'present') {
+        const cs = v.current_slide || {};
+        const deckCard = el('div', { class: 'slide-deck' },
+          el('div', { id: 'ss-slide-motif', style: { position: 'absolute', inset: '0' } }, buildMotifSvg(cs.motif)),
+          el('div', { class: 'badge-row', style: { position: 'relative', zIndex: '1', justifyContent: 'space-between' } },
+            el('span', { class: 'pill pill-amber', text: asStr(v.talk_title) }),
+            el('span', { class: 'pill pill-ghost', text: t('ssSlideNum', { n: asNum(v.slide_num, 1), t: asNum(v.total_slides, 3) }) })
+          ),
+          el('div', { class: 'slide-content' },
+            el('div', { class: 'slide-emoji', id: 'ss-slide-emoji', text: asStr(cs.emoji, '📊') }),
+            el('div', { class: 'slide-caption', id: 'ss-slide-caption', text: asStr(cs.caption) })
+          ),
+          el('div', { class: 'reaction-strip', style: { position: 'relative', zIndex: '1' } },
+            el('span', { class: 'reaction-pill', id: 'ss-cheers', text: `🎉 ${asNum(v.cheers)}` }),
+            el('span', { class: 'reaction-pill', id: 'ss-groans', text: `😬 ${asNum(v.groans)}` })
+          )
+        );
+
+        if (isTv) {
+          return el('section', { class: 'form-stack' },
+            deckCard,
+            el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+              el('span', { class: 'pill pill-teal', text: `🎤 ${asStr(v.presenter_name)}` }),
+              el('span', { class: 'pill pill-coral', text: `😈 ${asStr(v.assistant_name)}` })
+            )
+          );
+        }
+        if (v.is_assistant) {
+          return el('section', { class: 'form-stack' },
+            el('span', { class: 'pill pill-coral', text: t('ssAssistantRole') }),
+            deckCard,
+            el('div', { class: 'card' },
+              el('h2', { class: 'section-title', text: t('ssNextSlideTitle') }),
+              el('div', { class: 'options-stack' },
+                asArr(v.slide_choices).map((sc) => el('button', {
+                  type: 'button',
+                  class: 'btn btn-secondary btn-block',
+                  text: asStr(sc.caption),
+                  onClick: () => sendAction('pick_slide', { idx: sc.idx })
+                }))
+              ),
+              el('h2', { class: 'section-title', text: t('ssNextVisual') }),
+              el('div', { class: 'btn-row' },
+                asArr(v.visual_choices).map((vc) => el('button', {
+                  type: 'button',
+                  class: 'btn btn-ghost',
+                  text: `${asStr(vc.emoji)} ${asStr(vc.label)}`,
+                  onClick: () => sendAction('pick_visual', { idx: vc.idx })
+                }))
+              ),
+              el('button', { type: 'button', class: 'btn btn-amber btn-xl btn-block', text: t('ssNextSlideBtn'), onClick: (e) => sendAction('next_slide', {}, { btn: e.currentTarget }) })
+            )
+          );
+        }
+        if (v.is_presenter) {
+          return el('section', { class: 'form-stack' },
+            el('span', { class: 'pill pill-teal', text: t('ssPresenterRole') }),
+            deckCard,
+            el('p', { class: 'card center-stage phone-prompt', text: t('ssPresenterCue') })
+          );
+        }
+        return el('section', { class: 'form-stack' },
+          el('span', { class: 'pill pill-peri', text: t('ssAudienceRole') }),
+          deckCard,
+          el('div', { class: 'btn-row' },
+            el('button', { type: 'button', class: 'btn btn-teal btn-xl', text: `🎉 ${t('ssCheer')}`, onClick: () => sendAction('react', { kind: 'cheer' }) }),
+            el('button', { type: 'button', class: 'btn btn-coral btn-xl', text: `😬 ${t('ssGroan')}`, onClick: () => sendAction('react', { kind: 'groan' }) })
+          )
+        );
+      }
+      if (ph === 'awards') {
+        if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
+        return el('section', { class: 'card card-amber center-stage' },
+          el('h1', { class: 'prompt-headline', text: asStr(v.talk_title) }),
+          el('div', { class: 'reaction-strip' },
+            el('span', { class: 'reaction-pill', text: `🎉 ${asNum(v.cheers)}` }),
+            el('span', { class: 'reaction-pill', text: `😬 ${asNum(v.groans)}` })
+          ),
+          el('h2', { class: 'section-title', text: t('ssAwardPrompt') }),
+          !isTv && v.can_vote !== false ? el('div', { class: 'btn-row', style: { inlineSize: '100%' } },
+            el('button', { type: 'button', class: 'btn btn-teal btn-xl', text: t('ssVotePresenter', { name: asStr(v.presenter_name, '?') }), onClick: (e) => sendAction('vote_award', { choice: 'presenter' }, { btn: e.currentTarget }) }),
+            el('button', { type: 'button', class: 'btn btn-coral btn-xl', text: t('ssVoteAssistant', { name: asStr(v.assistant_name, '?') }), onClick: (e) => sendAction('vote_award', { choice: 'assistant' }, { btn: e.currentTarget }) })
+          ) : null
+        );
+      }
+    }
+
+    /* ---- 6. CLUE BABBLE ---- */
+    if (gid === 'clue_babble') {
+      if (ph === 'describe') {
+        const cluesList = el('ul', { class: 'clue-feed', id: 'cb-clues-list' },
+          asArr(v.clues).length
+            ? asArr(v.clues).map((c) => el('li', { class: 'feed-item', text: asStr(c) }))
+            : el('li', { class: 'muted', text: t('cbNoCluesYet') })
+        );
+        const guessesList = el('ul', { class: 'guess-feed', id: 'cb-guesses-list' },
+          asArr(v.guesses).length
+            ? asArr(v.guesses).map((g) => el('li', { class: 'feed-item feed-item-guess', text: `${asStr(g.player_name)}: ${asStr(g.text)}` }))
+            : el('li', { class: 'muted', text: t('cbNoGuessesYet') })
+        );
+        if (isTv) {
+          return el('section', { class: 'card card-accent' },
+            el('div', { class: 'badge-row' },
+              el('span', { class: 'pill pill-teal', text: t('cbCategory', { cat: asStr(v.category) }) }),
+              el('span', { class: 'pill pill-peri', text: `🎤 ${asStr(v.presenter_name)}` })
+            ),
+            el('div', { class: 'duel-grid' },
+              el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbCluesTitle') }), cluesList),
+              el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbGuessesTitle') }), guessesList)
+            )
+          );
+        }
+        if (v.is_presenter) {
+          const preview = el('div', { class: 'secret-code-box', style: { fontSize: '1.1rem', letterSpacing: '0.02em' }, text: app.cbDraft || '…' });
+          const updateDraft = (val) => { app.cbDraft = val.trim(); preview.textContent = app.cbDraft || '…'; };
+          const insertPiece = (piece, isTpl) => {
+            if (isTpl) {
+              updateDraft(app.cbDraft ? `${app.cbDraft} ${piece}` : piece);
+            } else if (/_{2,}/.test(app.cbDraft)) {
+              updateDraft(app.cbDraft.replace(/_{2,}/, piece));
+            } else {
+              updateDraft(app.cbDraft ? `${app.cbDraft} ${piece}` : piece);
+            }
+          };
+          return el('section', { class: 'form-stack' },
+            el('div', { class: 'card card-amber center-stage' },
+              el('span', { class: 'pill pill-amber', text: t('cbSecretWord') }),
+              el('h1', { class: 'stage-title', text: asStr(v.secret_word) }),
+              el('p', { class: 'small-note', text: t('cbPresenterNote') })
+            ),
+            el('div', { class: 'card' },
+              el('span', { class: 'field-label', text: t('cbPreview') }),
+              preview,
+              el('div', { class: 'btn-row' },
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-teal',
+                  text: t('cbSendClue'),
+                  onClick: (e) => {
+                    if (!app.cbDraft) return;
+                    sendAction('add_clue', { text: app.cbDraft }, { btn: e.currentTarget, onSuccess: () => updateDraft('') });
+                  }
+                }),
+                el('button', { type: 'button', class: 'btn btn-ghost', text: t('cbClearDraft'), onClick: () => updateDraft('') })
+              ),
+              el('span', { class: 'field-label', text: t('cbTemplates') }),
+              el('div', { class: 'pill-picker' }, asArr(v.templates).map((tp) => el('button', { type: 'button', class: 'word-pill is-template', text: asStr(tp), onClick: () => insertPiece(asStr(tp), true) }))),
+              el('span', { class: 'field-label', text: t('cbWordBank') }),
+              el('div', { class: 'pill-picker' }, asArr(v.word_bank).map((wb) => el('button', { type: 'button', class: 'word-pill', text: asStr(wb), onClick: () => insertPiece(asStr(wb), false) })))
+            ),
+            el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbCluesTitle') }), cluesList),
+            el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbGuessesTitle') }), guessesList)
+          );
+        }
+        // Guesser phone (NEVER displays secret_word)
+        const dk = `cbg_${st.round}`;
+        const guessIn = el('input', {
+          type: 'text',
+          id: 'cb-guess-in',
+          maxlength: 60,
+          autocomplete: 'off',
+          value: app.drafts[dk] || '',
+          placeholder: t('cbGuessLabel'),
+          onInput: (e) => { app.drafts[dk] = e.target.value; }
+        });
+        const btn = el('button', { type: 'submit', class: 'btn btn-coral btn-xl btn-block', text: t('cbGuessBtn') });
+        const submit = () => {
+          const val = guessIn.value.trim();
+          if (!val) return;
+          sendAction('guess', { text: val }, { btn, onSuccess: () => { app.drafts[dk] = ''; guessIn.value = ''; } });
+        };
+        bindImeEnter(guessIn, submit);
+        const form = el('form', { class: 'card form-stack', onSubmit: (e) => { e.preventDefault(); submit(); } },
+          el('label', { for: 'cb-guess-in', class: 'field-label', text: t('cbGuessLabel') }),
+          guessIn,
+          btn
+        );
+        return el('section', { class: 'form-stack' },
+          el('div', { class: 'card card-teal' },
+            el('span', { class: 'pill pill-teal', text: t('cbCategory', { cat: asStr(v.category) }) }),
+            el('h2', { class: 'section-title', text: t('cbCluesTitle') }),
+            cluesList
+          ),
+          form,
+          el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbGuessesTitle') }), guessesList)
+        );
+      }
+      if (ph === 'reveal') {
+        return el('section', { class: 'card card-amber center-stage' },
+          el('span', { class: 'pill pill-amber', text: t('cbSecretWord') }),
+          el('h1', { class: 'brand-display', text: asStr(v.secret_word) }),
+          el('p', { class: 'prompt-headline', text: v.winner_name ? t('cbWinnerIs', { name: asStr(v.winner_name) }) : t('cbNoWinner') }),
+          el('ul', { class: 'clue-feed', style: { inlineSize: '100%', maxInlineSize: '540px' } }, asArr(v.clues).map((c) => el('li', { class: 'feed-item', text: asStr(c) })))
+        );
+      }
+    }
+
+    /* ---- 7. FLEA MARKET ---- */
+    if (gid === 'flea_market') {
+      if (ph === 'shop') {
+        if (isTv) return buildWaitingProgress(asNum(v.done_count), asNum(v.total_count, asArr(st.players).length), t('fmShopStage'), st.players);
+        if (me && me.submitted) return buildPhoneSubmittedCard();
+        return el('section', { class: 'form-stack' },
+          el('div', { class: 'badge-row' },
+            el('span', { class: 'pill pill-amber', text: t('fmCash', { n: asNum(v.cash) }) }),
+            v.haggled ? el('span', { class: 'pill pill-lime', text: t('fmHaggled') }) : null
+          ),
+          el('div', { class: 'market-grid' },
+            asArr(v.items).map((it) => el('div', { class: 'market-card' },
+              el('div', { class: 'market-emoji', text: asStr(it.emoji, '📦') }),
+              el('p', { class: 'phone-prompt', text: asStr(it.desc) }),
+              el('span', { class: 'price-tag', text: `$${asNum(it.price)}` }),
+              el('div', { class: 'btn-row' },
+                !v.haggled ? el('button', { type: 'button', class: 'btn btn-amber', text: t('fmHaggle'), onClick: (e) => sendAction('haggle', { idx: it.idx }, { btn: e.currentTarget }) }) : null,
+                el('button', { type: 'button', class: 'btn btn-teal', text: t('fmBuy'), onClick: (e) => sendAction('buy', { idx: it.idx }, { btn: e.currentTarget }) })
+              )
+            ))
+          )
+        );
+      }
+      if (ph === 'pitch') {
+        if (isTv) return buildWaitingProgress(asNum(v.done_count), asNum(v.total_count, asArr(st.players).length), t('fmPitchStage'), st.players);
+        if (me && me.submitted) return buildPhoneSubmittedCard();
+        const mi = v.my_item || {};
+        const dkN = 'fm_n'; const dk1 = 'fm_1'; const dk2 = 'fm_2';
+        const inN = el('input', { type: 'text', id: 'fm-name', maxlength: 50, value: app.drafts[dkN] || '', onInput: (e) => { app.drafts[dkN] = e.target.value; } });
+        const in1 = el('input', { type: 'text', id: 'fm-f1', maxlength: 90, value: app.drafts[dk1] || '', onInput: (e) => { app.drafts[dk1] = e.target.value; } });
+        const in2 = el('input', { type: 'text', id: 'fm-f2', maxlength: 90, value: app.drafts[dk2] || '', onInput: (e) => { app.drafts[dk2] = e.target.value; } });
+        const btn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('submit') });
+        const form = el('form', { class: 'card form-stack', onSubmit: (e) => {
+          e.preventDefault();
+          sendAction('submit', { name: inN.value.trim(), fact1: in1.value.trim(), fact2: in2.value.trim() }, {
+            btn, onSuccess: () => { delete app.drafts[dkN]; delete app.drafts[dk1]; delete app.drafts[dk2]; }
+          });
+        } },
+          el('div', { class: 'market-card' },
+            el('div', { class: 'market-emoji', text: asStr(mi.emoji, '📦') }),
+            el('p', { class: 'phone-prompt', text: asStr(mi.desc) }),
+            el('span', { class: 'price-tag', text: `$${asNum(mi.price)}` })
+          ),
+          el('h1', { class: 'section-title', text: t('fmPitchTitle') }),
+          el('div', { class: 'field' }, el('label', { for: 'fm-name', text: t('fmItemName') }), inN),
+          el('div', { class: 'field' }, el('label', { for: 'fm-f1', text: asStr(mi.q1, t('fmFact1')) }), in1),
+          el('div', { class: 'field' }, el('label', { for: 'fm-f2', text: asStr(mi.q2, t('fmFact2')) }), in2),
+          btn
+        );
+        return form;
+      }
+      if (ph === 'vote') {
+        if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
+        return el('section', { class: 'card card-accent' },
+          el('h1', { class: 'prompt-headline', text: t('fmVotePrompt') }),
+          el('div', { class: 'market-grid' },
+            asArr(v.items).map((it) => {
+              const isMine = v.my_entry_id && it.id === v.my_entry_id;
+              return el('div', { class: 'market-card' },
+                el('div', { class: 'market-emoji', text: asStr(it.emoji, '🏷️') }),
+                el('h2', { class: 'section-title', text: asStr(it.name) }),
+                el('p', { class: 'small-note', text: asStr(it.desc) }),
+                it.fact1 ? el('p', { class: 'feed-item', text: asStr(it.fact1) }) : null,
+                it.fact2 ? el('p', { class: 'feed-item', text: asStr(it.fact2) }) : null,
+                el('span', { class: 'price-tag', text: `$${asNum(it.price)}` }),
+                !isTv ? el('button', {
+                  type: 'button',
+                  class: 'btn btn-teal btn-block',
+                  disabled: Boolean(isMine || v.can_vote === false),
+                  text: t('voteBtn'),
+                  onClick: (e) => sendAction('vote', { choice: it.id }, { btn: e.currentTarget })
+                }) : null
+              );
+            })
+          )
+        );
+      }
+      if (ph === 'reveal') {
+        return el('section', { class: 'card card-amber' },
+          el('h1', { class: 'prompt-headline', text: t('fmRevealTitle') }),
+          el('div', { class: 'market-grid' },
+            asArr(v.items).map((it) => el('div', { class: 'market-card' },
+              el('div', { class: 'market-emoji', text: asStr(it.emoji, '💰') }),
+              el('h2', { class: 'section-title', text: asStr(it.name) }),
+              el('span', { class: 'pill pill-teal', text: asStr(it.owner_name, '?') }),
+              el('p', { class: 'small-note', text: `${t('fmBasePrice', { n: asNum(it.base_price) })} → ${t('fmValue', { n: asNum(it.final_value) })}` }),
+              el('span', { class: 'price-tag', text: t('fmProfit', { n: `${asNum(it.profit) >= 0 ? '+' : ''}${asNum(it.profit)}` }) }),
+              el('span', { class: 'pill pill-ghost', text: t('votesCount', { n: asNum(it.votes) }) })
+            ))
+          )
+        );
+      }
+    }
+
+    /* ---- 8. HOUSEMATE CHAOS ---- */
+    if (gid === 'housemate_chaos') {
+      if (ph === 'write') {
+        if (isTv) {
+          return el('section', { class: 'card card-coral center-stage' },
+            el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+            el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+            buildWaitingProgress(asNum(v.done_count), asNum(v.total_count, asArr(st.players).length), t('hcEpisode', { e: asNum(v.episode, 1) }), st.players)
+          );
+        }
+        if (me && me.submitted) return buildPhoneSubmittedCard();
+        const dk = `hc_${v.episode ?? st.round}`;
+        const ta = el('textarea', { id: 'hc-text', maxlength: 220, value: app.drafts[dk] || '', onInput: (e) => { app.drafts[dk] = e.target.value; } });
+        const btn = el('button', { type: 'submit', class: 'btn btn-coral btn-xl btn-block', text: t('submit') });
+        const submit = () => {
+          const val = ta.value.trim();
+          if (!val) return;
+          sendAction('submit', { text: val }, { btn, onSuccess: () => { delete app.drafts[dk]; } });
+        };
+        bindImeEnter(ta, submit);
+        return el('form', { class: 'card form-stack', onSubmit: (e) => { e.preventDefault(); submit(); } },
+          el('div', { class: 'badge-row' },
+            el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+            el('span', { class: 'pill pill-amber', text: `${t('hcYourTrait')}: ${asStr(v.my_trait)}` })
+          ),
+          v.my_trait_rule ? el('p', { class: 'feed-item feed-item-warn', text: asStr(v.my_trait_rule) }) : null,
+          v.my_comeback ? el('p', { class: 'small-note', text: `${t('hcComeback')}: ${asStr(v.my_comeback)}` }) : null,
+          el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
+          el('label', { for: 'hc-text', text: t('hcWriteLabel') }),
+          ta,
+          btn
+        );
+      }
+      if (ph === 'vote') {
+        if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
+        return el('section', { class: 'card card-coral' },
+          el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+          el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+          el('div', { class: 'options-grid' },
+            asArr(v.entries).map((e) => {
+              const isSelf = app.session && e.player_id === app.session.player_id;
+              return el('div', { class: 'option-card' },
+                el('span', { class: 'pill pill-peri', text: asStr(e.player_name) }),
+                el('p', { class: 'option-text', text: asStr(e.text) }),
+                e.comeback ? el('p', { class: 'small-note', text: `“${asStr(e.comeback)}”` }) : null,
+                !isTv && !isSelf ? el('div', { class: 'btn-row' },
+                  el('button', { type: 'button', class: 'btn btn-coral', disabled: v.can_vote === false, text: t('hcVoteOut'), onClick: (ev) => sendAction('vote', { choice: e.player_id }, { btn: ev.currentTarget }) }),
+                  el('button', { type: 'button', class: 'btn btn-amber', text: t('hcBravo'), onClick: (ev) => sendAction('bravo', { choice: e.player_id }, { btn: ev.currentTarget }) })
+                ) : null
+              );
+            })
+          )
+        );
+      }
+      if (ph === 'boomerang') {
+        return el('section', { class: 'card card-coral center-stage' },
+          el('span', { class: 'pill pill-amber', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+          el('h1', { class: 'prompt-headline', text: t('hcEliminated', { name: asStr(v.eliminated_name, '?') }) }),
+          el('p', { class: 'subtitle', text: `${asStr(v.eliminated_trait)} · ${asStr(v.comeback_title)}` }),
+          v.bravo_winner ? el('span', { class: 'pill pill-lime', text: `★ ${t('hcBravoWinner', { name: asStr(v.bravo_winner) })}` }) : null,
+          el('ol', { class: 'standings-list' },
+            asArr(v.entries).map((e) => el('li', { class: 'standing-row' },
+              el('span', { class: 'standing-name', text: asStr(e.player_name) }),
+              el('span', { class: 'pill pill-coral', text: t('hcVotesOut', { n: asNum(e.votes) }) }),
+              el('span', { class: 'pill pill-amber', text: `★ ${asNum(e.bravos)}` })
+            ))
+          )
+        );
+      }
+    }
+
+    /* ---- 9. SORT SPRINT ---- */
+    if (gid === 'sort_sprint') {
+      if (ph === 'place') {
+        const placed = asArr(v.placed);
+        const canPlace = !isTv && Boolean(v.is_my_turn);
+        const trackChildren = [];
+        for (let i = 0; i <= placed.length; i++) {
+          if (canPlace) {
+            trackChildren.push(el('button', {
+              type: 'button',
+              class: 'sort-insert-btn',
+              text: t('ssPlaceHere'),
+              onClick: (e) => sendAction('place', { pos: i }, { btn: e.currentTarget })
+            }));
+          }
+          if (i < placed.length) {
+            trackChildren.push(el('div', { class: 'sort-item' }, el('span', { text: `${i + 1}. ${asStr(placed[i].text)}` })));
+          }
+        }
+        return el('section', { class: 'card card-teal' },
+          el('div', { class: 'badge-row' },
+            el('span', { class: 'pill pill-teal', text: t('ssActiveTeam', { team: asStr(v.active_team_name, '?') }) }),
+            el('span', { class: 'pill pill-ghost', text: t('ssRemaining', { n: asNum(v.remaining_count) }) })
+          ),
+          el('h1', { class: 'prompt-headline', text: asStr(v.category) }),
+          el('div', { class: 'card card-amber center-stage', style: { paddingBlock: '0.9rem' } },
+            el('span', { class: 'pill pill-amber', text: t('ssCurrentItem') }),
+            el('p', { class: 'phone-prompt', text: asStr(v.current_item) })
+          ),
+          !isTv ? el('p', { class: 'subtitle', style: { textAlign: 'center' }, text: canPlace ? t('ssYourTurn') : t('ssWatchTeam', { team: asStr(v.active_team_name, '?') }) }) : null,
+          el('div', { class: 'muted', text: `▲ ${asStr(v.low_label)}` }),
+          el('div', { class: 'sort-track' }, trackChildren),
+          el('div', { class: 'muted', text: `▼ ${asStr(v.high_label)}` })
+        );
+      }
+      if (ph === 'reveal') {
+        return el('section', { class: 'card card-amber' },
+          el('div', { class: 'badge-row' },
+            el('span', { class: 'pill pill-teal', text: asStr(v.active_team_name) }),
+            el('span', { class: 'pill pill-lime', text: t('ssStreak', { n: asNum(v.longest_streak) }) }),
+            el('span', { class: 'pill pill-amber', text: t('ssTeamPoints', { n: asNum(v.team_points) }) })
+          ),
+          el('h1', { class: 'prompt-headline', text: asStr(v.category) }),
+          el('div', { class: 'sort-track' },
+            asArr(v.placed).map((it) => el('div', { class: `sort-item ${it.in_order ? 'is-good' : 'is-bad'}` },
+              el('span', { text: `${it.in_order ? '✅' : '❌'} ${asStr(it.text)}` }),
+              el('span', { class: 'pill pill-ghost', text: `#${asNum(it.true_rank)}` })
+            ))
+          )
+        );
+      }
+    }
+
+    /* ---- 10. CHORES FROM HELL ---- */
+    if (gid === 'chores_from_hell') {
+      const fScore = asNum(v.family_score);
+      const fGoal = Math.max(1, asNum(v.family_goal, 100));
+      const pct = Math.max(0, Math.min(100, (fScore / fGoal) * 100));
+      const meterBlock = el('div', { class: 'chore-meter-wrap' },
+        el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
+          el('span', { class: 'pill pill-lime', text: t('cfFamilyMeter') }),
+          el('strong', { id: 'ch-family-text', class: 'progress-stat', style: { fontSize: '1.2rem' }, text: `${fScore} / ${fGoal}` }),
+          el('span', { id: 'ch-selfish-count', class: 'pill pill-coral', text: t('cfSelfishCount', { n: asNum(v.selfish_count) }) })
+        ),
+        el('progress', { id: 'ch-family-meter', class: 'native-meter visually-hidden', value: fScore, max: fGoal }),
+        el('div', { class: 'progress-bar-lg', style: { maxInlineSize: '100%' } },
+          el('div', { id: 'ch-family-fill', class: `progress-bar-fill ${pct >= 100 ? 'is-success' : 'is-warn'}`, style: { inlineSize: `${pct}%` } })
+        ),
+        el('div', { id: 'ch-selfish-banner', class: 'selfish-banner', role: 'alert', hidden: !(v.selfish_alert || asNum(v.selfish_count) > 0), text: t('cfSelfishAlert') })
+      );
+
+      if (ph === 'day') {
+        if (isTv) {
+          const feedItems = asArr(v.recent_feed);
+          return el('section', { class: 'card card-accent' },
+            el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) })),
+            meterBlock,
+            el('h2', { class: 'section-title', text: t('cfRecentFeed') }),
+            el('ul', { id: 'ch-recent-feed', class: 'clue-feed' },
+              feedItems.length
+                ? feedItems.map((it) => el('li', { class: 'feed-item feed-item-warn', text: typeof it === 'string' ? it : asStr(it && (it.text || `${asStr(it.name)} ${asStr(it.kind)}`)) }))
+                : el('li', { class: 'muted', text: t('cfNoFeed') })
+            )
+          );
+        }
+        const task = v.my_task || {};
+        const stask = v.selfish_task || null;
+        const pclue = v.partner_clue || null;
+
+        let taskWidget = el('p', { class: 'muted', text: t('waitingOthers') });
+        if (task.id) {
+          if (task.kind === 'tap_seq') {
+            const rawSeq = Array.isArray(task.seq) ? task.seq : asStr(task.seq).split(/[,|]+/).map((s) => s.trim()).filter(Boolean);
+            const expected = rawSeq.map(String);
+            // Display shuffled deterministically once per task id
+            if (!app.choreSeqProgress[task.id]) {
+              const display = [...expected];
+              if (display.length > 1) {
+                let h = 0;
+                const tid = asStr(task.id);
+                for (let i = 0; i < tid.length; i++) h = (h * 31 + tid.charCodeAt(i)) >>> 0;
+                for (let i = display.length - 1; i > 0; i--) {
+                  h = (h * 1664525 + 1013904223) >>> 0;
+                  const j = h % (i + 1);
+                  const tmp = display[i]; display[i] = display[j]; display[j] = tmp;
+                }
+                if (display.every((x, i) => x === expected[i])) {
+                  display.push(display.shift());
+                }
+              }
+              app.choreSeqProgress[task.id] = { step: 0, display };
+            }
+            const prog = app.choreSeqProgress[task.id];
+            const statusLine = el('p', { class: 'small-note', text: t('cfSeqHint', { done: prog.step, total: expected.length }) });
+            const btns = [];
+            const seqWrap = el('div', { class: 'seq-grid' });
+            prog.display.forEach((lbl) => {
+              const b = el('button', {
+                type: 'button',
+                class: `btn btn-peri seq-btn ${expected.slice(0, prog.step).includes(lbl) ? 'is-hit' : ''}`,
+                text: lbl,
+                onClick: () => {
+                  if (lbl === expected[prog.step]) {
+                    prog.step++;
+                    b.classList.add('is-hit');
+                    statusLine.textContent = t('cfSeqHint', { done: prog.step, total: expected.length });
+                    if (prog.step >= expected.length) {
+                      sendAction('complete_task', { task_id: task.id, code: '' }, { onSuccess: () => delete app.choreSeqProgress[task.id] });
+                    }
+                  } else {
+                    prog.step = 0;
+                    btns.forEach((x) => x.classList.remove('is-hit'));
+                    statusLine.textContent = t('cfWrongStep');
+                    seqWrap.classList.remove('is-shaking');
+                    void seqWrap.offsetWidth;
+                    seqWrap.classList.add('is-shaking');
+                  }
+                }
+              });
+              btns.push(b);
+              seqWrap.appendChild(b);
+            });
+            taskWidget = el('div', { class: 'form-stack' }, statusLine, seqWrap);
+          } else {
+            // word_code or partner_handoff
+            const dk = `ch_${task.id}`;
+            const codeIn = el('input', {
+              type: 'text',
+              id: 'ch-code-in',
+              maxlength: 30,
+              autocomplete: 'off',
+              value: app.drafts[dk] || '',
+              placeholder: t('cfCodeInput'),
+              onInput: (e) => { app.drafts[dk] = e.target.value; }
+            });
+            const btn = el('button', { type: 'submit', class: 'btn btn-teal btn-xl btn-block', text: t('cfComplete') });
+            const submit = () => {
+              sendAction('complete_task', { task_id: task.id, code: codeIn.value.trim() }, { btn, onSuccess: () => { delete app.drafts[dk]; } });
+            };
+            bindImeEnter(codeIn, submit);
+            taskWidget = el('form', { class: 'form-stack', onSubmit: (e) => { e.preventDefault(); submit(); } },
+              task.kind === 'partner_handoff' && task.target_name && task.code
+                ? el('div', { class: 'feed-item feed-item-warn' }, el('strong', { text: `${t('cfRelayHint', { name: asStr(task.target_name) })} ${asStr(task.code)}` }))
+                : null,
+              task.kind === 'word_code' && task.code ? el('div', { class: 'secret-code-box', text: asStr(task.code) }) : null,
+              task.hint ? el('p', { class: 'small-note', text: asStr(task.hint) }) : null,
+              el('label', { for: 'ch-code-in', text: t('cfCodeInput') }),
+              codeIn,
+              btn
+            );
+          }
+        }
+
+        const clueBox = el('div', { id: 'ch-partner-clue-box', class: 'feed-item', hidden: !(pclue && pclue.code) },
+          el('strong', { id: 'ch-partner-clue-text', text: pclue && pclue.code ? `${t('cfPartnerClue', { name: asStr(pclue.from_name, '?') })} ${asStr(pclue.code)}` : '' })
+        );
+
+        return el('section', { class: 'form-stack' },
+          el('div', { class: 'card' },
+            el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) }),
+            meterBlock
+          ),
+          el('div', { class: 'card card-teal' },
+            el('span', { class: 'pill pill-teal', text: t('cfYourChore') }),
+            el('h1', { class: 'phone-prompt', text: asStr(task.title, t('waitingOthers')) }),
+            clueBox,
+            taskWidget
+          ),
+          stask && stask.id ? el('div', { class: 'card card-coral' },
+            el('span', { class: 'pill pill-coral', text: `😈 ${t('cfSelfishOffer')}` }),
+            el('p', { class: 'subtitle', text: asStr(stask.title) }),
+            el('button', {
+              type: 'button',
+              class: 'btn btn-coral btn-xl btn-block',
+              text: t('cfDoSelfish', { n: asNum(stask.reward, 300) }),
+              onClick: (e) => sendAction('do_selfish', { task_id: stask.id }, { btn: e.currentTarget })
+            })
+          ) : null
+        );
+      }
+      if (ph === 'day_summary') {
+        return el('section', { class: `card ${v.survived ? 'card-teal' : 'card-coral'} center-stage` },
+          el('div', { class: 'big-emoji', text: v.survived ? '🎉' : '💥' }),
+          el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) }),
+          el('h1', { class: 'stage-title', text: v.survived ? t('cfSurvived') : t('cfFailed') }),
+          meterBlock,
+          el('div', { class: 'badge-row' },
+            v.mvp_name ? el('span', { class: 'pill pill-lime', text: t('cfMvp', { name: asStr(v.mvp_name) }) }) : null,
+            v.selfish_name ? el('span', { class: 'pill pill-coral', text: t('cfMostSelfish', { name: asStr(v.selfish_name) }) }) : null
+          )
+        );
+      }
+    }
+
+    /* Fallback generic view if a phase name is unexpected */
+    return el('section', { class: 'card center-stage' },
+      el('h1', { class: 'stage-title', text: asStr(st.game_title, gameTitle(gid)) }),
+      el('p', { class: 'subtitle', text: ph || t('watchTv') })
+    );
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 13. TV Stage Renderer                                              */
+  /* ------------------------------------------------------------------ */
+  function updateTvTopbarControls() {
+    const langBtn = document.getElementById('tv-lang-btn');
+    if (langBtn) langBtn.textContent = t('switchLang');
+    const audioBtn = document.getElementById('tv-audio-btn');
+    if (audioBtn) {
+      audioBtn.textContent = SFX.muted ? '🔇' : '🔊';
+      audioBtn.setAttribute('aria-pressed', SFX.muted ? 'false' : 'true');
+      audioBtn.setAttribute('aria-label', SFX.muted ? t('audioOff') : t('audioOn'));
+    }
+    const voiceBtn = document.getElementById('tv-voice-btn');
+    if (voiceBtn) {
+      voiceBtn.textContent = VOICE.enabled ? '🎙️' : '🔕';
+      voiceBtn.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false');
+      voiceBtn.setAttribute('aria-label', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'));
+    }
+    const skipBtn = document.getElementById('tv-skip-btn');
+    if (skipBtn) skipBtn.textContent = t('skip');
+    const lobbyBtn = document.getElementById('tv-lobby-btn');
+    if (lobbyBtn) lobbyBtn.textContent = t('lobby');
+  }
+
+  function renderTV(st) {
+    const topbar = document.getElementById('tv-topbar');
+    const main = document.getElementById('stage-main');
+    if (!main) return;
+    const isLobby = st.phase === 'lobby' || st.game_id === 'lobby';
+    if (topbar) topbar.hidden = isLobby;
+    if (!isLobby) {
+      const gt = document.getElementById('tv-game-title');
+      if (gt) gt.textContent = asStr(st.game_title, gameTitle(st.game_id));
+      const rb = document.getElementById('tv-round-badge');
+      if (rb) {
+        rb.textContent = asNum(st.total_rounds) > 0
+          ? t('roundLabel', { r: asNum(st.round, 1), t: asNum(st.total_rounds) })
+          : t('roundSingle', { r: asNum(st.round, 1) });
+      }
+      const rm = document.getElementById('tv-room-mini');
+      if (rm) rm.textContent = app.room;
+      updateTvTopbarControls();
+    }
+
+    const key = computeScreenKey(st);
+    if (key === app.lastScreenKey) {
+      patchLiveAreas(st);
+      return;
+    }
+    app.lastScreenKey = key;
+
+    if (isLobby) {
+      const proto = window.location.protocol === 'https:' ? 'https:' : 'http:';
+      const joinUrl = `${proto}//${window.location.host}/?room=${app.room}`;
+      const qr = buildQrSvg(joinUrl, `${t('scanToJoin')} ${joinUrl}`);
+      const langBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-chip btn-secondary',
+        text: app.lang === 'es' ? '🇺🇸 EN' : '🇲🇽 ES-MX',
+        onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' })
+      });
+      const audioBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-chip btn-secondary',
+        'aria-pressed': SFX.muted ? 'false' : 'true',
+        text: SFX.muted ? `🔇 ${t('audioOff')}` : `🔊 ${t('audioOn')}`,
+        onClick: (e) => {
+          SFX.unlock();
+          SFX.muted = !SFX.muted;
+          try { localStorage.setItem(AUDIO_MUTE_KEY, SFX.muted ? '1' : '0'); } catch {}
+          e.currentTarget.textContent = SFX.muted ? `🔇 ${t('audioOff')}` : `🔊 ${t('audioOn')}`;
+          e.currentTarget.setAttribute('aria-pressed', SFX.muted ? 'false' : 'true');
+          if (!SFX.muted) SFX.play('join');
+        }
+      });
+      const voiceBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-chip btn-secondary',
+        'aria-pressed': VOICE.enabled ? 'true' : 'false',
+        text: VOICE.enabled ? `🎙️ ${t('hostVoiceOn')}` : `🔕 ${t('hostVoiceOff')}`,
+        onClick: (e) => {
+          VOICE.enabled = !VOICE.enabled;
+          if (!VOICE.enabled) VOICE.stop();
+          e.currentTarget.textContent = VOICE.enabled ? `🎙️ ${t('hostVoiceOn')}` : `🔕 ${t('hostVoiceOff')}`;
+          e.currentTarget.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false');
+          if (VOICE.enabled) VOICE.speak(`${t('appTitle')}. ${t('roomCode')} ${app.room.split('').join(' ')}`, app.lang);
+        }
+      });
+
+      const content = el('div', { class: 'tv-lobby-shell' },
+        el('div', { class: 'tv-lobby-header' },
+          el('div', { class: 'tv-lobby-title-group' },
+            el('h1', { class: 'brand-display', text: t('appTitle') }),
+            el('p', { class: 'subtitle', text: t('lobbyTag') })
+          ),
+          el('div', { class: 'btn-row' }, langBtn, audioBtn, voiceBtn)
+        ),
+        el('div', { class: 'tv-lobby-grid' },
+          el('section', { class: 'card join-panel' },
+            el('span', { class: 'pill pill-teal', text: t('roomCode') }),
+            el('div', { class: 'room-code-giant', text: app.room }),
+            el('div', { class: 'qr-frame' }, qr),
+            el('p', { class: 'small-note', text: t('scanToJoin') }),
+            el('p', { class: 'join-url-hint', text: `${window.location.host}/?room=${app.room}` })
+          ),
+          el('div', { class: 'form-stack' },
+            el('section', { class: 'card' },
+              el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
+              asArr(st.players).length
+                ? buildPlayerChips(st.players, false, false)
+                : el('div', { id: 'live-players-grid', class: 'players-grid' }, el('p', { class: 'muted', text: t('waitingPlayers') }))
+            ),
+            el('section', { class: 'card' },
+              el('h2', { class: 'section-title', text: t('chooseGame') }),
+              buildGameCards(st.view && st.view.games, st.selected_game, (id) => sendAction('select_game', { game: id }))
+            )
+          )
+        )
+      );
+      replaceChildrenSafe(main, content);
+      return;
+    }
+
+    replaceChildrenSafe(main, renderGameView(st, true));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 14. Phone Controller Renderer                                      */
+  /* ------------------------------------------------------------------ */
+  function renderPhoneJoin() {
+    const topbar = document.getElementById('phone-topbar');
+    if (topbar) topbar.hidden = true;
+    const main = document.getElementById('phone-main');
+    if (!main) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const urlRoom = (params.get('room') || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4);
+    const roomIn = el('input', {
+      type: 'text',
+      id: 'room-input',
+      name: 'room',
+      class: 'room-code-input',
+      maxlength: 4,
+      required: true,
+      autocomplete: 'off',
+      autocorrect: 'off',
+      autocapitalize: 'characters',
+      spellcheck: 'false',
+      enterkeyhint: 'next',
+      placeholder: t('roomPlaceholder'),
+      value: urlRoom || app.drafts.joinRoom || '',
+      onInput: (e) => {
+        const up = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+        e.target.value = up;
+        app.drafts.joinRoom = up;
+        roomIn.removeAttribute('aria-invalid');
+        errBox.hidden = true;
+      }
+    });
+    const nameIn = el('input', {
+      type: 'text',
+      id: 'name-input',
+      name: 'name',
+      maxlength: 16,
+      required: true,
+      autocomplete: 'nickname',
+      enterkeyhint: 'go',
+      placeholder: t('namePlaceholder'),
+      value: app.drafts.joinName || '',
+      onInput: (e) => {
+        app.drafts.joinName = e.target.value;
+        nameIn.removeAttribute('aria-invalid');
+        errBox.hidden = true;
+      }
+    });
+    const errBox = el('div', { class: 'field-error', role: 'alert', hidden: !app.joinError, text: app.joinError });
+    const joinBtn = el('button', { type: 'submit', id: 'join-btn', class: 'btn btn-primary btn-xl btn-block', text: t('joinBtn') });
+
+    const doJoin = async () => {
+      const code = roomIn.value.trim().toUpperCase();
+      const name = nameIn.value.trim();
+      if (code.length !== 4) {
+        errBox.hidden = false; errBox.textContent = t('invalidRoom');
+        roomIn.setAttribute('aria-invalid', 'true'); roomIn.focus();
+        return;
+      }
+      if (!name) {
+        errBox.hidden = false; errBox.textContent = t('invalidName');
+        nameIn.setAttribute('aria-invalid', 'true'); nameIn.focus();
+        return;
+      }
+      joinBtn.disabled = true;
+      joinBtn.textContent = t('joining');
+      try {
+        const res = await postJson(apiUrl('/api/room/join'), { room: code, name });
+        if (!res.ok) {
+          errBox.hidden = false;
+          errBox.textContent = res.data.message || res.data.error || t('roomExpired');
+          joinBtn.disabled = false;
+          joinBtn.textContent = t('joinBtn');
+          return;
+        }
+        const sess = {
+          room: asStr(res.data.room_code, code).toUpperCase(),
+          player_id: asStr(res.data.player_id),
+          token: asStr(res.data.token),
+          name: asStr(res.data.name, name)
+        };
+        saveSession(sess);
+        app.room = sess.room;
+        app.version = 0;
+        app.lastScreenKey = '';
+        app.joinError = '';
+        delete app.drafts.joinRoom;
+        schedulePoll(10);
+      } catch {
+        errBox.hidden = false;
+        errBox.textContent = t('connectionLost');
+        joinBtn.disabled = false;
+        joinBtn.textContent = t('joinBtn');
+      }
+    };
+
+    bindImeEnter(nameIn, doJoin);
+    const form = el('form', { class: 'card form-stack', onSubmit: (e) => { e.preventDefault(); doJoin(); } },
+      el('div', { style: { textAlign: 'center' } },
+        el('h1', { class: 'brand-display brand-display-sm', text: t('appTitle') }),
+        el('p', { class: 'subtitle', text: t('joinSubtitle') })
+      ),
+      el('div', { class: 'field' }, el('label', { for: 'room-input', text: t('roomLabel') }), roomIn),
+      el('div', { class: 'field' }, el('label', { for: 'name-input', text: t('nameLabel') }), nameIn),
+      errBox,
+      joinBtn
+    );
+
+    const serverIn = el('input', {
+      type: 'text',
+      id: 'server-url-input',
+      name: 'server_url',
+      autocomplete: 'off',
+      autocorrect: 'off',
+      autocapitalize: 'none',
+      spellcheck: 'false',
+      placeholder: t('serverUrlPlaceholder'),
+      value: app.serverBase || ''
+    });
+    const serverStatus = el('p', { class: 'small-note', text: app.serverBase ? `→ ${app.serverBase}` : '' });
+    const serverForm = el('form', {
+      class: 'form-stack',
+      onSubmit: (e) => {
+        e.preventDefault();
+        const raw = serverIn.value.trim();
+        if (!raw) {
+          saveServerBase('');
+          serverStatus.textContent = '';
+          showToast(t('serverSaved'), 'ok');
+          return;
+        }
+        const cleaned = saveServerBase(raw);
+        if (!cleaned) {
+          serverStatus.textContent = t('serverUrlPlaceholder');
+          serverIn.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        serverIn.removeAttribute('aria-invalid');
+        serverIn.value = cleaned;
+        serverStatus.textContent = `→ ${cleaned}`;
+        showToast(t('serverSaved'), 'ok');
+      }
+    },
+      el('div', { class: 'field' }, el('label', { for: 'server-url-input', text: t('serverUrlLabel') }), serverIn),
+      el('button', { type: 'submit', class: 'btn btn-secondary btn-block', text: t('serverSave') }),
+      serverStatus
+    );
+    const serverBox = el('details', { class: 'server-details', open: IS_TAURI || Boolean(app.serverBase) },
+      el('summary', { text: t('serverSettings') }),
+      serverForm
+    );
+
+    const langToggle = el('button', {
+      type: 'button',
+      class: 'btn btn-ghost btn-chip',
+      style: { alignSelf: 'center' },
+      text: app.lang === 'es' ? '🇺🇸 English' : '🇲🇽 Español (MX)',
+      onClick: () => { app.lang = app.lang === 'es' ? 'en' : 'es'; document.documentElement.lang = app.lang === 'es' ? 'es-MX' : 'en'; renderPhoneJoin(); }
+    });
+    replaceChildrenSafe(main, form, serverBox, langToggle);
+  }
+
+  function renderPhone(st) {
+    const topbar = document.getElementById('phone-topbar');
+    const main = document.getElementById('phone-main');
+    if (!main) return;
+    const me = getMe(st);
+    if (topbar) {
+      topbar.hidden = false;
+      const av = document.getElementById('phone-player-avatar');
+      if (av && me) { av.textContent = asStr(me.avatar, '😀'); av.style.backgroundColor = asStr(me.color, '#7c6cff'); }
+      const nm = document.getElementById('phone-player-name');
+      if (nm && me) nm.textContent = asStr(me.name);
+      const mt = document.getElementById('phone-player-meta');
+      if (mt) mt.textContent = `${app.room} · ${me && me.is_vip ? t('vipBadge') + ' · ' : ''}${gameTitle(st.game_id)}`;
+      const sc = document.getElementById('phone-score-badge');
+      if (sc && me) sc.textContent = String(asNum(me.score));
+    }
+
+    const key = computeScreenKey(st);
+    if (key === app.lastScreenKey) {
+      patchLiveAreas(st);
+      return;
+    }
+    app.lastScreenKey = key;
+
+    const isLobby = st.phase === 'lobby' || st.game_id === 'lobby';
+    if (isLobby) {
+      const vip = getVip(st);
+      const isVip = Boolean(me && me.is_vip);
+      const canStart = asArr(st.players).length >= 2;
+      if (isVip) {
+        replaceChildrenSafe(main,
+          el('section', { class: 'card card-amber' },
+            el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
+              el('span', { class: 'pill pill-amber', text: `👑 ${t('youAreVip')}` }),
+              el('button', {
+                type: 'button',
+                class: 'btn btn-chip btn-secondary',
+                text: app.lang === 'es' ? '🇺🇸 EN' : '🇲🇽 ES',
+                onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' })
+              })
+            ),
+            el('button', {
+              type: 'button',
+              id: 'phone-start-btn',
+              class: 'btn btn-primary btn-xl btn-block',
+              disabled: !canStart,
+              text: canStart ? `${t('startGame')} · ${gameTitle(st.selected_game)}` : t('needTwoPlayers'),
+              onClick: (e) => sendAction('start_game', { game: st.selected_game }, { btn: e.currentTarget })
+            })
+          ),
+          el('section', { class: 'card' },
+            el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
+            buildPlayerChips(st.players, false, false)
+          ),
+          el('section', { class: 'card' },
+            el('h2', { class: 'section-title', text: t('chooseGame') }),
+            buildGameCards(st.view && st.view.games, st.selected_game, (id) => sendAction('select_game', { game: id }), true)
+          )
+        );
+      } else {
+        replaceChildrenSafe(main,
+          el('section', { class: 'card card-accent center-stage' },
+            el('div', { class: 'big-emoji', text: GAME_META[st.selected_game]?.icon || '🎉' }),
+            el('h1', { class: 'stage-title', text: gameTitle(st.selected_game) }),
+            el('p', { class: 'subtitle', id: 'live-wait-vip', text: t('waitForVip', { vip: vip ? vip.name : 'VIP', game: gameTitle(st.selected_game) }) })
+          ),
+          el('section', { class: 'card' },
+            el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
+            buildPlayerChips(st.players, false, false)
+          )
+        );
+      }
+      return;
+    }
+
+    replaceChildrenSafe(main, renderGameView(st, false));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 15. Boot & Host Controls Wiring                                    */
+  /* ------------------------------------------------------------------ */
+  function initTv() {
+    const langBtn = document.getElementById('tv-lang-btn');
+    if (langBtn) langBtn.addEventListener('click', () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }));
+    const audioBtn = document.getElementById('tv-audio-btn');
+    if (audioBtn) audioBtn.addEventListener('click', () => {
+      SFX.unlock();
+      SFX.muted = !SFX.muted;
+      try { localStorage.setItem(AUDIO_MUTE_KEY, SFX.muted ? '1' : '0'); } catch {}
+      updateTvTopbarControls();
+      if (!SFX.muted) SFX.play('join');
+    });
+    const voiceBtn = document.getElementById('tv-voice-btn');
+    if (voiceBtn) voiceBtn.addEventListener('click', () => {
+      VOICE.enabled = !VOICE.enabled;
+      if (!VOICE.enabled) VOICE.stop();
+      updateTvTopbarControls();
+    });
+    const skipBtn = document.getElementById('tv-skip-btn');
+    if (skipBtn) skipBtn.addEventListener('click', () => sendAction('skip_timer', {}));
+    const lobbyBtn = document.getElementById('tv-lobby-btn');
+    if (lobbyBtn) lobbyBtn.addEventListener('click', () => sendAction('back_to_lobby', {}));
+
+    const params = new URLSearchParams(window.location.search);
+    const paramRoom = (params.get('room') || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4);
+    const saved = paramRoom || loadTvRoom();
+    if (saved) {
+      app.room = saved;
+      saveTvRoom(saved);
+      schedulePoll(10);
+    } else {
+      createTvRoom();
+    }
+  }
+
+  function initPhone() {
+    const leaveBtn = document.getElementById('phone-leave-btn');
+    const dialog = document.getElementById('leave-dialog');
+    const cancelBtn = document.getElementById('leave-cancel-btn');
+    const confirmBtn = document.getElementById('leave-confirm-btn');
+    if (leaveBtn && dialog) {
+      leaveBtn.addEventListener('click', () => {
+        document.getElementById('leave-dialog-title').textContent = t('leaveTitle');
+        document.getElementById('leave-dialog-body').textContent = t('leaveBody');
+        cancelBtn.textContent = t('stay');
+        confirmBtn.textContent = t('leave');
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else { saveSession(null); app.room = ''; app.state = null; app.lastScreenKey = ''; renderPhoneJoin(); }
+      });
+    }
+    if (cancelBtn && dialog) cancelBtn.addEventListener('click', () => dialog.close());
+    if (confirmBtn && dialog) confirmBtn.addEventListener('click', () => {
+      dialog.close();
+      clearTimeout(app.pollTimer);
+      saveSession(null);
+      app.room = '';
+      app.state = null;
+      app.version = 0;
+      app.lastScreenKey = '';
+      app.joinError = '';
+      renderPhoneJoin();
+    });
+
+    const saved = loadSession();
+    const params = new URLSearchParams(window.location.search);
+    const urlRoom = (params.get('room') || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4);
+    if (saved && (!urlRoom || urlRoom === saved.room)) {
+      app.session = saved;
+      app.room = saved.room;
+      schedulePoll(10);
+    } else {
+      renderPhoneJoin();
+    }
+  }
+
+  app.serverBase = loadServerBase();
+  applyBendLayout();
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(applyBendLayout);
+  }, { passive: true });
+
+  if (ROLE === 'tv') {
+    bootStage3D();
+    initTv();
+  } else {
+    initPhone();
+  }
+})();

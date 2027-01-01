@@ -1,0 +1,522 @@
+[
+  {
+    "id": "vs_01",
+    "en": "An excuse for arriving late",
+    "es": "Una excusa para llegar tarde",
+    "sub_en": "Totally believable|Absolute sci-fi",
+    "sub_es": "Totalmente creíble|Pura ciencia ficción",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_02",
+    "en": "A birthday gift for your boss",
+    "es": "Un regalo de cumpleaños para tu jefe",
+    "sub_en": "Safe & polite|Instant HR meeting",
+    "sub_es": "Seguro y amable|Cita directa con RH",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_03",
+    "en": "A topping on a slice of pizza",
+    "es": "Un ingrediente para una rebanada de pizza",
+    "sub_en": "Delicious classic|Call the food police",
+    "sub_es": "Clásico delicioso|Llamen a la policía culinaria",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_04",
+    "en": "Something you hear on an airplane",
+    "es": "Algo que escuchas en un avión",
+    "sub_en": "Totally calming|Grab the parachute",
+    "sub_es": "Súper tranquilizador|Agarra el paracaídas",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_05",
+    "en": "An everyday annoyance",
+    "es": "Una molestia cotidiana",
+    "sub_en": "Mild shrug|Ruin the whole week",
+    "sub_es": "Ni te importa|Te arruina toda la semana",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_06",
+    "en": "A Sunday afternoon activity",
+    "es": "Una actividad de domingo",
+    "sub_en": "Pure couch nap|Extreme adrenaline",
+    "sub_es": "Siesta total en sillón|Adrenalina extrema",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_07",
+    "en": "A secret superpower",
+    "es": "Un superpoder secreto",
+    "sub_en": "Barely useful|Saves the universe",
+    "sub_es": "Casi no sirve|Salva el universo",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_08",
+    "en": "A pet to keep in an apartment",
+    "es": "Una mascota para tener en departamento",
+    "sub_en": "Zero trouble|Eviction notice today",
+    "sub_es": "Cero problemas|Desalojo hoy mismo",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_09",
+    "en": "A snack at the movie theater",
+    "es": "Una botana para llevar al cine",
+    "sub_en": "Silent & sneaky|Wakes the projectionist",
+    "sub_es": "Silenciosa y discreta|Despierta a toda la sala",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_10",
+    "en": "A text message from your mom",
+    "es": "Un mensaje de texto de tu mamá",
+    "sub_en": "Sweet & chill|We need to talk",
+    "sub_es": "Tierno y tranquilo|Tenemos que hablar",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_11",
+    "en": "A sound coming from your car",
+    "es": "Un ruido que sale de tu coche",
+    "sub_en": "Just turn the radio up|Sell it immediately",
+    "sub_es": "Súbele al radio y ya|Véndelo de inmediato",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_12",
+    "en": "A name for a tiny chihuahua",
+    "es": "Un nombre para un chihuahua chiquito",
+    "sub_en": "Adorable fluff|Ancient warlord",
+    "sub_es": "Ternura total|Señor de la guerra",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_13",
+    "en": "A breakfast food at 2 AM",
+    "es": "Un antojo de madrugada a las 2 AM",
+    "sub_en": "Smart & light|Regret by sunrise",
+    "sub_es": "Ligero y sensato|Arrepentimiento al amanecer",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_14",
+    "en": "A karaoke song choice",
+    "es": "Una canción para cantar en el karaoke",
+    "sub_en": "Crowd favorite|Instant awkward silence",
+    "sub_es": "Favorita de todos|Silencio incómodo total",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_15",
+    "en": "A reason to leave a party early",
+    "es": "Un pretexto para irte temprano de la fiesta",
+    "sub_en": "Totally respectable|Laughably transparent",
+    "sub_es": "Muy respetable|Se nota la mentira a leguas",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_16",
+    "en": "A compliment from a stranger",
+    "es": "Un cumplido de un desconocido",
+    "sub_en": "Wholesome smile|Mildly confusing",
+    "sub_es": "Súper lindo|Medio desconcertante",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write10"
+  },
+  {
+    "id": "vs_17",
+    "en": "Draw a creature's spookiness level",
+    "es": "Dibuja qué tanto miedo da esta criatura",
+    "sub_en": "Cuddly plushie|Run for the hills",
+    "sub_es": "Peluche apapachable|Corre por tu vida",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_18",
+    "en": "Draw a hat's fancy factor",
+    "es": "Dibuja qué tan elegante es este sombrero",
+    "sub_en": "Mowing the lawn|Royal gala ready",
+    "sub_es": "Para cortar el pasto|Gala de la realeza",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_19",
+    "en": "Draw a sandwich's messiness",
+    "es": "Dibuja qué tan desastroso es este sándwich",
+    "sub_en": "Neat lunchbox|Needs a bib and hose",
+    "sub_es": "Limpio y ordenado|Ocupa babero y manguera",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_20",
+    "en": "Draw a weather forecast",
+    "es": "Dibuja el pronóstico del clima",
+    "sub_en": "Picnic perfection|Stay indoors forever",
+    "sub_es": "Día perfecto de parque|No salgas ni a la esquina",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_21",
+    "en": "Draw a face reacting to food",
+    "es": "Dibuja una cara probando comida",
+    "sub_en": "Chef's masterpiece|Never eating again",
+    "sub_es": "Obra maestra del chef|Jamás vuelvo a comer",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_22",
+    "en": "Draw a mode of transportation",
+    "es": "Dibuja un medio de transporte",
+    "sub_en": "Slow Sunday stroll|Breaks the sound barrier",
+    "sub_es": "Paseo súper lento|Rompe la barrera del sonido",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_23",
+    "en": "Draw a house's coziness",
+    "es": "Dibuja qué tan acogedora es esta casa",
+    "sub_en": "Creepy & drafty|Warm cocoa paradise",
+    "sub_es": "Fría y tenebrosa|Paraíso con chocolate caliente",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_24",
+    "en": "Draw a dance move's energy",
+    "es": "Dibuja la energía de un paso de baile",
+    "sub_en": "Slight head nod|Full confetti explosion",
+    "sub_es": "Apenas mueve la cabeza|Explosión de confeti",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_25",
+    "en": "Draw a robot's helpfulness",
+    "es": "Dibuja qué tan útil es este robot",
+    "sub_en": "Barely blinks|Runs the whole house",
+    "sub_es": "Apenas parpadea|Controla toda la casa",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_26",
+    "en": "Draw a cactus's attitude",
+    "es": "Dibuja la actitud de un cactus",
+    "sub_en": "Chill desk buddy|Touch me and regret it",
+    "sub_es": "Compa relajado|Me tocas y te arrepientes",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_27",
+    "en": "Draw a bridge you have to cross",
+    "es": "Dibuja un puente que debes cruzar",
+    "sub_en": "Rock-solid concrete|Two twigs and a prayer",
+    "sub_es": "Concreto súper firme|Dos palitos y pura fe",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_28",
+    "en": "Draw an ice cream cone",
+    "es": "Dibuja un cono de helado",
+    "sub_en": "Tiny polite scoop|Leaning tower of sugar",
+    "sub_es": "Bolita súper discreta|Torre inclinada de azúcar",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw10"
+  },
+  {
+    "id": "vs_29",
+    "en": "How charged is your battery?",
+    "es": "¿Qué tan cargada está tu batería?",
+    "sub_en": "0% Dead zone|100% Fully charged",
+    "sub_es": "0% Sin energía|100% Al máximo poder",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_30",
+    "en": "A chili pepper heat rating",
+    "es": "Qué tanto pica una salsa o platillo",
+    "sub_en": "0% Plain milk|100% Volcanic lava",
+    "sub_es": "0% Leche tibia|100% Lava volcánica",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_31",
+    "en": "A vacation relaxation meter",
+    "es": "Nivel de relajación en unas vacaciones",
+    "sub_en": "0% Missed flight chaos|100% Hammock bliss",
+    "sub_es": "0% Caos de vuelo perdido|100% Hamaca eterna",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_32",
+    "en": "Chance you'd survive a zombie day",
+    "es": "Probabilidad de sobrevivir un día zombi",
+    "sub_en": "0% First snack|100% Action hero",
+    "sub_es": "0% Primero en caer|100% Héroe de película",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_33",
+    "en": "How fancy is a dinner date?",
+    "es": "Qué tan elegante es esta cita para cenar",
+    "sub_en": "0% Curbside paper bag|100% Violin tuxedo gala",
+    "sub_es": "0% Bolsita en la banqueta|100% Smoking y violín",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_34",
+    "en": "How dramatic is a soap opera line?",
+    "es": "Nivel de drama de una frase de telenovela",
+    "sub_en": "0% Mild shrug|100% Full tissue box",
+    "sub_es": "0% Sin chiste|100% Caja entera de pañuelos",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_35",
+    "en": "How clean is a bedroom?",
+    "es": "Qué tan limpio está un cuarto",
+    "sub_en": "0% Clothes avalanche|100% Magazine photoshoot",
+    "sub_es": "0% Avalancha de ropa|100% Foto de revista",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_36",
+    "en": "How trustworthy is a neighborhood rumor?",
+    "es": "Qué tan confiable es un chisme vecinal",
+    "sub_en": "0% Pure fantasy|100% Signed contract",
+    "sub_es": "0% Pura fantasía|100% Notariado ante juez",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_37",
+    "en": "How loud is a household chore?",
+    "es": "Qué tan ruidosa es una tarea del hogar",
+    "sub_en": "0% Feather quiet|100% Jet engine",
+    "sub_es": "0% Silencio total|100% Turbina de avión",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_38",
+    "en": "How nostalgic is a childhood thing?",
+    "es": "Qué tanta nostalgia da algo de tu infancia",
+    "sub_en": "0% Bought yesterday|100% Time machine unlocked",
+    "sub_es": "0% Es de ayer|100% Máquina del tiempo directa",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_39",
+    "en": "How epic is a weekend plan?",
+    "es": "Qué tan épico es un plan de fin de semana",
+    "sub_en": "0% Folding laundry|100% World tour debut",
+    "sub_es": "0% Doblar ropa|100% Gira mundial histórica",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_40",
+    "en": "How caffeinated is your morning?",
+    "es": "Nivel de cafeína de tu mañana",
+    "sub_en": "0% Herbal zen|100% Vibrating through walls",
+    "sub_es": "0% Té zen relajado|100% Vibrando a mil",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "write100"
+  },
+  {
+    "id": "vs_41",
+    "en": "Draw a battery meter metaphor",
+    "es": "Dibuja una metáfora de energía",
+    "sub_en": "0% Completely flat|100% Supercharged lightning",
+    "sub_es": "0% Totalmente agotado|100% Rayo supercargado",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_42",
+    "en": "Draw a temperature vibe",
+    "es": "Dibuja la vibra de la temperatura",
+    "sub_en": "0% Arctic freeze|100% Desert sun",
+    "sub_es": "0% Hielo ártico|100% Sol del desierto",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_43",
+    "en": "Draw a cat's mood percent",
+    "es": "Dibuja el porcentaje de humor de un gato",
+    "sub_en": "0% Plotting chaos|100% Purring angel",
+    "sub_es": "0% Planeando caos|100% Angelito ronroneando",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_44",
+    "en": "Draw how full a party table is",
+    "es": "Dibuja qué tan llena está una mesa de fiesta",
+    "sub_en": "0% Empty crumbs|100% Overflowing feast",
+    "sub_es": "0% Puras migajas|100% Banquete desbordado",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_45",
+    "en": "Draw how tall a stack of books is",
+    "es": "Dibuja qué tan alta es una pila de libros",
+    "sub_en": "0% Flat floor|100% Touching the moon",
+    "sub_es": "0% A ras del suelo|100% Llega hasta la luna",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_46",
+    "en": "Draw a volume level",
+    "es": "Dibuja un nivel de volumen",
+    "sub_en": "0% Library whisper|100% Stadium speakers",
+    "sub_es": "0% Susurro de biblioteca|100% Bocinas de estadio",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_47",
+    "en": "Draw a plant's happiness",
+    "es": "Dibuja qué tan feliz está una planta",
+    "sub_en": "0% Crispy twig|100% Jungle bloom",
+    "sub_es": "0% Ramita seca|100% Selva floreciendo",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_48",
+    "en": "Draw a crowd size",
+    "es": "Dibuja el tamaño de un público",
+    "sub_en": "0% Empty chair|100% Sold-out festival",
+    "sub_es": "0% Silla vacía|100% Festival lleno total",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_49",
+    "en": "Draw how chaotic a kitchen looks",
+    "es": "Dibuja qué tan caótica se ve una cocina",
+    "sub_en": "0% Spotless shine|100% Spaghetti tornado",
+    "sub_es": "0% Brillando de limpia|100% Tornado de espagueti",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_50",
+    "en": "Draw how bright a night scene is",
+    "es": "Dibuja cuánto brilla una escena nocturna",
+    "sub_en": "0% Pitch black|100% Bright full spotlight",
+    "sub_es": "0% Oscuridad total|100% Reflector brillante",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_51",
+    "en": "Draw a speedometer reading",
+    "es": "Dibuja qué marca el velocímetro",
+    "sub_en": "0% Snail parked|100% Rocket blur",
+    "sub_es": "0% Caracol estacionado|100% Cohete borroso",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  },
+  {
+    "id": "vs_52",
+    "en": "Draw how tangled a cable is",
+    "es": "Dibuja qué tan enredado está un cable",
+    "sub_en": "0% Laser straight|100% Impossible maze",
+    "sub_es": "0% Recto como láser|100% Laberinto imposible",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "draw100"
+  }
+]

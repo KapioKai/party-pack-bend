@@ -1,0 +1,542 @@
+[
+  {
+    "id": "hc_t01",
+    "en": "The Dramatic Whisperer",
+    "es": "El Susurrador Dramático",
+    "sub_en": "Speak as if every grocery run is a spy mission.",
+    "sub_es": "Habla como si ir al súper fuera una misión de espías.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t02",
+    "en": "The Secret Napper",
+    "es": "El Campeón de la Siesta",
+    "sub_en": "Insist you were 'just resting your eyes' during every crisis.",
+    "sub_es": "Insiste en que solo 'descansabas la vista' durante el caos.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t03",
+    "en": "The Snack Diplomat",
+    "es": "El Diplomático de las Botanas",
+    "sub_en": "Try to solve every argument by offering chips or tacos.",
+    "sub_es": "Intenta resolver todo pleito ofreciendo papitas o tacos.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t04",
+    "en": "The Overly Formal Butler",
+    "es": "El Mayordomo Hiperformal",
+    "sub_en": "Sound extraordinarily polite even while totally blaming others.",
+    "sub_es": "Sé súper elegante incluso al echarle la culpa a otros.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t05",
+    "en": "The Wi-Fi Blamer",
+    "es": "El Culpa-Wi-Fi",
+    "sub_en": "Find a way to blame bad internet for every problem.",
+    "sub_es": "Encuentra cómo culpar al mal internet por todo problema.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t06",
+    "en": "The Houseplant Defender",
+    "es": "El Defensor de las Plantas",
+    "sub_en": "Worry more about the fern's feelings than any human's.",
+    "sub_es": "Preocúpate más por el helecho que por tus roomies.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t07",
+    "en": "The Reality Show Narrator",
+    "es": "El Narrador de Telenovela",
+    "sub_en": "React to tiny chores with giant soap-opera gasps.",
+    "sub_es": "Reacciona a tareas simples con drama de telenovela.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t08",
+    "en": "The Strict Spreadsheet Boss",
+    "es": "El Fan del Excel",
+    "sub_en": "Bring up charts, schedules, or bylaws at the worst moments.",
+    "sub_es": "Menciona tablas, horarios o reglamentos en el peor momento.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t09",
+    "en": "The Midnight Baker",
+    "es": "El Panadero Nocturno",
+    "sub_en": "Casually mention making cupcakes at 3 AM as your alibi.",
+    "sub_es": "Usa 'estaba horneando a las 3 AM' como tu coartada.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t10",
+    "en": "The Conspiracy Optimist",
+    "es": "El Conspiranoico Alegre",
+    "sub_en": "Claim the mystery culprit is definitely a clever raccoon.",
+    "sub_es": "Asegura que el culpable es claramente un mapache listo.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t11",
+    "en": "The Accidental Guru",
+    "es": "El Gurú Accidental",
+    "sub_en": "Turn mundane house drama into fake inspirational wisdom.",
+    "sub_es": "Convierte el drama casero en sabiduría zen falsa.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t12",
+    "en": "The Chaotic Coupon Hunter",
+    "es": "El Cazador de Cupones",
+    "sub_en": "Explain every bizarre decision by citing a great discount.",
+    "sub_es": "Justifica cada decisión rara diciendo que estaba en oferta.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t13",
+    "en": "The Fake Lawyer",
+    "es": "El Abogado Improvisado",
+    "sub_en": "Shout 'Objection!' and argue silly loopholes.",
+    "sub_es": "Grita '¡Objeción!' y defiende huecos absurdos en las reglas.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t14",
+    "en": "The Loud Alibi Guy",
+    "es": "El De La Coartada Sospechosa",
+    "sub_en": "Volunteer way too much detail nobody asked for.",
+    "sub_es": "Da demasiados detalles de tu coartada sin que te pregunten.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t15",
+    "en": "The Chill Surfer",
+    "es": "El Relax Extremo",
+    "sub_en": "Downplay disasters as 'totally minor vibes'.",
+    "sub_es": "Minimiza los desastres diciendo que 'todo fluye tranqui'.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t16",
+    "en": "The Hobby Magician",
+    "es": "El Mago Aficionado",
+    "sub_en": "Claim the missing item simply vanished in a failed trick.",
+    "sub_es": "Asegura que el objeto perdido desapareció en un truco.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t17",
+    "en": "The Weather Obsessed",
+    "es": "El Obsesivo del Clima",
+    "sub_en": "Blame humidity or wind speed for household chaos.",
+    "sub_es": "Culpa a la humedad o al viento por el desorden de la casa.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_t18",
+    "en": "The Self-Appointed Mayor",
+    "es": "El Alcalde Autoproclamado",
+    "sub_en": "Give campaign speeches while denying everything.",
+    "sub_es": "Da discursos de campaña mientras lo niegas todo.",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "trait"
+  },
+  {
+    "id": "hc_p01",
+    "en": "Someone replaced the sugar bowl with glitter right before morning coffee. Defend yourself!",
+    "es": "Alguien cambió el azúcar por brillantina antes del café. ¡Defiéndete!",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p02",
+    "en": "The TV remote was found frozen inside an ice tray. Explain how it got there!",
+    "es": "El control de la tele apareció congelado en el refri. ¡Explícate!",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p03",
+    "en": "Who ate the giant labeled birthday cake at 2 AM and left only one candle?",
+    "es": "¿Quién se comió el pastel de cumpleaños a las 2 AM y dejó solo una vela?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p04",
+    "en": "A suspicious inflatable flamingo is now blocking the front door. What's your story?",
+    "es": "Un sospechoso flamenco inflable bloquea la entrada. ¿Cuál es tu versión?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p05",
+    "en": "Every single spoon in the house disappeared overnight. Plead your case!",
+    "es": "Desaparecieron todas las cucharas de la casa anoche. ¡Defiende tu inocencia!",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p06",
+    "en": "Why is the thermostat locked at arctic penguin temperature?",
+    "es": "¿Por qué el clima de la casa está en modo pingüino polar?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p07",
+    "en": "Someone signed the whole house up for a 5 AM polka dance class. Confess or deflect!",
+    "es": "Alguien inscribió a toda la casa a clases de polka a las 5 AM. ¡Responde!",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p08",
+    "en": "Who renamed the Wi-Fi to 'Pay_The_Rent_Already'?",
+    "es": "¿Quién le cambió el nombre al Wi-Fi a 'Ya_Laven_Los_Trastes'?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p09",
+    "en": "There is a mystery casserole bubbling in the living room. What happened?",
+    "es": "Hay una cacerola misteriosa burbujeando en la sala. ¿Qué pasó?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p10",
+    "en": "Why were forty tiny paper hats delivered to our doorstep?",
+    "es": "¿Por qué llegaron cuarenta sombreritos de fiesta a la puerta?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p11",
+    "en": "Someone put googly eyes on literally everything inside the fridge. Own up!",
+    "es": "Alguien le pegó ojitos locos a todo dentro del refri. ¡Habla ahora!",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p12",
+    "en": "Who accidentally invited the neighbor's very loud parrot to movie night?",
+    "es": "¿Quién invitó por error al perico gritón del vecino a la noche de pelis?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p13",
+    "en": "The vacuum cleaner is wearing sunglasses and blocking the hallway. Explain!",
+    "es": "La aspiradora trae lentes oscuros y bloquea el pasillo. ¡Explícanos!",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p14",
+    "en": "Someone used the fancy guest towels to rescue a melting gelatin tower. Talk!",
+    "es": "Usaron las toallas finas de visitas para salvar una gelatina. ¡Di algo!",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p15",
+    "en": "Why is there a full karaoke mic setup inside the laundry room?",
+    "es": "¿Por qué hay un equipo completo de karaoke en el cuarto de lavado?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p16",
+    "en": "Every sofa pillow has been built into an unauthorized fortress. Who leads this kingdom?",
+    "es": "Todos los cojines forman una fortaleza ilegal. ¿Quién gobierna este reino?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p17",
+    "en": "Someone tried to toast a whole burrito and set off the dramatic beep symphony.",
+    "es": "Alguien intentó meter un burrito entero al tostador y sonó la alarma.",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p18",
+    "en": "Why does the bathroom sink smell strongly like cinnamon churros?",
+    "es": "¿Por qué el lavabo del baño huele intensamente a churros con canela?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p19",
+    "en": "Who traded the blender for a 'slightly mysterious' singing cactus?",
+    "es": "¿Quién cambió la licuadora por un cactus cantor sospechoso?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p20",
+    "en": "The house group chat went completely silent after one blurry photo of a pancake.",
+    "es": "El grupo de WhatsApp de la casa quedó en silencio tras una foto borrosa de un hot cake.",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p21",
+    "en": "Who keeps hiding the good salsa behind the expired baking soda?",
+    "es": "¿Quién sigue escondiendo la salsa buena detrás del bicarbonato?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p22",
+    "en": "Someone left a 12-page critique of our dishwasher loading strategy. Respond!",
+    "es": "Alguien dejó un ensayo de 12 páginas criticando cómo acomodan los platos.",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p23",
+    "en": "Why is there a velvet rope blocking the path to the snack pantry?",
+    "es": "¿Por qué hay un cordón VIP bloqueando la entrada a la alacena?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_p24",
+    "en": "Someone painted 'UNDEFEATED' on the toaster. Who claims the crown?",
+    "es": "Alguien pintó 'INVICTO' en la tostadora. ¿Quién reclama la corona?",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "prompt"
+  },
+  {
+    "id": "hc_c01",
+    "en": "Host of the Secret Podcast",
+    "es": "Anfitrión del Pódcast Secreto",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c02",
+    "en": "Owner of the Spare Key",
+    "es": "Dueño de la Llave de Repuesto",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c03",
+    "en": "Head Judge of Clean Dishes",
+    "es": "Juez Supremo de Trastes Limpios",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c04",
+    "en": "Official Plot-Twist Producer",
+    "es": "Productor Oficial del Giro de Trama",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c05",
+    "en": "Keeper of the Snack Vault",
+    "es": "Guardián de la Bóveda de Botanas",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c06",
+    "en": "Unstoppable Couch Ghost",
+    "es": "Fantasma Imparable del Sillón",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c07",
+    "en": "Special Guest From the Balcony",
+    "es": "Invitado Especial del Balcón",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c08",
+    "en": "Emergency Drama Consultant",
+    "es": "Consultor de Drama de Emergencia",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c09",
+    "en": "Champion of the Group Chat",
+    "es": "Campeón del Grupo de WhatsApp",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c10",
+    "en": "Grand Inspector of the Fridge",
+    "es": "Gran Inspector del Refri",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c11",
+    "en": "Surprise Finale Contestant",
+    "es": "Concursante Sorpresa de la Final",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  },
+  {
+    "id": "hc_c12",
+    "en": "Master of the Boomerang Return",
+    "es": "Maestro del Regreso Búmeran",
+    "sub_en": "",
+    "sub_es": "",
+    "extra_en": "",
+    "extra_es": "",
+    "tag": "comeback"
+  }
+]

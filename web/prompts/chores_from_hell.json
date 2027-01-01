@@ -1,0 +1,482 @@
+[
+  {
+    "id": "cf_c01",
+    "en": "Defuse the overflowing washing machine",
+    "es": "Desactiva la lavadora llena de espuma",
+    "sub_en": "Tap the valve buttons in order!",
+    "sub_es": "¡Toca las válvulas en orden!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c02",
+    "en": "Sort the mystery Tupperware avalanche",
+    "es": "Ordena la avalancha de tópers sin tapa",
+    "sub_en": "Stack lids from small to huge!",
+    "sub_es": "¡Apila tapas de chica a grande!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c03",
+    "en": "Reboot the blinking hallway router",
+    "es": "Reinicia el módem que parpadea en rojo",
+    "sub_en": "Press the reset sequence carefully!",
+    "sub_es": "¡Aprieta la secuencia de reinicio!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c04",
+    "en": "Silence the 3 AM smoke detector chirp",
+    "es": "Calla el pitido del detector de humo",
+    "sub_en": "Hit the hush pattern in order!",
+    "sub_es": "¡Marca la secuencia de silencio!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c05",
+    "en": "Unclog the pasta-filled kitchen sink",
+    "es": "Destapa la tarja llena de espagueti",
+    "sub_en": "Pump the drain sequence cleanly!",
+    "sub_es": "¡Sigue la secuencia del destapador!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c06",
+    "en": "Fold the trampoline-sized fitted sheet",
+    "es": "Dobla la sábana de resorte rebelde",
+    "sub_en": "Tuck each corner in sequence!",
+    "sub_es": "¡Dobla cada esquina en orden!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c07",
+    "en": "Stop the microwave before the beep",
+    "es": "Detén el microondas antes del pitido",
+    "sub_en": "Tap the quiet-cancel order!",
+    "sub_es": "¡Pulsa el apagado sigiloso!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c08",
+    "en": "Reseal the exploded cereal bag",
+    "es": "Cierra la bolsa de cereal reventada",
+    "sub_en": "Roll, fold, clip in exact order!",
+    "sub_es": "¡Enrolla, dobla y pon la pinza!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c09",
+    "en": "Calm down the screaming vacuum hose",
+    "es": "Calma la aspiradora que tragó un calcetín",
+    "sub_en": "Tap the release latches in order!",
+    "sub_es": "¡Abre los seguros en secuencia!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c10",
+    "en": "De-escalate the wobbling ceiling fan",
+    "es": "Estabiliza el ventilador bailarín",
+    "sub_en": "Tighten the blades in order!",
+    "sub_es": "¡Ajusta las aspas en orden!",
+    "extra_en": "tap_seq",
+    "extra_es": "tap_seq",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c11",
+    "en": "Unlock the mysterious attic thermostat",
+    "es": "Desbloquea el termostato del pasillo",
+    "sub_en": "Enter the 4-letter bypass code!",
+    "sub_es": "¡Escribe el código de 4 letras!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c12",
+    "en": "Label the freezer mystery meat bag",
+    "es": "Etiqueta el misterioso tupper congelado",
+    "sub_en": "Type the freezer vault code!",
+    "sub_es": "¡Ingresa la clave del congelador!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c13",
+    "en": "Open the childproof snack jar",
+    "es": "Abre el frasco a prueba de genios",
+    "sub_en": "Enter the lid unlock code!",
+    "sub_es": "¡Escribe la clave de la tapa!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c14",
+    "en": "Activate the emergency dishwasher rinse",
+    "es": "Activa el lavado exprés de emergencia",
+    "sub_en": "Type the cycle code shown!",
+    "sub_es": "¡Teclea el código del ciclo!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c15",
+    "en": "Disable the robotic vacuum rebellion",
+    "es": "Detén a la robot aspiradora rebelde",
+    "sub_en": "Send the 4-letter stop command!",
+    "sub_es": "¡Manda la orden de alto de 4 letras!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c16",
+    "en": "Confirm the trash night schedule",
+    "es": "Confirma cuándo pasa el camión de basura",
+    "sub_en": "Type the pickup code!",
+    "sub_es": "¡Escribe el código de recolección!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c17",
+    "en": "Decode Grandma's pancake timer",
+    "es": "Descifra el cronómetro de los hot cakes",
+    "sub_en": "Enter the 4-letter timer PIN!",
+    "sub_es": "¡Ingresa el código del reloj!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c18",
+    "en": "Log into the stubborn smart fridge",
+    "es": "Inicia sesión en el refri inteligente",
+    "sub_en": "Type the door password!",
+    "sub_es": "¡Escribe la clave de la puerta!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c19",
+    "en": "Mute the singing electric kettle",
+    "es": "Silencia la tetera que chifla durísimo",
+    "sub_en": "Enter the cool-down code!",
+    "sub_es": "¡Teclea el código de enfriado!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c20",
+    "en": "Authorize the backup toaster fuse",
+    "es": "Autoriza el fusible del tostador",
+    "sub_en": "Enter the 4-letter safety code!",
+    "sub_es": "¡Ingresa la clave de seguridad!",
+    "extra_en": "word_code",
+    "extra_es": "word_code",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c21",
+    "en": "Pass the plunger to your housemate",
+    "es": "Pásale la clave del baño a tu compa",
+    "sub_en": "Team up and enter the relay code!",
+    "sub_es": "¡Coordínate y mete la clave!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c22",
+    "en": "Relay the spare laundry room key",
+    "es": "Comparte el código del cuarto de lavado",
+    "sub_en": "Check your partner's clue & type it!",
+    "sub_es": "¡Revisa la pista y teclea la clave!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c23",
+    "en": "Share the Wi-Fi extender secret code",
+    "es": "Pasa el código del repetidor de Wi-Fi",
+    "sub_en": "Ask your teammate for the handoff!",
+    "sub_es": "¡Pide la clave a tu compañero!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c24",
+    "en": "Hand off the oven mitt before dinner burns",
+    "es": "Pasa los guantes antes de quemar la cena",
+    "sub_en": "Coordinate the 4-letter handoff!",
+    "sub_es": "¡Coordina el código de relevo!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c25",
+    "en": "Coordinate the sofa pivot up the stairs",
+    "es": "Coordina girar el sillón en la escalera",
+    "sub_en": "Shout the pivot code together!",
+    "sub_es": "¡Griten el código juntos!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c26",
+    "en": "Swap the broom for the emergency mop",
+    "es": "Cambia la escoba por el trapeador",
+    "sub_en": "Pass the mop code to survive!",
+    "sub_es": "¡Pasa el código del trapeador!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c27",
+    "en": "Send the breaker box switch letter",
+    "es": "Confirma la pastilla correcta del centro de carga",
+    "sub_en": "Relay the code to flip the lights on!",
+    "sub_es": "¡Manda la clave para prender la luz!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c28",
+    "en": "Deliver the hidden TV remote location",
+    "es": "Avisa dónde escondieron el control",
+    "sub_en": "Share the couch code with your partner!",
+    "sub_es": "¡Comparte el código del sillón!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c29",
+    "en": "Warn your buddy about the wet floor",
+    "es": "Avisa dónde acabas de trapear",
+    "sub_en": "Pass the safety code immediately!",
+    "sub_es": "¡Pasa el código de precaución!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_c30",
+    "en": "Exchange the missing porch key code",
+    "es": "Intercambia el código de la reja",
+    "sub_en": "Relay the lockbox code!",
+    "sub_es": "¡Comparte la clave del candado!",
+    "extra_en": "partner_handoff",
+    "extra_es": "partner_handoff",
+    "tag": "coop"
+  },
+  {
+    "id": "cf_s01",
+    "en": "Hide the dirty skillet inside the oven",
+    "es": "Esconde el sartén sucio dentro del horno",
+    "sub_en": "+350 pts — Tomorrow's problem",
+    "sub_es": "+350 pts — Problema del futuro",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s02",
+    "en": "Eat the last slice and leave the empty box",
+    "es": "Cómete la última rebanada y deja la caja vacía",
+    "sub_en": "+350 pts — Bold decoy move",
+    "sub_es": "+350 pts — Jugada maestra",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s03",
+    "en": "Kick the ice cube straight under the fridge",
+    "es": "Patea el hielo directo bajo el refri",
+    "sub_en": "+350 pts — Instant disappearance",
+    "sub_es": "+350 pts — Desaparición mágica",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s04",
+    "en": "Leave two sips of milk in the carton",
+    "es": "Deja dos gotas de leche en el cartón",
+    "sub_en": "+350 pts — Technically not empty",
+    "sub_es": "+350 pts — Técnicamente aún queda",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s05",
+    "en": "Blame the dog for the spilled popcorn",
+    "es": "Échale la culpa al perro por las palomitas",
+    "sub_en": "+350 pts — Zero witnesses",
+    "sub_es": "+350 pts — Cero testigos",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s06",
+    "en": "Pretend you're on a very urgent phone call",
+    "es": "Finge que estás en una llamada súper urgente",
+    "sub_en": "+350 pts — Escape dish duty",
+    "sub_es": "+350 pts — Te salvas de lavar trastes",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s07",
+    "en": "Stack your trash into a leaning Jenga tower",
+    "es": "Apila tu basura como torre de Jenga",
+    "sub_en": "+350 pts — Somebody else topples it",
+    "sub_es": "+350 pts — Que otro la tire",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s08",
+    "en": "Put the new toilet paper roll on the counter",
+    "es": "Deja el rollo nuevo encima del mueble",
+    "sub_en": "+350 pts — Saved 4 whole seconds",
+    "sub_es": "+350 pts — Ahorraste 4 segundos",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s09",
+    "en": "Fill the dish with water and say it's soaking",
+    "es": "Llena el sartén de agua y di 'se está remojando'",
+    "sub_en": "+350 pts — Classic evasion",
+    "sub_es": "+350 pts — Clásico pretexto",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s10",
+    "en": "Sweep crumbs silently under the hallway rug",
+    "es": "Barre las migajas directo bajo el tapete",
+    "sub_en": "+350 pts — Out of sight forever",
+    "sub_es": "+350 pts — Ojos que no ven",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s11",
+    "en": "Steal the lone clean mug from the rack",
+    "es": "Agarra la única taza limpia del escurridor",
+    "sub_en": "+350 pts — Early bird victory",
+    "sub_es": "+350 pts — Premio al más rápido",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s12",
+    "en": "Shove clean laundry onto the spare chair",
+    "es": "Avienta la ropa limpia a la silla del cuarto",
+    "sub_en": "+350 pts — Instant chair wardrobe",
+    "sub_es": "+350 pts — La silla ropera eterna",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s13",
+    "en": "Leave the thermostat at arctic blast",
+    "es": "Deja el aire acondicionado en modo polo norte",
+    "sub_en": "+350 pts — Cozy sweater flex",
+    "sub_es": "+350 pts — Con suéter se aguanta",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s14",
+    "en": "Unplug the blender and walk away slowly",
+    "es": "Desenchufa la licuadora y sal caminando lento",
+    "sub_en": "+350 pts — Smooth getaway",
+    "sub_es": "+350 pts — Huida con estilo",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s15",
+    "en": "Take a 'quick 10-minute' couch nap",
+    "es": "Échate un 'coyotito de 10 minutos' en el sillón",
+    "sub_en": "+350 pts — Peak relaxation",
+    "sub_es": "+350 pts — Descanso absoluto",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s16",
+    "en": "Put empty soda cans back in the fridge",
+    "es": "Regresa el envase vacío al refrigerador",
+    "sub_en": "+350 pts — Cruel hydration prank",
+    "sub_es": "+350 pts — Broma cruel casera",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s17",
+    "en": "Turn up the TV to drown out the timer",
+    "es": "Súbele a la tele para no oír la alarma",
+    "sub_en": "+350 pts — Pure denial power",
+    "sub_es": "+350 pts — Modo negación total",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  },
+  {
+    "id": "cf_s18",
+    "en": "Use the good guest towels for muddy shoes",
+    "es": "Usa la toalla bonita para limpiar tenis",
+    "sub_en": "+350 pts — High-stakes chaos",
+    "sub_es": "+350 pts — Caos de alto riesgo",
+    "extra_en": "350",
+    "extra_es": "350",
+    "tag": "selfish"
+  }
+]

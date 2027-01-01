@@ -1,0 +1,233 @@
+# src/types.bend — FROZEN core types and game module contract for Party Pack Bend
+import Base
+
+type Lang is Data:
+  LangEN{}
+  LangES{}
+
+type GameId is Data:
+  G_Lobby{}
+  G_QuipClash{}
+  G_Bluffalo{}
+  G_DoodleDuel{}
+  G_VibeScale{}
+  G_SlideSabotage{}
+  G_ClueBabble{}
+  G_FleaMarket{}
+  G_HousemateChaos{}
+  G_SortSprint{}
+  G_ChoresFromHell{}
+
+type Player is Data:
+  PlayerRec{
+    id: String,
+    name: String,
+    token: String,
+    avatar: String,
+    color: String,
+    score: U32,
+    is_vip: Bool
+  }
+
+type PromptItem is Data:
+  PItem{
+    id: String,
+    en: String,
+    es: String,
+    sub_en: String,
+    sub_es: String,
+    extra_en: String,
+    extra_es: String,
+    tag: String
+  }
+
+type PromptBank is Data:
+  PBank{
+    quip_clash: List<&2, PromptItem>,
+    bluffalo: List<&2, PromptItem>,
+    doodle_duel: List<&2, PromptItem>,
+    vibe_scale: List<&2, PromptItem>,
+    slide_sabotage: List<&2, PromptItem>,
+    clue_babble: List<&2, PromptItem>,
+    flea_market: List<&2, PromptItem>,
+    housemate_chaos: List<&2, PromptItem>,
+    sort_sprint: List<&2, PromptItem>,
+    chores_from_hell: List<&2, PromptItem>
+  }
+
+type KV is Data:
+  KVPair{k: String, v: String}
+
+type Entry is Data:
+  EntryRec{
+    id: String,
+    owner: String,
+    slot: U32,
+    text: String,
+    text2: String,
+    num: U32,
+    flag: Bool
+  }
+
+type VoteRec is Data:
+  VoteItem{
+    voter: String,
+    slot: U32,
+    choice: String,
+    num: U32
+  }
+
+type PromptRef is Data:
+  PRef{
+    idx: U32,
+    p1: String,
+    p2: String,
+    en: String,
+    es: String,
+    sub_en: String,
+    sub_es: String,
+    extra_en: String,
+    extra_es: String,
+    tag: String
+  }
+
+type GameState is Data:
+  GS_Lobby{}
+  GS_QuipClash{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_Bluffalo{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_DoodleDuel{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_VibeScale{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_SlideSabotage{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_ClueBabble{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_FleaMarket{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_HousemateChaos{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_SortSprint{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_ChoresFromHell{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+
+type GameInit is Data:
+  GInit{
+    state: GameState,
+    phase: String,
+    round: U32,
+    total_rounds: U32,
+    timer_ms: U32,
+    timer_total_ms: U32,
+    seed: U32
+  }
+
+type GameStep is Data:
+  GStep{
+    ok: Bool,
+    err_code: String,
+    msg_en: String,
+    msg_es: String,
+    state: GameState,
+    players: List<&2, Player>,
+    phase: String,
+    round: U32,
+    total_rounds: U32,
+    timer_ms: U32,
+    timer_total_ms: U32,
+    seed: U32,
+    changed: Bool
+  }
+
+type Room is Data:
+  RoomRec{
+    code: String,
+    version: U32,
+    lang: Lang,
+    selected_game: GameId,
+    active_game: GameId,
+    phase: String,
+    round: U32,
+    total_rounds: U32,
+    timer_ms: U32,
+    timer_total_ms: U32,
+    players: List<&2, Player>,
+    gstate: GameState,
+    seed: U32,
+    next_pid: U32
+  }
+
+type ServerState is Data:
+  SState{
+    rooms: List<&2, Room>,
+    prompts: PromptBank,
+    rng: U32
+  }
+
+def lang_to_str(lang: Lang) -> String:
+  match lang:
+    case LangEN{}:
+      "en"
+    case LangES{}:
+      "es"
+
+def lang_from_bool(is_es: Bool) -> Lang:
+  match is_es:
+    case True{}:
+      LangES{}
+    case False{}:
+      LangEN{}
+
+def lang_from_str(s: String) -> Lang:
+  ls = String.to_lower(String.trim(s))
+  lang_from_bool(String.starts_with(ls, "es"))
+
+def game_id_to_str(g: GameId) -> String:
+  match g:
+    case G_Lobby{}: "lobby"
+    case G_QuipClash{}: "quip_clash"
+    case G_Bluffalo{}: "bluffalo"
+    case G_DoodleDuel{}: "doodle_duel"
+    case G_VibeScale{}: "vibe_scale"
+    case G_SlideSabotage{}: "slide_sabotage"
+    case G_ClueBabble{}: "clue_babble"
+    case G_FleaMarket{}: "flea_market"
+    case G_HousemateChaos{}: "housemate_chaos"
+    case G_SortSprint{}: "sort_sprint"
+    case G_ChoresFromHell{}: "chores_from_hell"
+
+def gid_or(hit: Bool, g: GameId, rest: GameId) -> GameId:
+  match hit:
+    case True{}: g
+    case False{}: rest
+
+def game_id_from_str(s: String) -> GameId:
+  +ls = String.to_lower(String.trim(s))
+  g10 = gid_or(String.eq(ls, "chores_from_hell"), G_ChoresFromHell{}, G_Lobby{})
+  g9 = gid_or(String.eq(ls, "sort_sprint"), G_SortSprint{}, g10)
+  g8 = gid_or(String.eq(ls, "housemate_chaos"), G_HousemateChaos{}, g9)
+  g7 = gid_or(String.eq(ls, "flea_market"), G_FleaMarket{}, g8)
+  g6 = gid_or(String.eq(ls, "clue_babble"), G_ClueBabble{}, g7)
+  g5 = gid_or(String.eq(ls, "slide_sabotage"), G_SlideSabotage{}, g6)
+  g4 = gid_or(String.eq(ls, "vibe_scale"), G_VibeScale{}, g5)
+  g3 = gid_or(String.eq(ls, "doodle_duel"), G_DoodleDuel{}, g4)
+  g2 = gid_or(String.eq(ls, "bluffalo"), G_Bluffalo{}, g3)
+  gid_or(String.eq(ls, "quip_clash"), G_QuipClash{}, g2)
+
+def game_title(g: GameId, lang: Lang) -> String:
+  match g lang:
+    case G_QuipClash{} LangEN{}: "Quip Clash"
+    case G_QuipClash{} LangES{}: "Duelo de Ingenio"
+    case G_Bluffalo{} LangEN{}: "Bluffalo"
+    case G_Bluffalo{} LangES{}: "Búfalo de Mentiras"
+    case G_DoodleDuel{} LangEN{}: "Doodle Duel"
+    case G_DoodleDuel{} LangES{}: "Duelo de Garabatos"
+    case G_VibeScale{} LangEN{}: "Vibe Scale"
+    case G_VibeScale{} LangES{}: "Escala de Vibra"
+    case G_SlideSabotage{} LangEN{}: "Slide Sabotage"
+    case G_SlideSabotage{} LangES{}: "Sabotaje de Diapositivas"
+    case G_ClueBabble{} LangEN{}: "Clue Babble"
+    case G_ClueBabble{} LangES{}: "Charla de Pistas"
+    case G_FleaMarket{} LangEN{}: "Flea Market"
+    case G_FleaMarket{} LangES{}: "Mercado de Curiosidades"
+    case G_HousemateChaos{} LangEN{}: "Housemate Chaos"
+    case G_HousemateChaos{} LangES{}: "Caos de Roomies"
+    case G_SortSprint{} LangEN{}: "Sort Sprint"
+    case G_SortSprint{} LangES{}: "Carrera de Orden"
+    case G_ChoresFromHell{} LangEN{}: "Chores from Hell"
+    case G_ChoresFromHell{} LangES{}: "Tareas del Caos"
+    case G_Lobby{} LangEN{}: "Party Lobby"
+    case G_Lobby{} LangES{}: "Sala de Fiesta"

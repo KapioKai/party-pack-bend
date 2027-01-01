@@ -1,0 +1,482 @@
+[
+  {
+    "id": "bf_01",
+    "en": "Scotland's official national animal is the _____.",
+    "es": "El animal nacional oficial de Escocia es el _____.",
+    "sub_en": "unicorn",
+    "sub_es": "unicornio",
+    "extra_en": "||griffin|red stag",
+    "extra_es": "||grifo|ciervo rojo",
+    "tag": "single"
+  },
+  {
+    "id": "bf_02",
+    "en": "A wombat's poop is naturally shaped like little _____.",
+    "es": "El excremento de los wombats tiene forma natural de pequeños _____.",
+    "sub_en": "cubes",
+    "sub_es": "cubos",
+    "extra_en": "cube|squares||stars|pyramids",
+    "extra_es": "cubo|cuadrados||estrellas|pirámides",
+    "tag": "single"
+  },
+  {
+    "id": "bf_03",
+    "en": "An octopus actually has _____ hearts inside its body.",
+    "es": "Un pulpo tiene en realidad _____ corazones en su cuerpo.",
+    "sub_en": "three",
+    "sub_es": "tres",
+    "extra_en": "3||two|five",
+    "extra_es": "3||dos|cinco",
+    "tag": "single"
+  },
+  {
+    "id": "bf_04",
+    "en": "Botanically speaking, a strawberry is not a berry, but a _____ is.",
+    "es": "Botánicamente hablando, la fresa no es una baya, pero el _____ sí lo es.",
+    "sub_en": "banana",
+    "sub_es": "plátano",
+    "extra_en": "plantain||coconut|apple",
+    "extra_es": "banano|banana||coco|manzana",
+    "tag": "single"
+  },
+  {
+    "id": "bf_05",
+    "en": "Because of thermal expansion, the Eiffel Tower grows about 15 cm taller during the _____.",
+    "es": "Debido a la expansión térmica, la Torre Eiffel crece unos 15 cm durante el _____.",
+    "sub_en": "summer",
+    "sub_es": "verano",
+    "extra_en": "||winter|monsoon",
+    "extra_es": "||invierno|otoño",
+    "tag": "single"
+  },
+  {
+    "id": "bf_06",
+    "en": "Archaeologists have discovered 3,000-year-old pots of _____ in ancient Egyptian tombs that is still edible.",
+    "es": "Arqueólogos encontraron vasijas de 3,000 años llenas de _____ en tumbas egipcias que aún son comestibles.",
+    "sub_en": "honey",
+    "sub_es": "miel",
+    "extra_en": "||salt|raisins",
+    "extra_es": "||sal|pasas",
+    "tag": "single"
+  },
+  {
+    "id": "bf_07",
+    "en": "Teaching at Oxford University began centuries before the founding of the _____ Empire.",
+    "es": "La Universidad de Oxford ya daba clases siglos antes de la fundación del Imperio _____.",
+    "sub_en": "Aztec",
+    "sub_es": "azteca",
+    "extra_en": "aztecs|mexica||Ottoman|Inca",
+    "extra_es": "mexica|de los aztecas||otomano|inca",
+    "tag": "single"
+  },
+  {
+    "id": "bf_08",
+    "en": "In 1932, Australia sent soldiers with machine guns to fight a bizarre 'war' against _____.",
+    "es": "En 1932, Australia envió soldados a librar una insólita 'guerra' contra los _____.",
+    "sub_en": "emus",
+    "sub_es": "emúes",
+    "extra_en": "emu||kangaroos|wombats",
+    "extra_es": "emú|emus||canguros|wombats",
+    "tag": "single"
+  },
+  {
+    "id": "bf_09",
+    "en": "Sharks have been swimming in Earth's oceans since before _____ even existed.",
+    "es": "Los tiburones nadan en los océanos desde antes de que existieran los _____.",
+    "sub_en": "trees",
+    "sub_es": "árboles",
+    "extra_en": "tree||dinosaurs|rivers",
+    "extra_es": "árbol||dinosaurios|ríos",
+    "tag": "single"
+  },
+  {
+    "id": "bf_10",
+    "en": "The little plastic or metal tube at the tip of a shoelace is called an _____.",
+    "es": "La pequeña punta de plástico o metal al final de una agujeta se llama _____.",
+    "sub_en": "aglet",
+    "sub_es": "herrete",
+    "extra_en": "aiglet||ferrule|eyelet",
+    "extra_es": "acetato|cabo||casquillo|ojillo",
+    "tag": "single"
+  },
+  {
+    "id": "bf_11",
+    "en": "In 2006, a prankster put _____ up for sale on eBay, and bidding reached $3,000 before it was removed.",
+    "es": "En 2006, un bromista puso en venta a _____ en eBay y las ofertas llegaron a 3,000 dólares antes de bajarlo.",
+    "sub_en": "New Zealand",
+    "sub_es": "Nueva Zelanda",
+    "extra_en": "||Tasmania|Iceland",
+    "extra_es": "||Tasmania|Islandia",
+    "tag": "single"
+  },
+  {
+    "id": "bf_12",
+    "en": "Bubble wrap was originally invented in 1957 to be sold as textured _____.",
+    "es": "El plástico de burbujas se inventó originalmente en 1957 para venderse como _____ con textura.",
+    "sub_en": "wallpaper",
+    "sub_es": "papel tapiz",
+    "extra_en": "||mattress foam|soundproofing",
+    "extra_es": "||espuma para colchón|aislante acústico",
+    "tag": "single"
+  },
+  {
+    "id": "bf_13",
+    "en": "Nintendo was founded in 1889 as a company that sold handmade _____.",
+    "es": "Nintendo se fundó en 1889 como una empresa que fabricaba _____ hechas a mano.",
+    "sub_en": "playing cards",
+    "sub_es": "barajas",
+    "extra_en": "cards|hanafuda|hanafuda cards||wooden tops|tea sets",
+    "extra_es": "cartas|naipes|cartas hanafuda||trompos de madera|juegos de té",
+    "tag": "single"
+  },
+  {
+    "id": "bf_14",
+    "en": "Fred Baur, who invented the iconic container, asked to have his ashes buried inside a _____.",
+    "es": "Fred Baur, creador de un famoso envase, pidió que sus cenizas fueran enterradas dentro de una _____.",
+    "sub_en": "Pringles can",
+    "sub_es": "lata de Pringles",
+    "extra_en": "pringles|pringles tube||soup can|paint bucket",
+    "extra_es": "pringles|bote de pringles||lata de sopa|cubeta de pintura",
+    "tag": "single"
+  },
+  {
+    "id": "bf_15",
+    "en": "Dust clouds near the center of the Milky Way contain ethyl formate, the chemical that flavors _____.",
+    "es": "Las nubes de polvo del centro de la Vía Láctea contienen formiato de etilo, el compuesto que da sabor a las _____.",
+    "sub_en": "raspberries",
+    "sub_es": "frambuesas",
+    "extra_en": "raspberry||cherries|marshmallows",
+    "extra_es": "frambuesa||cerezas|bombones",
+    "tag": "single"
+  },
+  {
+    "id": "bf_16",
+    "en": "Butterflies don't use their mouths to taste food—they actually taste with their _____.",
+    "es": "Las mariposas no usan la boca para saborear; en realidad prueban la comida con sus _____.",
+    "sub_en": "feet",
+    "sub_es": "patas",
+    "extra_en": "legs|toes||wings|antennae",
+    "extra_es": "pies||alas|antenas",
+    "tag": "single"
+  },
+  {
+    "id": "bf_17",
+    "en": "In the 1830s, ketchup was briefly sold in the United States as _____.",
+    "es": "En la década de 1830, la cátsup se vendía en Estados Unidos como _____.",
+    "sub_en": "medicine",
+    "sub_es": "medicina",
+    "extra_en": "cough syrup|tonic||hair gel|shoe polish",
+    "extra_es": "medicamento|remedio||gel para cabello|grasa para zapatos",
+    "tag": "single"
+  },
+  {
+    "id": "bf_18",
+    "en": "In Switzerland, it is against the law to own just one _____ because they get lonely.",
+    "es": "En Suiza es ilegal tener un solo _____ porque son animales sociales que se sienten solos.",
+    "sub_en": "guinea pig",
+    "sub_es": "cuyo",
+    "extra_en": "cavy||hamster|canary",
+    "extra_es": "cobaya|cobayo|conejillo de indias||hámster|canario",
+    "tag": "single"
+  },
+  {
+    "id": "bf_19",
+    "en": "A shrimp's heart is surprisingly located right inside its _____.",
+    "es": "El corazón de un camarón se encuentra sorprendentemente dentro de su _____.",
+    "sub_en": "head",
+    "sub_es": "cabeza",
+    "extra_en": "||tail|claw",
+    "extra_es": "||cola|tenaza",
+    "tag": "single"
+  },
+  {
+    "id": "bf_20",
+    "en": "By slowing their heart rate, sloths can hold their breath underwater longer than _____.",
+    "es": "Al bajar su ritmo cardíaco, los perezosos pueden aguantar la respiración bajo el agua más tiempo que los _____.",
+    "sub_en": "dolphins",
+    "sub_es": "delfines",
+    "extra_en": "dolphin||penguins|turtles",
+    "extra_es": "delfín||pingüinos|tortugas",
+    "tag": "single"
+  },
+  {
+    "id": "bf_21",
+    "en": "Platypuses are bizarre mammals that don't have a _____.",
+    "es": "Los ornitorrincos son mamíferos tan raros que ni siquiera tienen _____.",
+    "sub_en": "stomach",
+    "sub_es": "estómago",
+    "extra_en": "||collarbone|eyelid",
+    "extra_es": "||clavícula|párpado",
+    "tag": "single"
+  },
+  {
+    "id": "bf_22",
+    "en": "Japan's Chinsekikan museum is dedicated entirely to natural rocks that look like _____.",
+    "es": "El museo Chinsekikan en Japón está dedicado por completo a rocas naturales que parecen _____.",
+    "sub_en": "faces",
+    "sub_es": "caras",
+    "extra_en": "face|human faces||dumplings|cars",
+    "extra_es": "rostros|cara|rostro||empanadas|autos",
+    "tag": "single"
+  },
+  {
+    "id": "bf_23",
+    "en": "Cleopatra lived closer in time to the _____ than to the building of the Great Pyramid of Giza.",
+    "es": "Cleopatra vivió más cerca en el tiempo del _____ que de la construcción de la Gran Pirámide de Guiza.",
+    "sub_en": "moon landing",
+    "sub_es": "alunizaje",
+    "extra_en": "first moon landing|iphone||fall of Rome|printing press",
+    "extra_es": "llegada a la luna|aterrizaje en la luna|iphone||caída de Roma|imprenta",
+    "tag": "single"
+  },
+  {
+    "id": "bf_24",
+    "en": "Flamingos are actually born with _____ feathers and only turn pink from their food.",
+    "es": "Los flamencos nacen en realidad con plumas de color _____ y se vuelven rosas por su dieta.",
+    "sub_en": "gray",
+    "sub_es": "gris",
+    "extra_en": "grey|white||yellow|tan",
+    "extra_es": "blanco|grises|blancas||amarillo|café",
+    "tag": "single"
+  },
+  {
+    "id": "bf_25",
+    "en": "Scientists successfully trained _____ to tell apart paintings by Picasso and Monet.",
+    "es": "Científicos entrenaron con éxito a _____ para distinguir pinturas de Picasso y Monet.",
+    "sub_en": "pigeons",
+    "sub_es": "palomas",
+    "extra_en": "pigeon||goldfish|raccoons",
+    "extra_es": "paloma||peces dorados|mapaches",
+    "tag": "single"
+  },
+  {
+    "id": "bf_26",
+    "en": "An average fluffy cumulus cloud weighs roughly the same as 100 _____.",
+    "es": "Una nube esponjosa promedio pesa aproximadamente lo mismo que 100 _____.",
+    "sub_en": "elephants",
+    "sub_es": "elefantes",
+    "extra_en": "elephant||bicycles|flamingos",
+    "extra_es": "elefante||bicicletas|flamencos",
+    "tag": "single"
+  },
+  {
+    "id": "bf_27",
+    "en": "Extreme pressure inside Saturn and Jupiter is believed to make it rain _____.",
+    "es": "La presión extrema en Saturno y Júpiter hace creer a los científicos que allí llueven _____.",
+    "sub_en": "diamonds",
+    "sub_es": "diamantes",
+    "extra_en": "diamond||iron coins|ice cubes",
+    "extra_es": "diamante||monedas de hierro|cubos de hielo",
+    "tag": "single"
+  },
+  {
+    "id": "bf_28",
+    "en": "The fingerprints of a _____ are so close to human prints they have confused investigators.",
+    "es": "Las huellas dactilares de un _____ son tan parecidas a las humanas que han confundido a investigadores.",
+    "sub_en": "koala",
+    "sub_es": "koala",
+    "extra_en": "koalas||panda|capybara",
+    "extra_es": "koalas||panda|capibara",
+    "tag": "single"
+  },
+  {
+    "id": "bf_29",
+    "en": "Underneath all its clear, hollow fur, a polar bear's skin is actually _____.",
+    "es": "Debajo de todo su pelaje transparente y hueco, la piel de un oso polar es en realidad _____.",
+    "sub_en": "black",
+    "sub_es": "negra",
+    "extra_en": "||pink|dark blue",
+    "extra_es": "negro||rosada|azul oscuro",
+    "tag": "single"
+  },
+  {
+    "id": "bf_30",
+    "en": "In 1999, the NSA banned _____ from its headquarters over fears they could repeat secrets.",
+    "es": "En 1999, la NSA prohibió los _____ en su sede por temor a que repitieran secretos.",
+    "sub_en": "Furbys",
+    "sub_es": "Furbys",
+    "extra_en": "furby|furbies||tamagotchis|walkie talkies",
+    "extra_es": "furby|furbies||tamagotchis|radios de juguete",
+    "tag": "single"
+  },
+  {
+    "id": "bf_31",
+    "en": "One classic technical name for the hashtag symbol (#) is an _____.",
+    "es": "Un curioso nombre técnico clásico para el símbolo de gato (#) es _____.",
+    "sub_en": "octothorpe",
+    "sub_es": "octotorpe",
+    "extra_en": "octothorp||gridmark|crossbar",
+    "extra_es": "almohadilla|octothorpe||rejilla|cruz doble",
+    "tag": "single"
+  },
+  {
+    "id": "bf_32",
+    "en": "The microwave oven was invented by accident when a radar tube melted a _____ in an engineer's pocket.",
+    "es": "El horno de microondas se inventó por accidente cuando un radar derritió una _____ en el bolsillo de un ingeniero.",
+    "sub_en": "chocolate bar",
+    "sub_es": "barra de chocolate",
+    "extra_en": "chocolate|candy bar|peanut cluster bar||stick of butter|lollipop",
+    "extra_es": "chocolate|chocolatina||barra de mantequilla|paleta",
+    "tag": "single"
+  },
+  {
+    "id": "bf_33",
+    "en": "Some freshwater turtles can absorb oxygen while hibernating underwater by breathing through their _____.",
+    "es": "Algunas tortugas de agua dulce pueden tomar oxígeno al hibernar respirando por el _____.",
+    "sub_en": "butt",
+    "sub_es": "trasero",
+    "extra_en": "butts|cloaca|rear|backside||shell|knees",
+    "extra_es": "cloaca|traseros|trasero||caparazón|codos",
+    "tag": "single"
+  },
+  {
+    "id": "bf_34",
+    "en": "The shortest war in recorded history, between Britain and Zanzibar in 1896, lasted just _____ minutes.",
+    "es": "La guerra más corta de la historia, entre Gran Bretaña y Zanzíbar en 1896, duró apenas _____ minutos.",
+    "sub_en": "38",
+    "sub_es": "38",
+    "extra_en": "thirty eight|38 minutes||12|95",
+    "extra_es": "treinta y ocho|38 minutos||12|95",
+    "tag": "single"
+  },
+  {
+    "id": "bf_35",
+    "en": "Because its islands cross the 180° meridian, Alaska is the northernmost, westernmost, and _____ US state.",
+    "es": "Porque sus islas cruzan el meridiano 180°, Alaska es el estado más al norte, al oeste y al _____ de EE. UU.",
+    "sub_en": "easternmost",
+    "sub_es": "este",
+    "extra_en": "eastern|east||southernmost|flattest",
+    "extra_es": "oriente|oriental||sur|más plano",
+    "tag": "single"
+  },
+  {
+    "id": "bf_36",
+    "en": "Parts of Mexico City sink up to half a meter each year because it was built over an ancient _____.",
+    "es": "Partes de la Ciudad de México se hunden hasta medio metro al año porque se construyó sobre un antiguo _____.",
+    "sub_en": "lake",
+    "sub_es": "lago",
+    "extra_en": "lake texcoco|texcoco||salt mine|volcano",
+    "extra_es": "lago de texcoco|texcoco||mina de sal|volcán",
+    "tag": "single"
+  },
+  {
+    "id": "bf_d01",
+    "en": "DOUBLE: The Canary Islands are actually named after _____, not _____.",
+    "es": "DOBLE: Las Islas Canarias en realidad se llaman así por los _____, no por los _____.",
+    "sub_en": "dogs|birds",
+    "sub_es": "perros|pájaros",
+    "extra_en": "||goats~fish|horses~parrots",
+    "extra_es": "||cabras~peces|caballos~loros",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d02",
+    "en": "DOUBLE: To avoid drifting apart while napping, sea otters hold _____ and wrap themselves in _____.",
+    "es": "DOBLE: Para no separarse mientras duermen, las nutrias marinas se toman de las _____ y se envuelven en _____.",
+    "sub_en": "hands|kelp",
+    "sub_es": "manos|algas",
+    "extra_en": "||tails~pebbles|whiskers~moss",
+    "extra_es": "||colas~piedras|bigotes~musgo",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d03",
+    "en": "DOUBLE: Before rubber erasers were sold in 1770, people rubbed moistened _____ to erase _____ marks.",
+    "es": "DOBLE: Antes de venderse la goma de borrar en 1770, la gente usaba _____ húmedo para borrar trazos de _____.",
+    "sub_en": "bread|pencil",
+    "sub_es": "pan|lápiz",
+    "extra_en": "||clay~chalk|cheese~ink",
+    "extra_es": "||barro~gis|queso~tinta",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d04",
+    "en": "DOUBLE: The world's shortest commercial flight in Scotland takes under _____ minutes between two tiny _____.",
+    "es": "DOBLE: El vuelo comercial más corto del mundo en Escocia dura menos de _____ minutos entre dos pequeñas _____.",
+    "sub_en": "two|islands",
+    "sub_es": "dos|islas",
+    "extra_en": "||five~valleys|six~glaciers",
+    "extra_es": "||cinco~valles|seis~glaciares",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d05",
+    "en": "DOUBLE: On the Pacific island of Yap, giant carved _____ discs were historically used as _____.",
+    "es": "DOBLE: En la isla de Yap en el Pacífico, enormes discos tallados de _____ se usaban históricamente como _____.",
+    "sub_en": "stone|currency",
+    "sub_es": "piedra|moneda",
+    "extra_en": "||coral~tables|wood~compasses",
+    "extra_es": "||coral~mesas|madera~brújulas",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d06",
+    "en": "DOUBLE: When Coca-Cola debuted in 1886, it was served at _____ fountains after being created by a _____.",
+    "es": "DOBLE: Cuando nació Coca-Cola en 1886, se servía en fuentes de _____ tras ser creada por un _____.",
+    "sub_en": "soda|pharmacist",
+    "sub_es": "sodas|farmacéutico",
+    "extra_en": "||tea~baker|water~clockmaker",
+    "extra_es": "||té~panadero|agua~relojero",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d07",
+    "en": "DOUBLE: Early cultivated carrots were usually _____ or _____ before Dutch growers popularized orange ones.",
+    "es": "DOBLE: Las primeras zanahorias cultivadas solían ser _____ o _____ antes de que en Países Bajos se popularizaran las naranjas.",
+    "sub_en": "purple|yellow",
+    "sub_es": "moradas|amarillas",
+    "extra_en": "||green~black|pink~white",
+    "extra_es": "||verdes~negras|rosas~blancas",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d08",
+    "en": "DOUBLE: In Japan, farmers grow square _____ inside _____ boxes so they stack easily in fridges.",
+    "es": "DOBLE: En Japón, los agricultores cultivan _____ cuadradas dentro de cajas de _____ para que quepan fácil en el refri.",
+    "sub_en": "watermelons|glass",
+    "sub_es": "sandías|vidrio",
+    "extra_en": "||melons~clay|pumpkins~bamboo",
+    "extra_es": "||melones~barro|calabazas~bambú",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d09",
+    "en": "DOUBLE: Early golf balls were leather pouches stuffed with boiled _____, while modern balls have over 300 _____.",
+    "es": "DOBLE: Las primeras pelotas de golf eran bolsas de cuero rellenas de _____ hervidas, y las modernas tienen más de 300 _____.",
+    "sub_en": "feathers|dimples",
+    "sub_es": "plumas|hoyuelos",
+    "extra_en": "||acorns~grooves|wool~dots",
+    "extra_es": "||bellotas~rayas|lana~puntos",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d10",
+    "en": "DOUBLE: Astronauts aboard the International Space Station witness roughly 16 _____ and 16 _____ every day.",
+    "es": "DOBLE: Los astronautas en la Estación Espacial Internacional ven unos 16 _____ y 16 _____ cada día.",
+    "sub_en": "sunrises|sunsets",
+    "sub_es": "amaneceres|atardeceres",
+    "extra_en": "||meteors~storms|eclipses~moons",
+    "extra_es": "||meteoros~tormentas|eclipses~lunas",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d11",
+    "en": "DOUBLE: Juneau, the capital of Alaska, has no connecting _____ and can only be reached by _____ or plane.",
+    "es": "DOBLE: Juneau, la capital de Alaska, no tiene _____ que la conecten y solo se puede llegar por _____ o avión.",
+    "sub_en": "roads|boat",
+    "sub_es": "carreteras|barco",
+    "extra_en": "||bridges~train|tunnels~sled",
+    "extra_es": "||puentes~tren|túneles~trineo",
+    "tag": "double"
+  },
+  {
+    "id": "bf_d12",
+    "en": "DOUBLE: Before cheap alarm clocks, 'knocker-uppers' woke workers by tapping bedroom _____ with long bamboo _____.",
+    "es": "DOBLE: Antes de los despertadores baratos, los 'llamadores' despertaban obreros golpeando _____ con largas _____ de bambú.",
+    "sub_en": "windows|poles",
+    "sub_es": "ventanas|varas",
+    "extra_en": "||doors~spoons|roofs~flutes",
+    "extra_es": "||puertas~cucharas|techos~flautas",
+    "tag": "double"
+  }
+]

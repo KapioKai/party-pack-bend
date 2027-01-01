@@ -1,0 +1,8 @@
+party-server
+*.c
+*.gpu
+dist/
+__pycache__/
+*.pyc
+.bend-cache/
+.DS_Store

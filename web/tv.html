@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0b24">
+  <title>Party Pack Bend — TV Stage</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e0b24'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ff5e7e'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23ffffff'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="role-tv" data-role="tv">
+  <div class="stage-bg" aria-hidden="true">
+    <div class="stage-orb orb-a"></div>
+    <div class="stage-orb orb-b"></div>
+    <div class="stage-orb orb-c"></div>
+    <div class="stage-grid"></div>
+  </div>
+  <canvas id="tv-3d-stage" aria-hidden="true"></canvas>
+
+  <div id="app">
+    <a href="#stage-main" class="skip-link visually-hidden">Skip to stage content</a>
+
+    <header id="tv-topbar" class="topbar" hidden>
+      <div class="topbar-brand">
+        <span id="tv-brand-badge" class="pill pill-accent">PARTY</span>
+        <span id="tv-game-title" class="topbar-title"></span>
+        <span id="tv-round-badge" class="pill pill-ghost"></span>
+      </div>
+
+      <div class="topbar-timer" aria-label="Round timer">
+        <div class="timer-track">
+          <div id="tv-timer-fill" class="timer-fill"></div>
+        </div>
+        <span id="tv-timer-text" class="timer-text">—</span>
+      </div>
+
+      <div class="topbar-controls" role="toolbar" aria-label="Host controls">
+        <span id="tv-room-mini" class="room-mini-chip">----</span>
+        <button type="button" id="tv-lang-btn" class="btn btn-chip" aria-label="Switch language">ES / EN</button>
+        <button type="button" id="tv-audio-btn" class="btn btn-chip" aria-pressed="true" aria-label="Toggle sound effects">🔊</button>
+        <button type="button" id="tv-voice-btn" class="btn btn-chip" aria-pressed="false" aria-label="Toggle host voice">🎙️</button>
+        <button type="button" id="tv-skip-btn" class="btn btn-chip btn-amber">Skip</button>
+        <button type="button" id="tv-lobby-btn" class="btn btn-chip btn-ghost">Lobby</button>
+      </div>
+    </header>
+
+    <main id="stage-main" class="tv-main" tabindex="-1">
+      <section class="boot-card card" aria-live="polite">
+        <h1 class="brand-display">Party Pack Bend</h1>
+        <p class="subtitle">Setting up the stage…</p>
+      </section>
+    </main>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <div id="live-alert" class="visually-hidden" role="alert" aria-atomic="true"></div>
+  </div>
+</body>
+</html>
