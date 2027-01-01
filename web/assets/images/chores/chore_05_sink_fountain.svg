@@ -1,12 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
   <defs>
-    <radialGradient id="cg4" cx="50%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#06d6a0"/>
-      <stop offset="100%" stop-color="#102138"/>
-    </radialGradient>
+    <pattern id="cht5" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <circle cx="6" cy="6" r="2.8" fill="#f6f1e7" opacity="0.22"/>
+    </pattern>
+    <pattern id="chd5" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <line x1="0" y1="9" x2="18" y2="9" stroke="#3b9eff" stroke-width="1.8" opacity="0.14"/>
+    </pattern>
   </defs>
-  <rect width="960" height="540" fill="url(#cg4)"/>
-  <polygon points="480,20 550,175 720,120 620,265 780,350 585,375 560,520 440,400 280,485 330,335 160,275 340,210 270,70 430,155" fill="#ffd166" opacity="0.22"/>
-  <rect x="260" y="330" width="440" height="140" rx="24" fill="#eef6ff" stroke="#102138" stroke-width="16"/><path d="M480,330 L480,70" stroke="#00e5ff" stroke-width="52" stroke-linecap="round"/><path d="M480,100 C380,60 300,150 260,240 M480,100 C580,60 660,150 700,240" fill="none" stroke="#00e5ff" stroke-width="26" stroke-linecap="round"/>
-  <rect x="18" y="18" width="924" height="504" rx="28" fill="none" stroke="#ef476f" stroke-width="12"/>
+  <rect width="960" height="540" fill="#1e8a7a"/>
+  <rect width="960" height="540" fill="url(#cht5)"/>
+  <rect width="960" height="540" fill="url(#chd5)"/>
+  
+    <polygon points="0,378 960,362 960,540 0,540" fill="#f6f1e7"/>
+    <polygon points="720,0 960,0 960,370 640,370" fill="#f7b731" opacity="0.28"/>
+    
+  <g stroke="#11100f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Giant geyser water column -->
+    <path d="M412,262 C412,120 278,96 246,192 C230,104 352,44 480,44 C608,44 734,104 714,192 C682,96 548,120 548,262 Z" fill="#3b9eff"/>
+    <path d="M438,262 C442,148 344,116 322,164 C370,74 590,74 638,164 C616,116 518,148 522,262 Z" fill="#f6f1e7" stroke="none"/>
+    <!-- Flying droplets -->
+    <circle cx="196" cy="212" r="20" fill="#3b9eff"/>
+    <circle cx="764" cy="202" r="22" fill="#3b9eff"/>
+    <circle cx="242" cy="112" r="14" fill="#f6f1e7"/>
+    <circle cx="722" cy="96" r="14" fill="#f6f1e7"/>
+    <!-- Sink basin -->
+    <rect x="242" y="294" width="490" height="36" rx="10" fill="#11100f" stroke="none"/>
+    <rect x="232" y="284" width="496" height="36" rx="10" fill="#f6f1e7"/>
+    <path d="M262,320 L698,320 L646,432 L314,432 Z" fill="#6f746f"/>
+    <rect x="444" y="432" width="72" height="90" fill="#25221e"/>
+    <!-- Faucet silhouette -->
+    <path d="M424,284 L424,234 C424,200 478,200 478,226" fill="none" stroke="#11100f" stroke-width="24"/>
+    <path d="M424,284 L424,234 C424,200 478,200 478,226" fill="none" stroke="#f7b731" stroke-width="10"/>
+    <!-- Floating rubber duck -->
+    <g transform="translate(566,220) rotate(12)">
+      <ellipse cx="42" cy="52" rx="34" ry="22" fill="#f7b731"/>
+      <circle cx="64" cy="28" r="18" fill="#f7b731"/>
+      <polygon points="78,26 98,30 78,38" fill="#f04e23"/>
+      <circle cx="69" cy="24" r="4" fill="#11100f" stroke="none"/>
+    </g>
+    <!-- Puddle waves -->
+    <path d="M84,484 Q158,452 240,484 Q324,516 410,482" fill="none" stroke="#3b9eff" stroke-width="16"/>
+    <path d="M560,482 Q650,450 742,482 Q824,510 886,478" fill="none" stroke="#3b9eff" stroke-width="16"/>
+    
+  </g>
+  <!-- Print registration crop marks -->
+  <path d="M22 44 V22 H44 M916 22 H938 V44 M22 496 V518 H44 M916 518 H938 V496" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.65"/>
+  <rect x="14" y="14" width="932" height="512" fill="none" stroke="#11100f" stroke-width="12"/>
 </svg>

@@ -1,12 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
   <defs>
-    <radialGradient id="cg5" cx="50%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#ff9f1c"/>
-      <stop offset="100%" stop-color="#1d1135"/>
-    </radialGradient>
+    <pattern id="cht6" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <circle cx="6" cy="6" r="2.8" fill="#11100f" opacity="0.22"/>
+    </pattern>
+    <pattern id="chd6" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <line x1="0" y1="9" x2="18" y2="9" stroke="#f04e23" stroke-width="1.8" opacity="0.14"/>
+    </pattern>
   </defs>
-  <rect width="960" height="540" fill="url(#cg5)"/>
-  <polygon points="480,20 550,175 720,120 620,265 780,350 585,375 560,520 440,400 280,485 330,335 160,275 340,210 270,70 430,155" fill="#ff4d6d" opacity="0.22"/>
-  <rect x="260" y="160" width="130" height="230" rx="24" transform="rotate(-14 325 275)" fill="#ff4d6d" stroke="#1d1135" stroke-width="14"/><rect x="415" y="135" width="130" height="230" rx="24" fill="#00f5d4" stroke="#1d1135" stroke-width="14"/><rect x="570" y="165" width="130" height="230" rx="24" transform="rotate(14 635 280)" fill="#ff3e9d" stroke="#1d1135" stroke-width="14"/>
-  <rect x="18" y="18" width="924" height="504" rx="28" fill="none" stroke="#00f5d4" stroke-width="12"/>
+  <rect width="960" height="540" fill="#f7b731"/>
+  <rect width="960" height="540" fill="url(#cht6)"/>
+  <rect width="960" height="540" fill="url(#chd6)"/>
+  
+    <polygon points="0,0 960,0 960,150 0,210" fill="#f04e23" opacity="0.24"/>
+    <polygon points="480,38 560,148 712,92 646,232 820,270 658,348 724,478 524,412 440,516 382,386 196,432 264,300 132,220 318,196 300,72 444,148" fill="#d4ff3f" opacity="0.28"/>
+    
+  <g stroke="#11100f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Ringing shockwaves -->
+    <g fill="none" stroke="#f6f1e7" stroke-width="11">
+      <path d="M166,184 Q126,274 168,364"/>
+      <path d="M126,154 Q70,274 128,394"/>
+      <path d="M794,184 Q834,274 792,364"/>
+      <path d="M834,154 Q890,274 832,394"/>
+    </g>
+    <!-- Left tilted phone (rose) -->
+    <g transform="rotate(-15 294 282)">
+      <rect x="228" y="158" width="152" height="256" rx="22" fill="#11100f" stroke="none"/>
+      <rect x="218" y="148" width="152" height="256" rx="22" fill="#e86ca0"/>
+      <rect x="236" y="176" width="116" height="176" rx="10" fill="#f6f1e7"/>
+      <circle cx="294" cy="378" r="14" fill="#11100f" stroke="none"/>
+      <rect x="252" y="218" width="84" height="22" rx="6" fill="#f04e23" stroke="none"/>
+      <rect x="252" y="256" width="60" height="18" rx="6" fill="#25221e" stroke="none"/>
+      <rect x="252" y="290" width="76" height="18" rx="6" fill="#3b9eff" stroke="none"/>
+      <circle cx="358" cy="158" r="24" fill="#f04e23"/>
+      <text x="348" y="168" font-family="sans-serif" font-weight="900" font-size="28" fill="#f6f1e7" stroke="none">9</text>
+    </g>
+    <!-- Right tilted phone (cobalt) -->
+    <g transform="rotate(15 666 284)">
+      <rect x="600" y="160" width="152" height="256" rx="22" fill="#11100f" stroke="none"/>
+      <rect x="590" y="150" width="152" height="256" rx="22" fill="#3b9eff"/>
+      <rect x="608" y="178" width="116" height="176" rx="10" fill="#f6f1e7"/>
+      <circle cx="666" cy="380" r="14" fill="#11100f" stroke="none"/>
+      <rect x="624" y="218" width="84" height="22" rx="6" fill="#d4ff3f" stroke="none"/>
+      <rect x="624" y="256" width="66" height="18" rx="6" fill="#25221e" stroke="none"/>
+      <rect x="624" y="290" width="78" height="18" rx="6" fill="#f04e23" stroke="none"/>
+      <circle cx="728" cy="160" r="24" fill="#f04e23"/>
+      <text x="713" y="170" font-family="sans-serif" font-weight="900" font-size="24" fill="#f6f1e7" stroke="none">12</text>
+    </g>
+    <!-- Center hero phone (acid signal) -->
+    <g>
+      <rect x="406" y="118" width="168" height="288" rx="24" fill="#11100f" stroke="none"/>
+      <rect x="396" y="108" width="168" height="288" rx="24" fill="#d4ff3f"/>
+      <rect x="416" y="140" width="128" height="202" rx="12" fill="#f6f1e7"/>
+      <circle cx="480" cy="370" r="15" fill="#11100f" stroke="none"/>
+      <!-- Incoming call badge -->
+      <circle cx="480" cy="212" r="36" fill="#f04e23"/>
+      <path d="M462,222 C464,198 496,198 498,222" fill="none" stroke="#f6f1e7" stroke-width="9"/>
+      <rect x="434" y="268" width="92" height="18" rx="6" fill="#11100f" stroke="none"/>
+      <circle cx="452" cy="312" r="16" fill="#f04e23"/>
+      <circle cx="508" cy="312" r="16" fill="#24d17e"/>
+      <!-- Giant notification badge -->
+      <circle cx="556" cy="116" r="32" fill="#f04e23"/>
+      <text x="538" y="128" font-family="sans-serif" font-weight="900" font-size="30" fill="#f6f1e7" stroke="none">99</text>
+    </g>
+    <!-- Comic ring bursts -->
+    <polygon points="480,32 496,76 464,76" fill="#f6f1e7"/>
+    <polygon points="366,72 396,102 372,114" fill="#f04e23"/>
+    <polygon points="594,72 564,102 588,114" fill="#f7b731"/>
+    
+  </g>
+  <!-- Print registration crop marks -->
+  <path d="M22 44 V22 H44 M916 22 H938 V44 M22 496 V518 H44 M916 518 H938 V496" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.65"/>
+  <rect x="14" y="14" width="932" height="512" fill="none" stroke="#11100f" stroke-width="12"/>
 </svg>

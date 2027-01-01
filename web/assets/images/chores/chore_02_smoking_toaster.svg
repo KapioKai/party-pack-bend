@@ -1,12 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
   <defs>
-    <radialGradient id="cg1" cx="50%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#ff6b35"/>
-      <stop offset="100%" stop-color="#1c1038"/>
-    </radialGradient>
+    <pattern id="cht2" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <circle cx="6" cy="6" r="2.8" fill="#f6f1e7" opacity="0.22"/>
+    </pattern>
+    <pattern id="chd2" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <line x1="0" y1="9" x2="18" y2="9" stroke="#f7b731" stroke-width="1.8" opacity="0.14"/>
+    </pattern>
   </defs>
-  <rect width="960" height="540" fill="url(#cg1)"/>
-  <polygon points="480,20 550,175 720,120 620,265 780,350 585,375 560,520 440,400 280,485 330,335 160,275 340,210 270,70 430,155" fill="#f7c548" opacity="0.22"/>
-  <rect x="320" y="220" width="320" height="210" rx="38" fill="#d9e4f5" stroke="#1c1038" stroke-width="16"/><rect x="375" y="120" width="90" height="120" rx="18" fill="#c97b36" stroke="#1c1038" stroke-width="14"/><rect x="495" y="100" width="90" height="140" rx="18" fill="#3a2833" stroke="#1c1038" stroke-width="14"/><circle cx="530" cy="70" r="40" fill="#b48cff" opacity="0.85" stroke="#1c1038" stroke-width="10"/>
-  <rect x="18" y="18" width="924" height="504" rx="28" fill="none" stroke="#4cc9f0" stroke-width="12"/>
+  <rect width="960" height="540" fill="#f04e23"/>
+  <rect width="960" height="540" fill="url(#cht2)"/>
+  <rect width="960" height="540" fill="url(#chd2)"/>
+  
+    <polygon points="0,422 960,404 960,540 0,540" fill="#25221e"/>
+    <polygon points="480,22 536,154 692,98 606,236 774,300 606,338 666,438 480,362 308,438 358,332 186,296 348,228 282,98 426,152" fill="#f7b731" opacity="0.28"/>
+    <rect x="64" y="64" width="110" height="22" fill="#f04e23" stroke="#11100f" stroke-width="7"/>
+    <rect x="786" y="72" width="110" height="22" fill="#d4ff3f" stroke="#11100f" stroke-width="7"/>
+    
+  <g stroke="#11100f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Cartoon billowing smoke puffs -->
+    <g fill="#f6f1e7">
+      <circle cx="426" cy="106" r="46"/>
+      <circle cx="510" cy="78" r="54"/>
+      <circle cx="590" cy="104" r="40"/>
+      <circle cx="348" cy="68" r="28"/>
+      <circle cx="672" cy="64" r="26"/>
+    </g>
+    <path d="M402,102 Q428,84 452,104 M492,66 Q518,46 544,72 M574,102 Q592,90 608,106" fill="none" stroke="#11100f" stroke-width="6"/>
+    <!-- Pop-up burnt toast slices -->
+    <g transform="rotate(-9 412 204)">
+      <path d="M352,248 L352,158 C340,126 392,114 416,126 C442,114 486,126 472,158 L472,248 Z" fill="#c85a32"/>
+      <path d="M366,238 L366,164 C360,144 398,136 416,144 C434,136 462,144 458,164 L458,238 Z" fill="#f7b731" stroke="none"/>
+      <circle cx="394" cy="186" r="7" fill="#11100f" stroke="none"/>
+      <circle cx="432" cy="186" r="7" fill="#11100f" stroke="none"/>
+      <path d="M398,208 Q413,200 428,210" fill="none" stroke="#11100f" stroke-width="6"/>
+    </g>
+    <g transform="rotate(10 554 198)">
+      <path d="M492,248 L492,146 C480,114 532,100 556,114 C582,100 626,114 612,146 L612,248 Z" fill="#11100f"/>
+      <path d="M510,234 L510,154 C504,138 538,132 556,138 C574,132 600,138 594,154 L594,234 Z" fill="#3a2c24" stroke="none"/>
+      <!-- Surprised eyes on burnt toast -->
+      <circle cx="534" cy="176" r="9" fill="#f6f1e7" stroke="none"/>
+      <circle cx="572" cy="176" r="9" fill="#f6f1e7" stroke="none"/>
+      <circle cx="536" cy="176" r="4" fill="#11100f" stroke="none"/>
+      <circle cx="570" cy="176" r="4" fill="#11100f" stroke="none"/>
+      <ellipse cx="553" cy="202" rx="10" ry="7" fill="#f04e23" stroke="none"/>
+    </g>
+    <!-- Offset shadow -->
+    <rect x="292" y="246" width="404" height="202" rx="28" fill="#11100f" stroke="none"/>
+    <!-- Toaster chassis -->
+    <rect x="278" y="232" width="404" height="202" rx="28" fill="#f6f1e7"/>
+    <!-- Vermilion retro racing stripe -->
+    <rect x="278" y="348" width="404" height="44" fill="#f04e23"/>
+    <rect x="278" y="392" width="404" height="16" fill="#f7b731" stroke="none"/>
+    <line x1="278" y1="348" x2="682" y2="348"/>
+    <line x1="278" y1="392" x2="682" y2="392"/>
+    <!-- Heat glow vent lines -->
+    <path d="M342,272 L428,272 M342,300 L428,300 M342,328 L428,328" stroke="#6f746f" stroke-width="8"/>
+    <!-- Lever slot & knob -->
+    <rect x="698" y="286" width="38" height="24" rx="8" fill="#f04e23"/>
+    <rect x="682" y="294" width="22" height="10" fill="#11100f" stroke="none"/>
+    <!-- Dial -->
+    <circle cx="606" cy="296" r="32" fill="#25221e"/>
+    <circle cx="606" cy="296" r="16" fill="#d4ff3f"/>
+    <line x1="606" y1="296" x2="624" y2="278" stroke="#f04e23" stroke-width="7"/>
+    <!-- Feet -->
+    <rect x="320" y="434" width="60" height="20" rx="6" fill="#25221e"/>
+    <rect x="580" y="434" width="60" height="20" rx="6" fill="#25221e"/>
+    <!-- Motion/heat sparks -->
+    <path d="M214,262 L248,284 M198,326 L240,322 M756,246 L724,268 M772,334 L744,324" stroke="#f04e23" stroke-width="11"/>
+    <!-- Crisp diagonal print accents -->
+    <polygon points="150,418 190,378 214,404" fill="#d4ff3f"/>
+    <polygon points="810,416 774,380 752,408" fill="#f7b731"/>
+    
+  </g>
+  <!-- Print registration crop marks -->
+  <path d="M22 44 V22 H44 M916 22 H938 V44 M22 496 V518 H44 M916 518 H938 V496" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.65"/>
+  <rect x="14" y="14" width="932" height="512" fill="none" stroke="#11100f" stroke-width="12"/>
 </svg>

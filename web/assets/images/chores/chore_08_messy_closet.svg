@@ -1,12 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
   <defs>
-    <radialGradient id="cg7" cx="50%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#00d2ff"/>
-      <stop offset="100%" stop-color="#151a45"/>
-    </radialGradient>
+    <pattern id="cht8" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <circle cx="6" cy="6" r="2.8" fill="#11100f" opacity="0.22"/>
+    </pattern>
+    <pattern id="chd8" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <line x1="0" y1="9" x2="18" y2="9" stroke="#f6f1e7" stroke-width="1.8" opacity="0.14"/>
+    </pattern>
   </defs>
-  <rect width="960" height="540" fill="url(#cg7)"/>
-  <polygon points="480,20 550,175 720,120 620,265 780,350 585,375 560,520 440,400 280,485 330,335 160,275 340,210 270,70 430,155" fill="#ff5e62" opacity="0.22"/>
-  <rect x="290" y="75" width="380" height="410" rx="20" fill="#7f4f24" stroke="#151a45" stroke-width="16"/><circle cx="480" cy="270" r="140" fill="#ff5e62" stroke="#151a45" stroke-width="14"/><circle cx="400" cy="210" r="78" fill="#ffe66d" stroke="#151a45" stroke-width="12"/><circle cx="565" cy="325" r="72" fill="#ff3e9d" stroke="#151a45" stroke-width="12"/>
-  <rect x="18" y="18" width="924" height="504" rx="28" fill="none" stroke="#ffe66d" stroke-width="12"/>
+  <rect width="960" height="540" fill="#e86ca0"/>
+  <rect width="960" height="540" fill="url(#cht8)"/>
+  <rect width="960" height="540" fill="url(#chd8)"/>
+  
+    <polygon points="0,420 960,420 960,540 0,540" fill="#25221e"/>
+    <polygon points="0,0 190,0 190,420 0,420" fill="#1e8a7a" opacity="0.24"/>
+    <polygon points="770,0 960,0 960,420 770,420" fill="#1e8a7a" opacity="0.24"/>
+    
+  <g stroke="#11100f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Closet frame -->
+    <rect x="242" y="54" width="490" height="398" fill="#11100f" stroke="none"/>
+    <rect x="232" y="44" width="496" height="398" fill="#f6f1e7"/>
+    <!-- Interior dark closet cavity -->
+    <rect x="268" y="76" width="424" height="340" fill="#25221e"/>
+    <!-- Bursting left & right doors -->
+    <polygon points="232,44 128,96 128,480 232,442" fill="#c85a32"/>
+    <circle cx="156" cy="286" r="12" fill="#f7b731"/>
+    <polygon points="728,44 832,96 832,480 728,442" fill="#c85a32"/>
+    <circle cx="804" cy="286" r="12" fill="#f7b731"/>
+    <!-- Avalanche of clothes, shoebox, & folded sweater -->
+    <g transform="rotate(-10 382 142)">
+      <rect x="310" y="96" width="144" height="84" rx="8" fill="#f7b731"/>
+      <line x1="310" y1="126" x2="454" y2="126" stroke="#11100f" stroke-width="7"/>
+      <rect x="364" y="138" width="36" height="16" rx="4" fill="#f6f1e7" stroke-width="5"/>
+    </g>
+    <g transform="rotate(14 558 158)">
+      <rect x="478" y="114" width="160" height="84" rx="8" fill="#3b9eff"/>
+      <line x1="478" y1="142" x2="638" y2="142" stroke="#f6f1e7" stroke-width="10"/>
+      <line x1="478" y1="168" x2="638" y2="168" stroke="#f6f1e7" stroke-width="10"/>
+    </g>
+    <!-- Puffed jacket & rolled tee -->
+    <path d="M318,226 C318,184 422,184 446,232 L428,312 L308,302 Z" fill="#f04e23"/>
+    <line x1="376" y1="204" x2="368" y2="306" stroke="#11100f" stroke-width="7"/>
+    <path d="M454,200 L548,188 L592,248 L556,282 L542,256 L538,314 L462,310 L460,256 L432,272 Z" fill="#e86ca0"/>
+    <path d="M486,196 Q502,220 518,192" fill="none" stroke="#11100f" stroke-width="7"/>
+    <!-- Folded pants & laundry pile -->
+    <rect x="394" y="294" width="228" height="96" rx="14" transform="rotate(-7 508 342)" fill="#d4ff3f"/>
+    <line x1="408" y1="336" x2="608" y2="312" stroke="#11100f" stroke-width="7"/>
+    <path d="M300,322 L396,322 L404,412 L286,404 Z" fill="#24d17e"/>
+    <path d="M332,332 L348,402" stroke="#f6f1e7" stroke-width="6"/>
+    <path d="M540,334 C548,306 638,306 648,348 L644,416 L544,416 Z" fill="#f7b731"/>
+    <line x1="546" y1="368" x2="646" y2="368" stroke="#f04e23" stroke-width="10"/>
+    <!-- Spilling onto floor -->
+    <ellipse cx="478" cy="436" rx="198" ry="42" fill="#f6f1e7"/>
+    <!-- Escaping sock & hanger -->
+    <path d="M480,104 L436,158 L524,158 Z" fill="none" stroke="#f7b731" stroke-width="10"/>
+    <path d="M778,248 L818,220 L842,256 L802,286 L822,312 L792,334 L758,284 Z" fill="#f04e23"/>
+    <path d="M210,336 L176,316 L154,352 L198,382 Z" fill="#d4ff3f"/>
+    <!-- Dust cloud puffs -->
+    <circle cx="246" cy="452" r="32" fill="#f6f1e7"/>
+    <circle cx="710" cy="454" r="34" fill="#f6f1e7"/>
+    
+  </g>
+  <!-- Print registration crop marks -->
+  <path d="M22 44 V22 H44 M916 22 H938 V44 M22 496 V518 H44 M916 518 H938 V496" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.65"/>
+  <rect x="14" y="14" width="932" height="512" fill="none" stroke="#11100f" stroke-width="12"/>
 </svg>
