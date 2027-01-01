@@ -6,8 +6,8 @@
     "vector_svg": 49,
     "catalog_target": 200,
     "pending_after_quota_reset": 58,
-    "voices_es": 74,
-    "voices_en": 74,
+    "voices_es": 86,
+    "voices_en": 86,
     "sfx": 10,
     "music": 5,
     "slides": 66,
@@ -31,7 +31,8 @@
         "quip_clash_finale",
         "quip_clash_intro",
         "quip_clash_prompt",
-        "quip_clash_rules"
+        "quip_clash_rules",
+        "tut_quip_clash"
       ]
     },
     {
@@ -45,7 +46,8 @@
         "bluffalo_guess",
         "bluffalo_intro",
         "bluffalo_rules",
-        "bluffalo_write"
+        "bluffalo_write",
+        "tut_bluffalo"
       ]
     },
     {
@@ -59,7 +61,8 @@
         "doodle_duel_draw",
         "doodle_duel_intro",
         "doodle_duel_match",
-        "doodle_duel_rules"
+        "doodle_duel_rules",
+        "tut_doodle_duel"
       ]
     },
     {
@@ -70,6 +73,7 @@
       "card_image": "images/games/vibe_scale.jpg",
       "stage_image": "images/stages/stage_vibe_scale.jpg",
       "voices": [
+        "tut_vibe_scale",
         "vibe_scale_clue",
         "vibe_scale_guess",
         "vibe_scale_intro",
@@ -87,7 +91,8 @@
         "slide_sabotage_done",
         "slide_sabotage_intro",
         "slide_sabotage_rules",
-        "slide_sabotage_stage"
+        "slide_sabotage_stage",
+        "tut_slide_sabotage"
       ]
     },
     {
@@ -101,7 +106,8 @@
         "clue_babble_go",
         "clue_babble_intro",
         "clue_babble_rules",
-        "clue_babble_solved"
+        "clue_babble_solved",
+        "tut_clue_babble"
       ]
     },
     {
@@ -115,7 +121,8 @@
         "flea_market_intro",
         "flea_market_pitch",
         "flea_market_rules",
-        "flea_market_shop"
+        "flea_market_shop",
+        "tut_flea_market"
       ]
     },
     {
@@ -129,7 +136,8 @@
         "housemate_chaos_elim",
         "housemate_chaos_intro",
         "housemate_chaos_prompt",
-        "housemate_chaos_rules"
+        "housemate_chaos_rules",
+        "tut_housemate_chaos"
       ]
     },
     {
@@ -143,7 +151,8 @@
         "sort_sprint_go",
         "sort_sprint_intro",
         "sort_sprint_rules",
-        "sort_sprint_streak"
+        "sort_sprint_streak",
+        "tut_sort_sprint"
       ]
     },
     {
@@ -157,7 +166,8 @@
         "chores_from_hell_day",
         "chores_from_hell_end",
         "chores_from_hell_intro",
-        "chores_from_hell_rules"
+        "chores_from_hell_rules",
+        "tut_chores_from_hell"
       ]
     }
   ],
@@ -1084,6 +1094,18 @@
       "timer_10s": "audio/es/timer_10s.mp3",
       "timer_30s": "audio/es/timer_30s.mp3",
       "times_up": "audio/es/times_up.mp3",
+      "tut_bluffalo": "audio/es/tut_bluffalo.mp3",
+      "tut_chores_from_hell": "audio/es/tut_chores_from_hell.mp3",
+      "tut_clue_babble": "audio/es/tut_clue_babble.mp3",
+      "tut_doodle_duel": "audio/es/tut_doodle_duel.mp3",
+      "tut_dream_deck": "audio/es/tut_dream_deck.mp3",
+      "tut_flea_market": "audio/es/tut_flea_market.mp3",
+      "tut_housemate_chaos": "audio/es/tut_housemate_chaos.mp3",
+      "tut_maraton": "audio/es/tut_maraton.mp3",
+      "tut_quip_clash": "audio/es/tut_quip_clash.mp3",
+      "tut_slide_sabotage": "audio/es/tut_slide_sabotage.mp3",
+      "tut_sort_sprint": "audio/es/tut_sort_sprint.mp3",
+      "tut_vibe_scale": "audio/es/tut_vibe_scale.mp3",
       "unanimous_win": "audio/es/unanimous_win.mp3",
       "vibe_scale_clue": "audio/es/vibe_scale_clue.mp3",
       "vibe_scale_guess": "audio/es/vibe_scale_guess.mp3",
@@ -1160,6 +1182,18 @@
       "timer_10s": "audio/en/timer_10s.mp3",
       "timer_30s": "audio/en/timer_30s.mp3",
       "times_up": "audio/en/times_up.mp3",
+      "tut_bluffalo": "audio/en/tut_bluffalo.mp3",
+      "tut_chores_from_hell": "audio/en/tut_chores_from_hell.mp3",
+      "tut_clue_babble": "audio/en/tut_clue_babble.mp3",
+      "tut_doodle_duel": "audio/en/tut_doodle_duel.mp3",
+      "tut_dream_deck": "audio/en/tut_dream_deck.mp3",
+      "tut_flea_market": "audio/en/tut_flea_market.mp3",
+      "tut_housemate_chaos": "audio/en/tut_housemate_chaos.mp3",
+      "tut_maraton": "audio/en/tut_maraton.mp3",
+      "tut_quip_clash": "audio/en/tut_quip_clash.mp3",
+      "tut_slide_sabotage": "audio/en/tut_slide_sabotage.mp3",
+      "tut_sort_sprint": "audio/en/tut_sort_sprint.mp3",
+      "tut_vibe_scale": "audio/en/tut_vibe_scale.mp3",
       "unanimous_win": "audio/en/unanimous_win.mp3",
       "vibe_scale_clue": "audio/en/vibe_scale_clue.mp3",
       "vibe_scale_guess": "audio/en/vibe_scale_guess.mp3",
