@@ -1,0 +1,1175 @@
+{
+  "version": 3,
+  "counts": {
+    "total_visuals": 142,
+    "nano_banana_jpg": 93,
+    "vector_svg": 49,
+    "catalog_target": 200,
+    "pending_after_quota_reset": 58,
+    "voices_es": 66,
+    "voices_en": 66,
+    "sfx": 10,
+    "music": 5,
+    "slides": 66,
+    "flea_items": 6,
+    "avatars": 24,
+    "housemates": 12,
+    "chores": 8,
+    "stages": 10,
+    "splashes": 5
+  },
+  "lobby_banner": "images/lobby_banner.jpg",
+  "games": [
+    {
+      "id": "quip_clash",
+      "name_es": "Duelo de Ocurrencias",
+      "name_en": "Quip Clash",
+      "wave": 1,
+      "card_image": "images/games/quip_clash.jpg",
+      "stage_image": "images/stages/stage_quip_clash.jpg",
+      "voices": [
+        "quip_clash_finale",
+        "quip_clash_intro",
+        "quip_clash_prompt",
+        "quip_clash_rules"
+      ]
+    },
+    {
+      "id": "bluffalo",
+      "name_es": "Búfalo Mentiroso",
+      "name_en": "Bluffalo",
+      "wave": 1,
+      "card_image": "images/games/bluffalo.jpg",
+      "stage_image": "images/stages/stage_bluffalo.jpg",
+      "voices": [
+        "bluffalo_guess",
+        "bluffalo_intro",
+        "bluffalo_rules",
+        "bluffalo_write"
+      ]
+    },
+    {
+      "id": "doodle_duel",
+      "name_es": "Duelo de Garabatos",
+      "name_en": "Doodle Duel",
+      "wave": 1,
+      "card_image": "images/games/doodle_duel.jpg",
+      "stage_image": "images/stages/stage_doodle_duel.jpg",
+      "voices": [
+        "doodle_duel_draw",
+        "doodle_duel_intro",
+        "doodle_duel_match",
+        "doodle_duel_rules"
+      ]
+    },
+    {
+      "id": "vibe_scale",
+      "name_es": "Escala Loca",
+      "name_en": "Vibe Scale",
+      "wave": 1,
+      "card_image": "images/games/vibe_scale.jpg",
+      "stage_image": "images/stages/stage_vibe_scale.jpg",
+      "voices": [
+        "vibe_scale_clue",
+        "vibe_scale_guess",
+        "vibe_scale_intro",
+        "vibe_scale_rules"
+      ]
+    },
+    {
+      "id": "slide_sabotage",
+      "name_es": "Diapositivas Saboteadas",
+      "name_en": "Slide Sabotage",
+      "wave": 2,
+      "card_image": "images/games/slide_sabotage.jpg",
+      "stage_image": "images/stages/stage_slide_sabotage.jpg",
+      "voices": [
+        "slide_sabotage_done",
+        "slide_sabotage_intro",
+        "slide_sabotage_rules",
+        "slide_sabotage_stage"
+      ]
+    },
+    {
+      "id": "clue_babble",
+      "name_es": "Pistas Enredadas",
+      "name_en": "Clue Babble",
+      "wave": 2,
+      "card_image": "images/games/clue_babble.jpg",
+      "stage_image": "images/stages/stage_clue_babble.jpg",
+      "voices": [
+        "clue_babble_go",
+        "clue_babble_intro",
+        "clue_babble_rules",
+        "clue_babble_solved"
+      ]
+    },
+    {
+      "id": "flea_market",
+      "name_es": "Tianguis Loco",
+      "name_en": "Flea Market",
+      "wave": 2,
+      "card_image": "images/games/flea_market.jpg",
+      "stage_image": "images/stages/stage_flea_market.jpg",
+      "voices": [
+        "flea_market_intro",
+        "flea_market_pitch",
+        "flea_market_rules",
+        "flea_market_shop"
+      ]
+    },
+    {
+      "id": "housemate_chaos",
+      "name_es": "La Casa del Drama",
+      "name_en": "Housemate Chaos",
+      "wave": 2,
+      "card_image": "images/games/housemate_chaos.jpg",
+      "stage_image": "images/stages/stage_housemate_chaos.jpg",
+      "voices": [
+        "housemate_chaos_elim",
+        "housemate_chaos_intro",
+        "housemate_chaos_prompt",
+        "housemate_chaos_rules"
+      ]
+    },
+    {
+      "id": "sort_sprint",
+      "name_es": "Orden Relámpago",
+      "name_en": "Sort Sprint",
+      "wave": 2,
+      "card_image": "images/games/sort_sprint.jpg",
+      "stage_image": "images/stages/stage_sort_sprint.jpg",
+      "voices": [
+        "sort_sprint_go",
+        "sort_sprint_intro",
+        "sort_sprint_rules",
+        "sort_sprint_streak"
+      ]
+    },
+    {
+      "id": "chores_from_hell",
+      "name_es": "Quehaceres del Infierno",
+      "name_en": "Chores From Hell",
+      "wave": 2,
+      "card_image": "images/games/chores_from_hell.jpg",
+      "stage_image": "images/stages/stage_chores_from_hell.jpg",
+      "voices": [
+        "chores_from_hell_day",
+        "chores_from_hell_end",
+        "chores_from_hell_intro",
+        "chores_from_hell_rules"
+      ]
+    }
+  ],
+  "slide_cards": [
+    {
+      "id": "slide_01_cat_ceo",
+      "image": "images/slides/slide_01_cat_ceo.jpg",
+      "source": "nano_banana",
+      "caption_es": "Nuestro director exige resultados ya",
+      "caption_en": "Our CEO demands immediate results"
+    },
+    {
+      "id": "slide_02_rocket_taco",
+      "image": "images/slides/slide_02_rocket_taco.jpg",
+      "source": "nano_banana",
+      "caption_es": "Proyección financiera fuera de órbita",
+      "caption_en": "Q4 projections off the charts"
+    },
+    {
+      "id": "slide_03_abuela_dj",
+      "image": "images/slides/slide_03_abuela_dj.jpg",
+      "source": "nano_banana",
+      "caption_es": "Estrategia de cultura organizacional",
+      "caption_en": "Our bold new company culture"
+    },
+    {
+      "id": "slide_04_pigeon_heist",
+      "image": "images/slides/slide_04_pigeon_heist.jpg",
+      "source": "nano_banana",
+      "caption_es": "El verdadero motivo del presupuesto",
+      "caption_en": "Where the missing budget actually went"
+    },
+    {
+      "id": "slide_05_shark_office",
+      "image": "images/slides/slide_05_shark_office.jpg",
+      "source": "nano_banana",
+      "caption_es": "Conozcan al nuevo jefe de recursos humanos",
+      "caption_en": "Meet our new head of HR"
+    },
+    {
+      "id": "slide_06_alien_bbq",
+      "image": "images/slides/slide_06_alien_bbq.jpg",
+      "source": "nano_banana",
+      "caption_es": "Expansión a mercados intergalácticos",
+      "caption_en": "Expanding into untapped markets"
+    },
+    {
+      "id": "slide_07_llama_zoom",
+      "image": "images/slides/slide_07_llama_zoom.jpg",
+      "source": "nano_banana",
+      "caption_es": "El equipo remoto más productivo",
+      "caption_en": "Our most productive remote team"
+    },
+    {
+      "id": "slide_08_coffee_volcano",
+      "image": "images/slides/slide_08_coffee_volcano.jpg",
+      "source": "nano_banana",
+      "caption_es": "Combustible oficial del lunes",
+      "caption_en": "Official Monday morning fuel"
+    },
+    {
+      "id": "slide_09_raccoon_accountant",
+      "image": "images/slides/slide_09_raccoon_accountant.jpg",
+      "source": "nano_banana",
+      "caption_es": "Auditoría fiscal 100 por ciento legal",
+      "caption_en": "A totally legitimate tax audit"
+    },
+    {
+      "id": "slide_10_chair_race",
+      "image": "images/slides/slide_10_chair_race.jpg",
+      "source": "nano_banana",
+      "caption_es": "Innovación en transporte interno",
+      "caption_en": "Next-generation office transit"
+    },
+    {
+      "id": "slide_11_printer_rebellion",
+      "image": "images/slides/slide_11_printer_rebellion.jpg",
+      "source": "nano_banana",
+      "caption_es": "Pequeño contratiempo tecnológico",
+      "caption_en": "Minor technical difficulties"
+    },
+    {
+      "id": "slide_12_dog_interview",
+      "image": "images/slides/slide_12_dog_interview.jpg",
+      "source": "nano_banana",
+      "caption_es": "Proceso riguroso de contratación",
+      "caption_en": "Our rigorous hiring process"
+    },
+    {
+      "id": "slide_13_hamster_server",
+      "image": "images/slides/slide_13_hamster_server.jpg",
+      "source": "nano_banana",
+      "caption_es": "Infraestructura en la nube de punta",
+      "caption_en": "Cutting-edge cloud infrastructure"
+    },
+    {
+      "id": "slide_14_cactus_boss",
+      "image": "images/slides/slide_14_cactus_boss.jpg",
+      "source": "nano_banana",
+      "caption_es": "Política de puertas abiertas",
+      "caption_en": "Our open-door management policy"
+    },
+    {
+      "id": "slide_15_sticky_note_fort",
+      "image": "images/slides/slide_15_sticky_note_fort.jpg",
+      "source": "nano_banana",
+      "caption_es": "Sistema avanzado de organización",
+      "caption_en": "Our advanced project tracking system"
+    },
+    {
+      "id": "slide_16_elevator_orchestra",
+      "image": "images/slides/slide_16_elevator_orchestra.jpg",
+      "source": "nano_banana",
+      "caption_es": "Experiencia premium para clientes",
+      "caption_en": "An unforgettable client experience"
+    },
+    {
+      "id": "slide_17_pie_chart_actual_pie",
+      "image": "images/slides/slide_17_pie_chart_actual_pie.jpg",
+      "source": "nano_banana",
+      "caption_es": "Análisis profundo del mercado",
+      "caption_en": "Deep market share analysis"
+    },
+    {
+      "id": "slide_18_venn_chaos",
+      "image": "images/slides/slide_18_venn_chaos.jpg",
+      "source": "nano_banana",
+      "caption_es": "Sinergia total entre departamentos",
+      "caption_en": "Total cross-team synergy"
+    },
+    {
+      "id": "slide_19_time_machine_toaster",
+      "image": "images/slides/slide_19_time_machine_toaster.jpg",
+      "source": "nano_banana",
+      "caption_es": "Nuestro producto estrella del futuro",
+      "caption_en": "Our flagship product of tomorrow"
+    },
+    {
+      "id": "slide_20_pyramid_cats",
+      "image": "images/slides/slide_20_pyramid_cats.jpg",
+      "source": "nano_banana",
+      "caption_es": "Estructura jerárquica comprobada",
+      "caption_en": "A proven organizational hierarchy"
+    },
+    {
+      "id": "slide_21_robot_spaghetti",
+      "image": "images/slides/slide_21_robot_spaghetti.jpg",
+      "source": "nano_banana",
+      "caption_es": "Inteligencia artificial aplicada",
+      "caption_en": "State-of-the-art AI automation"
+    },
+    {
+      "id": "slide_22_gravity_fail",
+      "image": "images/slides/slide_22_gravity_fail.jpg",
+      "source": "nano_banana",
+      "caption_es": "Resultados inesperados del experimento",
+      "caption_en": "Unexpected laboratory findings"
+    },
+    {
+      "id": "slide_23_magnifying_cookie",
+      "image": "images/slides/slide_23_magnifying_cookie.jpg",
+      "source": "nano_banana",
+      "caption_es": "Control de calidad obsesivo",
+      "caption_en": "Obsessive quality assurance"
+    },
+    {
+      "id": "slide_24_blueprint_duck",
+      "image": "images/slides/slide_24_blueprint_duck.jpg",
+      "source": "nano_banana",
+      "caption_es": "Ingeniería de precisión aerodinámica",
+      "caption_en": "Aerodynamic precision engineering"
+    },
+    {
+      "id": "slide_25_battery_sloth",
+      "image": "images/slides/slide_25_battery_sloth.jpg",
+      "source": "nano_banana",
+      "caption_es": "Eficiencia energética garantizada",
+      "caption_en": "Guaranteed peak energy efficiency"
+    },
+    {
+      "id": "slide_26_brain_confetti",
+      "image": "images/slides/slide_26_brain_confetti.jpg",
+      "source": "nano_banana",
+      "caption_es": "Lluvia de ideas de alto nivel",
+      "caption_en": "High-level executive brainstorming"
+    },
+    {
+      "id": "slide_27_octopus_barista",
+      "image": "images/slides/slide_27_octopus_barista.jpg",
+      "source": "nano_banana",
+      "caption_es": "Servicio al cliente multitarea",
+      "caption_en": "Multitasking customer service"
+    },
+    {
+      "id": "slide_28_penguin_judge",
+      "image": "images/slides/slide_28_penguin_judge.jpg",
+      "source": "nano_banana",
+      "caption_es": "Decisión final e inapelable",
+      "caption_en": "A completely impartial verdict"
+    },
+    {
+      "id": "slide_29_capybara_therapist",
+      "image": "images/slides/slide_29_capybara_therapist.jpg",
+      "source": "nano_banana",
+      "caption_es": "Programa de bienestar emocional",
+      "caption_en": "Our employee wellness program"
+    },
+    {
+      "id": "slide_30_frog_wizard_lawyer",
+      "image": "images/slides/slide_30_frog_wizard_lawyer.jpg",
+      "source": "nano_banana",
+      "caption_es": "Respaldo legal indiscutible",
+      "caption_en": "Rock-solid legal representation"
+    },
+    {
+      "id": "slide_31_bear_dentist",
+      "image": "images/slides/slide_31_bear_dentist.jpg",
+      "source": "nano_banana",
+      "caption_es": "Atención médica de confianza",
+      "caption_en": "Gentle healthcare you can trust"
+    },
+    {
+      "id": "slide_32_flamingo_pilot",
+      "image": "images/slides/slide_32_flamingo_pilot.jpg",
+      "source": "nano_banana",
+      "caption_es": "Logística aérea de clase mundial",
+      "caption_en": "World-class air logistics"
+    },
+    {
+      "id": "slide_33_chihuahua_bouncer",
+      "image": "images/slides/slide_33_chihuahua_bouncer.jpg",
+      "source": "nano_banana",
+      "caption_es": "Seguridad de máxima prioridad",
+      "caption_en": "Maximum security protocols"
+    },
+    {
+      "id": "slide_34_axolotl_chef",
+      "image": "images/slides/slide_34_axolotl_chef.jpg",
+      "source": "nano_banana",
+      "caption_es": "Alta cocina de vanguardia",
+      "caption_en": "Avant-garde fine dining"
+    },
+    {
+      "id": "slide_35_owl_librarian",
+      "image": "images/slides/slide_35_owl_librarian.jpg",
+      "source": "nano_banana",
+      "caption_es": "Gestión del conocimiento interno",
+      "caption_en": "Enterprise knowledge management"
+    },
+    {
+      "id": "slide_36_pug_astronaut",
+      "image": "images/slides/slide_36_pug_astronaut.jpg",
+      "source": "nano_banana",
+      "caption_es": "Misión espacial sin precedentes",
+      "caption_en": "An unprecedented space mission"
+    },
+    {
+      "id": "slide_37_giant_avocado",
+      "image": "images/slides/slide_37_giant_avocado.jpg",
+      "source": "nano_banana",
+      "caption_es": "El activo más valioso del año",
+      "caption_en": "This year's most valuable asset"
+    },
+    {
+      "id": "slide_38_pizza_court",
+      "image": "images/slides/slide_38_pizza_court.jpg",
+      "source": "nano_banana",
+      "caption_es": "El debate más serio del siglo",
+      "caption_en": "The fiercest debate of the century"
+    },
+    {
+      "id": "slide_39_microwave_nebula",
+      "image": "images/slides/slide_39_microwave_nebula.jpg",
+      "source": "nano_banana",
+      "caption_es": "Cocina rápida de nueva generación",
+      "caption_en": "Next-gen rapid meal prep"
+    },
+    {
+      "id": "slide_40_guacamole_fountain",
+      "image": "images/slides/slide_40_guacamole_fountain.jpg",
+      "source": "nano_banana",
+      "caption_es": "Amenidades exclusivas de lujo",
+      "caption_en": "Exclusive five-star amenities"
+    },
+    {
+      "id": "slide_41_burnt_toast_trophy",
+      "image": "images/slides/slide_41_burnt_toast_trophy.jpg",
+      "source": "nano_banana",
+      "caption_es": "Aprendizajes clave del trimestre",
+      "caption_en": "Key learnings from last quarter"
+    },
+    {
+      "id": "slide_42_taco_submarine",
+      "image": "images/slides/slide_42_taco_submarine.jpg",
+      "source": "nano_banana",
+      "caption_es": "Entregas en cualquier terreno",
+      "caption_en": "All-terrain delivery network"
+    },
+    {
+      "id": "slide_43_donut_blackhole",
+      "image": "images/slides/slide_43_donut_blackhole.jpg",
+      "source": "nano_banana",
+      "caption_es": "Fuga misteriosa de inventario",
+      "caption_en": "Mysterious inventory shrinkage"
+    },
+    {
+      "id": "slide_44_chili_firefighter",
+      "image": "images/slides/slide_44_chili_firefighter.jpg",
+      "source": "nano_banana",
+      "caption_es": "Manejando situaciones picantes",
+      "caption_en": "Handling high-heat situations"
+    },
+    {
+      "id": "slide_45_sushi_train",
+      "image": "images/slides/slide_45_sushi_train.jpg",
+      "source": "nano_banana",
+      "caption_es": "Cadena de suministro ultra veloz",
+      "caption_en": "High-speed supply chain"
+    },
+    {
+      "id": "slide_46_cake_jenga",
+      "image": "images/slides/slide_46_cake_jenga.jpg",
+      "source": "nano_banana",
+      "caption_es": "Estabilidad financiera a largo plazo",
+      "caption_en": "Long-term structural stability"
+    },
+    {
+      "id": "slide_47_dino_smartphone",
+      "image": "images/slides/slide_47_dino_smartphone.jpg",
+      "source": "nano_banana",
+      "caption_es": "Lecciones clave de la historia",
+      "caption_en": "Crucial lessons from history"
+    },
+    {
+      "id": "slide_48_knight_scooter",
+      "image": "images/slides/slide_48_knight_scooter.jpg",
+      "source": "nano_banana",
+      "caption_es": "Caballería moderna de alto impacto",
+      "caption_en": "Modern high-impact cavalry"
+    },
+    {
+      "id": "slide_49_pharaoh_cat",
+      "image": "images/slides/slide_49_pharaoh_cat.jpg",
+      "source": "nano_banana",
+      "caption_es": "Tradición milenaria indiscutible",
+      "caption_en": "Timeless ancient leadership"
+    },
+    {
+      "id": "slide_50_pirate_rubber_duck",
+      "image": "images/slides/slide_50_pirate_rubber_duck.jpg",
+      "source": "nano_banana",
+      "caption_es": "Navegando aguas turbulentas",
+      "caption_en": "Navigating turbulent waters"
+    },
+    {
+      "id": "slide_51_viking_knitting",
+      "image": "images/slides/slide_51_viking_knitting.jpg",
+      "source": "nano_banana",
+      "caption_es": "Estrategia de paz y colaboración",
+      "caption_en": "A softer leadership approach"
+    },
+    {
+      "id": "slide_52_roman_pizza_delivery",
+      "image": "images/slides/slide_52_roman_pizza_delivery.jpg",
+      "source": "nano_banana",
+      "caption_es": "Logística que cambió imperios",
+      "caption_en": "Logistics that built empires"
+    },
+    {
+      "id": "slide_53_dragon_hoard_socks",
+      "image": "images/slides/slide_53_dragon_hoard_socks.jpg",
+      "source": "nano_banana",
+      "caption_es": "Acumulación estratégica de capital",
+      "caption_en": "Strategic asset accumulation"
+    },
+    {
+      "id": "slide_54_unicorn_traffic",
+      "image": "images/slides/slide_54_unicorn_traffic.jpg",
+      "source": "nano_banana",
+      "caption_es": "Realidades del mundo mágico",
+      "caption_en": "Harsh realities of magic"
+    },
+    {
+      "id": "slide_56_ghost_disco",
+      "image": "images/slides/slide_56_ghost_disco.jpg",
+      "source": "nano_banana",
+      "caption_es": "Espíritu de equipo inmortal",
+      "caption_en": "Unstoppable team spirit"
+    },
+    {
+      "id": "slide_57_ufo_cow_party",
+      "image": "images/slides/slide_57_ufo_cow_party.jpg",
+      "source": "nano_banana",
+      "caption_es": "Alianzas estratégicas inesperadas",
+      "caption_en": "Unexpected strategic partnerships"
+    },
+    {
+      "id": "slide_58_cyborg_grandpa",
+      "image": "images/slides/slide_58_cyborg_grandpa.jpg",
+      "source": "nano_banana",
+      "caption_es": "Actualización generacional exitosa",
+      "caption_en": "Seamless generational upgrade"
+    },
+    {
+      "id": "slide_59_mars_taqueria",
+      "image": "images/slides/slide_59_mars_taqueria.jpg",
+      "source": "nano_banana",
+      "caption_es": "Primera sucursal fuera del planeta",
+      "caption_en": "Our first off-world branch"
+    },
+    {
+      "id": "slide_60_portal_laundry",
+      "image": "images/slides/slide_60_portal_laundry.jpg",
+      "source": "nano_banana",
+      "caption_es": "Descubrimiento científico accidental",
+      "caption_en": "An accidental scientific breakthrough"
+    },
+    {
+      "id": "slide_61_robot_dog_walk",
+      "image": "images/slides/slide_61_robot_dog_walk.jpg",
+      "source": "nano_banana",
+      "caption_es": "Convivencia armoniosa con la tecnología",
+      "caption_en": "Living in harmony with tech"
+    },
+    {
+      "id": "slide_62_moon_cheese_mine",
+      "image": "images/slides/slide_62_moon_cheese_mine.jpg",
+      "source": "nano_banana",
+      "caption_es": "Recursos naturales inexplorados",
+      "caption_en": "Untapped natural resources"
+    },
+    {
+      "id": "slide_63_time_travel_traffic",
+      "image": "images/slides/slide_63_time_travel_traffic.jpg",
+      "source": "nano_banana",
+      "caption_es": "Consecuencias de los viajes en el tiempo",
+      "caption_en": "Minor time-travel side effects"
+    },
+    {
+      "id": "slide_64_laser_cat_band",
+      "image": "images/slides/slide_64_laser_cat_band.jpg",
+      "source": "nano_banana",
+      "caption_es": "Entretenimiento corporativo de élite",
+      "caption_en": "Elite corporate entertainment"
+    },
+    {
+      "id": "slide_65_clone_confusion",
+      "image": "images/slides/slide_65_clone_confusion.jpg",
+      "source": "nano_banana",
+      "caption_es": "Escalando nuestro mejor talento",
+      "caption_en": "Scaling our top performer"
+    },
+    {
+      "id": "slide_66_jetpack_mail",
+      "image": "images/slides/slide_66_jetpack_mail.jpg",
+      "source": "nano_banana",
+      "caption_es": "Velocidad de entrega revolucionaria",
+      "caption_en": "Revolutionary delivery speed"
+    },
+    {
+      "id": "slide_72_grandma_gaming",
+      "image": "images/slides/slide_72_grandma_gaming.jpg",
+      "source": "nano_banana",
+      "caption_es": "Competitividad sin límites de edad",
+      "caption_en": "Age-defying competitive spirit"
+    }
+  ],
+  "flea_items": [
+    {
+      "id": "flea_01_jeweled_toaster",
+      "image": "images/flea/flea_01_jeweled_toaster.jpg",
+      "source": "nano_banana",
+      "hint_es": "Tostador real con alas de dragón",
+      "hint_en": "Jeweled Dragon Toaster"
+    },
+    {
+      "id": "flea_02_monocle_duck",
+      "image": "images/flea/flea_02_monocle_duck.jpg",
+      "source": "nano_banana",
+      "hint_es": "Patito aristócrata con monóculo",
+      "hint_en": "Victorian Monocle Duck"
+    },
+    {
+      "id": "flea_03_cactus_guitar",
+      "image": "images/flea/flea_03_cactus_guitar.jpg",
+      "source": "nano_banana",
+      "hint_es": "Cactus disco en bota rockera",
+      "hint_en": "Disco Boot Cactus Guitar"
+    },
+    {
+      "id": "flea_04_taco_trophy",
+      "image": "images/flea/flea_04_taco_trophy.jpg",
+      "source": "nano_banana",
+      "hint_es": "Cáliz olímpico del taco sagrado",
+      "hint_en": "Sacred Crystal Taco Chalice"
+    },
+    {
+      "id": "flea_05_haunted_teacup",
+      "image": "images/flea/flea_05_haunted_teacup.jpg",
+      "source": "nano_banana",
+      "hint_es": "Taza embrujada con patas mecánicas",
+      "hint_en": "Clockwork Crab Teacup"
+    },
+    {
+      "id": "flea_06_retro_helmet",
+      "image": "images/flea/flea_06_retro_helmet.jpg",
+      "source": "nano_banana",
+      "hint_es": "Casco espacial pecera real",
+      "hint_en": "Royal Goldfish Space Helmet"
+    }
+  ],
+  "avatars": [
+    {
+      "id": "avatar_01_axolotl",
+      "image": "images/avatars/avatar_01_axolotl.svg",
+      "source": "vector_svg",
+      "name_es": "Ajolote Cool",
+      "name_en": "Cool Axolotl"
+    },
+    {
+      "id": "avatar_02_capybara",
+      "image": "images/avatars/avatar_02_capybara.svg",
+      "source": "vector_svg",
+      "name_es": "Capibara Zen",
+      "name_en": "Zen Capybara"
+    },
+    {
+      "id": "avatar_03_chihuahua",
+      "image": "images/avatars/avatar_03_chihuahua.svg",
+      "source": "vector_svg",
+      "name_es": "Chihuahua Dramático",
+      "name_en": "Dramatic Chihuahua"
+    },
+    {
+      "id": "avatar_04_taco_wizard",
+      "image": "images/avatars/avatar_04_taco_wizard.svg",
+      "source": "vector_svg",
+      "name_es": "Mago del Taco",
+      "name_en": "Taco Wizard"
+    },
+    {
+      "id": "avatar_05_disco_owl",
+      "image": "images/avatars/avatar_05_disco_owl.svg",
+      "source": "vector_svg",
+      "name_es": "Búho Disco",
+      "name_en": "Disco Owl"
+    },
+    {
+      "id": "avatar_06_cactus_skate",
+      "image": "images/avatars/avatar_06_cactus_skate.svg",
+      "source": "vector_svg",
+      "name_es": "Cactus Patinador",
+      "name_en": "Skater Cactus"
+    },
+    {
+      "id": "avatar_07_chef_raccoon",
+      "image": "images/avatars/avatar_07_chef_raccoon.svg",
+      "source": "vector_svg",
+      "name_es": "Mapache Chef",
+      "name_en": "Chef Raccoon"
+    },
+    {
+      "id": "avatar_08_astro_pug",
+      "image": "images/avatars/avatar_08_astro_pug.svg",
+      "source": "vector_svg",
+      "name_es": "Pug Astronauta",
+      "name_en": "Astro Pug"
+    },
+    {
+      "id": "avatar_09_pirate_flamingo",
+      "image": "images/avatars/avatar_09_pirate_flamingo.svg",
+      "source": "vector_svg",
+      "name_es": "Flamenco Pirata",
+      "name_en": "Pirate Flamingo"
+    },
+    {
+      "id": "avatar_10_wizard_frog",
+      "image": "images/avatars/avatar_10_wizard_frog.svg",
+      "source": "vector_svg",
+      "name_es": "Rana Hechicera",
+      "name_en": "Wizard Frog"
+    },
+    {
+      "id": "avatar_11_avocado_knight",
+      "image": "images/avatars/avatar_11_avocado_knight.svg",
+      "source": "vector_svg",
+      "name_es": "Caballero Aguacate",
+      "name_en": "Avocado Knight"
+    },
+    {
+      "id": "avatar_12_cat_rockstar",
+      "image": "images/avatars/avatar_12_cat_rockstar.svg",
+      "source": "vector_svg",
+      "name_es": "Gato Rockero",
+      "name_en": "Rockstar Cat"
+    },
+    {
+      "id": "avatar_13_llama_royal",
+      "image": "images/avatars/avatar_13_llama_royal.svg",
+      "source": "vector_svg",
+      "name_es": "Llama Real",
+      "name_en": "Royal Llama"
+    },
+    {
+      "id": "avatar_14_alien_boba",
+      "image": "images/avatars/avatar_14_alien_boba.svg",
+      "source": "vector_svg",
+      "name_es": "Alien Fresón",
+      "name_en": "Boba Alien"
+    },
+    {
+      "id": "avatar_15_shark_party",
+      "image": "images/avatars/avatar_15_shark_party.svg",
+      "source": "vector_svg",
+      "name_es": "Tiburón Fiestero",
+      "name_en": "Party Shark"
+    },
+    {
+      "id": "avatar_16_fox_detective",
+      "image": "images/avatars/avatar_16_fox_detective.svg",
+      "source": "vector_svg",
+      "name_es": "Zorro Detective",
+      "name_en": "Detective Fox"
+    },
+    {
+      "id": "avatar_17_penguin_dj",
+      "image": "images/avatars/avatar_17_penguin_dj.svg",
+      "source": "vector_svg",
+      "name_es": "Pingüino DJ",
+      "name_en": "DJ Penguin"
+    },
+    {
+      "id": "avatar_18_chili_luchador",
+      "image": "images/avatars/avatar_18_chili_luchador.svg",
+      "source": "vector_svg",
+      "name_es": "Chile Luchador",
+      "name_en": "Luchador Chili"
+    },
+    {
+      "id": "avatar_19_sloth_coffee",
+      "image": "images/avatars/avatar_19_sloth_coffee.svg",
+      "source": "vector_svg",
+      "name_es": "Perezoso Cafetero",
+      "name_en": "Coffee Sloth"
+    },
+    {
+      "id": "avatar_20_duck_ninja",
+      "image": "images/avatars/avatar_20_duck_ninja.svg",
+      "source": "vector_svg",
+      "name_es": "Pato Ninja",
+      "name_en": "Ninja Duck"
+    },
+    {
+      "id": "avatar_21_robot_retro",
+      "image": "images/avatars/avatar_21_robot_retro.svg",
+      "source": "vector_svg",
+      "name_es": "Robot Retro",
+      "name_en": "Retro Robot"
+    },
+    {
+      "id": "avatar_22_panda_disco",
+      "image": "images/avatars/avatar_22_panda_disco.svg",
+      "source": "vector_svg",
+      "name_es": "Panda Fiestero",
+      "name_en": "Party Panda"
+    },
+    {
+      "id": "avatar_23_ghost_cute",
+      "image": "images/avatars/avatar_23_ghost_cute.svg",
+      "source": "vector_svg",
+      "name_es": "Fantasmita Alegre",
+      "name_en": "Happy Ghost"
+    },
+    {
+      "id": "avatar_24_dino_cool",
+      "image": "images/avatars/avatar_24_dino_cool.svg",
+      "source": "vector_svg",
+      "name_es": "Dino Buena Onda",
+      "name_en": "Chill Dino"
+    }
+  ],
+  "housemates": [
+    {
+      "id": "housemate_01_billionaire_poodle",
+      "image": "images/housemates/housemate_01_billionaire_poodle.svg",
+      "source": "vector_svg",
+      "role_es": "La Heredera Exigente",
+      "role_en": "The Spoiled Heiress"
+    },
+    {
+      "id": "housemate_02_conspiracy_squirrel",
+      "image": "images/housemates/housemate_02_conspiracy_squirrel.svg",
+      "source": "vector_svg",
+      "role_es": "El Teórico del Complot",
+      "role_en": "The Conspiracy Buff"
+    },
+    {
+      "id": "housemate_03_diva_peacock",
+      "image": "images/housemates/housemate_03_diva_peacock.svg",
+      "source": "vector_svg",
+      "role_es": "La Estrella Dramática",
+      "role_en": "The Drama Superstar"
+    },
+    {
+      "id": "housemate_04_yoga_sloth",
+      "image": "images/housemates/housemate_04_yoga_sloth.svg",
+      "source": "vector_svg",
+      "role_es": "El Gurú Espiritual",
+      "role_en": "The Zen Wellness Guru"
+    },
+    {
+      "id": "housemate_05_gym_hamster",
+      "image": "images/housemates/housemate_05_gym_hamster.svg",
+      "source": "vector_svg",
+      "role_es": "El Ultra Competitivo",
+      "role_en": "The Gym Bro Rival"
+    },
+    {
+      "id": "housemate_06_masked_raccoon",
+      "image": "images/housemates/housemate_06_masked_raccoon.svg",
+      "source": "vector_svg",
+      "role_es": "El Estratega Misterioso",
+      "role_en": "The Secret Schemer"
+    },
+    {
+      "id": "housemate_07_influencer_llama",
+      "image": "images/housemates/housemate_07_influencer_llama.svg",
+      "source": "vector_svg",
+      "role_es": "La Influencer Viral",
+      "role_en": "The Viral Influencer"
+    },
+    {
+      "id": "housemate_08_chef_crab",
+      "image": "images/housemates/housemate_08_chef_crab.svg",
+      "source": "vector_svg",
+      "role_es": "El Chef Explosivo",
+      "role_en": "The Fiery TV Chef"
+    },
+    {
+      "id": "housemate_09_gossip_parrot",
+      "image": "images/housemates/housemate_09_gossip_parrot.svg",
+      "source": "vector_svg",
+      "role_es": "El Rey del Chisme",
+      "role_en": "The House Gossip"
+    },
+    {
+      "id": "housemate_10_rocker_goat",
+      "image": "images/housemates/housemate_10_rocker_goat.svg",
+      "source": "vector_svg",
+      "role_es": "El Rebelde del Cuarto",
+      "role_en": "The House Rebel"
+    },
+    {
+      "id": "housemate_11_sweet_grandma_bear",
+      "image": "images/housemates/housemate_11_sweet_grandma_bear.svg",
+      "source": "vector_svg",
+      "role_es": "La Abuela Estratega",
+      "role_en": "The Sweet Mastermind"
+    },
+    {
+      "id": "housemate_12_crybaby_onion",
+      "image": "images/housemates/housemate_12_crybaby_onion.svg",
+      "source": "vector_svg",
+      "role_es": "El Sensible del Drama",
+      "role_en": "The Emotional Wildcard"
+    }
+  ],
+  "chores": [
+    {
+      "id": "chore_01_washer_foam",
+      "image": "images/chores/chore_01_washer_foam.svg",
+      "source": "vector_svg",
+      "title_es": "Avalancha de espuma en la lavadora",
+      "title_en": "Washing Machine Foam Mountain"
+    },
+    {
+      "id": "chore_02_smoking_toaster",
+      "image": "images/chores/chore_02_smoking_toaster.svg",
+      "source": "vector_svg",
+      "title_es": "Emergencia de pan quemado",
+      "title_en": "Smoking Toaster Alert"
+    },
+    {
+      "id": "chore_03_robot_vacuum",
+      "image": "images/chores/chore_03_robot_vacuum.svg",
+      "source": "vector_svg",
+      "title_es": "Aspiradora robot rebelde",
+      "title_en": "Runaway Robot Vacuum"
+    },
+    {
+      "id": "chore_04_tangled_lights",
+      "image": "images/chores/chore_04_tangled_lights.svg",
+      "source": "vector_svg",
+      "title_es": "Luces navideñas imposibles",
+      "title_en": "Impossible Tangled Lights"
+    },
+    {
+      "id": "chore_05_sink_fountain",
+      "image": "images/chores/chore_05_sink_fountain.svg",
+      "source": "vector_svg",
+      "title_es": "Fuga épica en el fregadero",
+      "title_en": "Kitchen Sink Geyser"
+    },
+    {
+      "id": "chore_06_ringing_phones",
+      "image": "images/chores/chore_06_ringing_phones.svg",
+      "source": "vector_svg",
+      "title_es": "Lluvia de llamadas urgentes",
+      "title_en": "Five Ringing Phones at Once"
+    },
+    {
+      "id": "chore_07_spilled_groceries",
+      "image": "images/chores/chore_07_spilled_groceries.svg",
+      "source": "vector_svg",
+      "title_es": "Cacería de compras rodantes",
+      "title_en": "Runaway Grocery Chaos"
+    },
+    {
+      "id": "chore_08_messy_closet",
+      "image": "images/chores/chore_08_messy_closet.svg",
+      "source": "vector_svg",
+      "title_es": "Monstruo del clóset desordenado",
+      "title_en": "Overflowing Closet Monster"
+    }
+  ],
+  "splashes": {
+    "splash_01_unanimous": {
+      "image": "images/splashes/splash_01_unanimous.svg",
+      "source": "vector_svg",
+      "title_es": "¡Voto Unánime!",
+      "title_en": "Unanimous Sweep!"
+    },
+    "splash_02_tie_breaker": {
+      "image": "images/splashes/splash_02_tie_breaker.svg",
+      "source": "vector_svg",
+      "title_es": "¡Empate Cerrado!",
+      "title_en": "Dead Tie!"
+    },
+    "splash_03_plot_twist": {
+      "image": "images/splashes/splash_03_plot_twist.svg",
+      "source": "vector_svg",
+      "title_es": "¡Giro Inesperado!",
+      "title_en": "Plot Twist!"
+    },
+    "splash_04_final_round": {
+      "image": "images/splashes/splash_04_final_round.svg",
+      "source": "vector_svg",
+      "title_es": "¡Gran Ronda Final!",
+      "title_en": "Grand Final Round!"
+    },
+    "splash_05_champion": {
+      "image": "images/splashes/splash_05_champion.svg",
+      "source": "vector_svg",
+      "title_es": "¡Campeón de la Noche!",
+      "title_en": "Tonight's Champion!"
+    }
+  },
+  "audio": {
+    "es": {
+      "bluffalo_guess": "audio/es/bluffalo_guess.mp3",
+      "bluffalo_intro": "audio/es/bluffalo_intro.mp3",
+      "bluffalo_rules": "audio/es/bluffalo_rules.mp3",
+      "bluffalo_write": "audio/es/bluffalo_write.mp3",
+      "chores_from_hell_day": "audio/es/chores_from_hell_day.mp3",
+      "chores_from_hell_end": "audio/es/chores_from_hell_end.mp3",
+      "chores_from_hell_intro": "audio/es/chores_from_hell_intro.mp3",
+      "chores_from_hell_rules": "audio/es/chores_from_hell_rules.mp3",
+      "clue_babble_go": "audio/es/clue_babble_go.mp3",
+      "clue_babble_intro": "audio/es/clue_babble_intro.mp3",
+      "clue_babble_rules": "audio/es/clue_babble_rules.mp3",
+      "clue_babble_solved": "audio/es/clue_babble_solved.mp3",
+      "doodle_duel_draw": "audio/es/doodle_duel_draw.mp3",
+      "doodle_duel_intro": "audio/es/doodle_duel_intro.mp3",
+      "doodle_duel_match": "audio/es/doodle_duel_match.mp3",
+      "doodle_duel_rules": "audio/es/doodle_duel_rules.mp3",
+      "final_round": "audio/es/final_round.mp3",
+      "flea_market_intro": "audio/es/flea_market_intro.mp3",
+      "flea_market_pitch": "audio/es/flea_market_pitch.mp3",
+      "flea_market_rules": "audio/es/flea_market_rules.mp3",
+      "flea_market_shop": "audio/es/flea_market_shop.mp3",
+      "game_starting": "audio/es/game_starting.mp3",
+      "housemate_chaos_elim": "audio/es/housemate_chaos_elim.mp3",
+      "housemate_chaos_intro": "audio/es/housemate_chaos_intro.mp3",
+      "housemate_chaos_prompt": "audio/es/housemate_chaos_prompt.mp3",
+      "housemate_chaos_rules": "audio/es/housemate_chaos_rules.mp3",
+      "lobby_join_prompt": "audio/es/lobby_join_prompt.mp3",
+      "lobby_welcome": "audio/es/lobby_welcome.mp3",
+      "new_leader": "audio/es/new_leader.mp3",
+      "play_again": "audio/es/play_again.mp3",
+      "player_joined_1": "audio/es/player_joined_1.mp3",
+      "player_joined_2": "audio/es/player_joined_2.mp3",
+      "player_joined_3": "audio/es/player_joined_3.mp3",
+      "quip_1": "audio/es/quip_1.mp3",
+      "quip_2": "audio/es/quip_2.mp3",
+      "quip_3": "audio/es/quip_3.mp3",
+      "quip_4": "audio/es/quip_4.mp3",
+      "quip_5": "audio/es/quip_5.mp3",
+      "quip_6": "audio/es/quip_6.mp3",
+      "quip_clash_finale": "audio/es/quip_clash_finale.mp3",
+      "quip_clash_intro": "audio/es/quip_clash_intro.mp3",
+      "quip_clash_prompt": "audio/es/quip_clash_prompt.mp3",
+      "quip_clash_rules": "audio/es/quip_clash_rules.mp3",
+      "reveal_time": "audio/es/reveal_time.mp3",
+      "round_1": "audio/es/round_1.mp3",
+      "round_2": "audio/es/round_2.mp3",
+      "scoreboard": "audio/es/scoreboard.mp3",
+      "slide_sabotage_done": "audio/es/slide_sabotage_done.mp3",
+      "slide_sabotage_intro": "audio/es/slide_sabotage_intro.mp3",
+      "slide_sabotage_rules": "audio/es/slide_sabotage_rules.mp3",
+      "slide_sabotage_stage": "audio/es/slide_sabotage_stage.mp3",
+      "sort_sprint_go": "audio/es/sort_sprint_go.mp3",
+      "sort_sprint_intro": "audio/es/sort_sprint_intro.mp3",
+      "sort_sprint_rules": "audio/es/sort_sprint_rules.mp3",
+      "sort_sprint_streak": "audio/es/sort_sprint_streak.mp3",
+      "tie_vote": "audio/es/tie_vote.mp3",
+      "timer_10s": "audio/es/timer_10s.mp3",
+      "timer_30s": "audio/es/timer_30s.mp3",
+      "times_up": "audio/es/times_up.mp3",
+      "unanimous_win": "audio/es/unanimous_win.mp3",
+      "vibe_scale_clue": "audio/es/vibe_scale_clue.mp3",
+      "vibe_scale_guess": "audio/es/vibe_scale_guess.mp3",
+      "vibe_scale_intro": "audio/es/vibe_scale_intro.mp3",
+      "vibe_scale_rules": "audio/es/vibe_scale_rules.mp3",
+      "vote_now": "audio/es/vote_now.mp3",
+      "winner_fanfare": "audio/es/winner_fanfare.mp3"
+    },
+    "en": {
+      "bluffalo_guess": "audio/en/bluffalo_guess.mp3",
+      "bluffalo_intro": "audio/en/bluffalo_intro.mp3",
+      "bluffalo_rules": "audio/en/bluffalo_rules.mp3",
+      "bluffalo_write": "audio/en/bluffalo_write.mp3",
+      "chores_from_hell_day": "audio/en/chores_from_hell_day.mp3",
+      "chores_from_hell_end": "audio/en/chores_from_hell_end.mp3",
+      "chores_from_hell_intro": "audio/en/chores_from_hell_intro.mp3",
+      "chores_from_hell_rules": "audio/en/chores_from_hell_rules.mp3",
+      "clue_babble_go": "audio/en/clue_babble_go.mp3",
+      "clue_babble_intro": "audio/en/clue_babble_intro.mp3",
+      "clue_babble_rules": "audio/en/clue_babble_rules.mp3",
+      "clue_babble_solved": "audio/en/clue_babble_solved.mp3",
+      "doodle_duel_draw": "audio/en/doodle_duel_draw.mp3",
+      "doodle_duel_intro": "audio/en/doodle_duel_intro.mp3",
+      "doodle_duel_match": "audio/en/doodle_duel_match.mp3",
+      "doodle_duel_rules": "audio/en/doodle_duel_rules.mp3",
+      "final_round": "audio/en/final_round.mp3",
+      "flea_market_intro": "audio/en/flea_market_intro.mp3",
+      "flea_market_pitch": "audio/en/flea_market_pitch.mp3",
+      "flea_market_rules": "audio/en/flea_market_rules.mp3",
+      "flea_market_shop": "audio/en/flea_market_shop.mp3",
+      "game_starting": "audio/en/game_starting.mp3",
+      "housemate_chaos_elim": "audio/en/housemate_chaos_elim.mp3",
+      "housemate_chaos_intro": "audio/en/housemate_chaos_intro.mp3",
+      "housemate_chaos_prompt": "audio/en/housemate_chaos_prompt.mp3",
+      "housemate_chaos_rules": "audio/en/housemate_chaos_rules.mp3",
+      "lobby_join_prompt": "audio/en/lobby_join_prompt.mp3",
+      "lobby_welcome": "audio/en/lobby_welcome.mp3",
+      "new_leader": "audio/en/new_leader.mp3",
+      "play_again": "audio/en/play_again.mp3",
+      "player_joined_1": "audio/en/player_joined_1.mp3",
+      "player_joined_2": "audio/en/player_joined_2.mp3",
+      "player_joined_3": "audio/en/player_joined_3.mp3",
+      "quip_1": "audio/en/quip_1.mp3",
+      "quip_2": "audio/en/quip_2.mp3",
+      "quip_3": "audio/en/quip_3.mp3",
+      "quip_4": "audio/en/quip_4.mp3",
+      "quip_5": "audio/en/quip_5.mp3",
+      "quip_6": "audio/en/quip_6.mp3",
+      "quip_clash_finale": "audio/en/quip_clash_finale.mp3",
+      "quip_clash_intro": "audio/en/quip_clash_intro.mp3",
+      "quip_clash_prompt": "audio/en/quip_clash_prompt.mp3",
+      "quip_clash_rules": "audio/en/quip_clash_rules.mp3",
+      "reveal_time": "audio/en/reveal_time.mp3",
+      "round_1": "audio/en/round_1.mp3",
+      "round_2": "audio/en/round_2.mp3",
+      "scoreboard": "audio/en/scoreboard.mp3",
+      "slide_sabotage_done": "audio/en/slide_sabotage_done.mp3",
+      "slide_sabotage_intro": "audio/en/slide_sabotage_intro.mp3",
+      "slide_sabotage_rules": "audio/en/slide_sabotage_rules.mp3",
+      "slide_sabotage_stage": "audio/en/slide_sabotage_stage.mp3",
+      "sort_sprint_go": "audio/en/sort_sprint_go.mp3",
+      "sort_sprint_intro": "audio/en/sort_sprint_intro.mp3",
+      "sort_sprint_rules": "audio/en/sort_sprint_rules.mp3",
+      "sort_sprint_streak": "audio/en/sort_sprint_streak.mp3",
+      "tie_vote": "audio/en/tie_vote.mp3",
+      "timer_10s": "audio/en/timer_10s.mp3",
+      "timer_30s": "audio/en/timer_30s.mp3",
+      "times_up": "audio/en/times_up.mp3",
+      "unanimous_win": "audio/en/unanimous_win.mp3",
+      "vibe_scale_clue": "audio/en/vibe_scale_clue.mp3",
+      "vibe_scale_guess": "audio/en/vibe_scale_guess.mp3",
+      "vibe_scale_intro": "audio/en/vibe_scale_intro.mp3",
+      "vibe_scale_rules": "audio/en/vibe_scale_rules.mp3",
+      "vote_now": "audio/en/vote_now.mp3",
+      "winner_fanfare": "audio/en/winner_fanfare.mp3"
+    }
+  },
+  "sfx": {
+    "button_pop": "sfx/button_pop.mp3",
+    "player_join": "sfx/player_join.mp3",
+    "reveal_sting": "sfx/reveal_sting.mp3",
+    "round_start": "sfx/round_start.mp3",
+    "sad_trombone": "sfx/sad_trombone.mp3",
+    "timer_tick": "sfx/timer_tick.mp3",
+    "timer_urgent": "sfx/timer_urgent.mp3",
+    "times_up_buzzer": "sfx/times_up_buzzer.mp3",
+    "victory_fanfare": "sfx/victory_fanfare.mp3",
+    "vote_ding": "sfx/vote_ding.mp3"
+  },
+  "music": {
+    "comedy_showdown": "music/comedy_showdown.mp3",
+    "lobby_lounge": "music/lobby_lounge.mp3",
+    "thinking_groove": "music/thinking_groove.mp3",
+    "victory_party": "music/victory_party.mp3",
+    "voting_tension": "music/voting_tension.mp3"
+  }
+}
