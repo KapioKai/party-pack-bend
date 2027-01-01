@@ -1,17 +1,18 @@
-/* antislop-motion.css — Shared Broadcast Print Studio tokens & anti-slop motion system
- * Grounded in GitHub anti-slop design kits (buckrosen/antislop-kit,
- * Ferousco-dev/anti-slop-design/references/07-animation-patterns.md, miqdadbadjuber/anti-slop).
- *
- * Principles enforced:
- *  - Cohesive warm-carbon + bone-cream + 3-accent palette (zero generic purple/indigo glow soup)
- *  - Sharp architectural radii & hard studio ink shadows (no bubbly floating pills everywhere)
- *  - Zero `transition: all` (composited transform/opacity/color/shadow only)
- *  - Default static; motion only communicates press, deal, reveal, live tally, or error
- *  - Mandatory WCAG 2.3.3 `prefers-reduced-motion: reduce` floor
+/* antislop-motion.css — Shared Broadcast Print Studio & Game-Show Motion System
+ * Upgraded with Modern Web Guidance:
+ *  - Physics-based linear() spring & bounce easing with cubic-bezier fallbacks
+ *  - sibling-index() stagger utility with @supports not (:nth-child) fallback
+ *  - Gradient interpolation tokens (--in-oklab / --in-oklch) with safe fallback
+ *  - Zero `transition: all` — GPU-composited transform, opacity, clip-path, filter only
+ *  - Default static; playful motion strictly gated behind prefers-reduced-motion: no-preference
  */
 
 :root {
   color-scheme: dark;
+
+  /* Progressive-enhancement gradient interpolation tokens */
+  --in-oklab: ;
+  --in-oklch: ;
 
   /* Warm Broadcast Carbon Surfaces (OKLCH with sRGB hex fallbacks) */
   --bg-stage: #11100f;
@@ -66,7 +67,7 @@
   --radius-sm: 3px;
   --radius-pill: 4px;
 
-  /* Hard Tactile Studio Shadows (no blurry drop-shadow soup) */
+  /* Hard Tactile Studio Shadows */
   --shadow-card: 5px 5px 0 var(--border-ink);
   --shadow-soft: 3px 3px 0 var(--border-ink);
   --shadow-btn: 0 4px 0 var(--border-ink);
@@ -77,22 +78,53 @@
   --font-sans: "Avenir Next", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
-  /* Anti-Slop Motion Tokens (responsive <= 240ms) */
+  /* Snappy Game-Show Motion Tokens */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-spring: linear(
+    0, 0.016 0.5%, 0.064 1.1%, 0.256 2.3%, 1.076 6.1%, 1.242 7.5%,
+    1.281 8.8%, 1.258 10.2%, 1.184 12.1%, 0.964 17.6%, 0.916 19.9%,
+    0.912 22.1%, 0.946 25.4%, 1.018 32.3%, 1.028 36.2%, 1.008 44.5%,
+    0.994 54.4%, 1.002 68.5%, 1
+  );
+  --ease-bounce: linear(
+    0, 0.214 14.7%, 0.386 23.7%, 0.598 31.9%, 0.999 44.7%, 0.807 52.6%,
+    0.762 56%, 0.747 59.4%, 0.758 62.4%, 0.793 65.6%, 0.999 77.4%,
+    0.961 81.2%, 0.949 84.8%, 0.956 88%, 0.993 95.5%, 1
+  );
   --dur-press: 90ms;
   --dur-fast: 150ms;
-  --dur-reveal: 240ms;
+  --dur-reveal: 260ms;
+  --dur-pop: 380ms;
+  --dur-flip: 520ms;
+  --dur-stinger: 850ms;
 
   /* Sizing */
   --touch-min: 48px;
 }
 
-/* Purposeful Keyframes (GPU-composited transform & opacity only) */
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
+@supports not (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+/* =====================================================================
+ * GPU-Composited Keyframes (transform, opacity, clip-path, filter only)
+ * ===================================================================== */
+
 @keyframes as-stamp-in {
   0% {
     opacity: 0;
-    transform: scale(0.94) translateY(8px);
+    transform: scale(0.9) translateY(10px);
   }
   100% {
     opacity: 1;
@@ -103,25 +135,25 @@
 @keyframes as-card-rise {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px) scale(0.98);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes as-shake-x {
   0%, 100% { transform: translateX(0); }
-  22% { transform: translateX(-7px); }
-  48% { transform: translateX(7px); }
-  74% { transform: translateX(-4px); }
+  20% { transform: translateX(-8px) rotate(-0.6deg); }
+  45% { transform: translateX(8px) rotate(0.6deg); }
+  72% { transform: translateX(-4px) rotate(-0.3deg); }
 }
 
 @keyframes as-stage-enter {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(12px) scale(0.98);
   }
   100% {
     opacity: 1;
@@ -143,11 +175,11 @@
 @keyframes as-score-pop {
   0% {
     opacity: 0;
-    transform: scale(0.84) translateY(4px);
+    transform: scale(0.8) translateY(6px);
   }
   62% {
     opacity: 1;
-    transform: scale(1.08) translateY(-1px);
+    transform: scale(1.1) translateY(-2px);
   }
   100% {
     opacity: 1;
@@ -158,7 +190,7 @@
 @keyframes as-chip-in {
   0% {
     opacity: 0;
-    transform: scale(0.9) translateY(6px);
+    transform: scale(0.86) translateY(8px);
   }
   100% {
     opacity: 1;
@@ -168,12 +200,12 @@
 
 @keyframes as-timer-urgent {
   0% {
-    opacity: 0.88;
+    opacity: 0.9;
     transform: scale(1);
   }
   45% {
     opacity: 1;
-    transform: scale(1.07);
+    transform: scale(1.08);
   }
   100% {
     opacity: 1;
@@ -184,11 +216,11 @@
 @keyframes as-svg-burst {
   0% {
     opacity: 0;
-    transform: scale(0.72) rotate(-14deg);
+    transform: scale(0.68) rotate(-14deg);
   }
   65% {
     opacity: 1;
-    transform: scale(1.06) rotate(3deg);
+    transform: scale(1.08) rotate(3deg);
   }
   100% {
     opacity: 1;
@@ -196,17 +228,288 @@
   }
 }
 
-/* Opt-in Anti-Slop Motion Utility Classes (default UI stays static!) */
+/* Game-Show Physics & FX Keyframes */
+@keyframes gs-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) translateY(16px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gs-slam-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.85) rotate(-16deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-5deg);
+  }
+  78% {
+    transform: scale(1.04) rotate(-7.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6.5deg);
+  }
+}
+
+@keyframes gs-tilt-left-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px) rotate(-5deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(var(--tilt, -1.2deg)) scale(1);
+  }
+}
+
+@keyframes gs-tilt-right-in {
+  0% {
+    opacity: 0;
+    transform: translateX(28px) rotate(5deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(var(--tilt, 1.2deg)) scale(1);
+  }
+}
+
+@keyframes gs-flip-in {
+  0% {
+    opacity: 0.25;
+    transform: perspective(900px) rotateY(88deg) scale(0.92);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(-8deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes gs-stinger-bumper {
+  0% {
+    opacity: 0;
+    transform: translateX(-70vw) skewX(-16deg) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(2vw) skewX(-10deg) scale(1.08);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(0) skewX(-10deg) scale(1);
+  }
+  76% {
+    opacity: 1;
+    transform: translateX(0) skewX(-10deg) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(70vw) skewX(-16deg) scale(0.88);
+  }
+}
+
+@keyframes gs-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate3d(1, 0.4, 0.2, 0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fx-drift, 32px), 108vh, 0) rotate3d(0.8, 1, 0.4, var(--fx-rot, 680deg));
+  }
+}
+
+@keyframes gs-react-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.55);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(calc(var(--fx-drift, 14px) * 0.25), -14vh, 0) scale(1.12);
+  }
+  75% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fx-drift, 18px), -68vh, 0) scale(0.92);
+  }
+}
+
+@keyframes gs-meter-wipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes gs-bolt-jolt {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-28deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.18) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+@keyframes gs-ribbon-sweep {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes gs-quip-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.88) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--quip-tilt, -1deg));
+  }
+}
+
+@keyframes gs-laser-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes gs-card-deal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.9) rotate(-3deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03) rotate(0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes gs-stamp-thump {
+  0% {
+    opacity: 0;
+    transform: scale(1.9) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-11deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+@keyframes gs-boomerang-swoop {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.76) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(10px) scale(1.05) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes gs-conveyor-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(5px) scale(1.02, 0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes gs-alarm-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-1.6deg); }
+  40% { transform: rotate(1.6deg); }
+  60% { transform: rotate(-1deg); }
+  80% { transform: rotate(1deg); }
+}
+
+@keyframes gs-magnet-snap {
+  0% {
+    opacity: 0;
+    transform: scale(1.18) translateY(-8px) rotate(-4deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97) translateY(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* =====================================================================
+ * Opt-in Anti-Slop & Game-Show Motion Utility Classes (default static!)
+ * ===================================================================== */
 .as-press {
   transition:
     transform var(--dur-press) var(--ease-out),
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-press) var(--ease-out);
+    box-shadow var(--dur-press) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out);
 }
 
 .as-press:hover:not(:disabled) {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .as-press:active:not(:disabled) {
@@ -229,56 +532,105 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .as-stamp {
-    animation: as-stamp-in var(--dur-reveal) var(--ease-snap) both;
+    animation: as-stamp-in var(--dur-reveal) var(--ease-spring) both;
   }
 
   .as-card-rise {
-    animation: as-card-rise 180ms var(--ease-out) both;
+    animation: as-card-rise 220ms var(--ease-out) both;
   }
 
-  .as-card-rise:nth-child(2) { animation-delay: 25ms; }
-  .as-card-rise:nth-child(3) { animation-delay: 50ms; }
-  .as-card-rise:nth-child(4) { animation-delay: 75ms; }
-  .as-card-rise:nth-child(5) { animation-delay: 100ms; }
-  .as-card-rise:nth-child(6) { animation-delay: 125ms; }
+  .as-card-rise:nth-child(2) { animation-delay: 35ms; }
+  .as-card-rise:nth-child(3) { animation-delay: 70ms; }
+  .as-card-rise:nth-child(4) { animation-delay: 105ms; }
+  .as-card-rise:nth-child(5) { animation-delay: 140ms; }
+  .as-card-rise:nth-child(6) { animation-delay: 175ms; }
 
   .as-shake {
-    animation: as-shake-x 240ms var(--ease-out) both;
+    animation: as-shake-x 260ms var(--ease-out) both;
   }
 
   .as-stage-enter {
-    animation: as-stage-enter 200ms var(--ease-out) both;
+    animation: as-stage-enter 240ms var(--ease-out) both;
   }
 
   .as-podium-rise {
-    animation: as-podium-rise 220ms var(--ease-snap) both;
+    animation: as-podium-rise 320ms var(--ease-spring) both;
   }
 
   .as-podium-rise:nth-child(1) { animation-delay: 0ms; }
-  .as-podium-rise:nth-child(2) { animation-delay: 60ms; }
-  .as-podium-rise:nth-child(3) { animation-delay: 120ms; }
+  .as-podium-rise:nth-child(2) { animation-delay: 70ms; }
+  .as-podium-rise:nth-child(3) { animation-delay: 140ms; }
 
   .as-podium-rise.as-podium-1,
   .podium-1 .as-podium-rise { animation-delay: 0ms; }
   .as-podium-rise.as-podium-2,
-  .podium-2 .as-podium-rise { animation-delay: 60ms; }
+  .podium-2 .as-podium-rise { animation-delay: 70ms; }
   .as-podium-rise.as-podium-3,
-  .podium-3 .as-podium-rise { animation-delay: 120ms; }
+  .podium-3 .as-podium-rise { animation-delay: 140ms; }
 
   .as-score-pop {
-    animation: as-score-pop 220ms var(--ease-out) both;
+    animation: as-score-pop 280ms var(--ease-spring) both;
   }
 
   .as-chip-in {
-    animation: as-chip-in 160ms var(--ease-snap) both;
+    animation: as-chip-in 240ms var(--ease-spring) both;
   }
 
   .as-timer-urgent {
-    animation: as-timer-urgent 220ms var(--ease-snap) both;
+    animation: as-timer-urgent 240ms var(--ease-snap) both;
   }
 
   .as-svg-burst {
-    animation: as-svg-burst 240ms var(--ease-snap) both;
+    animation: as-svg-burst 300ms var(--ease-spring) both;
+  }
+
+  /* Game-Show Physics Entrance Utilities */
+  .gs-pop {
+    animation: gs-pop-in var(--dur-pop) var(--ease-spring) both;
+  }
+
+  .gs-slam {
+    animation: gs-slam-in 380ms var(--ease-bounce) both;
+  }
+
+  .gs-tile-flip {
+    animation: gs-flip-in var(--dur-flip) var(--ease-out) both;
+    transform-style: preserve-3d;
+  }
+
+  .gs-bolt-pop {
+    animation: gs-bolt-jolt 420ms var(--ease-spring) both;
+  }
+
+  .gs-ribbon-in {
+    animation: gs-ribbon-sweep 300ms var(--ease-out) both;
+  }
+
+  /* Staggered sibling entrances with sibling-index() + :nth-child fallback */
+  .gs-stagger > * {
+    --gs-stagger-step: 55ms;
+    animation: gs-pop-in 340ms var(--ease-spring) both;
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .gs-stagger > * {
+      animation-delay: calc((sibling-index() - 1) * var(--gs-stagger-step));
+    }
+  }
+
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .gs-stagger > *:nth-child(1) { animation-delay: 0ms; }
+    .gs-stagger > *:nth-child(2) { animation-delay: 55ms; }
+    .gs-stagger > *:nth-child(3) { animation-delay: 110ms; }
+    .gs-stagger > *:nth-child(4) { animation-delay: 165ms; }
+    .gs-stagger > *:nth-child(5) { animation-delay: 220ms; }
+    .gs-stagger > *:nth-child(6) { animation-delay: 275ms; }
+    .gs-stagger > *:nth-child(7) { animation-delay: 330ms; }
+    .gs-stagger > *:nth-child(8) { animation-delay: 385ms; }
+    .gs-stagger > *:nth-child(9) { animation-delay: 440ms; }
+    .gs-stagger > *:nth-child(10) { animation-delay: 495ms; }
+    .gs-stagger > *:nth-child(11) { animation-delay: 550ms; }
+    .gs-stagger > *:nth-child(12) { animation-delay: 605ms; }
   }
 }
 
@@ -315,10 +667,17 @@
 
 /* Mandatory WCAG 2.3.3 Reduced Motion Floor */
 @media (prefers-reduced-motion: reduce) {
-  .as-svg-burst {
+  .as-svg-burst,
+  .gs-pop,
+  .gs-slam,
+  .gs-tile-flip,
+  .gs-bolt-pop,
+  .gs-ribbon-in,
+  .gs-stagger > * {
     animation: none !important;
     opacity: 1;
     transform: none;
+    clip-path: none;
   }
 
   .as-press:hover:not(:disabled),
@@ -330,9 +689,6 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
