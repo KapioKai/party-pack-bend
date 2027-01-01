@@ -396,9 +396,12 @@ def static_route(+path: String) -> Maybe<&2, T.KV>:
   m_uibend = U.if_lazy(Maybe<&2, T.KV>, String.eq(path, "/ui_bend.mjs"),
     _ => Some{T.KVPair{"web/ui_bend.mjs", "application/javascript; charset=utf-8"}},
     _ => m_stage)
+  m_as_css = U.if_lazy(Maybe<&2, T.KV>, String.eq(path, "/antislop-motion.css"),
+    _ => Some{T.KVPair{"web/antislop-motion.css", "text/css; charset=utf-8"}},
+    _ => m_uibend)
   m_css = U.if_lazy(Maybe<&2, T.KV>, String.eq(path, "/style.css"),
     _ => Some{T.KVPair{"web/style.css", "text/css; charset=utf-8"}},
-    _ => m_uibend)
+    _ => m_as_css)
   m_js = U.if_lazy(Maybe<&2, T.KV>, String.eq(path, "/app.js"),
     _ => Some{T.KVPair{"web/app.js", "application/javascript; charset=utf-8"}},
     _ => m_css)

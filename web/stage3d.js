@@ -15,16 +15,16 @@ const CONFETTI_COUNT = 180;
 const DUST_COUNT = 96;
 
 const DEFAULT_COLORS = Object.freeze({
-  bg: "#0e0b24",
-  primary: "#7c6cff",
-  accent: "#00d9c0",
+  bg: "#11100f",
+  primary: "#d4ff3f",
+  accent: "#f04e23",
 });
 
 const CONFETTI_PALETTE = [
-  0xff5e7e,
-  0x00d9c0,
-  0xffbe0b,
-  0x7c6cff,
+  0xf04e23,
+  0xf04e23,
+  0xf7b731,
+  0xd4ff3f,
   0x4be88d,
   0xf8f7ff,
 ];
@@ -464,8 +464,8 @@ export function initStage3D(canvasEl) {
 
     const capMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0x7c6cff,
-        emissive: 0x7c6cff,
+        color: 0xd4ff3f,
+        emissive: 0xd4ff3f,
         emissiveIntensity: 0.25,
         roughness: 0.24,
         metalness: 0.45,
@@ -476,7 +476,7 @@ export function initStage3D(canvasEl) {
 
     const rimMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0x00d9c0,
+        color: 0xf04e23,
         transparent: true,
         opacity: 0.85,
       }),
@@ -487,7 +487,7 @@ export function initStage3D(canvasEl) {
 
     const floorHaloMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0x7c6cff,
+        color: 0xd4ff3f,
         transparent: true,
         opacity: 0.26,
         side: THREE.DoubleSide,
@@ -501,7 +501,7 @@ export function initStage3D(canvasEl) {
 
     const crownMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xffbe0b,
+        color: 0xf7b731,
         transparent: true,
         opacity: 0.95,
       }),

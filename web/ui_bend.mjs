@@ -6213,16 +6213,16 @@ function $ui_scene3d_fmt_shifted_cm(_cm_0) {
 }
 
 function $ui_scene3d_palette_for_game(_gid_0) {
-  const _p10_0 = $$util_pick_a($$String_eq(_gid_0, "chores_from_hell"), {$: "Pal", "bg": "#1d0b1a", "primary": "#ff4769", "accent": "#ffbe0b"}, {$: "Pal", "bg": "#0e0b24", "primary": "#7c6cff", "accent": "#00d9c0"});
-  const _p9_0 = $$util_pick_a($$String_eq(_gid_0, "sort_sprint"), {$: "Pal", "bg": "#0d172c", "primary": "#38bdf8", "accent": "#4be88d"}, _p10_0);
-  const _p8_0 = $$util_pick_a($$String_eq(_gid_0, "housemate_chaos"), {$: "Pal", "bg": "#1c0e21", "primary": "#ff5e7e", "accent": "#7c6cff"}, _p9_0);
-  const _p7_0 = $$util_pick_a($$String_eq(_gid_0, "flea_market"), {$: "Pal", "bg": "#1f1410", "primary": "#ffbe0b", "accent": "#ff5e7e"}, _p8_0);
-  const _p6_0 = $$util_pick_a($$String_eq(_gid_0, "clue_babble"), {$: "Pal", "bg": "#0b1c24", "primary": "#4be88d", "accent": "#38bdf8"}, _p7_0);
-  const _p5_0 = $$util_pick_a($$String_eq(_gid_0, "slide_sabotage"), {$: "Pal", "bg": "#1a0d26", "primary": "#ff8a4c", "accent": "#ffbe0b"}, _p6_0);
-  const _p4_0 = $$util_pick_a($$String_eq(_gid_0, "vibe_scale"), {$: "Pal", "bg": "#0a1a2a", "primary": "#00d9c0", "accent": "#7c6cff"}, _p5_0);
-  const _p3_0 = $$util_pick_a($$String_eq(_gid_0, "doodle_duel"), {$: "Pal", "bg": "#150d2b", "primary": "#f472b6", "accent": "#00d9c0"}, _p4_0);
-  const _p2_0 = $$util_pick_a($$String_eq(_gid_0, "bluffalo"), {$: "Pal", "bg": "#0c1428", "primary": "#ffbe0b", "accent": "#38bdf8"}, _p3_0);
-  return $util_pick_a($$String_eq(_gid_0, "quip_clash"), {$: "Pal", "bg": "#130b2c", "primary": "#ff5e7e", "accent": "#ffbe0b"}, _p2_0);
+  const _p10_0 = $$util_pick_a($$String_eq(_gid_0, "chores_from_hell"), {$: "Pal", "bg": "#1a110e", "primary": "#f04e23", "accent": "#f7b731"}, {$: "Pal", "bg": "#11100f", "primary": "#d4ff3f", "accent": "#f04e23"});
+  const _p9_0 = $$util_pick_a($$String_eq(_gid_0, "sort_sprint"), {$: "Pal", "bg": "#101512", "primary": "#24d17e", "accent": "#d4ff3f"}, _p10_0);
+  const _p8_0 = $$util_pick_a($$String_eq(_gid_0, "housemate_chaos"), {$: "Pal", "bg": "#181210", "primary": "#f04e23", "accent": "#f6f1e7"}, _p9_0);
+  const _p7_0 = $$util_pick_a($$String_eq(_gid_0, "flea_market"), {$: "Pal", "bg": "#17130e", "primary": "#f7b731", "accent": "#f04e23"}, _p8_0);
+  const _p6_0 = $$util_pick_a($$String_eq(_gid_0, "clue_babble"), {$: "Pal", "bg": "#101613", "primary": "#24d17e", "accent": "#f6f1e7"}, _p7_0);
+  const _p5_0 = $$util_pick_a($$String_eq(_gid_0, "slide_sabotage"), {$: "Pal", "bg": "#18130f", "primary": "#f04e23", "accent": "#f7b731"}, _p6_0);
+  const _p4_0 = $$util_pick_a($$String_eq(_gid_0, "vibe_scale"), {$: "Pal", "bg": "#111411", "primary": "#d4ff3f", "accent": "#24d17e"}, _p5_0);
+  const _p3_0 = $$util_pick_a($$String_eq(_gid_0, "doodle_duel"), {$: "Pal", "bg": "#141210", "primary": "#f6f1e7", "accent": "#f04e23"}, _p4_0);
+  const _p2_0 = $$util_pick_a($$String_eq(_gid_0, "bluffalo"), {$: "Pal", "bg": "#15130f", "primary": "#f7b731", "accent": "#d4ff3f"}, _p3_0);
+  return $util_pick_a($$String_eq(_gid_0, "quip_clash"), {$: "Pal", "bg": "#14110f", "primary": "#d4ff3f", "accent": "#f7b731"}, _p2_0);
 }
 
 function $ui_scene3d_is_confetti_phase(_phase_0) {

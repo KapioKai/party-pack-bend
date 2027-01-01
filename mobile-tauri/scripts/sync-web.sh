@@ -16,6 +16,7 @@ rm -rf "${DIST_DIR}"
 mkdir -p "${DIST_DIR}"
 
 cp "${WEB_DIR}/phone.html" "${DIST_DIR}/index.html"
+cp "${WEB_DIR}/antislop-motion.css" "${DIST_DIR}/antislop-motion.css"
 cp "${WEB_DIR}/style.css" "${DIST_DIR}/style.css"
 cp "${WEB_DIR}/app.js" "${DIST_DIR}/app.js"
 

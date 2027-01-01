@@ -120,6 +120,8 @@ import BendUI from './ui_bend.mjs';
       bfLiked: 'Liked',
       bfTruthBadge: 'THE TRUTH',
       bfFooled: 'Fooled: {names}',
+      bfFoundBy: 'Found truth: {names}',
+      onAir: 'ON AIR',
       bfNoVoteSelf: 'You cannot vote for your own lie.',
       bfDouble: 'Double Blank Finale',
       // Doodle Duel
@@ -326,6 +328,8 @@ import BendUI from './ui_bend.mjs';
       bfLiked: 'Te gustó',
       bfTruthBadge: 'LA VERDAD',
       bfFooled: 'Engañó a: {names}',
+      bfFoundBy: 'Acertaron: {names}',
+      onAir: 'EN VIVO',
       bfNoVoteSelf: 'No puedes votar por tu propia mentira.',
       bfDouble: 'Final de Doble Espacio',
       // Doodle Duel
@@ -863,7 +867,7 @@ import BendUI from './ui_bend.mjs';
       'shape-rendering': 'crispEdges'
     },
       svgEl('rect', { width: total, height: total, fill: '#ffffff' }),
-      svgEl('path', { d, fill: '#0e0b24' })
+      svgEl('path', { d, fill: '#11100f' })
     );
   }
 
@@ -1226,23 +1230,23 @@ import BendUI from './ui_bend.mjs';
     if (m.includes('bar') || m.includes('chart')) {
       for (let i = 0; i < 6; i++) {
         const h = 70 + ((i * 53) % 190);
-        shapes.push(svgEl('rect', { x: 60 + i * 92, y: 340 - h, width: 58, height: h, rx: 10, fill: i % 2 ? '#00d9c0' : '#ffbe0b' }));
+        shapes.push(svgEl('rect', { x: 60 + i * 92, y: 340 - h, width: 58, height: h, rx: 10, fill: i % 2 ? '#d4ff3f' : '#f7b731' }));
       }
     } else if (m.includes('wave')) {
-      shapes.push(svgEl('path', { d: 'M0,220 C160,120 320,310 480,190 C560,130 610,180 640,160 L640,360 L0,360 Z', fill: '#00d9c0' }));
-      shapes.push(svgEl('path', { d: 'M0,260 C180,330 340,170 640,240 L640,360 L0,360 Z', fill: '#ff5e7e' }));
+      shapes.push(svgEl('path', { d: 'M0,220 C160,120 320,310 480,190 C560,130 610,180 640,160 L640,360 L0,360 Z', fill: '#d4ff3f' }));
+      shapes.push(svgEl('path', { d: 'M0,260 C180,330 340,170 640,240 L640,360 L0,360 Z', fill: '#f04e23' }));
     } else if (m.includes('ring') || m.includes('orbit') || m.includes('target')) {
       [150, 110, 72, 36].forEach((rad, i) => {
-        shapes.push(svgEl('circle', { cx: 520, cy: 100, r: rad, fill: 'none', stroke: i % 2 ? '#ffbe0b' : '#7c6cff', 'stroke-width': 10 }));
+        shapes.push(svgEl('circle', { cx: 520, cy: 100, r: rad, fill: 'none', stroke: i % 2 ? '#f7b731' : '#f6f1e7', 'stroke-width': 10 }));
       });
-      shapes.push(svgEl('circle', { cx: 90, cy: 290, r: 85, fill: 'none', stroke: '#00d9c0', 'stroke-width': 8 }));
+      shapes.push(svgEl('circle', { cx: 90, cy: 290, r: 85, fill: 'none', stroke: '#d4ff3f', 'stroke-width': 8 }));
     } else if (m.includes('peak') || m.includes('rocket')) {
-      shapes.push(svgEl('polygon', { points: '0,360 180,110 340,360', fill: '#7c6cff' }));
-      shapes.push(svgEl('polygon', { points: '220,360 430,75 640,360', fill: '#ff5e7e' }));
+      shapes.push(svgEl('polygon', { points: '0,360 180,110 340,360', fill: '#24d17e' }));
+      shapes.push(svgEl('polygon', { points: '220,360 430,75 640,360', fill: '#f04e23' }));
     } else if (m.includes('grid')) {
       for (let x = 20; x < 640; x += 64) {
         for (let y = 20; y < 360; y += 64) {
-          shapes.push(svgEl('rect', { x, y, width: 32, height: 32, rx: 8, fill: (x + y) % 128 === 0 ? '#00d9c0' : '#ffbe0b' }));
+          shapes.push(svgEl('rect', { x, y, width: 32, height: 32, rx: 8, fill: (x + y) % 128 === 0 ? '#d4ff3f' : '#f7b731' }));
         }
       }
     } else if (m.includes('burst') || m.includes('star')) {
@@ -1252,14 +1256,14 @@ import BendUI from './ui_bend.mjs';
           x1: 320, y1: 180,
           x2: 320 + Math.cos(ang) * 380,
           y2: 180 + Math.sin(ang) * 280,
-          stroke: i % 2 ? '#ffbe0b' : '#ff5e7e',
+          stroke: i % 2 ? '#f7b731' : '#f04e23',
           'stroke-width': 14
         }));
       }
     } else {
-      shapes.push(svgEl('circle', { cx: 110, cy: 90, r: 90, fill: '#7c6cff' }));
-      shapes.push(svgEl('rect', { x: 430, y: 180, width: 170, height: 170, rx: 28, transform: 'rotate(18 515 265)', fill: '#00d9c0' }));
-      shapes.push(svgEl('polygon', { points: '300,40 350,130 250,130', fill: '#ffbe0b' }));
+      shapes.push(svgEl('circle', { cx: 110, cy: 90, r: 90, fill: '#24d17e' }));
+      shapes.push(svgEl('rect', { x: 430, y: 180, width: 170, height: 170, rx: 28, transform: 'rotate(18 515 265)', fill: '#d4ff3f' }));
+      shapes.push(svgEl('polygon', { points: '300,40 350,130 250,130', fill: '#f7b731' }));
     }
     return svgEl('svg', attrs, ...shapes);
   }
@@ -1756,7 +1760,7 @@ import BendUI from './ui_bend.mjs';
         return el('div', { class: cls.join(' ') },
           el('span', {
             class: 'avatar-dot',
-            style: { backgroundColor: asStr(p.color, '#7c6cff'), inlineSize: '1.9rem', blockSize: '1.9rem', fontSize: '1rem' },
+            style: { backgroundColor: asStr(p.color, '#f04e23'), inlineSize: '1.9rem', blockSize: '1.9rem', fontSize: '1rem' },
             'aria-hidden': 'true',
             text: asStr(p.avatar, '😀')
           }),
@@ -1769,30 +1773,86 @@ import BendUI from './ui_bend.mjs';
     );
   }
 
+  function gameIconSvg(id) {
+    const base = { viewBox: '0 0 24 24', class: 'game-svg-icon', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.1, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
+    switch (id) {
+      case 'quip_clash':
+        return svgEl('svg', base,
+          svgEl('path', { d: 'M4 5h10v7H8l-4 3V5z' }),
+          svgEl('path', { d: 'M11 12h9v6h-3l-3 2.5V18h-3' }));
+      case 'bluffalo':
+        return svgEl('svg', base,
+          svgEl('path', { d: 'M4 8c0-2 2-3 4-3h8c2 0 4 1 4 3' }),
+          svgEl('path', { d: 'M7 9l-2 9h14l-2-9' }),
+          svgEl('circle', { cx: 10, cy: 13, r: 1, fill: 'currentColor' }),
+          svgEl('circle', { cx: 14, cy: 13, r: 1, fill: 'currentColor' }));
+      case 'doodle_duel':
+        return svgEl('svg', base,
+          svgEl('path', { d: 'M4 20l4-1 11-11-3-3L5 16l-1 4z' }),
+          svgEl('path', { d: 'M13.5 6.5l3 3' }),
+          svgEl('path', { d: 'M15 20l5-5' }));
+      case 'vibe_scale':
+        return svgEl('svg', base,
+          svgEl('path', { d: 'M4 17a8 8 0 0 1 16 0' }),
+          svgEl('path', { d: 'M12 17l4.5-6' }),
+          svgEl('circle', { cx: 12, cy: 17, r: 1.5, fill: 'currentColor' }));
+      case 'slide_sabotage':
+        return svgEl('svg', base,
+          svgEl('rect', { x: 3, y: 4, width: 18, height: 12, rx: 1.5 }),
+          svgEl('path', { d: 'M12 16v4M8 20h8M12 7l-2.5 4h3l-1 3 3-4.5h-2.8L12 7z' }));
+      case 'clue_babble':
+        return svgEl('svg', base,
+          svgEl('rect', { x: 3, y: 4, width: 7, height: 7, rx: 1 }),
+          svgEl('rect', { x: 14, y: 4, width: 7, height: 7, rx: 1 }),
+          svgEl('rect', { x: 3, y: 14, width: 18, height: 6, rx: 1 }),
+          svgEl('path', { d: 'M7 17h10' }));
+      case 'flea_market':
+        return svgEl('svg', base,
+          svgEl('path', { d: 'M3 12l9-9h7a2 2 0 0 1 2 2v7l-9 9-9-9z' }),
+          svgEl('circle', { cx: 16.5, cy: 7.5, r: 1.4, fill: 'currentColor' }));
+      case 'housemate_chaos':
+        return svgEl('svg', base,
+          svgEl('path', { d: 'M3 11l9-7 9 7' }),
+          svgEl('path', { d: 'M5 10v10h14V10' }),
+          svgEl('path', { d: 'M12 11l-1.8 3h3.6L12 17' }));
+      case 'sort_sprint':
+        return svgEl('svg', base,
+          svgEl('rect', { x: 4, y: 14, width: 4, height: 6, rx: 0.5 }),
+          svgEl('rect', { x: 10, y: 9, width: 4, height: 11, rx: 0.5 }),
+          svgEl('rect', { x: 16, y: 4, width: 4, height: 16, rx: 0.5 }));
+      case 'chores_from_hell':
+      default:
+        return svgEl('svg', base,
+          svgEl('path', { d: 'M4 7h11M4 12h8M4 17h11' }),
+          svgEl('path', { d: 'M16 14c1.2-1.8 3-2.5 3-5.2A3 3 0 0 0 16 12c-.5.7-.8 1.3-.8 2a2.2 2.2 0 0 0 4.4 0' }));
+    }
+  }
+
   function buildGameCards(games, selectedGame, onSelect, compactPhone = false) {
     const list = asArr(games).length
       ? asArr(games)
       : GAME_ORDER.map((id) => ({ id, title_en: GAME_META[id].title_en, title_es: GAME_META[id].title_es, pack: GAME_META[id].pack, min_players: GAME_META[id].min }));
     return el('div', { class: `games-grid ${compactPhone ? 'games-grid-phone' : ''}`, id: 'live-games-grid' },
-      list.map((g) => {
+      list.map((g, i) => {
         const id = asStr(g.id);
-        const meta = GAME_META[id] || { icon: '🎲', desc_en: '', desc_es: '', pack: 'Party', min: 2 };
+        const meta = GAME_META[id] || { icon: '•', desc_en: '', desc_es: '', pack: 'Party', min: 2 };
         const isSel = id === selectedGame;
         const title = app.lang === 'es' ? asStr(g.title_es, meta.title_es || id) : asStr(g.title_en, meta.title_en || id);
         const desc = app.lang === 'es' ? meta.desc_es : meta.desc_en;
+        const num = String(i + 1).padStart(2, '0');
         return el('button', {
           type: 'button',
-          class: `game-card ${isSel ? 'is-selected' : ''}`,
+          class: `game-card as-press ${isSel ? 'is-selected' : ''}`,
           dataset: { gameId: id },
           'aria-pressed': isSel ? 'true' : 'false',
           onClick: () => onSelect(id)
         },
           el('div', { class: 'game-card-head' },
-            el('span', { class: 'game-card-icon', 'aria-hidden': 'true', text: meta.icon }),
-            el('span', { class: `pill ${isSel ? 'pill-amber' : 'pill-ghost'}`, style: { fontSize: '0.68rem' }, text: isSel ? t('selectedBadge') : asStr(g.pack, meta.pack) })
+            el('span', { class: 'game-card-icon-box', 'aria-hidden': 'true' }, gameIconSvg(id)),
+            el('span', { class: 'game-index-tag', text: isSel ? '● ' + num : num })
           ),
           el('div', { class: 'game-card-title', text: title }),
-          el('div', { class: 'game-card-desc', text: `${desc} · ${t('minPlayers', { n: asNum(g.min_players, meta.min) })}` })
+          el('div', { class: 'game-card-desc', text: compactPhone ? `${desc} · ${t('minPlayers', { n: asNum(g.min_players, meta.min) })}` : desc })
         );
       })
     );
@@ -1831,7 +1891,7 @@ import BendUI from './ui_bend.mjs';
         const medal = rk === 1 ? '👑' : rk === 2 ? '🥈' : '🥉';
         podiumNodes.push(
           el('div', { class: `podium-col podium-${rk}` },
-            el('span', { class: 'avatar-dot avatar-dot-lg', style: { backgroundColor: asStr(p.color, '#7c6cff') }, 'aria-hidden': 'true', text: asStr(p.avatar, '😀') }),
+            el('span', { class: 'avatar-dot avatar-dot-lg', style: { backgroundColor: asStr(p.color, '#f04e23') }, 'aria-hidden': 'true', text: asStr(p.avatar, '😀') }),
             el('div', { class: 'podium-name', text: asStr(p.name) }),
             el('div', { class: 'podium-score', text: String(asNum(p.score)) }),
             el('div', { class: 'podium-pillar', text: medal })
@@ -1852,19 +1912,19 @@ import BendUI from './ui_bend.mjs';
       actions.push(el('button', { type: 'button', class: 'btn btn-amber', text: `${t('skip')} ▶`, onClick: () => sendAction('skip_timer', {}) }));
     }
 
-    return el('section', { class: `card ${isGameOver ? 'card-amber' : 'card-accent'} center-stage` },
+    return el('section', { class: `card ${isGameOver ? 'card-amber as-stamp' : 'card-accent as-card-rise'} center-stage` },
       el('div', { class: 'badge-row' },
         el('span', { class: 'pill pill-amber', text: isGameOver ? '🏆 FINALE' : '📊 ' + t('scoreboardTitle') })
       ),
       el('h1', { class: 'stage-title', text: title }),
-      isGameOver && winnerName ? el('p', { class: 'prompt-headline', style: { color: '#ffbe0b' }, text: t('winnerBanner', { name: winnerName }) }) : null,
+      isGameOver && winnerName ? el('p', { class: 'prompt-headline', style: { color: '#d4ff3f' }, text: t('winnerBanner', { name: winnerName }) }) : null,
       extraNote ? el('p', { class: 'subtitle', text: extraNote }) : null,
       podiumNodes.length ? el('div', { class: 'podium-wrap' }, podiumNodes) : null,
-      el('ol', { class: 'standings-list' },
+      el('ol', { class: ROLE === 'tv' ? 'standings-strip' : 'standings-list' },
         standings.map((p, i) =>
           el('li', { class: 'standing-row' },
             el('span', { class: 'standing-rank', text: t('rankNum', { r: asNum(p.rank, i + 1) }) }),
-            el('span', { class: 'avatar-dot', style: { backgroundColor: asStr(p.color, '#7c6cff') }, 'aria-hidden': 'true', text: asStr(p.avatar, '😀') }),
+            el('span', { class: 'avatar-dot', style: { backgroundColor: asStr(p.color, '#f04e23') }, 'aria-hidden': 'true', text: asStr(p.avatar, '😀') }),
             el('span', { class: 'standing-name', text: asStr(p.name) }),
             el('span', { class: 'standing-score', text: t('pts', { n: asNum(p.score) }) })
           )
@@ -2242,17 +2302,17 @@ import BendUI from './ui_bend.mjs';
             el('span', { class: 'pill pill-lime', text: `${t('bfTruthBadge')}: ${asStr(v.truth_text)}${v.truth_text2 ? ' / ' + asStr(v.truth_text2) : ''}` })
           ),
           el('div', { class: 'options-grid' },
-            opts.map((o) => el('div', { class: `option-card ${o.is_truth ? 'is-truth' : ''}` },
+            opts.map((o) => el('div', { class: `option-card ${o.is_truth ? 'is-truth as-stamp' : 'as-card-rise'}` },
               el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') }),
               el('div', { class: 'badge-row' },
                 o.is_truth
                   ? el('span', { class: 'pill pill-lime', text: t('bfTruthBadge') })
-                  : el('span', { class: 'pill pill-coral', text: asStr(o.owner_name, 'House') }),
-                asNum(o.likes) > 0 ? el('span', { class: 'pill pill-ghost', text: `💖 ${asNum(o.likes)}` }) : null,
+                  : el('span', { class: 'pill pill-accent', text: asStr(o.owner_name, 'House') }),
+                asNum(o.likes) > 0 ? el('span', { class: 'pill pill-ghost', text: `♥ ${asNum(o.likes)}` }) : null,
                 el('span', { class: 'pill pill-amber', text: `+${asNum(o.points)}` })
               ),
               asArr(o.fooled_names).length
-                ? el('p', { class: 'small-note', text: t('bfFooled', { names: asArr(o.fooled_names).join(', ') }) })
+                ? el('p', { class: 'small-note', text: t(o.is_truth ? 'bfFoundBy' : 'bfFooled', { names: asArr(o.fooled_names).join(', ') }) })
                 : null
             ))
           )
@@ -3180,10 +3240,14 @@ import BendUI from './ui_bend.mjs';
       const content = el('div', { class: 'tv-lobby-shell' },
         el('div', { class: 'tv-lobby-header' },
           el('div', { class: 'tv-lobby-title-group' },
+            el('span', { class: 'on-air-badge' },
+              el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }),
+              t('onAir')
+            ),
             el('h1', { class: 'brand-display', text: t('appTitle') }),
             el('p', { class: 'subtitle', text: t('lobbyTag') })
           ),
-          el('div', { class: 'btn-row' }, langBtn, audioBtn, voiceBtn)
+          el('div', { class: 'tv-lobby-actions' }, langBtn, audioBtn, voiceBtn)
         ),
         el('div', { class: 'tv-lobby-grid' },
           el('section', { class: 'card join-panel' },
@@ -3385,7 +3449,7 @@ import BendUI from './ui_bend.mjs';
     if (topbar) {
       topbar.hidden = false;
       const av = document.getElementById('phone-player-avatar');
-      if (av && me) { av.textContent = asStr(me.avatar, '😀'); av.style.backgroundColor = asStr(me.color, '#7c6cff'); }
+      if (av && me) { av.textContent = asStr(me.avatar, '😀'); av.style.backgroundColor = asStr(me.color, '#f04e23'); }
       const nm = document.getElementById('phone-player-name');
       if (nm && me) nm.textContent = asStr(me.name);
       const mt = document.getElementById('phone-player-meta');

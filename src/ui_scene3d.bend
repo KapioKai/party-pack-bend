@@ -127,16 +127,16 @@ def fmt_shifted_cm(+cm: U32) -> String:
   )
 
 def palette_for_game(+gid: String) -> Palette:
-  p10 = U.pick_a(Palette, String.eq(gid, "chores_from_hell"), Pal{"#1d0b1a", "#ff4769", "#ffbe0b"}, Pal{"#0e0b24", "#7c6cff", "#00d9c0"})
-  p9 = U.pick_a(Palette, String.eq(gid, "sort_sprint"), Pal{"#0d172c", "#38bdf8", "#4be88d"}, p10)
-  p8 = U.pick_a(Palette, String.eq(gid, "housemate_chaos"), Pal{"#1c0e21", "#ff5e7e", "#7c6cff"}, p9)
-  p7 = U.pick_a(Palette, String.eq(gid, "flea_market"), Pal{"#1f1410", "#ffbe0b", "#ff5e7e"}, p8)
-  p6 = U.pick_a(Palette, String.eq(gid, "clue_babble"), Pal{"#0b1c24", "#4be88d", "#38bdf8"}, p7)
-  p5 = U.pick_a(Palette, String.eq(gid, "slide_sabotage"), Pal{"#1a0d26", "#ff8a4c", "#ffbe0b"}, p6)
-  p4 = U.pick_a(Palette, String.eq(gid, "vibe_scale"), Pal{"#0a1a2a", "#00d9c0", "#7c6cff"}, p5)
-  p3 = U.pick_a(Palette, String.eq(gid, "doodle_duel"), Pal{"#150d2b", "#f472b6", "#00d9c0"}, p4)
-  p2 = U.pick_a(Palette, String.eq(gid, "bluffalo"), Pal{"#0c1428", "#ffbe0b", "#38bdf8"}, p3)
-  U.pick_a(Palette, String.eq(gid, "quip_clash"), Pal{"#130b2c", "#ff5e7e", "#ffbe0b"}, p2)
+  p10 = U.pick_a(Palette, String.eq(gid, "chores_from_hell"), Pal{"#1a110e", "#f04e23", "#f7b731"}, Pal{"#11100f", "#d4ff3f", "#f04e23"})
+  p9 = U.pick_a(Palette, String.eq(gid, "sort_sprint"), Pal{"#101512", "#24d17e", "#d4ff3f"}, p10)
+  p8 = U.pick_a(Palette, String.eq(gid, "housemate_chaos"), Pal{"#181210", "#f04e23", "#f6f1e7"}, p9)
+  p7 = U.pick_a(Palette, String.eq(gid, "flea_market"), Pal{"#17130e", "#f7b731", "#f04e23"}, p8)
+  p6 = U.pick_a(Palette, String.eq(gid, "clue_babble"), Pal{"#101613", "#24d17e", "#f6f1e7"}, p7)
+  p5 = U.pick_a(Palette, String.eq(gid, "slide_sabotage"), Pal{"#18130f", "#f04e23", "#f7b731"}, p6)
+  p4 = U.pick_a(Palette, String.eq(gid, "vibe_scale"), Pal{"#111411", "#d4ff3f", "#24d17e"}, p5)
+  p3 = U.pick_a(Palette, String.eq(gid, "doodle_duel"), Pal{"#141210", "#f6f1e7", "#f04e23"}, p4)
+  p2 = U.pick_a(Palette, String.eq(gid, "bluffalo"), Pal{"#15130f", "#f7b731", "#d4ff3f"}, p3)
+  U.pick_a(Palette, String.eq(gid, "quip_clash"), Pal{"#14110f", "#d4ff3f", "#f7b731"}, p2)
 
 def is_confetti_phase(+phase: String) -> Bool:
   U.bool_or_lazy(String.eq(phase, "reveal"), _ =>
