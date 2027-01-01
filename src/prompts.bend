@@ -40,7 +40,7 @@ def parse_loaded_file(res: Bool & String) -> List<&2, T.PromptItem>:
 
 def load_slug(slug: String) -> IO(List<&2, T.PromptItem>):
   do IO<List<&2, T.PromptItem>>:
-    res : Bool & String <- H.read_file_text("web/prompts/" ++ slug ++ ".json", 8n)
+    res : Bool & String <- H.read_file_text("web/prompts/" ++ slug ++ ".json", 16n)
     return parse_loaded_file(res)
 
 def load_all() -> IO(T.PromptBank):
@@ -55,11 +55,12 @@ def load_all() -> IO(T.PromptBank):
     p8 : List<&2, T.PromptItem> <- load_slug("housemate_chaos")
     p9 : List<&2, T.PromptItem> <- load_slug("sort_sprint")
     p10 : List<&2, T.PromptItem> <- load_slug("chores_from_hell")
-    return T.PBank{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10}
+    p11 : List<&2, T.PromptItem> <- load_slug("dream_deck")
+    return T.PBank{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11}
 
 def total_count(bank: T.PromptBank) -> U32:
   match bank:
-    case T.PBank{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10}:
+    case T.PBank{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11}:
       c1 = U.list_len_u32(T.PromptItem, p1)
       c2 = U.list_len_u32(T.PromptItem, p2)
       c3 = U.list_len_u32(T.PromptItem, p3)
@@ -70,4 +71,6 @@ def total_count(bank: T.PromptBank) -> U32:
       c8 = U.list_len_u32(T.PromptItem, p8)
       c9 = U.list_len_u32(T.PromptItem, p9)
       c10 = U.list_len_u32(T.PromptItem, p10)
-      U32.add(U32.add(U32.add(U32.add(c1, c2), U32.add(c3, c4)), U32.add(c5, c6)), U32.add(U32.add(c7, c8), U32.add(c9, c10)))
+      c11 = U.list_len_u32(T.PromptItem, p11)
+      s10 = U32.add(U32.add(U32.add(U32.add(c1, c2), U32.add(c3, c4)), U32.add(c5, c6)), U32.add(U32.add(c7, c8), U32.add(c9, c10)))
+      U32.add(s10, c11)

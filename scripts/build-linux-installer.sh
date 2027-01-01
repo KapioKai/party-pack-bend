@@ -69,7 +69,7 @@ cp -a "$BIN" "$PKG_DIR/party-server"
 cp -a "$ROOT_DIR/src" "$PKG_DIR/src"
 cp -a "$ROOT_DIR/web" "$PKG_DIR/web"
 if [ -d "$ROOT_DIR/tests" ]; then
-  cp -a "$ROOT_DIR/tests" "$PKG_DIR/tests"
+  tar -cf - --exclude='tests/__pycache__' --exclude='*.pyc' -C "$ROOT_DIR" tests | tar -xf - -C "$PKG_DIR"
 fi
 if [ -f "$ROOT_DIR/LAWS.bend" ]; then
   cp -a "$ROOT_DIR/LAWS.bend" "$PKG_DIR/LAWS.bend"
@@ -80,13 +80,19 @@ fi
 if [ -d "$ROOT_DIR/mobile-tauri" ]; then
   tar -cf - \
     --exclude='mobile-tauri/node_modules' \
+    --exclude='mobile-tauri/build-out' \
     --exclude='mobile-tauri/src-tauri/target' \
+    --exclude='mobile-tauri/src-tauri/gen' \
     -C "$ROOT_DIR" mobile-tauri | tar -xf - -C "$PKG_DIR"
 fi
 cp -a "$ROOT_DIR/run.sh" "$PKG_DIR/run.sh"
 cp -a "$ROOT_DIR/install-linux.sh" "$PKG_DIR/install-linux.sh"
 cp -a "$ROOT_DIR/install-ubuntu.sh" "$PKG_DIR/install-ubuntu.sh"
 cp -a "$ROOT_DIR/README.md" "$PKG_DIR/README.md"
+if [ -f "$ROOT_DIR/releases/party-pack-bend.apk" ]; then
+  mkdir -p "$PKG_DIR/releases"
+  cp -a "$ROOT_DIR/releases/party-pack-bend.apk" "$PKG_DIR/releases/party-pack-bend.apk"
+fi
 
 chmod +x "$PKG_DIR/party-server" "$PKG_DIR/run.sh" "$PKG_DIR/install-linux.sh" "$PKG_DIR/install-ubuntu.sh"
 

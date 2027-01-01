@@ -4,8 +4,8 @@
 Supports:
   --wave1     Verify Wave 1 prompt decks and drive 4 players through full matches
               of quip_clash, bluffalo, doodle_duel, and vibe_scale.
-  --all       Verify all 10 prompt decks and drive 4 players through full matches
-              of all 10 games.
+  --all       Verify all 11 prompt decks and drive 4 players through full matches
+              of all 11 games.
   --browser   Run headless Chromium Playwright checks on /tv (1280x720) and /
               mobile (390x844), including live input-preservation under polling
               and drawing canvas interaction.
@@ -35,6 +35,7 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SERVER_BIN = ROOT_DIR / "party-server"
 PROMPTS_DIR = ROOT_DIR / "web" / "prompts"
+DREAM_CARDS_DIR = ROOT_DIR / "web" / "dream_cards"
 
 WAVE1_GAMES = [
     "quip_clash",
@@ -54,6 +55,7 @@ ALL_GAMES = [
     "housemate_chaos",
     "sort_sprint",
     "chores_from_hell",
+    "dream_deck",
 ]
 
 PLAYER_NAMES = ["Ana", "Beto", "Carla", "Diego"]
@@ -1350,6 +1352,247 @@ def drive_chores_from_hell(api: ApiClient, room: str, players: list[SimPlayer]) 
     raise VerificationError("chores_from_hell exceeded max step limit")
 
 
+def drive_dream_deck(api: ApiClient, room: str, players: list[SimPlayer]) -> None:
+    vip = players[0]
+    seen_phases: set[str] = set()
+    seen_storytellers: list[str] = []
+    seen_outcomes: set[str] = set()
+    tested_empty_clue = False
+    tested_not_st = False
+    tested_st_wait = False
+    tested_st_no_vote = False
+    tested_self_vote = False
+    checked_reveal_math = 0
+
+    current_st_card_id = ""
+    current_round_plan = ""
+    current_votes_by_pid: dict[str, str] = {}
+
+    for _ in range(120):
+        tv, tv_raw = api.get_state(room, role="tv")
+        phase = str(tv.get("phase", ""))
+        rnd = int(tv.get("round", 0))
+        view = tv.get("view", {})
+        seen_phases.add(phase)
+
+        if phase == "gameover":
+            for req in ("clue", "decoy", "vote", "reveal", "scoreboard"):
+                if req not in seen_phases:
+                    raise VerificationError(f"dream_deck never visited phase {req!r}")
+            if len(set(seen_storytellers)) != 4:
+                raise VerificationError(
+                    f"dream_deck storyteller did not rotate across all 4 players: {seen_storytellers}"
+                )
+            for req_out in ("sweet", "all", "none"):
+                if req_out not in seen_outcomes:
+                    raise VerificationError(
+                        f"dream_deck never verified Dixit outcome {req_out!r} (saw {sorted(seen_outcomes)})"
+                    )
+            if not (tested_empty_clue and tested_not_st and tested_st_wait and tested_st_no_vote and tested_self_vote):
+                raise VerificationError(
+                    f"dream_deck missed error check: empty_clue={tested_empty_clue}, "
+                    f"not_st={tested_not_st}, st_wait={tested_st_wait}, "
+                    f"st_no_vote={tested_st_no_vote}, self_vote={tested_self_vote}"
+                )
+            if checked_reveal_math < 4:
+                raise VerificationError(
+                    f"dream_deck only verified scoring math on {checked_reveal_math} rounds (expected 4)"
+                )
+            finish_and_return_to_lobby(api, room, vip, "dream_deck", tv)
+            return
+
+        if phase == "scoreboard":
+            api.skip_timer(room, vip)
+            continue
+
+        st_id = str(view.get("storyteller_id", ""))
+        st_player = next((p for p in players if p.player_id == st_id), None)
+        if st_player is None:
+            raise VerificationError(f"dream_deck invalid storyteller_id={st_id!r} in phase={phase!r}")
+        guessers = [p for p in players if p.player_id != st_id]
+
+        if phase == "clue":
+            # Privacy: TV must never see hands, whispers, or owner fields during clue
+            for tok in ('"hand"', '"whisper"', '"owner_id"', '"owner_name"', '"is_mine"'):
+                if tok in tv_raw:
+                    raise VerificationError(f"LEAK dream_deck clue TV contains {tok}")
+            if not seen_storytellers or seen_storytellers[-1] != st_id:
+                seen_storytellers.append(st_id)
+            current_votes_by_pid = {}
+            current_round_plan = {1: "sweet", 2: "all", 3: "none", 4: "sweet"}.get(rnd, "sweet")
+
+            if not tested_not_st:
+                code, resp, raw = api.action_raw(
+                    room, guessers[0].player_id, guessers[0].token, "submit_clue",
+                    {"card_idx": 0, "clue": "Not my turn"},
+                )
+                if code != 400 or not isinstance(resp, dict) or resp.get("error") != "NOT_STORYTELLER":
+                    raise VerificationError(
+                        f"dream_deck expected NOT_STORYTELLER 400, got HTTP {code} {raw}"
+                    )
+                tested_not_st = True
+
+            if not tested_empty_clue:
+                code, resp, raw = api.action_raw(
+                    room, st_player.player_id, st_player.token, "submit_clue",
+                    {"card_idx": 0, "clue": "   "},
+                )
+                if code != 400 or not isinstance(resp, dict) or resp.get("error") != "EMPTY_CLUE":
+                    raise VerificationError(
+                        f"dream_deck expected EMPTY_CLUE 400, got HTTP {code} {raw}"
+                    )
+                tested_empty_clue = True
+
+            st_state, _ = api.get_state(room, role="player", player_id=st_player.player_id)
+            st_hand = st_state.get("view", {}).get("hand", [])
+            if len(st_hand) != 6:
+                raise VerificationError(f"dream_deck storyteller hand len={len(st_hand)} (expected 6)")
+            chosen_slot = int(st_hand[0]["idx"])
+            current_st_card_id = str(st_hand[0]["card_id"])
+            api.action(
+                room, st_player.player_id, st_player.token, "submit_clue",
+                {"card_idx": chosen_slot, "clue": f"Dream clue round {rnd}"},
+            )
+
+        elif phase == "decoy":
+            for tok in ('"hand"', '"whisper"', '"owner_id"', '"owner_name"', '"is_mine"'):
+                if tok in tv_raw:
+                    raise VerificationError(f"LEAK dream_deck decoy TV contains {tok}")
+            if not tested_st_wait:
+                code, resp, raw = api.action_raw(
+                    room, st_player.player_id, st_player.token, "submit_decoy",
+                    {"card_idx": 1},
+                )
+                if code != 400 or not isinstance(resp, dict) or resp.get("error") != "STORYTELLER_WAIT":
+                    raise VerificationError(
+                        f"dream_deck expected STORYTELLER_WAIT 400, got HTTP {code} {raw}"
+                    )
+                tested_st_wait = True
+
+            for gp in guessers:
+                api.action(
+                    room, gp.player_id, gp.token, "submit_decoy", {"card_idx": 0}
+                )
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "decoy":
+                api.skip_timer(room, vip)
+
+        elif phase == "vote":
+            # Strict privacy on TV and players' table_cards
+            for tok in ('"owner_id"', '"owner_name"', '"is_storyteller"', '"is_phantom"', '"is_mine"', '"hand"', '"whisper"'):
+                if tok in tv_raw:
+                    raise VerificationError(f"LEAK dream_deck vote TV contains {tok}")
+            tv_cards = view.get("table_cards", [])
+            if len(tv_cards) != 4:
+                raise VerificationError(f"dream_deck vote table_cards len={len(tv_cards)} (expected 4)")
+
+            if not tested_st_no_vote:
+                code, resp, raw = api.action_raw(
+                    room, st_player.player_id, st_player.token, "vote",
+                    {"choice": str(tv_cards[0]["id"])},
+                )
+                if code != 400 or not isinstance(resp, dict) or resp.get("error") != "STORYTELLER_NO_VOTE":
+                    raise VerificationError(
+                        f"dream_deck expected STORYTELLER_NO_VOTE 400, got HTTP {code} {raw}"
+                    )
+                tested_st_no_vote = True
+
+            for idx, gp in enumerate(guessers):
+                ps, _ = api.get_state(room, role="player", player_id=gp.player_id)
+                if ps.get("phase") != "vote":
+                    break
+                p_cards = ps.get("view", {}).get("table_cards", [])
+                for tc in p_cards:
+                    for forbidden in ("owner_id", "owner_name", "is_storyteller", "is_phantom"):
+                        if forbidden in tc:
+                            raise VerificationError(
+                                f"LEAK dream_deck vote player {gp.name} card contains {forbidden}: {tc}"
+                            )
+                mine_cards = [c for c in p_cards if c.get("is_mine")]
+                if len(mine_cards) != 1:
+                    raise VerificationError(
+                        f"dream_deck vote player {gp.name} expected 1 is_mine card, got {len(mine_cards)}"
+                    )
+                if not tested_self_vote:
+                    code, resp, raw = api.action_raw(
+                        room, gp.player_id, gp.token, "vote",
+                        {"choice": str(mine_cards[0]["id"])},
+                    )
+                    if code != 400 or not isinstance(resp, dict) or resp.get("error") != "CANNOT_VOTE_SELF":
+                        raise VerificationError(
+                            f"dream_deck expected CANNOT_VOTE_SELF 400, got HTTP {code} {raw}"
+                        )
+                    tested_self_vote = True
+
+                eligible = [c for c in p_cards if not c.get("is_mine")]
+                st_opt = next((c for c in eligible if c.get("card_id") == current_st_card_id), None)
+                decoys = [c for c in eligible if c.get("card_id") != current_st_card_id]
+
+                if current_round_plan == "all" and st_opt is not None:
+                    choice = str(st_opt["id"])
+                elif current_round_plan == "none" and decoys:
+                    choice = str(decoys[0]["id"])
+                elif current_round_plan == "sweet" and st_opt is not None and decoys:
+                    choice = str(st_opt["id"] if idx < 1 else decoys[0]["id"])
+                else:
+                    choice = str(eligible[0]["id"])
+
+                current_votes_by_pid[gp.player_id] = choice
+                api.action(room, gp.player_id, gp.token, "vote", {"choice": choice})
+
+            tv_after, _ = api.get_state(room, role="tv")
+            if tv_after.get("phase") == "vote":
+                api.skip_timer(room, vip)
+
+        elif phase == "reveal":
+            outcome = str(view.get("outcome", ""))
+            seen_outcomes.add(outcome)
+            table_cards = view.get("table_cards", [])
+            st_cards = [c for c in table_cards if c.get("is_storyteller")]
+            if len(st_cards) != 1:
+                raise VerificationError(
+                    f"dream_deck reveal expected 1 storyteller card, got {len(st_cards)}"
+                )
+            st_eid = str(st_cards[0]["id"])
+            owner_by_eid = {str(c["id"]): str(c.get("owner_id", "")) for c in table_cards}
+            correct_votes = sum(1 for v in current_votes_by_pid.values() if v == st_eid)
+            total_g = len(guessers)
+            all_or_none = correct_votes == 0 or correct_votes == total_g
+            exp_outcome = "all" if correct_votes == total_g else ("none" if correct_votes == 0 else "sweet")
+            if outcome != exp_outcome:
+                raise VerificationError(
+                    f"dream_deck round {rnd} outcome={outcome!r}, expected {exp_outcome!r} "
+                    f"(correct={correct_votes}/{total_g})"
+                )
+
+            deltas_by_pid = {str(d["id"]): int(d["delta"]) for d in view.get("round_deltas", [])}
+            for p in players:
+                if p.player_id == st_id:
+                    exp_d = 0 if all_or_none else 300
+                else:
+                    base = 200 if all_or_none else (300 if current_votes_by_pid.get(p.player_id) == st_eid else 0)
+                    decoy_hits = sum(
+                        1 for voter, ch in current_votes_by_pid.items()
+                        if voter != p.player_id and owner_by_eid.get(ch) == p.player_id
+                    )
+                    exp_d = base + decoy_hits * 100
+                got_d = deltas_by_pid.get(p.player_id, -1)
+                if got_d != exp_d:
+                    raise VerificationError(
+                        f"dream_deck round {rnd} Dixit delta mismatch for {p.name}: got {got_d}, expected {exp_d} "
+                        f"(outcome={outcome}, correct={correct_votes}/{total_g})"
+                    )
+            checked_reveal_math += 1
+            api.skip_timer(room, vip)
+
+        elif phase == "scoreboard":
+            api.skip_timer(room, vip)
+        else:
+            raise VerificationError(f"dream_deck unexpected phase: {phase!r}")
+
+    raise VerificationError("dream_deck exceeded max step limit")
+
+
 def run_game_match(
     api: ApiClient,
     game_id: str,
@@ -1377,6 +1620,8 @@ def run_game_match(
         drive_sort_sprint(api, room, players)
     elif game_id == "chores_from_hell":
         drive_chores_from_hell(api, room, players)
+    elif game_id == "dream_deck":
+        drive_dream_deck(api, room, players)
     else:
         raise VerificationError(f"Unknown game_id: {game_id!r}")
 
@@ -1577,6 +1822,43 @@ def verify_party_assets(base_url: str) -> None:
     )
 
 
+def verify_dream_cards(base_url: str) -> None:
+    svgs = [f"card_{i:02d}.svg" for i in range(1, 49)] + ["lobby_card.svg", "stage_bg.svg"]
+    for fname in svgs:
+        disk_path = DREAM_CARDS_DIR / fname
+        if not disk_path.is_file():
+            raise VerificationError(f"Missing Dream Deck SVG on disk: {disk_path}")
+        expected = disk_path.read_bytes()
+        req_path = f"/dream_cards/{fname}"
+        status, headers, body = _fetch_http_raw(base_url, req_path)
+        if status != 200:
+            raise VerificationError(f"Dream card {req_path} returned HTTP {status} (expected 200)")
+        ct = str(headers.get("Content-Type", ""))
+        if "image/svg+xml" not in ct.lower():
+            raise VerificationError(f"Dream card {req_path} unexpected Content-Type {ct!r}")
+        if body != expected:
+            raise VerificationError(
+                f"Dream card {req_path} byte mismatch: HTTP {len(body)} B vs disk {len(expected)} B"
+            )
+    log(f"Dream Deck SVGs OK ({len(svgs)}/50 byte-exact image/svg+xml)")
+
+    bad_dream_paths = (
+        "/dream_cards/../src/main.bend",
+        "/dream_cards/..",
+        "/dream_cards/card_01.jpg",
+        "/dream_cards/.hidden.svg",
+    )
+    for bad_path in bad_dream_paths:
+        status, _, _ = _fetch_http_raw(base_url, bad_path)
+        if status != 404:
+            raise VerificationError(
+                f"Invalid/traversal dream card route {bad_path!r} returned HTTP {status} (expected 404)"
+            )
+    log(
+        f"Dream Deck SVG security OK ({len(bad_dream_paths)} invalid/traversal routes returned 404)"
+    )
+
+
 def assert_layout_geometry(page: Any, label: str) -> None:
     report = page.evaluate(
         """() => {
@@ -1708,7 +1990,7 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
                 tv_page.wait_for_function(
                     """() => {
                         const imgs = Array.from(document.querySelectorAll('img.game-card-art'));
-                        return imgs.length === 10 && imgs.every(img => img.complete && img.naturalWidth > 0);
+                        return imgs.length === 11 && imgs.every(img => img.complete && img.naturalWidth > 0);
                     }""",
                     timeout=5000,
                 )
@@ -1721,7 +2003,7 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
                     }))"""
                 )
                 raise VerificationError(
-                    f"/tv game card artwork failed to load (expected 10 loaded img.game-card-art, "
+                    f"/tv game card artwork failed to load (expected 11 loaded img.game-card-art, "
                     f"got {len(art_diag)}: {art_diag}): {exc}"
                 ) from exc
 
@@ -1740,10 +2022,10 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
                     };
                 }"""
             )
-            if fold_diag["count"] != 10 or fold_diag["maxBottom"] > 720:
+            if fold_diag["count"] != 11 or fold_diag["maxBottom"] > 720:
                 raise VerificationError(
                     f"/tv game cards do not all fit above the 720px fold: "
-                    f"count={fold_diag['count']} (expected 10), "
+                    f"count={fold_diag['count']} (expected 11), "
                     f"maxBottom={fold_diag['maxBottom']:.1f}px (limit 720px), "
                     f"bottoms={[round(b, 1) for b in fold_diag['bottoms']]}"
                 )
@@ -1780,7 +2062,7 @@ def run_browser_tests(base_url: str, api: ApiClient) -> None:
             assert_layout_geometry(tv_page, "tv-lobby-after-lang-1280x720")
             log(
                 f"PASS /tv lobby (room={tv_room_code}, qr={box['width']:.0f}x{box['height']:.0f}, "
-                f"art=10/10, fold={fold_diag['maxBottom']:.0f}px, lang {lang_before}->{lang_after})"
+                f"art=11/11, fold={fold_diag['maxBottom']:.0f}px, lang {lang_before}->{lang_after})"
             )
 
             # 1b. TV public/tunnel URL override check
@@ -2084,7 +2366,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--all",
         action="store_true",
-        help="Verify all 10 prompt decks and run full matches for all 10 games",
+        help="Verify all 11 prompt decks and run full matches for all 11 games",
     )
     parser.add_argument(
         "--browser",
@@ -2138,6 +2420,7 @@ def main() -> int:
 
         verify_static_assets(base_url)
         verify_party_assets(base_url)
+        verify_dream_cards(base_url)
 
         for game_id in games:
             run_game_match(api, game_id, decks)

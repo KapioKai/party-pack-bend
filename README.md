@@ -90,7 +90,7 @@ sudo ufw allow 8080/tcp
 
 ---
 
-## Included Games (10 Bilingual Games)
+## Included Games (11 Bilingual Games)
 
 ### Classic Pack
 | ID | English | Español (`es-MX`) | Players |
@@ -109,12 +109,22 @@ sudo ufw allow 8080/tcp
 | `housemate_chaos` | Housemate Chaos | Caos de Roomies | 2–8 |
 | `sort_sprint` | Sort Sprint | Carrera de Orden | 2–8 |
 | `chores_from_hell` | Chores from Hell | Tareas del Caos | 2–8 |
+| `dream_deck` | Dream Deck | Baraja de Sueños | 2–8 |
+
+---
+
+## Android App (APK) via QR Code
+
+Players can play instantly in any mobile browser with zero install, **or** install the signed `arm64-v8a` Tauri v2 Android controller APK (`releases/party-pack-bend.apk`):
+- On the **TV lobby (`/tv`)**, a scannable **Android App (APK)** QR card sits in the bottom-right corner of the game grid — click it to enlarge for couch scanning.
+- On the **Phone join page (`/`)**, tap **Download APK** directly or **Share QR** to show friends.
+- Direct endpoint served by `party-server`: `GET /download/party-pack-bend.apk` (also attached on GitHub Releases).
 
 ---
 
 ## Formal Proofs (`LAWS.bend` & `PROOF.bend`)
 
-Run Bend's theorem checker to verify layout non-overlap, 3D stage pedestal spacing, XSS HTML escaping, anti-reset screen-key invariants, bilingual text normalization, and zero-secret-leak game view invariants:
+Run Bend's theorem checker to verify all **49 formal laws** covering layout non-overlap, 3D stage pedestal spacing, XSS HTML escaping, anti-reset screen-key invariants, bilingual text normalization, safe `/assets/*` & `/dream_cards/*.svg` routing, authentic Dixit scoring, and zero-secret-leak game view invariants:
 ```bash
 BEND_NO_TELEMETRY=1 bend PROOF.bend
 ```
@@ -129,19 +139,20 @@ Everything runs from one Bend 2 codebase:
   - `src/types.bend` — Pure `Data` types for rooms, players, prompts, and the 5-function game contract.
   - `src/json.bend` — Wrapper around `ezjson` plus UTF-8-safe JSON escaping and serializers.
   - `src/util.bend` — Shared pure helpers for LCG PRNG/shuffling, accent-folding text normalization, exact UTF-8 byte length, scoring, and scoreboards.
-  - `src/asset_path.bend` — Safe path validation, traversal blocking, and MIME-type mapping for static assets under `web/assets/`.
-  - `src/http.bend` — HTTP/1.1 reader (handles split header/body packets), case-insensitive `Content-Length`, UTF-8-aware URL query decoding, CORS response builders, and strictly whitelisted chunked static/file IO (incl. `/ui_bend.mjs`, `/stage3d.js`, `/antislop-motion.css`, `/vendor/three.module.min.js`, and `/assets/*`).
+  - `src/asset_path.bend` — Safe path validation, traversal blocking, and MIME-type mapping for static assets under `web/assets/` and surreal card SVGs under `web/dream_cards/`.
+  - `src/http.bend` — HTTP/1.1 reader (handles split header/body packets), case-insensitive `Content-Length`, UTF-8-aware URL query decoding, CORS response builders, and strictly whitelisted chunked static/file IO (up to 64 MB binary streaming for `/assets/*` and `/download/party-pack-bend.apk`).
   - `src/prompts.bend` — Loads bilingual prompt JSON banks from `web/prompts/<slug>.json`.
-  - `src/engine.bend` — Pure room manager, API router, VIP/token auth, reconnection, 10-game dispatch, and version-gated polling ticks.
+  - `src/engine.bend` — Pure room manager, API router, VIP/token auth, reconnection, 11-game dispatch, and version-gated polling ticks.
   - `src/main.bend` — `TCP.listen` server and 100 ms `TCP.try_accept` loop that ticks active rooms synchronously with zero data races.
-  - `src/games/*.bend` — 10 pure, self-contained game state machines.
+  - `src/games/*.bend` — 11 pure, self-contained game state machines (including `dream_deck.bend`).
 - **Shared Bend UI (`web/ui_bend.mjs`)**
   - `src/ui_layout.bend`, `src/ui_scene3d.bend`, `src/ui_client.bend` — Compiled to ES module for viewport CSS geometry, 3D stage state, anti-reset screen keys, SFX/speech cues, HTML escaping, and drawing size checks.
 - **Offline Web, Assets & 3D Clients (`web/`)**
   - `tv.html`, `phone.html`, `app.js`, `style.css`, `antislop-motion.css`, `stage3d.js`, `vendor/three.module.min.js`, and `prompts/*.json`.
+  - `web/dream_cards/` — 50 hand-crafted surreal vector illustrations (`card_01.svg`–`card_48.svg`, `lobby_card.svg`, `stage_bg.svg`) for Dream Deck.
   - `web/assets/` — Bundled manifest (`assets_manifest.json`), `audio_helper.js`, game artwork & backdrops, 66 Slide Sabotage cards, 24 SVG avatars, SFX, looping music tracks, and bilingual (`en`/`es`) host voice MP3s.
 - **Native Mobile Controller (`mobile-tauri/`)**
-  - Optional Tauri v2 wrapper packaging the phone client for Android, iOS, or desktop.
+  - Optional Tauri v2 wrapper packaging the phone client (plus bundled Dream Deck SVGs) for Android, iOS, or desktop.
 
 ---
 
@@ -151,3 +162,4 @@ Everything runs from one Bend 2 codebase:
 - `POST /api/room/join` — Body `{ "room", "name", "token"? }` → creates player or reconnects by matching `token`.
 - `GET /api/state?room=XXXX&role=tv|player&player=ID&ver=N` — Returns `{ ok, unchanged: true, version, timer_ms, timer_total_ms }` when unchanged, or full room + per-viewer `view` JSON.
 - `POST /api/action` — Body `{ "room", "player_id", "token", "kind", "payload" }` for global actions (`select_game`, `set_lang`, `start_game`, `back_to_lobby`, `skip_timer`) and active game actions.
+- `GET /download/party-pack-bend.apk` — Downloads the signed `arm64-v8a` Android controller APK (`application/vnd.android.package-archive`, `Content-Disposition: attachment`).

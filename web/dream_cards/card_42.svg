@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c42_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <linearGradient id="c42_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#160D38"/>
+      <stop offset="38%" stop-color="#2D1963"/>
+      <stop offset="72%" stop-color="#54277D"/>
+      <stop offset="100%" stop-color="#2A154A"/>
+    </linearGradient>
+    <radialGradient id="c42_star_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="36%" stop-color="#FFD66B" stop-opacity="0.9"/>
+      <stop offset="68%" stop-color="#FF8BB0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2D1963" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c42_teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#44B5B0"/>
+      <stop offset="55%" stop-color="#1E787E"/>
+      <stop offset="100%" stop-color="#11474F"/>
+    </linearGradient>
+    <linearGradient id="c42_cream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3D6"/>
+      <stop offset="65%" stop-color="#E8CFA2"/>
+      <stop offset="100%" stop-color="#B89B72"/>
+    </linearGradient>
+    <linearGradient id="c42_wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F2C1B"/>
+      <stop offset="50%" stop-color="#9C6239"/>
+      <stop offset="100%" stop-color="#422114"/>
+    </linearGradient>
+    <linearGradient id="c42_streak1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9D9" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#FFD475" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="c42_streak2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB3D1" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#FF85B3" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFF7DC" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="c42_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#c42_clip)">
+    <!-- Layer 1: Royal-Violet Meteor-Shower Night Sky -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c42_sky)"/>
+    <ellipse cx="180" cy="252" rx="150" ry="120" fill="url(#c42_star_glow)" opacity="0.52"/>
+    <!-- Delicate stars & constellation lines -->
+    <circle cx="52" cy="64" r="1.6" fill="#FFF7DF"/>
+    <circle cx="96" cy="48" r="2.0" fill="#FFF7DF"/>
+    <circle cx="144" cy="72" r="1.3" fill="#FFF7DF"/>
+    <circle cx="244" cy="54" r="1.8" fill="#FFF7DF"/>
+    <circle cx="302" cy="84" r="1.6" fill="#FFF7DF"/>
+    <circle cx="282" cy="142" r="1.5" fill="#FFF7DF"/>
+    <circle cx="64" cy="158" r="1.4" fill="#FFF7DF"/>
+    <circle cx="318" cy="212" r="1.9" fill="#FFF7DF"/>
+    <circle cx="48" cy="252" r="1.5" fill="#FFF7DF"/>
+    <polyline points="52,64 96,48 144,72 132,118" fill="none" stroke="#B69CFF" stroke-width="0.8" opacity="0.45"/>
+    <polyline points="244,54 302,84 282,142" fill="none" stroke="#B69CFF" stroke-width="0.8" opacity="0.45"/>
+
+    <!-- Layer 2: Distant Rolling Silhouette Hills -->
+    <path d="M 18,430 Q 98,396 184,424 Q 268,394 342,422 V 482 H 18 Z" fill="#1C103A"/>
+    <path d="M 18,452 Q 112,428 214,454 Q 286,436 342,450 V 482 H 18 Z" fill="#110826"/>
+    <!-- Tiny pine silhouettes on ridge -->
+    <polygon points="56,436 62,414 68,436" fill="#140A2C"/>
+    <polygon points="70,432 76,408 82,432" fill="#140A2C"/>
+    <polygon points="292,428 298,402 304,428" fill="#140A2C"/>
+    <polygon points="306,432 311,412 316,432" fill="#140A2C"/>
+
+    <!-- Layer 3: Falling Shooting Stars Streaming Into the Umbrella -->
+    <g id="c42_meteors">
+      <line x1="36" y1="54" x2="146" y2="238" stroke="url(#c42_streak1)" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="88" y1="36" x2="164" y2="218" stroke="url(#c42_streak1)" stroke-width="3.0" stroke-linecap="round" opacity="0.85"/>
+      <line x1="28" y1="138" x2="128" y2="254" stroke="url(#c42_streak2)" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+      <line x1="316" y1="44" x2="212" y2="236" stroke="url(#c42_streak2)" stroke-width="4.2" stroke-linecap="round"/>
+      <line x1="264" y1="32" x2="198" y2="212" stroke="url(#c42_streak1)" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>
+      <line x1="332" y1="128" x2="236" y2="252" stroke="url(#c42_streak1)" stroke-width="3.4" stroke-linecap="round" opacity="0.85"/>
+      <!-- Falling star heads -->
+      <polygon points="157.00,238.00 147.98,239.98 146.00,249.00 144.02,239.98 135.00,238.00 144.02,236.02 146.00,227.00 147.98,236.02" fill="#FFFDF2"/>
+      <polygon points="222.50,236.00 213.84,237.84 212.00,246.50 210.16,237.84 201.50,236.00 210.16,234.16 212.00,225.50 213.84,234.16" fill="#FFFDF2"/>
+      <polygon points="172.00,218.00 165.41,219.41 164.00,226.00 162.59,219.41 156.00,218.00 162.59,216.59 164.00,210.00 165.41,216.59" fill="#FFE58F"/>
+      <polygon points="206.00,212.00 199.41,213.41 198.00,220.00 196.59,213.41 190.00,212.00 196.59,210.59 198.00,204.00 199.41,210.59" fill="#FFB5CC"/>
+      <polygon points="135.50,254.00 129.34,255.34 128.00,261.50 126.66,255.34 120.50,254.00 126.66,252.66 128.00,246.50 129.34,252.66" fill="#FFCCE0"/>
+      <polygon points="243.50,252.00 237.34,253.34 236.00,259.50 234.66,253.34 228.50,252.00 234.66,250.66 236.00,244.50 237.34,250.66" fill="#FFE399"/>
+    </g>
+
+    <!-- Layer 4: Overflowing Pile of Captured Glowing Shooting Stars -->
+    <ellipse cx="180" cy="282" rx="82" ry="30" fill="url(#c42_star_glow)" opacity="0.9"/>
+    <g filter="url(#c42_glow)">
+      <polygon points="145.00,272.00 137.74,274.72 137.40,282.46 132.57,276.39 125.10,278.47 129.38,272.00 125.10,265.53 132.57,267.61 137.40,261.54 137.74,269.28" fill="#FFD65E" opacity="0.96"/>
+      <polygon points="169.24,264.56 159.37,264.82 155.76,274.00 152.46,264.70 142.61,264.09 150.44,258.09 147.97,248.53 156.10,254.12 164.43,248.82 161.62,258.28" fill="#FFF0A8" opacity="0.96"/>
+      <polygon points="192.24,278.00 183.50,275.25 177.55,282.22 177.47,273.05 169.01,269.55 177.70,266.64 178.42,257.50 183.87,264.87 192.78,262.73 187.46,270.19" fill="#FF9BB8" opacity="0.96"/>
+      <polygon points="212.81,268.48 205.73,263.24 198.13,267.71 200.93,259.36 194.33,253.52 203.14,253.60 206.65,245.52 209.30,253.92 218.07,254.76 210.90,259.88" fill="#FFD65E" opacity="0.96"/>
+      <polygon points="230.54,282.19 226.35,276.09 219.10,277.56 223.60,271.69 219.96,265.25 226.93,267.72 231.93,262.26 231.74,269.66 238.47,272.73 231.38,274.83" fill="#FFC36E" opacity="0.96"/>
+      <polygon points="143.13,295.96 141.24,289.17 134.26,288.25 140.13,284.36 138.85,277.43 144.37,281.82 150.56,278.45 148.09,285.06 153.21,289.91 146.16,289.60" fill="#FFACC6" opacity="0.96"/>
+      <polygon points="161.90,297.70 162.54,287.15 153.08,282.43 163.32,279.78 164.88,269.33 170.56,278.24 180.99,276.50 174.27,284.66 179.15,294.04 169.31,290.16" fill="#FFE075" opacity="0.96"/>
+      <polygon points="186.79,291.87 190.43,283.08 183.76,276.29 193.25,277.04 197.65,268.60 199.87,277.85 209.25,279.42 201.14,284.40 202.54,293.81 195.31,287.63" fill="#FFF3BD" opacity="0.96"/>
+      <polygon points="209.17,290.69 213.84,285.42 210.81,279.05 217.27,281.86 222.38,277.01 221.71,284.03 227.90,287.39 221.02,288.92 219.74,295.85 216.16,289.77" fill="#FF9EBB" opacity="0.96"/>
+      <polygon points="170.62,247.49 176.44,244.19 175.69,237.54 180.62,242.06 186.72,239.28 183.94,245.38 188.46,250.31 181.81,249.56 178.51,255.38 177.18,248.82" fill="#FFE89A" opacity="0.96"/>
+      <polygon points="116.61,286.70 121.81,285.73 122.96,280.57 125.48,285.22 130.74,284.71 127.10,288.55 129.21,293.40 124.44,291.12 120.48,294.62 121.17,289.38" fill="#FFF0B8" opacity="0.96"/>
+      <polygon points="231.44,284.36 236.67,285.15 239.43,280.64 240.30,285.85 245.44,287.09 240.76,289.53 241.17,294.80 237.40,291.09 232.51,293.11 234.87,288.38" fill="#FFB5CC" opacity="0.96"/>
+    </g>
+
+    <!-- Layer 5: Graceful Inverted Teal-and-Cream Striped Umbrella -->
+    <g id="c42_umbrella">
+      <!-- Shaft rising up straight through center of upside-down canopy + curved wooden J-handle -->
+      <line x1="180" y1="286" x2="180" y2="152" stroke="#D8AF68" stroke-width="4.2"/>
+      <path d="M 180,154 V 142 A 16,16 0 0 1 212,142 V 148" fill="none" stroke="url(#c42_wood)" stroke-width="8.5" stroke-linecap="round"/>
+      <path d="M 180,154 V 142 A 16,16 0 0 1 212,142 V 148" fill="none" stroke="#C78A5B" stroke-width="1.6" opacity="0.55" stroke-linecap="round"/>
+      <!-- Bottom brass tip ferrule pointing down below bowl -->
+      <polygon points="175,358 185,358 180,384" fill="#E8BE6E" stroke="#5C3D18" stroke-width="1"/>
+      <!-- Upward-curving concave canopy dish (striped teal & cream!) -->
+      <!-- Outer left teal panel -->
+      <path d="M 78,282 Q 112,354 180,360 L 122,282 Z" fill="url(#c42_teal)" stroke="#0B2E33" stroke-width="1.2"/>
+      <!-- Outer right teal panel -->
+      <path d="M 282,282 Q 248,354 180,360 L 238,282 Z" fill="url(#c42_teal)" stroke="#0B2E33" stroke-width="1.2"/>
+      <!-- Mid left cream panel -->
+      <path d="M 118,282 Q 140,352 180,360 L 154,282 Z" fill="url(#c42_cream)" stroke="#614B2E" stroke-width="1"/>
+      <!-- Mid right cream panel -->
+      <path d="M 242,282 Q 220,352 180,360 L 206,282 Z" fill="url(#c42_cream)" stroke="#614B2E" stroke-width="1"/>
+      <!-- Center teal panel -->
+      <path d="M 152,282 Q 162,348 180,360 Q 198,348 208,282 Z" fill="url(#c42_teal)" stroke="#0B2E33" stroke-width="1.2"/>
+      <!-- Inner rim lip revealing glowing starlight on rim -->
+      <path d="M 78,282 Q 100,298 118,288 Q 136,298 154,288 Q 180,302 206,288 Q 224,298 242,288 Q 260,298 282,282" fill="none" stroke="#FFE9A3" stroke-width="2.2" filter="url(#c42_glow)"/>
+      <!-- Scalloped lower outer ribs -->
+      <path d="M 78,282 C 92,332 128,360 180,362 C 232,360 268,332 282,282" fill="none" stroke="#0C2429" stroke-width="2.0"/>
+    </g>
+
+    <!-- Drifting overflowing stardust sparkles falling gently downward -->
+    <circle cx="96" cy="346" r="2.2" fill="#FFE699" filter="url(#c42_glow)"/>
+    <circle cx="264" cy="340" r="2.0" fill="#FFB5CC" filter="url(#c42_glow)"/>
+    <circle cx="148" cy="382" r="1.8" fill="#FFF3C2"/>
+    <circle cx="216" cy="390" r="1.6" fill="#FFD68A"/>
+    <polygon points="77.50,314.00 72.99,314.99 72.00,319.50 71.01,314.99 66.50,314.00 71.01,313.01 72.00,308.50 72.99,313.01" fill="#FFE6A0"/>
+    <polygon points="293.50,306.00 288.99,306.99 288.00,311.50 287.01,306.99 282.50,306.00 287.01,305.01 288.00,300.50 288.99,305.01" fill="#FFB3CE"/>
+  </g>
+  <!-- Art-Nouveau Double-Inked Border -->
+  <g id="c42_border">
+    <path d="M 0,0 H 360 V 500 H 0 Z M 32,18 H 328 A 14,14 0 0 1 342,32 V 468 A 14,14 0 0 1 328,482 H 32 A 14,14 0 0 1 18,468 V 32 A 14,14 0 0 1 32,18 Z" fill="#1F133D" fill-rule="evenodd"/>
+    <rect x="6" y="6" width="348" height="488" rx="18" fill="none" stroke="#0E0720" stroke-width="2.0"/>
+    <rect x="11" y="11" width="338" height="478" rx="16" fill="none" stroke="#EFC46E" stroke-width="1.15" opacity="0.9"/>
+    <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#0E0720" stroke-width="2.2"/>
+    <rect x="21.5" y="21.5" width="317" height="457" rx="11.5" fill="none" stroke="#EFC46E" stroke-width="0.9" opacity="0.7"/>
+    <!-- Corners -->
+    <g>
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#EFC46E" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#FF9BB8" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#EFC46E" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#EFC46E" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#1F133D"/>
+      <circle cx="28" cy="28" r="2.1" fill="#FF9BB8"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#EFC46E" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#EFC46E" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#EFC46E"/>
+      <circle cx="18" cy="71" r="1.7" fill="#EFC46E"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#EFC46E" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#EFC46E" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE89E"/></g>
+    <g transform="translate(360,0) scale(-1,1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#EFC46E" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#FF9BB8" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#EFC46E" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#EFC46E" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#1F133D"/>
+      <circle cx="28" cy="28" r="2.1" fill="#FF9BB8"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#EFC46E" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#EFC46E" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#EFC46E"/>
+      <circle cx="18" cy="71" r="1.7" fill="#EFC46E"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#EFC46E" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#EFC46E" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE89E"/></g>
+    <g transform="translate(0,500) scale(1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#EFC46E" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#FF9BB8" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#EFC46E" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#EFC46E" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#1F133D"/>
+      <circle cx="28" cy="28" r="2.1" fill="#FF9BB8"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#EFC46E" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#EFC46E" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#EFC46E"/>
+      <circle cx="18" cy="71" r="1.7" fill="#EFC46E"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#EFC46E" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#EFC46E" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE89E"/></g>
+    <g transform="translate(360,500) scale(-1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#EFC46E" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#FF9BB8" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#EFC46E" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#EFC46E" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#1F133D"/>
+      <circle cx="28" cy="28" r="2.1" fill="#FF9BB8"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#EFC46E" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#EFC46E" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#EFC46E"/>
+      <circle cx="18" cy="71" r="1.7" fill="#EFC46E"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#EFC46E" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#EFC46E" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE89E"/></g>
+    <!-- Mid-edge clasps -->
+    <g>
+      <path d="M 164,14 L 180,8 L 196,14 L 180,22 Z" fill="#1F133D" stroke="#EFC46E" stroke-width="1.2"/>
+      <polygon points="180,10.5 184,15 180,19.5 176,15" fill="#FFE89E"/>
+      <circle cx="156" cy="14" r="1.4" fill="#EFC46E"/>
+      <circle cx="204" cy="14" r="1.4" fill="#EFC46E"/>
+      <path d="M 164,486 L 180,478 L 196,486 L 180,492 Z" fill="#1F133D" stroke="#EFC46E" stroke-width="1.2"/>
+      <polygon points="180,480.5 184,485 180,489.5 176,485" fill="#FFE89E"/>
+      <circle cx="156" cy="486" r="1.4" fill="#EFC46E"/>
+      <circle cx="204" cy="486" r="1.4" fill="#EFC46E"/>
+      <polygon points="14,242 18.5,250 14,258 9.5,250" fill="#1F133D" stroke="#EFC46E" stroke-width="1.2"/>
+      <circle cx="14" cy="250" r="2.0" fill="#FFE89E"/>
+      <polygon points="346,242 350.5,250 346,258 341.5,250" fill="#1F133D" stroke="#EFC46E" stroke-width="1.2"/>
+      <circle cx="346" cy="250" r="2.0" fill="#FFE89E"/>
+    </g>
+  </g>
+</svg>

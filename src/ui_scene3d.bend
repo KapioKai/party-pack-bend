@@ -127,7 +127,8 @@ def fmt_shifted_cm(+cm: U32) -> String:
   )
 
 def palette_for_game(+gid: String) -> Palette:
-  p10 = U.pick_a(Palette, String.eq(gid, "chores_from_hell"), Pal{"#1a110e", "#f04e23", "#f7b731"}, Pal{"#11100f", "#d4ff3f", "#f04e23"})
+  p11 = U.pick_a(Palette, String.eq(gid, "dream_deck"), Pal{"#141222", "#f7b731", "#ff6b6b"}, Pal{"#11100f", "#d4ff3f", "#f04e23"})
+  p10 = U.pick_a(Palette, String.eq(gid, "chores_from_hell"), Pal{"#1a110e", "#f04e23", "#f7b731"}, p11)
   p9 = U.pick_a(Palette, String.eq(gid, "sort_sprint"), Pal{"#101512", "#24d17e", "#d4ff3f"}, p10)
   p8 = U.pick_a(Palette, String.eq(gid, "housemate_chaos"), Pal{"#181210", "#f04e23", "#f6f1e7"}, p9)
   p7 = U.pick_a(Palette, String.eq(gid, "flea_market"), Pal{"#17130e", "#f7b731", "#f04e23"}, p8)

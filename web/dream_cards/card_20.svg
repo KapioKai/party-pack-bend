@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c20_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <linearGradient id="c20_border_g" x1="0%" y1="0%" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#edd07e"/>
+      <stop offset="28%" stop-color="#fff2c6"/>
+      <stop offset="52%" stop-color="#d44c6a"/>
+      <stop offset="78%" stop-color="#edd07e"/>
+      <stop offset="100%" stop-color="#9e7334"/>
+    </linearGradient>
+    <radialGradient id="c20_vig" cx="50%" cy="50%" r="66%" gradientUnits="objectBoundingBox">
+      <stop offset="58%" stop-color="#12040a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#12040a" stop-opacity="0.40"/>
+    </radialGradient>
+    <linearGradient id="c20_frame_bg" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#401122"/>
+      <stop offset="50%" stop-color="#260916"/>
+      <stop offset="100%" stop-color="#17050e"/>
+    </linearGradient>
+    <linearGradient id="c20_stage_bg" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#160a24"/>
+      <stop offset="55%" stop-color="#2b1238"/>
+      <stop offset="100%" stop-color="#1a0a24"/>
+    </linearGradient>
+    <linearGradient id="c20_spot" x1="50%" y1="0%" x2="50%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="#f7ca70" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f7ca70" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="c20_curtain_l" x1="0%" y1="0%" x2="100%" y2="0%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#3b0918"/>
+      <stop offset="42%" stop-color="#8a1c36"/>
+      <stop offset="78%" stop-color="#b82e4a"/>
+      <stop offset="100%" stop-color="#470c1e"/>
+    </linearGradient>
+    <linearGradient id="c20_curtain_r" x1="100%" y1="0%" x2="0%" y2="0%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#3b0918"/>
+      <stop offset="42%" stop-color="#8a1c36"/>
+      <stop offset="78%" stop-color="#b82e4a"/>
+      <stop offset="100%" stop-color="#470c1e"/>
+    </linearGradient>
+    <linearGradient id="c20_floor" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#593524"/>
+      <stop offset="40%" stop-color="#3d2219"/>
+      <stop offset="100%" stop-color="#1e100d"/>
+    </linearGradient>
+    <linearGradient id="c20_silver" x1="0%" y1="0%" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#c9d4e3"/>
+      <stop offset="100%" stop-color="#69778c"/>
+    </linearGradient>
+    <filter id="c20_glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6.0" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Outer card stock -->
+  <rect x="0" y="0" width="360" height="500" rx="22" fill="url(#c20_frame_bg)"/>
+  <rect x="4" y="4" width="352" height="492" rx="19" fill="none" stroke="#1a040c" stroke-width="2.2"/>
+  <rect x="8.5" y="8.5" width="343" height="483" rx="17" fill="none" stroke="url(#c20_border_g)" stroke-width="1.8"/>
+  <rect x="13" y="13" width="334" height="474" rx="15" fill="none" stroke="#d44c6a" stroke-opacity="0.55" stroke-width="0.9"/>
+  <!-- Artwork scene -->
+  <g clip-path="url(#c20_clip)">
+    <rect x="18" y="18" width="324" height="464" fill="url(#c20_stage_bg)"/>
+    <polygon points="148,18 212,18 312,418 48,418" fill="url(#c20_spot)"/>
+    <rect x="18" y="382" width="324" height="100" fill="url(#c20_floor)"/>
+    <line x1="50" y1="382" x2="-40" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="76" y1="382" x2="4" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="102" y1="382" x2="48" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="128" y1="382" x2="92" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="154" y1="382" x2="136" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="180" y1="382" x2="180" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="206" y1="382" x2="224" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="232" y1="382" x2="268" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="258" y1="382" x2="312" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="284" y1="382" x2="356" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <line x1="310" y1="382" x2="400" y2="482" stroke="#1e0f0c" stroke-width="1.2" opacity="0.65"/>
+    <ellipse cx="180" cy="414" rx="92" ry="18" fill="#ffd982" opacity="0.22"/>
+    <ellipse cx="182" cy="414" rx="34" ry="8" fill="#12080a" opacity="0.62"/>
+    <g transform="translate(180,68) rotate(-5)">
+      <rect x="-56" y="-4" width="112" height="8" rx="3" fill="#6e4228" stroke="#24120b" stroke-width="1.0"/>
+      <rect x="-4" y="-12" width="8" height="24" rx="2" fill="#855132" stroke="#24120b" stroke-width="1.0"/>
+      <circle cx="-48" cy="0" r="3" fill="#ffdf88"/>
+      <circle cx="48" cy="0" r="3" fill="#ffdf88"/>
+    </g>
+    <line x1="134" y1="72" x2="148" y2="224" stroke="#ffdf7a" stroke-width="1.45" filter="url(#c20_glow)"/>
+    <line x1="168" y1="70" x2="174" y2="178" stroke="#ffdf7a" stroke-width="1.45" filter="url(#c20_glow)"/>
+    <line x1="226" y1="64" x2="212" y2="232" stroke="#ffdf7a" stroke-width="1.45" filter="url(#c20_glow)"/>
+    <path d="M196,68 C194,104 206,126 198,154" fill="none" stroke="#ffdf7a" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M198,162 C218,176 238,166 252,188 C260,200 246,210 236,204" fill="none" stroke="#ffdf7a" stroke-width="1.5" stroke-linecap="round" filter="url(#c20_glow)"/>
+    <path d="M196,174 C216,196 208,214 226,228" fill="none" stroke="#ffdf7a" stroke-width="1.3" stroke-linecap="round"/>
+    <g transform="translate(178,256) rotate(-8)">
+      <path d="M-12,38 L-28,74" fill="none" stroke="#1e7d8a" stroke-width="15" stroke-linecap="round"/>
+      <path d="M-28,74 L-12,110" fill="none" stroke="#f2c24e" stroke-width="13.5" stroke-linecap="round"/>
+      <path d="M12,38 L42,68" fill="none" stroke="#c93450" stroke-width="15" stroke-linecap="round"/>
+      <path d="M42,68 L62,102" fill="none" stroke="#fff2d9" stroke-width="13.5" stroke-linecap="round"/>
+      <polygon points="-20,50 -14,56 -20,62 -26,56" fill="#f5c44e"/>
+      <polygon points="27,48 33,54 27,60 21,54" fill="#fff2d9"/>
+      <polygon points="52,79 58,85 52,91 46,85" fill="#1e7d8a"/>
+      <polygon points="-20,86 -14,92 -20,98 -26,92" fill="#c93450"/>
+      <circle cx="-28" cy="74" r="5" fill="#d9b18c" stroke="#361e12" stroke-width="1.0"/>
+      <circle cx="42" cy="68" r="5" fill="#d9b18c" stroke="#361e12" stroke-width="1.0"/>
+      <circle cx="-12" cy="110" r="5" fill="#d9b18c" stroke="#361e12" stroke-width="1.0"/>
+      <circle cx="62" cy="102" r="5" fill="#d9b18c" stroke="#361e12" stroke-width="1.0"/>
+      <path d="M-16,110 L-2,116 L-12,122 Z" fill="#b82e4a"/>
+      <path d="M60,100 L76,106 L64,114 Z" fill="#b82e4a"/>
+      <path d="M-22,-22 L22,-22 L18,40 L-18,40 Z" fill="#1e7d8a" stroke="#1c1121" stroke-width="1.4"/>
+      <polygon points="0,-20 10,-10 0,0 -10,-10" fill="#f5c44e"/>
+      <polygon points="-12,-6 -2,4 -12,14 -22,4" fill="#fff2d9"/>
+      <polygon points="12,-6 22,4 12,14 2,4" fill="#fff2d9"/>
+      <polygon points="0,8 10,18 0,28 -10,18" fill="#c93450"/>
+      <polygon points="-12,22 -2,32 -12,42 -22,32" fill="#f5c44e"/>
+      <polygon points="12,22 22,32 12,42 2,32" fill="#f5c44e"/>
+      <path d="M-24,-22 Q-16,-12 -8,-22 Q0,-10 8,-22 Q16,-12 24,-22 L18,-30 L-18,-30 Z" fill="#fff7e8" stroke="#6b4f4a" stroke-width="1.0"/>
+      <path d="M-20,-16 L-44,-40 L-28,-66" fill="none" stroke="#c93450" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20,-16 L44,-36 L34,-76" fill="none" stroke="#1e7d8a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-28" cy="-66" r="6" fill="#fff0d9" stroke="#361e12" stroke-width="1.0"/>
+      <circle cx="34" cy="-76" r="6" fill="#fff0d9" stroke="#361e12" stroke-width="1.0"/>
+      <ellipse cx="0" cy="-48" rx="18" ry="21" fill="#fff8eb" stroke="#3d2424" stroke-width="1.2"/>
+      <path d="M-16,-56 C-34,-82 -52,-80 -56,-64 C-42,-68 -26,-56 -16,-50 Z" fill="#1e7d8a" stroke="#1c1121" stroke-width="1.0"/>
+      <path d="M16,-56 C32,-88 48,-88 54,-72 C38,-72 24,-58 14,-50 Z" fill="#f5c44e" stroke="#1c1121" stroke-width="1.0"/>
+      <path d="M-16,-54 Q0,-74 16,-54 Z" fill="#c93450"/>
+      <circle cx="-56" cy="-64" r="4.5" fill="#ffdf7a"/>
+      <circle cx="54" cy="-72" r="4.5" fill="#ffdf7a"/>
+      <path d="M-10,-48 Q-7,-52 -4,-48 M4,-48 Q7,-52 10,-48" fill="none" stroke="#1e121c" stroke-width="1.6" stroke-linecap="round"/>
+      <polygon points="-9,-42 -6,-38 -9,-34 -12,-38" fill="#c93450"/>
+      <polygon points="9,-42 12,-38 9,-34 6,-38" fill="#c93450"/>
+      <path d="M-7,-35 Q0,-28 7,-35" fill="none" stroke="#8a1c36" stroke-width="1.5" stroke-linecap="round"/>
+      <g transform="translate(30,-94) rotate(-32)">
+        <path d="M0,0 L-6,-42 L4,-2 Z" fill="url(#c20_silver)" stroke="#2c3342" stroke-width="0.9"/>
+        <path d="M0,0 L14,-40 L4,2 Z" fill="url(#c20_silver)" stroke="#2c3342" stroke-width="0.9"/>
+        <circle cx="-8" cy="14" r="8" fill="none" stroke="url(#c20_silver)" stroke-width="3.2"/>
+        <circle cx="10" cy="14" r="8" fill="none" stroke="url(#c20_silver)" stroke-width="3.2"/>
+        <circle cx="1" cy="-2" r="2.6" fill="#3a404f"/>
+      </g>
+    </g>
+    <polygon points="202.0,148.0 204.0,158.0 214.0,160.0 204.0,162.0 202.0,172.0 200.0,162.0 190.0,160.0 200.0,158.0" fill="#fff7b5" opacity="0.96" filter="url(#c20_glow)"/>
+    <polygon points="236.0,168.0 237.1,172.9 242.0,174.0 237.1,175.1 236.0,180.0 234.9,175.1 230.0,174.0 234.9,172.9" fill="#ffe494" opacity="0.88"/>
+    <polygon points="186.0,141.0 186.9,145.1 191.0,146.0 186.9,146.9 186.0,151.0 185.1,146.9 181.0,146.0 185.1,145.1" fill="#ffe494" opacity="0.84"/>
+    <path d="M18,18 L112,18 C108,118 82,208 62,258 C78,318 92,388 104,482 L18,482 Z" fill="url(#c20_curtain_l)" stroke="#24050d" stroke-width="1.4"/>
+    <path d="M342,18 L248,18 C252,118 278,208 298,258 C282,318 268,388 256,482 L342,482 Z" fill="url(#c20_curtain_r)" stroke="#24050d" stroke-width="1.4"/>
+    <path d="M18,246 Q50,264 62,256" fill="none" stroke="#ffcf6b" stroke-width="4.2"/>
+    <circle cx="62" cy="260" r="5" fill="#ffd97a" stroke="#6b4214" stroke-width="0.9"/>
+    <path d="M58,264 L66,264 L69,292 L55,292 Z" fill="#ebb94d"/>
+    <path d="M342,246 Q310,264 298,256" fill="none" stroke="#ffcf6b" stroke-width="4.2"/>
+    <circle cx="298" cy="260" r="5" fill="#ffd97a" stroke="#6b4214" stroke-width="0.9"/>
+    <path d="M294,264 L302,264 L305,292 L291,292 Z" fill="#ebb94d"/>
+    <path d="M18,18 L342,18 L342,46 C298,64 252,58 214,34 C192,58 168,58 146,34 C108,58 62,64 18,46 Z" fill="#6b1128" stroke="#24050d" stroke-width="1.4"/>
+    <path d="M18,46 C62,64 108,58 146,34 C168,58 192,58 214,34 C252,58 298,64 342,46" fill="none" stroke="#f2ca6d" stroke-width="2.6" stroke-dasharray="3 3"/>
+    <!-- Painterly edge vignette -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c20_vig)"/>
+  </g>
+  <!-- Inner double-inked border -->
+  <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#1a040c" stroke-width="2.4"/>
+  <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="url(#c20_border_g)" stroke-width="1.35"/>
+  <!-- Art-Nouveau corner filigree -->
+  <g transform="translate(14,14) scale(1,1)">
+    <path d="M2,34 C2,14 14,2 34,2 C26,6 20,12 18,20 C12,22 6,26 2,34 Z" fill="#1a040c" fill-opacity="0.72" stroke="#edd07e" stroke-width="1.3"/>
+    <path d="M6,28 C8,15 15,8 28,6" fill="none" stroke="#d44c6a" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M10,20 C10,13 13,10 20,10 C15,13 13,15 10,20 Z" fill="#edd07e"/>
+    <circle cx="9" cy="9" r="2.1" fill="#edd07e"/>
+    <circle cx="38" cy="4" r="1.4" fill="#edd07e"/>
+    <circle cx="4" cy="38" r="1.4" fill="#edd07e"/>
+  </g>
+  <g transform="translate(346,14) scale(-1,1)">
+    <path d="M2,34 C2,14 14,2 34,2 C26,6 20,12 18,20 C12,22 6,26 2,34 Z" fill="#1a040c" fill-opacity="0.72" stroke="#edd07e" stroke-width="1.3"/>
+    <path d="M6,28 C8,15 15,8 28,6" fill="none" stroke="#d44c6a" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M10,20 C10,13 13,10 20,10 C15,13 13,15 10,20 Z" fill="#edd07e"/>
+    <circle cx="9" cy="9" r="2.1" fill="#edd07e"/>
+    <circle cx="38" cy="4" r="1.4" fill="#edd07e"/>
+    <circle cx="4" cy="38" r="1.4" fill="#edd07e"/>
+  </g>
+  <g transform="translate(14,486) scale(1,-1)">
+    <path d="M2,34 C2,14 14,2 34,2 C26,6 20,12 18,20 C12,22 6,26 2,34 Z" fill="#1a040c" fill-opacity="0.72" stroke="#edd07e" stroke-width="1.3"/>
+    <path d="M6,28 C8,15 15,8 28,6" fill="none" stroke="#d44c6a" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M10,20 C10,13 13,10 20,10 C15,13 13,15 10,20 Z" fill="#edd07e"/>
+    <circle cx="9" cy="9" r="2.1" fill="#edd07e"/>
+    <circle cx="38" cy="4" r="1.4" fill="#edd07e"/>
+    <circle cx="4" cy="38" r="1.4" fill="#edd07e"/>
+  </g>
+  <g transform="translate(346,486) scale(-1,-1)">
+    <path d="M2,34 C2,14 14,2 34,2 C26,6 20,12 18,20 C12,22 6,26 2,34 Z" fill="#1a040c" fill-opacity="0.72" stroke="#edd07e" stroke-width="1.3"/>
+    <path d="M6,28 C8,15 15,8 28,6" fill="none" stroke="#d44c6a" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M10,20 C10,13 13,10 20,10 C15,13 13,15 10,20 Z" fill="#edd07e"/>
+    <circle cx="9" cy="9" r="2.1" fill="#edd07e"/>
+    <circle cx="38" cy="4" r="1.4" fill="#edd07e"/>
+    <circle cx="4" cy="38" r="1.4" fill="#edd07e"/>
+  </g>
+  <g transform="translate(180,18)">
+    <path d="M-24,0 Q0,-9 24,0 Q0,8 -24,0 Z" fill="#1a040c" stroke="#edd07e" stroke-width="1.2"/>
+    <path d="M-9,0 L0,-4.5 L9,0 L0,4.5 Z" fill="#edd07e"/>
+    <circle cx="-15" cy="0" r="1.4" fill="#d44c6a"/>
+    <circle cx="15" cy="0" r="1.4" fill="#d44c6a"/>
+  </g>
+  <g transform="translate(180,482)">
+    <path d="M-24,0 Q0,-8 24,0 Q0,9 -24,0 Z" fill="#1a040c" stroke="#edd07e" stroke-width="1.2"/>
+    <path d="M-9,0 L0,-4.5 L9,0 L0,4.5 Z" fill="#edd07e"/>
+    <circle cx="-15" cy="0" r="1.4" fill="#d44c6a"/>
+    <circle cx="15" cy="0" r="1.4" fill="#d44c6a"/>
+  </g>
+</svg>

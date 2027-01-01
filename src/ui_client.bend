@@ -131,8 +131,9 @@ def extract_view_cursor(+v: J.JVal) -> String:
   c6 = add_field_cursor(c5, v, "haggled", "hg")
   c7 = add_field_cursor(c6, v, "role", "rl")
   c8 = add_field_cursor(c7, v, "is_presenter", "ip")
-  +c9 = add_field_cursor(c8, v, "is_assistant", "ia")
-  U.pick_str(String.is_empty(c9), "0", c9)
+  c9 = add_field_cursor(c8, v, "is_assistant", "ia")
+  +c10 = add_field_cursor(c9, v, "is_storyteller", "ist")
+  U.pick_str(String.is_empty(c10), "0", c10)
 
 def screen_key(state_json: String, my_pid: String) -> String:
   +root = J.parse(state_json)
@@ -185,7 +186,9 @@ def speech_for_phase(+phase: String, +is_es: Bool, +winner: String, +line: Strin
         U.bool_or_lazy(String.eq(phase, "draw_champ"), _ =>
           U.bool_or_lazy(String.eq(phase, "draw_challenger"), _ =>
             U.bool_or_lazy(String.eq(phase, "sabotage"), _ =>
-              U.bool_or_lazy(String.eq(phase, "describe"), _ => String.eq(phase, "prep"))))))))
+              U.bool_or_lazy(String.eq(phase, "describe"), _ =>
+                U.bool_or_lazy(String.eq(phase, "clue"), _ =>
+                  U.bool_or_lazy(String.eq(phase, "decoy"), _ => String.eq(phase, "prep"))))))))))
   is_lobby = String.eq(phase, "lobby")
   over_msg = U.pick_str(
     is_es,
@@ -225,11 +228,14 @@ def host_speech(state_json: String) -> String:
   winner = J.get_str(v, "winner_name", "")
   is_rev = String.eq(phase, "reveal")
   secret_fb = U.pick_str(is_rev, J.get_str(v, "secret_word", ""), "")
+  is_clue_ph = U.bool_or_lazy(String.eq(phase, "decoy"), _ =>
+    U.bool_or_lazy(String.eq(phase, "vote"), _ => String.eq(phase, "reveal")))
+  clue_fb = U.pick_str(is_clue_ph, J.get_str(v, "clue", ""), "")
   line = first_nonempty(
     J.get_str(v, "prompt", ""),
     first_nonempty(
       J.get_str(v, "title", ""),
-      secret_fb
+      first_nonempty(clue_fb, secret_fb)
     )
   )
   speech_for_phase(phase, is_es, winner, line)

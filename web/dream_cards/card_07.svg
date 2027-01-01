@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c07_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <filter id="c07_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="c07_soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="c07_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#091529"/>
+      <stop offset="52%" stop-color="#193454"/>
+      <stop offset="100%" stop-color="#3a6485"/>
+    </linearGradient>
+    <radialGradient id="c07_halo" cx="0.5" cy="0.44" r="0.5">
+      <stop offset="0%" stop-color="#d4eeff" stop-opacity="0.38"/>
+      <stop offset="65%" stop-color="#609cc4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#091529" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c07_globe_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c203b"/>
+      <stop offset="55%" stop-color="#254c73"/>
+      <stop offset="100%" stop-color="#5d8cae"/>
+    </linearGradient>
+    <linearGradient id="c07_beam_l" x1="1" y1="0" x2="0" y2="0.2">
+      <stop offset="0%" stop-color="#fff4ad" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffe07a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="c07_beam_r" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#fff4ad" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffe07a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="c07_mahog" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b120a"/>
+      <stop offset="32%" stop-color="#6e321d"/>
+      <stop offset="68%" stop-color="#4d2112"/>
+      <stop offset="100%" stop-color="#210d07"/>
+    </linearGradient>
+    <linearGradient id="c07_brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7da8c"/>
+      <stop offset="50%" stop-color="#bd8431"/>
+      <stop offset="100%" stop-color="#f2cd72"/>
+    </linearGradient>
+    <linearGradient id="c07_snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5fbff"/>
+      <stop offset="100%" stop-color="#a8c9e6"/>
+    </linearGradient>
+    <linearGradient id="c07_frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dceeff"/>
+      <stop offset="50%" stop-color="#759ec2"/>
+      <stop offset="100%" stop-color="#edf7ff"/>
+    </linearGradient>
+    <clipPath id="c07_dome">
+      <circle cx="180" cy="222" r="122"/>
+    </clipPath>
+  </defs>
+  <rect x="0" y="0" width="360" height="500" fill="#0c192b"/>
+  <g clip-path="url(#c07_clip)">
+
+    <!-- Layer 1: Frosty Winter Sapphire Backdrop -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c07_bg)"/>
+    <circle cx="180" cy="222" r="168" fill="url(#c07_halo)"/>
+    <circle cx="31.4" cy="223.9" r="1.0" fill="#a8d2f0" opacity="0.85"/>
+    <circle cx="229.7" cy="184.0" r="1.7" fill="#a8d2f0" opacity="0.75"/>
+    <circle cx="60.5" cy="171.7" r="1.4" fill="#a8d2f0" opacity="0.60"/>
+    <circle cx="55.8" cy="331.5" r="1.4" fill="#a8d2f0" opacity="0.95"/>
+    <circle cx="110.4" cy="231.2" r="1.1" fill="#a8d2f0" opacity="0.74"/>
+    <circle cx="139.6" cy="112.4" r="1.1" fill="#a8d2f0" opacity="0.67"/>
+    <circle cx="51.1" cy="176.2" r="1.1" fill="#e8f6ff" opacity="0.91"/>
+    <circle cx="28.8" cy="222.6" r="1.0" fill="#e8f6ff" opacity="0.77"/>
+    <circle cx="133.0" cy="114.1" r="1.6" fill="#a8d2f0" opacity="0.66"/>
+    <circle cx="118.8" cy="74.1" r="1.7" fill="#e8f6ff" opacity="0.73"/>
+    <circle cx="191.0" cy="87.1" r="1.7" fill="#a8d2f0" opacity="0.73"/>
+    <circle cx="222.1" cy="238.8" r="1.5" fill="#e8f6ff" opacity="0.77"/>
+    <circle cx="39.2" cy="173.3" r="0.9" fill="#e8f6ff" opacity="0.47"/>
+    <circle cx="232.6" cy="284.1" r="1.5" fill="#a8d2f0" opacity="0.77"/>
+    <circle cx="123.8" cy="91.7" r="0.8" fill="#a8d2f0" opacity="0.64"/>
+    <circle cx="211.1" cy="180.2" r="0.8" fill="#a8d2f0" opacity="0.47"/>
+    <circle cx="184.4" cy="305.3" r="1.3" fill="#e8f6ff" opacity="0.63"/>
+    <circle cx="38.5" cy="51.8" r="0.7" fill="#e8f6ff" opacity="0.96"/>
+    <circle cx="70.9" cy="284.9" r="0.6" fill="#a8d2f0" opacity="0.74"/>
+    <circle cx="115.8" cy="231.0" r="0.7" fill="#e8f6ff" opacity="0.84"/>
+    <circle cx="202.7" cy="127.9" r="1.4" fill="#a8d2f0" opacity="0.51"/>
+    <circle cx="212.2" cy="237.2" r="1.0" fill="#a8d2f0" opacity="0.47"/>
+    <circle cx="90.4" cy="194.5" r="1.5" fill="#a8d2f0" opacity="0.88"/>
+    <circle cx="127.0" cy="155.2" r="0.8" fill="#e8f6ff" opacity="0.46"/>
+    <circle cx="328.6" cy="157.4" r="0.8" fill="#a8d2f0" opacity="0.77"/>
+    <circle cx="226.6" cy="245.1" r="1.2" fill="#a8d2f0" opacity="0.73"/>
+    <path d="M175.5,113.0 L176.3,116.8 L180.1,117.6 L176.3,118.4 L175.5,122.2 L174.7,118.4 L170.9,117.6 L174.7,116.8 Z" fill="#a8d2f0" opacity="0.92"/>
+    <path d="M253.7,134.9 L254.3,137.8 L257.1,138.3 L254.3,138.9 L253.7,141.7 L253.1,138.9 L250.3,138.3 L253.1,137.8 Z" fill="#e8f6ff" opacity="0.92"/>
+    <path d="M208.4,134.7 L209.3,138.8 L213.4,139.7 L209.3,140.5 L208.4,144.6 L207.6,140.5 L203.5,139.7 L207.6,138.8 Z" fill="#e8f6ff" opacity="0.92"/>
+    <path d="M137.6,268.9 L138.5,273.0 L142.6,273.8 L138.5,274.7 L137.6,278.8 L136.8,274.7 L132.7,273.8 L136.8,273.0 Z" fill="#e8f6ff" opacity="0.92"/>
+    <!-- Tabletop surface -->
+    <path d="M18,386 Q180,374 342,386 L342,482 L18,482 Z" fill="#182433"/>
+    <ellipse cx="180" cy="412" rx="116" ry="18" fill="#070e18" opacity="0.72"/>
+
+    <!-- Layer 2: Inside the Glass Snowglobe -->
+    <g clip-path="url(#c07_dome)">
+      <circle cx="180" cy="222" r="122" fill="url(#c07_globe_sky)"/>
+      <!-- Sweeping Golden Lighthouse Beams -->
+      <polygon points="184,186 50,152 50,214" fill="url(#c07_beam_l)"/>
+      <polygon points="184,186 312,138 312,202" fill="url(#c07_beam_r)"/>
+      <!-- Distant snowy mountains -->
+      <path d="M58,282 L106,232 L148,266 L204,226 L264,274 L306,246 L306,348 L58,348 Z" fill="#1d3c59"/>
+      <!-- Rocky cliffside base -->
+      <path d="M58,314 C88,282 128,274 166,282 C208,266 254,276 302,312 L302,350 L58,350 Z" fill="#2c3e52"/>
+      <!-- Snowdrifts over cliff -->
+      <path d="M58,316 C92,282 128,274 168,282 C210,270 256,280 302,316 L302,350 L58,350 Z" fill="url(#c07_snow)"/>
+      <!-- Tiny snow-laden pines -->
+      <g>
+        <polygon points="104,296 116,256 128,296" fill="#143d3d"/><polygon points="108,276 116,252 124,276" fill="#eaf5ff"/>
+        <polygon points="228,298 240,256 252,298" fill="#143d3d"/><polygon points="232,276 240,252 248,276" fill="#eaf5ff"/>
+        <polygon points="254,306 264,272 274,306" fill="#1b4d49"/><polygon points="258,288 264,268 270,288" fill="#eaf5ff"/>
+      </g>
+      <!-- Cozy lighthouse keeper cottage -->
+      <rect x="136" y="256" width="32" height="24" fill="#d9cbb8" stroke="#24303d" stroke-width="1"/>
+      <polygon points="132,258 152,244 172,258" fill="#a82c24"/>
+      <rect x="144" y="264" width="8" height="8" fill="#ffe17a" filter="url(#c07_soft)"/>
+      <!-- Classic Red-and-Cream Striped Lighthouse -->
+      <polygon points="168,284 174,196 194,196 200,284" fill="#f5ece0" stroke="#26313d" stroke-width="1.4"/>
+      <polygon points="169.5,264 198.5,264 199.5,284 168.5,284" fill="#c73228"/>
+      <polygon points="171.5,232 196.5,232 197.5,248 170.5,248" fill="#c73228"/>
+      <polygon points="173.5,202 194.5,202 195.2,216 172.8,216" fill="#c73228"/>
+      <!-- Tiny window slots -->
+      <rect x="182" y="252" width="4" height="7" fill="#ffe38a"/>
+      <rect x="182" y="220" width="4" height="7" fill="#ffe38a"/>
+      <!-- Gallery deck & lantern room -->
+      <rect x="168" y="194" width="32" height="5" fill="#1e2a38"/>
+      <rect x="174" y="176" width="20" height="18" fill="#fff5ba" stroke="#1e2a38" stroke-width="1.4" filter="url(#c07_glow)"/>
+      <path d="M170,176 C176,162 192,162 198,176 Z" fill="#c73228" stroke="#1e2a38" stroke-width="1.3"/>
+      <circle cx="184" cy="161" r="2.5" fill="#e8c36b"/>
+      <!-- Swirling snow inside globe -->
+    <circle cx="91.4" cy="292.0" r="2.2" fill="#e3f4ff" opacity="0.79"/>
+    <circle cx="92.6" cy="275.4" r="2.4" fill="#ffffff" opacity="0.68"/>
+    <circle cx="202.5" cy="176.4" r="1.3" fill="#e3f4ff" opacity="0.47"/>
+    <circle cx="108.9" cy="208.1" r="2.4" fill="#e3f4ff" opacity="0.79"/>
+    <circle cx="94.2" cy="253.6" r="1.5" fill="#e3f4ff" opacity="0.68"/>
+    <circle cx="90.3" cy="127.9" r="2.2" fill="#e3f4ff" opacity="0.80"/>
+    <circle cx="268.2" cy="113.4" r="1.6" fill="#ffffff" opacity="0.96"/>
+    <circle cx="199.7" cy="305.8" r="2.3" fill="#ffffff" opacity="0.45"/>
+    <circle cx="232.1" cy="277.1" r="1.9" fill="#ffffff" opacity="0.73"/>
+    <circle cx="129.6" cy="231.3" r="2.4" fill="#e3f4ff" opacity="0.67"/>
+    <circle cx="229.6" cy="132.8" r="1.7" fill="#e3f4ff" opacity="0.64"/>
+    <circle cx="221.7" cy="291.3" r="2.1" fill="#ffffff" opacity="0.86"/>
+    <circle cx="118.1" cy="318.6" r="1.7" fill="#e3f4ff" opacity="0.48"/>
+    <circle cx="79.4" cy="314.3" r="1.2" fill="#e3f4ff" opacity="0.86"/>
+    <circle cx="134.9" cy="151.6" r="1.9" fill="#e3f4ff" opacity="0.70"/>
+    <circle cx="265.5" cy="313.9" r="1.5" fill="#ffffff" opacity="0.73"/>
+    <circle cx="111.8" cy="253.7" r="1.7" fill="#ffffff" opacity="0.97"/>
+    <circle cx="102.2" cy="218.4" r="2.2" fill="#ffffff" opacity="0.88"/>
+    <circle cx="129.8" cy="246.3" r="2.3" fill="#e3f4ff" opacity="0.82"/>
+    <circle cx="123.4" cy="211.9" r="2.2" fill="#e3f4ff" opacity="0.53"/>
+    <circle cx="240.8" cy="152.2" r="2.5" fill="#ffffff" opacity="0.59"/>
+    <circle cx="125.7" cy="318.3" r="1.7" fill="#e3f4ff" opacity="0.48"/>
+    <circle cx="90.7" cy="222.7" r="1.8" fill="#e3f4ff" opacity="0.50"/>
+    <circle cx="126.1" cy="253.3" r="2.2" fill="#ffffff" opacity="0.60"/>
+    <circle cx="68.9" cy="269.3" r="2.0" fill="#ffffff" opacity="0.68"/>
+    <circle cx="74.0" cy="185.4" r="1.8" fill="#ffffff" opacity="0.89"/>
+    <circle cx="100.5" cy="206.2" r="1.4" fill="#e3f4ff" opacity="0.70"/>
+    <circle cx="172.5" cy="307.4" r="1.7" fill="#ffffff" opacity="0.75"/>
+    <circle cx="164.6" cy="276.0" r="0.9" fill="#e3f4ff" opacity="0.76"/>
+    <circle cx="153.5" cy="316.9" r="1.7" fill="#ffffff" opacity="0.55"/>
+    <circle cx="117.4" cy="207.7" r="2.1" fill="#e3f4ff" opacity="0.95"/>
+    <circle cx="83.2" cy="112.4" r="2.2" fill="#ffffff" opacity="0.94"/>
+    <circle cx="62.3" cy="229.1" r="1.4" fill="#e3f4ff" opacity="0.90"/>
+    <circle cx="89.7" cy="173.8" r="1.6" fill="#e3f4ff" opacity="0.75"/>
+    <circle cx="70.2" cy="235.7" r="2.0" fill="#e3f4ff" opacity="0.77"/>
+    <circle cx="284.0" cy="131.5" r="2.0" fill="#e3f4ff" opacity="0.73"/>
+    <circle cx="107.6" cy="304.0" r="1.5" fill="#ffffff" opacity="0.64"/>
+    <circle cx="158.5" cy="224.7" r="1.1" fill="#ffffff" opacity="0.69"/>
+    <circle cx="259.7" cy="111.8" r="1.5" fill="#ffffff" opacity="0.46"/>
+    <circle cx="128.9" cy="172.9" r="1.5" fill="#e3f4ff" opacity="0.73"/>
+    <circle cx="291.9" cy="291.1" r="1.9" fill="#e3f4ff" opacity="0.88"/>
+    <circle cx="129.6" cy="140.6" r="2.1" fill="#ffffff" opacity="0.70"/>
+      <!-- Soft inner glass shadow ring -->
+      <circle cx="180" cy="222" r="120" fill="none" stroke="#9ed2f7" stroke-width="6" opacity="0.28"/>
+    </g>
+
+    <!-- Layer 3: Glass Dome Specular Reflections -->
+    <circle cx="180" cy="222" r="122" fill="none" stroke="#d9f2ff" stroke-width="2.4" opacity="0.72"/>
+    <path d="M98,158 C118,128 152,114 186,118" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.48"/>
+    <path d="M84,186 C86,174 92,164 98,158" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.42"/>
+    <path d="M254,296 C236,316 208,328 182,328" fill="none" stroke="#bfe8ff" stroke-width="3.5" stroke-linecap="round" opacity="0.32"/>
+
+    <!-- Layer 4: Turned Mahogany Base & Engraved Brass Plaque -->
+    <path d="M98,326 L262,326 C268,342 272,354 278,366 C286,382 292,394 292,404 C292,418 242,424 180,424 C118,424 68,418 68,404 C68,394 74,382 82,366 C88,354 92,342 98,326 Z"
+          fill="url(#c07_mahog)" stroke="#170905" stroke-width="2"/>
+    <!-- Brass trim rings -->
+    <path d="M95,326 Q180,340 265,326" fill="none" stroke="url(#c07_brass)" stroke-width="5"/>
+    <path d="M82,366 Q180,382 278,366" fill="none" stroke="url(#c07_brass)" stroke-width="3.2" opacity="0.85"/>
+    <path d="M68,404 Q180,422 292,404" fill="none" stroke="url(#c07_brass)" stroke-width="4"/>
+    <!-- Decorative engraved brass plaque -->
+    <rect x="136" y="382" width="88" height="24" rx="4" fill="url(#c07_brass)" stroke="#3d2408" stroke-width="1.4"/>
+    <rect x="140" y="386" width="80" height="16" rx="2" fill="none" stroke="#59360c" stroke-width="0.9"/>
+    <circle cx="145" cy="394" r="1.8" fill="#472a09"/><circle cx="215" cy="394" r="1.8" fill="#472a09"/>
+    <path d="M158,394 L174,394 L180,389 L186,394 L202,394" fill="none" stroke="#472a09" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+    <g id="c07_frame_group">
+      <!-- Outer inked surround -->
+      <path d="M0,0 H360 V500 H0 Z M18,32 A14,14 0 0,1 32,18 H328 A14,14 0 0,1 342,32 V468 A14,14 0 0,1 328,482 H32 A14,14 0 0,1 18,468 Z"
+            fill="#0c192b" fill-rule="evenodd"/>
+      <!-- Double metallic/parchment borders -->
+      <rect x="6" y="6" width="348" height="488" rx="19" fill="none" stroke="url(#c07_frame)" stroke-width="2.6"/>
+      <rect x="12" y="12" width="336" height="476" rx="16" fill="none" stroke="#e8f5ff" stroke-width="0.9" opacity="0.72"/>
+      <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#08121f" stroke-width="2.2"/>
+      <rect x="20" y="20" width="320" height="460" rx="12.5" fill="none" stroke="url(#c07_frame)" stroke-width="1.3" opacity="0.9"/>
+      
+      <g transform="translate(0,0) scale(1,1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c07_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#b9dcf5" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#b9dcf5" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c07_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#08121f" stroke="#b9dcf5" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#b9dcf5"/>
+        <circle cx="18" cy="48" r="1.8" fill="#b9dcf5"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8f5ff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8f5ff" opacity="0.7"/>
+      </g>
+      <g transform="translate(360,0) scale(-1,1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c07_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#b9dcf5" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#b9dcf5" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c07_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#08121f" stroke="#b9dcf5" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#b9dcf5"/>
+        <circle cx="18" cy="48" r="1.8" fill="#b9dcf5"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8f5ff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8f5ff" opacity="0.7"/>
+      </g>
+      <g transform="translate(0,500) scale(1,-1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c07_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#b9dcf5" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#b9dcf5" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c07_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#08121f" stroke="#b9dcf5" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#b9dcf5"/>
+        <circle cx="18" cy="48" r="1.8" fill="#b9dcf5"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8f5ff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8f5ff" opacity="0.7"/>
+      </g>
+      <g transform="translate(360,500) scale(-1,-1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c07_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#b9dcf5" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#b9dcf5" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c07_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#08121f" stroke="#b9dcf5" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#b9dcf5"/>
+        <circle cx="18" cy="48" r="1.8" fill="#b9dcf5"/>
+        <circle cx="64" cy="18" r="1.2" fill="#e8f5ff" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#e8f5ff" opacity="0.7"/>
+      </g>
+      
+      <path d="M180,9 L190,15 L180,21 L170,15 Z" fill="url(#c07_frame)" stroke="#08121f" stroke-width="1.2"/>
+      <circle cx="180" cy="15" r="2.2" fill="#e8f5ff"/>
+      <path d="M142,15 L164,15 M196,15 L218,15" stroke="#b9dcf5" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M180,479 L190,485 L180,491 L170,485 Z" fill="url(#c07_frame)" stroke="#08121f" stroke-width="1.2"/>
+      <circle cx="180" cy="485" r="2.2" fill="#e8f5ff"/>
+      <path d="M142,485 L164,485 M196,485 L218,485" stroke="#b9dcf5" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M11,250 L16,241 L21,250 L16,259 Z" fill="url(#c07_frame)" stroke="#08121f" stroke-width="1.1"/>
+      <path d="M339,250 L344,241 L349,250 L344,259 Z" fill="url(#c07_frame)" stroke="#08121f" stroke-width="1.1"/>
+    
+    </g>
+</svg>

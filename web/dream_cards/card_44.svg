@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c44_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <linearGradient id="c44_cosmos" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071B26"/>
+      <stop offset="48%" stop-color="#0D2F3B"/>
+      <stop offset="100%" stop-color="#163B4D"/>
+    </linearGradient>
+    <radialGradient id="c44_moon_halo" cx="20%" cy="16%" r="40%">
+      <stop offset="0%" stop-color="#F5FCFF" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#9BD8E8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#071B26" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c44_beam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#C4F2FF" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="c44_prism_f" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.62"/>
+      <stop offset="52%" stop-color="#85D4E8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F5D9FF" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="c44_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="50%" stop-color="#D9A443"/>
+      <stop offset="100%" stop-color="#8F611A"/>
+    </linearGradient>
+    <filter id="c44_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#c44_clip)">
+    <!-- Layer 1: Velvet Midnight-Teal Cosmos -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c44_cosmos)"/>
+    <circle cx="72" cy="82" r="126" fill="url(#c44_moon_halo)"/>
+    <!-- Crisp star specks -->
+    <circle cx="182" cy="58" r="1.4" fill="#E8FAFF"/>
+    <circle cx="242" cy="68" r="1.8" fill="#FFF7E2"/>
+    <circle cx="310" cy="76" r="1.3" fill="#E8FAFF"/>
+    <circle cx="62" cy="248" r="1.5" fill="#E8FAFF"/>
+    <circle cx="88" cy="348" r="1.7" fill="#FFF7E2"/>
+    <circle cx="132" cy="418" r="1.4" fill="#E8FAFF"/>
+    <circle cx="64" cy="436" r="2.0" fill="#B8F0FF"/>
+
+    <!-- Layer 2: Upper-Left Silver Crescent Moon -->
+    <path d="M 60,54 A 24,24 0 1 0 92,88 A 19,19 0 1 1 60,54 Z" fill="#F2FBFF" filter="url(#c44_glow)"/>
+
+    <!-- Layer 3: Single Crisp Beam of Moonlight -->
+    <polygon points="68,84 82,72 174,230 162,244" fill="url(#c44_beam)" filter="url(#c44_glow)"/>
+    <polygon points="73,80 78,76 170,234 166,238" fill="#FFFFFF" opacity="0.96"/>
+
+    <!-- Layer 4: Pastel Rainbow Spectrum Ribbons -->
+    <g id="c44_spectrum">
+      <polygon points="206,224 208,232 298,146 276,118" fill="#FF9EB5" opacity="0.46" filter="url(#c44_glow)"/>
+      <polygon points="209,230 211,238 316,202 294,174" fill="#FFC48C" opacity="0.46" filter="url(#c44_glow)"/>
+      <polygon points="211,236 213,244 318,266 296,238" fill="#FFF09E" opacity="0.46" filter="url(#c44_glow)"/>
+      <polygon points="212,242 214,250 308,330 286,302" fill="#9DF0C5" opacity="0.46" filter="url(#c44_glow)"/>
+      <polygon points="210,248 212,256 288,390 266,362" fill="#99DCFF" opacity="0.46" filter="url(#c44_glow)"/>
+      <polygon points="207,254 209,262 246,442 224,414" fill="#C9A8FF" opacity="0.46" filter="url(#c44_glow)"/>
+    </g>
+
+    <!-- Layer 5: Faceted Crystal Triangular Glass Prism -->
+    <g id="c44_prism">
+      <!-- Outer soft glass aura -->
+      <polygon points="184,182 134,272 224,276" fill="#C4F6FF" opacity="0.18" filter="url(#c44_glow)"/>
+      <!-- Back/internal refraction facet -->
+      <polygon points="184,182 134,272 192,254" fill="url(#c44_prism_f)" stroke="#E3FCFF" stroke-width="1.3"/>
+      <polygon points="184,182 192,254 224,276" fill="#9EE2F5" opacity="0.38" stroke="#FFFFFF" stroke-width="1.2"/>
+      <polygon points="134,272 192,254 224,276" fill="#E3CCFF" opacity="0.34" stroke="#E3FCFF" stroke-width="1.0"/>
+      <!-- Internal refracted white-to-rainbow caustic band -->
+      <polygon points="166,234 209,224 214,254 170,244" fill="#FFFFFF" opacity="0.45"/>
+      <!-- Crisp bright specular highlight edges -->
+      <line x1="184" y1="182" x2="134" y2="272" stroke="#FFFFFF" stroke-width="2.0" opacity="0.95"/>
+      <line x1="184" y1="182" x2="224" y2="276" stroke="#FFFFFF" stroke-width="1.6" opacity="0.88"/>
+      <polygon points="192.50,182.00 185.41,183.41 184.00,190.50 182.59,183.41 175.50,182.00 182.59,180.59 184.00,173.50 185.41,180.59" fill="#FFFFFF"/>
+      <polygon points="175.00,238.00 169.20,239.20 168.00,245.00 166.80,239.20 161.00,238.00 166.80,236.80 168.00,231.00 169.20,236.80" fill="#E8FCFF"/>
+    </g>
+
+    <!-- Layer 6: Six Miniature Floating Arched Doors Swinging Ajar -->
+    <g transform="translate(286,128) rotate(-14)">
+      <!-- Warm ajar light spilling out -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16 Z" fill="#FF9EB5" opacity="0.92" filter="url(#c44_glow)"/>
+      <!-- Swinging door leaf -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 3,-14 L 5,18 Z" fill="#6D3A4E" stroke="#FFE8A3" stroke-width="1.2"/>
+      <!-- Inner carved panel & brass knob -->
+      <rect x="-8" y="-2" width="7" height="12" rx="1" fill="none" stroke="#FFE599" stroke-width="0.6" opacity="0.7"/>
+      <circle cx="1" cy="4" r="1.4" fill="#FFE8A3"/>
+      <!-- Gilded arch frame -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16" fill="none" stroke="url(#c44_gold)" stroke-width="2.0"/>
+      <line x1="-13" y1="16" x2="13" y2="16" stroke="url(#c44_gold)" stroke-width="2.0"/>
+    </g>
+    <g transform="translate(304,184) rotate(-7)">
+      <!-- Warm ajar light spilling out -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16 Z" fill="#FFC48C" opacity="0.92" filter="url(#c44_glow)"/>
+      <!-- Swinging door leaf -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 3,-14 L 5,18 Z" fill="#824D2E" stroke="#FFE8A3" stroke-width="1.2"/>
+      <!-- Inner carved panel & brass knob -->
+      <rect x="-8" y="-2" width="7" height="12" rx="1" fill="none" stroke="#FFE599" stroke-width="0.6" opacity="0.7"/>
+      <circle cx="1" cy="4" r="1.4" fill="#FFE8A3"/>
+      <!-- Gilded arch frame -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16" fill="none" stroke="url(#c44_gold)" stroke-width="2.0"/>
+      <line x1="-13" y1="16" x2="13" y2="16" stroke="url(#c44_gold)" stroke-width="2.0"/>
+    </g>
+    <g transform="translate(306,248) rotate(2)">
+      <!-- Warm ajar light spilling out -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16 Z" fill="#FFF09E" opacity="0.92" filter="url(#c44_glow)"/>
+      <!-- Swinging door leaf -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 3,-14 L 5,18 Z" fill="#877232" stroke="#FFE8A3" stroke-width="1.2"/>
+      <!-- Inner carved panel & brass knob -->
+      <rect x="-8" y="-2" width="7" height="12" rx="1" fill="none" stroke="#FFE599" stroke-width="0.6" opacity="0.7"/>
+      <circle cx="1" cy="4" r="1.4" fill="#FFE8A3"/>
+      <!-- Gilded arch frame -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16" fill="none" stroke="url(#c44_gold)" stroke-width="2.0"/>
+      <line x1="-13" y1="16" x2="13" y2="16" stroke="url(#c44_gold)" stroke-width="2.0"/>
+    </g>
+    <g transform="translate(296,312) rotate(9)">
+      <!-- Warm ajar light spilling out -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16 Z" fill="#9DF0C5" opacity="0.92" filter="url(#c44_glow)"/>
+      <!-- Swinging door leaf -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 3,-14 L 5,18 Z" fill="#2D6951" stroke="#FFE8A3" stroke-width="1.2"/>
+      <!-- Inner carved panel & brass knob -->
+      <rect x="-8" y="-2" width="7" height="12" rx="1" fill="none" stroke="#FFE599" stroke-width="0.6" opacity="0.7"/>
+      <circle cx="1" cy="4" r="1.4" fill="#FFE8A3"/>
+      <!-- Gilded arch frame -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16" fill="none" stroke="url(#c44_gold)" stroke-width="2.0"/>
+      <line x1="-13" y1="16" x2="13" y2="16" stroke="url(#c44_gold)" stroke-width="2.0"/>
+    </g>
+    <g transform="translate(276,372) rotate(16)">
+      <!-- Warm ajar light spilling out -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16 Z" fill="#99DCFF" opacity="0.92" filter="url(#c44_glow)"/>
+      <!-- Swinging door leaf -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 3,-14 L 5,18 Z" fill="#2E5B80" stroke="#FFE8A3" stroke-width="1.2"/>
+      <!-- Inner carved panel & brass knob -->
+      <rect x="-8" y="-2" width="7" height="12" rx="1" fill="none" stroke="#FFE599" stroke-width="0.6" opacity="0.7"/>
+      <circle cx="1" cy="4" r="1.4" fill="#FFE8A3"/>
+      <!-- Gilded arch frame -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16" fill="none" stroke="url(#c44_gold)" stroke-width="2.0"/>
+      <line x1="-13" y1="16" x2="13" y2="16" stroke="url(#c44_gold)" stroke-width="2.0"/>
+    </g>
+    <g transform="translate(234,424) rotate(24)">
+      <!-- Warm ajar light spilling out -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16 Z" fill="#C9A8FF" opacity="0.92" filter="url(#c44_glow)"/>
+      <!-- Swinging door leaf -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 3,-14 L 5,18 Z" fill="#543D7A" stroke="#FFE8A3" stroke-width="1.2"/>
+      <!-- Inner carved panel & brass knob -->
+      <rect x="-8" y="-2" width="7" height="12" rx="1" fill="none" stroke="#FFE599" stroke-width="0.6" opacity="0.7"/>
+      <circle cx="1" cy="4" r="1.4" fill="#FFE8A3"/>
+      <!-- Gilded arch frame -->
+      <path d="M -11,16 V -4 A 11,11 0 0 1 11,-4 V 16" fill="none" stroke="url(#c44_gold)" stroke-width="2.0"/>
+      <line x1="-13" y1="16" x2="13" y2="16" stroke="url(#c44_gold)" stroke-width="2.0"/>
+    </g>
+
+    <!-- Drifting sparkles near doors -->
+    <polygon points="258.80,168.00 254.85,168.85 254.00,172.80 253.15,168.85 249.20,168.00 253.15,167.15 254.00,163.20 254.85,167.15" fill="#FFD6E2"/>
+    <polygon points="272.60,290.00 268.85,290.85 268.00,294.60 267.15,290.85 263.40,290.00 267.15,289.15 268.00,285.40 268.85,289.15" fill="#C2FFE0"/>
+    <polygon points="210.80,386.00 206.85,386.85 206.00,390.80 205.15,386.85 201.20,386.00 205.15,385.15 206.00,381.20 206.85,385.15" fill="#DFCCFF"/>
+  </g>
+  <!-- Art-Nouveau Double-Inked Border -->
+  <g id="c44_border">
+    <path d="M 0,0 H 360 V 500 H 0 Z M 32,18 H 328 A 14,14 0 0 1 342,32 V 468 A 14,14 0 0 1 328,482 H 32 A 14,14 0 0 1 18,468 V 32 A 14,14 0 0 1 32,18 Z" fill="#0A232E" fill-rule="evenodd"/>
+    <rect x="6" y="6" width="348" height="488" rx="18" fill="none" stroke="#051218" stroke-width="2.0"/>
+    <rect x="11" y="11" width="338" height="478" rx="16" fill="none" stroke="#9AE0EB" stroke-width="1.15" opacity="0.9"/>
+    <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#051218" stroke-width="2.2"/>
+    <rect x="21.5" y="21.5" width="317" height="457" rx="11.5" fill="none" stroke="#9AE0EB" stroke-width="0.9" opacity="0.7"/>
+    <!-- Corners -->
+    <g>
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#9AE0EB" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#F0C878" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#9AE0EB" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#9AE0EB" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#0A232E"/>
+      <circle cx="28" cy="28" r="2.1" fill="#F0C878"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#9AE0EB" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#9AE0EB" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#9AE0EB"/>
+      <circle cx="18" cy="71" r="1.7" fill="#9AE0EB"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#9AE0EB" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#9AE0EB" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#E3C9FF"/></g>
+    <g transform="translate(360,0) scale(-1,1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#9AE0EB" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#F0C878" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#9AE0EB" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#9AE0EB" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#0A232E"/>
+      <circle cx="28" cy="28" r="2.1" fill="#F0C878"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#9AE0EB" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#9AE0EB" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#9AE0EB"/>
+      <circle cx="18" cy="71" r="1.7" fill="#9AE0EB"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#9AE0EB" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#9AE0EB" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#E3C9FF"/></g>
+    <g transform="translate(0,500) scale(1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#9AE0EB" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#F0C878" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#9AE0EB" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#9AE0EB" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#0A232E"/>
+      <circle cx="28" cy="28" r="2.1" fill="#F0C878"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#9AE0EB" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#9AE0EB" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#9AE0EB"/>
+      <circle cx="18" cy="71" r="1.7" fill="#9AE0EB"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#9AE0EB" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#9AE0EB" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#E3C9FF"/></g>
+    <g transform="translate(360,500) scale(-1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#9AE0EB" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#F0C878" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#9AE0EB" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#9AE0EB" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#0A232E"/>
+      <circle cx="28" cy="28" r="2.1" fill="#F0C878"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#9AE0EB" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#9AE0EB" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#9AE0EB"/>
+      <circle cx="18" cy="71" r="1.7" fill="#9AE0EB"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#9AE0EB" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#9AE0EB" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#E3C9FF"/></g>
+    <!-- Mid-edge clasps -->
+    <g>
+      <path d="M 164,14 L 180,8 L 196,14 L 180,22 Z" fill="#0A232E" stroke="#9AE0EB" stroke-width="1.2"/>
+      <polygon points="180,10.5 184,15 180,19.5 176,15" fill="#E3C9FF"/>
+      <circle cx="156" cy="14" r="1.4" fill="#9AE0EB"/>
+      <circle cx="204" cy="14" r="1.4" fill="#9AE0EB"/>
+      <path d="M 164,486 L 180,478 L 196,486 L 180,492 Z" fill="#0A232E" stroke="#9AE0EB" stroke-width="1.2"/>
+      <polygon points="180,480.5 184,485 180,489.5 176,485" fill="#E3C9FF"/>
+      <circle cx="156" cy="486" r="1.4" fill="#9AE0EB"/>
+      <circle cx="204" cy="486" r="1.4" fill="#9AE0EB"/>
+      <polygon points="14,242 18.5,250 14,258 9.5,250" fill="#0A232E" stroke="#9AE0EB" stroke-width="1.2"/>
+      <circle cx="14" cy="250" r="2.0" fill="#E3C9FF"/>
+      <polygon points="346,242 350.5,250 346,258 341.5,250" fill="#0A232E" stroke="#9AE0EB" stroke-width="1.2"/>
+      <circle cx="346" cy="250" r="2.0" fill="#E3C9FF"/>
+    </g>
+  </g>
+</svg>

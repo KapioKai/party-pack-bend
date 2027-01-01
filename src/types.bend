@@ -17,6 +17,7 @@ type GameId is Data:
   G_HousemateChaos{}
   G_SortSprint{}
   G_ChoresFromHell{}
+  G_DreamDeck{}
 
 type Player is Data:
   PlayerRec{
@@ -52,7 +53,8 @@ type PromptBank is Data:
     flea_market: List<&2, PromptItem>,
     housemate_chaos: List<&2, PromptItem>,
     sort_sprint: List<&2, PromptItem>,
-    chores_from_hell: List<&2, PromptItem>
+    chores_from_hell: List<&2, PromptItem>,
+    dream_deck: List<&2, PromptItem>
   }
 
 type KV is Data:
@@ -103,6 +105,7 @@ type GameState is Data:
   GS_HousemateChaos{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
   GS_SortSprint{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
   GS_ChoresFromHell{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_DreamDeck{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
 
 type GameInit is Data:
   GInit{
@@ -188,6 +191,7 @@ def game_id_to_str(g: GameId) -> String:
     case G_HousemateChaos{}: "housemate_chaos"
     case G_SortSprint{}: "sort_sprint"
     case G_ChoresFromHell{}: "chores_from_hell"
+    case G_DreamDeck{}: "dream_deck"
 
 def gid_or(hit: Bool, g: GameId, rest: GameId) -> GameId:
   match hit:
@@ -196,7 +200,8 @@ def gid_or(hit: Bool, g: GameId, rest: GameId) -> GameId:
 
 def game_id_from_str(s: String) -> GameId:
   +ls = String.to_lower(String.trim(s))
-  g10 = gid_or(String.eq(ls, "chores_from_hell"), G_ChoresFromHell{}, G_Lobby{})
+  g11 = gid_or(String.eq(ls, "dream_deck"), G_DreamDeck{}, G_Lobby{})
+  g10 = gid_or(String.eq(ls, "chores_from_hell"), G_ChoresFromHell{}, g11)
   g9 = gid_or(String.eq(ls, "sort_sprint"), G_SortSprint{}, g10)
   g8 = gid_or(String.eq(ls, "housemate_chaos"), G_HousemateChaos{}, g9)
   g7 = gid_or(String.eq(ls, "flea_market"), G_FleaMarket{}, g8)
@@ -229,5 +234,7 @@ def game_title(g: GameId, lang: Lang) -> String:
     case G_SortSprint{} LangES{}: "Carrera de Orden"
     case G_ChoresFromHell{} LangEN{}: "Chores from Hell"
     case G_ChoresFromHell{} LangES{}: "Tareas del Caos"
+    case G_DreamDeck{} LangEN{}: "Dream Deck"
+    case G_DreamDeck{} LangES{}: "Baraja de Sueños"
     case G_Lobby{} LangEN{}: "Party Lobby"
     case G_Lobby{} LangES{}: "Sala de Fiesta"

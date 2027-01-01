@@ -1959,13 +1959,19 @@ dialog.confirm-dialog::backdrop {
   inline-size: 100%;
 }
 
-/* Crisp 5x2 TV game grid — all 10 games visible above the fold at 1280x720 */
+/* Crisp 6x2 TV game grid — all 11 games visible above the fold at 1280x720 */
 .games-grid:not(.games-grid-phone) {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.55rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.46rem;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
+  .games-grid:not(.games-grid-phone) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
   .games-grid:not(.games-grid-phone) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2183,7 +2189,7 @@ dialog.confirm-dialog::backdrop {
   border-radius: 50%;
 }
 
-/* 10 Game Title Cards (TV 5x2 compact above-the-fold + Phone horizontal) */
+/* 11 Game Title Cards (TV 6x2 compact above-the-fold + Phone horizontal) */
 .game-card-body {
   display: flex;
   flex-direction: column;
@@ -2230,23 +2236,24 @@ dialog.confirm-dialog::backdrop {
   position: relative;
   inline-size: 100%;
   aspect-ratio: 16 / 9;
-  max-block-size: 80px;
+  max-block-size: 74px;
   overflow: clip;
   background: #141210;
   border-block-end: 2px solid var(--border-ink);
 }
 
 .games-grid:not(.games-grid-phone) .game-card.has-art .game-card-body {
-  padding: 0.38rem 0.5rem 0.44rem;
+  padding: 0.34rem 0.42rem 0.4rem;
 }
 
 .games-grid:not(.games-grid-phone) .game-card.has-art .game-card-title {
-  font-size: 0.83rem;
+  font-size: 0.77rem;
   line-height: 1.12;
+  overflow-wrap: break-word;
 }
 
 .games-grid:not(.games-grid-phone) .game-card.has-art .game-card-desc {
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   line-height: 1.2;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -2577,4 +2584,955 @@ dialog.confirm-dialog::backdrop {
   border: 1.5px solid rgba(246, 241, 231, 0.32);
   pointer-events: none;
 }
+
+/* =====================================================================
+ * Game 11 — Dream Deck (Baraja de Sueños) Broadcast Print Studio UI
+ * ===================================================================== */
+.dream-stage-card {
+  gap: 0.75rem;
+}
+
+.role-tv .dream-tv-board {
+  padding: 0.72rem 0.95rem;
+  gap: 0.58rem;
+}
+
+.dream-phone-shell {
+  gap: 0.78rem;
+}
+
+.dream-compact-card {
+  padding-block: 0.9rem;
+}
+
+/* Clue Banner */
+.dream-clue-banner {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--border-ink);
+  background: #141210;
+  box-shadow: 3px 3px 0 var(--border-ink);
+  text-align: center;
+}
+
+.dream-clue-meta {
+  inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.75rem;
+}
+
+.dream-clue-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 0.98rem + 1.2vw, 1.95rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--accent-marigold);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.role-tv .dream-tv-board .dream-clue-banner {
+  flex-direction: row;
+  justify-content: space-between;
+  text-align: start;
+  padding: 0.48rem 0.8rem;
+  gap: 0.75rem;
+}
+
+.role-tv .dream-tv-board .dream-clue-meta {
+  inline-size: auto;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.role-tv .dream-tv-board .dream-clue-text {
+  font-size: clamp(1.15rem, 0.95rem + 1vw, 1.6rem);
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+/* Progress inline helper */
+.dream-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  inline-size: 100%;
+}
+
+.dream-progress-wrap.is-compact {
+  flex-direction: row;
+  inline-size: auto;
+  gap: 0.45rem;
+}
+
+.dream-progress-bar-sm {
+  inline-size: 74px;
+  max-inline-size: 74px;
+  block-size: 12px;
+  border-width: 2px;
+}
+
+.dream-progress-pill {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.74rem;
+}
+
+/* Decorative Fanned Card Backs (TV clue waiting phase) */
+.dream-fan-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 188px;
+  inline-size: 290px;
+  margin-block: 0.25rem;
+  margin-inline: auto;
+}
+
+.dream-fan-card {
+  position: absolute;
+  inline-size: 118px;
+  aspect-ratio: 360 / 500;
+  border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 var(--border-ink);
+}
+
+.dream-fan-card.is-left {
+  transform: translateX(-68px) translateY(10px) rotate(-13deg);
+  z-index: 1;
+}
+
+.dream-fan-card.is-center {
+  transform: translateY(-4px);
+  z-index: 3;
+}
+
+.dream-fan-card.is-right {
+  transform: translateX(68px) translateY(10px) rotate(13deg);
+  z-index: 2;
+}
+
+.dream-back-svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Mobile 2x3 Hand Grid */
+.dream-hand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  inline-size: 100%;
+}
+
+@media (min-width: 520px) {
+  .role-player .dream-hand-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dream-hand-slot {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.dream-hand-card {
+  appearance: none;
+  font: inherit;
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--border-strong);
+  background: #1b1917;
+  color: var(--text-primary);
+  box-shadow: 3px 3px 0 var(--border-ink);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 110ms var(--ease-out), border-color 140ms var(--ease-out), box-shadow 110ms var(--ease-out);
+}
+
+.dream-hand-card.is-readonly {
+  cursor: default;
+}
+
+.dream-hand-card:active:not(.is-readonly) {
+  transform: translateY(2px);
+  box-shadow: 1px 1px 0 var(--border-ink);
+}
+
+.dream-hand-slot.is-picked .dream-hand-card {
+  border-color: var(--accent-signal);
+  background: #232614;
+  box-shadow: 0 0 0 2px var(--accent-signal), 4px 4px 0 var(--border-ink);
+}
+
+.dream-card-art-wrap {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 360 / 500;
+  border-radius: var(--radius-sm);
+  overflow: clip;
+  border: 1.5px solid var(--border-ink);
+  background: #0d0c0b;
+}
+
+.dream-picked-badge {
+  position: absolute;
+  inset-block-start: 0.35rem;
+  inset-inline-start: 0.35rem;
+  inline-size: 28px;
+  block-size: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent-signal);
+  color: var(--text-dark);
+  border: 2px solid var(--border-ink);
+  box-shadow: 2px 2px 0 var(--border-ink);
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.dream-card-whisper {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline: 0.15rem;
+}
+
+.dream-picked-whisper {
+  font-size: 0.88rem;
+  font-weight: 750;
+  font-style: italic;
+  color: var(--accent-marigold);
+  text-align: center;
+  padding: 0.38rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: rgba(247, 183, 49, 0.1);
+  border: 1.5px solid rgba(247, 183, 49, 0.45);
+}
+
+.dream-picked-whisper[hidden] {
+  display: none;
+}
+
+.dream-clue-form,
+.dream-action-bar {
+  padding: 0.85rem;
+  gap: 0.65rem;
+}
+
+/* Table Gallery (TV spacious 1-row for 2-4, compact 2-row for 5-8; Phone 2-col) */
+.dream-gallery {
+  display: grid;
+  gap: 0.7rem;
+  inline-size: 100%;
+  justify-items: center;
+  align-items: start;
+}
+
+.dream-gallery-phone {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.dream-gallery-tv {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.65rem 0.85rem;
+}
+
+.dream-gallery-tv[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 290px));
+  justify-content: center;
+}
+
+.dream-gallery-tv[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 270px));
+  justify-content: center;
+}
+
+.dream-gallery-tv[data-count="4"] {
+  grid-template-columns: repeat(4, minmax(0, 240px));
+  justify-content: center;
+}
+
+.dream-gallery-tv[data-count="5"],
+.dream-gallery-tv[data-count="6"] {
+  grid-template-columns: repeat(3, minmax(0, 195px));
+  justify-content: center;
+  gap: 0.55rem 1rem;
+}
+
+.dream-gallery-tv[data-count="7"],
+.dream-gallery-tv[data-count="8"] {
+  grid-template-columns: repeat(4, minmax(0, 180px));
+  justify-content: center;
+  gap: 0.5rem 0.85rem;
+}
+
+.dream-table-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.36rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* Tarot Card Frame (360:500 double-inked Broadcast Print border) */
+.dream-card-frame {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 360 / 500;
+  border-radius: var(--radius-md);
+  border: 3px solid var(--border-ink);
+  outline: 2px solid rgba(246, 241, 231, 0.55);
+  outline-offset: -5px;
+  background: #0d0c0b;
+  overflow: clip;
+  box-shadow: 4px 4px 0 var(--border-ink);
+}
+
+.dream-gallery-tv[data-count="2"] .dream-card-frame,
+.dream-gallery-tv[data-count="3"] .dream-card-frame,
+.dream-gallery-tv[data-count="4"] .dream-card-frame {
+  max-block-size: 360px;
+  inline-size: auto;
+  max-inline-size: 100%;
+}
+
+.dream-gallery-tv[data-count="5"] .dream-card-frame,
+.dream-gallery-tv[data-count="6"] .dream-card-frame,
+.dream-gallery-tv[data-count="7"] .dream-card-frame,
+.dream-gallery-tv[data-count="8"] .dream-card-frame {
+  max-block-size: 222px;
+  inline-size: auto;
+  max-inline-size: 100%;
+}
+
+.dream-gallery-reveal.dream-gallery-tv[data-count="2"] .dream-card-frame,
+.dream-gallery-reveal.dream-gallery-tv[data-count="3"] .dream-card-frame,
+.dream-gallery-reveal.dream-gallery-tv[data-count="4"] .dream-card-frame {
+  max-block-size: 300px;
+}
+
+.dream-gallery-reveal.dream-gallery-tv[data-count="5"] .dream-card-frame,
+.dream-gallery-reveal.dream-gallery-tv[data-count="6"] .dream-card-frame,
+.dream-gallery-reveal.dream-gallery-tv[data-count="7"] .dream-card-frame,
+.dream-gallery-reveal.dream-gallery-tv[data-count="8"] .dream-card-frame {
+  max-block-size: 168px;
+}
+
+.dream-card-frame.is-storyteller-win {
+  border-color: var(--accent-marigold);
+  outline: 2.5px solid var(--accent-marigold);
+  outline-offset: -5px;
+  box-shadow: 0 0 0 3px var(--border-ink), 0 0 18px rgba(247, 183, 49, 0.55), 5px 5px 0 var(--border-ink);
+}
+
+.dream-card-frame.is-mine {
+  border-color: var(--text-muted);
+  outline-style: dashed;
+}
+
+.dream-card-frame.is-phantom {
+  border-color: rgba(228, 221, 208, 0.5);
+  outline-style: dashed;
+  opacity: 0.92;
+}
+
+.dream-card-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Corner #N Stamp, Mine/Phantom Stamps & Crown Badge */
+.dream-num-stamp {
+  position: absolute;
+  inset-block-start: 0.32rem;
+  inset-inline-start: 0.32rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  padding: 0.2rem 0.38rem;
+  border-radius: var(--radius-sm);
+  background: var(--text-primary);
+  color: var(--text-dark);
+  border: 2px solid var(--border-ink);
+  box-shadow: 2px 2px 0 var(--border-ink);
+  pointer-events: none;
+}
+
+.dream-mine-stamp,
+.dream-phantom-stamp {
+  position: absolute;
+  inset-block-end: 0.36rem;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  padding: 0.18rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-ink);
+  background: rgba(17, 16, 15, 0.92);
+  color: var(--text-primary);
+  box-shadow: 2px 2px 0 var(--border-ink);
+  pointer-events: none;
+}
+
+.dream-crown-badge {
+  position: absolute;
+  inset-block-end: 0.32rem;
+  inset-inline-end: 0.32rem;
+  inline-size: 30px;
+  block-size: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: #141210;
+  border: 2px solid var(--accent-marigold);
+  box-shadow: 2px 2px 0 var(--border-ink);
+  pointer-events: none;
+}
+
+.dream-crown-svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* Zoom Magnifying Glass Button */
+.dream-zoom-btn {
+  appearance: none;
+  position: absolute;
+  inset-block-start: 0.32rem;
+  inset-inline-end: 0.32rem;
+  inline-size: 34px;
+  block-size: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-ink);
+  background: rgba(17, 16, 15, 0.88);
+  color: var(--text-primary);
+  box-shadow: 2px 2px 0 var(--border-ink);
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 100ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.dream-zoom-btn:hover {
+  background: var(--accent-signal);
+  color: var(--text-dark);
+}
+
+.dream-zoom-btn:active {
+  transform: scale(0.92);
+}
+
+.dream-zoom-svg {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.dream-vote-btn {
+  min-block-size: 42px;
+  padding-block: 0.42rem;
+  font-size: 0.88rem;
+}
+
+.dream-status-pill {
+  align-self: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Reveal Header, Outcome Banner, Voters & Round Deltas */
+.dream-reveal-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  inline-size: 100%;
+}
+
+.role-tv .dream-reveal-head {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+.role-tv .dream-reveal-head .dream-clue-banner {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.dream-outcome-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.44rem 0.82rem;
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--border-ink);
+  box-shadow: 3px 3px 0 var(--border-ink);
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 0.78rem + 0.35vw, 1.02rem);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.dream-outcome-banner.is-sweet {
+  background: var(--accent-emerald);
+  color: var(--text-dark);
+}
+
+.dream-outcome-banner.is-miss {
+  background: var(--accent-vermilion);
+  color: #fff;
+}
+
+.dream-reveal-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.24rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.dream-owner-pill {
+  font-size: 0.7rem;
+  padding-inline: 0.48rem;
+  padding-block: 0.16rem;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dream-voters-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.22rem;
+  min-block-size: 22px;
+}
+
+.dream-voter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.08rem 0.34rem 0.08rem 0.1rem;
+  border-radius: var(--radius-sm);
+  background: #141210;
+  border: 1.5px solid var(--border-subtle);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  max-inline-size: 100%;
+}
+
+.dream-voter-avatar {
+  inline-size: 18px;
+  block-size: 18px;
+  font-size: 0.66rem;
+  border-width: 1px;
+}
+
+.dream-voter-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 7ch;
+}
+
+.dream-no-votes {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.dream-deltas-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.38rem;
+  padding-block-start: 0.25rem;
+  border-block-start: 1.5px solid var(--border-subtle);
+}
+
+.dream-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.2rem 0.55rem 0.2rem 0.22rem;
+  border-radius: var(--radius-sm);
+  background: #1b1917;
+  border: 2px solid var(--border-subtle);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.dream-delta-pill.is-plus {
+  border-color: var(--accent-signal);
+  background: #232614;
+}
+
+.dream-delta-avatar {
+  inline-size: 22px;
+  block-size: 22px;
+  font-size: 0.78rem;
+  border-width: 1.5px;
+}
+
+.dream-delta-name {
+  white-space: nowrap;
+}
+
+.dream-delta-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.dream-delta-pill.is-plus .dream-delta-val {
+  color: var(--accent-signal);
+}
+
+/* Native <dialog id="dream-card-lightbox"> Tap-to-Zoom Lightbox */
+dialog.dream-lightbox {
+  border: 3px solid var(--accent-marigold);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-strong);
+  color: var(--text-primary);
+  padding: 0.75rem;
+  inline-size: min(94dvw, 440px);
+  max-block-size: 92dvb;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78), 6px 6px 0 var(--border-ink);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.dream-lightbox {
+    transform: scale(0.94);
+  }
+}
+
+dialog.dream-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.dream-lightbox[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.dream-lightbox[open] {
+    transform: scale(1);
+  }
+  @starting-style {
+    dialog.dream-lightbox[open] {
+      transform: scale(0.94);
+    }
+  }
+}
+
+dialog.dream-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.dream-lightbox::backdrop {
+  background-color: rgba(7, 6, 6, 0);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+dialog.dream-lightbox[open]::backdrop {
+  background-color: rgba(7, 6, 6, 0.86);
+}
+
+@starting-style {
+  dialog.dream-lightbox[open]::backdrop {
+    background-color: rgba(7, 6, 6, 0);
+  }
+}
+
+.dream-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dream-lightbox-close {
+  flex-shrink: 0;
+}
+
+.dream-lightbox-frame {
+  inline-size: 100%;
+  max-block-size: 68dvb;
+  aspect-ratio: 360 / 500;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  border: 3px solid var(--border-ink);
+  overflow: clip;
+  background: #0d0c0b;
+  box-shadow: 4px 4px 0 var(--border-ink);
+}
+
+.dream-lightbox-frame.is-storyteller-win {
+  border-color: var(--accent-marigold);
+  box-shadow: 0 0 18px rgba(247, 183, 49, 0.55), 4px 4px 0 var(--border-ink);
+}
+
+.dream-lightbox-frame.is-phantom {
+  border-style: dashed;
+  border-color: rgba(228, 221, 208, 0.65);
+}
+
+.dream-lightbox-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.dream-lightbox-whisper {
+  text-align: center;
+  font-size: 0.96rem;
+  font-weight: 750;
+  font-style: italic;
+  color: var(--accent-marigold);
+  line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.dream-lightbox,
+  dialog.dream-lightbox::backdrop {
+    transition-duration: 100ms;
+  }
+  .dream-hand-card,
+  .dream-zoom-btn {
+    transition: none !important;
+  }
+}
+
+/* Brighter twilight backdrop when Dream Deck is active */
+.stage-backdrop-img[src*="stage_bg.svg"] {
+  opacity: 0.78;
+  filter: saturate(1.04) contrast(1.02);
+}
+
+/* Crisp dark-ink inline SVG icons inside Dream Deck pills & outcome banners */
+.dream-pill-icon {
+  inline-size: 0.95em;
+  block-size: 0.95em;
+  flex-shrink: 0;
+  vertical-align: -0.14em;
+}
+
+.dream-clue-meta .pill-amber,
+.dream-owner-pill.pill-amber,
+.dream-status-pill.pill-amber,
+.dream-outcome-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dream-progress-bar-sm {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Android APK QR Slot (Slot 12 in 6x2 TV lobby grid) */
+.apk-slot-card {
+  position: relative;
+  appearance: none;
+  font: inherit;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px dashed var(--teal);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.42rem 0.44rem;
+  gap: 0.22rem;
+  background: linear-gradient(180deg, #162420 0%, #141918 100%);
+  color: var(--text-primary);
+  box-shadow: 3px 3px 0 var(--border-ink);
+  cursor: pointer;
+  transition: transform 90ms var(--ease-out), border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.apk-slot-card:hover {
+  border-style: solid;
+  border-color: var(--accent-signal);
+  background: #1b2d27;
+  transform: translateY(-2px);
+}
+
+.apk-slot-qr {
+  inline-size: 100%;
+  max-inline-size: 74px;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 3px;
+  border: 2px solid var(--border-ink);
+  display: grid;
+  place-items: center;
+}
+
+.apk-slot-qr svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.apk-slot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+  align-items: center;
+}
+
+.apk-slot-title {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--teal);
+  line-height: 1.1;
+}
+
+.apk-slot-desc {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  line-height: 1.15;
+}
+
+.apk-slot-badge {
+  position: absolute;
+  inset-block-start: 0.26rem;
+  inset-inline-end: 0.26rem;
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 0.08rem 0.26rem;
+  border-radius: 4px;
+  background: var(--teal);
+  color: var(--text-dark);
+  border: 1.5px solid var(--border-ink);
+}
+
+/* APK QR Modal Dialog */
+.apk-qr-dialog {
+  max-inline-size: min(440px, 92vw);
+}
+
+.apk-dialog-title {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.apk-dialog-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.78rem;
+  text-align: center;
+  padding-block-start: 0.35rem;
+}
+
+.apk-dialog-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.apk-qr-frame-lg {
+  inline-size: min(260px, 68vw);
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border: 4px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  box-shadow: 5px 5px 0 var(--border-ink);
+}
+
+.apk-qr-frame-lg svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.apk-url-hint {
+  word-break: break-all;
+  max-inline-size: 100%;
+}
+
+.apk-install-note {
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Phone Join Android APK Bar */
+.apk-phone-bar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+  margin-block-start: 0.1rem;
+}
+
+.apk-phone-bar .btn {
+  flex: 1 1 auto;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.apk-phone-bar .apk-share-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+
 

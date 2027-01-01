@@ -31,5 +31,10 @@ if [[ -f "${WEB_DIR}/assets/audio_helper.js" ]]; then
   cp "${WEB_DIR}/assets/audio_helper.js" "${DIST_DIR}/assets/audio_helper.js"
 fi
 
+if [[ -d "${WEB_DIR}/dream_cards" ]]; then
+  rm -rf "${DIST_DIR}/dream_cards"
+  cp -R "${WEB_DIR}/dream_cards" "${DIST_DIR}/dream_cards"
+fi
+
 echo "Synced phone web assets to ${DIST_DIR}:"
 ls -1 "${DIST_DIR}"

@@ -335,3 +335,25 @@ def Laws.vibe_scale_clamp_bounds():
 def Laws.pedestal_height_bounded():
   {==}
 
+# --- 9. Dream Deck (Dixit) Route, Privacy & Scoring Proofs ---
+
+def Laws.dream_cards_route_safe():
+  {==}
+
+def Laws.dream_deck_clue_hides_other_hands():
+  {==}
+
+def Laws.dream_deck_decoy_hides_storyteller_card():
+  {==}
+
+def Laws.dream_deck_vote_hides_storyteller_owner():
+  {==}
+
+def Laws.dream_deck_scoring_all_guessed_storyteller_zero():
+  {==}
+
+def Laws.dream_deck_scoring_none_guessed_storyteller_zero():
+  {==}
+
+def Laws.dream_deck_scoring_partial_sweet_spot():
+  {==}

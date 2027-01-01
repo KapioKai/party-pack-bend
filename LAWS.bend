@@ -12,6 +12,7 @@ import ./src/games/doodle_duel.bend as GD
 import ./src/games/housemate_chaos.bend as GH
 import ./src/games/chores_from_hell.bend as GCF
 import ./src/games/sort_sprint.bend as GSS
+import ./src/games/dream_deck.bend as GDD
 import ./src/asset_path.bend as AP
 
 # --- 1. Viewport & Non-Overlapping UI (src/ui_layout.bend) ---
@@ -391,3 +392,152 @@ law pedestal_height_bounded:
     )
   ) == True{} : Bool}
 
+# --- 9. Dream Deck (Dixit) Route, Privacy & Scoring Laws ---
+
+law dream_cards_route_safe:
+  {Bool.and(
+    asset_route_is_text(AP.resolve_asset_route("/dream_cards/card_01.svg"), "web/dream_cards/card_01.svg", "image/svg+xml; charset=utf-8"),
+    Bool.and(
+      asset_route_is_none(AP.resolve_asset_route("/dream_cards/../src/main.bend")),
+      Bool.and(
+        asset_route_is_none(AP.resolve_asset_route("/dream_cards/card_01.png")),
+        Bool.and(
+          asset_route_is_none(AP.resolve_asset_route("/dream_cards/.hidden.svg")),
+          asset_route_is_none(AP.resolve_asset_route("/dream_cards//card_01.svg"))
+        )
+      )
+    )
+  ) == True{} : Bool}
+
+def sample_dream_cards() -> List<&2, T.PromptRef>:
+  [
+    T.PRef{0, "card_01", "", "Alpha whisper", "Susurro alfa", "", "", "/dream_cards/card_alpha.svg", "/dream_cards/card_alpha.svg", "card"},
+    T.PRef{1, "card_02", "", "Beta whisper", "Susurro beta", "", "", "/dream_cards/card_beta.svg", "/dream_cards/card_beta.svg", "card"},
+    T.PRef{2, "card_03", "", "Secret whisper", "Susurro secreto", "", "", "/dream_cards/card_secret.svg", "/dream_cards/card_secret.svg", "card"},
+    T.PRef{3, "card_04", "", "Decoy whisper", "Susurro señuelo", "", "", "/dream_cards/card_decoy.svg", "/dream_cards/card_decoy.svg", "card"}
+  ]
+
+def sample_dream_clue_state() -> T.GameState:
+  T.GS_DreamDeck{
+    sample_dream_cards(),
+    Nil{},
+    Nil{},
+    0,
+    [
+      T.KVPair{"storyteller_id", "p1"},
+      T.KVPair{"round", "1"},
+      T.KVPair{"hand_p1_0", "0"},
+      T.KVPair{"hand_p1_1", "0"},
+      T.KVPair{"hand_p1_2", "0"},
+      T.KVPair{"hand_p1_3", "0"},
+      T.KVPair{"hand_p1_4", "0"},
+      T.KVPair{"hand_p1_5", "0"},
+      T.KVPair{"hand_p2_0", "1"},
+      T.KVPair{"hand_p2_1", "1"},
+      T.KVPair{"hand_p2_2", "1"},
+      T.KVPair{"hand_p2_3", "1"},
+      T.KVPair{"hand_p2_4", "1"},
+      T.KVPair{"hand_p2_5", "1"}
+    ]
+  }
+
+law dream_deck_clue_hides_other_hands:
+  {Bool.or(
+    String.contains(GDD.render_view(sample_dream_clue_state(), sample_players_2(), "clue", 1, 4, T.LangEN{}, False{}, "p2"), "card_alpha.svg"),
+    Bool.or(
+      String.contains(GDD.render_view(sample_dream_clue_state(), sample_players_2(), "clue", 1, 4, T.LangEN{}, True{}, ""), "card_alpha.svg"),
+      Bool.or(
+        String.contains(GDD.render_view(sample_dream_clue_state(), sample_players_2(), "clue", 1, 4, T.LangEN{}, True{}, ""), "card_beta.svg"),
+        String.contains(GDD.render_view(sample_dream_clue_state(), sample_players_2(), "clue", 1, 4, T.LangEN{}, False{}, "p1"), "card_beta.svg")
+      )
+    )
+  ) == False{} : Bool}
+
+def sample_dream_decoy_state() -> T.GameState:
+  T.GS_DreamDeck{
+    sample_dream_cards(),
+    [T.EntryRec{"sub_p1", "p1", 1, "2", "0", 2, True{}}],
+    Nil{},
+    0,
+    [
+      T.KVPair{"storyteller_id", "p1"},
+      T.KVPair{"clue", "A quiet lantern"},
+      T.KVPair{"round", "1"},
+      T.KVPair{"hand_p2_0", "1"},
+      T.KVPair{"hand_p2_1", "1"},
+      T.KVPair{"hand_p2_2", "1"},
+      T.KVPair{"hand_p2_3", "1"},
+      T.KVPair{"hand_p2_4", "1"},
+      T.KVPair{"hand_p2_5", "1"}
+    ]
+  }
+
+law dream_deck_decoy_hides_storyteller_card:
+  {Bool.or(
+    String.contains(GDD.render_view(sample_dream_decoy_state(), sample_players_2(), "decoy", 1, 4, T.LangEN{}, True{}, ""), "card_secret.svg"),
+    String.contains(GDD.render_view(sample_dream_decoy_state(), sample_players_2(), "decoy", 1, 4, T.LangEN{}, False{}, "p2"), "card_secret.svg")
+  ) == False{} : Bool}
+
+def sample_dream_vote_state() -> T.GameState:
+  T.GS_DreamDeck{
+    sample_dream_cards(),
+    [
+      T.EntryRec{"slot_0", "p1", 1, "2", "0", 2, True{}},
+      T.EntryRec{"slot_1", "p2", 1, "3", "0", 3, False{}}
+    ],
+    Nil{},
+    0,
+    [
+      T.KVPair{"storyteller_id", "p1"},
+      T.KVPair{"clue", "A quiet lantern"},
+      T.KVPair{"round", "1"}
+    ]
+  }
+
+law dream_deck_vote_hides_storyteller_owner:
+  {Bool.or(
+    String.contains(GDD.render_view(sample_dream_vote_state(), sample_players_2(), "vote", 1, 4, T.LangEN{}, True{}, ""), "\"owner\""),
+    Bool.or(
+      String.contains(GDD.render_view(sample_dream_vote_state(), sample_players_2(), "vote", 1, 4, T.LangEN{}, True{}, ""), "\"owner_id\""),
+      Bool.or(
+        String.contains(GDD.render_view(sample_dream_vote_state(), sample_players_2(), "vote", 1, 4, T.LangEN{}, True{}, ""), "\"is_storyteller\""),
+        Bool.or(
+          String.contains(GDD.render_view(sample_dream_vote_state(), sample_players_2(), "vote", 1, 4, T.LangEN{}, False{}, "p2"), "\"owner\""),
+          String.contains(GDD.render_view(sample_dream_vote_state(), sample_players_2(), "vote", 1, 4, T.LangEN{}, False{}, "p2"), "\"owner_id\"")
+        )
+      )
+    )
+  ) == False{} : Bool}
+
+law dream_deck_scoring_all_guessed_storyteller_zero:
+  {Bool.and(
+    U32.is_eq(GDD.dixit_storyteller_points(3, 3), 0),
+    Bool.and(
+      U32.is_eq(GDD.dixit_guesser_base_points(3, 3, True{}), 200),
+      String.eq(GDD.dixit_outcome(3, 3), "all")
+    )
+  ) == True{} : Bool}
+
+law dream_deck_scoring_none_guessed_storyteller_zero:
+  {Bool.and(
+    U32.is_eq(GDD.dixit_storyteller_points(0, 3), 0),
+    Bool.and(
+      U32.is_eq(GDD.dixit_guesser_base_points(0, 3, False{}), 200),
+      String.eq(GDD.dixit_outcome(0, 3), "none")
+    )
+  ) == True{} : Bool}
+
+law dream_deck_scoring_partial_sweet_spot:
+  {Bool.and(
+    U32.is_eq(GDD.dixit_storyteller_points(1, 3), 300),
+    Bool.and(
+      U32.is_eq(GDD.dixit_guesser_base_points(1, 3, True{}), 300),
+      Bool.and(
+        U32.is_eq(GDD.dixit_guesser_base_points(1, 3, False{}), 0),
+        Bool.and(
+          U32.is_eq(GDD.dixit_decoy_bonus(2), 200),
+          String.eq(GDD.dixit_outcome(1, 3), "sweet")
+        )
+      )
+    )
+  ) == True{} : Bool}

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c45_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <linearGradient id="c45_forest" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D2421"/>
+      <stop offset="45%" stop-color="#184038"/>
+      <stop offset="80%" stop-color="#244A39"/>
+      <stop offset="100%" stop-color="#11241E"/>
+    </linearGradient>
+    <radialGradient id="c45_seed_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="28%" stop-color="#D6FF9E" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#5AC48A" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#184038" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c45_dragon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3AB09B"/>
+      <stop offset="48%" stop-color="#1C6E63"/>
+      <stop offset="100%" stop-color="#0E3C3B"/>
+    </linearGradient>
+    <linearGradient id="c45_wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A8577"/>
+      <stop offset="65%" stop-color="#124B47"/>
+      <stop offset="100%" stop-color="#0B2E2E"/>
+    </linearGradient>
+    <linearGradient id="c45_belly" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE49A"/>
+      <stop offset="55%" stop-color="#C9933B"/>
+      <stop offset="100%" stop-color="#7A521C"/>
+    </linearGradient>
+    <linearGradient id="c45_pod" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="55%" stop-color="#F7E39E"/>
+      <stop offset="100%" stop-color="#A8D97E"/>
+    </linearGradient>
+    <filter id="c45_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#c45_clip)">
+    <!-- Layer 1: Enchanted Mossy Emerald-and-Bronze Hollow -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c45_forest)"/>
+    <!-- Soft twilight light shafts -->
+    <polygon points="88,18 148,18 220,380 120,380" fill="#B5E89B" opacity="0.06"/>
+    <polygon points="228,18 274,18 320,380 248,380" fill="#FFE89C" opacity="0.05"/>
+    <!-- Gnarled overarching hollow roots/branches -->
+    <path d="M 18,162 C 62,102 108,74 166,46 L 18,18 Z" fill="#0B1C19" opacity="0.88"/>
+    <path d="M 342,158 C 296,98 252,70 194,42 L 342,18 Z" fill="#0B1C19" opacity="0.88"/>
+    <!-- Central golden-emerald glow behind dragon coil -->
+    <circle cx="180" cy="266" r="142" fill="url(#c45_seed_halo)" opacity="0.72"/>
+
+    <!-- Layer 2: Mossy Floor Mound & Glowing Storybook Mushrooms -->
+    <path d="M 18,376 Q 112,340 184,358 Q 268,342 342,374 V 482 H 18 Z" fill="#18362B"/>
+    <path d="M 18,412 Q 118,388 192,412 Q 268,392 342,418 V 482 H 18 Z" fill="#0E221B"/>
+    <!-- Glowing mushrooms -->
+    <g filter="url(#c45_glow)">
+      <path d="M 62,430 Q 64,412 62,402" fill="none" stroke="#E0D6B6" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M 46,404 Q 62,380 78,404 Z" fill="#5CE6C6"/>
+      <circle cx="56" cy="396" r="2" fill="#FFF7D9"/>
+      <circle cx="67" cy="399" r="1.6" fill="#FFF7D9"/>
+      <path d="M 294,426 Q 292,412 294,404" fill="none" stroke="#E0D6B6" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M 280,406 Q 294,386 308,406 Z" fill="#FFBE6B"/>
+      <circle cx="290" cy="398" r="1.8" fill="#FFF7D9"/>
+      <path d="M 272,438 V 426" stroke="#E0D6B6" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M 262,427 Q 272,414 282,427 Z" fill="#5CE6C6"/>
+    </g>
+
+    <!-- Layer 3: Coiled Sleeping Emerald-and-Gold Dragon -->
+    <g id="c45_dragon_group">
+      <!-- Dorsal golden spines -->
+      <polygon points="103.8,310.0 94.4,325.0 98.4,298.9" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="93.1,279.8 78.9,290.4 92.0,267.5" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="93.9,247.7 76.9,252.6 97.3,235.9" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="106.2,218.1 88.5,216.5 113.6,208.2" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="128.3,194.8 112.3,187.0 138.7,188.3" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="157.2,181.0 145.1,168.0 169.3,178.7" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="189.2,178.5 182.6,162.0 201.3,180.6" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="220.0,187.6 219.7,169.9 230.5,193.9" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="245.4,207.1 251.5,190.5 253.0,216.8" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="262.2,234.5 273.8,221.1 265.8,246.2" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="268.0,266.0 283.7,257.7 267.1,278.3" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="262.2,297.5 279.8,295.4 257.0,308.7" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <polygon points="245.4,324.9 262.6,329.2 236.5,333.4" fill="url(#c45_belly)" stroke="#173832" stroke-width="0.7"/>
+      <!-- Folded ribbed bat-like wings arching protectively over upper back -->
+      <path d="M 118,228 C 82,162 126,118 186,136 C 218,146 232,180 220,214 C 194,196 154,196 118,228 Z" fill="url(#c45_wing)" stroke="#0D2B28" stroke-width="1.4"/>
+      <path d="M 122,164 L 154,202 M 156,142 L 178,198 M 192,148 L 198,200" stroke="#C99842" stroke-width="1.6" opacity="0.82"/>
+      <!-- Coiled muscular body loop -->
+      <path d="M 180,174 C 118,174 88,218 88,268 C 88,328 130,362 184,362 C 242,362 276,322 272,268 C 268,222 238,188 202,180
+               C 214,206 232,232 232,268 C 232,304 208,324 182,324 C 150,324 128,298 128,266 C 128,236 148,214 180,214 Z"
+            fill="url(#c45_dragon)" stroke="#0D2A28" stroke-width="1.8"/>
+      <!-- Overlapping antique-gold belly plates along inner coil -->
+      <path d="M 122,268 Q 134,274 142,264 M 126,288 Q 138,292 146,282 M 138,308 Q 148,308 154,296 M 156,320 Q 166,318 168,306 M 180,324 Q 186,316 184,306 M 204,318 Q 204,306 196,300 M 222,298 Q 214,292 208,284 M 228,274 Q 218,270 212,264" fill="none" stroke="url(#c45_belly)" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Curled tufted tail wrapping gently underneath -->
+      <path d="M 244,344 C 282,362 288,390 258,398 C 240,402 224,394 218,384 C 236,386 248,382 252,374" fill="url(#c45_dragon)" stroke="#0D2A28" stroke-width="1.3"/>
+      <polygon points="218,384 204,376 212,390 202,394 218,396" fill="url(#c45_belly)"/>
+      <!-- Peaceful horned dragon head resting gently near left-top of seedpod -->
+      <g transform="translate(158,202) rotate(22)">
+        <path d="M -28,2 C -14,-16 18,-18 36,-4 C 46,4 44,16 30,20 C 12,24 -16,22 -28,12 Z" fill="url(#c45_dragon)" stroke="#0D2A28" stroke-width="1.4"/>
+        <!-- Swept golden horns -->
+        <path d="M -14,-10 Q -36,-32 -48,-24 Q -32,-14 -16,-4 Z" fill="url(#c45_belly)" stroke="#5E3C12" stroke-width="0.9"/>
+        <path d="M -2,-14 Q -18,-36 -28,-32 Q -18,-18 -6,-8 Z" fill="url(#c45_belly)" stroke="#5E3C12" stroke-width="0.9"/>
+        <!-- Serene closed sleeping eye -->
+        <path d="M 6,4 Q 14,10 22,4" fill="none" stroke="#0C2422" stroke-width="2.0" stroke-linecap="round"/>
+        <circle cx="34" cy="8" r="1.4" fill="#0C2422"/>
+        <!-- Tiny warm curl of sleeping breath -->
+        <path d="M 44,12 Q 56,16 58,26 Q 52,30 48,24" fill="none" stroke="#FFEBB0" stroke-width="1.4" opacity="0.65"/>
+      </g>
+      <!-- Folded front dragon paw cradling bottom of seedpod -->
+      <path d="M 140,298 Q 154,306 168,300 Q 162,312 146,312 Z" fill="#2A8A7B" stroke="#0E2E2B" stroke-width="1"/>
+    </g>
+
+    <!-- Layer 4: Center Translucent Ivory-Gold Glowing Seedpod & Sprouting Leaf -->
+    <g id="c45_seedpod">
+      <circle cx="182" cy="272" r="46" fill="url(#c45_seed_halo)"/>
+      <!-- Veined petal shell opening slightly -->
+      <path d="M 182,238 C 158,252 154,288 182,306 C 210,288 206,252 182,238 Z" fill="url(#c45_pod)" stroke="#8F7128" stroke-width="1.2" filter="url(#c45_glow)"/>
+      <path d="M 182,238 C 166,260 166,286 182,306" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity="0.7"/>
+      <path d="M 182,238 C 198,260 198,286 182,306" fill="none" stroke="#D1E89B" stroke-width="1.0" opacity="0.7"/>
+      <!-- Luminous sprouting emerald seedling inside -->
+      <path d="M 182,292 Q 182,270 182,254" fill="none" stroke="#24854E" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 182,266 Q 168,258 168,246 Q 180,250 182,266 Z" fill="#52E88C" stroke="#185E37" stroke-width="0.9" filter="url(#c45_glow)"/>
+      <path d="M 182,262 Q 196,254 196,242 Q 184,246 182,262 Z" fill="#7AFFA8" stroke="#185E37" stroke-width="0.9" filter="url(#c45_glow)"/>
+    </g>
+
+    <!-- Layer 5: Floating Fireflies & Golden Pollen -->
+    <circle cx="78" cy="128" r="2.2" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <circle cx="284" cy="146" r="2.0" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <circle cx="112" cy="182" r="1.8" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <circle cx="254" cy="198" r="2.4" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <circle cx="68" cy="294" r="2.0" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <circle cx="296" cy="308" r="2.2" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <circle cx="108" cy="384" r="1.9" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <circle cx="262" cy="376" r="1.8" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <circle cx="164" cy="114" r="1.7" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <circle cx="218" cy="134" r="1.9" fill="#FFE88A" filter="url(#c45_glow)"/>
+    <polygon points="188.50,232.00 183.13,233.13 182.00,238.50 180.87,233.13 175.50,232.00 180.87,230.87 182.00,225.50 183.13,230.87" fill="#FFFDF0"/>
+  </g>
+  <!-- Art-Nouveau Double-Inked Border -->
+  <g id="c45_border">
+    <path d="M 0,0 H 360 V 500 H 0 Z M 32,18 H 328 A 14,14 0 0 1 342,32 V 468 A 14,14 0 0 1 328,482 H 32 A 14,14 0 0 1 18,468 V 32 A 14,14 0 0 1 32,18 Z" fill="#102B26" fill-rule="evenodd"/>
+    <rect x="6" y="6" width="348" height="488" rx="18" fill="none" stroke="#071714" stroke-width="2.0"/>
+    <rect x="11" y="11" width="338" height="478" rx="16" fill="none" stroke="#D9A84C" stroke-width="1.15" opacity="0.9"/>
+    <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#071714" stroke-width="2.2"/>
+    <rect x="21.5" y="21.5" width="317" height="457" rx="11.5" fill="none" stroke="#D9A84C" stroke-width="0.9" opacity="0.7"/>
+    <!-- Corners -->
+    <g>
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#D9A84C" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#4AC4A4" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#D9A84C" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#D9A84C" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#102B26"/>
+      <circle cx="28" cy="28" r="2.1" fill="#4AC4A4"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#D9A84C" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#D9A84C" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#D9A84C"/>
+      <circle cx="18" cy="71" r="1.7" fill="#D9A84C"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#D9A84C" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#D9A84C" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE99C"/></g>
+    <g transform="translate(360,0) scale(-1,1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#D9A84C" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#4AC4A4" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#D9A84C" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#D9A84C" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#102B26"/>
+      <circle cx="28" cy="28" r="2.1" fill="#4AC4A4"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#D9A84C" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#D9A84C" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#D9A84C"/>
+      <circle cx="18" cy="71" r="1.7" fill="#D9A84C"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#D9A84C" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#D9A84C" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE99C"/></g>
+    <g transform="translate(0,500) scale(1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#D9A84C" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#4AC4A4" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#D9A84C" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#D9A84C" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#102B26"/>
+      <circle cx="28" cy="28" r="2.1" fill="#4AC4A4"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#D9A84C" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#D9A84C" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#D9A84C"/>
+      <circle cx="18" cy="71" r="1.7" fill="#D9A84C"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#D9A84C" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#D9A84C" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE99C"/></g>
+    <g transform="translate(360,500) scale(-1,-1)">
+      <path d="M 18,62 C 18,34 34,18 62,18" fill="none" stroke="#D9A84C" stroke-width="1.8"/>
+      <path d="M 24,52 C 24,33 33,24 52,24" fill="none" stroke="#4AC4A4" stroke-width="1.0" opacity="0.85"/>
+      <path d="M 21,42 C 26,38 28,28 42,21" fill="none" stroke="#D9A84C" stroke-width="1.2"/>
+      <path d="M 22,22 C 30,22 36,28 36,36 C 28,36 22,30 22,22 Z" fill="#D9A84C" opacity="0.9"/>
+      <path d="M 25,25 C 29,25 32,28 32,32 C 28,32 25,29 25,25 Z" fill="#102B26"/>
+      <circle cx="28" cy="28" r="2.1" fill="#4AC4A4"/>
+      <path d="M 48,18 C 52,13 60,13 65,18 C 60,21 53,21 48,18 Z" fill="#D9A84C" opacity="0.88"/>
+      <path d="M 18,48 C 13,52 13,60 18,65 C 21,60 21,53 18,48 Z" fill="#D9A84C" opacity="0.88"/>
+      <circle cx="71" cy="18" r="1.7" fill="#D9A84C"/>
+      <circle cx="18" cy="71" r="1.7" fill="#D9A84C"/>
+      <path d="M 38,38 C 44,34 48,30 50,24" fill="none" stroke="#D9A84C" stroke-width="1.0" opacity="0.75"/>
+      <path d="M 38,38 C 34,44 30,48 24,50" fill="none" stroke="#D9A84C" stroke-width="1.0" opacity="0.75"/>
+      <circle cx="38" cy="38" r="1.6" fill="#FFE99C"/></g>
+    <!-- Mid-edge clasps -->
+    <g>
+      <path d="M 164,14 L 180,8 L 196,14 L 180,22 Z" fill="#102B26" stroke="#D9A84C" stroke-width="1.2"/>
+      <polygon points="180,10.5 184,15 180,19.5 176,15" fill="#FFE99C"/>
+      <circle cx="156" cy="14" r="1.4" fill="#D9A84C"/>
+      <circle cx="204" cy="14" r="1.4" fill="#D9A84C"/>
+      <path d="M 164,486 L 180,478 L 196,486 L 180,492 Z" fill="#102B26" stroke="#D9A84C" stroke-width="1.2"/>
+      <polygon points="180,480.5 184,485 180,489.5 176,485" fill="#FFE99C"/>
+      <circle cx="156" cy="486" r="1.4" fill="#D9A84C"/>
+      <circle cx="204" cy="486" r="1.4" fill="#D9A84C"/>
+      <polygon points="14,242 18.5,250 14,258 9.5,250" fill="#102B26" stroke="#D9A84C" stroke-width="1.2"/>
+      <circle cx="14" cy="250" r="2.0" fill="#FFE99C"/>
+      <polygon points="346,242 350.5,250 346,258 341.5,250" fill="#102B26" stroke="#D9A84C" stroke-width="1.2"/>
+      <circle cx="346" cy="250" r="2.0" fill="#FFE99C"/>
+    </g>
+  </g>
+</svg>

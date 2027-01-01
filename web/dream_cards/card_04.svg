@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+  <defs>
+    <clipPath id="c04_clip">
+      <rect x="18" y="18" width="324" height="464" rx="14"/>
+    </clipPath>
+    <filter id="c04_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="c04_soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="c04_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b1438"/>
+      <stop offset="38%" stop-color="#7a2c4f"/>
+      <stop offset="72%" stop-color="#d96b38"/>
+      <stop offset="100%" stop-color="#ffcb77"/>
+    </linearGradient>
+    <radialGradient id="c04_sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff4c7"/>
+      <stop offset="55%" stop-color="#ffbd59" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#d96b38" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c04_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="40%" stop-color="#e8b242"/>
+      <stop offset="100%" stop-color="#7d4a11"/>
+    </linearGradient>
+    <linearGradient id="c04_dial" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff6e0"/>
+      <stop offset="100%" stop-color="#dec79b"/>
+    </linearGradient>
+    <linearGradient id="c04_fox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f27a30"/>
+      <stop offset="58%" stop-color="#c94b1e"/>
+      <stop offset="100%" stop-color="#73250f"/>
+    </linearGradient>
+    <linearGradient id="c04_stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#694552"/>
+      <stop offset="100%" stop-color="#211424"/>
+    </linearGradient>
+    <linearGradient id="c04_violin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cf6330"/>
+      <stop offset="55%" stop-color="#872a18"/>
+      <stop offset="100%" stop-color="#47130c"/>
+    </linearGradient>
+    <linearGradient id="c04_frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5d17a"/>
+      <stop offset="50%" stop-color="#a66224"/>
+      <stop offset="100%" stop-color="#f5c66e"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="360" height="500" fill="#211026"/>
+  <g clip-path="url(#c04_clip)">
+
+    <!-- Layer 1: Sunset Amber-Plum Sky -->
+    <rect x="18" y="18" width="324" height="464" fill="url(#c04_sky)"/>
+    <circle cx="192" cy="248" r="130" fill="url(#c04_sun)"/>
+    <circle cx="192" cy="248" r="46" fill="#ffdf8a" opacity="0.88"/>
+    <circle cx="52.9" cy="66.2" r="0.6" fill="#fff3cc" opacity="0.50"/>
+    <circle cx="128.5" cy="65.2" r="0.7" fill="#ffd29e" opacity="0.92"/>
+    <circle cx="53.9" cy="24.8" r="1.3" fill="#fff3cc" opacity="0.98"/>
+    <circle cx="84.7" cy="119.4" r="1.3" fill="#ffd29e" opacity="0.61"/>
+    <circle cx="197.3" cy="52.8" r="1.5" fill="#fff3cc" opacity="0.92"/>
+    <circle cx="49.0" cy="52.3" r="1.0" fill="#ffd29e" opacity="0.68"/>
+    <circle cx="211.5" cy="80.9" r="1.5" fill="#fff3cc" opacity="0.51"/>
+    <circle cx="281.6" cy="54.8" r="1.3" fill="#ffd29e" opacity="0.62"/>
+    <circle cx="237.2" cy="67.5" r="1.4" fill="#ffd29e" opacity="0.70"/>
+    <circle cx="105.6" cy="76.6" r="0.8" fill="#ffd29e" opacity="0.47"/>
+    <circle cx="48.8" cy="126.3" r="1.1" fill="#fff3cc" opacity="0.68"/>
+    <circle cx="184.3" cy="124.5" r="1.4" fill="#ffd29e" opacity="0.92"/>
+    <circle cx="195.8" cy="83.1" r="0.9" fill="#ffd29e" opacity="0.95"/>
+    <circle cx="31.4" cy="95.3" r="1.2" fill="#fff3cc" opacity="0.78"/>
+    <circle cx="328.1" cy="68.6" r="0.9" fill="#fff3cc" opacity="0.67"/>
+    <circle cx="95.8" cy="66.7" r="1.3" fill="#ffd29e" opacity="0.58"/>
+    <circle cx="233.2" cy="67.1" r="0.7" fill="#ffd29e" opacity="0.50"/>
+    <circle cx="68.7" cy="79.0" r="1.4" fill="#fff3cc" opacity="0.76"/>
+    <path d="M166.4,31.5 L167.2,35.6 L171.3,36.4 L167.2,37.2 L166.4,41.3 L165.6,37.2 L161.5,36.4 L165.6,35.6 Z" fill="#ffd29e" opacity="0.92"/>
+    <path d="M173.0,110.8 L174.0,115.6 L178.8,116.6 L174.0,117.6 L173.0,122.4 L172.0,117.6 L167.2,116.6 L172.0,115.6 Z" fill="#fff3cc" opacity="0.92"/>
+    <path d="M187.8,68.1 L188.8,73.2 L193.9,74.2 L188.8,75.2 L187.8,80.3 L186.8,75.2 L181.7,74.2 L186.8,73.2 Z" fill="#ffd29e" opacity="0.92"/>
+    <!-- Layer 2: Distant Layered Dusk Hills -->
+    <path d="M18,286 Q96,246 172,276 Q256,242 342,272 L342,380 L18,380 Z" fill="#6e2e49" opacity="0.72"/>
+    <path d="M18,314 Q112,274 202,302 Q278,278 342,296 L342,410 L18,410 Z" fill="#471e38" opacity="0.88"/>
+
+    <!-- Floating Glowing Musical Ribbons & Notes -->
+    <g fill="none" stroke-linecap="round" filter="url(#c04_soft)">
+      <path d="M214,162 C248,136 286,154 316,104 C326,88 308,68 292,82" stroke="#ffe59e" stroke-width="2.2" opacity="0.88"/>
+      <path d="M208,176 C244,158 292,182 326,136" stroke="#ffbd73" stroke-width="1.3" opacity="0.75"/>
+      <path d="M116,118 C82,92 48,118 32,76" stroke="#ffe59e" stroke-width="1.6" opacity="0.7"/>
+    </g>
+    <!-- Stylized musical notes -->
+    <g fill="#fff0b5">
+      <ellipse cx="268" cy="134" rx="4.5" ry="3.2" transform="rotate(-20 268 134)"/>
+      <line x1="272" y1="133" x2="272" y2="112" stroke="#fff0b5" stroke-width="1.7"/>
+      <path d="M272,112 Q284,114 282,126" fill="none" stroke="#fff0b5" stroke-width="1.7"/>
+
+      <ellipse cx="304" cy="96" rx="4" ry="2.8" transform="rotate(-20 304 96)"/>
+      <line x1="308" y1="95" x2="308" y2="76" stroke="#fff0b5" stroke-width="1.6"/>
+      <ellipse cx="318" cy="90" rx="4" ry="2.8" transform="rotate(-20 318 90)"/>
+      <line x1="322" y1="89" x2="322" y2="70" stroke="#fff0b5" stroke-width="1.6"/>
+      <line x1="308" y1="76" x2="322" y2="70" stroke="#fff0b5" stroke-width="2.4"/>
+
+      <ellipse cx="78" cy="96" rx="3.8" ry="2.6" transform="rotate(-20 78 96)"/>
+      <line x1="81.5" y1="95" x2="81.5" y2="78" stroke="#fff0b5" stroke-width="1.5"/>
+    </g>
+
+    <!-- Layer 3: Distant Cliff Drop & Stone Ledge Pedestal -->
+    <path d="M238,482 L274,404 L342,388 L342,482 Z" fill="#3a1c36" opacity="0.65"/>
+    <path d="M18,342 L252,334 L274,352 L256,482 L18,482 Z" fill="url(#c04_stone)" stroke="#170d1c" stroke-width="1.8"/>
+    <path d="M18,342 L252,334 L274,352 L236,360 L18,360 Z" fill="#8c5c66" opacity="0.65"/>
+    <path d="M46,374 L98,370 M112,398 L164,394 M38,426 L88,422" stroke="#1f1121" stroke-width="1.3" opacity="0.55"/>
+    <path d="M236,360 L228,482" stroke="#170d1c" stroke-width="1.3" opacity="0.4"/>
+
+    <!-- Melting Antique Gold Pocket Watch Draped Over Ledge -->
+    <!-- Brass crown & bow ring -->
+    <path d="M236,304 C252,298 262,314 248,326" fill="none" stroke="url(#c04_gold)" stroke-width="4.2"/>
+    <rect x="230" y="314" width="12" height="10" rx="2" fill="url(#c04_gold)" stroke="#4f2d0a" stroke-width="1.2" transform="rotate(14 236 319)"/>
+    <!-- Melting golden casing -->
+    <path d="M112,332 C136,314 196,310 232,324 C256,334 268,354 266,386 C264,424 238,438 232,456 C228,468 214,466 212,452 C210,432 192,424 184,404 C174,380 144,368 118,356 C100,348 98,340 112,332 Z"
+          fill="url(#c04_gold)" stroke="#4a2b0a" stroke-width="2"/>
+    <!-- Dangling extra molten gold drip -->
+    <path d="M198,420 C198,442 184,446 184,432 C184,422 190,414 198,420 Z" fill="url(#c04_gold)" stroke="#4a2b0a" stroke-width="1.2"/>
+    <circle cx="222" cy="472" r="4.2" fill="url(#c04_gold)"/>
+    <!-- Cream melting dial face -->
+    <path d="M126,332 C152,318 194,316 226,328 C246,336 254,356 252,384 C250,414 232,426 224,440 C216,422 200,412 194,394 C186,372 156,360 132,350 C118,344 116,338 126,332 Z"
+          fill="url(#c04_dial)" stroke="#6e4414" stroke-width="1.3"/>
+    <!-- Bent Roman-like clock ticks -->
+    <g stroke="#3d2410" stroke-width="1.6" stroke-linecap="round">
+      <line x1="176" y1="324" x2="177" y2="332"/><line x1="204" y1="327" x2="200" y2="334"/>
+      <line x1="230" y1="336" x2="223" y2="342"/><line x1="244" y1="358" x2="236" y2="360"/>
+      <line x1="244" y1="388" x2="236" y2="386"/><line x1="230" y1="416" x2="224" y2="408"/>
+      <line x1="208" y1="398" x2="213" y2="392"/><line x1="166" y1="362" x2="172" y2="356"/>
+      <line x1="138" y1="342" x2="146" y2="340"/>
+    </g>
+    <!-- Curved melted watch hands -->
+    <path d="M198,354 C210,362 222,382 224,408" fill="none" stroke="#24130a" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M198,354 C182,352 166,348 152,340" fill="none" stroke="#24130a" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="198" cy="354" r="3.4" fill="#9e621d" stroke="#24130a" stroke-width="1.1"/>
+    <!-- Thin dangling pocket watch chain -->
+    <path d="M250,316 C284,328 292,374 282,424 C276,452 292,474 304,482" fill="none" stroke="#f0c869" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <!-- Layer 3b: Graceful Russet Fox Playing Violin -->
+    <!-- Cast shadow under fox -->
+    <ellipse cx="152" cy="334" rx="44" ry="7" fill="#381d26" opacity="0.48"/>
+    <!-- Sweeping fluffy fox tail -->
+    <path d="M138,298 C96,306 54,284 44,242 C38,218 52,196 64,202 C62,226 76,256 106,266 C122,272 134,274 142,278 Z"
+          fill="url(#c04_fox)" stroke="#3d1409" stroke-width="1.8"/>
+    <!-- White fluffy tail tip -->
+    <path d="M64,202 C52,196 38,218 44,242 C52,232 62,228 66,222 C60,214 62,208 64,202 Z" fill="#fff1d8"/>
+    <!-- Hind legs standing firmly on watch -->
+    <path d="M142,286 L136,332 L150,334 L154,326 L148,324 L154,288 Z" fill="#b8421b" stroke="#3d1409" stroke-width="1.5"/>
+    <path d="M162,286 L166,332 L180,332 L182,324 L174,324 L172,284 Z" fill="url(#c04_fox)" stroke="#3d1409" stroke-width="1.5"/>
+    <!-- Dark socks -->
+    <path d="M136,320 L136,332 L150,334 L154,326 L146,324 Z" fill="#2e1814"/>
+    <path d="M166,320 L166,332 L180,332 L182,324 L174,324 Z" fill="#2e1814"/>
+    <!-- Slender fox torso -->
+    <path d="M138,288 C134,246 146,204 166,184 C180,192 184,224 180,264 C178,278 174,290 166,294 Z"
+          fill="url(#c04_fox)" stroke="#3d1409" stroke-width="1.8"/>
+    <!-- Cream chest fur -->
+    <path d="M166,192 C178,202 182,226 176,248 C166,240 162,220 166,192 Z" fill="#fff0d6"/>
+    <!-- Fox head in proud profile facing right -->
+    <path d="M150,188 C144,172 152,154 168,150 C180,148 192,158 206,164 C198,172 188,180 176,188 Z"
+          fill="url(#c04_fox)" stroke="#3d1409" stroke-width="1.7"/>
+    <!-- White cheek & snout -->
+    <path d="M174,172 C186,172 198,168 206,164 C198,174 186,184 172,186 Z" fill="#fff1d8"/>
+    <!-- Ears -->
+    <polygon points="154,158 148,128 168,150" fill="url(#c04_fox)" stroke="#3d1409" stroke-width="1.6"/>
+    <polygon points="154,154 152,136 164,150" fill="#2e1814"/>
+    <polygon points="168,150 176,124 184,152" fill="url(#c04_fox)" stroke="#3d1409" stroke-width="1.6"/>
+    <polygon points="172,148 176,132 180,149" fill="#ffe6c7"/>
+    <!-- Peaceful closed eye & dark nose -->
+    <path d="M172,162 Q177,158 182,163" fill="none" stroke="#24120c" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="206" cy="164" r="2.8" fill="#1c0e0c"/>
+
+    <!-- Curved Wooden Violin & Bow -->
+    <g transform="translate(194,186) rotate(-14)">
+      <path d="M-24,0 C-24,-10 -8,-12 -2,-6 C4,-12 22,-10 22,0 C22,10 4,12 -2,6 C-8,12 -24,10 -24,0 Z"
+            fill="url(#c04_violin)" stroke="#290b08" stroke-width="1.5"/>
+      <line x1="22" y1="0" x2="54" y2="0" stroke="#2e1812" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="56" cy="0" r="3" fill="#4f2214"/>
+      <line x1="-18" y1="-2" x2="52" y2="-1" stroke="#fff3cf" stroke-width="0.6" opacity="0.8"/>
+      <line x1="-18" y1="2" x2="52" y2="1" stroke="#fff3cf" stroke-width="0.6" opacity="0.8"/>
+      <path d="M-8,-5 L-3,-3 M-8,5 L-3,3" stroke="#240a07" stroke-width="1.1"/>
+      <!-- Bow crossing strings -->
+      <line x1="8" y1="-34" x2="12" y2="38" stroke="#f0c869" stroke-width="1.7" stroke-linecap="round"/>
+      <line x1="6" y1="-30" x2="10" y2="34" stroke="#ffffff" stroke-width="0.7" opacity="0.85"/>
+    </g>
+    <!-- Raised fox arms holding violin & bow -->
+    <path d="M168,214 C188,208 206,196 226,184" fill="none" stroke="#c94b1e" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M174,228 C194,234 206,222 208,214" fill="none" stroke="#e0612a" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="226" cy="184" r="3.4" fill="#2e1814"/>
+    <circle cx="208" cy="214" r="3.4" fill="#2e1814"/>
+
+    <!-- Foreground twilight grass tufts -->
+    <g stroke="#1b0e1e" stroke-width="1.6" fill="none" stroke-linecap="round">
+      <path d="M36,342 C32,324 24,316 20,310"/><path d="M42,342 C46,326 52,318 58,314"/>
+      <path d="M62,342 C58,330 56,324 54,318"/><path d="M294,482 C298,452 314,436 332,428"/>
+      <path d="M312,482 C318,458 326,448 338,442"/>
+    </g>
+  </g>
+
+    <g id="c04_frame_group">
+      <!-- Outer inked surround -->
+      <path d="M0,0 H360 V500 H0 Z M18,32 A14,14 0 0,1 32,18 H328 A14,14 0 0,1 342,32 V468 A14,14 0 0,1 328,482 H32 A14,14 0 0,1 18,468 Z"
+            fill="#211026" fill-rule="evenodd"/>
+      <!-- Double metallic/parchment borders -->
+      <rect x="6" y="6" width="348" height="488" rx="19" fill="none" stroke="url(#c04_frame)" stroke-width="2.6"/>
+      <rect x="12" y="12" width="336" height="476" rx="16" fill="none" stroke="#ffe7ba" stroke-width="0.9" opacity="0.72"/>
+      <rect x="18" y="18" width="324" height="464" rx="14" fill="none" stroke="#1a0c1d" stroke-width="2.2"/>
+      <rect x="20" y="20" width="320" height="460" rx="12.5" fill="none" stroke="url(#c04_frame)" stroke-width="1.3" opacity="0.9"/>
+      
+      <g transform="translate(0,0) scale(1,1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c04_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#f5cb6c" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#f5cb6c" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c04_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#1a0c1d" stroke="#f5cb6c" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#f5cb6c"/>
+        <circle cx="18" cy="48" r="1.8" fill="#f5cb6c"/>
+        <circle cx="64" cy="18" r="1.2" fill="#ffe7ba" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#ffe7ba" opacity="0.7"/>
+      </g>
+      <g transform="translate(360,0) scale(-1,1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c04_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#f5cb6c" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#f5cb6c" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c04_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#1a0c1d" stroke="#f5cb6c" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#f5cb6c"/>
+        <circle cx="18" cy="48" r="1.8" fill="#f5cb6c"/>
+        <circle cx="64" cy="18" r="1.2" fill="#ffe7ba" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#ffe7ba" opacity="0.7"/>
+      </g>
+      <g transform="translate(0,500) scale(1,-1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c04_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#f5cb6c" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#f5cb6c" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c04_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#1a0c1d" stroke="#f5cb6c" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#f5cb6c"/>
+        <circle cx="18" cy="48" r="1.8" fill="#f5cb6c"/>
+        <circle cx="64" cy="18" r="1.2" fill="#ffe7ba" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#ffe7ba" opacity="0.7"/>
+      </g>
+      <g transform="translate(360,500) scale(-1,-1)">
+        <path d="M12,48 C12,24 24,12 48,12" fill="none" stroke="url(#c04_frame)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18,56 C18,34 26,20 56,18" fill="none" stroke="#f5cb6c" stroke-width="1.0" opacity="0.85"/>
+        <path d="M22,22 C28,22 33,27 33,33 C27,33 22,28 22,22 Z" fill="#f5cb6c" opacity="0.9"/>
+        <path d="M16,38 C16,28 28,16 38,16 C31,21 21,31 16,38 Z" fill="url(#c04_frame)" opacity="0.85"/>
+        <circle cx="24" cy="24" r="3.1" fill="#1a0c1d" stroke="#f5cb6c" stroke-width="1.1"/>
+        <circle cx="48" cy="18" r="1.8" fill="#f5cb6c"/>
+        <circle cx="18" cy="48" r="1.8" fill="#f5cb6c"/>
+        <circle cx="64" cy="18" r="1.2" fill="#ffe7ba" opacity="0.7"/>
+        <circle cx="18" cy="64" r="1.2" fill="#ffe7ba" opacity="0.7"/>
+      </g>
+      
+      <path d="M180,9 L190,15 L180,21 L170,15 Z" fill="url(#c04_frame)" stroke="#1a0c1d" stroke-width="1.2"/>
+      <circle cx="180" cy="15" r="2.2" fill="#ffe7ba"/>
+      <path d="M142,15 L164,15 M196,15 L218,15" stroke="#f5cb6c" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M180,479 L190,485 L180,491 L170,485 Z" fill="url(#c04_frame)" stroke="#1a0c1d" stroke-width="1.2"/>
+      <circle cx="180" cy="485" r="2.2" fill="#ffe7ba"/>
+      <path d="M142,485 L164,485 M196,485 L218,485" stroke="#f5cb6c" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M11,250 L16,241 L21,250 L16,259 Z" fill="url(#c04_frame)" stroke="#1a0c1d" stroke-width="1.1"/>
+      <path d="M339,250 L344,241 L349,250 L344,259 Z" fill="url(#c04_frame)" stroke="#1a0c1d" stroke-width="1.1"/>
+    
+    </g>
+</svg>
