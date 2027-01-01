@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <clipPath id="ch_clip"><circle cx="80" cy="80" r="61"/></clipPath>
+    <radialGradient id="ch_bg" cx="0.5" cy="0.36" r="0.72">
+      <stop offset="0%" stop-color="#e05a3a"/>
+      <stop offset="58%" stop-color="#9e1c24"/>
+      <stop offset="100%" stop-color="#470c14"/>
+    </radialGradient>
+    <linearGradient id="ch_rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2bd"/>
+      <stop offset="28%" stop-color="#f4b41a"/>
+      <stop offset="58%" stop-color="#9e6108"/>
+      <stop offset="82%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#704204"/>
+    </linearGradient>
+    <linearGradient id="ch_gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.00"/>
+    </linearGradient>
+    <filter id="ch_sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#06080a" flood-opacity="0.55"/>
+    </filter>
+    <filter id="ch_glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="ch_marble" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfc2ac"/>
+      <stop offset="45%" stop-color="#faf3e3"/>
+      <stop offset="100%" stop-color="#9e8e74"/>
+    </linearGradient>
+    <linearGradient id="ch_brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9c5e08"/>
+      <stop offset="40%" stop-color="#ffe596"/>
+      <stop offset="100%" stop-color="#804904"/>
+    </linearGradient>
+    <linearGradient id="ch_sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe694"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Drop-shadow & Ornate Beveled Metallic Medallion Base -->
+  <circle cx="80" cy="83" r="74" fill="#070a0b" opacity="0.48"/>
+  <circle cx="80" cy="80" r="73" fill="url(#ch_rim)" stroke="#140e0b" stroke-width="2.6"/>
+  <circle cx="80" cy="80" r="64.5" fill="#211408" stroke="#ffe8a3" stroke-width="1.2"/>
+  <circle cx="148.5" cy="80.0" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="143.3" cy="106.2" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="128.4" cy="128.4" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="106.2" cy="143.3" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="80.0" cy="148.5" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="53.8" cy="143.3" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="31.6" cy="128.4" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="16.7" cy="106.2" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="11.5" cy="80.0" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="16.7" cy="53.8" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="31.6" cy="31.6" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="53.8" cy="16.7" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="80.0" cy="11.5" r="2.6" fill="#faf2df" stroke="#593503" stroke-width="0.6"/><circle cx="106.2" cy="16.7" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="128.4" cy="31.6" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/><circle cx="143.3" cy="53.8" r="1.5" fill="#fff0b5" stroke="#593503" stroke-width="0.6"/>
+  <!-- Enameled Clipped Scene -->
+  <g clip-path="url(#ch_clip)">
+    <circle cx="80" cy="80" r="61" fill="url(#ch_bg)"/>
+    <polygon points="90.0,80.0 148.0,79.9 146.6,93.6 89.8,82.0" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="89.2,83.8 142.9,105.9 136.3,118.1 88.3,85.6" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="87.1,87.1 128.2,128.0 117.5,136.8 85.5,88.3" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="83.8,89.2 106.2,142.8 92.9,146.8 81.9,89.8" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="80.0,90.0 80.1,148.0 66.4,146.6 78.0,89.8" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="76.2,89.2 54.1,142.9 41.9,136.3 74.4,88.3" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="72.9,87.1 32.0,128.2 23.2,117.5 71.7,85.5" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="70.8,83.8 17.2,106.2 13.2,92.9 70.2,81.9" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="70.0,80.0 12.0,80.1 13.4,66.4 70.2,78.0" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="70.8,76.2 17.1,54.1 23.7,41.9 71.7,74.4" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="72.9,72.9 31.8,32.0 42.5,23.2 74.5,71.7" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="76.2,70.8 53.8,17.2 67.1,13.2 78.1,70.2" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="80.0,70.0 79.9,12.0 93.6,13.4 82.0,70.2" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="83.8,70.8 105.9,17.1 118.1,23.7 85.6,71.7" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="87.1,72.9 128.0,31.8 136.8,42.5 88.3,74.5" fill="#ffe8a3" opacity="0.14"/>
+<polygon points="89.2,76.2 142.8,53.8 146.8,67.1 89.8,78.1" fill="#ffe8a3" opacity="0.14"/>
+    <circle cx="80" cy="80" r="55" fill="none" stroke="#ffe8a3" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.45"/>
+        <!-- Classical Fluted Marble Column behind left -->
+    <g transform="translate(52,86) rotate(-10)">
+      <rect x="-13" y="-36" width="26" height="72" fill="url(#ch_marble)" stroke="#140e0b" stroke-width="1.5"/>
+      <line x1="-6" y1="-34" x2="-6" y2="34" stroke="#8a7a62" stroke-width="1.4"/>
+      <line x1="0" y1="-34" x2="0" y2="34" stroke="#8a7a62" stroke-width="1.4"/>
+      <line x1="6" y1="-34" x2="6" y2="34" stroke="#8a7a62" stroke-width="1.4"/>
+      <rect x="-18" y="-42" width="36" height="8" rx="2" fill="url(#ch_marble)" stroke="#140e0b" stroke-width="1.4"/>
+      <circle cx="-15" cy="-36" r="4.5" fill="#faf2df" stroke="#140e0b" stroke-width="1.2"/>
+      <circle cx="15" cy="-36" r="4.5" fill="#faf2df" stroke="#140e0b" stroke-width="1.2"/>
+      <rect x="-17" y="34" width="34" height="7" rx="1.5" fill="url(#ch_marble)" stroke="#140e0b" stroke-width="1.4"/>
+    </g>
+    <!-- Symmetrical Laurel Wreath -->
+    <path d="M51.7,122.2 L46.9,118.0 L42.8,113.0 L39.4,107.6 L36.8,101.7 L35.0,95.6 L34.1,89.2 L34.1,82.8 L35.0,76.4 L36.8,70.3 L39.4,64.4 L42.8,59.0 L46.9,54.0" fill="none" stroke="#ffb703" stroke-width="1.8" stroke-linecap="round"/>
+<ellipse cx="42.8" cy="118.1" rx="5.9" ry="2.5" transform="rotate(188.4 42.8 118.1)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="47.0" cy="113.9" rx="5.9" ry="2.5" transform="rotate(260.4 47.0 113.9)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="35.0" cy="106.4" rx="6.5" ry="2.7" transform="rotate(204.4 35.0 106.4)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="40.6" cy="103.3" rx="6.5" ry="2.7" transform="rotate(276.4 40.6 103.3)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="30.7" cy="92.9" rx="7.0" ry="3.0" transform="rotate(220.4 30.7 92.9)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="37.6" cy="91.3" rx="7.0" ry="3.0" transform="rotate(292.4 37.6 91.3)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="30.7" cy="79.0" rx="7.1" ry="3.0" transform="rotate(236.4 30.7 79.0)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="37.8" cy="79.3" rx="7.1" ry="3.0" transform="rotate(308.4 37.8 79.3)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="34.7" cy="66.1" rx="6.6" ry="2.8" transform="rotate(252.4 34.7 66.1)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="40.9" cy="68.2" rx="6.6" ry="2.8" transform="rotate(324.4 40.9 68.2)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="41.9" cy="54.9" rx="6.0" ry="2.5" transform="rotate(268.4 41.9 54.9)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="46.9" cy="58.3" rx="6.0" ry="2.5" transform="rotate(340.4 46.9 58.3)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+    <path d="M108.3,122.2 L113.1,118.0 L117.2,113.0 L120.6,107.6 L123.2,101.7 L125.0,95.6 L125.9,89.2 L125.9,82.8 L125.0,76.4 L123.2,70.3 L120.6,64.4 L117.2,59.0 L113.1,54.0" fill="none" stroke="#ffb703" stroke-width="1.8" stroke-linecap="round"/>
+<ellipse cx="111.3" cy="123.8" rx="5.9" ry="2.5" transform="rotate(99.6 111.3 123.8)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="107.2" cy="119.6" rx="5.9" ry="2.5" transform="rotate(171.6 107.2 119.6)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="120.6" cy="114.2" rx="6.5" ry="2.7" transform="rotate(83.6 120.6 114.2)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="115.0" cy="111.0" rx="6.5" ry="2.7" transform="rotate(155.6 115.0 111.0)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="127.0" cy="102.3" rx="7.0" ry="3.0" transform="rotate(67.6 127.0 102.3)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="120.2" cy="100.7" rx="7.0" ry="3.0" transform="rotate(139.6 120.2 100.7)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="129.7" cy="88.8" rx="7.1" ry="3.0" transform="rotate(51.6 129.7 88.8)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="122.6" cy="89.1" rx="7.1" ry="3.0" transform="rotate(123.6 122.6 89.1)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="128.2" cy="74.7" rx="6.6" ry="2.8" transform="rotate(35.6 128.2 74.7)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="122.0" cy="76.8" rx="6.6" ry="2.8" transform="rotate(107.6 122.0 76.8)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="122.8" cy="61.7" rx="6.0" ry="2.5" transform="rotate(19.6 122.8 61.7)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+<ellipse cx="117.8" cy="65.1" rx="6.0" ry="2.5" transform="rotate(91.6 117.8 65.1)" fill="#ffb703" stroke="#5e3604" stroke-width="0.6" stroke-opacity="0.55"/>
+    <!-- Antique Golden Hourglass -->
+    <g transform="translate(88,81)" filter="url(#ch_sh)">
+      <line x1="-18" y1="-32" x2="-18" y2="32" stroke="url(#ch_brass)" stroke-width="3.2"/>
+      <line x1="18" y1="-32" x2="18" y2="32" stroke="url(#ch_brass)" stroke-width="3.2"/>
+      <path d="M-16,-30 L16,-30 C16,-14 6,-6 2,0 C6,6 16,14 16,30 L-16,30 C-16,14 -6,6 -2,0 C-6,-6 -16,-14 -16,-30 Z"
+            fill="#d9f4ff" fill-opacity="0.48" stroke="#140e0b" stroke-width="1.6"/>
+      <!-- Top & bottom sand -->
+      <path d="M-13,-18 L13,-18 C11,-9 5,-4 0,-2 C-5,-4 -11,-9 -13,-18 Z" fill="url(#ch_sand)"/>
+      <line x1="0" y1="-1" x2="0" y2="21" stroke="#ffd166" stroke-width="1.8"/>
+      <path d="M-14,29 C-8,18 -2,15 0,14 C2,15 8,18 14,29 Z" fill="url(#ch_sand)"/>
+      <!-- Glass glint -->
+      <path d="M-10,-25 C-9,-14 -5,-10 -3,-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+      <!-- Turned brass caps -->
+      <rect x="-23" y="-36" width="46" height="7" rx="3" fill="url(#ch_brass)" stroke="#140e0b" stroke-width="1.5"/>
+      <rect x="-23" y="29" width="46" height="7" rx="3" fill="url(#ch_brass)" stroke="#140e0b" stroke-width="1.5"/>
+    </g>
+    <path d="M118.0,36.0 L119.4,40.6 L124.0,42.0 L119.4,43.4 L118.0,48.0 L116.6,43.4 L112.0,42.0 L116.6,40.6 Z" fill="#ffe8a3" opacity="0.92"/>
+    <path d="M42.0,45.5 L43.1,48.9 L46.5,50.0 L43.1,51.1 L42.0,54.5 L40.9,51.1 L37.5,50.0 L40.9,48.9 Z" fill="#faf2df" opacity="0.92"/>
+    <!-- Enamel glass top specular arc -->
+    <path d="M26,64 C38,24 122,24 134,64 C112,48 48,48 26,64 Z" fill="url(#ch_gloss)"/>
+  </g>
+  <circle cx="80" cy="80" r="61" fill="none" stroke="#ffe8a3" stroke-width="1.4" opacity="0.88"/>
+  <circle cx="80" cy="80" r="59.5" fill="none" stroke="#140e0b" stroke-width="1.2" opacity="0.55"/>
+</svg>

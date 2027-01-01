@@ -7859,5 +7859,1084 @@ body.role-tv[data-game="sort_sprint"] .sp-factory .prompt-headline {
   color: #f8fafc;
 }
 
+/* =====================================================================
+ * Party Pack Bend v3.0.0 — Expressive Typography, Distinct World Flair
+ * (All 12 Games) & WORLD 12: MARATÓN Mexican Fiesta Trivia-Race Stadium
+ * ===================================================================== */
 
+/* Keep outer wrapper card cleanup intact for Maratón too */
+body.role-tv[data-game] .card.maraton-stage {
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* 1. QUIP CLASH — --font-cartoon (Luckiest Guy) + theater curtain energy */
+body[data-game="quip_clash"] {
+  --show-bug-font: var(--font-cartoon);
+}
+body[data-game="quip_clash"] .qc-prompt-banner .prompt-headline,
+body[data-game="quip_clash"] .qc-prompt-banner h1,
+body[data-game="quip_clash"] .qc-prompt-banner h2,
+body[data-game="quip_clash"] .qc-sweep-stamp,
+body.role-player[data-game="quip_clash"] .qc-phone-bubble .phone-prompt {
+  font-family: var(--font-cartoon);
+  letter-spacing: 0.03em;
+  line-height: 1.12;
+}
+body.role-tv[data-game="quip_clash"] .tv-world-scenery::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 38px;
+  background: repeating-linear-gradient(90deg, rgba(127, 29, 29, 0.58) 0 8px, rgba(185, 28, 28, 0.42) 8px 18px);
+  pointer-events: none;
+}
+body.role-tv[data-game="quip_clash"] .tv-world-scenery::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 38px;
+  background: repeating-linear-gradient(90deg, rgba(185, 28, 28, 0.42) 0 10px, rgba(127, 29, 29, 0.58) 10px 18px);
+  pointer-events: none;
+}
+
+/* 2. BLUFFALO — --font-retro70 (Shrikhand) + 70s velvet quiz bezel + CRT sheen */
+body[data-game="bluffalo"] {
+  --show-bug-font: var(--font-retro70);
+}
+body[data-game="bluffalo"] .bf-monitor .prompt-headline,
+body[data-game="bluffalo"] .bf-prompt-box .prompt-headline,
+body[data-game="bluffalo"] .bf-fooled-stamp,
+body.role-player[data-game="bluffalo"] .bf-phone-card .phone-prompt {
+  font-family: var(--font-retro70);
+  line-height: 1.18;
+}
+body[data-game="bluffalo"] .bf-monitor {
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 2px rgba(251, 191, 36, 0.42),
+    inset 0 14px 32px rgba(255, 255, 255, 0.08),
+    0 8px 0 #3f2107;
+}
+
+/* 3. DOODLE DUEL — --font-comic + --font-cartoon + halftone comic panels & burst slam */
+body[data-game="doodle_duel"] {
+  --show-bug-font: var(--font-comic);
+}
+body[data-game="doodle_duel"] .dd-title-banner .prompt-headline,
+body[data-game="doodle_duel"] .dd-title-banner h1,
+body[data-game="doodle_duel"] .dd-underdog-stamp {
+  font-family: var(--font-comic);
+  letter-spacing: 0.04em;
+}
+body[data-game="doodle_duel"] .dd-corner-champ .section-title,
+body[data-game="doodle_duel"] .dd-corner-challenger .section-title,
+body[data-game="doodle_duel"] .dd-corner-tag {
+  font-family: var(--font-cartoon);
+  letter-spacing: 0.03em;
+}
+body[data-game="doodle_duel"] .dd-corner-champ,
+body[data-game="doodle_duel"] .dd-corner-challenger {
+  border: 3px solid #11100f;
+  box-shadow: 6px 6px 0 #11100f;
+  background-image:
+    radial-gradient(circle, rgba(17, 16, 15, 0.14) 1.5px, transparent 2px);
+  background-size: 12px 12px;
+}
+body[data-game="doodle_duel"] .comic-burst-svg {
+  filter: drop-shadow(3px 3px 0 #11100f);
+}
+
+/* 4. VIBE SCALE — --font-bouncy (Boogaloo) + --font-clock (Space Mono) */
+body[data-game="vibe_scale"] {
+  --show-bug-font: var(--font-bouncy);
+}
+body[data-game="vibe_scale"] .vs-lab > .prompt-headline,
+body[data-game="vibe_scale"] .vs-specimen .prompt-headline,
+body[data-game="vibe_scale"] .vs-specimen .section-title,
+body.role-player[data-game="vibe_scale"] .vs-lab.vs-clipboard .phone-prompt {
+  font-family: var(--font-bouncy);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+body[data-game="vibe_scale"] .vs-dial-readout,
+body[data-game="vibe_scale"] .vs-score-num {
+  font-family: var(--font-clock);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. SLIDE SABOTAGE — --font-broadcast (Archivo Black) + --font-clay (Fredoka) */
+body[data-game="slide_sabotage"] {
+  --show-bug-font: var(--font-broadcast);
+}
+body[data-game="slide_sabotage"] .stage-title,
+body[data-game="slide_sabotage"] .prompt-headline,
+body[data-game="slide_sabotage"] .ss-booth-card .section-title {
+  font-family: var(--font-broadcast);
+  letter-spacing: -0.01em;
+}
+body[data-game="slide_sabotage"] .slide-caption,
+body[data-game="slide_sabotage"] .ss-caption {
+  font-family: var(--font-clay);
+}
+
+/* 6. CLUE BABBLE — --font-bouncy (Boogaloo) + --font-hand (Patrick Hand) */
+body[data-game="clue_babble"] {
+  --show-bug-font: var(--font-bouncy);
+}
+body[data-game="clue_babble"] .cb-board .stage-title,
+body[data-game="clue_babble"] .cb-board .prompt-headline,
+body[data-game="clue_babble"] .cb-secret-card .stage-title,
+body[data-game="clue_babble"] .cb-secret-card .prompt-headline {
+  font-family: var(--font-bouncy);
+  letter-spacing: 0.02em;
+}
+body[data-game="clue_babble"] .cb-magnet-clue,
+body[data-game="clue_babble"] .cb-sticky-note {
+  font-family: var(--font-hand);
+}
+
+/* 7. FLEA MARKET — --font-circus (Rye) + --font-storybook + ICONIC BIG-TOP AWNING! */
+body[data-game="flea_market"] {
+  --show-bug-font: var(--font-circus);
+}
+body[data-game="flea_market"] .fm-auction .prompt-headline,
+body[data-game="flea_market"] .fm-auction .stage-title,
+body[data-game="flea_market"] .fm-sold-stamp,
+body[data-game="flea_market"] .fm-lot-card .section-title,
+body.role-player[data-game="flea_market"] .fm-lot-card .phone-prompt {
+  font-family: var(--font-circus);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+body[data-game="flea_market"] .fm-lot-desc,
+body[data-game="flea_market"] .fm-story-text {
+  font-family: var(--font-storybook);
+}
+/* Red & cream striped Circus Big-Top awning canopy + scalloped fringe + carnival bulbs */
+body.role-tv[data-game="flea_market"] .tv-world-scenery::after,
+body[data-game="flea_market"] .fm-awning {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 38px;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 14px 28px, #fef08a 0 3.5px, #b45309 4px, transparent 5px),
+    repeating-linear-gradient(90deg, #b91c1c 0 28px, #fef3c7 28px 56px);
+  background-size: 56px 38px, 100% 30px;
+  background-repeat: repeat-x, no-repeat;
+  background-position: 0 0, 0 0;
+  border-block-end: 3px solid #7f1d1d;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.52));
+}
+body[data-game="flea_market"] .fm-awning {
+  position: relative;
+  border-radius: 12px 12px 0 0;
+  margin-block-end: 0.4rem;
+}
+/* Scalloped bottom valance along TV awning */
+body.role-tv[data-game="flea_market"] .fm-auction::before {
+  content: "";
+  display: block;
+  inline-size: 100%;
+  block-size: 16px;
+  margin-block-end: 0.3rem;
+  background-image:
+    radial-gradient(circle at 14px 0, #b91c1c 0 13px, transparent 14px),
+    radial-gradient(circle at 42px 0, #fef3c7 0 13px, transparent 14px);
+  background-size: 56px 16px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+/* Brass appraisal multiplier badge */
+body[data-game="flea_market"] .fm-multiplier-badge,
+body[data-game="flea_market"] .fm-lot-badge {
+  font-family: var(--font-circus);
+  background: linear-gradient(135deg, #fde68a 0%, #d97706 60%, #92400e 100%);
+  color: #1c1917;
+  border: 2px solid #451a03;
+  outline: 1.5px solid #fef3c7;
+  outline-offset: -3px;
+  box-shadow: 0 3px 0 #1c1917, 0 0 14px rgba(251, 191, 36, 0.42);
+}
+
+/* 8. HOUSEMATE CHAOS — --font-neon (Righteous) + villa glass + golden Boomerang flair */
+body[data-game="housemate_chaos"] {
+  --show-bug-font: var(--font-neon);
+}
+body[data-game="housemate_chaos"] .hc-cam .prompt-headline,
+body[data-game="housemate_chaos"] .hc-cam .stage-title,
+body[data-game="housemate_chaos"] .hc-boomerang-card .prompt-headline {
+  font-family: var(--font-neon);
+  letter-spacing: 0.02em;
+}
+body[data-game="housemate_chaos"] .hc-boomerang-card {
+  border: 3px solid #fde047;
+  box-shadow:
+    0 0 0 2px #11100f,
+    0 0 28px rgba(250, 204, 21, 0.55),
+    6px 6px 0 #11100f;
+}
+
+/* 9. SORT SPRINT — --font-arcade (Bungee Shade) + hazard stripes + streak fire badge */
+body[data-game="sort_sprint"] {
+  --show-bug-font: var(--font-arcade);
+}
+body[data-game="sort_sprint"] .sp-factory .prompt-headline,
+body[data-game="sort_sprint"] .sp-crane-card .phone-prompt {
+  font-family: var(--font-arcade);
+  font-weight: 400;
+  line-height: 1.22;
+}
+body[data-game="sort_sprint"] .sp-streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.64rem;
+  border-radius: 999px;
+  font-family: var(--font-broadcast);
+  background: linear-gradient(135deg, #f97316 0%, #ef4444 65%, #facc15 100%);
+  color: #11100f;
+  border: 2px solid #11100f;
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.55), 3px 3px 0 #070606;
+}
+body.role-tv[data-game="sort_sprint"] .tv-world-scenery::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 46px;
+  inset-inline: 0;
+  block-size: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #facc15 0 16px,
+    #11100f 16px 32px
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* 10. CHORES FROM HELL — --font-sitcom (Emilys Candy) + 1950s UPA off-register print shadow */
+body[data-game="chores_from_hell"] {
+  --show-bug-font: var(--font-sitcom);
+}
+body[data-game="chores_from_hell"] .ch-fridge .stage-title,
+body[data-game="chores_from_hell"] .ch-fridge .section-title,
+body[data-game="chores_from_hell"] .ch-sticky-chore .phone-prompt,
+body[data-game="chores_from_hell"] .ch-sticky-chore .section-title {
+  font-family: var(--font-sitcom);
+  text-shadow:
+    -3px 2px 0 rgba(239, 68, 68, 0.5),
+    3px -2px 0 rgba(6, 182, 212, 0.45);
+}
+body[data-game="chores_from_hell"] .ch-devil-slip {
+  border-color: #11100f;
+  box-shadow:
+    -4px 3px 0 rgba(239, 68, 68, 0.65),
+    4px -3px 0 rgba(6, 182, 212, 0.55),
+    6px 6px 0 #11100f;
+}
+body[data-game="chores_from_hell"] .selfish-banner,
+body[data-game="chores_from_hell"] .ch-fridge .selfish-banner {
+  font-family: var(--font-comic);
+  text-shadow: -2px 1px 0 rgba(6, 182, 212, 0.55), 2px -1px 0 rgba(250, 204, 21, 0.5);
+}
+
+/* 11. DREAM DECK — --font-ornate (Cinzel Decorative) + candlelit gold double-rule tarot frames */
+body[data-game="dream_deck"] {
+  --show-bug-font: var(--font-ornate);
+}
+body[data-game="dream_deck"] .prompt-headline,
+body[data-game="dream_deck"] .stage-title,
+body[data-game="dream_deck"] .section-title,
+body[data-game="dream_deck"] .dream-outcome-banner {
+  font-family: var(--font-ornate);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+body[data-game="dream_deck"] .dream-card-frame {
+  border: 2px solid #e8b954;
+  outline: 1.5px solid rgba(247, 220, 136, 0.72);
+  outline-offset: -6px;
+}
+
+/* =====================================================================
+ * WORLD 12: MARATÓN — Mexican Fiesta Trivia-Race Stadium
+ * Palette: Stadium Emerald #0b3d2e/#06241b, Marigold #fbbf24,
+ *          Fiesta Magenta #e11d48, Turquoise #06b6d4,
+ *          Terracotta #c2410c, Warm Cream #fffbeb
+ * Fonts:   --font-circus (Rye) & --font-cartoon (Luckiest Guy)
+ * ===================================================================== */
+body[data-game="maraton"] {
+  --clock-accent: #fbbf24;
+  --clock-face: #06241b;
+  --cast-accent: #fbbf24;
+  --show-bug-font: var(--font-circus);
+  --mar-emerald: #0b3d2e;
+  --mar-deep: #06241b;
+  --mar-gold: #fbbf24;
+  --mar-magenta: #e11d48;
+  --mar-turq: #06b6d4;
+  --mar-terra: #c2410c;
+  --mar-cream: #fffbeb;
+  background-color: var(--mar-deep);
+  color: var(--mar-cream);
+  font-family: var(--font-clay);
+}
+
+/* Repeating fiesta papel-picado diamond tapestry backdrop */
+body[data-game="maraton"] .stage-bg {
+  background-color: var(--mar-deep);
+  background-image:
+    radial-gradient(ellipse 74% 58% at 50% 24%, rgba(251, 191, 36, 0.16), transparent 64%),
+    radial-gradient(ellipse 84% 72% at 15% 82%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(ellipse 80% 66% at 88% 78%, rgba(225, 29, 72, 0.14), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%2306241b'/%3E%3Cg fill='none' stroke-width='1.2'%3E%3Cpath d='M48 6 L90 48 L48 90 L6 48 Z' stroke='%23fbbf24' stroke-opacity='0.14'/%3E%3Cpath d='M48 22 L74 48 L48 74 L22 48 Z' stroke='%2306b6d4' stroke-opacity='0.11'/%3E%3Ccircle cx='48' cy='48' r='6' stroke='%23e11d48' stroke-opacity='0.14'/%3E%3C/g%3E%3Cg fill='%23fbbf24' fill-opacity='0.16'%3E%3Ccircle cx='48' cy='6' r='2'/%3E%3Ccircle cx='90' cy='48' r='2'/%3E%3Ccircle cx='48' cy='90' r='2'/%3E%3Ccircle cx='6' cy='48' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 96px 96px;
+}
+
+body[data-game="maraton"] .stage-grid {
+  opacity: 0;
+}
+
+body[data-game="maraton"] .stage-backdrop-img {
+  opacity: 0.24;
+  mix-blend-mode: soft-light;
+}
+
+body[data-game="maraton"] .stage-scrim {
+  background: radial-gradient(
+    ellipse 86% 78% at 50% 44%,
+    rgba(6, 36, 27, 0.14) 0%,
+    rgba(4, 20, 15, 0.62) 100%
+  );
+}
+
+/* Fiesta papel-picado top bunting ribbon inside TV scenery */
+body.role-tv[data-game="maraton"] .tv-world-scenery::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 14px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, #e11d48 50%),
+    linear-gradient(-135deg, transparent 50%, #e11d48 50%),
+    linear-gradient(135deg, transparent 50%, #fbbf24 50%),
+    linear-gradient(-135deg, transparent 50%, #06b6d4 50%);
+  background-size: 64px 14px;
+  background-repeat: repeat-x;
+  background-position: 0 0, 16px 0, 32px 0, 48px 0;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+body[data-game="maraton"].role-player .phone-topbar {
+  background: rgba(6, 36, 27, 0.96);
+  border-block-end: 2px solid var(--mar-gold);
+}
+
+body[data-game="maraton"] .prompt-headline,
+body[data-game="maraton"] .stage-title,
+body[data-game="maraton"] .section-title {
+  font-family: var(--font-circus);
+  color: var(--mar-gold);
+  text-shadow: 0 3px 0 rgba(4, 20, 15, 0.88);
+}
+
+/* Main Stage Shell (fits cleanly inside 1280x720 main#stage-main!) */
+.maraton-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  inline-size: 100%;
+  max-inline-size: 1180px;
+  max-block-size: 100%;
+  min-block-size: 0;
+  margin-inline: auto;
+  padding: 0.15rem 0.25rem;
+}
+
+/* Stadium Race Track Ribbon */
+.maraton-track-wrap {
+  position: relative;
+  inline-size: 100%;
+  padding: 0.35rem 0.65rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(11, 61, 46, 0.92) 0%, rgba(6, 36, 27, 0.96) 100%);
+  border: 2.5px solid var(--mar-gold);
+  box-shadow: 0 4px 0 #041711, inset 0 1px 0 rgba(255, 251, 235, 0.2);
+}
+
+.maraton-track-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 118px;
+}
+
+.maraton-ignorancia-ring {
+  transform-origin: center center;
+  transform-box: fill-box;
+}
+
+/* Category Selector Grid (TV 3x2, Phone 2x3) */
+.maraton-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  inline-size: 100%;
+}
+
+body.role-player[data-game="maraton"] .maraton-cat-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (max-width: 720px) {
+  .maraton-cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.maraton-cat-card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 16px;
+  background: linear-gradient(165deg, #0f523e 0%, #07291f 100%);
+  color: var(--mar-cream);
+  border: 3px solid var(--mar-gold);
+  box-shadow: 0 4px 0 #041711, inset 0 1px 0 rgba(255, 251, 235, 0.22);
+  cursor: pointer;
+  text-align: center;
+  min-block-size: 86px;
+  transition:
+    transform 110ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    box-shadow 140ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.maraton-cat-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--mar-turq);
+  box-shadow: 0 6px 0 #041711, 0 0 18px rgba(6, 182, 212, 0.36);
+}
+
+.maraton-cat-card:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #041711;
+}
+
+.maraton-cat-card.is-selected {
+  border-color: #fde047;
+  background: linear-gradient(165deg, #b45309 0%, #78350f 100%);
+  box-shadow: 0 0 0 2.5px #fffbeb, 0 6px 0 #041711;
+}
+
+.maraton-cat-icon {
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--mar-gold);
+  background: var(--mar-cream);
+  padding: 4px;
+  object-fit: contain;
+  display: block;
+}
+
+.maraton-cat-label {
+  font-family: var(--font-cartoon);
+  font-size: clamp(0.88rem, 0.78rem + 0.45vw, 1.08rem);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  color: var(--mar-cream);
+}
+
+/* Difficulty Level Row (1-star Emerald, 2-star Amber, 3-star Magenta) */
+.maraton-lvl-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  inline-size: 100%;
+}
+
+.maraton-lvl-btn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.62rem 0.55rem;
+  border-radius: 14px;
+  border: 3px solid #041711;
+  box-shadow: 0 4px 0 #041711;
+  font-family: var(--font-cartoon);
+  font-size: clamp(0.9rem, 0.8rem + 0.4vw, 1.12rem);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  color: #11100f;
+  transition: transform 100ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+
+.maraton-lvl-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.maraton-lvl-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #041711;
+}
+
+.maraton-lvl-btn[data-level="1"],
+.maraton-lvl-btn.is-lvl-1 {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  color: #06241b;
+}
+
+.maraton-lvl-btn[data-level="2"],
+.maraton-lvl-btn.is-lvl-2 {
+  background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+  color: #1c1917;
+}
+
+.maraton-lvl-btn[data-level="3"],
+.maraton-lvl-btn.is-lvl-3 {
+  background: linear-gradient(180deg, #fb7185 0%, #be123c 100%);
+  color: #fffbeb;
+}
+
+/* Q&A Split Stage (TV 2-col: Framed SVG Art left + Cream Question Card right) */
+.maraton-qa-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  inline-size: 100%;
+  min-block-size: 0;
+  align-items: stretch;
+}
+
+body.role-tv[data-game="maraton"] .maraton-qa-split:has(.maraton-art-card) {
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+}
+
+@supports not selector(:has(*)) {
+  body.role-tv[data-game="maraton"] .maraton-qa-split.has-art {
+    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+  }
+}
+
+.maraton-art-card {
+  display: grid;
+  place-items: center;
+  padding: 0.45rem;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 100%);
+  border: 3px solid var(--mar-gold);
+  outline: 2px solid var(--mar-terra);
+  outline-offset: -6px;
+  box-shadow: 5px 5px 0 #041711;
+  overflow: clip;
+}
+
+.maraton-art-img {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: clamp(140px, 28dvb, 250px);
+  object-fit: contain;
+  display: block;
+}
+
+.maraton-question-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: clamp(0.7rem, 1.6vw, 1.15rem);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  color: #1f2937;
+  border: 3px solid var(--mar-gold);
+  box-shadow: 5px 5px 0 #041711;
+  min-inline-size: 0;
+}
+
+.maraton-question-text {
+  font-family: var(--font-clay);
+  font-size: clamp(1.06rem, 0.9rem + 0.95vw, 1.56rem);
+  font-weight: 700;
+  line-height: 1.26;
+  color: #0f172a;
+  text-wrap: balance;
+}
+
+/* 2x2 Game-Show A/B/C/D Option Tiles */
+.maraton-opts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  inline-size: 100%;
+}
+
+@media (max-width: 560px) {
+  .maraton-opts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.maraton-opt-tile,
+.maraton-opt-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.58rem 0.78rem;
+  border-radius: 14px;
+  border: 2.5px solid #06241b;
+  background: #0b3d2e;
+  color: #fffbeb;
+  box-shadow: 0 4px 0 #041711;
+  font-family: var(--font-clay);
+  font-size: clamp(0.9rem, 0.8rem + 0.45vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+  min-block-size: 50px;
+  transition:
+    transform 100ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+.maraton-opt-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--mar-gold);
+  background: #115e46;
+}
+
+.maraton-opt-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #041711;
+}
+
+.maraton-opt-tile .opt-letter,
+.maraton-opt-btn .opt-letter {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 28px;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 8px;
+  background: var(--mar-gold);
+  color: #11100f;
+  border: 2px solid #11100f;
+  font-family: var(--font-cartoon);
+  font-size: 0.96rem;
+  line-height: 1;
+}
+
+.maraton-opt-tile.is-elim,
+.maraton-opt-btn.is-elim {
+  opacity: 0.38;
+  text-decoration: line-through;
+  background: #1f2937;
+  border-color: #4b5563;
+  cursor: not-allowed;
+}
+
+.maraton-opt-tile.is-correct,
+.maraton-opt-btn.is-correct {
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  color: #fffbeb;
+  border-color: #fde047;
+  box-shadow: 0 0 0 2px #fde047, 0 0 22px rgba(251, 191, 36, 0.58), 0 4px 0 #041711;
+}
+
+.maraton-opt-tile.is-wrong,
+.maraton-opt-btn.is-wrong {
+  background: #9f1239;
+  border-color: #fda4af;
+}
+
+/* ¡ROBO! / STEAL! Crimson & Gold Siren Banner */
+.maraton-steal-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.48rem 1rem;
+  border-radius: 14px;
+  border: 3px solid #fef08a;
+  background: repeating-linear-gradient(
+    -45deg,
+    #be123c 0 18px,
+    #9f1239 18px 36px
+  );
+  color: #fffbeb;
+  font-family: var(--font-cartoon);
+  font-size: clamp(1.06rem, 0.92rem + 0.8vw, 1.48rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #4c0519;
+  box-shadow: 0 0 24px rgba(225, 29, 72, 0.52), 0 4px 0 #041711;
+}
+
+/* Outcome Banners */
+.maraton-outcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 14px;
+  border: 3px solid #041711;
+  box-shadow: 0 4px 0 #041711;
+  font-family: var(--font-cartoon);
+  font-size: clamp(1rem, 0.86rem + 0.7vw, 1.38rem);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.maraton-outcome-banner.is-solo {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #1c1917;
+  border-color: #fffbeb;
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.5), 0 4px 0 #041711;
+}
+
+.maraton-outcome-banner.is-choice {
+  background: linear-gradient(135deg, #22d3ee 0%, #0e7490 100%);
+  color: #fffbeb;
+  border-color: #cffafe;
+}
+
+.maraton-outcome-banner.is-steal {
+  background: linear-gradient(135deg, #fb7185 0%, #be123c 100%);
+  color: #fffbeb;
+  border-color: #fde047;
+}
+
+.maraton-outcome-banner.is-ignorancia {
+  background: linear-gradient(135deg, #4c1d95 0%, #1e1b4b 100%);
+  color: #e9d5ff;
+  border-color: #a855f7;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.42), 0 4px 0 #09061a;
+}
+
+/* Museum/Encyclopedia Citation Plaque (WCAG AAA high contrast!) */
+.maraton-citation-plaque {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef9c3 100%);
+  color: #1f2937;
+  border: 2.5px solid #b45309;
+  outline: 1px solid #fde68a;
+  outline-offset: -4px;
+  box-shadow: 0 3px 0 #041711;
+  font-family: var(--font-storybook);
+  font-size: clamp(0.76rem, 0.7rem + 0.25vw, 0.88rem);
+  line-height: 1.32;
+  max-inline-size: 78ch;
+  margin-inline: auto;
+  text-align: start;
+}
+
+.maraton-citation-plaque strong,
+.maraton-citation-plaque cite {
+  color: #111827;
+  font-weight: 800;
+}
+
+/* Phone Maratón Controls */
+.maraton-solo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  inline-size: 100%;
+}
+
+.maraton-solo-input {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 0.6rem 0.85rem;
+  border-radius: 12px;
+  border: 2.5px solid var(--mar-gold);
+  background: #fffbeb;
+  color: #111827;
+  font-family: var(--font-clay);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.maraton-solo-input::placeholder {
+  color: #6b7280;
+}
+
+.maraton-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+
+.maraton-btn-options,
+.maraton-btn-pass {
+  appearance: none;
+  flex: 1 1 130px;
+  min-block-size: 48px;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  border: 2.5px solid #041711;
+  box-shadow: 0 4px 0 #041711;
+  font-family: var(--font-cartoon);
+  font-size: 0.96rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 100ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+
+.maraton-btn-options {
+  background: linear-gradient(180deg, #22d3ee 0%, #0891b2 100%);
+  color: #082f49;
+}
+
+.maraton-btn-pass {
+  background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+  color: #1c1917;
+}
+
+.maraton-btn-options:active:not(:disabled),
+.maraton-btn-pass:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #041711;
+}
+
+.maraton-goal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.maraton-goal-btn {
+  appearance: none;
+  min-block-size: 44px;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 2px solid var(--mar-gold);
+  background: var(--mar-emerald);
+  color: var(--mar-cream);
+  font-family: var(--font-clock);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 100ms var(--ease-out);
+}
+
+.maraton-goal-btn.is-selected,
+.maraton-goal-btn[aria-pressed="true"] {
+  background: var(--mar-gold);
+  color: #11100f;
+}
+
+/* Reduced-Motion-Gated v3.0.0 World Animations */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-game="maraton"] .maraton-steal-banner {
+    animation: v3-steal-siren 1.05s ease-in-out infinite;
+  }
+
+  body[data-game="maraton"] .maraton-ignorancia-ring {
+    animation: v3-ignorancia-float 2.8s ease-in-out infinite;
+  }
+
+  body[data-game="maraton"] .maraton-opt-tile.is-correct,
+  body[data-game="maraton"] .maraton-opt-btn.is-correct {
+    animation: v3-marquee-pulse 1.8s ease-in-out infinite;
+  }
+
+  body.role-tv[data-game="flea_market"] .fm-awning {
+    animation: v3-pennant-sway 4.2s ease-in-out infinite;
+  }
+
+  body[data-game="doodle_duel"] .comic-burst-svg {
+    animation: v3-comic-burst-pop 340ms var(--ease-spring) both;
+  }
+}
+
+/* ===== v3.0.0 VisualProof Final Polish Overrides ===== */
+body.role-tv #stage-main {
+  position: relative;
+  z-index: 5;
+}
+
+body.role-tv #tv-topbar {
+  position: relative;
+  z-index: 12;
+}
+
+body.role-tv .topbar-controls,
+body.role-tv .topbar-actions,
+body.role-tv .topbar-right,
+body.role-tv .tv-topbar-right,
+body.role-tv .tv-host-dock {
+  background: rgba(12, 11, 16, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 0.22rem 0.56rem;
+  backdrop-filter: blur(8px);
+}
+
+/* Doodle Duel: keep fight ring firmly above .stage-vignette & fast crisp enter */
+body.role-tv[data-game="doodle_duel"] .dd-ring {
+  position: relative;
+  z-index: 6;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring.as-stage-enter {
+  animation-duration: 160ms;
+}
+
+/* Chores from Hell: constrain siren imp icon cleanly beside Family Score meter */
+body[data-game="chores_from_hell"] .ch-siren-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  flex: 0 0 auto;
+}
+
+body[data-game="chores_from_hell"] .ch-siren-imp-svg {
+  inline-size: 28px;
+  block-size: 28px;
+  flex: 0 0 auto;
+  display: block;
+}
+
+/* Flea Market: compact brass multiplier medal + generous hole clearance on price tag */
+body[data-game="flea_market"] .fm-multiplier-badge,
+body[data-game="flea_market"] .fm-mult-ribbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  inline-size: fit-content;
+  max-inline-size: max-content;
+  padding: 0.14rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  line-height: 1.1;
+  font-family: var(--font-circus);
+}
+
+body[data-game="flea_market"] .fm-tag,
+body[data-game="flea_market"] .price-tag {
+  padding-inline-start: 1.55rem;
+}
+
+/* Sort Sprint: give Bungee Shade item text crisp high-contrast ink pill */
+body[data-game="sort_sprint"] .sp-active-item,
+body[data-game="sort_sprint"] .sp-current-card .prompt-headline {
+  color: #11100f;
+}
+
+body[data-game="sort_sprint"] .sp-current-word {
+  display: inline-block;
+  padding: 0.15rem 0.85rem;
+  border-radius: 10px;
+  background: #11100f;
+  color: #fef08a;
+  font-family: var(--font-broadcast);
+  letter-spacing: 0.03em;
+}
+
+/* Doodle Duel: crisp white text on dark comic panels + compact canvas headroom so Artist line breathes */
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ:not(.is-winner),
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger:not(.is-winner) {
+  background-color: #162238;
+  color: #f8fafc;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ:not(.is-winner) .section-title,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger:not(.is-winner) .section-title,
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ:not(.is-winner) .subtitle,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger:not(.is-winner) .subtitle {
+  color: #f8fafc;
+  text-shadow: 0 2px 0 rgba(7, 6, 6, 0.8);
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ.is-winner .section-title,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger.is-winner .section-title,
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ.is-winner .subtitle,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger.is-winner .subtitle {
+  color: #fef9c3;
+  text-shadow: 0 2px 0 rgba(7, 6, 6, 0.9);
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring .dd-matchup .option-card {
+  padding: 0.55rem 0.75rem 0.72rem;
+  gap: 0.34rem;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring .draw-view,
+body.role-tv[data-game="doodle_duel"] .dd-ring .drawing-svg,
+body.role-tv[data-game="doodle_duel"] .dd-ring canvas.drawing-preview {
+  max-block-size: 215px;
+  inline-size: auto;
+  max-inline-size: 215px;
+}
+
+/* Maratón: crisp steal attempts pill & clear strikethrough on eliminated option */
+body[data-game="maraton"] .maraton-steal-banner .pill {
+  font-family: var(--font-broadcast);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+  padding: 0.2rem 0.68rem;
+}
+
+body[data-game="maraton"] .maraton-opt-tile.is-elim,
+body[data-game="maraton"] .maraton-opt-btn.is-elim {
+  text-decoration: line-through;
+  text-decoration-thickness: 2.5px;
+  text-decoration-color: #ef4444;
+  opacity: 0.52;
+}
+
+/* Hub 32-player crowd dock: fit all 32 chips visibly inside the perforated VIP ticket */
+body.role-tv[data-game="lobby"] .hub-player-dock[data-density="crowd"] .hub-player-list {
+  gap: 4px 5px;
+}
+
+body.role-tv[data-game="lobby"] .hub-player-dock[data-density="crowd"] .hub-player-chip {
+  padding: 1px 6px 1px 2px;
+  font-size: 0.66rem;
+  gap: 3px;
+  line-height: 1.15;
+}
+
+body.role-tv[data-game="lobby"] .hub-player-dock[data-density="crowd"] .hub-player-chip img,
+body.role-tv[data-game="lobby"] .hub-player-dock[data-density="crowd"] .hub-player-chip .avatar-badge {
+  inline-size: 16px;
+  block-size: 16px;
+}
 

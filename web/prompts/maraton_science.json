@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "m_sci_1_001",
+    "en": "Which planet in our solar system is known as the Red Planet?",
+    "es": "¿Qué planeta de nuestro sistema solar es conocido como el Planeta Rojo?",
+    "sub_en": "Mars|Venus|Jupiter|Mercury",
+    "sub_es": "Marte|Venus|Júpiter|Mercurio",
+    "extra_en": "Fourth planet, Red Planet || Source: NASA Science — Mars Overview",
+    "extra_es": "Cuarto planeta, Planeta Rojo || Fuente: NASA Ciencia — Descripción de Marte",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_002",
+    "en": "What is the chemical formula for a molecule of pure water?",
+    "es": "¿Cuál es la fórmula química de una molécula de agua pura?",
+    "sub_en": "H2O|CO2|NaCl|O2",
+    "sub_es": "H2O|CO2|NaCl|O2",
+    "extra_en": "Dihydrogen monoxide, two hydrogen one oxygen || Source: IUPAC — Water Chemical Identity",
+    "extra_es": "Monóxido de dihidrógeno, dos H y un O || Fuente: IUPAC — Fórmula química del agua",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_003",
+    "en": "In computing, what does the acronym CPU stand for?",
+    "es": "En informática, ¿qué significan las siglas CPU?",
+    "sub_en": "Central Processing Unit|Computer Power Unit|Core Program Utility|Central Port Unit",
+    "sub_es": "Unidad Central de Procesamiento|Unidad de Poder Computacional|Utilidad Central de Programas|Unidad de Puerto Central",
+    "extra_en": "Processor, computer brain || Source: Intel — What Is a CPU?",
+    "extra_es": "Procesador, cerebro de la computadora || Fuente: Intel — ¿Qué es una CPU?",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_004",
+    "en": "Which planet orbits closest to the Sun?",
+    "es": "¿Qué planeta orbita más cerca del Sol?",
+    "sub_en": "Mercury|Venus|Mars|Earth",
+    "sub_es": "Mercurio|Venus|Marte|Tierra",
+    "extra_en": "First planet, innermost planet || Source: NASA Science — Mercury Facts",
+    "extra_es": "Primer planeta, planeta interior || Fuente: NASA Ciencia — Datos de Mercurio",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_005",
+    "en": "Which gas makes up roughly 78 percent of Earth's dry atmosphere?",
+    "es": "¿Qué gas compone aproximadamente el 78 por ciento de la atmósfera seca terrestre?",
+    "sub_en": "Nitrogen|Oxygen|Carbon dioxide|Argon",
+    "sub_es": "Nitrógeno|Oxígeno|Dióxido de carbono|Argón",
+    "extra_en": "N2, most abundant air gas || Source: NOAA — Composition of the Atmosphere",
+    "extra_es": "N2, gas más abundante del aire || Fuente: NOAA — Composición de la atmósfera",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_006",
+    "en": "Which British computer scientist invented the World Wide Web in 1989?",
+    "es": "¿Qué científico británico inventó la World Wide Web en 1989?",
+    "sub_en": "Tim Berners-Lee|Vint Cerf|Alan Turing|Bill Gates",
+    "sub_es": "Tim Berners-Lee|Vint Cerf|Alan Turing|Bill Gates",
+    "extra_en": "Berners-Lee, CERN web pioneer || Source: CERN — The Birth of the Web",
+    "extra_es": "Berners-Lee, pionero de la web en el CERN || Fuente: CERN — El nacimiento de la Web",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_007",
+    "en": "What is the largest planet in our solar system?",
+    "es": "¿Cuál es el planeta más grande de nuestro sistema solar?",
+    "sub_en": "Jupiter|Saturn|Neptune|Uranus",
+    "sub_es": "Júpiter|Saturno|Neptuno|Urano",
+    "extra_en": "Fifth planet, largest gas giant || Source: NASA Science — Jupiter Overview",
+    "extra_es": "Quinto planeta, gigante gaseoso mayor || Fuente: NASA Ciencia — Descripción de Júpiter",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_008",
+    "en": "Which gas do humans inhale to support cellular respiration?",
+    "es": "¿Qué gas inhalamos los humanos para sostener la respiración celular?",
+    "sub_en": "Oxygen|Nitrogen|Helium|Carbon monoxide",
+    "sub_es": "Oxígeno|Nitrógeno|Helio|Monóxido de carbono",
+    "extra_en": "O2, vital atmospheric gas || Source: NIH MedlinePlus — How Your Lungs Work",
+    "extra_es": "O2, gas respiratorio esencial || Fuente: NIH MedlinePlus — Cómo funcionan los pulmones",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_009",
+    "en": "Which base-2 number system do digital computers use internally?",
+    "es": "¿Qué sistema numérico de base 2 usan internamente las computadoras?",
+    "sub_en": "Binary|Decimal|Hexadecimal|Octal",
+    "sub_es": "Binario|Decimal|Hexadecimal|Octal",
+    "extra_en": "Ones and zeros, base 2 || Source: Britannica — Binary Number System",
+    "extra_es": "Ceros y unos, sistema base 2 || Fuente: Britannica — Sistema binario",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_010",
+    "en": "Which planet is famous for its bright, extensive ring system?",
+    "es": "¿Qué planeta es famoso por su brillante y extenso sistema de anillos?",
+    "sub_en": "Saturn|Uranus|Neptune|Jupiter",
+    "sub_es": "Saturno|Urano|Neptuno|Júpiter",
+    "extra_en": "Sixth planet, ringed gas giant || Source: NASA Science — Saturn Overview",
+    "extra_es": "Sexto planeta, gigante con anillos || Fuente: NASA Ciencia — Descripción de Saturno",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_011",
+    "en": "By what process do green plants convert sunlight into chemical energy?",
+    "es": "¿Qué proceso usan las plantas verdes para convertir luz solar en energía?",
+    "sub_en": "Photosynthesis|Fermentation|Evaporation|Respiration",
+    "sub_es": "Fotosíntesis|Fermentación|Evaporación|Respiración",
+    "extra_en": "Light-driven sugar production || Source: Smithsonian Science — What Is Photosynthesis?",
+    "extra_es": "Síntesis de glucosa con luz solar || Fuente: Smithsonian Ciencia — ¿Qué es la fotosíntesis?",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_012",
+    "en": "What is the smallest basic unit of digital information?",
+    "es": "¿Cuál es la unidad básica más pequeña de información digital?",
+    "sub_en": "Bit|Byte|Pixel|Nibble",
+    "sub_es": "Bit|Byte|Píxel|Nibble",
+    "extra_en": "Binary digit, 0 or 1 || Source: NIST — Binary Digit Definition",
+    "extra_es": "Dígito binario, 0 o 1 || Fuente: NIST — Definición de dígito binario",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_013",
+    "en": "What type of celestial object is the Sun?",
+    "es": "¿Qué tipo de objeto celeste es el Sol?",
+    "sub_en": "Star|Planet|Nebula|Comet",
+    "sub_es": "Estrella|Planeta|Nebulosa|Cometa",
+    "extra_en": "G-type main-sequence star, yellow dwarf || Source: NASA Science — Sun Facts",
+    "extra_es": "Enana amarilla, estrella tipo G || Fuente: NASA Ciencia — Datos del Sol",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_014",
+    "en": "Which green pigment allows plants to absorb sunlight?",
+    "es": "¿Qué pigmento verde permite a las plantas absorber la luz del sol?",
+    "sub_en": "Chlorophyll|Hemoglobin|Melanin|Keratin",
+    "sub_es": "Clorofila|Hemoglobina|Melanina|Queratina",
+    "extra_en": "Plant pigment, chloroplast molecule || Source: Britannica — Chlorophyll",
+    "extra_es": "Pigmento vegetal, molécula fotosintética || Fuente: Britannica — Clorofila",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_015",
+    "en": "How many bits make up one standard byte?",
+    "es": "¿Cuántos bits forman un byte estándar?",
+    "sub_en": "8|4|16|10",
+    "sub_es": "8|4|16|10",
+    "extra_en": "Eight bits, octet || Source: IEEE — Standard Byte Definition",
+    "extra_es": "Ocho bits, octeto || Fuente: IEEE — Definición estándar de byte",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_016",
+    "en": "Who was the first human to walk on the Moon?",
+    "es": "¿Quién fue el primer ser humano en caminar sobre la Luna?",
+    "sub_en": "Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins",
+    "sub_es": "Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins",
+    "extra_en": "Armstrong, Apollo 11 commander || Source: NASA History — Apollo 11 Mission Overview",
+    "extra_es": "Armstrong, comandante del Apolo 11 || Fuente: NASA Historia — Misión Apolo 11",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_017",
+    "en": "Which naturally occurring mineral is the hardest on the Mohs scale?",
+    "es": "¿Qué mineral natural es el más duro en la escala de Mohs?",
+    "sub_en": "Diamond|Quartz|Corundum|Topaz",
+    "sub_es": "Diamante|Cuarzo|Corindón|Topacio",
+    "extra_en": "Carbon crystal, hardness 10 || Source: Smithsonian — Diamond Mineral Profile",
+    "extra_es": "Cristal de carbono, dureza 10 || Fuente: Smithsonian — Perfil mineral del diamante",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_018",
+    "en": "Which company released the Windows operating system in 1985?",
+    "es": "¿Qué empresa lanzó el sistema operativo Windows en 1985?",
+    "sub_en": "Microsoft|Apple|IBM|Google",
+    "sub_es": "Microsoft|Apple|IBM|Google",
+    "extra_en": "Microsoft Corporation, Redmond company || Source: Microsoft History — Windows 1.0 Release",
+    "extra_es": "Corporación Microsoft || Fuente: Microsoft Historia — Lanzamiento de Windows",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_019",
+    "en": "Which Soviet satellite became the first artificial satellite in orbit in 1957?",
+    "es": "¿Qué satélite soviético fue el primero en entrar en órbita en 1957?",
+    "sub_en": "Sputnik 1|Vostok 1|Explorer 1|Venera 1",
+    "sub_es": "Sputnik 1|Vostok 1|Explorer 1|Venera 1",
+    "extra_en": "Sputnik, first Earth satellite || Source: NASA History — Sputnik 1",
+    "extra_es": "Sputnik, primer satélite artificial || Fuente: NASA Historia — Sputnik 1",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_020",
+    "en": "What is the largest organ of the human body by surface area and weight?",
+    "es": "¿Cuál es el órgano más grande del cuerpo humano por superficie y peso?",
+    "sub_en": "Skin|Liver|Lungs|Intestine",
+    "sub_es": "Piel|Hígado|Pulmones|Intestino",
+    "extra_en": "Integument, cutaneous organ || Source: Mayo Clinic — Skin Overview",
+    "extra_es": "Órgano cutáneo, sistema tegumentario || Fuente: Mayo Clinic — Anatomía de la piel",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_021",
+    "en": "Which open-source OS kernel was first released by Linus Torvalds in 1991?",
+    "es": "¿Qué núcleo de sistema operativo libre lanzó Linus Torvalds en 1991?",
+    "sub_en": "Linux|macOS|Solaris|FreeDOS",
+    "sub_es": "Linux|macOS|Solaris|FreeDOS",
+    "extra_en": "Linux kernel, GNU/Linux core || Source: Linux Foundation — History of Linux",
+    "extra_es": "Núcleo Linux, kernel libre || Fuente: Linux Foundation — Historia de Linux",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_022",
+    "en": "What is the name of the galaxy that contains our solar system?",
+    "es": "¿Cómo se llama la galaxia donde se encuentra nuestro sistema solar?",
+    "sub_en": "Milky Way|Andromeda|Triangulum|Whirlpool",
+    "sub_es": "Vía Láctea|Andrómeda|Triángulo|Remolino",
+    "extra_en": "Our home galaxy, barred spiral galaxy || Source: NASA Science — Our Milky Way Galaxy",
+    "extra_es": "Nuestra galaxia, galaxia espiral barrada || Fuente: NASA Ciencia — La Vía Láctea",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_023",
+    "en": "Which muscular organ pumps blood continuously through the human body?",
+    "es": "¿Qué órgano muscular bombea sangre sin parar por el cuerpo humano?",
+    "sub_en": "Heart|Liver|Kidney|Spleen",
+    "sub_es": "Corazón|Hígado|Riñón|Bazo",
+    "extra_en": "Cardiac pump, myocardium || Source: NIH NHLBI — How the Heart Works",
+    "extra_es": "Bomba cardiaca, miocardio || Fuente: NIH NHLBI — Cómo funciona el corazón",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_024",
+    "en": "Which short-range wireless standard is named after a 10th-century Viking king?",
+    "es": "¿Qué tecnología inalámbrica de corto alcance lleva el apodo de un rey vikingo?",
+    "sub_en": "Bluetooth|Wi-Fi|NFC|Zigbee",
+    "sub_es": "Bluetooth|Wi-Fi|NFC|Zigbee",
+    "extra_en": "Harald Bluetooth standard, BT || Source: Bluetooth SIG — Origin of the Name",
+    "extra_es": "Estándar Bluetooth, Harald Diente Azul || Fuente: Bluetooth SIG — Origen del nombre",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_025",
+    "en": "Which planet is the hottest in our solar system due to its thick atmosphere?",
+    "es": "¿Qué planeta es el más caliente del sistema solar por su densa atmósfera?",
+    "sub_en": "Venus|Mercury|Mars|Jupiter",
+    "sub_es": "Venus|Mercurio|Marte|Júpiter",
+    "extra_en": "Second planet, Earth's twin || Source: NASA Science — Venus Facts",
+    "extra_es": "Segundo planeta, gemelo de la Tierra || Fuente: NASA Ciencia — Datos de Venus",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_026",
+    "en": "Which metal is naturally liquid at standard room temperature?",
+    "es": "¿Qué metal es líquido de forma natural a temperatura ambiente estándar?",
+    "sub_en": "Mercury|Gallium|Lead|Zinc",
+    "sub_es": "Mercurio|Galio|Plomo|Zinc",
+    "extra_en": "Quicksilver, Hg || Source: Royal Society of Chemistry — Mercury",
+    "extra_es": "Azogue, elemento Hg || Fuente: Royal Society of Chemistry — Mercurio",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_027",
+    "en": "Which type of volatile memory holds active programs while a PC is on?",
+    "es": "¿Qué memoria volátil guarda los programas activos mientras la PC está encendida?",
+    "sub_en": "RAM|ROM|SSD|HDD",
+    "sub_es": "RAM|ROM|SSD|HDD",
+    "extra_en": "Random Access Memory, working memory || Source: IEEE — Computer Memory Fundamentals",
+    "extra_es": "Memoria de acceso aleatorio, RAM || Fuente: IEEE — Fundamentos de memoria informática",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_028",
+    "en": "Which recognized major planet orbits farthest from the Sun?",
+    "es": "¿Qué planeta principal reconocido orbita más lejos del Sol?",
+    "sub_en": "Neptune|Uranus|Saturn|Mars",
+    "sub_es": "Neptuno|Urano|Saturno|Marte",
+    "extra_en": "Eighth planet, outermost ice giant || Source: NASA Science — Neptune Overview",
+    "extra_es": "Octavo planeta, gigante helado exterior || Fuente: NASA Ciencia — Descripción de Neptuno",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_029",
+    "en": "How many bones does a typical adult human skeleton contain?",
+    "es": "¿Cuántos huesos tiene típicamente el esqueleto humano adulto?",
+    "sub_en": "206|196|216|256",
+    "sub_es": "206|196|216|256",
+    "extra_en": "Two hundred six, 206 bones || Source: NIH — Human Skeletal System Overview",
+    "extra_es": "Doscientos seis huesos || Fuente: NIH — Sistema esquelético humano",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_030",
+    "en": "Which global satellite system provides positioning and timing on smartphones?",
+    "es": "¿Qué sistema satelital global brinda ubicación y hora precisa en celulares?",
+    "sub_en": "GPS|GSM|HTTP|DNS",
+    "sub_es": "GPS|GSM|HTTP|DNS",
+    "extra_en": "Global Positioning System, Navstar || Source: U.S. Space Force — GPS.gov Overview",
+    "extra_es": "Sistema de Posicionamiento Global || Fuente: GPS.gov — Descripción general del GPS",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_031",
+    "en": "Which object was reclassified from a planet to a dwarf planet in 2006?",
+    "es": "¿Qué astro fue reclasificado de planeta a planeta enano en 2006?",
+    "sub_en": "Pluto|Ceres|Eris|Sedna",
+    "sub_es": "Plutón|Ceres|Eris|Sedna",
+    "extra_en": "Kuiper Belt dwarf planet, ex-ninth planet || Source: IAU — Definition of a Planet in the Solar System (2006)",
+    "extra_es": "Exnoveno planeta, planeta enano || Fuente: UAI — Resolución sobre definición de planeta (2006)",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_032",
+    "en": "Which organelle generates most of a eukaryotic cell's usable energy?",
+    "es": "¿Qué orgánulo genera la mayor parte de la energía útil de la célula?",
+    "sub_en": "Mitochondria|Golgi apparatus|Lysosome|Vacuole",
+    "sub_es": "Mitocondria|Aparato de Golgi|Lisosoma|Vacuola",
+    "extra_en": "Mitochondrion, cell powerhouse || Source: NIH NHGRI — Mitochondria",
+    "extra_es": "Central energética celular || Fuente: NIH NHGRI — Mitocondria",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_033",
+    "en": "Which tiny semiconductor switch acts as the building block of modern chips?",
+    "es": "¿Qué diminuto interruptor semiconductor es la base de los chips modernos?",
+    "sub_en": "Transistor|Inductor|Transformer|Fuse",
+    "sub_es": "Transistor|Inductor|Transformador|Fusible",
+    "extra_en": "Solid-state switch, electronic amplifier || Source: IEEE — Birth of the Transistor",
+    "extra_es": "Interruptor semiconductor, amplificador || Fuente: IEEE — Nacimiento del transistor",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_034",
+    "en": "What force keeps the planets in orbit around the Sun?",
+    "es": "¿Qué fuerza mantiene a los planetas orbitando alrededor del Sol?",
+    "sub_en": "Gravity|Magnetism|Friction|Radiation pressure",
+    "sub_es": "Gravedad|Magnetismo|Fricción|Presión de radiación",
+    "extra_en": "Gravitational pull, gravitation || Source: NASA Science — What Is Gravity?",
+    "extra_es": "Atracción gravitatoria, gravitación || Fuente: NASA Ciencia — ¿Qué es la gravedad?",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_035",
+    "en": "What force slows objects down when two touching surfaces slide past each other?",
+    "es": "¿Qué fuerza frena los objetos cuando dos superficies se rozan al deslizarse?",
+    "sub_en": "Friction|Gravity|Buoyancy|Inertia",
+    "sub_es": "Fricción|Gravedad|Flotabilidad|Inercia",
+    "extra_en": "Kinetic resistance, rubbing force || Source: Britannica — Friction Physics",
+    "extra_es": "Rozamiento, resistencia superficial || Fuente: Britannica — Física de la fricción",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_036",
+    "en": "Which programming language created by Guido van Rossum is named after a British comedy troupe?",
+    "es": "¿Qué lenguaje creado por Guido van Rossum lleva el nombre de un grupo cómico británico?",
+    "sub_en": "Python|Ruby|Perl|Cobra",
+    "sub_es": "Python|Ruby|Perl|Cobra",
+    "extra_en": "Monty Python inspired language, Python 3 || Source: Python Software Foundation — General FAQ",
+    "extra_es": "Inspirado en Monty Python, Python 3 || Fuente: Python Software Foundation — Preguntas frecuentes",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_037",
+    "en": "Which iconic space telescope was launched aboard Space Shuttle Discovery in 1990?",
+    "es": "¿Qué emblemático telescopio espacial se lanzó en el transbordador Discovery en 1990?",
+    "sub_en": "Hubble Space Telescope|James Webb|Spitzer|Chandra",
+    "sub_es": "Telescopio espacial Hubble|James Webb|Spitzer|Chandra",
+    "extra_en": "Hubble, HST || Source: NASA Science — Hubble Space Telescope",
+    "extra_es": "Hubble, observatorio espacial HST || Fuente: NASA Ciencia — Telescopio espacial Hubble",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_038",
+    "en": "Which English scientist formulated the three laws of motion in 1687?",
+    "es": "¿Qué científico inglés formuló las tres leyes del movimiento en 1687?",
+    "sub_en": "Isaac Newton|Galileo Galilei|Michael Faraday|Robert Hooke",
+    "sub_es": "Isaac Newton|Galileo Galilei|Michael Faraday|Robert Hooke",
+    "extra_en": "Newton, Principia author || Source: Royal Society — Isaac Newton Archive",
+    "extra_es": "Newton, autor de los Principia || Fuente: Royal Society — Archivo de Isaac Newton",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_039",
+    "en": "Which programming language did Sun Microsystems launch in 1995 with a coffee logo?",
+    "es": "¿Qué lenguaje lanzó Sun Microsystems en 1995 con una taza de café como logo?",
+    "sub_en": "Java|JavaScript|C#|Kotlin",
+    "sub_es": "Java|JavaScript|C#|Kotlin",
+    "extra_en": "James Gosling language, JVM language || Source: Oracle — History of Java",
+    "extra_es": "Lenguaje de James Gosling, JVM || Fuente: Oracle — Historia de Java",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_040",
+    "en": "Which star is the closest to Earth after the Sun?",
+    "es": "¿Qué estrella es la más cercana a la Tierra después del Sol?",
+    "sub_en": "Proxima Centauri|Sirius|Betelgeuse|Vega",
+    "sub_es": "Próxima Centauri|Sirio|Betelgeuse|Vega",
+    "extra_en": "Alpha Centauri C, red dwarf neighbor || Source: NASA Science — Proxima Centauri",
+    "extra_es": "Alfa Centauri C, enana roja cercana || Fuente: NASA Ciencia — Próxima Centauri",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_041",
+    "en": "At sea level, at what temperature Celsius does pure water boil?",
+    "es": "Al nivel del mar, ¿a cuántos grados Celsius hierve el agua pura?",
+    "sub_en": "100 °C|90 °C|80 °C|120 °C",
+    "sub_es": "100 °C|90 °C|80 °C|120 °C",
+    "extra_en": "100 degrees, 212 F || Source: NIST — Water Phase Transition Points",
+    "extra_es": "100 grados, punto de ebullición || Fuente: NIST — Puntos de transición del agua",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_042",
+    "en": "What does the networking acronym URL stand for?",
+    "es": "¿Qué significan las siglas URL en direcciones de internet?",
+    "sub_en": "Uniform Resource Locator|Universal Routing Link|User Registry List|Unified Relay Line",
+    "sub_es": "Localizador Uniforme de Recursos|Enlace Universal de Ruteo|Lista de Registro|Línea Unificada",
+    "extra_en": "Web address, link locator || Source: W3C — Web Architecture: URIs and URLs",
+    "extra_es": "Dirección web, localizador de recursos || Fuente: W3C — Arquitectura web: URI y URL",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_043",
+    "en": "What happens during a solar eclipse?",
+    "es": "¿Qué ocurre durante un eclipse solar?",
+    "sub_en": "Moon blocks the Sun|Earth blocks the Moon|Sun enters Earth's shadow|Mars blocks the Sun",
+    "sub_es": "La Luna bloquea al Sol|La Tierra bloquea a la Luna|El Sol entra en sombra|Marte bloquea al Sol",
+    "extra_en": "Moon passes between Earth and Sun || Source: NASA Science — Solar Eclipses",
+    "extra_es": "La Luna se interpone entre Tierra y Sol || Fuente: NASA Ciencia — Eclipses solares",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_044",
+    "en": "At standard pressure, at what temperature Celsius does pure water freeze?",
+    "es": "A presión estándar, ¿a cuántos grados Celsius se congela el agua pura?",
+    "sub_en": "0 °C|-10 °C|4 °C|32 °C",
+    "sub_es": "0 °C|-10 °C|4 °C|32 °C",
+    "extra_en": "Zero degrees, 32 F || Source: NIST — Water Freezing Point",
+    "extra_es": "Cero grados, punto de congelación || Fuente: NIST — Punto de congelación del agua",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_045",
+    "en": "What network security system monitors and filters incoming and outgoing traffic?",
+    "es": "¿Qué sistema de seguridad de red filtra el tráfico entrante y saliente?",
+    "sub_en": "Firewall|Router|Repeater|Modem",
+    "sub_es": "Firewall|Router|Repetidor|Módem",
+    "extra_en": "Cortafuegos, packet filter || Source: NIST — Firewall Definition",
+    "extra_es": "Cortafuegos, barrera de red || Fuente: NIST — Definición de firewall",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_046",
+    "en": "What causes a total lunar eclipse?",
+    "es": "¿Qué provoca un eclipse lunar total?",
+    "sub_en": "Earth's shadow hits the Moon|Moon blocks sunlight|Clouds cover the Moon|Jupiter casts a shadow",
+    "sub_es": "La sombra terrestre cubre la Luna|La Luna bloquea la luz solar|Nubes cubren la Luna|Júpiter proyecta sombra",
+    "extra_en": "Earth passes between Sun and Moon || Source: NASA Science — Lunar Eclipses",
+    "extra_es": "La Tierra pasa entre el Sol y la Luna || Fuente: NASA Ciencia — Eclipses lunares",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_047",
+    "en": "What is the pH value of pure, neutral water at 25 °C?",
+    "es": "¿Cuál es el valor de pH del agua pura y neutra a 25 °C?",
+    "sub_en": "7|0|5|14",
+    "sub_es": "7|0|5|14",
+    "extra_en": "Seven, neutral pH || Source: USGS — pH and Water",
+    "extra_es": "Siete, acidez neutra || Fuente: USGS — El pH y el agua",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_048",
+    "en": "What general term describes harmful software like viruses and spyware?",
+    "es": "¿Qué término general describe programas dañinos como virus y spyware?",
+    "sub_en": "Malware|Firmware|Shareware|Freeware",
+    "sub_es": "Malware|Firmware|Shareware|Freeware",
+    "extra_en": "Malicious software, harmful code || Source: CISA — Understanding Malware",
+    "extra_es": "Software malicioso, código dañino || Fuente: CISA — Guía sobre malware",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_049",
+    "en": "Who was the first woman to travel into space, in June 1963?",
+    "es": "¿Quién fue la primera mujer en viajar al espacio, en junio de 1963?",
+    "sub_en": "Valentina Tereshkova|Sally Ride|Svetlana Savitskaya|Mae Jemison",
+    "sub_es": "Valentina Tereshkova|Sally Ride|Svetlana Savitskaya|Mae Jemison",
+    "extra_en": "Tereshkova, Vostok 6 cosmonaut || Source: ESA — First Woman in Space: Valentina Tereshkova",
+    "extra_es": "Tereshkova, cosmonauta del Vostok 6 || Fuente: ESA — Primera mujer en el espacio: Tereshkova",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_050",
+    "en": "Which gas do plants mainly take in from the air to build sugars?",
+    "es": "¿Qué gas absorben principalmente las plantas del aire para crear azúcares?",
+    "sub_en": "Carbon dioxide|Nitrogen|Hydrogen|Methane",
+    "sub_es": "Dióxido de carbono|Nitrógeno|Hidrógeno|Metano",
+    "extra_en": "CO2, atmospheric carbon gas || Source: Smithsonian Science — Plant Carbon Uptake",
+    "extra_es": "CO2, anhídrido carbónico || Fuente: Smithsonian Ciencia — Captura de carbono vegetal",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_051",
+    "en": "Which American inventor was granted U.S. patent 223,898 for an incandescent lamp in 1880?",
+    "es": "¿Qué inventor obtuvo en 1880 la patente estadounidense 223,898 de la bombilla?",
+    "sub_en": "Thomas Edison|Nikola Tesla|George Westinghouse|Benjamin Franklin",
+    "sub_es": "Thomas Edison|Nikola Tesla|George Westinghouse|Benjamin Franklin",
+    "extra_en": "Edison, Menlo Park inventor || Source: Smithsonian — Edison's Electric Light Patent",
+    "extra_es": "Edison, inventor de Menlo Park || Fuente: Smithsonian — Patente eléctrica de Edison",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_052",
+    "en": "Who became the first human to journey into outer space in 1961?",
+    "es": "¿Quién se convirtió en el primer ser humano en ir al espacio exterior en 1961?",
+    "sub_en": "Yuri Gagarin|Alan Shepard|John Glenn|Neil Armstrong",
+    "sub_es": "Yuri Gagarin|Alan Shepard|John Glenn|Neil Armstrong",
+    "extra_en": "Gagarin, Vostok 1 pilot || Source: NASA History — Yuri Gagarin and Vostok 1",
+    "extra_es": "Gagarin, piloto del Vostok 1 || Fuente: NASA Historia — Yuri Gagarin y Vostok 1",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_053",
+    "en": "What is the chemical symbol for gold on the periodic table?",
+    "es": "¿Cuál es el símbolo químico del oro en la tabla periódica?",
+    "sub_en": "Au|Ag|Gd|Go",
+    "sub_es": "Au|Ag|Gd|Go",
+    "extra_en": "Aurum symbol, Au || Source: IUPAC — Periodic Table of Elements",
+    "extra_es": "Del latín aurum, Au || Fuente: IUPAC — Tabla periódica de los elementos",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_054",
+    "en": "Who received the first U.S. patent for the telephone in March 1876?",
+    "es": "¿Quién recibió la primera patente estadounidense del teléfono en marzo de 1876?",
+    "sub_en": "Alexander Graham Bell|Guglielmo Marconi|Samuel Morse|Elisha Gray",
+    "sub_es": "Alexander Graham Bell|Guglielmo Marconi|Samuel Morse|Elisha Gray",
+    "extra_en": "Bell, telephone patent holder || Source: Library of Congress — Bell Telephone Patent",
+    "extra_es": "Bell, titular de la patente telefónica || Fuente: Biblioteca del Congreso — Patente de Bell",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_055",
+    "en": "Which NASA rover landed in Jezero Crater on Mars in February 2021?",
+    "es": "¿Qué rover de la NASA aterrizó en el cráter Jezero de Marte en febrero de 2021?",
+    "sub_en": "Perseverance|Curiosity|Opportunity|Spirit",
+    "sub_es": "Perseverance|Curiosity|Opportunity|Spirit",
+    "extra_en": "Mars 2020 rover, Percy || Source: NASA Science — Mars 2020 Perseverance Rover",
+    "extra_es": "Rover Mars 2020, Perseverance || Fuente: NASA Ciencia — Rover Perseverance Mars 2020",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_056",
+    "en": "What is the largest animal ever known to have lived on Earth?",
+    "es": "¿Cuál es el animal más grande que se sabe ha vivido en la Tierra?",
+    "sub_en": "Blue whale|African elephant|Whale shark|Megalodon",
+    "sub_es": "Ballena azul|Elefante africano|Tiburón ballena|Megalodón",
+    "extra_en": "Balaenoptera musculus, giant mammal || Source: NOAA Fisheries — Blue Whale",
+    "extra_es": "Balaenoptera musculus, cetáceo gigante || Fuente: NOAA Fisheries — Ballena azul",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_057",
+    "en": "Which manufacturing method builds physical objects layer by layer from a digital model?",
+    "es": "¿Qué método fabrica objetos físicos capa por capa desde un modelo digital?",
+    "sub_en": "3D printing|Laser etching|Injection molding|CNC milling",
+    "sub_es": "Impresión 3D|Grabado láser|Moldeo por inyección|Fresado CNC",
+    "extra_en": "Additive manufacturing, 3D fabrication || Source: NIST — Additive Manufacturing Overview",
+    "extra_es": "Manufactura aditiva, impresión tridimensional || Fuente: NIST — Descripción de manufactura aditiva",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_058",
+    "en": "What was the name of NASA's small helicopter that achieved powered flight on Mars?",
+    "es": "¿Cómo se llamó el pequeño helicóptero de la NASA que voló en Marte?",
+    "sub_en": "Ingenuity|Dragonfly|Sojourner|Insight",
+    "sub_es": "Ingenuity|Dragonfly|Sojourner|Insight",
+    "extra_en": "Ginny, Mars helicopter || Source: NASA JPL — Ingenuity Mars Helicopter",
+    "extra_es": "Helicóptero marciano, Ginny || Fuente: NASA JPL — Helicóptero marciano Ingenuity",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_059",
+    "en": "Which colored ring of the eye adjusts the pupil size to control incoming light?",
+    "es": "¿Qué parte de color del ojo ajusta el tamaño de la pupila según la luz?",
+    "sub_en": "Iris|Cornea|Retina|Optic nerve",
+    "sub_es": "Iris|Córnea|Retina|Nervio óptico",
+    "extra_en": "Colored eye muscle, ocular diaphragm || Source: NIH NEI — How the Eyes Work",
+    "extra_es": "Diafragma muscular ocular, iris || Fuente: NIH NEI — Cómo funcionan los ojos",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_060",
+    "en": "What is the most common English keyboard layout named after six top-row keys?",
+    "es": "¿Cómo se llama la distribución de teclado más común nombrada por seis teclas?",
+    "sub_en": "QWERTY|DVORAK|AZERTY|COLEMAK",
+    "sub_es": "QWERTY|DVORAK|AZERTY|COLEMAK",
+    "extra_en": "Standard keyboard layout, Sholes layout || Source: Smithsonian — The QWERTY Keyboard",
+    "extra_es": "Teclado estándar QWERTY || Fuente: Smithsonian — El teclado QWERTY",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_061",
+    "en": "What is the massive anticyclonic storm on Jupiter visible for centuries?",
+    "es": "¿Cómo se llama la enorme tormenta anticiclónica de Júpiter visible por siglos?",
+    "sub_en": "Great Red Spot|Great Dark Spot|Cassini Division|Polar Hexagon",
+    "sub_es": "Gran Mancha Roja|Gran Mancha Oscura|División de Cassini|Hexágono polar",
+    "extra_en": "Jovian giant storm, anticyclone || Source: NASA Science — Jupiter's Great Red Spot",
+    "extra_es": "Gran tormenta joviana, anticiclón || Fuente: NASA Ciencia — La Gran Mancha Roja de Júpiter",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_062",
+    "en": "Which double-helix molecule carries the genetic code of living organisms?",
+    "es": "¿Qué molécula de doble hélice porta el código genético de los seres vivos?",
+    "sub_en": "DNA|ATP|Starch|Insulin",
+    "sub_es": "ADN|ATP|Almidón|Insulina",
+    "extra_en": "Deoxyribonucleic acid, genetic blueprint || Source: NIH NHGRI — Deoxyribonucleic Acid (DNA)",
+    "extra_es": "Ácido desoxirribonucleico, ADN || Fuente: NIH NHGRI — Ácido desoxirribonucleico (ADN)",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_063",
+    "en": "Which web language controls colors, fonts, and visual layout of HTML pages?",
+    "es": "¿Qué lenguaje web controla colores, fuentes y diseño visual de páginas HTML?",
+    "sub_en": "CSS|SQL|JSON|XML",
+    "sub_es": "CSS|SQL|JSON|XML",
+    "extra_en": "Cascading Style Sheets, stylesheets || Source: W3C — CSS Overview",
+    "extra_es": "Hojas de estilo en cascada || Fuente: W3C — Descripción de CSS",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_064",
+    "en": "Which moon of Saturn has a thick golden atmosphere and liquid methane lakes?",
+    "es": "¿Qué luna de Saturno tiene una densa atmósfera dorada y lagos de metano?",
+    "sub_en": "Titan|Europa|Ganymede|Phobos",
+    "sub_es": "Titán|Europa|Ganímedes|Fobos",
+    "extra_en": "Saturn's largest moon, methane world || Source: NASA Science — Titan Overview",
+    "extra_es": "Luna mayor de Saturno, mundo de metano || Fuente: NASA Ciencia — Descripción de Titán",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_065",
+    "en": "Who proposed the theory of evolution by natural selection in 1859?",
+    "es": "¿Quién propuso la teoría de la evolución por selección natural en 1859?",
+    "sub_en": "Charles Darwin|Gregor Mendel|Louis Pasteur|Carl Linnaeus",
+    "sub_es": "Charles Darwin|Gregor Mendel|Louis Pasteur|Carl Linnaeus",
+    "extra_en": "Darwin, Origin of Species author || Source: Smithsonian — Charles Darwin and Evolution",
+    "extra_es": "Darwin, autor de El origen de las especies || Fuente: Smithsonian — Charles Darwin y la evolución",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_066",
+    "en": "Which secure version of HTTP encrypts traffic between browsers and websites?",
+    "es": "¿Qué versión segura de HTTP cifra el tráfico entre navegadores y sitios web?",
+    "sub_en": "HTTPS|FTP|SMTP|Telnet",
+    "sub_es": "HTTPS|FTP|SMTP|Telnet",
+    "extra_en": "HTTP Secure, encrypted web protocol || Source: IETF — RFC 9110 HTTPS Semantics",
+    "extra_es": "HTTP seguro, protocolo web cifrado || Fuente: IETF — RFC 9110 semántica HTTPS",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_067",
+    "en": "What rocky region lies mainly between the orbits of Mars and Jupiter?",
+    "es": "¿Qué región rocosa se ubica principalmente entre las órbitas de Marte y Júpiter?",
+    "sub_en": "Asteroid belt|Kuiper Belt|Oort Cloud|Van Allen belt",
+    "sub_es": "Cinturón de asteroides|Cinturón de Kuiper|Nube de Oort|Cinturón de Van Allen",
+    "extra_en": "Main belt, inner rocky ring || Source: NASA Science — Asteroids Overview",
+    "extra_es": "Cinturón principal, franja rocosa || Fuente: NASA Ciencia — Descripción de asteroides",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_068",
+    "en": "Which pioneering antibiotic did Alexander Fleming discover in 1928?",
+    "es": "¿Qué antibiótico pionero descubrió Alexander Fleming en 1928?",
+    "sub_en": "Penicillin|Amoxicillin|Streptomycin|Aspirin",
+    "sub_es": "Penicilina|Amoxicilina|Estreptomicina|Aspirina",
+    "extra_en": "Mold-derived antibiotic, first antibiotic || Source: Nobel Prize Committee — Alexander Fleming (1945)",
+    "extra_es": "Antibiótico del hongo Penicillium || Fuente: Comité Nobel — Alexander Fleming (1945)",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_069",
+    "en": "What semiconductor light source uses far less power than incandescent bulbs?",
+    "es": "¿Qué fuente de luz semiconductora gasta mucha menos energía que un foco común?",
+    "sub_en": "LED|Halogen|Filament|CRT",
+    "sub_es": "LED|Halógeno|Filamento|CRT",
+    "extra_en": "Light-emitting diode, diode lamp || Source: U.S. Department of Energy — LED Lighting",
+    "extra_es": "Diodo emisor de luz, foco LED || Fuente: Departamento de Energía — Iluminación LED",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_070",
+    "en": "What cosmic object has gravity so strong that not even light can escape?",
+    "es": "¿Qué objeto cósmico tiene una gravedad tan intensa que ni la luz escapa?",
+    "sub_en": "Black hole|White dwarf|Quasar|Red giant",
+    "sub_es": "Agujero negro|Enana blanca|Cuásar|Gigante roja",
+    "extra_en": "Singularity, collapsed star remnant || Source: NASA Science — Black Holes",
+    "extra_es": "Hoyo negro, singularidad gravitacional || Fuente: NASA Ciencia — Agujeros negros",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_071",
+    "en": "Which blood cells transport oxygen from the lungs to body tissues?",
+    "es": "¿Qué células sanguíneas llevan oxígeno de los pulmones a los tejidos?",
+    "sub_en": "Red blood cells|White blood cells|Platelets|Neurons",
+    "sub_es": "Glóbulos rojos|Glóbulos blancos|Plaquetas|Neuronas",
+    "extra_en": "Erythrocytes, hemoglobin cells || Source: NIH NHLBI — Blood Components",
+    "extra_es": "Eritrocitos, hematíes || Fuente: NIH NHLBI — Componentes de la sangre",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_072",
+    "en": "Which 19th-century pioneer wrote the first published algorithm for a mechanical computer?",
+    "es": "¿Qué pionera del siglo XIX escribió el primer algoritmo para una computadora?",
+    "sub_en": "Ada Lovelace|Grace Hopper|Katherine Johnson|Hedy Lamarr",
+    "sub_es": "Ada Lovelace|Grace Hopper|Katherine Johnson|Hedy Lamarr",
+    "extra_en": "Lovelace, Analytical Engine notes || Source: Royal Society — Ada Lovelace Biography",
+    "extra_es": "Lovelace, notas de la Máquina Analítica || Fuente: Royal Society — Biografía de Ada Lovelace",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_073",
+    "en": "What unit measures the distance that light travels in one Earth year?",
+    "es": "¿Qué unidad mide la distancia que recorre la luz en un año terrestre?",
+    "sub_en": "Light-year|Astronomical unit|Parsec|Light-second",
+    "sub_es": "Año luz|Unidad astronómica|Pársec|Segundo luz",
+    "extra_en": "About 9.46 trillion km, ly || Source: NASA Space Place — What Is a Light-Year?",
+    "extra_es": "Unos 9.46 billones de km, distancia lumínica || Fuente: NASA Space Place — ¿Qué es un año luz?",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_074",
+    "en": "Which tiny cell fragments in blood cluster together to form clots?",
+    "es": "¿Qué pequeños fragmentos celulares ayudan a coagular la sangre ante heridas?",
+    "sub_en": "Platelets|Red blood cells|Lymphocytes|Alveoli",
+    "sub_es": "Plaquetas|Glóbulos rojos|Linfocitos|Alvéolos",
+    "extra_en": "Thrombocytes, clotting fragments || Source: Mayo Clinic — Platelets and Clotting",
+    "extra_es": "Trombocitos, coagulación sanguínea || Fuente: Mayo Clinic — Plaquetas y coagulación",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_075",
+    "en": "Which rechargeable battery chemistry powers most modern smartphones and laptops?",
+    "es": "¿Qué tipo de batería recargable alimenta casi todos los celulares y laptops?",
+    "sub_en": "Lithium-ion|Lead-acid|Nickel-iron|Zinc-carbon",
+    "sub_es": "Iones de litio|Plomo-ácido|Níquel-hierro|Zinc-carbón",
+    "extra_en": "Li-ion, lithium battery || Source: Nobel Prize Committee — Lithium-ion Batteries (2019)",
+    "extra_es": "Litio-ión, batería de litio || Fuente: Comité Nobel — Baterías de iones de litio (2019)",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_076",
+    "en": "Which famous comet becomes visible from Earth roughly every 75 to 76 years?",
+    "es": "¿Qué famoso cometa se acerca a la Tierra aproximadamente cada 75 a 76 años?",
+    "sub_en": "Halley's Comet|Hale-Bopp|Shoemaker-Levy 9|Encke",
+    "sub_es": "Cometa Halley|Hale-Bopp|Shoemaker-Levy 9|Encke",
+    "extra_en": "1P/Halley, periodic comet || Source: NASA Science — Halley's Comet",
+    "extra_es": "1P/Halley, cometa periódico || Fuente: NASA Ciencia — Cometa Halley",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_077",
+    "en": "What is the outermost solid rocky layer of planet Earth?",
+    "es": "¿Cómo se llama la capa sólida y rocosa más externa del planeta Tierra?",
+    "sub_en": "Crust|Mantle|Outer core|Inner core",
+    "sub_es": "Corteza|Manto|Núcleo externo|Núcleo interno",
+    "extra_en": "Earth's crust, outer shell || Source: USGS — Inside the Earth",
+    "extra_es": "Corteza terrestre, litosfera superior || Fuente: USGS — Interior de la Tierra",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_078",
+    "en": "What is the smallest addressable glowing dot making up a digital screen image?",
+    "es": "¿Cómo se llama el punto luminoso mínimo que forma una imagen en pantalla?",
+    "sub_en": "Pixel|Vector|Byte|Voxel",
+    "sub_es": "Píxel|Vector|Byte|Vóxel",
+    "extra_en": "Picture element, screen dot || Source: Britannica — Pixel",
+    "extra_es": "Elemento de imagen, punto de pantalla || Fuente: Britannica — Píxel",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_079",
+    "en": "Who was the first American woman to fly in space, in 1983?",
+    "es": "¿Quién fue la primera mujer estadounidense en volar al espacio, en 1983?",
+    "sub_en": "Sally Ride|Judith Resnik|Peggy Whitson|Christa McAuliffe",
+    "sub_es": "Sally Ride|Judith Resnik|Peggy Whitson|Christa McAuliffe",
+    "extra_en": "STS-7 astronaut, Ride || Source: NASA History — Sally Ride Biography",
+    "extra_es": "Astronauta de la misión STS-7, Ride || Fuente: NASA Historia — Biografía de Sally Ride",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_080",
+    "en": "Which instrument is designed specifically to measure temperature?",
+    "es": "¿Qué instrumento se usa específicamente para medir la temperatura?",
+    "sub_en": "Thermometer|Barometer|Anemometer|Hygrometer",
+    "sub_es": "Termómetro|Barómetro|Anemómetro|Higrómetro",
+    "extra_en": "Thermal gauge, temperature meter || Source: NIST — Temperature Measurement Guide",
+    "extra_es": "Medidor térmico, termómetro || Fuente: NIST — Medición de temperatura",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_081",
+    "en": "Which hardware device directs data packets between a home network and the internet?",
+    "es": "¿Qué equipo dirige paquetes de datos entre una red doméstica e internet?",
+    "sub_en": "Router|Monitor|Scanner|Projector",
+    "sub_es": "Router|Monitor|Escáner|Proyector",
+    "extra_en": "Network router, Wi-Fi gateway || Source: IEEE — How Routers Work",
+    "extra_es": "Enrutador, módem-router || Fuente: IEEE — Cómo funcionan los routers",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_082",
+    "en": "Which moon of Jupiter is the largest moon in the entire solar system?",
+    "es": "¿Qué luna de Júpiter es la más grande de todo el sistema solar?",
+    "sub_en": "Ganymede|Titan|Callisto|Io",
+    "sub_es": "Ganímedes|Titán|Calisto|Ío",
+    "extra_en": "Jupiter III, largest natural satellite || Source: NASA Science — Ganymede Facts",
+    "extra_es": "Júpiter III, satélite natural mayor || Fuente: NASA Ciencia — Datos de Ganímedes",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_083",
+    "en": "Which instrument measures atmospheric air pressure?",
+    "es": "¿Qué instrumento sirve para medir la presión atmosférica del aire?",
+    "sub_en": "Barometer|Thermometer|Altimeter|Odometer",
+    "sub_es": "Barómetro|Termómetro|Altímetro|Odómetro",
+    "extra_en": "Air pressure gauge, weather barometer || Source: NOAA — Atmospheric Pressure and Barometers",
+    "extra_es": "Medidor de presión del aire || Fuente: NOAA — Presión atmosférica y barómetros",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_084",
+    "en": "Which universal plug-and-play connector standardized PC peripherals in 1996?",
+    "es": "¿Qué conector universal estandarizó la conexión de periféricos en PC desde 1996?",
+    "sub_en": "USB|VGA|PS/2|SCSI",
+    "sub_es": "USB|VGA|PS/2|SCSI",
+    "extra_en": "Universal Serial Bus, USB port || Source: USB-IF — History of USB",
+    "extra_es": "Bus serie universal, puerto USB || Fuente: USB-IF — Historia del USB",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_085",
+    "en": "Which star appears brightest in Earth's night sky?",
+    "es": "¿Qué estrella es la más brillante del cielo nocturno terrestre?",
+    "sub_en": "Sirius|Polaris|Betelgeuse|Aldebaran",
+    "sub_es": "Sirio|Polaris|Betelgeuse|Aldebarán",
+    "extra_en": "Alpha Canis Majoris, Dog Star || Source: Britannica — Sirius Star",
+    "extra_es": "Alfa Canis Majoris, estrella perro || Fuente: Britannica — Estrella Sirio",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_086",
+    "en": "What is the process where liquid water turns into water vapor?",
+    "es": "¿Cómo se llama el proceso en que el agua líquida se convierte en vapor?",
+    "sub_en": "Evaporation|Condensation|Freezing|Deposition",
+    "sub_es": "Evaporación|Condensación|Congelación|Deposición",
+    "extra_en": "Vaporization at surface, drying || Source: USGS — Water Cycle: Evaporation",
+    "extra_es": "Paso de líquido a gas, evaporación || Fuente: USGS — Ciclo del agua: evaporación",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_087",
+    "en": "Which 2D square barcode lets smartphone cameras instantly open links or menus?",
+    "es": "¿Qué código de barras cuadrado 2D deja abrir enlaces al instante con el celular?",
+    "sub_en": "QR code|UPC barcode|ISBN|RFID tag",
+    "sub_es": "Código QR|Código UPC|ISBN|Etiqueta RFID",
+    "extra_en": "Quick Response code, matrix barcode || Source: ISO — QR Code Standard ISO/IEC 18004",
+    "extra_es": "Código de respuesta rápida, QR || Fuente: ISO — Estándar de código QR",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_088",
+    "en": "Which planet rolls around the Sun on its side with an axial tilt near 98 degrees?",
+    "es": "¿Qué planeta gira casi de lado con una inclinación axial cercana a 98 grados?",
+    "sub_en": "Uranus|Neptune|Venus|Saturn",
+    "sub_es": "Urano|Neptuno|Venus|Saturno",
+    "extra_en": "Seventh planet, sideways ice giant || Source: NASA Science — Uranus Facts",
+    "extra_es": "Séptimo planeta, gigante inclinado || Fuente: NASA Ciencia — Datos de Urano",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_089",
+    "en": "What is the smallest unit of an element that keeps its chemical identity?",
+    "es": "¿Cuál es la unidad mínima de un elemento que conserva sus propiedades químicas?",
+    "sub_en": "Atom|Proton|Molecule|Crystal",
+    "sub_es": "Átomo|Protón|Molécula|Cristal",
+    "extra_en": "Elemental unit, single atom || Source: Britannica — Atom Overview",
+    "extra_es": "Unidad elemental, átomo individual || Fuente: Britannica — Descripción del átomo",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_090",
+    "en": "Which device converts sunlight directly into electricity using silicon cells?",
+    "es": "¿Qué dispositivo transforma luz solar directo en electricidad con celdas de silicio?",
+    "sub_en": "Solar panel|Wind turbine|Steam boiler|Battery charger",
+    "sub_es": "Panel solar|Turbina eólica|Caldera de vapor|Cargador",
+    "extra_en": "Photovoltaic panel, PV cell array || Source: U.S. Department of Energy — Solar Photovoltaic Basics",
+    "extra_es": "Celda fotovoltaica, panel fotovoltaico || Fuente: Departamento de Energía — Fundamentos fotovoltaicos",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_091",
+    "en": "Which lunar phase occurs when the entire Earth-facing side of the Moon is lit?",
+    "es": "¿Qué fase lunar ocurre cuando toda la cara visible de la Luna está iluminada?",
+    "sub_en": "Full moon|New moon|First quarter|Waning crescent",
+    "sub_es": "Luna llena|Luna nueva|Cuarto creciente|Menguante",
+    "extra_en": "Plenilune, completely lit Moon || Source: NASA Science — Moon Phases",
+    "extra_es": "Plenilunio, disco lunar completo || Fuente: NASA Ciencia — Fases de la Luna",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_092",
+    "en": "Which vitamin does human skin synthesize when exposed to UV sunlight?",
+    "es": "¿Qué vitamina sintetiza la piel humana al exponerse a la luz solar UV?",
+    "sub_en": "Vitamin D|Vitamin C|Vitamin A|Vitamin K",
+    "sub_es": "Vitamina D|Vitamina C|Vitamina A|Vitamina K",
+    "extra_en": "Sunshine vitamin, cholecalciferol || Source: NIH ODS — Vitamin D Fact Sheet",
+    "extra_es": "Vitamina del sol, calciferol || Fuente: NIH ODS — Hoja informativa de vitamina D",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_093",
+    "en": "Which technology allows software to simulate human tasks like speech and image recognition?",
+    "es": "¿Qué tecnología permite a sistemas simular tareas humanas como voz o visión?",
+    "sub_en": "Artificial intelligence|Disk defragmentation|Packet switching|Overclocking",
+    "sub_es": "Inteligencia artificial|Desfragmentación|Conmutación de paquetes|Overclocking",
+    "extra_en": "AI, machine intelligence || Source: NIST — Artificial Intelligence Basics",
+    "extra_es": "IA, inteligencia artificial || Fuente: NIST — Fundamentos de inteligencia artificial",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_094",
+    "en": "Which massive shield volcano on Mars is the tallest in the solar system?",
+    "es": "¿Qué enorme volcán en escudo de Marte es el más alto del sistema solar?",
+    "sub_en": "Olympus Mons|Mauna Loa|Maxwell Montes|Mount Etna",
+    "sub_es": "Monte Olimpo|Mauna Loa|Montes Maxwell|Monte Etna",
+    "extra_en": "Martian shield volcano, 21.9 km tall || Source: NASA Science — Olympus Mons",
+    "extra_es": "Volcán marciano, 21.9 km de altura || Fuente: NASA Ciencia — Monte Olimpo",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_095",
+    "en": "How many chambers make up a normal human heart?",
+    "es": "¿Cuántas cámaras o cavidades tiene un corazón humano normal?",
+    "sub_en": "4|2|3|6",
+    "sub_es": "4|2|3|6",
+    "extra_en": "Four, two atria and two ventricles || Source: Mayo Clinic — Heart Chambers",
+    "extra_es": "Cuatro, dos aurículas y dos ventrículos || Fuente: Mayo Clinic — Cavidades cardiacas",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_096",
+    "en": "Which standard document format preserves exact layout across computers and printers?",
+    "es": "¿Qué formato de documento conserva el diseño exacto en cualquier equipo?",
+    "sub_en": "PDF|TXT|CSV|WAV",
+    "sub_es": "PDF|TXT|CSV|WAV",
+    "extra_en": "Portable Document Format, ISO 32000 || Source: ISO — PDF Standard ISO 32000",
+    "extra_es": "Formato de documento portátil, PDF || Fuente: ISO — Estándar PDF ISO 32000",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_097",
+    "en": "Which U.S. agency led the Apollo program that landed humans on the Moon?",
+    "es": "¿Qué agencia estadounidense dirigió el programa Apolo hacia la Luna?",
+    "sub_en": "NASA|ESA|NOAA|DARPA",
+    "sub_es": "NASA|ESA|NOAA|DARPA",
+    "extra_en": "National Aeronautics and Space Administration || Source: NASA History — The Apollo Program",
+    "extra_es": "Administración Nacional de Aeronáutica y el Espacio || Fuente: NASA Historia — Programa Apolo",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_1_098",
+    "en": "Which scientist discovered radium and polonium and won two Nobel Prizes?",
+    "es": "¿Qué científica descubrió el radio y el polonio y ganó dos premios Nobel?",
+    "sub_en": "Marie Curie|Lise Meitner|Rosalind Franklin|Dorothy Hodgkin",
+    "sub_es": "Marie Curie|Lise Meitner|Rosalind Franklin|Dorothy Hodgkin",
+    "extra_en": "Curie, Marie Skłodowska Curie || Source: Nobel Prize Committee — Marie Curie",
+    "extra_es": "Curie, física y química franco-polaca || Fuente: Comité Nobel — Marie Curie",
+    "tag": "l1:art_lab_bio"
+  },
+  {
+    "id": "m_sci_1_099",
+    "en": "What handheld pointing device did Douglas Engelbart publicly demo in 1968?",
+    "es": "¿Qué dispositivo apuntador de mano mostró Douglas Engelbart en 1968?",
+    "sub_en": "Computer mouse|Touchscreen|Stylus pen|Trackpad",
+    "sub_es": "Mouse|Pantalla táctil|Lápiz óptico|Trackpad",
+    "extra_en": "Mouse, pointer device || Source: Smithsonian — Engelbart's Computer Mouse",
+    "extra_es": "Ratón de computadora, mouse || Fuente: Smithsonian — El mouse de Engelbart",
+    "tag": "l1:art_tech"
+  },
+  {
+    "id": "m_sci_1_100",
+    "en": "What is the name of Earth's only permanent natural satellite?",
+    "es": "¿Cómo se llama el único satélite natural permanente de la Tierra?",
+    "sub_en": "The Moon|Europa|Phobos|Charon",
+    "sub_es": "La Luna|Europa|Fobos|Caronte",
+    "extra_en": "Luna, Earth's satellite || Source: NASA Science — Earth's Moon",
+    "extra_es": "Luna, satélite terrestre || Fuente: NASA Ciencia — La Luna terrestre",
+    "tag": "l1:art_space"
+  },
+  {
+    "id": "m_sci_2_001",
+    "en": "What is the SI unit for measuring electric current?",
+    "es": "¿Cuál es la unidad del Sistema Internacional para la corriente eléctrica?",
+    "sub_en": "Ampere|Volt|Ohm|Watt",
+    "sub_es": "Amperio|Voltio|Ohmio|Vatio",
+    "extra_en": "Amp, A || Source: BIPM — SI Base Units",
+    "extra_es": "Ampere, símbolo A || Fuente: BIPM — Unidades básicas del SI",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_002",
+    "en": "Which internet system translates human-readable domain names into IP addresses?",
+    "es": "¿Qué sistema de internet traduce nombres de dominio legibles a direcciones IP?",
+    "sub_en": "DNS|DHCP|SMTP|SNMP",
+    "sub_es": "DNS|DHCP|SMTP|SNMP",
+    "extra_en": "Domain Name System, internet phonebook || Source: ICANN — What Is DNS?",
+    "extra_es": "Sistema de Nombres de Dominio || Fuente: ICANN — ¿Qué es DNS?",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_003",
+    "en": "Which infrared space telescope launched on December 25, 2021?",
+    "es": "¿Qué telescopio espacial infrarrojo se lanzó el 25 de diciembre de 2021?",
+    "sub_en": "James Webb Space Telescope|Hubble|Euclid|Nancy Grace Roman",
+    "sub_es": "Telescopio espacial James Webb|Hubble|Euclid|Nancy Grace Roman",
+    "extra_en": "JWST, Webb telescope || Source: NASA Science — James Webb Space Telescope",
+    "extra_es": "JWST, telescopio Webb || Fuente: NASA Ciencia — Telescopio James Webb",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_004",
+    "en": "What is the SI unit of electrical resistance?",
+    "es": "¿Cuál es la unidad del SI para la resistencia eléctrica?",
+    "sub_en": "Ohm|Volt|Farad|Tesla",
+    "sub_es": "Ohmio|Voltio|Faradio|Tesla",
+    "extra_en": "Ω, omega unit || Source: NIST — SI Derived Units",
+    "extra_es": "Ohm, símbolo Ω || Fuente: NIST — Unidades derivadas del SI",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_005",
+    "en": "Which network protocol automatically assigns IP addresses to devices on a LAN?",
+    "es": "¿Qué protocolo asigna automáticamente direcciones IP en una red local?",
+    "sub_en": "DHCP|DNS|BGP|ARP",
+    "sub_es": "DHCP|DNS|BGP|ARP",
+    "extra_en": "Dynamic Host Configuration Protocol || Source: IETF — RFC 2131 DHCP",
+    "extra_es": "Protocolo de configuración dinámica de host || Fuente: IETF — RFC 2131 DHCP",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_006",
+    "en": "Which spacecraft became the first human-made object to enter interstellar space in 2012?",
+    "es": "¿Qué nave fue el primer objeto humano en entrar al espacio interestelar en 2012?",
+    "sub_en": "Voyager 1|Voyager 2|Pioneer 10|New Horizons",
+    "sub_es": "Voyager 1|Voyager 2|Pioneer 10|New Horizons",
+    "extra_en": "Voyager One, NASA interstellar probe || Source: NASA JPL — Voyager 1 Interstellar Mission",
+    "extra_es": "Voyager 1, sonda interestelar || Fuente: NASA JPL — Misión interestelar Voyager 1",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_007",
+    "en": "What is the SI unit of mechanical energy and work?",
+    "es": "¿Cuál es la unidad del SI para energía mecánica y trabajo?",
+    "sub_en": "Joule|Newton|Watt|Pascal",
+    "sub_es": "Julio|Newton|Vatio|Pascal",
+    "extra_en": "J, newton-meter || Source: BIPM — SI Derived Units: Joule",
+    "extra_es": "Joule, símbolo J || Fuente: BIPM — Unidades derivadas del SI: julio",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_008",
+    "en": "Which transport protocol guarantees reliable, ordered delivery of packets?",
+    "es": "¿Qué protocolo de transporte garantiza entrega confiable y ordenada de paquetes?",
+    "sub_en": "TCP|UDP|ICMP|IP",
+    "sub_es": "TCP|UDP|ICMP|IP",
+    "extra_en": "Transmission Control Protocol || Source: IETF — RFC 9293 TCP",
+    "extra_es": "Protocolo de control de transmisión || Fuente: IETF — RFC 9293 TCP",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_009",
+    "en": "What is the point in a planet's orbit closest to the Sun called?",
+    "es": "¿Cómo se llama el punto de la órbita de un planeta más cercano al Sol?",
+    "sub_en": "Perihelion|Aphelion|Perigee|Apogee",
+    "sub_es": "Perihelio|Afelio|Perigeo|Apogeo",
+    "extra_en": "Closest solar approach || Source: NASA Science — Orbital Basics",
+    "extra_es": "Punto orbital más próximo al Sol || Fuente: NASA Ciencia — Conceptos básicos orbitales",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_010",
+    "en": "What is the SI unit of pressure equal to one newton per square meter?",
+    "es": "¿Qué unidad del SI mide presión y equivale a un newton por metro cuadrado?",
+    "sub_en": "Pascal|Bar|Joule|Kelvin",
+    "sub_es": "Pascal|Bar|Julio|Kelvin",
+    "extra_en": "Pa, N/m² || Source: NIST — SI Derived Units: Pascal",
+    "extra_es": "Pa, N/m² || Fuente: NIST — Unidades derivadas del SI: pascal",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_011",
+    "en": "Which lightweight connectionless transport protocol favors speed for live video?",
+    "es": "¿Qué protocolo ligero sin conexión prioriza velocidad para video en vivo?",
+    "sub_en": "UDP|TCP|FTP|SSH",
+    "sub_es": "UDP|TCP|FTP|SSH",
+    "extra_en": "User Datagram Protocol || Source: IETF — RFC 768 UDP",
+    "extra_es": "Protocolo de datagramas de usuario || Fuente: IETF — RFC 768 UDP",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_012",
+    "en": "What is the point in a planet's orbit farthest from the Sun called?",
+    "es": "¿Cómo se llama el punto de la órbita de un planeta más lejano del Sol?",
+    "sub_en": "Aphelion|Perihelion|Apogee|Zenith",
+    "sub_es": "Afelio|Perihelio|Apogeo|Cenit",
+    "extra_en": "Farthest solar distance || Source: NASA Science — Orbital Basics",
+    "extra_es": "Punto orbital más lejano al Sol || Fuente: NASA Ciencia — Conceptos básicos orbitales",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_013",
+    "en": "How many chromosomes are in a typical diploid human somatic cell?",
+    "es": "¿Cuántos cromosomas tiene una célula somática humana diploide normal?",
+    "sub_en": "46|23|44|48",
+    "sub_es": "46|23|44|48",
+    "extra_en": "Forty-six, 23 pairs || Source: NIH NHGRI — Chromosomes Fact Sheet",
+    "extra_es": "Cuarenta y seis, 23 pares || Fuente: NIH NHGRI — Cromosomas humanos",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_014",
+    "en": "How many bits make up a single IPv4 address?",
+    "es": "¿Cuántos bits conforman una dirección IPv4?",
+    "sub_en": "32|16|64|128",
+    "sub_es": "32|16|64|128",
+    "extra_en": "Thirty-two bits, four octets || Source: IETF — RFC 791 IPv4",
+    "extra_es": "Treinta y dos bits, cuatro octetos || Fuente: IETF — RFC 791 IPv4",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_015",
+    "en": "What is the boundary around a black hole beyond which nothing can escape?",
+    "es": "¿Cómo se llama la frontera de un agujero negro tras la cual nada escapa?",
+    "sub_en": "Event horizon|Accretion disk|Photosphere|Roche limit",
+    "sub_es": "Horizonte de sucesos|Disco de acreción|Fotosfera|Límite de Roche",
+    "extra_en": "Point of no return, Schwarzschild boundary || Source: NASA Science — Black Hole Anatomy",
+    "extra_es": "Horizonte de eventos, frontera sin retorno || Fuente: NASA Ciencia — Anatomía de un agujero negro",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_016",
+    "en": "Which enzyme unwinds the DNA double helix during replication?",
+    "es": "¿Qué enzima desenrolla la doble hélice de ADN durante su replicación?",
+    "sub_en": "Helicase|Ligase|Amylase|Lipase",
+    "sub_es": "Helicasa|Ligasa|Amilasa|Lipasa",
+    "extra_en": "DNA helicase, strand zipper || Source: Nature Scitable — DNA Replication",
+    "extra_es": "Helicasa de ADN || Fuente: Nature Scitable — Replicación del ADN",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_017",
+    "en": "How many bits make up a single IPv6 address?",
+    "es": "¿Cuántos bits conforman una dirección IPv6?",
+    "sub_en": "128|32|64|256",
+    "sub_es": "128|32|64|256",
+    "extra_en": "One hundred twenty-eight bits || Source: IETF — RFC 8200 IPv6",
+    "extra_es": "Ciento veintiocho bits || Fuente: IETF — RFC 8200 IPv6",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_018",
+    "en": "Who published a mathematical heliocentric model placing the Sun at the center in 1543?",
+    "es": "¿Quién publicó en 1543 el modelo heliocéntrico con el Sol al centro?",
+    "sub_en": "Nicolaus Copernicus|Tycho Brahe|Claudius Ptolemy|Edmond Halley",
+    "sub_es": "Nicolás Copérnico|Tycho Brahe|Claudio Ptolomeo|Edmond Halley",
+    "extra_en": "Copernicus, De revolutionibus author || Source: Britannica — Nicolaus Copernicus",
+    "extra_es": "Copérnico, autor de De revolutionibus || Fuente: Britannica — Nicolás Copérnico",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_019",
+    "en": "Which type of RNA delivers amino acids to ribosomes during translation?",
+    "es": "¿Qué tipo de ARN lleva aminoácidos a los ribosomas durante la traducción?",
+    "sub_en": "tRNA|mRNA|rRNA|siRNA",
+    "sub_es": "ARNt|ARNm|ARNr|ARNsi",
+    "extra_en": "Transfer RNA, adaptor RNA || Source: NIH NHGRI — Transfer RNA (tRNA)",
+    "extra_es": "ARN de transferencia, tRNA || Fuente: NIH NHGRI — ARN de transferencia",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_020",
+    "en": "Which distributed version control system did Linus Torvalds create in 2005?",
+    "es": "¿Qué sistema distribuido de control de versiones creó Linus Torvalds en 2005?",
+    "sub_en": "Git|Subversion|Mercurial|CVS",
+    "sub_es": "Git|Subversion|Mercurial|CVS",
+    "extra_en": "Git VCS, source tracker || Source: Git SCM — A Short History of Git",
+    "extra_es": "Sistema Git, control de versiones || Fuente: Git SCM — Breve historia de Git",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_021",
+    "en": "Which astronomer formulated the three laws of planetary motion?",
+    "es": "¿Qué astrónomo formuló las tres leyes del movimiento planetario?",
+    "sub_en": "Johannes Kepler|Galileo Galilei|Edwin Hubble|Christiaan Huygens",
+    "sub_es": "Johannes Kepler|Galileo Galilei|Edwin Hubble|Christiaan Huygens",
+    "extra_en": "Kepler, elliptical orbits discoverer || Source: NASA Science — Kepler's Laws of Motion",
+    "extra_es": "Kepler, descubridor de órbitas elípticas || Fuente: NASA Ciencia — Leyes de Kepler",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_022",
+    "en": "Which cellular structure assembles proteins from messenger RNA instructions?",
+    "es": "¿Qué estructura celular ensambla proteínas leyendo el ARN mensajero?",
+    "sub_en": "Ribosome|Peroxisome|Centriole|Flagellum",
+    "sub_es": "Ribosoma|Peroxisoma|Centriolo|Flagelo",
+    "extra_en": "Protein factory organelle || Source: NIH NHGRI — Ribosome",
+    "extra_es": "Fábrica celular de proteínas || Fuente: NIH NHGRI — Ribosoma",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_023",
+    "en": "Which U.S. Navy rear admiral built an early compiler and influenced COBOL?",
+    "es": "¿Qué contraalmirante estadounidense creó un compilador pionero e impulsó COBOL?",
+    "sub_en": "Grace Hopper|Ada Lovelace|Margaret Hamilton|Frances Allen",
+    "sub_es": "Grace Hopper|Ada Lovelace|Margaret Hamilton|Frances Allen",
+    "extra_en": "Hopper, Amazing Grace || Source: Smithsonian — Grace Hopper Profile",
+    "extra_es": "Hopper, pionera de compiladores || Fuente: Smithsonian — Perfil de Grace Hopper",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_024",
+    "en": "Which dwarf planet is the largest object in the asteroid belt between Mars and Jupiter?",
+    "es": "¿Qué planeta enano es el objeto más grande del cinturón de asteroides?",
+    "sub_en": "Ceres|Vesta|Pallas|Haumea",
+    "sub_es": "Ceres|Vesta|Palas|Haumea",
+    "extra_en": "Inner dwarf planet, 1 Ceres || Source: NASA Science — Ceres Overview",
+    "extra_es": "1 Ceres, planeta enano interior || Fuente: NASA Ciencia — Descripción de Ceres",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_025",
+    "en": "Which cell division produces gametes with half the parent chromosome count?",
+    "es": "¿Qué división celular produce gametos con la mitad de cromosomas?",
+    "sub_en": "Meiosis|Mitosis|Binary fission|Budding",
+    "sub_es": "Meiosis|Mitosis|Fisión binaria|Gemación",
+    "extra_en": "Reduction division, sex-cell division || Source: NIH NHGRI — Meiosis",
+    "extra_es": "División reduccional, células sexuales || Fuente: NIH NHGRI — Meiosis",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_026",
+    "en": "Which mathematician formalized the universal computing machine and cracked Enigma?",
+    "es": "¿Qué matemático formalizó la máquina universal y descifró Enigma?",
+    "sub_en": "Alan Turing|John von Neumann|Kurt Gödel|Alonzo Church",
+    "sub_es": "Alan Turing|John von Neumann|Kurt Gödel|Alonzo Church",
+    "extra_en": "Turing, Bletchley Park pioneer || Source: ACM — A. M. Turing Biography",
+    "extra_es": "Turing, pionero de Bletchley Park || Fuente: ACM — Biografía de Alan Turing",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_027",
+    "en": "What collective name is given to Jupiter's four largest moons discovered in 1610?",
+    "es": "¿Qué nombre reciben las cuatro lunas mayores de Júpiter descubiertas en 1610?",
+    "sub_en": "Galilean moons|Trojan moons|Keplerian moons|Medicean rings",
+    "sub_es": "Lunas galileanas|Lunas troyanas|Lunas keplerianas|Anillos mediceos",
+    "extra_en": "Galilean satellites, Io Europa Ganymede Callisto || Source: NASA Science — Galilean Moons of Jupiter",
+    "extra_es": "Satélites galileanos || Fuente: NASA Ciencia — Lunas galileanas de Júpiter",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_028",
+    "en": "Which Russian chemist published the landmark periodic table in 1869?",
+    "es": "¿Qué químico ruso publicó la célebre tabla periódica en 1869?",
+    "sub_en": "Dmitri Mendeleev|Antoine Lavoisier|John Dalton|Robert Boyle",
+    "sub_es": "Dmitri Mendeléyev|Antoine Lavoisier|John Dalton|Robert Boyle",
+    "extra_en": "Mendeleev, periodic law pioneer || Source: Royal Society of Chemistry — Periodic Table History",
+    "extra_es": "Mendeléyev, padre de la tabla periódica || Fuente: Royal Society of Chemistry — Historia de la tabla",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_029",
+    "en": "Who founded information theory in 1948 and popularized the term 'bit'?",
+    "es": "¿Quién fundó la teoría de la información en 1948 y popularizó el término 'bit'?",
+    "sub_en": "Claude Shannon|Norbert Wiener|Alan Turing|Konrad Zuse",
+    "sub_es": "Claude Shannon|Norbert Wiener|Alan Turing|Konrad Zuse",
+    "extra_en": "Shannon, Bell Labs theorist || Source: IEEE — Claude Shannon: Father of Information Theory",
+    "extra_es": "Shannon, padre de la teoría informacional || Fuente: IEEE — Claude Shannon y la información",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_030",
+    "en": "Which Jovian moon is the most volcanically active body in our solar system?",
+    "es": "¿Qué luna de Júpiter es el cuerpo con mayor actividad volcánica del sistema solar?",
+    "sub_en": "Io|Europa|Enceladus|Titan",
+    "sub_es": "Ío|Europa|Encélado|Titán",
+    "extra_en": "Jupiter I, sulfur volcano moon || Source: NASA Science — Io Overview",
+    "extra_es": "Júpiter I, luna volcánica || Fuente: NASA Ciencia — Descripción de Ío",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_031",
+    "en": "Which chemical element has atomic number 6 and forms the basis of organic life?",
+    "es": "¿Qué elemento químico tiene número atómico 6 y es base de la vida orgánica?",
+    "sub_en": "Carbon|Nitrogen|Oxygen|Boron",
+    "sub_es": "Carbono|Nitrógeno|Oxígeno|Boro",
+    "extra_en": "C, element 6 || Source: IUPAC — Carbon Element Facts",
+    "extra_es": "C, elemento 6 || Fuente: IUPAC — Datos del carbono",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_032",
+    "en": "Which public-key cryptosystem is named after Rivest, Shamir, and Adleman?",
+    "es": "¿Qué criptosistema de clave pública lleva las iniciales de Rivest, Shamir y Adleman?",
+    "sub_en": "RSA|AES|DES|ECC",
+    "sub_es": "RSA|AES|DES|ECC",
+    "extra_en": "RSA encryption, 1977 asymmetric cipher || Source: ACM — 2002 Turing Award: RSA",
+    "extra_es": "Cifrado RSA, algoritmo asimétrico || Fuente: ACM — Premio Turing 2002: RSA",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_033",
+    "en": "Which icy moon of Jupiter likely hides a vast salty ocean beneath its crust?",
+    "es": "¿Qué luna helada de Júpiter oculta probablemente un océano salado bajo el hielo?",
+    "sub_en": "Europa|Io|Miranda|Triton",
+    "sub_es": "Europa|Ío|Miranda|Tritón",
+    "extra_en": "Jupiter II, ocean world moon || Source: NASA Science — Europa Overview",
+    "extra_es": "Júpiter II, luna oceánica || Fuente: NASA Ciencia — Descripción de Europa",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_034",
+    "en": "Which element has the highest electronegativity on the Pauling scale?",
+    "es": "¿Qué elemento posee la mayor electronegatividad en la escala de Pauling?",
+    "sub_en": "Fluorine|Oxygen|Chlorine|Cesium",
+    "sub_es": "Flúor|Oxígeno|Cloro|Cesio",
+    "extra_en": "F, 3.98 Pauling value || Source: Royal Society of Chemistry — Fluorine",
+    "extra_es": "F, valor 3.98 en escala Pauling || Fuente: Royal Society of Chemistry — Flúor",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_035",
+    "en": "Which symmetric block cipher did NIST adopt in 2001 to replace DES?",
+    "es": "¿Qué cifrado simétrico por bloques adoptó NIST en 2001 para reemplazar a DES?",
+    "sub_en": "AES|RSA|SHA-256|RC4",
+    "sub_es": "AES|RSA|SHA-256|RC4",
+    "extra_en": "Advanced Encryption Standard, Rijndael || Source: NIST — FIPS 197 AES Standard",
+    "extra_es": "Estándar de cifrado avanzado, Rijndael || Fuente: NIST — Estándar FIPS 197 AES",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_036",
+    "en": "Which icy Saturnian moon shoots water-ice plumes from cracks near its south pole?",
+    "es": "¿Qué luna helada de Saturno expulsa chorros de hielo desde su polo sur?",
+    "sub_en": "Enceladus|Titan|Rhea|Mimas",
+    "sub_es": "Encélado|Titán|Rea|Mimas",
+    "extra_en": "Saturn II, tiger-stripe geyser moon || Source: NASA Science — Enceladus Overview",
+    "extra_es": "Saturno II, luna con géiseres || Fuente: NASA Ciencia — Descripción de Encélado",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_037",
+    "en": "What phase change turns a solid directly into a gas without melting?",
+    "es": "¿Qué cambio de fase transforma un sólido directo en gas sin derretirse?",
+    "sub_en": "Sublimation|Deposition|Condensation|Distillation",
+    "sub_es": "Sublimación|Deposición|Condensación|Destilación",
+    "extra_en": "Dry-ice transition, solid-to-gas || Source: USGS — Sublimation in the Water Cycle",
+    "extra_es": "Paso directo de sólido a gas || Fuente: USGS — Sublimación en el ciclo del agua",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_038",
+    "en": "Which data structure follows a Last-In, First-Out (LIFO) ordering?",
+    "es": "¿Qué estructura de datos sigue el orden último en entrar, primero en salir (LIFO)?",
+    "sub_en": "Stack|Queue|Heap|Graph",
+    "sub_es": "Pila|Cola|Montículo|Grafo",
+    "extra_en": "LIFO stack, push-pop structure || Source: Britannica — Stack Data Structure",
+    "extra_es": "Pila LIFO, estructura stack || Fuente: Britannica — Estructura de datos pila",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_039",
+    "en": "Which spiral galaxy is the closest major galaxy to the Milky Way?",
+    "es": "¿Qué galaxia espiral es la gran galaxia más cercana a la Vía Láctea?",
+    "sub_en": "Andromeda Galaxy|Sombrero Galaxy|Pinwheel Galaxy|Centaurus A",
+    "sub_es": "Galaxia de Andrómeda|Galaxia del Sombrero|Galaxia del Molinete|Centauro A",
+    "extra_en": "M31, Andromeda || Source: NASA Science — Andromeda Galaxy (M31)",
+    "extra_es": "M31, Andrómeda || Fuente: NASA Ciencia — Galaxia de Andrómeda (M31)",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_040",
+    "en": "Whose law says gas pressure varies inversely with volume at constant temperature?",
+    "es": "¿Qué ley indica que presión y volumen de un gas son inversamente proporcionales?",
+    "sub_en": "Boyle's law|Charles's law|Avogadro's law|Ohm's law",
+    "sub_es": "Ley de Boyle|Ley de Charles|Ley de Avogadro|Ley de Ohm",
+    "extra_en": "Boyle-Mariotte law || Source: Britannica — Boyle's Law",
+    "extra_es": "Ley de Boyle-Mariotte || Fuente: Britannica — Ley de Boyle",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_041",
+    "en": "Which data structure follows a First-In, First-Out (FIFO) ordering?",
+    "es": "¿Qué estructura de datos sigue el orden primero en entrar, primero en salir (FIFO)?",
+    "sub_en": "Queue|Stack|Binary tree|Trie",
+    "sub_es": "Cola|Pila|Árbol binario|Trie",
+    "extra_en": "FIFO queue, waiting-line structure || Source: Britannica — Queue Data Structure",
+    "extra_es": "Cola FIFO, fila de datos || Fuente: Britannica — Estructura de datos cola",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_042",
+    "en": "What apparent shift in a nearby star's position helps astronomers measure distance?",
+    "es": "¿Qué desplazamiento aparente de una estrella ayuda a medir su distancia?",
+    "sub_en": "Parallax|Doppler shift|Refraction|Aberration",
+    "sub_es": "Paralaje|Efecto Doppler|Refracción|Aberración",
+    "extra_en": "Stellar parallax, triangulation shift || Source: ESA — Measuring Distances with Parallax",
+    "extra_es": "Paralaje estelar, triangulación || Fuente: ESA — Midiendo distancias con paralaje",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_043",
+    "en": "Whose law relates gas volume directly to absolute temperature at fixed pressure?",
+    "es": "¿Qué ley relaciona el volumen de un gas con su temperatura a presión constante?",
+    "sub_en": "Charles's law|Boyle's law|Hooke's law|Snell's law",
+    "sub_es": "Ley de Charles|Ley de Boyle|Ley de Hooke|Ley de Snell",
+    "extra_en": "Law of volumes, Gay-Lussac relation || Source: NASA Glenn — Charles's Law",
+    "extra_es": "Ley de los volúmenes, Charles || Fuente: NASA Glenn — Ley de Charles",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_044",
+    "en": "What is the worst-case time complexity of binary search on a sorted array?",
+    "es": "¿Cuál es la complejidad temporal peor en búsqueda binaria sobre un arreglo ordenado?",
+    "sub_en": "O(log n)|O(n)|O(n log n)|O(1)",
+    "sub_es": "O(log n)|O(n)|O(n log n)|O(1)",
+    "extra_en": "Logarithmic time, log n || Source: NIST DADS — Binary Search",
+    "extra_es": "Tiempo logarítmico, log n || Fuente: NIST DADS — Búsqueda binaria",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_045",
+    "en": "What term describes the catastrophic explosion ending a massive star's life?",
+    "es": "¿Qué término describe la explosión catastrófica al final de una estrella masiva?",
+    "sub_en": "Supernova|Nova|Solar flare|Nebulization",
+    "sub_es": "Supernova|Nova|Llamarada solar|Nebulización",
+    "extra_en": "Stellar explosion, Type II blast || Source: NASA Science — Supernovae",
+    "extra_es": "Explosión estelar masiva || Fuente: NASA Ciencia — Supernovas",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_046",
+    "en": "Whose principle states buoyant force equals the weight of displaced fluid?",
+    "es": "¿Qué principio dice que el empuje iguala al peso del fluido desalojado?",
+    "sub_en": "Archimedes' principle|Pascal's law|Bernoulli's principle|Faraday's law",
+    "sub_es": "Principio de Arquímedes|Ley de Pascal|Principio de Bernoulli|Ley de Faraday",
+    "extra_en": "Buoyancy principle, Eureka law || Source: Britannica — Archimedes' Principle",
+    "extra_es": "Principio de flotación, Arquímedes || Fuente: Britannica — Principio de Arquímedes",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_047",
+    "en": "What is the average-case lookup time complexity of a well-sized hash table?",
+    "es": "¿Cuál es la complejidad promedio de búsqueda en una tabla hash bien dimensionada?",
+    "sub_en": "O(1)|O(log n)|O(n)|O(n²)",
+    "sub_es": "O(1)|O(log n)|O(n)|O(n²)",
+    "extra_en": "Constant time, O(1) || Source: NIST DADS — Hash Table",
+    "extra_es": "Tiempo constante, O(1) || Fuente: NIST DADS — Tabla hash",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_048",
+    "en": "What ultra-dense stellar core forms when protons and electrons merge in a supernova?",
+    "es": "¿Qué núcleo estelar ultradenso se forma al colapsar una estrella masiva?",
+    "sub_en": "Neutron star|White dwarf|Brown dwarf|Protostar",
+    "sub_es": "Estrella de neutrones|Enana blanca|Enana marrón|Protoestrella",
+    "extra_en": "Degenerate neutron core || Source: NASA Science — Neutron Stars",
+    "extra_es": "Remanente estelar de neutrones || Fuente: NASA Ciencia — Estrellas de neutrones",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_049",
+    "en": "Which Danish physicist introduced quantized electron orbits in 1913?",
+    "es": "¿Qué físico danés propuso en 1913 órbitas cuantizadas para los electrones?",
+    "sub_en": "Niels Bohr|Erwin Schrödinger|Werner Heisenberg|Max Planck",
+    "sub_es": "Niels Bohr|Erwin Schrödinger|Werner Heisenberg|Max Planck",
+    "extra_en": "Bohr atomic model || Source: Nobel Prize Committee — Niels Bohr (1922)",
+    "extra_es": "Modelo atómico de Bohr || Fuente: Comité Nobel — Niels Bohr (1922)",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_050",
+    "en": "In software architecture, what does the MVC pattern stand for?",
+    "es": "En arquitectura de software, ¿qué significa el patrón MVC?",
+    "sub_en": "Model-View-Controller|Memory-Virtual-Cache|Module-Version-Code|Main-Vector-Client",
+    "sub_es": "Modelo-Vista-Controlador|Memoria-Virtual-Caché|Módulo-Versión-Código|Matriz-Vector-Cliente",
+    "extra_en": "Model View Controller || Source: Mozilla MDN — MVC Architecture",
+    "extra_es": "Modelo Vista Controlador || Fuente: Mozilla MDN — Arquitectura MVC",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_051",
+    "en": "What is a rapidly rotating neutron star that sweeps beams of radiation past Earth?",
+    "es": "¿Qué es una estrella de neutrones que gira rápido emitiendo haces de radiación?",
+    "sub_en": "Pulsar|Quasar|Blazar|Cepheid",
+    "sub_es": "Púlsar|Cuásar|Blázar|Cefeida",
+    "extra_en": "Spinning neutron star, cosmic lighthouse || Source: NASA Science — Pulsars",
+    "extra_es": "Faro cósmico, estrella pulsante || Fuente: NASA Ciencia — Púlsares",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_052",
+    "en": "Which physicist discovered the electron through cathode-ray experiments in 1897?",
+    "es": "¿Qué físico descubrió el electrón mediante tubos de rayos catódicos en 1897?",
+    "sub_en": "J. J. Thomson|Ernest Rutherford|Robert Millikan|James Chadwick",
+    "sub_es": "J. J. Thomson|Ernest Rutherford|Robert Millikan|James Chadwick",
+    "extra_en": "Joseph John Thomson, electron discoverer || Source: Nobel Prize Committee — J. J. Thomson (1906)",
+    "extra_es": "Thomson, descubridor del electrón || Fuente: Comité Nobel — J. J. Thomson (1906)",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_053",
+    "en": "Which declarative language is standard for querying relational databases?",
+    "es": "¿Qué lenguaje declarativo es estándar para consultar bases de datos relacionales?",
+    "sub_en": "SQL|HTML|CSS|YAML",
+    "sub_es": "SQL|HTML|CSS|YAML",
+    "extra_en": "Structured Query Language || Source: ISO — SQL Standard ISO/IEC 9075",
+    "extra_es": "Lenguaje de consulta estructurado || Fuente: ISO — Estándar SQL ISO/IEC 9075",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_054",
+    "en": "Which Apollo mission landed the first humans on the Moon in July 1969?",
+    "es": "¿Qué misión Apolo llevó a los primeros humanos a la Luna en julio de 1969?",
+    "sub_en": "Apollo 11|Apollo 8|Apollo 13|Apollo 17",
+    "sub_es": "Apolo 11|Apolo 8|Apolo 13|Apolo 17",
+    "extra_en": "July 20 1969 Moon landing || Source: NASA History — Apollo 11",
+    "extra_es": "Alunizaje del 20 de julio de 1969 || Fuente: NASA Historia — Apolo 11",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_055",
+    "en": "Which physicist discovered the electrically neutral neutron in 1932?",
+    "es": "¿Qué físico descubrió el neutrón sin carga eléctrica en 1932?",
+    "sub_en": "James Chadwick|Ernest Rutherford|Enrico Fermi|Otto Hahn",
+    "sub_es": "James Chadwick|Ernest Rutherford|Enrico Fermi|Otto Hahn",
+    "extra_en": "Chadwick, neutron discoverer || Source: Nobel Prize Committee — James Chadwick (1935)",
+    "extra_es": "Chadwick, descubridor del neutrón || Fuente: Comité Nobel — James Chadwick (1935)",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_056",
+    "en": "Which lightweight text data format grew from JavaScript object notation?",
+    "es": "¿Qué formato ligero de intercambio de datos nació de la sintaxis de JavaScript?",
+    "sub_en": "JSON|XML|CSV|INI",
+    "sub_es": "JSON|XML|CSV|INI",
+    "extra_en": "JavaScript Object Notation, RFC 8259 || Source: IETF — RFC 8259 JSON",
+    "extra_es": "Notación de objetos de JavaScript || Fuente: IETF — RFC 8259 JSON",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_057",
+    "en": "Which NASA spacecraft conducted the first close flyby of Pluto in July 2015?",
+    "es": "¿Qué nave de la NASA realizó el primer sobrevuelo cercano de Plutón en 2015?",
+    "sub_en": "New Horizons|Cassini|Juno|Dawn",
+    "sub_es": "New Horizons|Cassini|Juno|Dawn",
+    "extra_en": "Pluto flyby probe, 2015 mission || Source: NASA Science — New Horizons Mission",
+    "extra_es": "Sonda New Horizons, sobrevuelo 2015 || Fuente: NASA Ciencia — Misión New Horizons",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_058",
+    "en": "Which brain region coordinates balance, posture, and fine motor movements?",
+    "es": "¿Qué región cerebral coordina el equilibrio, la postura y movimientos finos?",
+    "sub_en": "Cerebellum|Amygdala|Hippocampus|Thalamus",
+    "sub_es": "Cerebelo|Amígdala|Hipocampo|Tálamo",
+    "extra_en": "Little brain, hindbrain coordinator || Source: NIH NINDS — Brain Basics: Cerebellum",
+    "extra_es": "Coordinador motor posterior || Fuente: NIH NINDS — Anatomía básica del cerebro",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_059",
+    "en": "Which container platform released in 2013 popularized portable app packaging?",
+    "es": "¿Qué plataforma de contenedores lanzada en 2013 popularizó empaquetar apps?",
+    "sub_en": "Docker|Ansible|Terraform|Jenkins",
+    "sub_es": "Docker|Ansible|Terraform|Jenkins",
+    "extra_en": "Docker containers, Docker Engine || Source: Linux Foundation — Container Ecosystem History",
+    "extra_es": "Contenedores Docker || Fuente: Linux Foundation — Historia de contenedores",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_060",
+    "en": "Which ESA mission deployed the Philae lander onto comet 67P in 2014?",
+    "es": "¿Qué misión de la ESA posó el módulo Philae sobre el cometa 67P en 2014?",
+    "sub_en": "Rosetta|Gaia|Juice|BepiColombo",
+    "sub_es": "Rosetta|Gaia|Juice|BepiColombo",
+    "extra_en": "Comet orbiter, Rosetta spacecraft || Source: ESA — Rosetta Mission Overview",
+    "extra_es": "Orbitador cometario Rosetta || Fuente: ESA — Descripción de la misión Rosetta",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_061",
+    "en": "Which hormone secreted by the pancreas lowers blood glucose levels?",
+    "es": "¿Qué hormona secretada por el páncreas reduce el nivel de glucosa en sangre?",
+    "sub_en": "Insulin|Glucagon|Cortisol|Melatonin",
+    "sub_es": "Insulina|Glucagón|Cortisol|Melatonina",
+    "extra_en": "Pancreatic beta-cell hormone || Source: Mayo Clinic — Insulin and Blood Sugar",
+    "extra_es": "Hormona de las células beta || Fuente: Mayo Clinic — Insulina y glucosa",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_062",
+    "en": "Which open-source container orchestrator originated at Google in 2014?",
+    "es": "¿Qué orquestador abierto de contenedores nació en Google en 2014?",
+    "sub_en": "Kubernetes|Mesos|Vagrant|Puppet",
+    "sub_es": "Kubernetes|Mesos|Vagrant|Puppet",
+    "extra_en": "K8s, Borg descendant || Source: CNCF — Kubernetes History",
+    "extra_es": "K8s, sucesor de Borg || Fuente: CNCF — Historia de Kubernetes",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_063",
+    "en": "Which planet has the shortest day, rotating once in under 10 hours?",
+    "es": "¿Qué planeta tiene el día más corto, rotando en menos de 10 horas?",
+    "sub_en": "Jupiter|Saturn|Mercury|Mars",
+    "sub_es": "Júpiter|Saturno|Mercurio|Marte",
+    "extra_en": "Fastest spinning planet, ~9.9 h day || Source: NASA Science — Jupiter Length of Day",
+    "extra_es": "Planeta de rotación más rápida || Fuente: NASA Ciencia — Duración del día en Júpiter",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_064",
+    "en": "Which blood type is the universal red-blood-cell donor?",
+    "es": "¿Qué tipo de sangre es el donador universal de glóbulos rojos?",
+    "sub_en": "O negative|AB positive|O positive|A negative",
+    "sub_es": "O negativo|AB positivo|O positivo|A negativo",
+    "extra_en": "O-, universal donor || Source: American Red Cross — Blood Types",
+    "extra_es": "O-, donante universal || Fuente: Cruz Roja — Tipos de sangre",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_065",
+    "en": "What observation predicts transistor counts on chips double roughly every two years?",
+    "es": "¿Qué observación predice que los transistores por chip se duplican cada dos años?",
+    "sub_en": "Moore's law|Amdahl's law|Metcalfe's law|Zipf's law",
+    "sub_es": "Ley de Moore|Ley de Amdahl|Ley de Metcalfe|Ley de Zipf",
+    "extra_en": "Gordon Moore's scaling trend || Source: IEEE Spectrum — Moore's Law",
+    "extra_es": "Tendencia de escalado de Gordon Moore || Fuente: IEEE Spectrum — Ley de Moore",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_066",
+    "en": "Which planet has the longest rotation period, taking 243 Earth days per spin?",
+    "es": "¿Qué planeta tarda más en girar sobre su eje, con unos 243 días terrestres?",
+    "sub_en": "Venus|Mercury|Mars|Neptune",
+    "sub_es": "Venus|Mercurio|Marte|Neptuno",
+    "extra_en": "Slowest rotating planet, retrograde spin || Source: NASA Science — Venus Facts",
+    "extra_es": "Planeta de rotación más lenta || Fuente: NASA Ciencia — Datos de Venus",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_067",
+    "en": "Which blood type is the universal red-blood-cell recipient?",
+    "es": "¿Qué tipo de sangre es el receptor universal de glóbulos rojos?",
+    "sub_en": "AB positive|O negative|B positive|AB negative",
+    "sub_es": "AB positivo|O negativo|B positivo|AB negativo",
+    "extra_en": "AB+, universal recipient || Source: American Red Cross — Blood Types",
+    "extra_es": "AB+, receptor universal || Fuente: Cruz Roja — Tipos de sangre",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_068",
+    "en": "Which semiconducting element forms the wafer substrate of most computer chips?",
+    "es": "¿Qué elemento semiconductor forma la oblea base de casi todos los microchips?",
+    "sub_en": "Silicon|Carbon|Tin|Iron",
+    "sub_es": "Silicio|Carbono|Estaño|Hierro",
+    "extra_en": "Si, microchip wafer || Source: IEEE — Silicon Semiconductor Era",
+    "extra_es": "Si, oblea semiconductora || Fuente: IEEE — La era del silicio",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_069",
+    "en": "What faint thermal radiation fills the universe as a relic of the Big Bang?",
+    "es": "¿Qué radiación térmica tenue llena el universo como eco del Big Bang?",
+    "sub_en": "Cosmic microwave background|Gamma-ray burst|Zodiacal light|Solar wind",
+    "sub_es": "Fondo cósmico de microondas|Estallido gamma|Luz zodiacal|Viento solar",
+    "extra_en": "CMB, Big Bang afterglow || Source: ESA — Planck and the Cosmic Microwave Background",
+    "extra_es": "Radiación de fondo, CMB || Fuente: ESA — Planck y el fondo cósmico",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_070",
+    "en": "Who proposed the continental drift hypothesis in 1912 using Pangaea?",
+    "es": "¿Quién propuso en 1912 la deriva continental usando el supercontinente Pangea?",
+    "sub_en": "Alfred Wegener|Charles Lyell|James Hutton|Harry Hess",
+    "sub_es": "Alfred Wegener|Charles Lyell|James Hutton|Harry Hess",
+    "extra_en": "Wegener, Pangaea theorist || Source: USGS — Historical Perspective on Plate Tectonics",
+    "extra_es": "Wegener, teórico de Pangea || Fuente: USGS — Perspectiva histórica de tectónica",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_071",
+    "en": "Which digital logic gate outputs 1 only when all of its inputs are 1?",
+    "es": "¿Qué compuerta lógica digital entrega 1 solo cuando todas sus entradas son 1?",
+    "sub_en": "AND|OR|XOR|NAND",
+    "sub_es": "AND|OR|XOR|NAND",
+    "extra_en": "Logical conjunction gate, AND gate || Source: IEEE — Digital Logic Fundamentals",
+    "extra_es": "Compuerta Y, conjunción lógica || Fuente: IEEE — Fundamentos de lógica digital",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_072",
+    "en": "Which NASA space telescope launched in 2009 discovered over 2,600 exoplanets?",
+    "es": "¿Qué telescopio espacial lanzado en 2009 descubrió más de 2,600 exoplanetas?",
+    "sub_en": "Kepler Space Telescope|TESS|Spitzer|WISE",
+    "sub_es": "Telescopio espacial Kepler|TESS|Spitzer|WISE",
+    "extra_en": "Kepler mission, planet hunter || Source: NASA Science — Kepler Mission Legacy",
+    "extra_es": "Misión Kepler, cazador de exoplanetas || Fuente: NASA Ciencia — Legado de la misión Kepler",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_073",
+    "en": "Which logarithmic magnitude scale was introduced in 1935 to measure California earthquakes?",
+    "es": "¿Qué escala logarítmica de magnitud se introdujo en 1935 para sismos en California?",
+    "sub_en": "Richter scale|Beaufort scale|Fujita scale|Mercalli scale",
+    "sub_es": "Escala de Richter|Escala de Beaufort|Escala de Fujita|Escala de Mercalli",
+    "extra_en": "Local magnitude scale, ML || Source: USGS — Earthquake Magnitude Scales",
+    "extra_es": "Escala de magnitud local || Fuente: USGS — Escalas de magnitud sísmica",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_074",
+    "en": "Which logic gate outputs 1 when an odd number of its inputs are 1?",
+    "es": "¿Qué compuerta lógica entrega 1 cuando un número impar de entradas es 1?",
+    "sub_en": "XOR|AND|NOR|XNOR",
+    "sub_es": "XOR|AND|NOR|XNOR",
+    "extra_en": "Exclusive OR gate, XOR gate || Source: IEEE — Digital Logic Fundamentals",
+    "extra_es": "OR exclusivo, compuerta XOR || Fuente: IEEE — Fundamentos de lógica digital",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_075",
+    "en": "What unit equals the average distance between Earth and the Sun (~150 million km)?",
+    "es": "¿Qué unidad equivale a la distancia media Tierra-Sol (~150 millones de km)?",
+    "sub_en": "Astronomical unit|Light-year|Parsec|Lunar distance",
+    "sub_es": "Unidad astronómica|Año luz|Pársec|Distancia lunar",
+    "extra_en": "AU, 149.6 million km || Source: IAU — Redefinition of the Astronomical Unit (2012)",
+    "extra_es": "UA, 149.6 millones de km || Fuente: UAI — Unidad astronómica",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_076",
+    "en": "What boundary separates Earth's crust from the denser underlying mantle?",
+    "es": "¿Qué límite separa la corteza terrestre del manto más denso inferior?",
+    "sub_en": "Mohorovičić discontinuity|Gutenberg discontinuity|Tropopause|Lithosphere",
+    "sub_es": "Discontinuidad de Mohorovičić|Discontinuidad de Gutenberg|Tropopausa|Litosfera",
+    "extra_en": "Moho boundary, crust-mantle border || Source: USGS — Earth's Interior Boundaries",
+    "extra_es": "Moho, frontera corteza-manto || Fuente: USGS — Límites internos de la Tierra",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_077",
+    "en": "Which wireless LAN brand represents the IEEE 802.11 networking standard family?",
+    "es": "¿Qué marca de red local inalámbrica representa a la familia IEEE 802.11?",
+    "sub_en": "Wi-Fi|Bluetooth|Zigbee|LTE",
+    "sub_es": "Wi-Fi|Bluetooth|Zigbee|LTE",
+    "extra_en": "IEEE 802.11, wireless LAN || Source: IEEE — 802.11 Wireless LAN Standards",
+    "extra_es": "Red inalámbrica Wi-Fi, 802.11 || Fuente: IEEE — Estándares LAN inalámbricos 802.11",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_078",
+    "en": "What is the visible glowing surface layer of the Sun called?",
+    "es": "¿Cómo se llama la capa superficial visible y brillante del Sol?",
+    "sub_en": "Photosphere|Corona|Chromosphere|Convective zone",
+    "sub_es": "Fotosfera|Corona|Cromosfera|Zona convectiva",
+    "extra_en": "Solar surface, light sphere || Source: NASA Science — Layers of the Sun",
+    "extra_es": "Superficie visible del Sol || Fuente: NASA Ciencia — Capas del Sol",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_079",
+    "en": "Which molecule serves as the main short-term energy currency inside cells?",
+    "es": "¿Qué molécula actúa como la principal moneda energética dentro de las células?",
+    "sub_en": "ATP|NADPH|RNA|Urea",
+    "sub_es": "ATP|NADPH|ARN|Urea",
+    "extra_en": "Adenosine triphosphate, energy carrier || Source: Nature Scitable — ATP Energy Currency",
+    "extra_es": "Trifosfato de adenosina, ATP || Fuente: Nature Scitable — Moneda energética ATP",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_080",
+    "en": "Which IBM chess computer defeated world champion Garry Kasparov in 1997?",
+    "es": "¿Qué computadora de ajedrez de IBM venció al campeón Garry Kasparov en 1997?",
+    "sub_en": "Deep Blue|Watson|AlphaZero|Stockfish",
+    "sub_es": "Deep Blue|Watson|AlphaZero|Stockfish",
+    "extra_en": "IBM chess supercomputer || Source: IBM Research — Deep Blue Milestone",
+    "extra_es": "Supercomputadora ajedrecista de IBM || Fuente: IBM Research — Hito de Deep Blue",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_081",
+    "en": "Which superheated outer atmosphere of the Sun glows during a total eclipse?",
+    "es": "¿Qué capa externa supercaliente del Sol brilla durante un eclipse total?",
+    "sub_en": "Corona|Photosphere|Core|Radiative zone",
+    "sub_es": "Corona|Fotosfera|Núcleo|Zona radiativa",
+    "extra_en": "Solar corona, outer halo || Source: NASA Science — The Solar Corona",
+    "extra_es": "Corona solar, atmósfera exterior || Fuente: NASA Ciencia — La corona solar",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_082",
+    "en": "What term labels organisms like plants that synthesize food from sunlight or chemicals?",
+    "es": "¿Qué término designa a organismos como plantas que producen su propio alimento?",
+    "sub_en": "Autotrophs|Heterotrophs|Decomposers|Parasites",
+    "sub_es": "Autótrofos|Heterótrofos|Descomponedores|Parásitos",
+    "extra_en": "Producers, self-feeders || Source: Britannica — Autotroph",
+    "extra_es": "Productores primarios, autótrofos || Fuente: Britannica — Organismos autótrofos",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_083",
+    "en": "Which DeepMind AI beat Go champion Lee Sedol four games to one in 2016?",
+    "es": "¿Qué IA de DeepMind venció al campeón de Go Lee Sedol 4-1 en 2016?",
+    "sub_en": "AlphaGo|Deep Blue|GPT-2|AlexNet",
+    "sub_es": "AlphaGo|Deep Blue|GPT-2|AlexNet",
+    "extra_en": "DeepMind Go program || Source: Nature — Mastering the Game of Go (2016)",
+    "extra_es": "Programa de Go de DeepMind || Fuente: Nature — Dominio del juego Go (2016)",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_084",
+    "en": "Which exoplanet became the first found orbiting a Sun-like star in 1995?",
+    "es": "¿Qué exoplaneta fue el primero hallado en una estrella similar al Sol en 1995?",
+    "sub_en": "51 Pegasi b|TRAPPIST-1e|Kepler-22b|Proxima b",
+    "sub_es": "51 Pegasi b|TRAPPIST-1e|Kepler-22b|Proxima b",
+    "extra_en": "Dimidium, hot Jupiter || Source: Nobel Prize Committee — Physics Prize 2019",
+    "extra_es": "Dimidium, júpiter caliente || Fuente: Comité Nobel — Premio de Física 2019",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_085",
+    "en": "Which English physician first accurately described systemic blood circulation in 1628?",
+    "es": "¿Qué médico inglés describió con precisión la circulación sanguínea en 1628?",
+    "sub_en": "William Harvey|Andreas Vesalius|Edward Jenner|Galen",
+    "sub_es": "William Harvey|Andreas Vesalius|Edward Jenner|Galeno",
+    "extra_en": "Harvey, De Motu Cordis author || Source: Royal Society — William Harvey Legacy",
+    "extra_es": "Harvey, autor de De Motu Cordis || Fuente: Royal Society — Legado de William Harvey",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_086",
+    "en": "Which neural architecture debuted in the 2017 paper 'Attention Is All You Need'?",
+    "es": "¿Qué arquitectura neuronal debutó en el artículo 'Attention Is All You Need' (2017)?",
+    "sub_en": "Transformer|LSTM|ResNet|Perceptron",
+    "sub_es": "Transformer|LSTM|ResNet|Perceptrón",
+    "extra_en": "Self-attention architecture || Source: NeurIPS 2017 — Vaswani et al.",
+    "extra_es": "Arquitectura de autoatención || Fuente: NeurIPS 2017 — Vaswani et al.",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_087",
+    "en": "Which galaxy's supermassive black hole was first directly imaged in 2019?",
+    "es": "¿De qué galaxia fue el primer agujero negro fotografiado directamente en 2019?",
+    "sub_en": "Messier 87|Milky Way|Andromeda|Triangulum",
+    "sub_es": "Messier 87|Vía Láctea|Andrómeda|Triángulo",
+    "extra_en": "M87*, Virgo A galaxy || Source: Event Horizon Telescope Collaboration (2019)",
+    "extra_es": "M87*, galaxia elíptica Virgo A || Fuente: Colaboración Event Horizon Telescope (2019)",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_088",
+    "en": "Which Augustinian monk founded modern genetics through pea-plant crosses?",
+    "es": "¿Qué monje agustino fundó la genética moderna con experimentos en chícharos?",
+    "sub_en": "Gregor Mendel|Thomas Hunt Morgan|Barbara McClintock|Hugo de Vries",
+    "sub_es": "Gregor Mendel|Thomas Hunt Morgan|Barbara McClintock|Hugo de Vries",
+    "extra_en": "Mendel, father of genetics || Source: NIH NHGRI — Gregor Mendel",
+    "extra_es": "Mendel, padre de la genética || Fuente: NIH NHGRI — Gregor Mendel",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_089",
+    "en": "Which early electronic general-purpose digital computer debuted in 1945?",
+    "es": "¿Qué pionera computadora electrónica digital de propósito general debutó en 1945?",
+    "sub_en": "ENIAC|UNIVAC|Colossus|Zuse Z3",
+    "sub_es": "ENIAC|UNIVAC|Colossus|Zuse Z3",
+    "extra_en": "Electronic Numerical Integrator and Computer || Source: Smithsonian — ENIAC",
+    "extra_es": "Integrador y computador numérico electrónico || Fuente: Smithsonian — ENIAC",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_090",
+    "en": "What icy ring-shaped region of small bodies extends beyond Neptune's orbit?",
+    "es": "¿Qué región helada de cuerpos pequeños se extiende más allá de Neptuno?",
+    "sub_en": "Kuiper Belt|Asteroid belt|Van Allen belt|Magellanic Stream",
+    "sub_es": "Cinturón de Kuiper|Cinturón de asteroides|Cinturón de Van Allen|Corriente de Magallanes",
+    "extra_en": "Edgeworth-Kuiper belt || Source: NASA Science — Kuiper Belt Overview",
+    "extra_es": "Cinturón Edgeworth-Kuiper || Fuente: NASA Ciencia — Cinturón de Kuiper",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_091",
+    "en": "Which change in frequency occurs when a wave source moves relative to an observer?",
+    "es": "¿Qué cambio de frecuencia ocurre cuando una fuente de ondas se mueve respecto a alguien?",
+    "sub_en": "Doppler effect|Photoelectric effect|Coriolis effect|Tyndall effect",
+    "sub_es": "Efecto Doppler|Efecto fotoeléctrico|Efecto Coriolis|Efecto Tyndall",
+    "extra_en": "Frequency shift, Doppler shift || Source: NASA Glenn — Doppler Effect",
+    "extra_es": "Desplazamiento Doppler, cambio de tono || Fuente: NASA Glenn — Efecto Doppler",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_092",
+    "en": "Which 7-bit character encoding published in 1963 standardized basic English text?",
+    "es": "¿Qué codificación de 7 bits publicada en 1963 estandarizó el texto en inglés?",
+    "sub_en": "ASCII|UTF-16|EBCDIC|Base64",
+    "sub_es": "ASCII|UTF-16|EBCDIC|Base64",
+    "extra_en": "American Standard Code for Information Interchange || Source: NIST — ASCII Character Encoding",
+    "extra_es": "Código estándar estadounidense de intercambio || Fuente: NIST — Codificación ASCII",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_093",
+    "en": "Which spacecraft became the first to orbit Saturn, studying it from 2004 to 2017?",
+    "es": "¿Qué nave fue la primera en orbitar Saturno, estudiándolo de 2004 a 2017?",
+    "sub_en": "Cassini|Voyager 2|Pioneer 11|Galileo",
+    "sub_es": "Cassini|Voyager 2|Pioneer 11|Galileo",
+    "extra_en": "Cassini-Huygens orbiter || Source: NASA Science — Cassini Mission",
+    "extra_es": "Orbitador Cassini-Huygens || Fuente: NASA Ciencia — Misión Cassini",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_094",
+    "en": "Which three-atom oxygen molecule shields Earth's surface from harsh UV rays?",
+    "es": "¿Qué molécula de tres átomos de oxígeno protege la Tierra de rayos UV dañinos?",
+    "sub_en": "Ozone|Peroxide|Nitrous oxide|Formaldehyde",
+    "sub_es": "Ozono|Peróxido|Óxido nitroso|Formaldehído",
+    "extra_en": "O3, stratospheric shield || Source: NOAA — Ozone Layer Basics",
+    "extra_es": "O3, capa de ozono estratosférica || Fuente: NOAA — Fundamentos de la capa de ozono",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_095",
+    "en": "Which universal encoding standard assigns unique code points to world scripts and emoji?",
+    "es": "¿Qué estándar universal asigna puntos de código a alfabetos y emojis globales?",
+    "sub_en": "Unicode|ASCII|ANSI|ISO-8859-1",
+    "sub_es": "Unicode|ASCII|ANSI|ISO-8859-1",
+    "extra_en": "Universal character set, UTF family || Source: Unicode Consortium — What Is Unicode?",
+    "extra_es": "Estándar Unicode, familia UTF || Fuente: Consorcio Unicode — ¿Qué es Unicode?",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_096",
+    "en": "What vast hypothetical spherical shell of icy comets surrounds the outer solar system?",
+    "es": "¿Qué hipotética esfera gigante de cometas helados rodea el sistema solar?",
+    "sub_en": "Oort Cloud|Kuiper Belt|Magellanic Cloud|Nebula of Orion",
+    "sub_es": "Nube de Oort|Cinturón de Kuiper|Nube de Magallanes|Nebulosa de Orión",
+    "extra_en": "Öpik-Oort cloud || Source: NASA Science — Oort Cloud Overview",
+    "extra_es": "Nube de Öpik-Oort || Fuente: NASA Ciencia — Nube de Oort",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_097",
+    "en": "Which iron-containing protein in red blood cells binds and carries oxygen?",
+    "es": "¿Qué proteína con hierro en glóbulos rojos fija y transporta oxígeno?",
+    "sub_en": "Hemoglobin|Collagen|Myosin|Albumin",
+    "sub_es": "Hemoglobina|Colágeno|Miosina|Albúmina",
+    "extra_en": "Hb, oxygen-carrying protein || Source: NIH MedlinePlus — Hemoglobin",
+    "extra_es": "Hb, proteína transportadora de O2 || Fuente: NIH MedlinePlus — Hemoglobina",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_2_098",
+    "en": "Which additive color model used by monitors mixes red, green, and blue light?",
+    "es": "¿Qué modelo de color aditivo usan los monitores mezclando luz roja, verde y azul?",
+    "sub_en": "RGB|CMYK|Pantone|Grayscale",
+    "sub_es": "RGB|CMYK|Pantone|Escala de grises",
+    "extra_en": "Red Green Blue model || Source: W3C — CSS Color RGB Model",
+    "extra_es": "Rojo Verde Azul, modelo lumínico || Fuente: W3C — Modelo de color RGB",
+    "tag": "l2:art_tech"
+  },
+  {
+    "id": "m_sci_2_099",
+    "en": "Which astronomical distance unit equals approximately 3.26 light-years?",
+    "es": "¿Qué unidad astronómica equivale aproximadamente a 3.26 años luz?",
+    "sub_en": "Parsec|Astronomical unit|Angstrom|Megameter",
+    "sub_es": "Pársec|Unidad astronómica|Ángstrom|Megámetro",
+    "extra_en": "pc, parallax-arcsecond unit || Source: Britannica — Parsec Unit",
+    "extra_es": "pc, paralaje de un segundo de arco || Fuente: Britannica — Unidad pársec",
+    "tag": "l2:art_space"
+  },
+  {
+    "id": "m_sci_2_100",
+    "en": "Who developed the first widely used inactivated polio vaccine in 1955?",
+    "es": "¿Quién desarrolló la primera vacuna inactivada eficaz contra la polio en 1955?",
+    "sub_en": "Jonas Salk|Albert Sabin|Edward Jenner|Louis Pasteur",
+    "sub_es": "Jonas Salk|Albert Sabin|Edward Jenner|Louis Pasteur",
+    "extra_en": "Salk, IPV creator || Source: WHO — History of the Polio Vaccine",
+    "extra_es": "Salk, creador de la vacuna IPV || Fuente: OMS — Historia de la vacuna contra la polio",
+    "tag": "l2:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_001",
+    "en": "Which classic distributed-systems problem models consensus despite treacherous nodes?",
+    "es": "¿Qué problema clásico modela el consenso distribuido pese a nodos maliciosos?",
+    "sub_en": "Byzantine Generals Problem|Dining Philosophers|Halting Problem|Two Generals",
+    "sub_es": "Problema de los generales bizantinos|Filósofos comensales|Problema de la parada|Dos generales",
+    "extra_en": "Byzantine fault tolerance problem || Source: ACM TOPLAS — Lamport, Shostak & Pease (1982)",
+    "extra_es": "Tolerancia a fallas bizantinas || Fuente: ACM TOPLAS — Lamport, Shostak y Pease (1982)",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_002",
+    "en": "What is the radius below which a non-rotating mass becomes a black hole?",
+    "es": "¿Cómo se llama el radio bajo el cual una masa sin rotación forma un agujero negro?",
+    "sub_en": "Schwarzschild radius|Roche limit|Hubble radius|Chandrasekhar radius",
+    "sub_es": "Radio de Schwarzschild|Límite de Roche|Radio de Hubble|Radio de Chandrasekhar",
+    "extra_en": "Gravitational event horizon radius, rs || Source: NASA Science — Black Hole Physics",
+    "extra_es": "Radio crítico gravitatorio, rs || Fuente: NASA Ciencia — Física de agujeros negros",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_003",
+    "en": "Which fundamental constant's exact fixed value redefined the kilogram in May 2019?",
+    "es": "¿Qué constante fundamental con valor fijo redefinió el kilogramo en mayo de 2019?",
+    "sub_en": "Planck constant|Boltzmann constant|Avogadro constant|Gravitational constant",
+    "sub_es": "Constante de Planck|Constante de Boltzmann|Constante de Avogadro|Constante gravitatoria",
+    "extra_en": "h, quantum action constant || Source: BIPM — 2019 SI Redefinition",
+    "extra_es": "h, constante de acción cuántica || Fuente: BIPM — Redefinición del SI 2019",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_004",
+    "en": "Which 1976 protocol lets two parties derive a shared secret over a public channel?",
+    "es": "¿Qué protocolo de 1976 permite acordar un secreto compartido en canal público?",
+    "sub_en": "Diffie-Hellman|Kerberos|HMAC|TLS-PSK",
+    "sub_es": "Diffie-Hellman|Kerberos|HMAC|TLS-PSK",
+    "extra_en": "DH key exchange, Diffie-Hellman-Merkle || Source: ACM — 2015 Turing Award: Diffie & Hellman",
+    "extra_es": "Intercambio de claves Diffie-Hellman || Fuente: ACM — Premio Turing 2015: Diffie y Hellman",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_005",
+    "en": "What is the maximum stable mass of an electron-degenerate white dwarf (~1.44 solar masses)?",
+    "es": "¿Cuál es la masa máxima estable de una enana blanca (~1.44 masas solares)?",
+    "sub_en": "Chandrasekhar limit|Eddington limit|TOV limit|Roche limit",
+    "sub_es": "Límite de Chandrasekhar|Límite de Eddington|Límite TOV|Límite de Roche",
+    "extra_en": "1.44 solar masses limit || Source: Nobel Prize Committee — Subrahmanyan Chandrasekhar (1983)",
+    "extra_es": "Tope de 1.44 masas solares || Fuente: Comité Nobel — Subrahmanyan Chandrasekhar (1983)",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_006",
+    "en": "What is the exact defined speed of light in vacuum in meters per second?",
+    "es": "¿Cuál es la velocidad exacta definida de la luz en el vacío (m/s)?",
+    "sub_en": "299,792,458 m/s|299,792,000 m/s|300,000,000 m/s|298,450,120 m/s",
+    "sub_es": "299,792,458 m/s|299,792,000 m/s|300,000,000 m/s|298,450,120 m/s",
+    "extra_en": "299792458 m/s, c || Source: NIST — CODATA Speed of Light in Vacuum",
+    "extra_es": "299792458 m/s, constante c || Fuente: NIST — CODATA velocidad de la luz",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_007",
+    "en": "Which elliptic-curve signature algorithm standardized by NIST secures Bitcoin?",
+    "es": "¿Qué algoritmo de firma de curva elíptica estandarizado por NIST usa Bitcoin?",
+    "sub_en": "ECDSA|DSA-1024|RSA-PSS|Blowfish",
+    "sub_es": "ECDSA|DSA-1024|RSA-PSS|Blowfish",
+    "extra_en": "Elliptic Curve Digital Signature Algorithm || Source: NIST — FIPS 186 Digital Signature Standard",
+    "extra_es": "Firma digital de curva elíptica || Fuente: NIST — Estándar FIPS 186",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_008",
+    "en": "What mass limit bounds a stable, non-rotating neutron star before black-hole collapse?",
+    "es": "¿Qué límite define la masa máxima de una estrella de neutrones sin rotación?",
+    "sub_en": "TOV limit|Chandrasekhar limit|Jeans mass|Oppenheimer radius",
+    "sub_es": "Límite TOV|Límite de Chandrasekhar|Masa de Jeans|Radio de Oppenheimer",
+    "extra_en": "Tolman-Oppenheimer-Volkoff limit || Source: Britannica — Neutron Star Mass Limit",
+    "extra_es": "Límite de Tolman-Oppenheimer-Volkoff || Fuente: Britannica — Masa límite de estrellas de neutrones",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_009",
+    "en": "What dimensionless constant (~1/137) governs electromagnetic interaction strength?",
+    "es": "¿Qué constante adimensional (~1/137) mide la fuerza del electromagnetismo?",
+    "sub_en": "Fine-structure constant|Rydberg constant|Faraday constant|Euler's number",
+    "sub_es": "Constante de estructura fina|Constante de Rydberg|Constante de Faraday|Número de Euler",
+    "extra_en": "Alpha, Sommerfeld constant || Source: NIST — CODATA Fine-Structure Constant",
+    "extra_es": "Alfa, constante de Sommerfeld || Fuente: NIST — CODATA estructura fina",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_010",
+    "en": "Which hash function suffered the first practical public collision (SHAttered) in 2017?",
+    "es": "¿Qué función hash sufrió la primera colisión práctica pública (SHAttered) en 2017?",
+    "sub_en": "SHA-1|SHA-256|SHA-3|BLAKE2",
+    "sub_es": "SHA-1|SHA-256|SHA-3|BLAKE2",
+    "extra_en": "Secure Hash Algorithm 1 || Source: NIST — Policy on SHA-1 Deprecation",
+    "extra_es": "Algoritmo hash seguro 1 || Fuente: NIST — Política de retiro de SHA-1",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_011",
+    "en": "What are the five gravitationally balanced positions in a two-body orbital system?",
+    "es": "¿Cómo se llaman los cinco puntos de equilibrio gravitacional en un sistema de dos cuerpos?",
+    "sub_en": "Lagrange points|Kepler nodes|Apsides|Roche lobes",
+    "sub_es": "Puntos de Lagrange|Nodos de Kepler|Ápsides|Lóbulos de Roche",
+    "extra_en": "Libration points, L1 to L5 || Source: NASA Science — What Are Lagrange Points?",
+    "extra_es": "Puntos de libración, L1 a L5 || Fuente: NASA Ciencia — ¿Qué son los puntos de Lagrange?",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_012",
+    "en": "Which differential equation governs how a quantum wave function evolves in time?",
+    "es": "¿Qué ecuación diferencial describe la evolución temporal de la función de onda?",
+    "sub_en": "Schrödinger equation|Maxwell's equation|Navier-Stokes|Poisson equation",
+    "sub_es": "Ecuación de Schrödinger|Ecuación de Maxwell|Navier-Stokes|Ecuación de Poisson",
+    "extra_en": "Wave equation of quantum mechanics || Source: Nobel Prize Committee — Erwin Schrödinger (1933)",
+    "extra_es": "Ecuación ondulatoria cuántica || Fuente: Comité Nobel — Erwin Schrödinger (1933)",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_013",
+    "en": "Which theorem states a partitioned distributed store trades off consistency vs availability?",
+    "es": "¿Qué teorema dice que un sistema particionado elige entre consistencia y disponibilidad?",
+    "sub_en": "CAP theorem|FLP impossibility|Amdahl's law|Pumping lemma",
+    "sub_es": "Teorema CAP|Imposibilidad FLP|Ley de Amdahl|Lema del bombeo",
+    "extra_en": "Brewer's theorem || Source: IEEE Computer — Brewer's CAP Twelve Years Later",
+    "extra_es": "Teorema de Brewer || Fuente: IEEE Computer — Doce años del teorema CAP",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_014",
+    "en": "Near which Sun-Earth Lagrange point does the James Webb Space Telescope orbit?",
+    "es": "¿Cerca de qué punto de Lagrange Sol-Tierra orbita el telescopio James Webb?",
+    "sub_en": "L2|L1|L4|L5",
+    "sub_es": "L2|L1|L4|L5",
+    "extra_en": "Second Lagrange point, Sun-Earth L2 || Source: NASA Science — JWST Orbit at L2",
+    "extra_es": "Segundo punto de Lagrange || Fuente: NASA Ciencia — Órbita del JWST en L2",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_015",
+    "en": "Which principle forbids two identical fermions from sharing the same quantum state?",
+    "es": "¿Qué principio impide a dos fermiones idénticos ocupar el mismo estado cuántico?",
+    "sub_en": "Pauli exclusion principle|Hund's rule|Aufbau principle|Bell's theorem",
+    "sub_es": "Principio de exclusión de Pauli|Regla de Hund|Principio de Aufbau|Teorema de Bell",
+    "extra_en": "Pauli exclusion, fermion rule || Source: Nobel Prize Committee — Wolfgang Pauli (1945)",
+    "extra_es": "Regla de exclusión de Pauli || Fuente: Comité Nobel — Wolfgang Pauli (1945)",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_016",
+    "en": "Which consensus algorithm was created in 2014 as an easier alternative to Paxos?",
+    "es": "¿Qué algoritmo de consenso surgió en 2014 como alternativa comprensible a Paxos?",
+    "sub_en": "Raft|Gossip|PBFT|Two-phase commit",
+    "sub_es": "Raft|Gossip|PBFT|Commit de dos fases",
+    "extra_en": "Raft consensus, Ongaro & Ousterhout || Source: USENIX ATC 2014 — In Search of an Understandable Consensus",
+    "extra_es": "Consenso Raft, Ongaro y Ousterhout || Fuente: USENIX ATC 2014 — Algoritmo Raft",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_017",
+    "en": "Which foundational equation relates a rocket's delta-v to exhaust speed and mass ratio?",
+    "es": "¿Qué ecuación relaciona el delta-v de un cohete con la velocidad de escape y masa?",
+    "sub_en": "Tsiolkovsky rocket equation|Drake equation|Nernst equation|Vis-viva equation",
+    "sub_es": "Ecuación de Tsiolkovski|Ecuación de Drake|Ecuación de Nernst|Ecuación vis-viva",
+    "extra_en": "Ideal rocket equation || Source: NASA Glenn — Ideal Rocket Equation",
+    "extra_es": "Ecuación ideal del cohete || Fuente: NASA Glenn — Ecuación ideal del cohete",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_018",
+    "en": "Which quantum relation limits simultaneous precision of position and momentum?",
+    "es": "¿Qué relación cuántica limita medir a la vez posición y momento con precisión?",
+    "sub_en": "Heisenberg uncertainty principle|Correspondence principle|No-cloning theorem|CPT symmetry",
+    "sub_es": "Principio de incertidumbre|Principio de correspondencia|Teorema de no clonación|Simetría CPT",
+    "extra_en": "Uncertainty principle, Heisenberg relation || Source: Britannica — Uncertainty Principle",
+    "extra_es": "Incertidumbre de Heisenberg || Fuente: Britannica — Principio de incertidumbre",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_019",
+    "en": "Which 1959 graph algorithm finds shortest paths with non-negative edge weights?",
+    "es": "¿Qué algoritmo de grafos de 1959 halla rutas más cortas con pesos no negativos?",
+    "sub_en": "Dijkstra's algorithm|Kruskal's algorithm|Prim's algorithm|Bellman-Ford",
+    "sub_es": "Algoritmo de Dijkstra|Algoritmo de Kruskal|Algoritmo de Prim|Bellman-Ford",
+    "extra_en": "Edsger Dijkstra shortest path || Source: ACM — 1972 Turing Award: Edsger Dijkstra",
+    "extra_es": "Ruta mínima de Dijkstra || Fuente: ACM — Premio Turing 1972: Edsger Dijkstra",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_020",
+    "en": "Which probabilistic equation estimates detectable alien civilizations in the Milky Way?",
+    "es": "¿Qué ecuación estima el número de civilizaciones detectables en la Vía Láctea?",
+    "sub_en": "Drake equation|Fermi equation|Tsiolkovsky equation|Friedmann equation",
+    "sub_es": "Ecuación de Drake|Ecuación de Fermi|Ecuación de Tsiolkovski|Ecuación de Friedmann",
+    "extra_en": "Frank Drake 1961 formula || Source: SETI Institute — The Drake Equation",
+    "extra_es": "Fórmula de Frank Drake (1961) || Fuente: Instituto SETI — La ecuación de Drake",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_021",
+    "en": "Who shared the 2020 Chemistry Nobel with Jennifer Doudna for CRISPR-Cas9?",
+    "es": "¿Quién compartió el Nobel de Química 2020 con Jennifer Doudna por CRISPR-Cas9?",
+    "sub_en": "Emmanuelle Charpentier|Carolyn Bertozzi|Ada Yonath|Frances Arnold",
+    "sub_es": "Emmanuelle Charpentier|Carolyn Bertozzi|Ada Yonath|Frances Arnold",
+    "extra_en": "Charpentier, genetic scissors co-discoverer || Source: Nobel Prize Committee — Chemistry Prize 2020",
+    "extra_es": "Charpentier, cocreadora de CRISPR-Cas9 || Fuente: Comité Nobel — Premio de Química 2020",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_022",
+    "en": "What is the worst-case time complexity of quicksort with poor pivot choices?",
+    "es": "¿Cuál es la complejidad peor del algoritmo quicksort al elegir malos pivotes?",
+    "sub_en": "O(n²)|O(n log n)|O(n)|O(log n)",
+    "sub_es": "O(n²)|O(n log n)|O(n)|O(log n)",
+    "extra_en": "Quadratic time, n squared || Source: NIST DADS — Quicksort",
+    "extra_es": "Tiempo cuadrático, n al cuadrado || Fuente: NIST DADS — Quicksort",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_023",
+    "en": "What distance limit causes a moon to be torn apart by its host planet's tides?",
+    "es": "¿Qué límite de distancia hace que las mareas planetarias desintegren una luna?",
+    "sub_en": "Roche limit|Hill sphere|Schwarzschild radius|Jeans length",
+    "sub_es": "Límite de Roche|Esfera de Hill|Radio de Schwarzschild|Longitud de Jeans",
+    "extra_en": "Tidal disruption limit || Source: Britannica — Roche Limit",
+    "extra_es": "Límite de desintegración por mareas || Fuente: Britannica — Límite de Roche",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_024",
+    "en": "Which heat-stable DNA polymerase from Thermus aquaticus revolutionized PCR?",
+    "es": "¿Qué ADN polimerasa termoestable de Thermus aquaticus revolucionó la PCR?",
+    "sub_en": "Taq polymerase|RNA polymerase II|Reverse transcriptase|Helicase",
+    "sub_es": "Polimerasa Taq|ARN polimerasa II|Transcriptasa inversa|Helicasa",
+    "extra_en": "Taq, thermostable polymerase || Source: NIH NHGRI — Polymerase Chain Reaction",
+    "extra_es": "Taq polimerasa termoestable || Fuente: NIH NHGRI — Reacción en cadena de polimerasa",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_025",
+    "en": "What complexity class holds decision problems verifiable in polynomial time?",
+    "es": "¿Qué clase agrupa problemas de decisión verificables en tiempo polinomial?",
+    "sub_en": "NP|EXPTIME|PSPACE|BQP",
+    "sub_es": "NP|EXPTIME|PSPACE|BQP",
+    "extra_en": "Nondeterministic polynomial time || Source: Clay Mathematics Institute — P vs NP Problem",
+    "extra_es": "Tiempo polinomial no determinista || Fuente: Instituto Clay — Problema P vs NP",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_026",
+    "en": "What minimum launch speed (~11.2 km/s) lets an unpowered object leave Earth's gravity?",
+    "es": "¿Qué velocidad mínima (~11.2 km/s) permite escapar de la gravedad terrestre?",
+    "sub_en": "Escape velocity|Orbital velocity|Terminal velocity|Recession velocity",
+    "sub_es": "Velocidad de escape|Velocidad orbital|Velocidad terminal|Velocidad de recesión",
+    "extra_en": "Second cosmic velocity || Source: NASA Science — Earth Fact Sheet",
+    "extra_es": "Segunda velocidad cósmica || Fuente: NASA Ciencia — Hoja de datos de la Tierra",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_027",
+    "en": "Which lab technique invented by Kary Mullis in 1983 amplifies DNA exponentially?",
+    "es": "¿Qué técnica inventada por Kary Mullis en 1983 amplifica ADN exponencialmente?",
+    "sub_en": "PCR|CRISPR|Western blot|ELISA",
+    "sub_es": "PCR|CRISPR|Western blot|ELISA",
+    "extra_en": "Polymerase chain reaction || Source: Nobel Prize Committee — Kary Mullis (1993)",
+    "extra_es": "Reacción en cadena de la polimerasa || Fuente: Comité Nobel — Kary Mullis (1993)",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_028",
+    "en": "Which problem did the 1971 Cook-Levin theorem first prove to be NP-complete?",
+    "es": "¿Qué problema demostró primero NP-completo el teorema Cook-Levin en 1971?",
+    "sub_en": "Boolean satisfiability|Traveling salesman|Graph coloring|Knapsack",
+    "sub_es": "Satisfacibilidad booleana|Viajante de comercio|Coloreado de grafos|Mochila",
+    "extra_en": "SAT, Boolean SAT || Source: ACM STOC 1971 — Stephen Cook Theorem",
+    "extra_es": "SAT booleano || Fuente: ACM STOC 1971 — Teorema de Stephen Cook",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_029",
+    "en": "Which Soviet probe achieved the first soft landing on another planet (Venus, 1970)?",
+    "es": "¿Qué sonda soviética logró el primer aterrizaje suave en otro planeta (Venus, 1970)?",
+    "sub_en": "Venera 7|Venera 4|Mars 3|Luna 9",
+    "sub_es": "Venera 7|Venera 4|Mars 3|Luna 9",
+    "extra_en": "December 15 1970 Venus lander || Source: NASA NSSDCA — Venera 7",
+    "extra_es": "Aterrizaje en Venus de 1970 || Fuente: NASA NSSDCA — Venera 7",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_030",
+    "en": "Which metabolic cycle oxidizes acetyl-CoA inside the mitochondrial matrix?",
+    "es": "¿Qué ciclo metabólico oxida acetil-CoA dentro de la matriz mitocondrial?",
+    "sub_en": "Citric acid cycle|Urea cycle|Calvin cycle|Cori cycle",
+    "sub_es": "Ciclo del ácido cítrico|Ciclo de la urea|Ciclo de Calvin|Ciclo de Cori",
+    "extra_en": "Krebs cycle, TCA cycle || Source: Nobel Prize Committee — Hans Krebs (1953)",
+    "extra_es": "Ciclo de Krebs, ciclo TCA || Fuente: Comité Nobel — Hans Krebs (1953)",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_031",
+    "en": "Which 1994 quantum algorithm factors large integers in polynomial time?",
+    "es": "¿Qué algoritmo cuántico de 1994 factoriza enteros grandes en tiempo polinomial?",
+    "sub_en": "Shor's algorithm|Grover's algorithm|Deutsch-Jozsa|Bernstein-Vazirani",
+    "sub_es": "Algoritmo de Shor|Algoritmo de Grover|Deutsch-Jozsa|Bernstein-Vazirani",
+    "extra_en": "Peter Shor factoring algorithm || Source: NIST — Post-Quantum Cryptography FAQ",
+    "extra_es": "Factorización cuántica de Shor || Fuente: NIST — Criptografía poscuántica",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_032",
+    "en": "Which Soviet lander achieved the first soft touchdown on Mars in December 1971?",
+    "es": "¿Qué módulo soviético logró el primer aterrizaje suave en Marte en diciembre de 1971?",
+    "sub_en": "Mars 3|Mars 2|Viking 1|Sojourner",
+    "sub_es": "Mars 3|Mars 2|Viking 1|Sojourner",
+    "extra_en": "1971 Soviet Mars lander || Source: ESA — Mars 2 and Mars 3 History",
+    "extra_es": "Sonda marciana soviética de 1971 || Fuente: ESA — Historia de Mars 2 y Mars 3",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_033",
+    "en": "Which enzyme catalyzes carbon fixation and is likely Earth's most abundant protein?",
+    "es": "¿Qué enzima fija el carbono y es quizá la proteína más abundante de la Tierra?",
+    "sub_en": "RuBisCO|ATP synthase|Catalase|Amylase",
+    "sub_es": "RuBisCO|ATP sintasa|Catalasa|Amilasa",
+    "extra_en": "Ribulose-1,5-bisphosphate carboxylase || Source: Science — Global Abundance of RuBisCO",
+    "extra_es": "Rubisco, enzima del ciclo de Calvin || Fuente: Science — Abundancia global de RuBisCO",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_034",
+    "en": "Which quantum algorithm gives a quadratic speedup for searching unsorted databases?",
+    "es": "¿Qué algoritmo cuántico ofrece aceleración cuadrática en búsqueda sin orden?",
+    "sub_en": "Grover's algorithm|Shor's algorithm|Simon's algorithm|RSA",
+    "sub_es": "Algoritmo de Grover|Algoritmo de Shor|Algoritmo de Simon|RSA",
+    "extra_en": "Amplitude amplification search || Source: ACM STOC 1996 — Lov Grover Search",
+    "extra_es": "Búsqueda por amplificación de amplitud || Fuente: ACM STOC 1996 — Búsqueda de Grover",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_035",
+    "en": "Which NASA lander became the first to operate long-term on Mars starting in July 1976?",
+    "es": "¿Qué módulo de la NASA operó por primera vez a largo plazo en Marte desde 1976?",
+    "sub_en": "Viking 1|Pathfinder|Phoenix|Surveyor 1",
+    "sub_es": "Viking 1|Pathfinder|Phoenix|Surveyor 1",
+    "extra_en": "Chryse Planitia lander || Source: NASA Science — Viking 1 Mission",
+    "extra_es": "Aterrizador de Chryse Planitia || Fuente: NASA Ciencia — Misión Viking 1",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_036",
+    "en": "Which elementary scalar boson was announced at CERN's LHC on July 4, 2012?",
+    "es": "¿Qué bosón escalar elemental se anunció en el LHC del CERN el 4 de julio de 2012?",
+    "sub_en": "Higgs boson|Z boson|W boson|Graviton",
+    "sub_es": "Bosón de Higgs|Bosón Z|Bosón W|Gravitón",
+    "extra_en": "Higgs particle, Brout-Englert-Higgs || Source: CERN — Observation of the Higgs Boson (2012)",
+    "extra_es": "Partícula de Higgs || Fuente: CERN — Observación del bosón de Higgs (2012)",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_037",
+    "en": "What is the fundamental quantum unit of information capable of superposition?",
+    "es": "¿Cuál es la unidad básica de información cuántica capaz de superposición?",
+    "sub_en": "Qubit|Bit|Trit|Baud",
+    "sub_es": "Qubit|Bit|Trit|Baudio",
+    "extra_en": "Quantum bit, Bloch sphere state || Source: NIST — Quantum Information Science",
+    "extra_es": "Bit cuántico, qubit || Fuente: NIST — Ciencia de la información cuántica",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_038",
+    "en": "Which spectral system classifies stars using letters O, B, A, F, G, K, M?",
+    "es": "¿Qué clasificación espectral agrupa estrellas con las letras O, B, A, F, G, K, M?",
+    "sub_en": "Harvard classification|Messier catalog|Bayer designation|Hubble sequence",
+    "sub_es": "Clasificación de Harvard|Catálogo Messier|Designación de Bayer|Secuencia de Hubble",
+    "extra_en": "OBAFGKM spectral scheme || Source: Smithsonian CfA — Spectral Classification",
+    "extra_es": "Esquema espectral OBAFGKM || Fuente: Smithsonian CfA — Clasificación espectral",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_039",
+    "en": "Which massless gauge boson mediates the strong nuclear force between quarks?",
+    "es": "¿Qué bosón gauge sin masa media la fuerza nuclear fuerte entre quarks?",
+    "sub_en": "Gluon|Photon|W boson|Neutrino",
+    "sub_es": "Gluón|Fotón|Bosón W|Neutrino",
+    "extra_en": "Strong force carrier || Source: CERN — The Standard Model",
+    "extra_es": "Portador de la interacción fuerte || Fuente: CERN — El Modelo Estándar",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_040",
+    "en": "Which exterior routing protocol exchanges paths between autonomous systems online?",
+    "es": "¿Qué protocolo de enrutamiento externo comparte rutas entre sistemas autónomos?",
+    "sub_en": "BGP|OSPF|RIP|MPLS",
+    "sub_es": "BGP|OSPF|RIP|MPLS",
+    "extra_en": "Border Gateway Protocol, BGP-4 || Source: IETF — RFC 4271 BGP-4",
+    "extra_es": "Protocolo de puerta de enlace fronteriza || Fuente: IETF — RFC 4271 BGP-4",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_041",
+    "en": "Which scatter plot maps stellar luminosity against effective surface temperature?",
+    "es": "¿Qué diagrama relaciona la luminosidad estelar con la temperatura superficial?",
+    "sub_en": "Hertzsprung-Russell diagram|Hubble diagram|Minkowski diagram|Phase diagram",
+    "sub_es": "Diagrama de Hertzsprung-Russell|Diagrama de Hubble|Diagrama de Minkowski|Diagrama de fases",
+    "extra_en": "H-R diagram || Source: ESA — Hertzsprung-Russell Diagram",
+    "extra_es": "Diagrama H-R || Fuente: ESA — Diagrama Hertzsprung-Russell",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_042",
+    "en": "How many valence quarks make up a baryon such as a proton or neutron?",
+    "es": "¿Cuántos quarks de valencia componen un barión como el protón o neutrón?",
+    "sub_en": "3|2|4|6",
+    "sub_es": "3|2|4|6",
+    "extra_en": "Three quarks, quark triplet || Source: CERN — Quarks and Hadrons",
+    "extra_es": "Tres quarks, triplete de quarks || Fuente: CERN — Quarks y hadrones",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_043",
+    "en": "Which error-correcting code family invented in 1950 corrects single-bit errors?",
+    "es": "¿Qué familia de códigos correctores de 1950 corrige errores de un solo bit?",
+    "sub_en": "Hamming code|Morse code|Gray code|ASCII",
+    "sub_es": "Código de Hamming|Código Morse|Código Gray|ASCII",
+    "extra_en": "Richard Hamming ECC, Hamming (7,4) || Source: IEEE — Richard Hamming Medal Legacy",
+    "extra_es": "ECC de Richard Hamming || Fuente: IEEE — Legado de Richard Hamming",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_044",
+    "en": "What wave phenomenon stretches light from receding galaxies toward longer wavelengths?",
+    "es": "¿Qué fenómeno estira la luz de galaxias lejanas hacia longitudes de onda más largas?",
+    "sub_en": "Redshift|Blueshift|Polarization|Scattering",
+    "sub_es": "Corrimiento al rojo|Corrimiento al azul|Polarización|Dispersión",
+    "extra_en": "Cosmological redshift, z shift || Source: NASA Science — Cosmological Redshift",
+    "extra_es": "Desplazamiento al rojo, redshift || Fuente: NASA Ciencia — Corrimiento al rojo",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_045",
+    "en": "Which palladium-catalyzed reaction couples an aryl halide with a boronic acid?",
+    "es": "¿Qué reacción catalizada por paladio acopla un haluro de arilo con ácido borónico?",
+    "sub_en": "Suzuki coupling|Grignard reaction|Aldol condensation|Friedel-Crafts",
+    "sub_es": "Acoplamiento de Suzuki|Reacción de Grignard|Condensación aldólica|Friedel-Crafts",
+    "extra_en": "Suzuki-Miyaura cross-coupling || Source: Nobel Prize Committee — Chemistry Prize 2010",
+    "extra_es": "Acoplamiento cruzado de Suzuki-Miyaura || Fuente: Comité Nobel — Premio de Química 2010",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_046",
+    "en": "Which lossless entropy coding assigns shorter bit codes to frequent symbols?",
+    "es": "¿Qué codificación sin pérdida asigna códigos más cortos a símbolos frecuentes?",
+    "sub_en": "Huffman coding|Run-length coding|CRC-32|Caesar cipher",
+    "sub_es": "Codificación de Huffman|Codificación RLE|CRC-32|Cifrado César",
+    "extra_en": "Huffman prefix tree coding || Source: IEEE — David Huffman (1952) Paper",
+    "extra_es": "Árbol de prefijos de Huffman || Fuente: IEEE — Artículo de David Huffman (1952)",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_047",
+    "en": "Which empirical law links a galaxy's recession speed directly to its distance?",
+    "es": "¿Qué ley empírica vincula la velocidad de alejamiento de una galaxia con su distancia?",
+    "sub_en": "Hubble-Lemaître law|Stefan-Boltzmann law|Olbers' paradox|Wien's law",
+    "sub_es": "Ley de Hubble-Lemaître|Ley de Stefan-Boltzmann|Paradoja de Olbers|Ley de Wien",
+    "extra_en": "Cosmic expansion law || Source: IAU — Resolution on Hubble-Lemaître Law (2018)",
+    "extra_es": "Ley de expansión cósmica || Fuente: UAI — Resolución sobre ley de Hubble-Lemaître",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_048",
+    "en": "Which pericyclic cycloaddition combines a conjugated diene with a dienophile?",
+    "es": "¿Qué cicloadición pericíclica une un dieno conjugado con un dienófilo?",
+    "sub_en": "Diels-Alder reaction|Wittig reaction|Cannizzaro reaction|Hofmann elimination",
+    "sub_es": "Reacción de Diels-Alder|Reacción de Wittig|Reacción de Cannizzaro|Eliminación de Hofmann",
+    "extra_en": "[4+2] cycloaddition || Source: Nobel Prize Committee — Chemistry Prize 1950",
+    "extra_es": "Cicloadición [4+2] || Fuente: Comité Nobel — Premio de Química 1950",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_049",
+    "en": "Which 2018 CPU flaw tricked speculative execution into leaking secret data?",
+    "es": "¿Qué falla de CPU de 2018 explotó la ejecución especulativa para filtrar datos?",
+    "sub_en": "Spectre|Rowhammer|Heartbleed|Shellshock",
+    "sub_es": "Spectre|Rowhammer|Heartbleed|Shellshock",
+    "extra_en": "Branch-prediction side-channel flaw || Source: IEEE S&P 2019 — Spectre Attacks",
+    "extra_es": "Vulnerabilidad de canal lateral Spectre || Fuente: IEEE S&P 2019 — Ataques Spectre",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_050",
+    "en": "What catalog designation was assigned to the first pulsar found in 1967?",
+    "es": "¿Qué designación de catálogo recibió el primer púlsar descubierto en 1967?",
+    "sub_en": "PSR B1919+21|Vela Pulsar|Crab Pulsar|PSR J0437-4715",
+    "sub_es": "PSR B1919+21|Púlsar de Vela|Púlsar del Cangrejo|PSR J0437-4715",
+    "extra_en": "CP 1919, LGM-1 || Source: Royal Astronomical Society — Discovery of Pulsars",
+    "extra_es": "CP 1919, LGM-1 || Fuente: Royal Astronomical Society — Descubrimiento de púlsares",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_051",
+    "en": "Which thermodynamic potential determines spontaneity at constant T and P?",
+    "es": "¿Qué potencial termodinámico determina espontaneidad a T y P constantes?",
+    "sub_en": "Gibbs free energy|Enthalpy|Helmholtz energy|Heat capacity",
+    "sub_es": "Energía libre de Gibbs|Entalpía|Energía de Helmholtz|Capacidad calorífica",
+    "extra_en": "ΔG, Gibbs energy || Source: IUPAC — Gold Book: Gibbs Energy",
+    "extra_es": "ΔG, energía de Gibbs || Fuente: IUPAC — Gold Book: energía de Gibbs",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_052",
+    "en": "Which 2018 vulnerability let unprivileged code read kernel memory on many CPUs?",
+    "es": "¿Qué vulnerabilidad de 2018 permitió leer memoria del kernel desde usuario?",
+    "sub_en": "Meltdown|Stuxnet|WannaCry|Conficker",
+    "sub_es": "Meltdown|Stuxnet|WannaCry|Conficker",
+    "extra_en": "Out-of-order kernel read flaw || Source: USENIX Security 2018 — Meltdown",
+    "extra_es": "Falla Meltdown de ejecución fuera de orden || Fuente: USENIX Security 2018 — Meltdown",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_053",
+    "en": "What is the name of the supermassive black hole at the Milky Way's center?",
+    "es": "¿Cómo se llama el agujero negro supermasivo en el centro de la Vía Láctea?",
+    "sub_en": "Sagittarius A*|Cygnus X-1|M87*|TON 618",
+    "sub_es": "Sagitario A*|Cygnus X-1|M87*|TON 618",
+    "extra_en": "Sgr A*, galactic center black hole || Source: Event Horizon Telescope — Sgr A* Image (2022)",
+    "extra_es": "Sgr A*, agujero central galáctico || Fuente: Event Horizon Telescope — Imagen de Sgr A* (2022)",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_054",
+    "en": "What frictionless quantum fluid state does helium-4 enter below about 2.17 K?",
+    "es": "¿En qué estado cuántico sin viscosidad entra el helio-4 bajo unos 2.17 K?",
+    "sub_en": "Superfluidity|Superconductivity|Plasma|Sublimation",
+    "sub_es": "Superfluidez|Superconductividad|Plasma|Sublimación",
+    "extra_en": "Superfluid helium II, lambda transition || Source: NIST — Superfluid Helium-4",
+    "extra_es": "Helio II superfluido, punto lambda || Fuente: NIST — Helio-4 superfluido",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_055",
+    "en": "Which single-atom-thick carbon honeycomb sheet earned the 2010 Physics Nobel?",
+    "es": "¿Qué lámina hexagonal de carbono de un átomo de grosor ganó el Nobel 2010?",
+    "sub_en": "Graphene|Fullerene|Kevlar|Aerogel",
+    "sub_es": "Grafeno|Fulereno|Kevlar|Aerogel",
+    "extra_en": "2D carbon allotrope || Source: Nobel Prize Committee — Physics Prize 2010",
+    "extra_es": "Alótropo 2D de carbono || Fuente: Comité Nobel — Premio de Física 2010",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_056",
+    "en": "Which NASA spacecraft launched in 2018 touched the Sun's outer corona?",
+    "es": "¿Qué nave de la NASA lanzada en 2018 atravesó la corona exterior del Sol?",
+    "sub_en": "Parker Solar Probe|Solar Orbiter|SOHO|Ulysses",
+    "sub_es": "Sonda Solar Parker|Solar Orbiter|SOHO|Ulysses",
+    "extra_en": "PSP, fastest human-made craft || Source: NASA Science — Parker Solar Probe",
+    "extra_es": "Parker Solar Probe, sonda solar || Fuente: NASA Ciencia — Sonda Solar Parker",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_057",
+    "en": "Below what characteristic value does a superconductor abruptly lose all DC resistance?",
+    "es": "¿Bajo qué valor característico pierde un superconductor toda resistencia eléctrica?",
+    "sub_en": "Critical temperature|Curie temperature|Triple point|Debye limit",
+    "sub_es": "Temperatura crítica|Temperatura de Curie|Punto triple|Límite de Debye",
+    "extra_en": "Tc, transition temperature || Source: CERN — Superconductivity Basics",
+    "extra_es": "Tc, temperatura de transición || Fuente: CERN — Fundamentos de superconductividad",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_058",
+    "en": "What device did Bardeen, Brattain, and Shockley build at Bell Labs in 1947?",
+    "es": "¿Qué dispositivo construyeron Bardeen, Brattain y Shockley en Bell Labs en 1947?",
+    "sub_en": "Point-contact transistor|Vacuum triode|Optical laser|MOSFET",
+    "sub_es": "Transistor de contacto puntual|Triodo de vacío|Láser óptico|MOSFET",
+    "extra_en": "First transistor, 1947 Bell Labs || Source: Nobel Prize Committee — Physics Prize 1956",
+    "extra_es": "Primer transistor de Bell Labs || Fuente: Comité Nobel — Premio de Física 1956",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_059",
+    "en": "Which 2022 NASA mission intentionally impacted asteroid moonlet Dimorphos?",
+    "es": "¿Qué misión de la NASA en 2022 impactó intencionalmente al asteroide Dimorfos?",
+    "sub_en": "DART|Lucy|Psyche|OSIRIS-REx",
+    "sub_es": "DART|Lucy|Psyche|OSIRIS-REx",
+    "extra_en": "Double Asteroid Redirection Test || Source: NASA Science — DART Planetary Defense Test",
+    "extra_es": "Prueba de redirección de doble asteroide || Fuente: NASA Ciencia — Misión DART",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_060",
+    "en": "Which scientist supervised the 1952 capture of DNA X-ray diffraction 'Photo 51'?",
+    "es": "¿Qué científica supervisó en 1952 la captura de la 'Foto 51' del ADN?",
+    "sub_en": "Rosalind Franklin|Marie Curie|Lise Meitner|Gerty Cori",
+    "sub_es": "Rosalind Franklin|Marie Curie|Lise Meitner|Gerty Cori",
+    "extra_en": "Franklin, King's College crystallographer || Source: Nature — Rosalind Franklin and Photo 51",
+    "extra_es": "Franklin, cristalógrafa de King's College || Fuente: Nature — Rosalind Franklin y la Foto 51",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_061",
+    "en": "Which LAN protocol did Robert Metcalfe co-invent at Xerox PARC in 1973?",
+    "es": "¿Qué protocolo LAN coinventó Robert Metcalfe en Xerox PARC en 1973?",
+    "sub_en": "Ethernet|Token Ring|ATM|FDDI",
+    "sub_es": "Ethernet|Token Ring|ATM|FDDI",
+    "extra_en": "IEEE 802.3 wired LAN || Source: ACM — 2022 Turing Award: Bob Metcalfe",
+    "extra_es": "Red cableada IEEE 802.3 || Fuente: ACM — Premio Turing 2022: Bob Metcalfe",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_062",
+    "en": "Which carbonaceous asteroid did JAXA's Hayabusa2 sample and return in 2020?",
+    "es": "¿Qué asteroide carbonáceo muestreó la nave japonesa Hayabusa2 en 2020?",
+    "sub_en": "Ryugu|Bennu|Itokawa|Eros",
+    "sub_es": "Ryugu|Bennu|Itokawa|Eros",
+    "extra_en": "162173 Ryugu || Source: JAXA — Hayabusa2 Sample Return",
+    "extra_es": "Asteroide 162173 Ryugu || Fuente: JAXA — Retorno de muestras de Hayabusa2",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_063",
+    "en": "Who won the 1983 Medicine Nobel alone for discovering mobile genetic elements?",
+    "es": "¿Quién ganó en solitario el Nobel de Medicina 1983 por los transposones?",
+    "sub_en": "Barbara McClintock|Rita Levi-Montalcini|Elizabeth Blackburn|Carol Greider",
+    "sub_es": "Barbara McClintock|Rita Levi-Montalcini|Elizabeth Blackburn|Carol Greider",
+    "extra_en": "McClintock, jumping genes discoverer || Source: Nobel Prize Committee — Barbara McClintock (1983)",
+    "extra_es": "McClintock, genes saltarines || Fuente: Comité Nobel — Barbara McClintock (1983)",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_064",
+    "en": "Who led the MIT software team building the Apollo Guidance Computer flight code?",
+    "es": "¿Quién lideró en el MIT el equipo de software de la computadora de vuelo Apolo?",
+    "sub_en": "Margaret Hamilton|Katherine Johnson|Mary Jackson|Dorothy Vaughan",
+    "sub_es": "Margaret Hamilton|Katherine Johnson|Mary Jackson|Dorothy Vaughan",
+    "extra_en": "Hamilton, software engineering pioneer || Source: NASA History — Margaret Hamilton",
+    "extra_es": "Hamilton, pionera de ingeniería de software || Fuente: NASA Historia — Margaret Hamilton",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_065",
+    "en": "Which near-Earth asteroid was sampled by NASA's OSIRIS-REx mission?",
+    "es": "¿Qué asteroide cercano a la Tierra muestreó la misión OSIRIS-REx de la NASA?",
+    "sub_en": "Bennu|Ryugu|Apophis|Vesta",
+    "sub_es": "Bennu|Ryugu|Apofis|Vesta",
+    "extra_en": "101955 Bennu || Source: NASA Science — OSIRIS-REx Bennu Samples",
+    "extra_es": "Asteroide 101955 Bennu || Fuente: NASA Ciencia — Muestras de Bennu OSIRIS-REx",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_066",
+    "en": "Which biochemist won two Chemistry Nobels, for insulin and DNA sequencing?",
+    "es": "¿Qué bioquímico ganó dos Nobel de Química, por insulina y secuenciación de ADN?",
+    "sub_en": "Frederick Sanger|Linus Pauling|John Bardeen|Gilbert Lewis",
+    "sub_es": "Frederick Sanger|Linus Pauling|John Bardeen|Gilbert Lewis",
+    "extra_en": "Sanger, 1958 and 1980 laureate || Source: Nobel Prize Committee — Frederick Sanger",
+    "extra_es": "Sanger, laureado en 1958 y 1980 || Fuente: Comité Nobel — Frederick Sanger",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_067",
+    "en": "Which computer scientist introduced the relational database model in 1970?",
+    "es": "¿Qué científico computacional introdujo el modelo relacional de bases de datos en 1970?",
+    "sub_en": "Edgar F. Codd|Donald Knuth|Dennis Ritchie|Ken Thompson",
+    "sub_es": "Edgar F. Codd|Donald Knuth|Dennis Ritchie|Ken Thompson",
+    "extra_en": "E. F. Codd, relational tables pioneer || Source: ACM — 1981 Turing Award: E. F. Codd",
+    "extra_es": "E. F. Codd, pionero de tablas relacionales || Fuente: ACM — Premio Turing 1981: E. F. Codd",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_068",
+    "en": "Which large moon of Neptune orbits retrograde and erupts nitrogen geysers?",
+    "es": "¿Qué gran luna de Neptuno tiene órbita retrógrada y géiseres de nitrógeno?",
+    "sub_en": "Triton|Proteus|Nereid|Charon",
+    "sub_es": "Tritón|Proteo|Nereida|Caronte",
+    "extra_en": "Neptune I, captured Kuiper object || Source: NASA Science — Triton Overview",
+    "extra_es": "Neptuno I, luna retrógrada || Fuente: NASA Ciencia — Descripción de Tritón",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_069",
+    "en": "Who is the only scientist to have won two Nobel Prizes in Physics?",
+    "es": "¿Quién es el único científico en ganar dos premios Nobel de Física?",
+    "sub_en": "John Bardeen|Richard Feynman|Paul Dirac|Albert Einstein",
+    "sub_es": "John Bardeen|Richard Feynman|Paul Dirac|Albert Einstein",
+    "extra_en": "Bardeen, 1956 and 1972 laureate || Source: Nobel Prize Committee — John Bardeen",
+    "extra_es": "Bardeen, laureado en 1956 y 1972 || Fuente: Comité Nobel — John Bardeen",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_070",
+    "en": "Which pioneering AI programming language did John McCarthy design in 1958?",
+    "es": "¿Qué pionero lenguaje de programación para IA diseñó John McCarthy en 1958?",
+    "sub_en": "Lisp|Fortran|COBOL|Prolog",
+    "sub_es": "Lisp|Fortran|COBOL|Prolog",
+    "extra_en": "List Processing language || Source: ACM — 1971 Turing Award: John McCarthy",
+    "extra_es": "Lenguaje de procesamiento de listas || Fuente: ACM — Premio Turing 1971: John McCarthy",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_071",
+    "en": "Which egg-shaped Kuiper Belt dwarf planet rotates roughly every 3.9 hours?",
+    "es": "¿Qué planeta enano ovalado del cinturón de Kuiper rota cada 3.9 horas?",
+    "sub_en": "Haumea|Makemake|Ceres|Pluto",
+    "sub_es": "Haumea|Makemake|Ceres|Plutón",
+    "extra_en": "136108 Haumea, ringed dwarf planet || Source: NASA Science — Haumea Overview",
+    "extra_es": "136108 Haumea, planeta enano rápido || Fuente: NASA Ciencia — Descripción de Haumea",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_072",
+    "en": "Who remains the only individual to receive two unshared Nobel Prizes?",
+    "es": "¿Quién sigue siendo la única persona con dos premios Nobel sin compartir?",
+    "sub_en": "Linus Pauling|Marie Curie|Frederick Sanger|John Bardeen",
+    "sub_es": "Linus Pauling|Marie Curie|Frederick Sanger|John Bardeen",
+    "extra_en": "Pauling, 1954 Chemistry and 1962 Peace || Source: Nobel Prize Committee — Linus Pauling",
+    "extra_es": "Pauling, Química 1954 y Paz 1962 || Fuente: Comité Nobel — Linus Pauling",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_073",
+    "en": "Which 2015 technique normalizes layer activations across subsets to stabilize deep training?",
+    "es": "¿Qué técnica de 2015 normaliza activaciones por grupo para estabilizar redes profundas?",
+    "sub_en": "Batch normalization|Dropout|Max pooling|Data augmentation",
+    "sub_es": "Normalización por lotes|Dropout|Max pooling|Aumento de datos",
+    "extra_en": "BatchNorm, Ioffe & Szegedy || Source: ICML 2015 — Ioffe & Szegedy",
+    "extra_es": "BatchNorm, Ioffe y Szegedy || Fuente: ICML 2015 — Ioffe y Szegedy",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_074",
+    "en": "Which trans-Neptunian dwarf planet is the most massive known in our solar system?",
+    "es": "¿Qué planeta enano transneptuniano es el más masivo conocido del sistema solar?",
+    "sub_en": "Eris|Pluto|Haumea|Makemake",
+    "sub_es": "Eris|Plutón|Haumea|Makemake",
+    "extra_en": "136199 Eris || Source: NASA Science — Eris Facts",
+    "extra_es": "136199 Eris, planeta enano masivo || Fuente: NASA Ciencia — Datos de Eris",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_075",
+    "en": "Which hollow tubulin polymers form the mitotic spindle that separates chromosomes?",
+    "es": "¿Qué polímeros huecos de tubulina forman el huso mitótico en la división celular?",
+    "sub_en": "Microtubules|Actin filaments|Keratin fibers|Collagen fibrils",
+    "sub_es": "Microtúbulos|Filamentos de actina|Fibras de queratina|Fibrillas de colágeno",
+    "extra_en": "Tubulin cytoskeleton filaments || Source: Nature Scitable — Microtubules and Filaments",
+    "extra_es": "Filamentos del citoesqueleto de tubulina || Fuente: Nature Scitable — Microtúbulos y filamentos",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_076",
+    "en": "Which stochastic optimizer introduced by Kingma and Ba (2014) merges momentum and RMSProp?",
+    "es": "¿Qué optimizador de Kingma y Ba (2014) combina momento y RMSProp?",
+    "sub_en": "Adam|SGD|BFGS|AdaBoost",
+    "sub_es": "Adam|SGD|BFGS|AdaBoost",
+    "extra_en": "Adaptive Moment Estimation || Source: arXiv 1412.6980 — Kingma & Ba",
+    "extra_es": "Estimación adaptativa de momentos || Fuente: arXiv 1412.6980 — Kingma y Ba",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_077",
+    "en": "At what radio wavelength do neutral atomic hydrogen clouds emit their famous spectral line?",
+    "es": "¿A qué longitud de onda de radio emite el hidrógeno atómico neutro su famosa línea?",
+    "sub_en": "21 cm|1.5 cm|55 cm|121 nm",
+    "sub_es": "21 cm|1.5 cm|55 cm|121 nm",
+    "extra_en": "Hydrogen line, 1420 MHz line || Source: NRAO — The 21-cm Hydrogen Line",
+    "extra_es": "Línea de hidrógeno, 1420 MHz || Fuente: NRAO — La línea de hidrógeno de 21 cm",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_078",
+    "en": "What repetitive DNA caps protect eukaryotic chromosome ends from degradation?",
+    "es": "¿Qué secuencias repetitivas de ADN protegen los extremos de los cromosomas?",
+    "sub_en": "Telomeres|Centromeres|Introns|Promoters",
+    "sub_es": "Telómeros|Centrómeros|Intrones|Promotores",
+    "extra_en": "Chromosome end caps, TTAGGG repeats || Source: Nobel Prize Committee — Medicine Prize 2009",
+    "extra_es": "Extremos cromosómicos protectores || Fuente: Comité Nobel — Premio de Medicina 2009",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_079",
+    "en": "Which CPU cache stores recent virtual-to-physical memory address translations?",
+    "es": "¿Qué caché de la CPU guarda traducciones recientes de direcciones virtuales a físicas?",
+    "sub_en": "TLB|ALU|FPU|DMA",
+    "sub_es": "TLB|ALU|FPU|DMA",
+    "extra_en": "Translation Lookaside Buffer || Source: IEEE — Virtual Memory Architecture",
+    "extra_es": "Búfer de traducción anticipada || Fuente: IEEE — Arquitectura de memoria virtual",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_080",
+    "en": "What label identifies the first gravitational-wave event detected by LIGO in 2015?",
+    "es": "¿Qué código identifica la primera onda gravitacional detectada por LIGO en 2015?",
+    "sub_en": "GW150914|GW170817|GW190521|GW200105",
+    "sub_es": "GW150914|GW170817|GW190521|GW200105",
+    "extra_en": "Sept 14 2015 binary black hole merger || Source: Nobel Prize Committee — Physics Prize 2017",
+    "extra_es": "Fusión de agujeros negros de 2015 || Fuente: Comité Nobel — Premio de Física 2017",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_081",
+    "en": "Which ribonucleoprotein enzyme extends telomeric repeats in germ and stem cells?",
+    "es": "¿Qué enzima ribonucleoproteica alarga los telómeros en células madre y germinales?",
+    "sub_en": "Telomerase|Topoisomerase|Polymerase III|Exonuclease",
+    "sub_es": "Telomerasa|Topoisomerasa|Polimerasa III|Exonucleasa",
+    "extra_en": "Telomere reverse transcriptase || Source: Nobel Prize Committee — Telomerase Discovery (2009)",
+    "extra_es": "Transcriptasa inversa telomérica || Fuente: Comité Nobel — Descubrimiento de la telomerasa (2009)",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_082",
+    "en": "Which cache eviction policy discards whichever item sat unused the longest?",
+    "es": "¿Qué política de reemplazo de caché descarta el elemento sin uso más antiguo?",
+    "sub_en": "LRU|MRU|LIFO|Round-robin",
+    "sub_es": "LRU|MRU|LIFO|Round-robin",
+    "extra_en": "Least Recently Used || Source: NIST — Cache Replacement Policies",
+    "extra_es": "Menos usado recientemente || Fuente: NIST — Políticas de reemplazo de caché",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_083",
+    "en": "What fuel-efficient maneuver uses two impulses on an ellipse between coplanar circular orbits?",
+    "es": "¿Qué maniobra usa dos impulsos en una elipse para pasar entre órbitas circulares?",
+    "sub_en": "Hohmann transfer orbit|Gravity assist|Aerobraking|Bi-elliptic sling",
+    "sub_es": "Órbita de transferencia de Hohmann|Asistencia gravitatoria|Aerofrenado|Honda bielíptica",
+    "extra_en": "Hohmann transfer, minimum two-burn path || Source: NASA JPL — Basics of Space Flight: Trajectories",
+    "extra_es": "Transferencia de Hohmann || Fuente: NASA JPL — Fundamentos de trayectorias orbitales",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_084",
+    "en": "Which principle states undisturbed older rock strata lie beneath younger strata?",
+    "es": "¿Qué principio dice que los estratos rocosos antiguos quedan bajo los jóvenes?",
+    "sub_en": "Law of superposition|Uniformitarianism|Isostasy|Cross-cutting law",
+    "sub_es": "Ley de superposición|Uniformitarismo|Isostasia|Relación de corte",
+    "extra_en": "Steno's law of superposition || Source: USGS — Geologic Principles: Superposition",
+    "extra_es": "Ley estratigráfica de Steno || Fuente: USGS — Principio de superposición geológica",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_085",
+    "en": "What concurrency failure happens when threads wait forever for each other's locks?",
+    "es": "¿Qué falla ocurre cuando hilos esperan eternamente los candados del otro?",
+    "sub_en": "Deadlock|Race condition|Buffer overflow|Thrashing",
+    "sub_es": "Interbloqueo|Condición de carrera|Desbordamiento de búfer|Sobrepaginación",
+    "extra_en": "Deadlock, circular wait freeze || Source: ACM — Operating Systems Concurrency Principles",
+    "extra_es": "Deadlock, abrazo mortal || Fuente: ACM — Principios de concurrencia en SO",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_086",
+    "en": "Which of the eight major planets has the highest orbital eccentricity?",
+    "es": "¿Cuál de los ocho planetas principales posee la órbita más excéntrica?",
+    "sub_en": "Mercury|Mars|Venus|Neptune",
+    "sub_es": "Mercurio|Marte|Venus|Neptuno",
+    "extra_en": "Eccentricity ~0.206 || Source: NASA Science — Planetary Fact Sheet",
+    "extra_es": "Excentricidad orbital ~0.206 || Fuente: NASA Ciencia — Tabla de datos planetarios",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_087",
+    "en": "What seismic discontinuity separates Earth's rocky mantle from its liquid outer core?",
+    "es": "¿Qué discontinuidad sísmica separa el manto rocoso del núcleo externo líquido?",
+    "sub_en": "Gutenberg discontinuity|Moho discontinuity|Lehmann boundary|Conrad line",
+    "sub_es": "Discontinuidad de Gutenberg|Discontinuidad de Moho|Límite de Lehmann|Línea de Conrad",
+    "extra_en": "Core-mantle boundary, CMB || Source: USGS — Core-Mantle Boundary",
+    "extra_es": "Frontera manto-núcleo || Fuente: USGS — Límite entre manto y núcleo",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_088",
+    "en": "Which probabilistic linked structure uses stacked forward pointers for O(log n) search?",
+    "es": "¿Qué estructura enlazada probabilista usa punteros multinivel para buscar en O(log n)?",
+    "sub_en": "Skip list|B-tree|Circular buffer|Adjacency matrix",
+    "sub_es": "Lista de saltos|Árbol B|Búfer circular|Matriz de adyacencia",
+    "extra_en": "Skip list, William Pugh 1990 || Source: Communications of the ACM — Pugh (1990)",
+    "extra_es": "Skip list, lista probabilista || Fuente: Communications of the ACM — Pugh (1990)",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_089",
+    "en": "Which contact-binary Kuiper Belt object did New Horizons fly past on Jan 1, 2019?",
+    "es": "¿Qué objeto binario del cinturón de Kuiper sobrevoló New Horizons en enero de 2019?",
+    "sub_en": "Arrokoth|Sedna|Quaoar|Orcus",
+    "sub_es": "Arrokoth|Sedna|Quaoar|Orcus",
+    "extra_en": "486958 Arrokoth, formerly Ultima Thule || Source: NASA Science — Arrokoth Flyby Results",
+    "extra_es": "486958 Arrokoth, antes Ultima Thule || Fuente: NASA Ciencia — Resultados de Arrokoth",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_090",
+    "en": "Which synthetic element (atomic number 101) honors the periodic table's creator?",
+    "es": "¿Qué elemento sintético (número atómico 101) honra al creador de la tabla periódica?",
+    "sub_en": "Mendelevium|Nobelium|Seaborgium|Fermium",
+    "sub_es": "Mendelevio|Nobelio|Seaborgio|Fermio",
+    "extra_en": "Md, element 101 || Source: IUPAC — Mendelevium (101)",
+    "extra_es": "Md, elemento 101 || Fuente: IUPAC — Mendelevio (101)",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_091",
+    "en": "Which compact probabilistic structure tests set membership with possible false positives?",
+    "es": "¿Qué estructura compacta prueba pertenencia a un conjunto con posibles falsos positivos?",
+    "sub_en": "Bloom filter|Merkle tree|Trie|Suffix array",
+    "sub_es": "Filtro de Bloom|Árbol de Merkle|Trie|Arreglo de sufijos",
+    "extra_en": "Burton Bloom 1970 filter || Source: Communications of the ACM — Bloom (1970)",
+    "extra_es": "Estructura de Burton Bloom (1970) || Fuente: Communications of the ACM — Bloom (1970)",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_092",
+    "en": "What theoretical black-body radiation is predicted to slowly evaporate black holes?",
+    "es": "¿Qué radiación teórica haría evaporar lentamente a los agujeros negros?",
+    "sub_en": "Hawking radiation|Cherenkov radiation|Synchrotron emission|Bremsstrahlung",
+    "sub_es": "Radiación de Hawking|Radiación Cherenkov|Emisión sincrotrón|Bremsstrahlung",
+    "extra_en": "Quantum black-hole radiation || Source: Nature — Black Hole Explosions (Hawking 1974)",
+    "extra_es": "Radiación cuántica de Hawking || Fuente: Nature — Evaporación de agujeros negros (1974)",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_093",
+    "en": "Which nonmetal is the only one naturally liquid at standard room temperature?",
+    "es": "¿Qué no metal es el único líquido de forma natural a temperatura ambiente?",
+    "sub_en": "Bromine|Iodine|Chlorine|Sulfur",
+    "sub_es": "Bromo|Yodo|Cloro|Azufre",
+    "extra_en": "Br, atomic number 35 || Source: Royal Society of Chemistry — Bromine",
+    "extra_es": "Br, número atómico 35 || Fuente: Royal Society of Chemistry — Bromo",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_094",
+    "en": "Which scheme encodes arbitrary binary bytes into 64 printable ASCII characters?",
+    "es": "¿Qué esquema codifica bytes binarios en 64 caracteres ASCII imprimibles?",
+    "sub_en": "Base64|Hexadecimal|UTF-8|LZ77",
+    "sub_es": "Base64|Hexadecimal|UTF-8|LZ77",
+    "extra_en": "RFC 4648 binary-to-text encoding || Source: IETF — RFC 4648 Base64 Encoding",
+    "extra_es": "Codificación binario a texto RFC 4648 || Fuente: IETF — RFC 4648 codificación Base64",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_095",
+    "en": "What region outside a rotating black hole drags spacetime faster than light locally?",
+    "es": "¿Qué región exterior de un agujero negro rotante arrastra el espacio-tiempo?",
+    "sub_en": "Ergosphere|Event horizon|Magnetosphere|Photosphere",
+    "sub_es": "Ergosfera|Horizonte de sucesos|Magnetosfera|Fotosfera",
+    "extra_en": "Kerr frame-dragging region || Source: Britannica — Ergosphere",
+    "extra_es": "Zona de arrastre de Kerr || Fuente: Britannica — Ergosfera",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_096",
+    "en": "Which synthetic Group 18 element holds the highest atomic number (118)?",
+    "es": "¿Qué elemento sintético del grupo 18 tiene el mayor número atómico (118)?",
+    "sub_en": "Oganesson|Tennessine|Livermorium|Radon",
+    "sub_es": "Oganesón|Teneso|Livermorio|Radón",
+    "extra_en": "Og, element 118 || Source: IUPAC — Naming of Element 118 (2016)",
+    "extra_es": "Og, elemento 118 || Fuente: IUPAC — Nomenclatura del elemento 118 (2016)",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_097",
+    "en": "Which optical phenomenon lets fiber-optic cables trap light around gentle bends?",
+    "es": "¿Qué fenómeno óptico permite a la fibra óptica guiar luz incluso al curvarse?",
+    "sub_en": "Total internal reflection|Diffraction|Dispersion|Polarization",
+    "sub_es": "Reflexión interna total|Difracción|Dispersión|Polarización",
+    "extra_en": "TIR, core-cladding reflection || Source: IEEE — Fiber-Optic Communication Basics",
+    "extra_es": "Reflexión total interna en el núcleo || Fuente: IEEE — Fundamentos de fibra óptica",
+    "tag": "l3:art_tech"
+  },
+  {
+    "id": "m_sci_3_098",
+    "en": "Which spacecraft remains the only probe to fly past both Uranus and Neptune?",
+    "es": "¿Qué nave sigue siendo la única en sobrevolar tanto a Urano como a Neptuno?",
+    "sub_en": "Voyager 2|Voyager 1|Pioneer 10|Pioneer 11",
+    "sub_es": "Voyager 2|Voyager 1|Pioneer 10|Pioneer 11",
+    "extra_en": "Grand Tour probe, 1986 and 1989 || Source: NASA JPL — Voyager 2 Grand Tour",
+    "extra_es": "Sonda del Gran Tour (1986 y 1989) || Fuente: NASA JPL — Gran Tour de Voyager 2",
+    "tag": "l3:art_space"
+  },
+  {
+    "id": "m_sci_3_099",
+    "en": "Above what temperature does a ferromagnetic metal lose its permanent magnetism?",
+    "es": "¿Sobre qué temperatura pierde un metal ferromagnético su magnetismo permanente?",
+    "sub_en": "Curie temperature|Neel temperature|Boiling point|Lambda point",
+    "sub_es": "Temperatura de Curie|Temperatura de Néel|Punto de ebullición|Punto lambda",
+    "extra_en": "Curie point, paramagnetic transition || Source: Britannica — Curie Point",
+    "extra_es": "Punto de Curie || Fuente: Britannica — Punto de Curie",
+    "tag": "l3:art_lab_bio"
+  },
+  {
+    "id": "m_sci_3_100",
+    "en": "Which telecom method sends multiple laser wavelengths down a single optical fiber?",
+    "es": "¿Qué técnica envía varias longitudes láser simultáneas por una misma fibra óptica?",
+    "sub_en": "WDM|TDMA|CDMA|AM",
+    "sub_es": "WDM|TDMA|CDMA|AM",
+    "extra_en": "Wavelength-division multiplexing || Source: ITU-T — Optical WDM Recommendations",
+    "extra_es": "Multiplexación por división de longitud de onda || Fuente: UIT-T — Recomendaciones ópticas WDM",
+    "tag": "l3:art_tech"
+  }
+]

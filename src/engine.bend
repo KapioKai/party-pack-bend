@@ -15,6 +15,18 @@ import ./games/housemate_chaos.bend as GHousemateChaos
 import ./games/sort_sprint.bend as GSortSprint
 import ./games/chores_from_hell.bend as GChoresFromHell
 import ./games/dream_deck.bend as GDreamDeck
+import ./games/maraton.bend as GMaraton
+
+# --- Room capacity (exported for LAWS.bend) ---
+def max_room_players() -> U32: 32
+
+def room_can_join(+cnt: U32) -> Bool:
+  U32.is_lt(cnt, max_room_players())
+
+def min_players_for(g: T.GameId) -> U32:
+  match g:
+    case T.G_Maraton{}: 1
+    case _: 2
 
 # --- JSON response helpers ---
 def err_json(code: String, msg: String) -> String:
@@ -57,27 +69,33 @@ def lobby_view_json(selected: T.GameId) -> String:
     game_meta_json("housemate_chaos", "Housemate Chaos", "Caos de Roomies", "original", 2),
     game_meta_json("sort_sprint", "Sort Sprint", "Carrera de Orden", "original", 2),
     game_meta_json("chores_from_hell", "Chores from Hell", "Tareas del Caos", "original", 2),
-    game_meta_json("dream_deck", "Dream Deck", "Baraja de Sueños", "original", 2)
+    game_meta_json("dream_deck", "Dream Deck", "Baraja de Sueños", "original", 2),
+    game_meta_json("maraton", "Maratón", "Maratón", "fiesta", 1)
   ])
   J.obj([
     J.field_str("selected_game", T.game_id_to_str(selected)),
     J.field("games", games)
   ])
 
-# --- Game dispatchers (all 11 modules) ---
+# --- Game dispatchers (all 12 modules) ---
+def maraton_bank(bank: T.PromptBank) -> T.MaratonBank:
+  match bank:
+    case T.PBank{_, _, _, _, _, _, _, _, _, _, _, mb}: mb
+
 def prompts_for(bank: T.PromptBank, g: T.GameId) -> List<&2, T.PromptItem>:
   match bank g:
-    case T.PBank{p1, _, _, _, _, _, _, _, _, _, _} T.G_QuipClash{}: p1
-    case T.PBank{_, p2, _, _, _, _, _, _, _, _, _} T.G_Bluffalo{}: p2
-    case T.PBank{_, _, p3, _, _, _, _, _, _, _, _} T.G_DoodleDuel{}: p3
-    case T.PBank{_, _, _, p4, _, _, _, _, _, _, _} T.G_VibeScale{}: p4
-    case T.PBank{_, _, _, _, p5, _, _, _, _, _, _} T.G_SlideSabotage{}: p5
-    case T.PBank{_, _, _, _, _, p6, _, _, _, _, _} T.G_ClueBabble{}: p6
-    case T.PBank{_, _, _, _, _, _, p7, _, _, _, _} T.G_FleaMarket{}: p7
-    case T.PBank{_, _, _, _, _, _, _, p8, _, _, _} T.G_HousemateChaos{}: p8
-    case T.PBank{_, _, _, _, _, _, _, _, p9, _, _} T.G_SortSprint{}: p9
-    case T.PBank{_, _, _, _, _, _, _, _, _, p10, _} T.G_ChoresFromHell{}: p10
-    case T.PBank{_, _, _, _, _, _, _, _, _, _, p11} T.G_DreamDeck{}: p11
+    case T.PBank{p1, _, _, _, _, _, _, _, _, _, _, _} T.G_QuipClash{}: p1
+    case T.PBank{_, p2, _, _, _, _, _, _, _, _, _, _} T.G_Bluffalo{}: p2
+    case T.PBank{_, _, p3, _, _, _, _, _, _, _, _, _} T.G_DoodleDuel{}: p3
+    case T.PBank{_, _, _, p4, _, _, _, _, _, _, _, _} T.G_VibeScale{}: p4
+    case T.PBank{_, _, _, _, p5, _, _, _, _, _, _, _} T.G_SlideSabotage{}: p5
+    case T.PBank{_, _, _, _, _, p6, _, _, _, _, _, _} T.G_ClueBabble{}: p6
+    case T.PBank{_, _, _, _, _, _, p7, _, _, _, _, _} T.G_FleaMarket{}: p7
+    case T.PBank{_, _, _, _, _, _, _, p8, _, _, _, _} T.G_HousemateChaos{}: p8
+    case T.PBank{_, _, _, _, _, _, _, _, p9, _, _, _} T.G_SortSprint{}: p9
+    case T.PBank{_, _, _, _, _, _, _, _, _, p10, _, _} T.G_ChoresFromHell{}: p10
+    case T.PBank{_, _, _, _, _, _, _, _, _, _, p11, _} T.G_DreamDeck{}: p11
+    case _ T.G_Maraton{}: Nil{}
     case _ T.G_Lobby{}: Nil{}
 
 def dispatch_init(g: T.GameId, players: List<&2, T.Player>, bank: T.PromptBank, seed: U32) -> T.GameInit:
@@ -94,6 +112,7 @@ def dispatch_init(g: T.GameId, players: List<&2, T.Player>, bank: T.PromptBank, 
     case T.G_SortSprint{}: GSortSprint.init(players, prompts_for(bank, T.G_SortSprint{}), seed)
     case T.G_ChoresFromHell{}: GChoresFromHell.init(players, prompts_for(bank, T.G_ChoresFromHell{}), seed)
     case T.G_DreamDeck{}: GDreamDeck.init(players, prompts_for(bank, T.G_DreamDeck{}), seed)
+    case T.G_Maraton{}: GMaraton.init(players, maraton_bank(bank), seed)
 
 def dispatch_on_action(g: T.GameId, state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
   match g:
@@ -109,6 +128,7 @@ def dispatch_on_action(g: T.GameId, state: T.GameState, players: List<&2, T.Play
     case T.G_SortSprint{}: GSortSprint.on_action(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
     case T.G_ChoresFromHell{}: GChoresFromHell.on_action(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
     case T.G_DreamDeck{}: GDreamDeck.on_action(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
+    case T.G_Maraton{}: GMaraton.on_action(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
 
 def dispatch_on_tick(g: T.GameId, state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, dt_ms: U32) -> T.GameStep:
   match g:
@@ -124,6 +144,7 @@ def dispatch_on_tick(g: T.GameId, state: T.GameState, players: List<&2, T.Player
     case T.G_SortSprint{}: GSortSprint.on_tick(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
     case T.G_ChoresFromHell{}: GChoresFromHell.on_tick(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
     case T.G_DreamDeck{}: GDreamDeck.on_tick(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
+    case T.G_Maraton{}: GMaraton.on_tick(state, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
 
 def dispatch_render_view(g: T.GameId, state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String, selected: T.GameId) -> String:
   match g:
@@ -139,6 +160,7 @@ def dispatch_render_view(g: T.GameId, state: T.GameState, players: List<&2, T.Pl
     case T.G_SortSprint{}: GSortSprint.render_view(state, players, phase, round, total_rounds, lang, is_tv, viewer_id)
     case T.G_ChoresFromHell{}: GChoresFromHell.render_view(state, players, phase, round, total_rounds, lang, is_tv, viewer_id)
     case T.G_DreamDeck{}: GDreamDeck.render_view(state, players, phase, round, total_rounds, lang, is_tv, viewer_id)
+    case T.G_Maraton{}: GMaraton.render_view(state, players, phase, round, total_rounds, lang, is_tv, viewer_id)
 
 def dispatch_has_submitted(g: T.GameId, state: T.GameState, phase: String, pid: String) -> Bool:
   match g:
@@ -154,6 +176,7 @@ def dispatch_has_submitted(g: T.GameId, state: T.GameState, phase: String, pid: 
     case T.G_SortSprint{}: GSortSprint.has_submitted(state, phase, pid)
     case T.G_ChoresFromHell{}: GChoresFromHell.has_submitted(state, phase, pid)
     case T.G_DreamDeck{}: GDreamDeck.has_submitted(state, phase, pid)
+    case T.G_Maraton{}: GMaraton.has_submitted(state, phase, pid)
 
 # --- Random room codes (24 unambiguous uppercase letters, no I/O/0/1) & hex tokens ---
 def code_char_go(m: U32) -> Char:
@@ -213,7 +236,7 @@ def gen_hex_fold(fuel: Nat, seed: U32, acc: String) -> U32 & String:
 def gen_token(seed: U32) -> U32 & String:
   gen_hex_fold(16n, seed, "")
 
-# --- Avatars & vibrant colors (8 distinct pairs) ---
+# --- Avatars & vibrant colors (32 distinct pairs) ---
 def avatar_for_go(m: U32) -> String:
   match m:
     case 0: "🦊"
@@ -223,10 +246,34 @@ def avatar_for_go(m: U32) -> String:
     case 4: "🐯"
     case 5: "🦄"
     case 6: "🐧"
-    case _: "🦖"
+    case 7: "🦖"
+    case 8: "🐼"
+    case 9: "🦁"
+    case 10: "🐨"
+    case 11: "🐬"
+    case 12: "🦉"
+    case 13: "🦋"
+    case 14: "🐢"
+    case 15: "🦩"
+    case 16: "🐺"
+    case 17: "🦝"
+    case 18: "🦈"
+    case 19: "🦜"
+    case 20: "🦀"
+    case 21: "🦔"
+    case 22: "🦙"
+    case 23: "🦥"
+    case 24: "🦚"
+    case 25: "🦢"
+    case 26: "🐳"
+    case 27: "🐞"
+    case 28: "🦑"
+    case 29: "🦎"
+    case 30: "🐉"
+    case _: "🦦"
 
 def avatar_for(+idx: U32) -> String:
-  avatar_for_go(U32.mod(idx, 8))
+  avatar_for_go(U32.mod(idx, 32))
 
 def color_for_go(m: U32) -> String:
   match m:
@@ -237,10 +284,34 @@ def color_for_go(m: U32) -> String:
     case 4: "#fb923c"
     case 5: "#38bdf8"
     case 6: "#f472b6"
-    case _: "#4ade80"
+    case 7: "#4ade80"
+    case 8: "#ef4444"
+    case 9: "#14b8a6"
+    case 10: "#8b5cf6"
+    case 11: "#eab308"
+    case 12: "#f97316"
+    case 13: "#0ea5e9"
+    case 14: "#ec4899"
+    case 15: "#10b981"
+    case 16: "#fb7185"
+    case 17: "#2dd4bf"
+    case 18: "#c084fc"
+    case 19: "#fde047"
+    case 20: "#fdba74"
+    case 21: "#7dd3fc"
+    case 22: "#f9a8d4"
+    case 23: "#86efac"
+    case 24: "#e11d48"
+    case 25: "#06b6d4"
+    case 26: "#6366f1"
+    case 27: "#84cc16"
+    case 28: "#d97706"
+    case 29: "#3b82f6"
+    case 30: "#d946ef"
+    case _: "#059669"
 
 def color_for(+idx: U32) -> String:
-  color_for_go(U32.mod(idx, 8))
+  color_for_go(U32.mod(idx, 32))
 
 # --- Room lookup & update helpers ---
 def find_room_if(r: T.Room, rest: Unit -> Maybe<&2, T.Room>, eq: Bool) -> Maybe<&2, T.Room>:
@@ -426,8 +497,8 @@ def join_new_player(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, r:
       +cnt = U.players_count(ps)
       U.if_lazy(T.ServerState & String, String.is_empty(nm),
         _ => (T.SState{rooms, bank, rng}, H.resp_json("400 Bad Request", err_json("empty_name", U.lang_text(lang, "Please enter your name.", "Escribe tu nombre.")))),
-        _ => U.if_lazy(T.ServerState & String, U32.is_ge(cnt, 8),
-          _ => (T.SState{rooms, bank, rng}, H.resp_json("400 Bad Request", err_json("room_full", U.lang_text(lang, "Room is full (max 8 players).", "La sala está llena (máx. 8 jugadores).")))),
+        _ => U.if_lazy(T.ServerState & String, U.bool_not(room_can_join(cnt)),
+          _ => (T.SState{rooms, bank, rng}, H.resp_json("400 Bad Request", err_json("room_full", U.lang_text(lang, "Room is full (max 32 players).", "La sala está llena (máx. 32 jugadores).")))),
           _ => join_create_player(rooms, bank, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cnt, nm, gen_token(U.lcg_next(U32.xor(rng, entropy))))))
 
 def join_check_reconnect(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, r: T.Room, nm: String, m_existing: Maybe<&2, T.Player>, entropy: U32) -> T.ServerState & String:
@@ -534,11 +605,12 @@ def run_start_game(rooms: List<&2, T.Room>, +bank: T.PromptBank, rng: U32, code:
   gi = dispatch_init(target, reset_ps, bank, nseed)
   finish_start_game(rooms, bank, nseed, code, ver, lang, target, reset_ps, np, gi)
 
-def action_start_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, r: T.Room, pid: String, tok: String, payload: J.JVal, entropy: U32) -> T.ServerState & String:
+def action_start_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, r: T.Room, pid: String, tok: String, +payload: J.JVal, entropy: U32) -> T.ServerState & String:
   match r:
-    case T.RoomRec{code, ver, +lang, sg, _, _, _, _, _, _, +ps, _, sd, np}:
+    case T.RoomRec{code, ver, +lang, +sg, _, _, _, _, _, _, +ps, _, sd, np}:
+      +min_p = min_players_for(pick_start_game(sg, payload))
       U.if_lazy(T.ServerState & String, is_vip_or_tv(ps, pid, tok, False{}),
-        _ => U.if_lazy(T.ServerState & String, U32.is_ge(U.players_count(ps), 2),
+        _ => U.if_lazy(T.ServerState & String, U32.is_ge(U.players_count(ps), min_p),
           _ => run_start_game(rooms, bank, rng, code, ver, lang, sg, ps, sd, np, payload, entropy),
           _ => (T.SState{rooms, bank, rng}, H.resp_json("400 Bad Request", err_json("need_players", U.lang_text(lang, "At least 2 players are required.", "Se necesitan al menos 2 jugadores."))))),
         _ => (T.SState{rooms, bank, rng}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Only the VIP can start the game.", "Solo el VIP puede iniciar el juego.")))))

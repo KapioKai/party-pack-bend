@@ -18,6 +18,7 @@ type GameId is Data:
   G_SortSprint{}
   G_ChoresFromHell{}
   G_DreamDeck{}
+  G_Maraton{}
 
 type Player is Data:
   PlayerRec{
@@ -42,6 +43,16 @@ type PromptItem is Data:
     tag: String
   }
 
+type MaratonBank is Data:
+  MBank{
+    hist: List<&2, PromptItem>,
+    geo: List<&2, PromptItem>,
+    sci: List<&2, PromptItem>,
+    arts: List<&2, PromptItem>,
+    gen: List<&2, PromptItem>,
+    mx: List<&2, PromptItem>
+  }
+
 type PromptBank is Data:
   PBank{
     quip_clash: List<&2, PromptItem>,
@@ -54,7 +65,8 @@ type PromptBank is Data:
     housemate_chaos: List<&2, PromptItem>,
     sort_sprint: List<&2, PromptItem>,
     chores_from_hell: List<&2, PromptItem>,
-    dream_deck: List<&2, PromptItem>
+    dream_deck: List<&2, PromptItem>,
+    maraton: MaratonBank
   }
 
 type KV is Data:
@@ -106,6 +118,7 @@ type GameState is Data:
   GS_SortSprint{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
   GS_ChoresFromHell{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
   GS_DreamDeck{prompts: List<&2, PromptRef>, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
+  GS_Maraton{m_bank: MaratonBank, cur_q: PromptItem, entries: List<&2, Entry>, votes: List<&2, VoteRec>, cursor: U32, kv: List<&2, KV>}
 
 type GameInit is Data:
   GInit{
@@ -192,6 +205,7 @@ def game_id_to_str(g: GameId) -> String:
     case G_SortSprint{}: "sort_sprint"
     case G_ChoresFromHell{}: "chores_from_hell"
     case G_DreamDeck{}: "dream_deck"
+    case G_Maraton{}: "maraton"
 
 def gid_or(hit: Bool, g: GameId, rest: GameId) -> GameId:
   match hit:
@@ -200,7 +214,8 @@ def gid_or(hit: Bool, g: GameId, rest: GameId) -> GameId:
 
 def game_id_from_str(s: String) -> GameId:
   +ls = String.to_lower(String.trim(s))
-  g11 = gid_or(String.eq(ls, "dream_deck"), G_DreamDeck{}, G_Lobby{})
+  g12 = gid_or(String.eq(ls, "maraton"), G_Maraton{}, G_Lobby{})
+  g11 = gid_or(String.eq(ls, "dream_deck"), G_DreamDeck{}, g12)
   g10 = gid_or(String.eq(ls, "chores_from_hell"), G_ChoresFromHell{}, g11)
   g9 = gid_or(String.eq(ls, "sort_sprint"), G_SortSprint{}, g10)
   g8 = gid_or(String.eq(ls, "housemate_chaos"), G_HousemateChaos{}, g9)
@@ -236,5 +251,7 @@ def game_title(g: GameId, lang: Lang) -> String:
     case G_ChoresFromHell{} LangES{}: "Tareas del Caos"
     case G_DreamDeck{} LangEN{}: "Dream Deck"
     case G_DreamDeck{} LangES{}: "Baraja de Sueños"
+    case G_Maraton{} LangEN{}: "Maratón"
+    case G_Maraton{} LangES{}: "Maratón"
     case G_Lobby{} LangEN{}: "Party Lobby"
     case G_Lobby{} LangES{}: "Sala de Fiesta"

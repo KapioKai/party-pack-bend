@@ -67,8 +67,46 @@ def player_id_at_mod(+players: List<&2, T.Player>, +idx: U32) -> String:
   +n = U.players_count(players)
   player_id_at_mod_go(U32.is_zero(n), players, n, idx)
 
+def k_decoy(pid: String) -> String:
+  "dec_" ++ pid
+
+def player_idx_of_go(ps: List<&2, T.Player>, +target: String, +idx: U32) -> Maybe<&2, U32>:
+  match ps:
+    case Nil{}: None{}
+    case Con{T.PlayerRec{pid, _, _, _, _, _, _}, t}:
+      U.if_lazy(Maybe<&2, U32>, String.eq(pid, target),
+        _ => Some{idx},
+        _ => player_idx_of_go(t, target, U32.add(idx, 1)))
+
+def in_decoy_window(+st_idx: U32, +p_idx: U32, +pc: U32) -> Bool:
+  +dist = U32.mod(U32.sub(U32.add(p_idx, pc), st_idx), pc)
+  Bool.and(U32.is_ge(dist, 1), U32.is_le(dist, 7))
+
+def is_decoy_submitter_idx(mst: Maybe<&2, U32>, mp: Maybe<&2, U32>, +pc: U32) -> Bool:
+  match mst mp:
+    case Some{+st_idx} Some{+p_idx}:
+      U.if_lazy(Bool, U32.is_eq(st_idx, p_idx),
+        _ => False{},
+        _ => U.if_lazy(Bool, U32.is_le(pc, 8),
+          _ => True{},
+          _ => in_decoy_window(st_idx, p_idx, pc)))
+    case _ _: False{}
+
+def is_decoy_submitter(+players: List<&2, T.Player>, +st_id: String, +pid: String) -> Bool:
+  +pc = U.players_count(players)
+  U.if_lazy(Bool, String.eq(pid, st_id),
+    _ => False{},
+    _ => is_decoy_submitter_idx(player_idx_of_go(players, st_id, 0), player_idx_of_go(players, pid, 0), pc))
+
+def set_decoy_flags_go(ps: List<&2, T.Player>, +all_ps: List<&2, T.Player>, +st_id: String, kv: List<&2, T.KV>) -> List<&2, T.KV>:
+  match ps:
+    case Nil{}: kv
+    case Con{T.PlayerRec{+pid, _, _, _, _, _, _}, t}:
+      +flag = U.pick_str(is_decoy_submitter(all_ps, st_id, pid), "1", "0")
+      set_decoy_flags_go(t, all_ps, st_id, U.kv_set(kv, k_decoy(pid), flag))
+
 def calc_total_rounds(+pc: U32) -> U32:
-  U.pick_u32(U32.is_le(pc, 2), 4, pc)
+  U.pick_u32(U32.is_le(pc, 2), 4, U.u32_min(pc, 8))
 
 def parse_u32_or(m: Maybe<&2, U32>, defv: U32) -> U32:
   match m:
@@ -147,8 +185,9 @@ def init_pack(+refs: List<&2, T.PromptRef>, +players: List<&2, T.Player>, +s2: U
   +k2 = U.kv_set(k1, "clue", "")
   +k3 = U.kv_set(k2, "outcome", "")
   +k4 = U.kv_set_u32(k3, "round", 1)
+  +k5 = set_decoy_flags_go(players, players, st_id, k4)
   +tr = calc_total_rounds(pc)
-  T.GInit{T.GS_DreamDeck{refs, Nil{}, Nil{}, cur, k4}, "clue", 1, tr, clue_ms(), clue_ms(), s2}
+  T.GInit{T.GS_DreamDeck{refs, Nil{}, Nil{}, cur, k5}, "clue", 1, tr, clue_ms(), clue_ms(), s2}
 
 def init_finish(+players: List<&2, T.Player>, shuf: U32 & List<&2, T.PromptItem>) -> T.GameInit:
   (s2, deck) = shuf
@@ -168,12 +207,18 @@ def count_non_storytellers(ps: List<&2, T.Player>, +st_id: String, +acc: U32) ->
       is_g = U.bool_not(String.eq(pid, st_id))
       count_non_storytellers(t, st_id, U.pick_u32(is_g, U32.add(acc, 1), acc))
 
-def count_non_st_submitted(ps: List<&2, T.Player>, +st_id: String, +entries: List<&2, T.Entry>, +round: U32, +acc: U32) -> U32:
+def count_decoy_expected(ps: List<&2, T.Player>, +st_id: String) -> U32:
+  U.u32_min(count_non_storytellers(ps, st_id, 0), 7)
+
+def count_non_st_submitted_go(ps: List<&2, T.Player>, +all_ps: List<&2, T.Player>, +st_id: String, +entries: List<&2, T.Entry>, +round: U32, +acc: U32) -> U32:
   match ps:
     case Nil{}: acc
     case Con{T.PlayerRec{+pid, _, _, _, _, _, _}, t}:
-      hit = U.if_lazy(Bool, String.eq(pid, st_id), _ => False{}, _ => U.has_entry_owner_slot(entries, pid, round))
-      count_non_st_submitted(t, st_id, entries, round, U.pick_u32(hit, U32.add(acc, 1), acc))
+      hit = U.if_lazy(Bool, is_decoy_submitter(all_ps, st_id, pid), _ => U.has_entry_owner_slot(entries, pid, round), _ => False{})
+      count_non_st_submitted_go(t, all_ps, st_id, entries, round, U.pick_u32(hit, U32.add(acc, 1), acc))
+
+def count_non_st_submitted(+ps: List<&2, T.Player>, +st_id: String, +entries: List<&2, T.Entry>, +round: U32, +acc: U32) -> U32:
+  count_non_st_submitted_go(ps, ps, st_id, entries, round, acc)
 
 def count_non_st_voted(ps: List<&2, T.Player>, +st_id: String, +votes: List<&2, T.VoteRec>, +round: U32, +acc: U32) -> U32:
   match ps:
@@ -278,14 +323,17 @@ def autofill_decoy_one(+pid: String, +kv: List<&2, T.KV>, +round: U32, +entries:
   +new_e = {T.EntryRec{"sub_" ++ pid, pid, round, U32.show(d_idx), "0", d_idx, False{}} : T.Entry}
   U.pick_a(List<&2, T.Entry>, has_it, entries, U.replace_entry_by_owner_slot(entries, pid, round, new_e))
 
-def autofill_decoys(ps: List<&2, T.Player>, +st_id: String, +kv: List<&2, T.KV>, +round: U32, +entries: List<&2, T.Entry>) -> List<&2, T.Entry>:
+def autofill_decoys_go(ps: List<&2, T.Player>, +all_ps: List<&2, T.Player>, +st_id: String, +kv: List<&2, T.KV>, +round: U32, +entries: List<&2, T.Entry>) -> List<&2, T.Entry>:
   match ps:
     case Nil{}: entries
     case Con{T.PlayerRec{+pid, _, _, _, _, _, _}, t}:
-      +next_es = U.if_lazy(List<&2, T.Entry>, String.eq(pid, st_id),
-        _ => entries,
-        _ => autofill_decoy_one(pid, kv, round, entries))
-      autofill_decoys(t, st_id, kv, round, next_es)
+      +next_es = U.if_lazy(List<&2, T.Entry>, is_decoy_submitter(all_ps, st_id, pid),
+        _ => autofill_decoy_one(pid, kv, round, entries),
+        _ => entries)
+      autofill_decoys_go(t, all_ps, st_id, kv, round, next_es)
+
+def autofill_decoys(+ps: List<&2, T.Player>, +st_id: String, +kv: List<&2, T.KV>, +round: U32, +entries: List<&2, T.Entry>) -> List<&2, T.Entry>:
+  autofill_decoys_go(ps, ps, st_id, kv, round, entries)
 
 def enter_decoy_pack(+prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>, +cursor: U32, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32, res: List<&2, T.Entry> & List<&2, T.KV>) -> T.GameStep:
   (es2, kv2) = res
@@ -373,7 +421,8 @@ def next_round_pack(+prompts: List<&2, T.PromptRef>, +players: List<&2, T.Player
   +kv4 = U.kv_set(kv3, "clue", "")
   +kv5 = U.kv_set(kv4, "outcome", "")
   +kv6 = U.kv_set_u32(kv5, "round", next_round)
-  U.ok_step(T.GS_DreamDeck{prompts, Nil{}, Nil{}, ncur, kv6}, players, "clue", next_round, total_rounds, clue_ms(), clue_ms(), seed)
+  +kv7 = set_decoy_flags_go(players, players, next_st, kv6)
+  U.ok_step(T.GS_DreamDeck{prompts, Nil{}, Nil{}, ncur, kv7}, players, "clue", next_round, total_rounds, clue_ms(), clue_ms(), seed)
 
 def enter_next_round(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +n = U.list_len_u32(T.PromptRef, prompts)
@@ -422,7 +471,7 @@ def handle_submit_clue(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Ent
 
 def after_decoy(+prompts: List<&2, T.PromptRef>, +es2: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32) -> T.GameStep:
   +st_id = U.kv_get(kv, "storyteller_id", player_id_at_mod(players, 0))
-  +needed = count_non_storytellers(players, st_id, 0)
+  +needed = count_decoy_expected(players, st_id)
   +got = count_non_st_submitted(players, st_id, es2, round, 0)
   U.if_lazy(T.GameStep, Bool.and(U32.is_gt(needed, 0), U32.is_ge(got, needed)),
     _ => enter_vote(prompts, es2, votes, cursor, kv, players, round, total_rounds, seed),
@@ -432,6 +481,7 @@ def handle_submit_decoy(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.En
   +st = {T.GS_DreamDeck{prompts, entries, votes, cursor, kv} : T.GameState}
   +st_id = U.kv_get(kv, "storyteller_id", player_id_at_mod(players, 0))
   +is_st = String.eq(pid, st_id)
+  +eligible = is_decoy_submitter(players, st_id, pid)
   +already = U.has_entry_owner_slot(entries, pid, round)
   +card_idx = J.get_u32(payload, "card_idx", 99)
   +bad_card = U32.is_ge(card_idx, hand_size())
@@ -440,11 +490,13 @@ def handle_submit_decoy(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.En
   +es2 = U.replace_entry_by_owner_slot(entries, pid, round, new_e)
   U.if_lazy(T.GameStep, is_st,
     _ => U.err_step("STORYTELLER_WAIT", "Wait while other players pick decoys.", "Espera mientras los demás eligen cartas.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
-    _ => U.if_lazy(T.GameStep, already,
-      _ => U.err_step("ALREADY_SUBMITTED", "You already played a decoy card!", "¡Ya jugaste tu carta!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
-      _ => U.if_lazy(T.GameStep, bad_card,
-        _ => U.err_step("BAD_CARD", "Pick a valid card from your hand.", "Elige una carta válida de tu mano.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
-        _ => after_decoy(prompts, es2, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))))
+    _ => U.if_lazy(T.GameStep, U.bool_not(eligible),
+      _ => U.err_step("SPECTATOR", "You are spectating decoys this round — get ready to vote!", "Observas los señuelos esta ronda; ¡prepárate para votar!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+      _ => U.if_lazy(T.GameStep, already,
+        _ => U.err_step("ALREADY_SUBMITTED", "You already played a decoy card!", "¡Ya jugaste tu carta!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+        _ => U.if_lazy(T.GameStep, bad_card,
+          _ => U.err_step("BAD_CARD", "Pick a valid card from your hand.", "Elige una carta válida de tu mano.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+          _ => after_decoy(prompts, es2, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)))))
 
 def after_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +vs2: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32) -> T.GameStep:
   +st_id = U.kv_get(kv, "storyteller_id", player_id_at_mod(players, 0))
@@ -644,7 +696,7 @@ def render_decoy_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entr
   +st_name = U.player_name(players, st_id)
   +clue = U.kv_get(kv, "clue", "")
   +sub_cnt = count_non_st_submitted(players, st_id, entries, round, 0)
-  +need_cnt = count_non_storytellers(players, st_id, 0)
+  +need_cnt = count_decoy_expected(players, st_id)
   U.if_lazy(String, is_tv,
     _ => J.obj([
       J.field_str("storyteller_id", st_id),
@@ -655,6 +707,7 @@ def render_decoy_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entr
     ]),
     _ => J.obj([
       J.field_bool("is_storyteller", String.eq(viewer_id, st_id)),
+      J.field_bool("is_decoy_submitter", is_decoy_submitter(players, st_id, viewer_id)),
       J.field_str("storyteller_id", st_id),
       J.field_str("storyteller_name", st_name),
       J.field_str("clue", clue),
@@ -728,10 +781,11 @@ def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, 
 def has_submitted_dd(+entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +phase: String, +pid: String) -> Bool:
   +st_id = U.kv_get(kv, "storyteller_id", "")
   +round = U.kv_get_u32(kv, "round", 1)
+  +is_spec = String.eq(U.kv_get(kv, k_decoy(pid), "1"), "0")
   U.if_lazy(Bool, String.eq(phase, "clue"),
     _ => Bool.and(String.eq(pid, st_id), U.has_entry_owner_slot(entries, pid, round)),
     _ => U.if_lazy(Bool, String.eq(phase, "decoy"),
-      _ => U.bool_or_lazy(String.eq(pid, st_id), _ => U.has_entry_owner_slot(entries, pid, round)),
+      _ => U.bool_or_lazy(String.eq(pid, st_id), _ => U.bool_or_lazy(is_spec, _ => U.has_entry_owner_slot(entries, pid, round))),
       _ => U.if_lazy(Bool, String.eq(phase, "vote"),
         _ => U.bool_or_lazy(String.eq(pid, st_id), _ => U.has_voted_slot(votes, pid, round)),
         _ => False{})))

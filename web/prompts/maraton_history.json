@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "m_hist_1_001",
+    "en": "Built near Cairo, the Great Pyramid of Giza was raised by which civilization?",
+    "es": "¿Qué pueblo antiguo edificó la Gran Pirámide de Guiza junto al Nilo?",
+    "sub_en": "Ancient Egypt|Ancient Greece|Mesopotamia|Phoenicia",
+    "sub_es": "Antiguo Egipto|Antigua Grecia|Mesopotamia|Fenicia",
+    "extra_en": "Egypt,Egyptians || Source: UNESCO World Heritage Centre — Memphis and its Necropolis",
+    "extra_es": "Egipto,Egipcios || Fuente: Centro del Patrimonio Mundial de la UNESCO — Menfis y su necrópolis",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_002",
+    "en": "In 1440s Mainz, who introduced movable-type printing to Europe?",
+    "es": "Hacia 1440, ¿quién introdujo en Europa la imprenta de tipos móviles?",
+    "sub_en": "Johannes Gutenberg|Galileo Galilei|Leonardo da Vinci|James Watt",
+    "sub_es": "Johannes Gutenberg|Galileo Galilei|Leonardo da Vinci|James Watt",
+    "extra_en": "Gutenberg || Source: Encyclopædia Britannica — Johannes Gutenberg",
+    "extra_es": "Gutenberg || Fuente: Encyclopædia Britannica — Johannes Gutenberg",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_003",
+    "en": "Sealed by King John in 1215, what English charter curbed royal power?",
+    "es": "Sellada en 1215 por Juan Sin Tierra, ¿qué carta inglesa limitó al rey?",
+    "sub_en": "Magna Carta|Bill of Rights|Treaty of Westphalia|Edict of Nantes",
+    "sub_es": "Carta Magna|Declaración de Derechos|Paz de Westfalia|Edicto de Nantes",
+    "extra_en": "Great Charter || Source: British Library — Magna Carta",
+    "extra_es": "Gran Carta || Fuente: Biblioteca Británica — Carta Magna",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_004",
+    "en": "Found in 1799, what inscribed slab unlocked Egyptian hieroglyphs?",
+    "es": "Hallada en 1799, ¿qué lápida permitió descifrar los jeroglíficos egipcios?",
+    "sub_en": "Rosetta Stone|Behistun Inscription|Stele of Hammurabi|Emerald Tablet",
+    "sub_es": "Piedra de Rosetta|Inscripción de Behistún|Estela de Hammurabi|Tabla Esmeralda",
+    "extra_en": "Rosetta || Source: British Museum — The Rosetta Stone",
+    "extra_es": "Rosetta || Fuente: Museo Británico — La Piedra de Rosetta",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_005",
+    "en": "At the Louvre, visitors line up for the Mona Lisa — who painted it?",
+    "es": "¿Qué genio del Renacimiento pintó el célebre retrato de la Mona Lisa?",
+    "sub_en": "Leonardo da Vinci|Michelangelo|Raphael|Donatello",
+    "sub_es": "Leonardo da Vinci|Miguel Ángel|Rafael|Donatello",
+    "extra_en": "Da Vinci,Leonardo || Source: Louvre Museum — Mona Lisa",
+    "extra_es": "Da Vinci,Leonardo || Fuente: Museo del Louvre — La Gioconda",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_006",
+    "en": "Championing satyagraha, who led India's nonviolent freedom struggle?",
+    "es": "Con la no violencia, ¿quién encabezó la independencia de la India?",
+    "sub_en": "Mahatma Gandhi|Jawaharlal Nehru|Subhas Chandra Bose|Nelson Mandela",
+    "sub_es": "Mahatma Gandhi|Jawaharlal Nehru|Subhas Chandra Bose|Nelson Mandela",
+    "extra_en": "Gandhi,Mohandas Gandhi || Source: Encyclopædia Britannica — Mahatma Gandhi",
+    "extra_es": "Gandhi,Mohandas Gandhi || Fuente: Encyclopædia Britannica — Mahatma Gandhi",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_007",
+    "en": "In ancient Rome, what massive oval arena hosted gladiator bouts?",
+    "es": "¿Cómo se llama el gran anfiteatro romano donde luchaban gladiadores?",
+    "sub_en": "Colosseum|Parthenon|Pantheon|Circus Maximus",
+    "sub_es": "Coliseo|Partenón|Panteón|Circo Máximo",
+    "extra_en": "Flavian Amphitheatre,Roman Colosseum || Source: Encyclopædia Britannica — Colosseum",
+    "extra_es": "Anfiteatro Flavio,Coliseo Romano || Fuente: Encyclopædia Britannica — Coliseo",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_008",
+    "en": "Commissioned by Pope Julius II, who painted the Sistine Chapel ceiling?",
+    "es": "Por encargo del papa Julio II, ¿quién pintó la bóveda de la Capilla Sixtina?",
+    "sub_en": "Michelangelo|Titian|Botticelli|Caravaggio",
+    "sub_es": "Miguel Ángel|Tiziano|Botticelli|Caravaggio",
+    "extra_en": "Michelangelo Buonarroti || Source: Vatican Museums — Sistine Chapel",
+    "extra_es": "Miguel Ángel Buonarroti || Fuente: Museos Vaticanos — Capilla Sixtina",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_009",
+    "en": "After 27 years imprisoned, who became South Africa's first Black president?",
+    "es": "Tras 27 años preso, ¿quién fue el primer presidente negro de Sudáfrica?",
+    "sub_en": "Nelson Mandela|Desmond Tutu|F. W. de Klerk|Kwame Nkrumah",
+    "sub_es": "Nelson Mandela|Desmond Tutu|F. W. de Klerk|Kwame Nkrumah",
+    "extra_en": "Mandela,Madiba || Source: Nobel Prize Committee — Nelson Mandela",
+    "extra_es": "Mandela,Madiba || Fuente: Comité del Premio Nobel — Nelson Mandela",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_010",
+    "en": "High in the Peruvian Andes, what empire built Machu Picchu?",
+    "es": "En lo alto de los Andes peruanos, ¿qué imperio construyó Machu Picchu?",
+    "sub_en": "Inca Empire|Maya Civilization|Aztec Empire|Olmec Culture",
+    "sub_es": "Imperio inca|Civilización maya|Imperio azteca|Cultura olmeca",
+    "extra_en": "Incas,Inca || Source: UNESCO World Heritage Centre — Historic Sanctuary of Machu Picchu",
+    "extra_es": "Incas,Inca || Fuente: Centro del Patrimonio Mundial de la UNESCO — Santuario histórico de Machu Picchu",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_011",
+    "en": "In what year did Christopher Columbus make his first transatlantic landing?",
+    "es": "¿En qué año llegó Cristóbal Colón por primera vez a América?",
+    "sub_en": "1492|1453|1519|1588",
+    "sub_es": "1492|1453|1519|1588",
+    "extra_en": "Fourteen ninety-two || Source: Library of Congress — 1492: An Ongoing Voyage",
+    "extra_es": "Mil cuatrocientos noventa y dos || Fuente: Biblioteca del Congreso — 1492: Un viaje continuo",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_012",
+    "en": "Founded in 1945 after WWII, what global body promotes peace and cooperation?",
+    "es": "Creada en 1945 tras la guerra, ¿qué organización busca preservar la paz?",
+    "sub_en": "United Nations|League of Nations|NATO|European Union",
+    "sub_es": "Organización de las Naciones Unidas|Sociedad de Naciones|OTAN|Unión Europea",
+    "extra_en": "UN || Source: United Nations — History of the United Nations",
+    "extra_es": "ONU,Naciones Unidas || Fuente: Naciones Unidas — Historia de la ONU",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_013",
+    "en": "In 79 CE, what Italian volcano buried Pompeii in ash and pumice?",
+    "es": "En el año 79 d. C., ¿qué volcán sepultó Pompeya bajo ceniza?",
+    "sub_en": "Mount Vesuvius|Mount Etna|Stromboli|Mount Olympus",
+    "sub_es": "Monte Vesubio|Monte Etna|Estromboli|Monte Olimpo",
+    "extra_en": "Vesuvius || Source: Smithsonian Magazine — Pompeii and Mount Vesuvius",
+    "extra_es": "Vesubio || Fuente: Encyclopædia Britannica — Pompeya",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_014",
+    "en": "During Apollo 11 in 1969, who took humanity's first step on the Moon?",
+    "es": "Durante la misión Apolo 11 en 1969, ¿quién pisó primero la Luna?",
+    "sub_en": "Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins",
+    "sub_es": "Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins",
+    "extra_en": "Armstrong || Source: NASA — Apollo 11 Mission Overview",
+    "extra_es": "Armstrong || Fuente: NASA — Misión Apolo 11",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_015",
+    "en": "Ringing his church bell in 1810, who gave Mexico's Grito de Dolores?",
+    "es": "Al tañer la campana en 1810, ¿quién lanzó el Grito de Dolores?",
+    "sub_en": "Miguel Hidalgo|José María Morelos|Benito Juárez|Emiliano Zapata",
+    "sub_es": "Miguel Hidalgo|José María Morelos|Benito Juárez|Emiliano Zapata",
+    "extra_en": "Hidalgo,Miguel Hidalgo y Costilla || Source: Encyclopædia Britannica — Miguel Hidalgo y Costilla",
+    "extra_es": "Hidalgo,Miguel Hidalgo y Costilla || Fuente: Encyclopædia Britannica — Miguel Hidalgo y Costilla",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_016",
+    "en": "Guarded by clay warriors in Xi'an, whose mausoleum amazed archaeologists?",
+    "es": "En Xi'an, ¿de qué emperador chino es la tumba custodiada por terracotas?",
+    "sub_en": "Qin Shi Huang|Kublai Khan|Emperor Wu|Sun Yat-sen",
+    "sub_es": "Qin Shi Huang|Kublai Kan|Emperador Wu|Sun Yat-sen",
+    "extra_en": "First Emperor of China,Qin Shihuang || Source: UNESCO World Heritage Centre — Mausoleum of the First Qin Emperor",
+    "extra_es": "Primer emperador de China,Qin Shihuang || Fuente: Centro del Patrimonio Mundial de la UNESCO — Mausoleo del primer emperador Qin",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_017",
+    "en": "Aboard Vostok 1 in 1961, who became the first person in outer space?",
+    "es": "A bordo de la Vostok 1 en 1961, ¿quién fue el primer humano en el espacio?",
+    "sub_en": "Yuri Gagarin|Alan Shepard|John Glenn|Valentina Tereshkova",
+    "sub_es": "Yuri Gagarin|Alan Shepard|John Glenn|Valentina Tereshkova",
+    "extra_en": "Gagarin || Source: Encyclopædia Britannica — Yuri Gagarin",
+    "extra_es": "Gagarin || Fuente: Encyclopædia Britannica — Yuri Gagarin",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_018",
+    "en": "At the 1963 March on Washington, who gave the 'I Have a Dream' speech?",
+    "es": "En Washington en 1963, ¿quién pronunció el discurso «Tengo un sueño»?",
+    "sub_en": "Martin Luther King Jr.|Malcolm X|Frederick Douglass|Booker T. Washington",
+    "sub_es": "Martin Luther King Jr.|Malcolm X|Frederick Douglass|Booker T. Washington",
+    "extra_en": "MLK,Martin Luther King || Source: National Archives — March on Washington",
+    "extra_es": "MLK,Martin Luther King || Fuente: Archivos Nacionales de EE. UU. — Marcha sobre Washington",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_019",
+    "en": "Annual floods from what river sustained agriculture in ancient Egypt?",
+    "es": "Las crecidas anuales de ¿qué río sostuvieron la agricultura egipcia?",
+    "sub_en": "Nile River|Tigris River|Euphrates River|Indus River",
+    "sub_es": "Río Nilo|Río Tigris|Río Éufrates|Río Indo",
+    "extra_en": "Nile || Source: Encyclopædia Britannica — Nile River",
+    "extra_es": "Nilo || Fuente: Encyclopædia Britannica — Río Nilo",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_020",
+    "en": "Launched by the USSR in 1957, what was Earth's first artificial satellite?",
+    "es": "Lanzado en 1957 por la URSS, ¿cómo se llamó el primer satélite artificial?",
+    "sub_en": "Sputnik 1|Explorer 1|Vostok 1|Apollo 1",
+    "sub_es": "Sputnik 1|Explorer 1|Vostok 1|Apolo 1",
+    "extra_en": "Sputnik || Source: NASA — Sputnik 1",
+    "extra_es": "Sputnik || Fuente: NASA — Sputnik 1",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_021",
+    "en": "Stormed on July 14, 1789, what Paris fortress triggered revolution?",
+    "es": "Asaltada el 14 de julio de 1789, ¿qué fortaleza marcó la Revolución francesa?",
+    "sub_en": "Bastille|Versailles|Louvre|Invalides",
+    "sub_es": "Bastilla|Versalles|Louvre|Inválidos",
+    "extra_en": "Storming of the Bastille || Source: Encyclopædia Britannica — Bastille",
+    "extra_es": "Toma de la Bastilla || Fuente: Encyclopædia Britannica — Bastilla",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_022",
+    "en": "Crowning the Acropolis of Athens, what marble temple honored Athena?",
+    "es": "En la cima de la Acrópolis de Atenas, ¿qué templo honraba a Atenea?",
+    "sub_en": "Parthenon|Temple of Karnak|Pantheon|Temple of Artemis",
+    "sub_es": "Partenón|Templo de Karnak|Panteón|Templo de Artemisa",
+    "extra_en": "Temple of Athena Parthenos || Source: UNESCO World Heritage Centre — Acropolis, Athens",
+    "extra_es": "Templo de Atenea Pártenos || Fuente: Centro del Patrimonio Mundial de la UNESCO — Acrópolis de Atenas",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_023",
+    "en": "Torn down in November 1989, what Cold War barrier split Germany's capital?",
+    "es": "Derribado en noviembre de 1989, ¿qué símbolo dividía la capital alemana?",
+    "sub_en": "Berlin Wall|Iron Curtain|Hadrian's Wall|Siegfried Line",
+    "sub_es": "Muro de Berlín|Telón de Acero|Muro de Adriano|Línea Sigfrido",
+    "extra_en": "Fall of the Berlin Wall || Source: Encyclopædia Britannica — Berlin Wall",
+    "extra_es": "Caída del Muro de Berlín || Fuente: Encyclopædia Britannica — Muro de Berlín",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_024",
+    "en": "Before becoming the first U.S. president, who led the Continental Army?",
+    "es": "¿Quién comandó el Ejército Continental y presidió por vez primera a EE. UU.?",
+    "sub_en": "George Washington|Thomas Jefferson|John Adams|Benjamin Franklin",
+    "sub_es": "George Washington|Thomas Jefferson|John Adams|Benjamin Franklin",
+    "extra_en": "Washington || Source: Library of Congress — George Washington",
+    "extra_es": "Washington || Fuente: Biblioteca del Congreso — George Washington",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_025",
+    "en": "After the death of Ptolemy XIII, who became Egypt's last active pharaoh?",
+    "es": "¿A qué gobernante se recuerda como la última faraona activa de Egipto?",
+    "sub_en": "Cleopatra VII|Nefertiti|Hatshepsut|Arsinoe II",
+    "sub_es": "Cleopatra VII|Nefertiti|Hatshepsut|Arsínoe II",
+    "extra_en": "Cleopatra || Source: Encyclopædia Britannica — Cleopatra",
+    "extra_es": "Cleopatra || Fuente: Encyclopædia Britannica — Cleopatra",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_026",
+    "en": "Sinking on its maiden voyage in 1912, what ship hit an Atlantic iceberg?",
+    "es": "En abril de 1912, ¿qué famoso transatlántico se hundió tras chocar con un iceberg?",
+    "sub_en": "RMS Titanic|RMS Lusitania|HMS Beagle|SS Great Eastern",
+    "sub_es": "RMS Titanic|RMS Lusitania|HMS Beagle|SS Great Eastern",
+    "extra_en": "Titanic || Source: Encyclopædia Britannica — Titanic",
+    "extra_es": "Titanic || Fuente: Encyclopædia Britannica — Titanic",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_027",
+    "en": "Issued in 1863 during the Civil War, who signed the Emancipation Proclamation?",
+    "es": "En 1863, ¿qué presidente promulgó la Proclamación de Emancipación?",
+    "sub_en": "Abraham Lincoln|Ulysses S. Grant|Andrew Johnson|James Buchanan",
+    "sub_es": "Abraham Lincoln|Ulysses S. Grant|Andrew Johnson|James Buchanan",
+    "extra_en": "Lincoln || Source: National Archives — The Emancipation Proclamation",
+    "extra_es": "Lincoln || Fuente: Archivos Nacionales de EE. UU. — Proclamación de Emancipación",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_028",
+    "en": "Carved onto a basalt stele in Babylon, whose code set early written laws?",
+    "es": "En Babilonia, ¿qué rey mandó grabar un famoso código de leyes en estela?",
+    "sub_en": "Hammurabi|Nebuchadnezzar II|Cyrus the Great|Sargon of Akkad",
+    "sub_es": "Hammurabi|Nabucodonosor II|Ciro el Grande|Sargón de Acad",
+    "extra_en": "King Hammurabi || Source: Louvre Museum — Code of Hammurabi",
+    "extra_es": "Rey Hammurabi || Fuente: Museo del Louvre — Código de Hammurabi",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_029",
+    "en": "At Kitty Hawk in 1903, who piloted the first powered, controlled flight?",
+    "es": "En Kitty Hawk en 1903, ¿qué hermanos lograron el primer vuelo motorizado?",
+    "sub_en": "Wright brothers|Montgolfier brothers|Lumière brothers|Grimm brothers",
+    "sub_es": "Hermanos Wright|Hermanos Montgolfier|Hermanos Lumière|Hermanos Grimm",
+    "extra_en": "Orville and Wilbur Wright,Wrights || Source: Smithsonian National Air and Space Museum — The Wright Brothers",
+    "extra_es": "Orville y Wilbur Wright,Wright || Fuente: Museo Nacional del Aire y el Espacio Smithsonian — Los hermanos Wright",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_030",
+    "en": "In 1815 Belgium, where did Napoleon Bonaparte meet his final defeat?",
+    "es": "¿En dónde sufrió Napoleón Bonaparte su derrota final en 1815?",
+    "sub_en": "Waterloo|Austerlitz|Trafalgar|Borodino",
+    "sub_es": "Waterloo|Austerlitz|Trafalgar|Borodinó",
+    "extra_en": "Battle of Waterloo || Source: Encyclopædia Britannica — Battle of Waterloo",
+    "extra_es": "Batalla de Waterloo || Fuente: Encyclopædia Britannica — Batalla de Waterloo",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_031",
+    "en": "Across Eurasia, what caravan network linked Han China to Rome?",
+    "es": "A través de Eurasia, ¿qué red comercial unió China con el Mediterráneo?",
+    "sub_en": "Silk Road|Amber Road|Royal Road|Incense Route",
+    "sub_es": "Ruta de la Seda|Ruta del Ámbar|Camino Real|Ruta del Incienso",
+    "extra_en": "Silk Route || Source: UNESCO — About the Silk Roads",
+    "extra_es": "Rutas de la Seda || Fuente: UNESCO — Rutas de la Seda",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_032",
+    "en": "Twice a Nobel laureate, who pioneered research into radioactivity?",
+    "es": "¿Quién ganó dos premios Nobel en ciencias distintas estudiando radiactividad?",
+    "sub_en": "Marie Curie|Rosalind Franklin|Lise Meitner|Ada Lovelace",
+    "sub_es": "Marie Curie|Rosalind Franklin|Lise Meitner|Ada Lovelace",
+    "extra_en": "Curie,Maria Skłodowska-Curie || Source: Nobel Prize Committee — Marie Curie",
+    "extra_es": "Curie,Maria Skłodowska-Curie || Fuente: Comité del Premio Nobel — Marie Curie",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_033",
+    "en": "Rousing French troops at Orléans in 1429, who became a medieval heroine?",
+    "es": "En Orleans en 1429, ¿qué joven francesa encabezó la defensa del reino?",
+    "sub_en": "Joan of Arc|Marie Antoinette|Catherine de' Medici|Eleanor of Aquitaine",
+    "sub_es": "Juana de Arco|María Antonieta|Catalina de Médici|Leonor de Aquitania",
+    "extra_en": "Jeanne d'Arc,Maid of Orléans || Source: Encyclopædia Britannica — Joan of Arc",
+    "extra_es": "Jeanne d'Arc,Doncella de Orleans || Fuente: Encyclopædia Britannica — Juana de Arco",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_034",
+    "en": "Where in ancient Greece did athletes gather for the original Olympics?",
+    "es": "¿En qué santuario griego nacieron los Juegos Olímpicos antiguos?",
+    "sub_en": "Olympia|Athens|Sparta|Corinth",
+    "sub_es": "Olimpia|Atenas|Esparta|Corinto",
+    "extra_en": "Ancient Olympia || Source: International Olympic Committee — Ancient Olympic Games",
+    "extra_es": "Antigua Olimpia || Fuente: Comité Olímpico Internacional — Juegos Olímpicos Antiguos",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_035",
+    "en": "Where did the Industrial Revolution first take off in the 18th century?",
+    "es": "¿En dónde despegaron primero las fábricas de la Revolución Industrial?",
+    "sub_en": "Great Britain|France|Germany|United States",
+    "sub_es": "Gran Bretaña|Francia|Alemania|Estados Unidos",
+    "extra_en": "Britain,United Kingdom,England || Source: Encyclopædia Britannica — Industrial Revolution",
+    "extra_es": "Reino Unido,Inglaterra || Fuente: Encyclopædia Britannica — Revolución Industrial",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_036",
+    "en": "Known as El Libertador, who freed much of northern South America?",
+    "es": "Llamado «el Libertador», ¿quién independizó el norte de Sudamérica?",
+    "sub_en": "Simón Bolívar|José de San Martín|Bernardo O'Higgins|Antonio José de Sucre",
+    "sub_es": "Simón Bolívar|José de San Martín|Bernardo O'Higgins|Antonio José de Sucre",
+    "extra_en": "Bolívar || Source: Encyclopædia Britannica — Simón Bolívar",
+    "extra_es": "Bolívar || Fuente: Encyclopædia Britannica — Simón Bolívar",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_037",
+    "en": "In 1922, Howard Carter opened the intact tomb of what young pharaoh?",
+    "es": "En 1922, Howard Carter halló casi intacta la tumba de ¿qué faraón?",
+    "sub_en": "Tutankhamun|Ramses II|Akhenaten|Khufu",
+    "sub_es": "Tutankamón|Ramsés II|Akenatón|Keops",
+    "extra_en": "King Tut,Tutankhamen || Source: Encyclopædia Britannica — Tutankhamun",
+    "extra_es": "Rey Tut,Tutankamón || Fuente: Encyclopædia Britannica — Tutankamón",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_038",
+    "en": "Opened in 1914, what waterway links the Atlantic and Pacific oceans?",
+    "es": "Inaugurado en 1914, ¿qué canal conecta los océanos Atlántico y Pacífico?",
+    "sub_en": "Panama Canal|Suez Canal|Erie Canal|Kiel Canal",
+    "sub_es": "Canal de Panamá|Canal de Suez|Canal de Erie|Canal de Kiel",
+    "extra_en": "Panama || Source: Encyclopædia Britannica — Panama Canal",
+    "extra_es": "Panamá || Fuente: Encyclopædia Britannica — Canal de Panamá",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_039",
+    "en": "Granting women the vote in 1893, what nation led the world in suffrage?",
+    "es": "¿Cuál fue el primer país en aprobar el voto femenino en 1893?",
+    "sub_en": "New Zealand|United Kingdom|United States|Sweden",
+    "sub_es": "Nueva Zelanda|Reino Unido|Estados Unidos|Suecia",
+    "extra_en": "NZ || Source: New Zealand History — Women and the Vote",
+    "extra_es": "Nueva Zelandia || Fuente: Encyclopædia Britannica — Sufragio femenino en Nueva Zelanda",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_040",
+    "en": "Crossing the Rubicon in 49 BCE, what general sparked Roman civil war?",
+    "es": "Al cruzar el Rubicón en 49 a. C., ¿qué líder desató una guerra civil romana?",
+    "sub_en": "Julius Caesar|Pompey the Great|Mark Antony|Octavian",
+    "sub_es": "Julio César|Pompeyo el Grande|Marco Antonio|Octavio",
+    "extra_en": "Caesar,Gaius Julius Caesar || Source: Encyclopædia Britannica — Julius Caesar",
+    "extra_es": "César,Cayo Julio César || Fuente: Encyclopædia Britannica — Julio César",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_041",
+    "en": "In Egypt, what strategic waterway connects the Mediterranean and Red seas?",
+    "es": "En territorio egipcio, ¿qué vía artificial une el Mediterráneo con el mar Rojo?",
+    "sub_en": "Suez Canal|Panama Canal|Bosphorus Strait|Corinth Canal",
+    "sub_es": "Canal de Suez|Canal de Panamá|Estrecho del Bósforo|Canal de Corinto",
+    "extra_en": "Suez || Source: Encyclopædia Britannica — Suez Canal",
+    "extra_es": "Suez || Fuente: Encyclopædia Britannica — Canal de Suez",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_042",
+    "en": "Struck on December 7, 1941, what Hawaiian base brought the U.S. into WWII?",
+    "es": "¿Qué base naval en Hawái sufrió el ataque del 7 de diciembre de 1941?",
+    "sub_en": "Pearl Harbor|Midway|Guam|San Diego",
+    "sub_es": "Pearl Harbor|Midway|Guam|San Diego",
+    "extra_en": "Attack on Pearl Harbor || Source: National Archives — Pearl Harbor",
+    "extra_es": "Ataque a Pearl Harbor || Fuente: Archivos Nacionales de EE. UU. — Pearl Harbor",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_043",
+    "en": "Carved into rose-red cliffs in southern Jordan, what ancient city thrived?",
+    "es": "Tallada en acantilados rosados de Jordania, ¿qué ciudad antigua fue capital nabatea?",
+    "sub_en": "Petra|Palmyra|Jerash|Byblos",
+    "sub_es": "Petra|Palmira|Jerash|Biblos",
+    "extra_en": "Rose City,Nabataean Petra || Source: UNESCO World Heritage Centre — Petra",
+    "extra_es": "Ciudad Rosa,Petra nabatea || Fuente: Centro del Patrimonio Mundial de la UNESCO — Petra",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_044",
+    "en": "Erected for the 1889 World's Fair, what iron tower defines Paris?",
+    "es": "Levantada para la Exposición de 1889, ¿qué torre de hierro simboliza París?",
+    "sub_en": "Eiffel Tower|Big Ben|Leaning Tower of Pisa|Space Needle",
+    "sub_es": "Torre Eiffel|Big Ben|Torre de Pisa|Aguja Espacial",
+    "extra_en": "La Tour Eiffel || Source: Encyclopædia Britannica — Eiffel Tower",
+    "extra_es": "Torre de Eiffel || Fuente: Encyclopædia Britannica — Torre Eiffel",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_045",
+    "en": "Signed in 1919, what treaty formally ended World War I with Germany?",
+    "es": "Firmado en 1919, ¿qué tratado cerró formalmente la Primera Guerra Mundial?",
+    "sub_en": "Treaty of Versailles|Treaty of Tordesillas|Treaty of Paris|Treaty of Ghent",
+    "sub_es": "Tratado de Versalles|Tratado de Tordesillas|Tratado de París|Tratado de Gante",
+    "extra_en": "Versailles Treaty || Source: Encyclopædia Britannica — Treaty of Versailles",
+    "extra_es": "Tratado de Paz de Versalles || Fuente: Encyclopædia Britannica — Tratado de Versalles",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_046",
+    "en": "Spanning thousands of miles in northern China, what barrier guarded empires?",
+    "es": "A lo largo del norte de China, ¿qué enorme obra defendía al imperio?",
+    "sub_en": "Great Wall of China|Hadrian's Wall|Antonine Wall|Maginot Line",
+    "sub_es": "Gran Muralla China|Muro de Adriano|Muro de Antonino|Línea Maginot",
+    "extra_en": "Great Wall || Source: UNESCO World Heritage Centre — The Great Wall",
+    "extra_es": "Gran Muralla || Fuente: Centro del Patrimonio Mundial de la UNESCO — La Gran Muralla",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_047",
+    "en": "Dedicated in 1886, what country gifted New York the Statue of Liberty?",
+    "es": "En 1886, ¿de qué país provino el regalo de la Estatua de la Libertad?",
+    "sub_en": "France|United Kingdom|Italy|Spain",
+    "sub_es": "Francia|Reino Unido|Italia|España",
+    "extra_en": "French Republic || Source: National Park Service — Statue of Liberty",
+    "extra_es": "República Francesa || Fuente: Servicio de Parques Nacionales de EE. UU. — Estatua de la Libertad",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_048",
+    "en": "In 2014, who became the youngest winner of the Nobel Peace Prize?",
+    "es": "En 2014, ¿quién ganó el Nobel de la Paz siendo la más joven de la historia?",
+    "sub_en": "Malala Yousafzai|Greta Thunberg|Nadia Murad|Wangari Maathai",
+    "sub_es": "Malala Yousafzai|Greta Thunberg|Nadia Murad|Wangari Maathai",
+    "extra_en": "Malala || Source: Nobel Prize Committee — Malala Yousafzai",
+    "extra_es": "Malala || Fuente: Comité del Premio Nobel — Malala Yousafzai",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_049",
+    "en": "Built on an island in Lake Texcoco, what was the Mexica capital?",
+    "es": "Edificada sobre un islote del lago de Texcoco, ¿cuál era la capital mexica?",
+    "sub_en": "Tenochtitlan|Teotihuacan|Monte Albán|Palenque",
+    "sub_es": "Tenochtitlán|Teotihuacán|Monte Albán|Palenque",
+    "extra_en": "Mexico-Tenochtitlan || Source: Instituto Nacional de Antropología e Historia — Templo Mayor",
+    "extra_es": "México-Tenochtitlán || Fuente: Instituto Nacional de Antropología e Historia — Templo Mayor",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_050",
+    "en": "Patented in 1769, whose separate condenser transformed the steam engine?",
+    "es": "En 1769, ¿qué ingeniero escocés patentó una gran mejora a la máquina de vapor?",
+    "sub_en": "James Watt|George Stephenson|Michael Faraday|Nikola Tesla",
+    "sub_es": "James Watt|George Stephenson|Michael Faraday|Nikola Tesla",
+    "extra_en": "Watt || Source: Encyclopædia Britannica — James Watt",
+    "extra_es": "Watt || Fuente: Encyclopædia Britannica — James Watt",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_051",
+    "en": "Proclaimed supreme leader in 1206, who founded the Mongol Empire?",
+    "es": "Proclamado gran kan en 1206, ¿quién fundó el Imperio mongol?",
+    "sub_en": "Genghis Khan|Kublai Khan|Tamerlane|Attila",
+    "sub_es": "Gengis Kan|Kublai Kan|Tamerlán|Atila",
+    "extra_en": "Temüjin,Temujin || Source: Encyclopædia Britannica — Genghis Khan",
+    "extra_es": "Temuyín,Temujin || Fuente: Encyclopædia Britannica — Gengis Kan",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_052",
+    "en": "Rising on Salisbury Plain, what Neolithic stone circle stands in England?",
+    "es": "Sobre la llanura de Salisbury, ¿qué círculo megalítico se alza en Inglaterra?",
+    "sub_en": "Stonehenge|Newgrange|Carnac Stones|Avebury Manor",
+    "sub_es": "Stonehenge|Newgrange|Alineamientos de Carnac|Castillo de Windsor",
+    "extra_en": "Stonehenge circle || Source: UNESCO World Heritage Centre — Stonehenge, Avebury and Associated Sites",
+    "extra_es": "Círculo de Stonehenge || Fuente: Centro del Patrimonio Mundial de la UNESCO — Stonehenge",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_053",
+    "en": "In 1876, who won the first U.S. patent for inventing the telephone?",
+    "es": "En 1876, ¿a quién se otorgó la primera patente estadounidense del teléfono?",
+    "sub_en": "Alexander Graham Bell|Thomas Edison|Guglielmo Marconi|Samuel Morse",
+    "sub_es": "Alexander Graham Bell|Thomas Edison|Guglielmo Marconi|Samuel Morse",
+    "extra_en": "Bell || Source: Library of Congress — Alexander Graham Bell",
+    "extra_es": "Bell || Fuente: Biblioteca del Congreso — Alexander Graham Bell",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_054",
+    "en": "In December 1955, whose bus arrest launched the Montgomery boycott?",
+    "es": "En diciembre de 1955, ¿de quién fue el arresto que desató el boicot en Alabama?",
+    "sub_en": "Rosa Parks|Harriet Tubman|Sojourner Truth|Maya Angelou",
+    "sub_es": "Rosa Parks|Harriet Tubman|Sojourner Truth|Maya Angelou",
+    "extra_en": "Parks || Source: Library of Congress — Rosa Parks",
+    "extra_es": "Parks || Fuente: Biblioteca del Congreso — Rosa Parks",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_055",
+    "en": "Founded by Alexander in Egypt, what port city housed a famed library?",
+    "es": "Fundada en Egipto junto al Mediterráneo, ¿qué ciudad albergó una mítica biblioteca?",
+    "sub_en": "Alexandria|Memphis|Thebes|Luxor",
+    "sub_es": "Alejandría|Menfis|Tebas|Luxor",
+    "extra_en": "Library of Alexandria || Source: Encyclopædia Britannica — Library of Alexandria",
+    "extra_es": "Biblioteca de Alejandría || Fuente: Encyclopædia Britannica — Biblioteca de Alejandría",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_056",
+    "en": "At his Michigan plants, who popularized the moving auto assembly line?",
+    "es": "¿Qué industrial estadounidense revolucionó las fábricas con la línea de montaje?",
+    "sub_en": "Henry Ford|Andrew Carnegie|John D. Rockefeller|Cornelius Vanderbilt",
+    "sub_es": "Henry Ford|Andrew Carnegie|John D. Rockefeller|Cornelius Vanderbilt",
+    "extra_en": "Ford || Source: Smithsonian Institution — Henry Ford and the Assembly Line",
+    "extra_es": "Ford || Fuente: Institución Smithsonian — Henry Ford y la línea de montaje",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_057",
+    "en": "At Hastings in 1066, what Norman duke conquered the English crown?",
+    "es": "¿En qué duque normando recayó la corona inglesa tras vencer en Hastings (1066)?",
+    "sub_en": "William the Conqueror|Richard the Lionheart|Edward the Confessor|Henry II",
+    "sub_es": "Guillermo el Conquistador|Ricardo Corazón de León|Eduardo el Confesor|Enrique II",
+    "extra_en": "William I,William of Normandy || Source: Encyclopædia Britannica — Battle of Hastings",
+    "extra_es": "Guillermo I,Guillermo de Normandía || Fuente: Encyclopædia Britannica — Batalla de Hastings",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_058",
+    "en": "From Macedonia to India, who forged one of history's vastest empires?",
+    "es": "Desde Macedonia hasta la India, ¿quién levantó un vasto imperio antes de los 33 años?",
+    "sub_en": "Alexander the Great|Philip II|Darius III|Pyrrhus",
+    "sub_es": "Alejandro Magno|Filipo II|Darío III|Pirro",
+    "extra_en": "Alexander III,Alexander || Source: Encyclopædia Britannica — Alexander the Great",
+    "extra_es": "Alejandro III,Alejandro || Fuente: Encyclopædia Britannica — Alejandro Magno",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_059",
+    "en": "In 1610, what astronomer first observed four large moons around Jupiter?",
+    "es": "En 1610, ¿qué científico usó un telescopio para ver cuatro lunas de Júpiter?",
+    "sub_en": "Galileo Galilei|Johannes Kepler|Nicolaus Copernicus|Tycho Brahe",
+    "sub_es": "Galileo Galilei|Johannes Kepler|Nicolás Copérnico|Tycho Brahe",
+    "extra_en": "Galileo || Source: NASA — Galileo Galilei",
+    "extra_es": "Galileo || Fuente: NASA — Galileo Galilei",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_060",
+    "en": "Inspired by Henry Dunant in 1863, what humanitarian group aids the wounded?",
+    "es": "Inspirada por el suizo Henry Dunant, ¿qué institución humanitaria nació en 1863?",
+    "sub_en": "Red Cross|Amnesty International|Doctors Without Borders|UNESCO",
+    "sub_es": "Cruz Roja|Amnistía Internacional|Médicos Sin Fronteras|UNESCO",
+    "extra_en": "ICRC,International Red Cross || Source: Nobel Prize Committee — Henry Dunant",
+    "extra_es": "CICR,Cruz Roja Internacional || Fuente: Comité del Premio Nobel — Henry Dunant",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_061",
+    "en": "Born in the state of Lu, what sage taught filial piety across China?",
+    "es": "Nacido en el estado de Lu, ¿qué pensador enseñó ética y piedad filial?",
+    "sub_en": "Confucius|Laozi|Sun Tzu|Mencius",
+    "sub_es": "Confucio|Lao-Tse|Sun Tzu|Mencio",
+    "extra_en": "Kong Qiu,Master Kong || Source: Encyclopædia Britannica — Confucius",
+    "extra_es": "Kong Qiu,Maestro Kong || Fuente: Encyclopædia Britannica — Confucio",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_062",
+    "en": "Published in 1687, whose Principia laid out gravity and motion laws?",
+    "es": "En 1687, ¿qué físico inglés formuló las leyes del movimiento y la gravedad?",
+    "sub_en": "Isaac Newton|Robert Hooke|Edmund Halley|Francis Bacon",
+    "sub_es": "Isaac Newton|Robert Hooke|Edmund Halley|Francis Bacon",
+    "extra_en": "Newton,Sir Isaac Newton || Source: Encyclopædia Britannica — Isaac Newton",
+    "extra_es": "Newton,Sir Isaac Newton || Fuente: Encyclopædia Britannica — Isaac Newton",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_063",
+    "en": "On June 6, 1944, what code-named event landed Allies in Normandy?",
+    "es": "¿Con qué nombre se conoce el desembarco aliado en Normandía de 1944?",
+    "sub_en": "D-Day|Operation Barbarossa|Operation Market Garden|Battle of the Bulge",
+    "sub_es": "Día D|Operación Barbarroja|Operación Market Garden|Batalla de las Ardenas",
+    "extra_en": "Operation Overlord,Normandy landings || Source: National Archives — D-Day",
+    "extra_es": "Operación Overlord,Desembarco de Normandía || Fuente: Archivos Nacionales de EE. UU. — Día D",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_064",
+    "en": "Pressed into damp clay tablets, what script arose in ancient Sumer?",
+    "es": "Grabada con cañas sobre arcilla húmeda, ¿qué escritura nació en Sumeria?",
+    "sub_en": "Cuneiform|Hieroglyphs|Linear B|Runes",
+    "sub_es": "Cuneiforme|Jeroglíficos|Lineal B|Runas",
+    "extra_en": "Sumerian cuneiform || Source: British Museum — Cuneiform Writing",
+    "extra_es": "Escritura cuneiforme || Fuente: Museo Británico — Escritura cuneiforme",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_065",
+    "en": "Inspired by the HMS Beagle voyage, who wrote On the Origin of Species?",
+    "es": "¿Qué naturalista publicó El origen de las especies en 1859?",
+    "sub_en": "Charles Darwin|Alfred Russel Wallace|Gregor Mendel|Louis Pasteur",
+    "sub_es": "Charles Darwin|Alfred Russel Wallace|Gregor Mendel|Louis Pasteur",
+    "extra_en": "Darwin || Source: Encyclopædia Britannica — Charles Darwin",
+    "extra_es": "Darwin || Fuente: Encyclopædia Britannica — Charles Darwin",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_066",
+    "en": "Adopted on July 4, 1776, what manifesto proclaimed American sovereignty?",
+    "es": "Aprobada el 4 de julio de 1776, ¿qué texto proclamó la soberanía estadounidense?",
+    "sub_en": "Declaration of Independence|U.S. Constitution|Federalist Papers|Gettysburg Address",
+    "sub_es": "Declaración de Independencia|Constitución de EE. UU.|El Federalista|Discurso de Gettysburg",
+    "extra_en": "American Declaration || Source: National Archives — Declaration of Independence",
+    "extra_es": "Declaración de Independencia de EE. UU. || Fuente: Archivos Nacionales de EE. UU. — Declaración de Independencia",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_067",
+    "en": "Serving daimyo lords in medieval Japan, what warrior elite followed bushido?",
+    "es": "Al servicio de los señores feudales de Japón, ¿qué guerreros seguían el bushidō?",
+    "sub_en": "Samurai|Hoplite|Centurion|Janissary",
+    "sub_es": "Samurái|Hoplita|Centurión|Jenízaro",
+    "extra_en": "Bushi,Samurais || Source: Metropolitan Museum of Art — Samurai Armor",
+    "extra_es": "Bushi,Samuráis || Fuente: Museo Metropolitano de Arte — Armaduras samurái",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_068",
+    "en": "Returning to Spain in 1522, whose voyage first circled the globe?",
+    "es": "De vuelta en España en 1522, ¿qué expedición dio la primera vuelta al mundo?",
+    "sub_en": "Magellan-Elcano expedition|Vasco da Gama expedition|Cook expedition|Drake voyage",
+    "sub_es": "Expedición de Magallanes y Elcano|Viaje de Vasco da Gama|Expedición de Cook|Viaje de Drake",
+    "extra_en": "Ferdinand Magellan,Juan Sebastián Elcano || Source: Encyclopædia Britannica — Ferdinand Magellan",
+    "extra_es": "Fernando de Magallanes,Juan Sebastián Elcano || Fuente: Encyclopædia Britannica — Fernando de Magallanes",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_069",
+    "en": "Reigning from 1837 to 1901, what monarch named a British imperial era?",
+    "es": "Entre 1837 y 1901, ¿qué reina dio nombre a una era británica de esplendor?",
+    "sub_en": "Queen Victoria|Queen Elizabeth I|Queen Anne|Queen Mary I",
+    "sub_es": "Reina Victoria|Reina Isabel I|Reina Ana|Reina María I",
+    "extra_en": "Victoria || Source: Encyclopædia Britannica — Victoria",
+    "extra_es": "Victoria || Fuente: Encyclopædia Britannica — Reina Victoria",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_070",
+    "en": "Where in the Pacific do giant carved Moai statues gaze inland?",
+    "es": "¿En dónde se levantan las colosales estatuas moái de piedra volcánica?",
+    "sub_en": "Easter Island|Tahiti|Samoa|Fiji",
+    "sub_es": "Isla de Pascua|Tahití|Samoa|Fiyi",
+    "extra_en": "Rapa Nui || Source: UNESCO World Heritage Centre — Rapa Nui National Park",
+    "extra_es": "Rapa Nui || Fuente: Centro del Patrimonio Mundial de la UNESCO — Parque Nacional Rapa Nui",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_071",
+    "en": "Backed by Medici patrons, what city sparked the Italian Renaissance?",
+    "es": "Bajo el mecenazgo de los Médici, ¿qué ciudad impulsó el Renacimiento?",
+    "sub_en": "Florence|Naples|Turin|Genoa",
+    "sub_es": "Florencia|Nápoles|Turín|Génova",
+    "extra_en": "Firenze || Source: Encyclopædia Britannica — Renaissance",
+    "extra_es": "Firenze || Fuente: Encyclopædia Britannica — Renacimiento",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_072",
+    "en": "In 1453, what rising empire captured Constantinople from the Byzantines?",
+    "es": "En 1453, ¿qué imperio conquistó Constantinopla y cerró la era bizantina?",
+    "sub_en": "Ottoman Empire|Persian Empire|Russian Empire|Holy Roman Empire",
+    "sub_es": "Imperio otomano|Imperio persa|Imperio ruso|Sacro Imperio Romano",
+    "extra_en": "Ottomans || Source: Encyclopædia Britannica — Fall of Constantinople",
+    "extra_es": "Otomanos || Fuente: Encyclopædia Britannica — Caída de Constantinopla",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_073",
+    "en": "Covering over 400 acres in Cambodia, what is Earth's largest monument?",
+    "es": "En Camboya, ¿qué complejo de templos es el mayor monumento religioso?",
+    "sub_en": "Angkor Wat|Borobudur|Bagan|Prambanan",
+    "sub_es": "Angkor Wat|Borobudur|Bagan|Prambanan",
+    "extra_en": "Angkor || Source: UNESCO World Heritage Centre — Angkor",
+    "extra_es": "Angkor || Fuente: Centro del Patrimonio Mundial de la UNESCO — Angkor",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_074",
+    "en": "Working at CERN in 1989, who invented the World Wide Web?",
+    "es": "Desde el CERN en 1989, ¿quién inventó la World Wide Web?",
+    "sub_en": "Tim Berners-Lee|Vint Cerf|Bill Gates|Steve Jobs",
+    "sub_es": "Tim Berners-Lee|Vint Cerf|Bill Gates|Steve Jobs",
+    "extra_en": "Berners-Lee,Sir Tim Berners-Lee || Source: CERN — A Short History of the Web",
+    "extra_es": "Berners-Lee,Sir Tim Berners-Lee || Fuente: CERN — Breve historia de la Web",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_075",
+    "en": "Sent by Philip II in 1588, what Spanish fleet sailed against England?",
+    "es": "Enviada por Felipe II en 1588, ¿qué flota zarpó contra Inglaterra?",
+    "sub_en": "Spanish Armada|Great White Fleet|Grand Fleet|Black Fleet",
+    "sub_es": "Armada Invencible|Gran Flota Blanca|Flota del Tesoro|Flota Negra",
+    "extra_en": "Invincible Armada || Source: British Library — The Spanish Armada",
+    "extra_es": "Armada Española || Fuente: Encyclopædia Britannica — Armada Invencible",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_076",
+    "en": "North of Mexico City, what pre-Hispanic metropolis holds the Pyramid of the Sun?",
+    "es": "Al noreste de la CDMX, ¿qué metrópoli antigua aloja la Pirámide del Sol?",
+    "sub_en": "Teotihuacan|Chichén Itzá|Tulum|Uxmal",
+    "sub_es": "Teotihuacán|Chichén Itzá|Tulum|Uxmal",
+    "extra_en": "City of the Gods || Source: UNESCO World Heritage Centre — Pre-Hispanic City of Teotihuacan",
+    "extra_es": "Ciudad de los Dioses || Fuente: Centro del Patrimonio Mundial de la UNESCO — Ciudad prehispánica de Teotihuacán",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_077",
+    "en": "In 1896, where were the first modern Olympic Games celebrated?",
+    "es": "¿En qué capital europea nacieron los Juegos Olímpicos modernos en 1896?",
+    "sub_en": "Athens|Paris|London|Rome",
+    "sub_es": "Atenas|París|Londres|Roma",
+    "extra_en": "Athens, Greece || Source: International Olympic Committee — Athens 1896",
+    "extra_es": "Atenas, Grecia || Fuente: Comité Olímpico Internacional — Atenas 1896",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_078",
+    "en": "Known as Moses on the Underground Railroad, who guided dozens to freedom?",
+    "es": "¿Qué abolicionista rescató a decenas de personas por el Ferrocarril Subterráneo?",
+    "sub_en": "Harriet Tubman|Clara Barton|Susan B. Anthony|Eleanor Roosevelt",
+    "sub_es": "Harriet Tubman|Clara Barton|Susan B. Anthony|Eleanor Roosevelt",
+    "extra_en": "Tubman,Moses || Source: National Park Service — Harriet Tubman",
+    "extra_es": "Tubman,Moisés || Fuente: Servicio de Parques Nacionales de EE. UU. — Harriet Tubman",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_079",
+    "en": "Sailing shallow longships, what Norse raiders reached North America c. 1000?",
+    "es": "Navegando en drakkars, ¿qué pueblo nórdico exploró el Atlántico Norte?",
+    "sub_en": "Vikings|Phoenicians|Minoans|Etruscans",
+    "sub_es": "Vikingos|Fenicios|Minoicos|Etruscos",
+    "extra_en": "Norsemen,Norse || Source: Smithsonian Magazine — Who Were the Vikings?",
+    "extra_es": "Nórdicos,Normandos || Fuente: Encyclopædia Britannica — Vikingos",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_080",
+    "en": "In the 1880s, what French chemist pioneered a lifesaving rabies vaccine?",
+    "es": "En el siglo XIX, ¿qué químico francés creó la pasteurización y vacuna antirrábica?",
+    "sub_en": "Louis Pasteur|Antoine Lavoisier|Alexander Fleming|Robert Koch",
+    "sub_es": "Louis Pasteur|Antoine Lavoisier|Alexander Fleming|Robert Koch",
+    "extra_en": "Pasteur || Source: Encyclopædia Britannica — Louis Pasteur",
+    "extra_es": "Pasteur || Fuente: Encyclopædia Britannica — Louis Pasteur",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_081",
+    "en": "In October 1962, what standoff pushed Washington and Moscow near nuclear war?",
+    "es": "En octubre de 1962, ¿qué crisis acercó al mundo a una guerra nuclear?",
+    "sub_en": "Cuban Missile Crisis|Berlin Airlift|Suez Crisis|Korean War",
+    "sub_es": "Crisis de los misiles en Cuba|Puente aéreo de Berlín|Crisis de Suez|Guerra de Corea",
+    "extra_en": "October Crisis || Source: John F. Kennedy Presidential Library — Cuban Missile Crisis",
+    "extra_es": "Crisis de Octubre || Fuente: Encyclopædia Britannica — Crisis de los misiles de Cuba",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_082",
+    "en": "Devastating medieval Europe in the 1340s, what plague wiped out millions?",
+    "es": "En la década de 1340, ¿qué epidemia diezmó a la población de Europa?",
+    "sub_en": "Black Death|Spanish Flu|Antonine Plague|Justinian Plague",
+    "sub_es": "Peste negra|Gripe española|Plaga antonina|Plaga de Justiniano",
+    "extra_en": "Bubonic plague,Great Mortality || Source: Encyclopædia Britannica — Black Death",
+    "extra_es": "Peste bubónica,Gran mortandad || Fuente: Encyclopædia Britannica — Peste negra",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_083",
+    "en": "Returning to Venice in 1295, who recounted years at Kublai Khan's court?",
+    "es": "¿Qué mercader veneciano relató sus viajes por la corte de Kublai Kan?",
+    "sub_en": "Marco Polo|Amerigo Vespucci|Christopher Columbus|Vasco Núñez de Balboa",
+    "sub_es": "Marco Polo|Américo Vespucio|Cristóbal Colón|Vasco Núñez de Balboa",
+    "extra_en": "Polo || Source: Encyclopædia Britannica — Marco Polo",
+    "extra_es": "Polo || Fuente: Encyclopædia Britannica — Marco Polo",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_084",
+    "en": "In December 1773, what protest dumped East India Company tea in the sea?",
+    "es": "En diciembre de 1773, ¿en qué protesta tiraron cargamentos de té al mar?",
+    "sub_en": "Boston Tea Party|Boston Massacre|Whiskey Rebellion|Shays' Rebellion",
+    "sub_es": "Motín del té de Boston|Masacre de Boston|Rebelión del whisky|Rebelión de Shays",
+    "extra_en": "Tea Party || Source: Encyclopædia Britannica — Boston Tea Party",
+    "extra_es": "Motín del té || Fuente: Encyclopædia Britannica — Motín del té de Boston",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_085",
+    "en": "Centered on the Yucatán Peninsula, what people raised El Castillo pyramid?",
+    "es": "En la península de Yucatán, ¿qué cultura levantó la pirámide El Castillo?",
+    "sub_en": "Maya|Inca|Zapotec|Totonac",
+    "sub_es": "Maya|Inca|Zapoteca|Totonaca",
+    "extra_en": "Mayans,Maya civilization || Source: UNESCO World Heritage Centre — Pre-Hispanic City of Chichen-Itza",
+    "extra_es": "Mayas,Civilización maya || Fuente: Centro del Patrimonio Mundial de la UNESCO — Ciudad prehispánica de Chichén Itzá",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_086",
+    "en": "Where in California did a January 1848 gold strike trigger a rush?",
+    "es": "¿En qué molino de California inició la fiebre del oro en enero de 1848?",
+    "sub_en": "Sutter's Mill|Comstock Lode|Spindletop|Klondike",
+    "sub_es": "Sutter's Mill|Comstock Lode|Spindletop|Klondike",
+    "extra_en": "Gold at Sutter's Mill,Coloma || Source: Library of Congress — California Gold Rush",
+    "extra_es": "Oro en Sutter's Mill,Coloma || Fuente: Biblioteca del Congreso — Fiebre del oro de California",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_087",
+    "en": "Championing glasnost and perestroika, who was the Soviet Union's last leader?",
+    "es": "Impulsor de la glásnost y perestroika, ¿quién fue el último líder soviético?",
+    "sub_en": "Mikhail Gorbachev|Leonid Brezhnev|Nikita Khrushchev|Boris Yeltsin",
+    "sub_es": "Mijaíl Gorbachov|Leonid Brézhnev|Nikita Jruschov|Borís Yeltsin",
+    "extra_en": "Gorbachev || Source: Nobel Prize Committee — Mikhail Gorbachev",
+    "extra_es": "Gorbachov || Fuente: Comité del Premio Nobel — Mijaíl Gorbachov",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_088",
+    "en": "Arched across valleys, what Roman conduits carried fresh city water?",
+    "es": "¿Cómo se llamaban las canalizaciones romanas que llevaban agua potable?",
+    "sub_en": "Aqueducts|Ziggurats|Obelisks|Catacombs",
+    "sub_es": "Acueductos|Zigurats|Obeliscos|Catacumbas",
+    "extra_en": "Roman aqueduct,Aqueduct || Source: Encyclopædia Britannica — Aqueduct",
+    "extra_es": "Acueducto romano,Acueducto || Fuente: Encyclopædia Britannica — Acueducto",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_089",
+    "en": "At St. Mary's Hospital in 1928, who accidentally discovered penicillin?",
+    "es": "En 1928 en Londres, ¿quién descubrió accidentalmente la penicilina?",
+    "sub_en": "Alexander Fleming|Edward Jenner|Jonas Salk|Joseph Lister",
+    "sub_es": "Alexander Fleming|Edward Jenner|Jonas Salk|Joseph Lister",
+    "extra_en": "Fleming,Sir Alexander Fleming || Source: Nobel Prize Committee — Alexander Fleming",
+    "extra_es": "Fleming,Sir Alexander Fleming || Fuente: Comité del Premio Nobel — Alexander Fleming",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_090",
+    "en": "Honored with the 1979 Peace Nobel, who served the poor in Calcutta?",
+    "es": "Galardonada con el Nobel de la Paz en 1979, ¿quién sirvió en Calcuta?",
+    "sub_en": "Mother Teresa|Florence Nightingale|Jane Addams|Dorothy Day",
+    "sub_es": "Madre Teresa|Florence Nightingale|Jane Addams|Dorothy Day",
+    "extra_en": "Saint Teresa of Calcutta,Mother Teresa of Calcutta || Source: Nobel Prize Committee — Mother Teresa",
+    "extra_es": "Teresa de Calcuta,Madre Teresa de Calcuta || Fuente: Comité del Premio Nobel — Madre Teresa",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_091",
+    "en": "Built for Mumtaz Mahal in Agra, who ordered the Taj Mahal constructed?",
+    "es": "Para honrar a Mumtaz Mahal en Agra, ¿qué emperador erigió el Taj Mahal?",
+    "sub_en": "Shah Jahan|Akbar|Aurangzeb|Ashoka",
+    "sub_es": "Shah Jahan|Akbar|Aurangzeb|Ashoka",
+    "extra_en": "Sahab-ud-din Muhammad Khurram || Source: UNESCO World Heritage Centre — Taj Mahal",
+    "extra_es": "Sha Yahan,Emperador Shah Jahan || Fuente: Centro del Patrimonio Mundial de la UNESCO — Taj Mahal",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_092",
+    "en": "Published posthumously in 1543, whose model placed the Sun at the center?",
+    "es": "En 1543, ¿qué astrónomo publicó el modelo heliocéntrico?",
+    "sub_en": "Nicolaus Copernicus|Claudius Ptolemy|Aristotle|Johannes Kepler",
+    "sub_es": "Nicolás Copérnico|Claudio Ptolomeo|Aristóteles|Johannes Kepler",
+    "extra_en": "Copernicus || Source: Encyclopædia Britannica — Nicolaus Copernicus",
+    "extra_es": "Copérnico || Fuente: Encyclopædia Britannica — Nicolás Copérnico",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_093",
+    "en": "Abdicated in March 1917, who was Imperial Russia's final tsar?",
+    "es": "Tras abdicar en marzo de 1917, ¿quién fue el último zar de Rusia?",
+    "sub_en": "Nicholas II|Alexander II|Peter the Great|Ivan the Terrible",
+    "sub_es": "Nicolás II|Alejandro II|Pedro el Grande|Iván el Terrible",
+    "extra_en": "Tsar Nicholas II || Source: Encyclopædia Britannica — Nicholas II",
+    "extra_es": "Zar Nicolás II || Fuente: Encyclopædia Britannica — Nicolás II",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_094",
+    "en": "In Homer's epic tale, what hollow wooden animal hid Greek soldiers at Troy?",
+    "es": "Según la tradición griega, ¿qué animal de madera ocultó soldados en Troya?",
+    "sub_en": "Horse|Bull|Lion|Eagle",
+    "sub_es": "Caballo|Toro|León|Águila",
+    "extra_en": "Trojan Horse || Source: British Museum — Troy: Myth and Reality",
+    "extra_es": "Caballo de Troya || Fuente: Museo Británico — Troya: mito y realidad",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_095",
+    "en": "Honoring Italian navigator Amerigo Vespucci, what landmass took his name?",
+    "es": "En honor al navegante Américo Vespucio, ¿qué continente lleva su nombre?",
+    "sub_en": "The Americas|Australia|Antarctica|Africa",
+    "sub_es": "América|Australia|Antártida|África",
+    "extra_en": "America,North and South America || Source: Library of Congress — Naming of America",
+    "extra_es": "Las Américas || Fuente: Biblioteca del Congreso — El nombre de América",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_096",
+    "en": "Before the British Raj, what Muslim dynasty ruled much of northern India?",
+    "es": "Antes del dominio británico, ¿qué imperio gobernó gran parte de la India?",
+    "sub_en": "Mughal Empire|Ming Dynasty|Ottoman Empire|Safavid Empire",
+    "sub_es": "Imperio mogol|Dinastía Ming|Imperio otomano|Imperio safávida",
+    "extra_en": "Mughals || Source: Encyclopædia Britannica — Mughal Dynasty",
+    "extra_es": "Mogoles || Fuente: Encyclopædia Britannica — Dinastía mogol",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_097",
+    "en": "Cradled between the Tigris and Euphrates, what region spawned early cities?",
+    "es": "Entre los ríos Tigris y Éufrates, ¿qué región vio nacer primeras urbes?",
+    "sub_en": "Mesopotamia|Anatolia|Canaan|Nubia",
+    "sub_es": "Mesopotamia|Anatolia|Canaán|Nubia",
+    "extra_en": "Fertile Crescent,Babylonia || Source: Encyclopædia Britannica — Mesopotamia",
+    "extra_es": "Media Luna Fértil,Babilonia || Fuente: Encyclopædia Britannica — Mesopotamia",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_1_098",
+    "en": "In 1915, what physicist unveiled the theory of general relativity?",
+    "es": "En 1915, ¿quién publicó la teoría de la relatividad general?",
+    "sub_en": "Albert Einstein|Max Planck|Niels Bohr|Stephen Hawking",
+    "sub_es": "Albert Einstein|Max Planck|Niels Bohr|Stephen Hawking",
+    "extra_en": "Einstein || Source: Nobel Prize Committee — Albert Einstein",
+    "extra_es": "Einstein || Fuente: Comité del Premio Nobel — Albert Einstein",
+    "tag": "l1:art_modern_hist"
+  },
+  {
+    "id": "m_hist_1_099",
+    "en": "Adopted by the UN in December 1948, what text defined global rights?",
+    "es": "Aprobada por la ONU en 1948, ¿qué texto proclamó derechos globales?",
+    "sub_en": "Universal Declaration of Human Rights|Geneva Convention|Charter of Paris|Hague Convention",
+    "sub_es": "Declaración Universal de DD. HH.|Convención de Ginebra|Carta de París|Convención de La Haya",
+    "extra_en": "UDHR || Source: United Nations — Universal Declaration of Human Rights",
+    "extra_es": "DUDH,Declaración Universal || Fuente: Naciones Unidas — Declaración Universal de Derechos Humanos",
+    "tag": "l1:art_war_peace"
+  },
+  {
+    "id": "m_hist_1_100",
+    "en": "Under the Eastern Han court, who improved and standardized papermaking?",
+    "es": "Durante la dinastía Han oriental, ¿quién perfeccionó la fabricación de papel?",
+    "sub_en": "Cai Lun|Confucius|Zhang Heng|Sima Qian",
+    "sub_es": "Cai Lun|Confucio|Zhang Heng|Sima Qian",
+    "extra_en": "Ts'ai Lun || Source: Encyclopædia Britannica — Cai Lun",
+    "extra_es": "Ts'ai Lun || Fuente: Encyclopædia Britannica — Cai Lun",
+    "tag": "l1:art_ancient"
+  },
+  {
+    "id": "m_hist_2_001",
+    "en": "Signed in Spain in 1494, what pact split new ocean realms with Portugal?",
+    "es": "Firmado en 1494, ¿qué acuerdo repartió nuevas tierras entre España y Portugal?",
+    "sub_en": "Treaty of Tordesillas|Treaty of Zaragoza|Peace of Utrecht|Treaty of Ghent",
+    "sub_es": "Tratado de Tordesillas|Tratado de Zaragoza|Paz de Utrecht|Tratado de Gante",
+    "extra_en": "Tordesillas || Source: Encyclopædia Britannica — Treaty of Tordesillas",
+    "extra_es": "Tordesillas || Fuente: Encyclopædia Britannica — Tratado de Tordesillas",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_002",
+    "en": "Ending Europe's Thirty Years' War, what 1648 treaties shaped statehood?",
+    "es": "Al cerrar la guerra de los Treinta Años en 1648, ¿qué paz marcó a Europa?",
+    "sub_en": "Peace of Westphalia|Treaty of Utrecht|Treaty of Nijmegen|Peace of Augsburg",
+    "sub_es": "Paz de Westfalia|Tratado de Utrecht|Tratado de Nimega|Paz de Augsburgo",
+    "extra_en": "Treaty of Westphalia || Source: Encyclopædia Britannica — Peace of Westphalia",
+    "extra_es": "Tratados de Westfalia || Fuente: Encyclopædia Britannica — Paz de Westfalia",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_003",
+    "en": "On his 1324 hajj, what Mali emperor gave away so much gold in Cairo?",
+    "es": "En su peregrinación de 1324, ¿qué emperador de Malí deslumbró a El Cairo con oro?",
+    "sub_en": "Mansa Musa|Sundiata Keita|Askia Muhammad|Shaka Zulu",
+    "sub_es": "Mansa Musa|Sundiata Keita|Askia Mohamed|Shaka Zulú",
+    "extra_en": "Musa I of Mali || Source: British Museum — Mansa Musa and the Mali Empire",
+    "extra_es": "Musa I de Malí || Fuente: Museo Británico — Mansa Musa y el Imperio de Malí",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_004",
+    "en": "Rounding southern Africa in 1498, who reached India by sea for Portugal?",
+    "es": "Rodeando África en 1498, ¿quién abrió la ruta marítima a la India?",
+    "sub_en": "Vasco da Gama|Bartolomeu Dias|Pedro Álvares Cabral|Ferdinand Magellan",
+    "sub_es": "Vasco da Gama|Bartolomé Díaz|Pedro Álvares Cabral|Fernando de Magallanes",
+    "extra_en": "Da Gama || Source: Encyclopædia Britannica — Vasco da Gama",
+    "extra_es": "Da Gama || Fuente: Encyclopædia Britannica — Vasco da Gama",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_005",
+    "en": "Born enslaved in Saint-Domingue, who led Haiti's revolution for freedom?",
+    "es": "¿Quién encabezó la revolución que abrió la independencia de Haití?",
+    "sub_en": "Toussaint Louverture|Jean-Jacques Dessalines|Henri Christophe|Simón Bolívar",
+    "sub_es": "Toussaint Louverture|Jean-Jacques Dessalines|Henri Christophe|Simón Bolívar",
+    "extra_en": "Louverture,Toussaint L'Ouverture || Source: Encyclopædia Britannica — Toussaint Louverture",
+    "extra_es": "Louverture || Fuente: Encyclopædia Britannica — Toussaint Louverture",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_006",
+    "en": "Excavated in modern Pakistan, what Indus city had a brick Great Bath?",
+    "es": "En el actual Pakistán, ¿qué urbe del Indo tenía un gran baño de ladrillo?",
+    "sub_en": "Mohenjo-daro|Harappa|Lothal|Taxila",
+    "sub_es": "Mohenjo-daro|Harappa|Lothal|Taxila",
+    "extra_en": "Mohenjodaro || Source: UNESCO World Heritage Centre — Archaeological Ruins at Moenjodaro",
+    "extra_es": "Moenjodaro || Fuente: Centro del Patrimonio Mundial de la UNESCO — Ruinas de Mohenjo-daro",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_007",
+    "en": "Starting in 1868, what movement ended Japan's Tokugawa shogunate?",
+    "es": "Iniciada en 1868, ¿qué transformación puso fin al shogunato japonés?",
+    "sub_en": "Meiji Restoration|Taika Reform|Boshin Truce|Sengoku Era",
+    "sub_es": "Restauración Meiji|Reforma Taika|Era Edo|Período Sengoku",
+    "extra_en": "Meiji Ishin || Source: Encyclopædia Britannica — Meiji Restoration",
+    "extra_es": "Era Meiji || Fuente: Encyclopædia Britannica — Restauración Meiji",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_008",
+    "en": "Convened after Napoleon's fall, what 1815 summit redrew Europe's map?",
+    "es": "Tras la caída de Napoleón en 1815, ¿qué asamblea reorganizó Europa?",
+    "sub_en": "Congress of Vienna|Congress of Berlin|Treaty of Amiens|Diet of Worms",
+    "sub_es": "Congreso de Viena|Congreso de Berlín|Tratado de Amiens|Dieta de Worms",
+    "extra_en": "Vienna Congress || Source: Encyclopædia Britannica — Congress of Vienna",
+    "extra_es": "Viena || Fuente: Encyclopædia Britannica — Congreso de Viena",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_009",
+    "en": "Leading elephants over the Alps, what Carthaginian stunned Rome?",
+    "es": "Al cruzar los Alpes con elefantes, ¿qué general cartaginés desafió a Roma?",
+    "sub_en": "Hannibal Barca|Hamilcar Barca|Scipio Africanus|Hasdrubal",
+    "sub_es": "Aníbal Barca|Amílcar Barca|Escipión el Africano|Asdrúbal",
+    "extra_en": "Hannibal || Source: Encyclopædia Britannica — Hannibal",
+    "extra_es": "Aníbal || Fuente: Encyclopædia Britannica — Aníbal",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_010",
+    "en": "In 1776, who authored The Wealth of Nations on free-market economics?",
+    "es": "En 1776, ¿quién publicó el célebre tratado La riqueza de las naciones?",
+    "sub_en": "Adam Smith|David Ricardo|John Maynard Keynes|Thomas Malthus",
+    "sub_es": "Adam Smith|David Ricardo|John Maynard Keynes|Thomas Malthus",
+    "extra_en": "Smith || Source: Encyclopædia Britannica — Adam Smith",
+    "extra_es": "Smith || Fuente: Encyclopædia Britannica — Adam Smith",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_011",
+    "en": "Hosted by Bismarck in 1884–1885, what summit carved up colonial Africa?",
+    "es": "Convocada en 1884–1885, ¿qué reunión reguló el reparto colonial de África?",
+    "sub_en": "Berlin Conference|Paris Peace Conference|Yalta Conference|Bandung Conference",
+    "sub_es": "Conferencia de Berlín|Conferencia de París|Conferencia de Yalta|Conferencia de Bandung",
+    "extra_en": "Congo Conference || Source: Encyclopædia Britannica — Berlin West Africa Conference",
+    "extra_es": "Conferencia del Congo || Fuente: Encyclopædia Britannica — Conferencia de Berlín",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_012",
+    "en": "After the bloody Kalinga War, what Mauryan ruler embraced Buddhism?",
+    "es": "Tras la sangrienta guerra de Kalinga, ¿qué emperador mauria adoptó el budismo?",
+    "sub_en": "Ashoka|Chandragupta Maurya|Harsha|Samudragupta",
+    "sub_es": "Ashoka|Chandragupta Maurya|Harsha|Samudragupta",
+    "extra_en": "Asoka,Ashoka the Great || Source: Encyclopædia Britannica — Ashoka",
+    "extra_es": "Asoka,Ashoka el Grande || Fuente: Encyclopædia Britannica — Ashoka",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_013",
+    "en": "Annotating Charles Babbage's engine, who wrote history's first algorithm?",
+    "es": "Para la máquina analítica de Babbage, ¿quién escribió el primer algoritmo?",
+    "sub_en": "Ada Lovelace|Grace Hopper|Sophie Germain|Emmy Noether",
+    "sub_es": "Ada Lovelace|Grace Hopper|Sophie Germain|Emmy Noether",
+    "extra_en": "Augusta Ada King,Countess of Lovelace || Source: Encyclopædia Britannica — Ada Lovelace",
+    "extra_es": "Condesa de Lovelace || Fuente: Encyclopædia Britannica — Ada Lovelace",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_014",
+    "en": "Launched in 1947, what U.S. aid program rebuilt Western Europe?",
+    "es": "Iniciado en 1947, ¿qué programa de ayuda financió la reconstrucción europea?",
+    "sub_en": "Marshall Plan|Dawes Plan|Young Plan|Bretton Woods",
+    "sub_es": "Plan Marshall|Plan Dawes|Plan Young|Plan Bretton Woods",
+    "extra_en": "European Recovery Program || Source: National Archives — Marshall Plan",
+    "extra_es": "Programa de Recuperación Europea || Fuente: Archivos Nacionales de EE. UU. — Plan Marshall",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_015",
+    "en": "Dedicated in 537 CE, what Byzantine ruler built Hagia Sophia?",
+    "es": "En el año 537 d. C., ¿qué emperador bizantino inauguró Santa Sofía?",
+    "sub_en": "Justinian I|Constantine I|Heraclius|Basil II",
+    "sub_es": "Justiniano I|Constantino I|Heraclio|Basilio II",
+    "extra_en": "Justinian,Justinian the Great || Source: Encyclopædia Britannica — Hagia Sophia",
+    "extra_es": "Justiniano,Justiniano el Grande || Fuente: Encyclopædia Britannica — Santa Sofía",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_016",
+    "en": "Edited by Diderot, what Enlightenment work spanned 28 volumes?",
+    "es": "Dirigida por Diderot y D'Alembert, ¿qué obra de 28 tomos resumió la Ilustración?",
+    "sub_en": "Encyclopédie|The Spirit of Laws|Candide|Social Contract",
+    "sub_es": "Enciclopedia|El espíritu de las leyes|Cándido|El contrato social",
+    "extra_en": "Encyclopedia,Diderot's Encyclopédie || Source: Encyclopædia Britannica — Encyclopédie",
+    "extra_es": "Enciclopedia de Diderot || Fuente: Encyclopædia Britannica — Encyclopédie",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_017",
+    "en": "Crossing the Andes in 1817, what Argentine general freed Chile and Peru?",
+    "es": "Tras cruzar los Andes en 1817, ¿qué general liberó Chile y proclamó Perú?",
+    "sub_en": "José de San Martín|Bernardo O'Higgins|Manuel Belgrano|Antonio José de Sucre",
+    "sub_es": "José de San Martín|Bernardo O'Higgins|Manuel Belgrano|Antonio José de Sucre",
+    "extra_en": "San Martín || Source: Encyclopædia Britannica — José de San Martín",
+    "extra_es": "San Martín || Fuente: Encyclopædia Britannica — José de San Martín",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_018",
+    "en": "Sending ships to the Land of Punt, what female pharaoh ruled Egypt?",
+    "es": "¿Qué faraona egipcia impulsó una célebre expedición comercial a Punt?",
+    "sub_en": "Hatshepsut|Nefertiti|Cleopatra VII|Sobekneferu",
+    "sub_es": "Hatshepsut|Nefertiti|Cleopatra VII|Sobekneferu",
+    "extra_en": "Maatkare Hatshepsut || Source: Metropolitan Museum of Art — Hatshepsut",
+    "extra_es": "Hatshepsut || Fuente: Museo Metropolitano de Arte — Hatshepsut",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_019",
+    "en": "Who produced the 1953 X-ray image Photo 51, key to revealing DNA's structure?",
+    "es": "¿Qué química tomó la Foto 51 de rayos X en 1953, clave para el ADN?",
+    "sub_en": "Rosalind Franklin|Barbara McClintock|Dorothy Hodgkin|Lise Meitner",
+    "sub_es": "Rosalind Franklin|Barbara McClintock|Dorothy Hodgkin|Lise Meitner",
+    "extra_en": "Franklin || Source: Nature — Rosalind Franklin and DNA",
+    "extra_es": "Franklin || Fuente: Encyclopædia Britannica — Rosalind Franklin",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_020",
+    "en": "Signed in 1848, what treaty ended the Mexican-American War?",
+    "es": "Firmado en 1848, ¿qué tratado puso fin a la guerra entre México y EE. UU.?",
+    "sub_en": "Treaty of Guadalupe Hidalgo|Treaty of Córdoba|Treaty of Velasco|Gadsden Purchase",
+    "sub_es": "Tratado de Guadalupe Hidalgo|Tratados de Córdoba|Tratado de Velasco|Venta de La Mesilla",
+    "extra_en": "Guadalupe Hidalgo || Source: National Archives — Treaty of Guadalupe Hidalgo",
+    "extra_es": "Guadalupe Hidalgo || Fuente: Archivos Nacionales de EE. UU. — Tratado de Guadalupe Hidalgo",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_021",
+    "en": "In 539 BCE, what Persian monarch freed exiled Jews to return home?",
+    "es": "En 539 a. C., ¿qué monarca persa autorizó el retorno judío a Jerusalén?",
+    "sub_en": "Cyrus the Great|Darius I|Xerxes I|Cambyses II",
+    "sub_es": "Ciro el Grande|Darío I|Jerjes I|Cambises II",
+    "extra_en": "Cyrus II || Source: British Museum — The Cyrus Cylinder",
+    "extra_es": "Ciro II || Fuente: Museo Británico — El Cilindro de Ciro",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_022",
+    "en": "Aboard Vostok 6 in June 1963, who became the first woman in space?",
+    "es": "En junio de 1963 a bordo de Vostok 6, ¿quién fue la primera mujer cosmonauta?",
+    "sub_en": "Valentina Tereshkova|Svetlana Savitskaya|Sally Ride|Mae Jemison",
+    "sub_es": "Valentina Tereshkova|Svetlana Savítskaya|Sally Ride|Mae Jemison",
+    "extra_en": "Tereshkova || Source: Encyclopædia Britannica — Valentina Tereshkova",
+    "extra_es": "Tereshkova || Fuente: Encyclopædia Britannica — Valentina Tereshkova",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_023",
+    "en": "Championing Mexico's Reform Laws, who served as president in the 1860s?",
+    "es": "Defensor del Estado laico, ¿qué presidente encabezó las Leyes de Reforma?",
+    "sub_en": "Benito Juárez|Porfirio Díaz|Francisco I. Madero|Vicente Guerrero",
+    "sub_es": "Benito Juárez|Porfirio Díaz|Francisco I. Madero|Vicente Guerrero",
+    "extra_en": "Juárez || Source: Encyclopædia Britannica — Benito Juárez",
+    "extra_es": "Juárez || Fuente: Encyclopædia Britannica — Benito Juárez",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_024",
+    "en": "Before the Maya rose, what culture carved colossal basalt heads?",
+    "es": "Antes del auge maya, ¿qué cultura esculpió cabezas colosales de basalto?",
+    "sub_en": "Olmec|Maya|Zapotec|Toltec",
+    "sub_es": "Olmeca|Maya|Zapoteca|Tolteca",
+    "extra_en": "Olmecs || Source: Encyclopædia Britannica — Olmec",
+    "extra_es": "Olmecas || Fuente: Encyclopædia Britannica — Cultura olmeca",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_025",
+    "en": "Held in New Hampshire in 1944, what talks created the IMF and World Bank?",
+    "es": "Reunida en 1944, ¿qué cumbre fundó el FMI y el Banco Mundial?",
+    "sub_en": "Bretton Woods|Dumbarton Oaks|Geneva Summit|Plaza Accord",
+    "sub_es": "Bretton Woods|Dumbarton Oaks|Cumbre de Ginebra|Acuerdo del Plaza",
+    "extra_en": "Bretton Woods Conference || Source: Encyclopædia Britannica — Bretton Woods Conference",
+    "extra_es": "Conferencia de Bretton Woods || Fuente: Encyclopædia Britannica — Conferencia de Bretton Woods",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_026",
+    "en": "In June 1942, what Pacific naval battle turned the tide against Japan?",
+    "es": "En junio de 1942, ¿qué combate naval cambió el rumbo en el Pacífico?",
+    "sub_en": "Battle of Midway|Battle of Coral Sea|Battle of Leyte Gulf|Battle of Guadalcanal",
+    "sub_es": "Batalla de Midway|Batalla del Mar del Coral|Batalla del Golfo de Leyte|Batalla de Guadalcanal",
+    "extra_en": "Midway || Source: Encyclopædia Britannica — Battle of Midway",
+    "extra_es": "Midway || Fuente: Encyclopædia Britannica — Batalla de Midway",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_027",
+    "en": "Inside Abbasid Baghdad, what famed academy translated Greek science?",
+    "es": "En el Bagdad abasí, ¿qué centro impulsó la traducción de ciencia clásica?",
+    "sub_en": "House of Wisdom|University of Al-Azhar|Library of Celsus|Sankoré Mosque",
+    "sub_es": "Casa de la Sabiduría|Universidad de Al-Azhar|Biblioteca de Celso|Mezquita de Sankoré",
+    "extra_en": "Bayt al-Hikma || Source: Encyclopædia Britannica — Bayt al-Hikma",
+    "extra_es": "Bayt al-Hikma || Fuente: Encyclopædia Britannica — Casa de la Sabiduría",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_028",
+    "en": "In 1517 Wittenberg, who challenged the Catholic sale of indulgences?",
+    "es": "En 1517 en Wittenberg, ¿qué monje protestó contra las indulgencias?",
+    "sub_en": "Martin Luther|John Calvin|Huldrych Zwingli|Erasmus",
+    "sub_es": "Martín Lutero|Juan Calvino|Ulrico Zuinglio|Erasmo de Róterdam",
+    "extra_en": "Luther || Source: Encyclopædia Britannica — Martin Luther",
+    "extra_es": "Lutero || Fuente: Encyclopædia Britannica — Martín Lutero",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_029",
+    "en": "Signed on April 10, 1998, what accord fostered peace in Northern Ireland?",
+    "es": "Firmado en abril de 1998, ¿qué pacto consolidó la paz en Irlanda del Norte?",
+    "sub_en": "Good Friday Agreement|Oslo Accords|Dayton Agreement|Camp David Accords",
+    "sub_es": "Acuerdo de Viernes Santo|Acuerdos de Oslo|Acuerdos de Dayton|Acuerdos de Camp David",
+    "extra_en": "Belfast Agreement || Source: Encyclopædia Britannica — Good Friday Agreement",
+    "extra_es": "Acuerdo de Belfast || Fuente: Encyclopædia Britannica — Acuerdo de Viernes Santo",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_030",
+    "en": "Along the Sahara's edge, what Malian city guarded Sankoré's manuscripts?",
+    "es": "Junto al Sahara, ¿qué ciudad destacó por los manuscritos de Sankoré?",
+    "sub_en": "Timbuktu|Gao|Benin City|Kano",
+    "sub_es": "Tombuctú|Gao|Ciudad de Benín|Kano",
+    "extra_en": "Tombouctou || Source: UNESCO World Heritage Centre — Timbuktu",
+    "extra_es": "Timbuktu || Fuente: Centro del Patrimonio Mundial de la UNESCO — Tombuctú",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_031",
+    "en": "Testing cowpox in 1796, who developed the first smallpox vaccine?",
+    "es": "En 1796, ¿qué médico inglés probó la primera vacuna contra la viruela?",
+    "sub_en": "Edward Jenner|Robert Koch|Ignaz Semmelweis|Joseph Lister",
+    "sub_es": "Edward Jenner|Robert Koch|Ignaz Semmelweis|Joseph Lister",
+    "extra_en": "Jenner || Source: Encyclopædia Britannica — Edward Jenner",
+    "extra_es": "Jenner || Fuente: Encyclopædia Britannica — Edward Jenner",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_032",
+    "en": "In 1955 Indonesia, what gathering helped birth the Non-Aligned Movement?",
+    "es": "Celebrada en 1955 en Indonesia, ¿qué cita impulsó al Movimiento No Alineado?",
+    "sub_en": "Bandung Conference|Manila Pact|Colombo Plan|Jakarta Summit",
+    "sub_es": "Conferencia de Bandung|Pacto de Manila|Plan Colombo|Cumbre de Yakarta",
+    "extra_en": "Asian-African Conference || Source: Encyclopædia Britannica — Bandung Conference",
+    "extra_es": "Conferencia Asiático-Africana || Fuente: Encyclopædia Britannica — Conferencia de Bandung",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_033",
+    "en": "Centered in modern northern Ethiopia, what kingdom raised giant stelae?",
+    "es": "En el actual norte de Etiopía, ¿qué reino antiguo erigió obeliscos?",
+    "sub_en": "Kingdom of Aksum|Kingdom of Kush|Kingdom of Ghana|Kingdom of Mutapa",
+    "sub_es": "Reino de Aksum|Reino de Kush|Reino de Ghana|Reino de Mutapa",
+    "extra_en": "Axum,Aksumite Empire || Source: UNESCO World Heritage Centre — Aksum",
+    "extra_es": "Axum,Imperio aksumita || Fuente: Centro del Patrimonio Mundial de la UNESCO — Aksum",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_034",
+    "en": "Built for London's 1851 Great Exhibition, what glass hall astonished crowds?",
+    "es": "Construido para la Gran Exposición de Londres (1851), ¿qué salón asombró?",
+    "sub_en": "Crystal Palace|Royal Albert Hall|Grand Palais|Alexandra Palace",
+    "sub_es": "Palacio de Cristal|Royal Albert Hall|Grand Palais|Alexandra Palace",
+    "extra_en": "The Crystal Palace || Source: Encyclopædia Britannica — Crystal Palace",
+    "extra_es": "Crystal Palace || Fuente: Encyclopædia Britannica — Palacio de Cristal",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_035",
+    "en": "In October 1805, what British admiral fell victorious at Trafalgar?",
+    "es": "¿Qué almirante británico venció a la flota franco-española en Trafalgar (1805)?",
+    "sub_en": "Horatio Nelson|Arthur Wellesley|Francis Drake|John Jellicoe",
+    "sub_es": "Horatio Nelson|Arthur Wellesley|Francis Drake|John Jellicoe",
+    "extra_en": "Lord Nelson,Admiral Nelson || Source: Royal Museums Greenwich — Battle of Trafalgar",
+    "extra_es": "Almirante Nelson || Fuente: Encyclopædia Britannica — Horatio Nelson",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_036",
+    "en": "Now lending its name to a country, what stone citadel thrived in southern Africa?",
+    "es": "Hoy nombre de una nación africana, ¿qué gran ciudad de piedra floreció allí?",
+    "sub_en": "Great Zimbabwe|Mapungubwe|Khami|Kilwa Kisiwani",
+    "sub_es": "Gran Zimbabue|Mapungubwe|Khami|Kilwa Kisiwani",
+    "extra_en": "Zimbabwe || Source: UNESCO World Heritage Centre — Great Zimbabwe National Monument",
+    "extra_es": "Zimbabue || Fuente: Centro del Patrimonio Mundial de la UNESCO — Monumento Nacional del Gran Zimbabue",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_037",
+    "en": "Sweeping timber streets along the Thames, what 1666 disaster reshaped the city?",
+    "es": "¿Qué siniestro de 1666 arrasó el centro medieval junto al río Támesis?",
+    "sub_en": "Great Fire of London|Thames Flood|London Blitz|Peasants' Revolt",
+    "sub_es": "Gran Incendio de Londres|Inundación del Támesis|Blitz de Londres|Revuelta campesina",
+    "extra_en": "Great Fire || Source: Encyclopædia Britannica — Great Fire of London",
+    "extra_es": "Gran Incendio || Fuente: Encyclopædia Britannica — Gran Incendio de Londres",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_038",
+    "en": "In October 1571, what sea clash halted Ottoman naval reach?",
+    "es": "¿Qué encuentro naval de 1571 frenó la expansión otomana mediterránea?",
+    "sub_en": "Battle of Lepanto|Battle of Actium|Battle of Salamis|Battle of Preveza",
+    "sub_es": "Batalla de Lepanto|Batalla de Accio|Batalla de Salamina|Batalla de Préveza",
+    "extra_en": "Lepanto || Source: Encyclopædia Britannica — Battle of Lepanto",
+    "extra_es": "Lepanto || Fuente: Encyclopædia Britannica — Batalla de Lepanto",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_039",
+    "en": "Through 313 CE's Edict of Milan, who legalized Christianity in Rome?",
+    "es": "Con el Edicto de Milán en 313, ¿quién legalizó el cristianismo romano?",
+    "sub_en": "Constantine I|Theodosius I|Diocletian|Marcus Aurelius",
+    "sub_es": "Constantino I|Teodosio I|Diocleciano|Marco Aurelio",
+    "extra_en": "Constantine the Great || Source: Encyclopædia Britannica — Edict of Milan",
+    "extra_es": "Constantino el Grande || Fuente: Encyclopædia Britannica — Edicto de Milán",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_040",
+    "en": "Finished in 1916, what rail line linked Moscow to Vladivostok?",
+    "es": "Concluido en 1916, ¿qué tendido férreo unió Moscú con Vladivostok?",
+    "sub_en": "Trans-Siberian Railway|Orient Express|Canadian Pacific|Baghdad Railway",
+    "sub_es": "Ferrocarril Transiberiano|Orient Express|Canadian Pacific|Ferrocarril de Bagdad",
+    "extra_en": "Trans-Siberian || Source: Encyclopædia Britannica — Trans-Siberian Railroad",
+    "extra_es": "Transiberiano || Fuente: Encyclopædia Britannica — Ferrocarril Transiberiano",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_041",
+    "en": "In February 1945, where did Roosevelt, Churchill, and Stalin confer?",
+    "es": "En febrero de 1945, ¿qué cumbre en Crimea reunió a los Tres Grandes?",
+    "sub_en": "Yalta Conference|Potsdam Conference|Tehran Conference|Cairo Conference",
+    "sub_es": "Conferencia de Yalta|Conferencia de Potsdam|Conferencia de Teherán|Conferencia de El Cairo",
+    "extra_en": "Yalta || Source: National Archives — Yalta Conference",
+    "extra_es": "Yalta || Fuente: Archivos Nacionales de EE. UU. — Conferencia de Yalta",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_042",
+    "en": "Perched above Oaxaca's valley, what hilltop city was the Zapotec capital?",
+    "es": "Sobre un cerro de los valles de Oaxaca, ¿qué urbe fue capital zapoteca?",
+    "sub_en": "Monte Albán|Mitla|El Tajín|Palenque",
+    "sub_es": "Monte Albán|Mitla|El Tajín|Palenque",
+    "extra_en": "Monte Alban || Source: UNESCO World Heritage Centre — Historic Centre of Oaxaca and Monte Albán",
+    "extra_es": "Monte Alban || Fuente: Centro del Patrimonio Mundial de la UNESCO — Monte Albán",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_043",
+    "en": "Peaking in 1637 Holland, what flower craze spawned a famous market bubble?",
+    "es": "¿Qué fiebre botánica de 1637 en Holanda fue célebre burbuja especulativa?",
+    "sub_en": "Tulip Mania|South Sea Bubble|Mississippi Bubble|Spice Panic",
+    "sub_es": "Tulipomanía|Burbuja de los Mares del Sur|Burbuja del Misisipi|Pánico de las especias",
+    "extra_en": "Tulipmania || Source: Encyclopædia Britannica — Tulip Mania",
+    "extra_es": "Fiebre de los tulipanes || Fuente: Encyclopædia Britannica — Tulipomanía",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_044",
+    "en": "Founded by 12 nations in April 1949, what defense pact spanned the Atlantic?",
+    "es": "Creada en abril de 1949 por 12 países, ¿qué alianza militar nació?",
+    "sub_en": "NATO|Warsaw Pact|SEATO|CENTO",
+    "sub_es": "OTAN|Pacto de Varsovia|SEATO|CENTO",
+    "extra_en": "North Atlantic Treaty Organization || Source: NATO — Founding Treaty",
+    "extra_es": "Organización del Tratado del Atlántico Norte || Fuente: OTAN — Tratado de Washington",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_045",
+    "en": "In the early 1400s, what Ming admiral sailed seven vast treasure fleets?",
+    "es": "En el siglo XV, ¿qué almirante Ming dirigió siete viajes del tesoro?",
+    "sub_en": "Zheng He|Sun Tzu|Xuanzang|Li Bai",
+    "sub_es": "Zheng He|Sun Tzu|Xuanzang|Li Bai",
+    "extra_en": "Cheng Ho || Source: Encyclopædia Britannica — Zheng He",
+    "extra_es": "Cheng Ho || Fuente: Encyclopædia Britannica — Zheng He",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_046",
+    "en": "Using Brahe's observations in the 1600s, who found elliptical orbit laws?",
+    "es": "En el siglo XVII, ¿quién demostró que los planetas siguen órbitas elípticas?",
+    "sub_en": "Johannes Kepler|Tycho Brahe|Edmond Halley|Christiaan Huygens",
+    "sub_es": "Johannes Kepler|Tycho Brahe|Edmond Halley|Christiaan Huygens",
+    "extra_en": "Kepler || Source: NASA — Johannes Kepler",
+    "extra_es": "Kepler || Fuente: NASA — Johannes Kepler",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_047",
+    "en": "Signed in 1955, what Eastern bloc pact countered West Germany joining NATO?",
+    "es": "En 1955, ¿qué alianza militar agrupó al bloque soviético?",
+    "sub_en": "Warsaw Pact|Comecon|Molotov Plan|Brezhnev Pact",
+    "sub_es": "Pacto de Varsovia|Comecon|Plan Mólotov|Pacto de Brézhnev",
+    "extra_en": "Warsaw Treaty Organization || Source: Encyclopædia Britannica — Warsaw Pact",
+    "extra_es": "Tratado de Varsovia || Fuente: Encyclopædia Britannica — Pacto de Varsovia",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_048",
+    "en": "Recovered from a Roman shipwreck, what bronze gear computer tracked eclipses?",
+    "es": "Rescatado de un naufragio griego, ¿qué aparato de bronce predecía eclipses?",
+    "sub_en": "Antikythera mechanism|Astrolabe|Armillary sphere|Farnese Atlas",
+    "sub_es": "Mecanismo de Anticitera|Astrolabio|Esfera armilar|Atlas Farnesio",
+    "extra_en": "Antikythera || Source: Smithsonian Magazine — Decoding the Antikythera Mechanism",
+    "extra_es": "Anticitera || Fuente: Encyclopædia Britannica — Mecanismo de Anticitera",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_049",
+    "en": "Awarded the 1995 Chemistry Nobel, what Mexican studied ozone depletion?",
+    "es": "Galardonado con el Nobel en 1995, ¿qué mexicano estudió la capa de ozono?",
+    "sub_en": "Mario Molina|Luis Miramontes|Guillermo González Camarena|Manuel Sandoval Vallarta",
+    "sub_es": "Mario Molina|Luis Miramontes|Guillermo González Camarena|Manuel Sandoval Vallarta",
+    "extra_en": "Molina,Mario J. Molina || Source: Nobel Prize Committee — Mario J. Molina",
+    "extra_es": "Molina,Mario José Molina || Fuente: Comité del Premio Nobel — Mario Molina",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_050",
+    "en": "Launching Kenya's Green Belt Movement, who won the 2004 Peace Nobel?",
+    "es": "Creadora del Movimiento Cinturón Verde en Kenia, ¿quién ganó el Nobel 2004?",
+    "sub_en": "Wangari Maathai|Ellen Johnson Sirleaf|Leymah Gbowee|Ngozi Okonjo-Iweala",
+    "sub_es": "Wangari Maathai|Ellen Johnson Sirleaf|Leymah Gbowee|Ngozi Okonjo-Iweala",
+    "extra_en": "Maathai || Source: Nobel Prize Committee — Wangari Maathai",
+    "extra_es": "Maathai || Fuente: Comité del Premio Nobel — Wangari Maathai",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_051",
+    "en": "Spanning Roman Britannia, what stone frontier guarded against northern raids?",
+    "es": "En la Britania romana, ¿qué muralla marcaba el límite norte del imperio?",
+    "sub_en": "Hadrian's Wall|Limes Germanicus|Aurelian Walls|Theodosian Walls",
+    "sub_es": "Muro de Adriano|Limes germánico|Murallas Aurelianas|Murallas Teodosianas",
+    "extra_en": "Roman Wall || Source: UNESCO World Heritage Centre — Frontiers of the Roman Empire",
+    "extra_es": "Muralla de Adriano || Fuente: Centro del Patrimonio Mundial de la UNESCO — Fronteras del Imperio romano",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_052",
+    "en": "For telegraph lines, who devised a famous code of dots and dashes?",
+    "es": "Para el telégrafo, ¿quién ideó el célebre alfabeto de puntos y rayas?",
+    "sub_en": "Samuel Morse|Alexander Graham Bell|Guglielmo Marconi|Charles Wheatstone",
+    "sub_es": "Samuel Morse|Alexander Graham Bell|Guglielmo Marconi|Charles Wheatstone",
+    "extra_en": "Morse || Source: Library of Congress — Samuel F. B. Morse",
+    "extra_es": "Morse || Fuente: Biblioteca del Congreso — Samuel Morse",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_053",
+    "en": "Overthrown in 1893, who was the Kingdom of Hawaii's final monarch?",
+    "es": "Depuesta en 1893, ¿quién fue la última soberana del Reino de Hawái?",
+    "sub_en": "Queen Lili'uokalani|King Kamehameha I|Queen Ka'ahumanu|Princess Ka'iulani",
+    "sub_es": "Reina Liliʻuokalani|Rey Kamehameha I|Reina Kaʻahumanu|Princesa Kaʻiulani",
+    "extra_en": "Liliuokalani || Source: Smithsonian Magazine — Queen Lili'uokalani",
+    "extra_es": "Liliuokalani || Fuente: Encyclopædia Britannica — Liliuokalani",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_054",
+    "en": "Excavated on Crete by Arthur Evans, what palace inspired the Minotaur myth?",
+    "es": "En Creta, ¿qué palacio minoico se relaciona con la leyenda del Laberinto?",
+    "sub_en": "Knossos|Mycenae|Phaistos|Pylos",
+    "sub_es": "Cnosos|Micenas|Festo|Pilos",
+    "extra_en": "Palace of Knossos || Source: British Museum — Knossos and the Minoans",
+    "extra_es": "Palacio de Cnosos || Fuente: Museo Británico — Cnosos y los minoicos",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_055",
+    "en": "Aboard HMS Endeavour, who charted New Zealand and eastern Australia?",
+    "es": "Al mando del Endeavour, ¿qué capitán cartografió Nueva Zelanda?",
+    "sub_en": "James Cook|Matthew Flinders|Abel Tasman|Francis Drake",
+    "sub_es": "James Cook|Matthew Flinders|Abel Tasman|Francis Drake",
+    "extra_en": "Captain Cook || Source: Encyclopædia Britannica — James Cook",
+    "extra_es": "Capitán Cook || Fuente: Encyclopædia Britannica — James Cook",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_056",
+    "en": "Brokered by Jimmy Carter in 1978, what accords guided Egypt-Israel peace?",
+    "es": "Con mediación de Carter en 1978, ¿qué acuerdos abrieron la paz entre Egipto e Israel?",
+    "sub_en": "Camp David Accords|Oslo Accords|Madrid Conference|Geneva Accord",
+    "sub_es": "Acuerdos de Camp David|Acuerdos de Oslo|Conferencia de Madrid|Acuerdo de Ginebra",
+    "extra_en": "Camp David || Source: Encyclopædia Britannica — Camp David Accords",
+    "extra_es": "Camp David || Fuente: Encyclopædia Britannica — Acuerdos de Camp David",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_057",
+    "en": "Built by Phoenicians in Tunisia, what maritime rival fought Rome in three wars?",
+    "es": "Fundada por fenicios en Túnez, ¿qué potencia naval libró las guerras púnicas?",
+    "sub_en": "Carthage|Tyre|Sidon|Leptis Magna",
+    "sub_es": "Cartago|Tiro|Sidón|Leptis Magna",
+    "extra_en": "Carthago || Source: UNESCO World Heritage Centre — Archaeological Site of Carthage",
+    "extra_es": "Cartago antigua || Fuente: Centro del Patrimonio Mundial de la UNESCO — Sitio arqueológico de Cartago",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_058",
+    "en": "Opened in 1994, what undersea rail link joins Kent and Calais?",
+    "es": "Inaugurado en 1994, ¿qué paso ferroviario submarino une Francia y el Reino Unido?",
+    "sub_en": "Channel Tunnel|Gotthard Base Tunnel|Seikan Tunnel|Simplon Tunnel",
+    "sub_es": "Eurotúnel|Túnel de San Gotardo|Túnel de Seikan|Túnel del Simplón",
+    "extra_en": "Chunnel || Source: Encyclopædia Britannica — Channel Tunnel",
+    "extra_es": "Túnel del canal de la Mancha || Fuente: Encyclopædia Britannica — Eurotúnel",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_059",
+    "en": "Signed in 1842, what treaty ended the First Opium War and ceded Hong Kong?",
+    "es": "En 1842, ¿qué tratado cerró la primera guerra del opio y cedió Hong Kong?",
+    "sub_en": "Treaty of Nanking|Treaty of Tientsin|Treaty of Shimonoseki|Boxer Protocol",
+    "sub_es": "Tratado de Nankín|Tratado de Tianjin|Tratado de Shimonoseki|Protocolo Bóxer",
+    "extra_en": "Treaty of Nanjing || Source: Encyclopædia Britannica — Treaty of Nanjing",
+    "extra_es": "Tratado de Nanjing || Fuente: Encyclopædia Britannica — Tratado de Nankín",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_060",
+    "en": "Completed around 1025, who wrote The Canon of Medicine?",
+    "es": "Hacia el año 1025, ¿qué médico persa escribió El canon de la medicina?",
+    "sub_en": "Ibn Sina|Al-Khwarizmi|Al-Biruni|Averroes",
+    "sub_es": "Avicena|Al-Juarismi|Al-Biruni|Averroes",
+    "extra_en": "Avicenna || Source: Encyclopædia Britannica — Avicenna",
+    "extra_es": "Ibn Sina || Fuente: Encyclopædia Britannica — Avicena",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_061",
+    "en": "Introduced by Jonas Salk in 1955, what illness did his vaccine slash?",
+    "es": "¿Qué enfermedad redujo drásticamente la vacuna de Jonas Salk de 1955?",
+    "sub_en": "Polio|Measles|Diphtheria|Tuberculosis",
+    "sub_es": "Poliomielitis|Sarampión|Difteria|Tuberculosis",
+    "extra_en": "Poliomyelitis || Source: Smithsonian Institution — Jonas Salk and the Polio Vaccine",
+    "extra_es": "Polio || Fuente: Encyclopædia Britannica — Vacuna contra la polio",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_062",
+    "en": "Honored in 1992, what K'iche' activist won the Peace Nobel for Indigenous rights?",
+    "es": "En 1992, ¿qué activista guatemalteca ganó el Nobel de la Paz por los pueblos mayas?",
+    "sub_en": "Rigoberta Menchú|Óscar Arias|Adolfo Pérez Esquivel|Berta Cáceres",
+    "sub_es": "Rigoberta Menchú|Óscar Arias|Adolfo Pérez Esquivel|Berta Cáceres",
+    "extra_en": "Menchú,Rigoberta Menchú Tum || Source: Nobel Prize Committee — Rigoberta Menchú Tum",
+    "extra_es": "Menchú,Rigoberta Menchú Tum || Fuente: Comité del Premio Nobel — Rigoberta Menchú",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_063",
+    "en": "On Christmas Day 800, what Frankish king was crowned Roman emperor?",
+    "es": "En la Navidad del año 800, ¿qué rey franco recibió la corona imperial?",
+    "sub_en": "Charlemagne|Clovis I|Charles Martel|Otto I",
+    "sub_es": "Carlomagno|Clodoveo I|Carlos Martel|Otón I",
+    "extra_en": "Charles the Great || Source: Encyclopædia Britannica — Charlemagne",
+    "extra_es": "Carlos el Grande || Fuente: Encyclopædia Britannica — Carlomagno",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_064",
+    "en": "Drilled in Titusville in 1859, what landmark launched America's oil industry?",
+    "es": "Perforado en 1859 en Pensilvania, ¿qué pozo detonó la industria petrolera?",
+    "sub_en": "Drake Well|Spindletop|Ghawar Field|Baku Well",
+    "sub_es": "Pozo Drake|Spindletop|Campo Ghawar|Pozo de Bakú",
+    "extra_en": "Edwin Drake's well || Source: Encyclopædia Britannica — Edwin Laurentine Drake",
+    "extra_es": "Pozo de Edwin Drake || Fuente: Encyclopædia Britannica — Edwin Drake",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_065",
+    "en": "Issued by Henry IV in 1598, what French decree protected Huguenots?",
+    "es": "Promulgado en 1598 por Enrique IV, ¿qué decreto dio tolerancia a los hugonotes?",
+    "sub_en": "Edict of Nantes|Edict of Fontainebleau|Peace of Amboise|Edict of Worms",
+    "sub_es": "Edicto de Nantes|Edicto de Fontainebleau|Paz de Amboise|Edicto de Worms",
+    "extra_en": "Nantes || Source: Encyclopædia Britannica — Edict of Nantes",
+    "extra_es": "Nantes || Fuente: Encyclopædia Britannica — Edicto de Nantes",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_066",
+    "en": "Looted in 1897, what West African metal plaques adorned the Oba's court?",
+    "es": "¿Cómo se llaman las placas metálicas que decoraban el palacio real del Oba?",
+    "sub_en": "Benin Bronzes|Ife Heads|Nok Terracottas|Ashanti Weights",
+    "sub_es": "Bronces de Benín|Cabezas de Ife|Terracotas Nok|Pesas ashanti",
+    "extra_en": "Benin plaques || Source: British Museum — Benin Bronzes",
+    "extra_es": "Placas de Benín || Fuente: Museo Británico — Bronces de Benín",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_067",
+    "en": "Sending wireless signals across the Atlantic in 1901, who pioneered radio?",
+    "es": "Al enviar ondas de radio transatlánticas en 1901, ¿qué pionero italiano destacó?",
+    "sub_en": "Guglielmo Marconi|Heinrich Hertz|Nikola Tesla|Lee De Forest",
+    "sub_es": "Guglielmo Marconi|Heinrich Hertz|Nikola Tesla|Lee De Forest",
+    "extra_en": "Marconi || Source: Nobel Prize Committee — Guglielmo Marconi",
+    "extra_es": "Marconi || Fuente: Comité del Premio Nobel — Guglielmo Marconi",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_068",
+    "en": "Drafted in 1918, whose Fourteen Points envisioned a League of Nations?",
+    "es": "En 1918, ¿qué presidente propuso los Catorce Puntos para la posguerra?",
+    "sub_en": "Woodrow Wilson|Franklin D. Roosevelt|Theodore Roosevelt|Warren G. Harding",
+    "sub_es": "Woodrow Wilson|Franklin D. Roosevelt|Theodore Roosevelt|Warren G. Harding",
+    "extra_en": "Wilson || Source: Nobel Prize Committee — Woodrow Wilson",
+    "extra_es": "Wilson || Fuente: Comité del Premio Nobel — Woodrow Wilson",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_069",
+    "en": "Attributed to Sun Tzu, what ancient military treatise studies strategy?",
+    "es": "Atribuido a Sun Tzu, ¿qué tratado antiguo chino expone tácticas militares?",
+    "sub_en": "The Art of War|Tao Te Ching|Analects|Book of Rites",
+    "sub_es": "El arte de la guerra|Tao Te Ching|Analectas|Libro de los Ritos",
+    "extra_en": "Sunzi Bingfa || Source: Encyclopædia Britannica — The Art of War",
+    "extra_es": "Sunzi Bingfa || Fuente: Encyclopædia Britannica — El arte de la guerra",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_070",
+    "en": "Controlled by punched cards, what 1804 weaving device inspired computers?",
+    "es": "Guiado por tarjetas perforadas, ¿qué invento de 1804 inspiró la informática?",
+    "sub_en": "Jacquard loom|Spinning jenny|Power loom|Flying shuttle",
+    "sub_es": "Telar de Jacquard|Hiladora jenny|Telar mecánico|Lanzadera volante",
+    "extra_en": "Jacquard || Source: Encyclopædia Britannica — Jacquard loom",
+    "extra_es": "Jacquard || Fuente: Encyclopædia Britannica — Telar de Jacquard",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_071",
+    "en": "Founding the WSPU in 1903, who led militant British suffragettes?",
+    "es": "Fundadora de la WSPU en 1903, ¿quién lideró a las sufragistas británicas?",
+    "sub_en": "Emmeline Pankhurst|Millicent Fawcett|Emily Davison|Mary Wollstonecraft",
+    "sub_es": "Emmeline Pankhurst|Millicent Fawcett|Emily Davison|Mary Wollstonecraft",
+    "extra_en": "Pankhurst || Source: British Library — Emmeline Pankhurst",
+    "extra_es": "Pankhurst || Fuente: Biblioteca Británica — Emmeline Pankhurst",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_072",
+    "en": "Standing in central Java, what terraced Buddhist monument holds 504 statues?",
+    "es": "En Java central, ¿qué monumento budista escalonado reúne cientos de estatuas?",
+    "sub_en": "Borobudur|Prambanan|Angkor Thom|Shwedagon",
+    "sub_es": "Borobudur|Prambanan|Angkor Thom|Shwedagon",
+    "extra_en": "Borobudur Temple || Source: UNESCO World Heritage Centre — Borobudur Temple Compounds",
+    "extra_es": "Templo de Borobudur || Fuente: Centro del Patrimonio Mundial de la UNESCO — Complejo de Borobudur",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_073",
+    "en": "Crossing the heliopause in 2012, what 1977 probe reached interstellar space?",
+    "es": "Lanzada en 1977, ¿qué sonda fue la primera en alcanzar el espacio interestelar?",
+    "sub_en": "Voyager 1|Pioneer 10|New Horizons|Cassini",
+    "sub_es": "Voyager 1|Pioneer 10|New Horizons|Cassini",
+    "extra_en": "Voyager || Source: NASA — Voyager 1",
+    "extra_es": "Voyager || Fuente: NASA — Voyager 1",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_074",
+    "en": "Fought from 1942 to 1943, what Volga city battle broke the German advance?",
+    "es": "Entre 1942 y 1943, ¿qué asedio detuvo al ejército alemán en el frente oriental?",
+    "sub_en": "Battle of Stalingrad|Battle of Kursk|Siege of Leningrad|Battle of Moscow",
+    "sub_es": "Batalla de Stalingrado|Batalla de Kursk|Sitio de Leningrado|Batalla de Moscú",
+    "extra_en": "Stalingrad || Source: Encyclopædia Britannica — Battle of Stalingrad",
+    "extra_es": "Stalingrado || Fuente: Encyclopædia Britannica — Batalla de Stalingrado",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_075",
+    "en": "In ancient Mesopotamia, what poem follows Uruk's king hunting immortality?",
+    "es": "¿Qué poema mesopotámico relata la búsqueda de inmortalidad del rey de Uruk?",
+    "sub_en": "Epic of Gilgamesh|Enuma Elish|Epic of Atrahasis|Song of Roland",
+    "sub_es": "Epopeya de Gilgamesh|Enuma Elish|Atra-Hasis|Cantar de Roldán",
+    "extra_en": "Gilgamesh || Source: British Museum — The Epic of Gilgamesh",
+    "extra_es": "Gilgamesh || Fuente: Museo Británico — Epopeya de Gilgamesh",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_076",
+    "en": "Using pewter plates around 1826, who captured the oldest surviving photo?",
+    "es": "Hacia 1826, ¿quién obtuvo la fotografía conservada más antigua?",
+    "sub_en": "Nicéphore Niépce|Louis Daguerre|George Eastman|Henry Fox Talbot",
+    "sub_es": "Nicéphore Niépce|Louis Daguerre|George Eastman|William Fox Talbot",
+    "extra_en": "Joseph Nicéphore Niépce || Source: Encyclopædia Britannica — Nicéphore Niépce",
+    "extra_es": "Joseph Nicéphore Niépce || Fuente: Encyclopædia Britannica — Nicéphore Niépce",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_077",
+    "en": "Triggered when Nasser seized a waterway, what 1956 crisis involved Britain?",
+    "es": "Tras la nacionalización egipcia de 1956, ¿qué crisis enfrentó a Egipto y potencias?",
+    "sub_en": "Suez Crisis|Six-Day War|Yom Kippur War|Gulf Crisis",
+    "sub_es": "Crisis de Suez|Guerra de los Seis Días|Guerra de Yom Kipur|Crisis del Golfo",
+    "extra_en": "Second Arab-Israeli War || Source: Encyclopædia Britannica — Suez Crisis",
+    "extra_es": "Guerra del Sinaí || Fuente: Encyclopædia Britannica — Crisis de Suez",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_078",
+    "en": "Laid out like a puma in the Andes, what city was the Inca capital?",
+    "es": "Trazada con forma de puma en los Andes, ¿cuál era la capital inca?",
+    "sub_en": "Cusco|Quito|Chan Chan|Tiwanaku",
+    "sub_es": "Cusco|Quito|Chan Chan|Tiahuanaco",
+    "extra_en": "Cuzco || Source: UNESCO World Heritage Centre — City of Cuzco",
+    "extra_es": "Cuzco || Fuente: Centro del Patrimonio Mundial de la UNESCO — Ciudad del Cusco",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_079",
+    "en": "Patented in Mannheim in 1886, who built the first gasoline automobile?",
+    "es": "En Mannheim en 1886, ¿quién patentó el primer automóvil de gasolina?",
+    "sub_en": "Karl Benz|Gottlieb Daimler|Rudolf Diesel|Ferdinand Porsche",
+    "sub_es": "Karl Benz|Gottlieb Daimler|Rudolf Diesel|Ferdinand Porsche",
+    "extra_en": "Carl Benz || Source: Encyclopædia Britannica — Karl Benz",
+    "extra_es": "Carl Benz || Fuente: Encyclopædia Britannica — Karl Benz",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_080",
+    "en": "Winning the 1984 Peace Nobel, what archbishop fought apartheid peacefully?",
+    "es": "En 1984, ¿qué arzobispo sudafricano obtuvo el Nobel de la Paz contra el apartheid?",
+    "sub_en": "Desmond Tutu|Albert Luthuli|Nelson Mandela|Steve Biko",
+    "sub_es": "Desmond Tutu|Albert Luthuli|Nelson Mandela|Steve Biko",
+    "extra_en": "Tutu || Source: Nobel Prize Committee — Desmond Tutu",
+    "extra_es": "Tutu || Fuente: Comité del Premio Nobel — Desmond Tutu",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_081",
+    "en": "Once capital of an Umayyad caliphate, what city holds the Great Mosque?",
+    "es": "¿En qué ciudad andaluza se alza la famosa Mezquita-Catedral califal?",
+    "sub_en": "Córdoba|Granada|Seville|Toledo",
+    "sub_es": "Córdoba|Granada|Sevilla|Toledo",
+    "extra_en": "Cordoba || Source: UNESCO World Heritage Centre — Historic Centre of Cordoba",
+    "extra_es": "Cordoba || Fuente: Centro del Patrimonio Mundial de la UNESCO — Centro histórico de Córdoba",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_082",
+    "en": "Built in 1969, what packet-switched network birthed the modern Internet?",
+    "es": "Iniciada en 1969, ¿qué red académica y militar dio origen a Internet?",
+    "sub_en": "ARPANET|NSFNET|Minitel|BITNET",
+    "sub_es": "ARPANET|NSFNET|Minitel|BITNET",
+    "extra_en": "ARPA network || Source: Encyclopædia Britannica — ARPANET",
+    "extra_es": "Red ARPA || Fuente: Encyclopædia Britannica — ARPANET",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_083",
+    "en": "In 1900 Ghana, what Ashanti queen mother rallied forces against Britain?",
+    "es": "En 1900, ¿qué reina madre ashanti encabezó la resistencia contra los británicos?",
+    "sub_en": "Yaa Asantewaa|Nzinga of Ndongo|Amina of Zaria|Nehanda Nyakasikana",
+    "sub_es": "Yaa Asantewaa|Nzinga de Ndongo|Amina de Zaria|Nehanda Nyakasikana",
+    "extra_en": "Asantewaa || Source: Encyclopædia Britannica — Yaa Asantewaa",
+    "extra_es": "Asantewaa || Fuente: Encyclopædia Britannica — Yaa Asantewaa",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_084",
+    "en": "Working in 9th-century Baghdad, who wrote the book that named algebra?",
+    "es": "En el Bagdad del siglo IX, ¿qué matemático dio origen a la palabra álgebra?",
+    "sub_en": "Al-Khwarizmi|Omar Khayyam|Euclid|Pythagoras",
+    "sub_es": "Al-Juarismi|Omar Jayam|Euclides|Pitágoras",
+    "extra_en": "Muhammad ibn Musa al-Khwarizmi || Source: Encyclopædia Britannica — al-Khwārizmī",
+    "extra_es": "Al-Khwarizmi || Fuente: Encyclopædia Britannica — Al-Juarismi",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_085",
+    "en": "Chartered in 1600, what firm dominated British trade across India?",
+    "es": "Fundada en 1600, ¿qué empresa mercantil dominó el comercio británico en la India?",
+    "sub_en": "East India Company|Hudson's Bay Company|Dutch West India Company|Levant Company",
+    "sub_es": "Compañía de las Indias Orientales|Compañía de la Bahía de Hudson|Cía. de las Indias Occidentales|Compañía del Levante",
+    "extra_en": "EIC,British East India Company || Source: Encyclopædia Britannica — East India Company",
+    "extra_es": "Cía. Británica de las Indias Orientales || Fuente: Encyclopædia Britannica — Compañía de las Indias Orientales",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_086",
+    "en": "Passed by Westminster in 1947, what statute partitioned the Raj into two?",
+    "es": "Aprobada en 1947, ¿qué norma británica dividió el Raj en dos dominios?",
+    "sub_en": "Indian Independence Act|Government of India Act|Simla Accord|Lucknow Pact",
+    "sub_es": "Ley de Independencia de la India|Ley de Gobierno de la India|Acuerdo de Shimla|Pacto de Lucknow",
+    "extra_en": "Partition of India || Source: UK Parliament — Indian Independence Act 1947",
+    "extra_es": "Partición de la India || Fuente: Encyclopædia Britannica — Independencia de la India",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_087",
+    "en": "Authoring the Meditations, what Roman emperor practiced Stoic philosophy?",
+    "es": "Autor de las Meditaciones, ¿qué emperador romano destacó como estoico?",
+    "sub_en": "Marcus Aurelius|Nero|Caligula|Trajan",
+    "sub_es": "Marco Aurelio|Nerón|Calígula|Trajano",
+    "extra_en": "Aurelius || Source: Encyclopædia Britannica — Marcus Aurelius",
+    "extra_es": "Aurelio || Fuente: Encyclopædia Britannica — Marco Aurelio",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_088",
+    "en": "Published in 1792, what treatise by Mary Wollstonecraft urged girls' schooling?",
+    "es": "En 1792, ¿qué ensayo de Mary Wollstonecraft defendió la igualdad educativa?",
+    "sub_en": "A Vindication of the Rights of Woman|The Feminine Mystique|The Second Sex|Common Sense",
+    "sub_es": "Vindicación de los derechos de la mujer|La mística de la feminidad|El segundo sexo|Sentido común",
+    "extra_en": "Rights of Woman || Source: British Library — Mary Wollstonecraft",
+    "extra_es": "Derechos de la mujer || Fuente: Encyclopædia Britannica — Mary Wollstonecraft",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_089",
+    "en": "Winning the 1987 Peace Nobel, what Costa Rican led Central American talks?",
+    "es": "En 1987, ¿qué presidente costarricense ganó el Nobel por Esquipulas?",
+    "sub_en": "Óscar Arias|Rigoberta Menchú|Gabriel García Márquez|Carlos Fuentes",
+    "sub_es": "Óscar Arias|Rigoberta Menchú|Gabriel García Márquez|Carlos Fuentes",
+    "extra_en": "Arias,Óscar Arias Sánchez || Source: Nobel Prize Committee — Óscar Arias Sánchez",
+    "extra_es": "Arias,Óscar Arias Sánchez || Fuente: Comité del Premio Nobel — Óscar Arias",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_090",
+    "en": "Penned by Murasaki Shikibu around 1008, what work is Japan's classic novel?",
+    "es": "Escrita hacia el año 1008 por Murasaki Shikibu, ¿cuál es su obra maestra?",
+    "sub_en": "The Tale of Genji|The Pillow Book|Heike Monogatari|Kojiki",
+    "sub_es": "La novela de Genji|El libro de la almohada|Cantar de Heike|Kojiki",
+    "extra_en": "Genji Monogatari || Source: Encyclopædia Britannica — The Tale of Genji",
+    "extra_es": "Genji Monogatari || Fuente: Encyclopædia Britannica — La novela de Genji",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_091",
+    "en": "Opening the Great Depression in October 1929, what financial plunge struck?",
+    "es": "¿Qué desplome financiero de octubre de 1929 desencadenó la Gran Depresión?",
+    "sub_en": "Wall Street Crash|Dot-com Bubble|Panic of 1873|Black Wednesday",
+    "sub_es": "Crac de Wall Street|Burbuja puntocom|Pánico de 1873|Miércoles Negro",
+    "extra_en": "Black Tuesday,Stock Market Crash of 1929 || Source: Encyclopædia Britannica — Stock market crash of 1929",
+    "extra_es": "Jueves Negro,Crac de Wall Street || Fuente: Encyclopædia Britannica — Crac de 1929",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_092",
+    "en": "Serving at Scutari hospital, in what 1853–1856 war did Nightingale innovate?",
+    "es": "¿En qué conflicto de 1853–1856 modernizó Florence Nightingale la enfermería?",
+    "sub_en": "Crimean War|Boer War|Franco-Prussian War|Austro-Prussian War",
+    "sub_es": "Guerra de Crimea|Guerra de los Bóeres|Guerra franco-prusiana|Guerra austro-prusiana",
+    "extra_en": "Crimea || Source: Encyclopædia Britannica — Crimean War",
+    "extra_es": "Crimea || Fuente: Encyclopædia Britannica — Guerra de Crimea",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_093",
+    "en": "In 330 BCE, what Achaemenid ceremonial capital did Alexander burn?",
+    "es": "¿Qué capital ceremonial persa incendió Alejandro Magno en 330 a. C.?",
+    "sub_en": "Persepolis|Susa|Ecbatana|Pasargadae",
+    "sub_es": "Persépolis|Susa|Ecbatana|Pasargada",
+    "extra_en": "Parsa || Source: UNESCO World Heritage Centre — Persepolis",
+    "extra_es": "Parsa || Fuente: Centro del Patrimonio Mundial de la UNESCO — Persépolis",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_094",
+    "en": "Docking U.S. and Soviet craft in 1975, what orbit mission thawed tensions?",
+    "es": "En 1975, ¿qué misión acopló en órbita cápsulas de EE. UU. y la URSS?",
+    "sub_en": "Apollo-Soyuz|Skylab-Mir|Gemini-Vostok|Shuttle-Mir",
+    "sub_es": "Apolo-Soyuz|Skylab-Mir|Gemini-Vostok|Shuttle-Mir",
+    "extra_en": "ASTP,Apollo-Soyuz Test Project || Source: NASA — Apollo-Soyuz Test Project",
+    "extra_es": "Proyecto Apolo-Soyuz || Fuente: NASA — Apolo-Soyuz",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_095",
+    "en": "Opened for signature in 1968, what global pact curbed the spread of nuclear arms?",
+    "es": "Abierto a firma en 1968, ¿qué acuerdo buscó frenar el armamento nuclear?",
+    "sub_en": "Non-Proliferation Treaty|Comprehensive Test Ban|SALT I|START I",
+    "sub_es": "Tratado de No Proliferación|Tratado de Prohibición Total|SALT I|START I",
+    "extra_en": "NPT || Source: United Nations — Treaty on the Non-Proliferation of Nuclear Weapons",
+    "extra_es": "TNP || Fuente: Naciones Unidas — Tratado sobre la No Proliferación",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_096",
+    "en": "Centered on Lübeck, what merchant confederation ruled Baltic trade?",
+    "es": "Con sede en Lübeck, ¿qué confederación comercial dominó el Báltico?",
+    "sub_en": "Hanseatic League|Delian League|Lombard League|Medici Guild",
+    "sub_es": "Liga Hanseática|Liga de Delos|Liga Lombarda|Gremio de los Médici",
+    "extra_en": "Hansa || Source: Encyclopædia Britannica — Hanseatic League",
+    "extra_es": "Hansa || Fuente: Encyclopædia Britannica — Liga Hanseática",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_097",
+    "en": "In 1831, what English scientist uncovered electromagnetic induction?",
+    "es": "¿Qué físico y químico inglés descubrió la inducción electromagnética en 1831?",
+    "sub_en": "Michael Faraday|James Clerk Maxwell|Alessandro Volta|André-Marie Ampère",
+    "sub_es": "Michael Faraday|James Clerk Maxwell|Alessandro Volta|André-Marie Ampère",
+    "extra_en": "Faraday || Source: Encyclopædia Britannica — Michael Faraday",
+    "extra_es": "Faraday || Fuente: Encyclopædia Britannica — Michael Faraday",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_2_098",
+    "en": "Ending the War of the Spanish Succession, what 1713 peace redrew empires?",
+    "es": "Al concluir la guerra de sucesión española en 1713, ¿qué paz se firmó?",
+    "sub_en": "Peace of Utrecht|Treaty of Paris|Treaty of Rijswijk|Peace of Basel",
+    "sub_es": "Paz de Utrecht|Tratado de París|Tratado de Rijswijk|Paz de Basilea",
+    "extra_en": "Treaty of Utrecht || Source: Encyclopædia Britannica — Treaties of Utrecht",
+    "extra_es": "Tratado de Utrecht || Fuente: Encyclopædia Britannica — Paz de Utrecht",
+    "tag": "l2:art_war_peace"
+  },
+  {
+    "id": "m_hist_2_099",
+    "en": "In Ethiopia's highlands, what Lalibela shrines are carved into living stone?",
+    "es": "¿Cómo se conocen los famosos templos monolíticos de Lalibela, Etiopía?",
+    "sub_en": "Rock-Hewn Churches|Cappadocia Chapels|Ajanta Caves|Bamiyan Niches",
+    "sub_es": "Iglesias talladas en roca|Capillas de Capadocia|Cuevas de Ajanta|Buda de Bamiyán",
+    "extra_en": "Churches of Lalibela || Source: UNESCO World Heritage Centre — Rock-Hewn Churches, Lalibela",
+    "extra_es": "Iglesias de Lalibela || Fuente: Centro del Patrimonio Mundial de la UNESCO — Iglesias talladas en la roca de Lalibela",
+    "tag": "l2:art_ancient"
+  },
+  {
+    "id": "m_hist_2_100",
+    "en": "In 1964, where were the first Olympic Games in Asia staged?",
+    "es": "¿Dónde se celebraron en 1964 los primeros Juegos Olímpicos en Asia?",
+    "sub_en": "Tokyo|Osaka|Seoul|Beijing",
+    "sub_es": "Tokio|Osaka|Seúl|Pekín",
+    "extra_en": "Tokyo 1964 || Source: International Olympic Committee — Tokyo 1964",
+    "extra_es": "Tokio 1964 || Fuente: Comité Olímpico Internacional — Tokio 1964",
+    "tag": "l2:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_001",
+    "en": "Signed in 1689, what accord was Russia's first treaty with Qing China?",
+    "es": "En 1689, ¿cuál fue el primer tratado entre Rusia y la dinastía Qing?",
+    "sub_en": "Treaty of Nerchinsk|Treaty of Kyakhta|Treaty of Aigun|Treaty of Beijing",
+    "sub_es": "Tratado de Nerchinsk|Tratado de Kiajta|Tratado de Aigun|Tratado de Pekín",
+    "extra_en": "Nerchinsk || Source: Encyclopædia Britannica — Treaty of Nerchinsk",
+    "extra_es": "Nerchinsk || Fuente: Encyclopædia Britannica — Tratado de Nerchinsk",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_002",
+    "en": "Carved on a cliff in western Iran, what rock text cracked cuneiform?",
+    "es": "Tallado en un acantilado de Irán, ¿qué relieve trilingüe descifró el cuneiforme?",
+    "sub_en": "Behistun Inscription|Naksh-e Rustam|Stele of Naram-Sin|Cyrus Cylinder",
+    "sub_es": "Inscripción de Behistún|Naqsh-e Rostam|Estela de Naram-Sin|Cilindro de Ciro",
+    "extra_en": "Behistun,Bisitun || Source: UNESCO World Heritage Centre — Bisotun",
+    "extra_es": "Behistún,Bisotun || Fuente: Centro del Patrimonio Mundial de la UNESCO — Bisotun",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_003",
+    "en": "Complementary to Tordesillas, what 1529 pact set Spain's Pacific line?",
+    "es": "Complemento de Tordesillas en 1529, ¿qué tratado fijó la línea del Pacífico?",
+    "sub_en": "Treaty of Zaragoza|Treaty of Alcáçovas|Treaty of Cateau-Cambrésis|Treaty of Tilsit",
+    "sub_es": "Tratado de Zaragoza|Tratado de Alcáçovas|Paz de Cateau-Cambrésis|Tratado de Tilsit",
+    "extra_en": "Saragossa Treaty || Source: Encyclopædia Britannica — Treaty of Saragossa",
+    "extra_es": "Tratado de Saragossa || Fuente: Encyclopædia Britannica — Tratado de Zaragoza",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_004",
+    "en": "Opened in Mexico City in 1967, what treaty banned Latin American nukes?",
+    "es": "Firmado en la CDMX en 1967, ¿qué pacto creó una zona libre de armas nucleares?",
+    "sub_en": "Treaty of Tlatelolco|Treaty of Rarotonga|Treaty of Pelindaba|Treaty of Bogotá",
+    "sub_es": "Tratado de Tlatelolco|Tratado de Rarotonga|Tratado de Pelindaba|Tratado de Bogotá",
+    "extra_en": "Tlatelolco || Source: UNESCO Memory of the World — Treaty of Tlatelolco",
+    "extra_es": "Tlatelolco || Fuente: UNESCO — Tratado de Tlatelolco",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_005",
+    "en": "Fought around 1274 BCE, what clash produced history's oldest peace pact?",
+    "es": "Librada en 1274 a. C., ¿qué batalla originó el tratado de paz más antiguo?",
+    "sub_en": "Battle of Kadesh|Battle of Megiddo|Battle of Qarqar|Battle of Troy",
+    "sub_es": "Batalla de Qadesh|Batalla de Megido|Batalla de Qarqar|Batalla de Troya",
+    "extra_en": "Kadesh,Qadesh || Source: Encyclopædia Britannica — Battle of Kadesh",
+    "extra_es": "Kadesh,Cadesh || Fuente: Encyclopædia Britannica — Batalla de Qadesh",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_006",
+    "en": "Around 1040 CE in Song China, who pioneered ceramic movable type?",
+    "es": "Hacia el año 1040 en China, ¿quién inventó los tipos móviles de cerámica?",
+    "sub_en": "Bi Sheng|Wang Zhen|Cai Lun|Shen Kuo",
+    "sub_es": "Bi Sheng|Wang Zhen|Cai Lun|Shen Kuo",
+    "extra_en": "Pi Sheng || Source: Encyclopædia Britannica — Bi Sheng",
+    "extra_es": "Pi Sheng || Fuente: Encyclopædia Britannica — Bi Sheng",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_007",
+    "en": "Mediating the Chaco War, who became Latin America's first Peace Nobel?",
+    "es": "En 1936, ¿quién fue el primer latinoamericano en recibir el Nobel de la Paz?",
+    "sub_en": "Carlos Saavedra Lamas|Alfonso García Robles|Adolfo Pérez Esquivel|Óscar Arias",
+    "sub_es": "Carlos Saavedra Lamas|Alfonso García Robles|Adolfo Pérez Esquivel|Óscar Arias",
+    "extra_en": "Saavedra Lamas || Source: Nobel Prize Committee — Carlos Saavedra Lamas",
+    "extra_es": "Saavedra Lamas || Fuente: Comité del Premio Nobel — Carlos Saavedra Lamas",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_008",
+    "en": "In 751 CE Central Asia, what clash spread papermaking toward Baghdad?",
+    "es": "En 751 d. C., ¿qué batalla en Asia Central difundió el papel al oeste?",
+    "sub_en": "Battle of Talas|Battle of Yarmouk|Battle of Nihavand|Battle of Guadalete",
+    "sub_es": "Batalla del Talas|Batalla de Yarmuk|Batalla de Nihavand|Batalla de Guadalete",
+    "extra_en": "Talas || Source: Encyclopædia Britannica — Battle of Talas",
+    "extra_es": "Talas || Fuente: Encyclopædia Britannica — Batalla del Talas",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_009",
+    "en": "To solve ocean longitude, who built the H4 marine chronometer?",
+    "es": "Para calcular la longitud en el mar, ¿quién fabricó el cronómetro H4?",
+    "sub_en": "John Harrison|Thomas Tompion|Abraham Breguet|Christiaan Huygens",
+    "sub_es": "John Harrison|Thomas Tompion|Abraham Breguet|Christiaan Huygens",
+    "extra_en": "Harrison || Source: Royal Museums Greenwich — John Harrison",
+    "extra_es": "Harrison || Fuente: Museos Reales de Greenwich — John Harrison",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_010",
+    "en": "Between Māori chiefs and the Crown, what 1840 pact shaped New Zealand?",
+    "es": "En 1840, ¿qué documento firmaron jefes maoríes y la Corona británica?",
+    "sub_en": "Treaty of Waitangi|Treaty of Hobart|Compact of Free Association|Treaty of Apia",
+    "sub_es": "Tratado de Waitangi|Tratado de Hobart|Pacto de Asociación|Tratado de Apia",
+    "extra_en": "Te Tiriti o Waitangi || Source: New Zealand History — Treaty of Waitangi",
+    "extra_es": "Te Tiriti o Waitangi || Fuente: Encyclopædia Britannica — Tratado de Waitangi",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_011",
+    "en": "In 15th-century Samarkand, what Timurid ruler built a giant sextant?",
+    "es": "En la Samarcanda del siglo XV, ¿qué soberano timúrida erigió un observatorio?",
+    "sub_en": "Ulugh Beg|Tamerlane|Shah Rukh|Babur",
+    "sub_es": "Ulugh Beg|Tamerlán|Shah Ruj|Babur",
+    "extra_en": "Ulugbek || Source: Encyclopædia Britannica — Ulugh Beg",
+    "extra_es": "Ulughbek || Fuente: Encyclopædia Britannica — Ulugh Beg",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_012",
+    "en": "Created in 1569, what chart let sailors draw straight compass lines?",
+    "es": "Ideada en 1569, ¿qué carta náutica permitía trazar rumbos rectos?",
+    "sub_en": "Mercator projection|Gall-Peters projection|Robinson projection|Goode homolosine",
+    "sub_es": "Proyección de Mercator|Proyección de Gall-Peters|Proyección de Robinson|Homolosina de Goode",
+    "extra_en": "Gerardus Mercator || Source: Encyclopædia Britannica — Mercator projection",
+    "extra_es": "Mercator || Fuente: Encyclopædia Britannica — Proyección de Mercator",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_013",
+    "en": "Defeating Italy in 1896, what battle kept Ethiopia independent?",
+    "es": "Al vencer a Italia en 1896, ¿qué batalla preservó la soberanía etíope?",
+    "sub_en": "Battle of Adwa|Battle of Omdurman|Battle of Isandlwana|Battle of Magdala",
+    "sub_es": "Batalla de Adua|Batalla de Omdurmán|Batalla de Isandlwana|Batalla de Magdala",
+    "extra_en": "Adowa || Source: Encyclopædia Britannica — Battle of Adwa",
+    "extra_es": "Adwa || Fuente: Encyclopædia Britannica — Batalla de Adua",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_014",
+    "en": "Predating Stonehenge by millennia, what Turkish site holds T-pillars?",
+    "es": "Milenios más antiguo que Stonehenge, ¿qué santuario se halla en Turquía?",
+    "sub_en": "Göbekli Tepe|Çatalhöyük|Hattusa|Ephesus",
+    "sub_es": "Göbekli Tepe|Çatalhöyük|Hattusa|Éfeso",
+    "extra_en": "Gobekli Tepe || Source: UNESCO World Heritage Centre — Göbekli Tepe",
+    "extra_es": "Gobekli Tepe || Fuente: Centro del Patrimonio Mundial de la UNESCO — Göbekli Tepe",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_015",
+    "en": "During London's 1854 cholera outbreak, who mapped the Broad Street pump?",
+    "es": "Durante el brote londinense de cólera de 1854, ¿quién mapeó la bomba contaminada?",
+    "sub_en": "John Snow|Edwin Chadwick|Robert Koch|Ignaz Semmelweis",
+    "sub_es": "John Snow|Edwin Chadwick|Robert Koch|Ignaz Semmelweis",
+    "extra_en": "Dr. John Snow || Source: Encyclopædia Britannica — John Snow",
+    "extra_es": "Dr. John Snow || Fuente: Encyclopædia Britannica — John Snow",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_016",
+    "en": "Halting Mongols in 1260, where did Egypt's Mamluks win in the Levant?",
+    "es": "En 1260, ¿qué batalla permitió a los mamelucos frenar el avance mongol?",
+    "sub_en": "Battle of Ain Jalut|Battle of Hattin|Battle of Liegnitz|Battle of Mohi",
+    "sub_es": "Batalla de Ain Jalut|Batalla de Hattin|Batalla de Liegnitz|Batalla de Mohi",
+    "extra_en": "Ain Jalut || Source: Encyclopædia Britannica — Battle of ʿAyn Jālūt",
+    "extra_es": "Ayn Jalut || Fuente: Encyclopædia Britannica — Batalla de Ain Jalut",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_017",
+    "en": "Off Pohnpei in Micronesia, what ruin spans about 100 basalt islets?",
+    "es": "Junto a la isla de Pohnpei, ¿qué urbe ceremonial se alza sobre islotes de basalto?",
+    "sub_en": "Nan Madol|Yap Stone Money|Lelu Ruins|Tonga Ha'amonga",
+    "sub_es": "Nan Madol|Piedras Rai de Yap|Ruinas de Lelu|Ha'amonga 'a Maui",
+    "extra_en": "Nan Madol ruins || Source: UNESCO World Heritage Centre — Nan Madol",
+    "extra_es": "Ruinas de Nan Madol || Fuente: Centro del Patrimonio Mundial de la UNESCO — Nan Madol",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_018",
+    "en": "In 1847 Vienna, what doctor cut ward deaths with chlorine handwashing?",
+    "es": "En Viena en 1847, ¿quién bajó la mortalidad materna exigiendo lavarse las manos?",
+    "sub_en": "Ignaz Semmelweis|Joseph Lister|Louis Pasteur|Paul Ehrlich",
+    "sub_es": "Ignaz Semmelweis|Joseph Lister|Louis Pasteur|Paul Ehrlich",
+    "extra_en": "Semmelweis || Source: Encyclopædia Britannica — Ignaz Semmelweis",
+    "extra_es": "Semmelweis || Fuente: Encyclopædia Britannica — Ignaz Semmelweis",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_019",
+    "en": "Signed in 843, what pact carved Charlemagne's realm among three grandsons?",
+    "es": "En el año 843, ¿qué tratado repartió el Imperio carolingio en tres reinos?",
+    "sub_en": "Treaty of Verdun|Treaty of Meerssen|Treaty of Ribemont|Treaty of Constance",
+    "sub_es": "Tratado de Verdún|Tratado de Meerssen|Tratado de Ribemont|Tratado de Constanza",
+    "extra_en": "Verdun || Source: Encyclopædia Britannica — Treaty of Verdun",
+    "extra_es": "Verdún || Fuente: Encyclopædia Britannica — Tratado de Verdún",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_020",
+    "en": "Unearthed frozen in the Altai Mountains, what graves held the oldest pile rug?",
+    "es": "En los montes Altái, ¿qué tumbas heladas conservaron la alfombra más antigua?",
+    "sub_en": "Pazyryk burials|Orkhon Valley|Arzhan kurgan|Bactrian Hoard",
+    "sub_es": "Tumbas de Pazyryk|Valle del Orjón|Kurgán de Arzhan|Tesoro de Bactria",
+    "extra_en": "Pazyryk,Pazyryk rug || Source: State Hermitage Museum — The Pazyryk Carpet",
+    "extra_es": "Pazyryk,Alfombra de Pazyryk || Fuente: Museo del Hermitage — Alfombra de Pazyryk",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_021",
+    "en": "Published in 1869, what Russian chemist organized the periodic table?",
+    "es": "En 1869, ¿qué químico ruso publicó una tabla periódica que predijo elementos?",
+    "sub_en": "Dmitri Mendeleev|John Newlands|Lothar Meyer|Stanislao Cannizzaro",
+    "sub_es": "Dmitri Mendeléyev|John Newlands|Lothar Meyer|Stanislao Cannizzaro",
+    "extra_en": "Mendeleev || Source: Encyclopædia Britannica — Dmitri Mendeleev",
+    "extra_es": "Mendeléyev || Fuente: Encyclopædia Britannica — Dmitri Mendeléyev",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_022",
+    "en": "In 1071, what Byzantine defeat opened Anatolia to Seljuk Turks?",
+    "es": "En 1071, ¿qué derrota bizantina abrió Anatolia a los turcos selyúcidas?",
+    "sub_en": "Battle of Manzikert|Battle of Myriokephalon|Battle of Adrianople|Battle of Yarmouk",
+    "sub_es": "Batalla de Manzikert|Batalla de Miriocéfalo|Batalla de Adrianópolis|Batalla de Yarmuk",
+    "extra_en": "Malazgirt || Source: Encyclopædia Britannica — Battle of Manzikert",
+    "extra_es": "Malazgirt || Fuente: Encyclopædia Britannica — Batalla de Manzikert",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_023",
+    "en": "In Gyeongju from the 7th century, what tower is East Asia's oldest observatory?",
+    "es": "En Gyeongju, ¿qué torre del siglo VII es el observatorio más antiguo de Asia Oriental?",
+    "sub_en": "Cheomseongdae|Seokguram|Bulguksa|Hwangnyongsa",
+    "sub_es": "Cheomseongdae|Seokguram|Bulguksa|Hwangnyongsa",
+    "extra_en": "Chomsongdae || Source: World History Encyclopedia — Cheomseongdae",
+    "extra_es": "Chomsongdae || Fuente: World History Encyclopedia — Cheomseongdae",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_024",
+    "en": "In 1951 Mexico City, who synthesized norethisterone for the pill?",
+    "es": "En 1951 en la CDMX, ¿qué químico mexicano sintetizó la noretisterona?",
+    "sub_en": "Luis Miramontes|Mario Molina|Guillermo Haro|Andrés Manuel del Río",
+    "sub_es": "Luis Miramontes|Mario Molina|Guillermo Haro|Andrés Manuel del Río",
+    "extra_en": "Luis E. Miramontes || Source: UNAM / Mexican Academy of Sciences — Luis Miramontes",
+    "extra_es": "Luis Ernesto Miramontes || Fuente: Academia Mexicana de Ciencias — Luis Miramontes",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_025",
+    "en": "Signed in 1923, what treaty set modern Turkey's recognized borders?",
+    "es": "Firmado en 1923, ¿qué tratado fijó las fronteras internacionales de Turquía?",
+    "sub_en": "Treaty of Lausanne|Treaty of Sèvres|Treaty of Neuilly|Treaty of Saint-Germain",
+    "sub_es": "Tratado de Lausana|Tratado de Sèvres|Tratado de Neuilly|Tratado de Saint-Germain",
+    "extra_en": "Lausanne || Source: Encyclopædia Britannica — Treaty of Lausanne",
+    "extra_es": "Lausana || Fuente: Encyclopædia Britannica — Tratado de Lausana",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_026",
+    "en": "Written in 1377, who authored the Muqaddimah on how empires rise and fall?",
+    "es": "¿Qué sabio magrebí redactó en 1377 la Muqaddima sobre el devenir histórico?",
+    "sub_en": "Ibn Khaldun|Ibn Battuta|Al-Idrisi|Averroes",
+    "sub_es": "Ibn Jaldún|Ibn Battuta|Al-Idrisi|Averroes",
+    "extra_en": "Ibn Khaldūn || Source: Encyclopædia Britannica — Ibn Khaldūn",
+    "extra_es": "Ibn Khaldun || Fuente: Encyclopædia Britannica — Ibn Jaldún",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_027",
+    "en": "Landing in 1970, what Soviet craft first radioed from Venus's surface?",
+    "es": "En diciembre de 1970, ¿qué sonda transmitió los primeros datos desde Venus?",
+    "sub_en": "Venera 7|Mars 3|Luna 9|Viking 1",
+    "sub_es": "Venera 7|Mars 3|Luna 9|Viking 1",
+    "extra_en": "Venera-7 || Source: NASA — Venera 7",
+    "extra_es": "Venera-7 || Fuente: NASA — Venera 7",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_028",
+    "en": "Signed in 1928, what pact outlawed war as an instrument of state policy?",
+    "es": "En 1928, ¿qué pacto renunció a la guerra como instrumento de política nacional?",
+    "sub_en": "Kellogg-Briand Pact|Locarno Treaties|Rapallo Treaty|Anti-Comintern Pact",
+    "sub_es": "Pacto Briand-Kellogg|Tratados de Locarno|Tratado de Rapallo|Pacto Antikomintern",
+    "extra_en": "Pact of Paris || Source: U.S. Office of the Historian — Kellogg-Briand Pact",
+    "extra_es": "Pacto de París || Fuente: Encyclopædia Britannica — Pacto Briand-Kellogg",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_029",
+    "en": "For Sicily's Roger II in 1154, who drew the Tabula Rogeriana world map?",
+    "es": "Para el rey Roger II de Sicilia, ¿qué geógrafo trazó la Tabula Rogeriana?",
+    "sub_en": "Al-Idrisi|Ibn Jubayr|Al-Masudi|Al-Biruni",
+    "sub_es": "Al-Idrisi|Ibn Yubair|Al-Masudi|Al-Biruni",
+    "extra_en": "Muhammad al-Idrisi || Source: Encyclopædia Britannica — al-Idrīsī",
+    "extra_es": "Al Idrisi || Fuente: Encyclopædia Britannica — Al-Idrisi",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_030",
+    "en": "Patented in 1856, what process blew air through molten iron to make steel?",
+    "es": "Patentado en 1856, ¿qué método permitió producir acero barato en masa?",
+    "sub_en": "Bessemer process|Hall-Héroult process|Haber process|Solvay process",
+    "sub_es": "Proceso Bessemer|Proceso Hall-Héroult|Proceso Haber|Proceso Solvay",
+    "extra_en": "Bessemer converter || Source: Encyclopædia Britannica — Bessemer process",
+    "extra_es": "Convertidor Bessemer || Fuente: Encyclopædia Britannica — Proceso Bessemer",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_031",
+    "en": "Mediated in 1905 by Theodore Roosevelt, what treaty closed the Russo-Japanese War?",
+    "es": "En 1905, ¿qué acuerdo mediado en EE. UU. cerró la guerra ruso-japonesa?",
+    "sub_en": "Treaty of Portsmouth|Treaty of Shimonoseki|Treaty of Kanagawa|Treaty of Tianjin",
+    "sub_es": "Tratado de Portsmouth|Tratado de Shimonoseki|Tratado de Kanagawa|Tratado de Tianjin",
+    "extra_en": "Portsmouth || Source: Nobel Prize Committee — Theodore Roosevelt",
+    "extra_es": "Portsmouth || Fuente: Comité del Premio Nobel — Theodore Roosevelt",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_032",
+    "en": "Ruling from Palmyra in 270 CE, what queen defied the Roman Empire?",
+    "es": "Desde Palmira en 270 d. C., ¿qué reina desafió el dominio romano?",
+    "sub_en": "Zenobia|Boudica|Cleopatra Selene|Julia Domna",
+    "sub_es": "Zenobia|Boudica|Cleopatra Selene|Julia Domna",
+    "extra_en": "Septimia Zenobia || Source: Encyclopædia Britannica — Zenobia",
+    "extra_es": "Septimia Zenobia || Fuente: Encyclopædia Britannica — Zenobia",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_033",
+    "en": "Co-explaining fission in 1938, who later lent her name to element 109?",
+    "es": "Al explicar la fisión nuclear en 1938, ¿qué física dio nombre al elemento 109?",
+    "sub_en": "Lise Meitner|Chien-Shiung Wu|Irène Joliot-Curie|Emmy Noether",
+    "sub_es": "Lise Meitner|Chien-Shiung Wu|Irène Joliot-Curie|Emmy Noether",
+    "extra_en": "Meitner || Source: Encyclopædia Britannica — Lise Meitner",
+    "extra_es": "Meitner || Fuente: Encyclopædia Britannica — Lise Meitner",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_034",
+    "en": "In 1954 Vietnam, what battle ended French colonial rule in Indochina?",
+    "es": "En 1954, ¿qué derrota militar terminó con el poder colonial francés en Indochina?",
+    "sub_en": "Battle of Dien Bien Phu|Battle of Hue|Battle of Khe Sanh|Battle of Cao Bang",
+    "sub_es": "Batalla de Dien Bien Phu|Batalla de Hué|Batalla de Khe Sanh|Batalla de Cao Bang",
+    "extra_en": "Dien Bien Phu || Source: Encyclopædia Britannica — Battle of Dien Bien Phu",
+    "extra_es": "Điện Biên Phủ || Fuente: Encyclopædia Britannica — Batalla de Dien Bien Phu",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_035",
+    "en": "In 9 CE's Teutoburg Forest, who wiped out three Roman legions?",
+    "es": "En el bosque de Teutoburgo (9 d. C.), ¿qué caudillo venció a tres legiones?",
+    "sub_en": "Arminius|Vercingetorix|Alaric|Attila",
+    "sub_es": "Arminio|Vercingétorix|Alarico|Atila",
+    "extra_en": "Hermann || Source: Encyclopædia Britannica — Battle of the Teutoburg Forest",
+    "extra_es": "Hermann || Fuente: Encyclopædia Britannica — Batalla del bosque de Teutoburgo",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_036",
+    "en": "Invented at Bell Labs in 1947, what device revolutionized electronics?",
+    "es": "Creado en Bell Labs en 1947, ¿qué componente inició la era electrónica actual?",
+    "sub_en": "Point-contact transistor|Vacuum triode|Integrated circuit|Microprocessor",
+    "sub_es": "Transistor de contacto|Válvula triodo|Circuito integrado|Microprocesador",
+    "extra_en": "Transistor || Source: Nobel Prize Committee — Physics 1956",
+    "extra_es": "Transistor || Fuente: Comité del Premio Nobel — Física 1956",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_037",
+    "en": "Concluding war with Austria in 1699, what pact marked Ottoman retreat?",
+    "es": "Firmado en 1699, ¿qué tratado marcó el primer gran repliegue otomano europeo?",
+    "sub_en": "Treaty of Karlowitz|Treaty of Passarowitz|Treaty of Belgrade|Treaty of Jassy",
+    "sub_es": "Tratado de Karlowitz|Tratado de Passarowitz|Tratado de Belgrado|Tratado de Jassy",
+    "extra_en": "Peace of Karlowitz || Source: Encyclopædia Britannica — Treaty of Carlowitz",
+    "extra_es": "Paz de Karlowitz || Fuente: Encyclopædia Britannica — Tratado de Karlowitz",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_038",
+    "en": "In Assyria, what capital held Ashurbanipal's huge clay-tablet library?",
+    "es": "¿En qué capital asiria se halló la gran biblioteca de tablillas de Asurbanipal?",
+    "sub_en": "Nineveh|Babylon|Ur|Nimrud",
+    "sub_es": "Nínive|Babilonia|Ur|Nimrud",
+    "extra_en": "Ninua || Source: British Museum — Library of Ashurbanipal",
+    "extra_es": "Ninua || Fuente: Museo Británico — Biblioteca de Asurbanipal",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_039",
+    "en": "Published in 1705, who painted Suriname's insects and metamorphosis?",
+    "es": "En 1705, ¿qué naturalista e ilustradora documentó los insectos de Surinam?",
+    "sub_en": "Maria Sibylla Merian|Marianne North|Mary Anning|Jeanne Baret",
+    "sub_es": "Maria Sibylla Merian|Marianne North|Mary Anning|Jeanne Baret",
+    "extra_en": "Merian || Source: Metropolitan Museum of Art — Maria Sibylla Merian",
+    "extra_es": "Merian || Fuente: Museo Metropolitano de Arte — Maria Sibylla Merian",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_040",
+    "en": "Signed in March 1918, what treaty withdrew Russia from World War I?",
+    "es": "En marzo de 1918, ¿qué pacto sacó a Rusia de la Primera Guerra Mundial?",
+    "sub_en": "Treaty of Brest-Litovsk|Treaty of Riga|Treaty of Rapallo|Treaty of Trianon",
+    "sub_es": "Tratado de Brest-Litovsk|Tratado de Riga|Tratado de Rapallo|Tratado de Trianon",
+    "extra_en": "Brest-Litovsk || Source: Encyclopædia Britannica — Treaties of Brest-Litovsk",
+    "extra_es": "Brest-Litovsk || Fuente: Encyclopædia Britannica — Tratado de Brest-Litovsk",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_041",
+    "en": "Near today's St. Louis, what Mississippian city raised Monks Mound?",
+    "es": "Cerca del actual San Luis, ¿qué ciudad misisipiana alzó el montículo Monks?",
+    "sub_en": "Cahokia|Poverty Point|Chaco Canyon|Mesa Verde",
+    "sub_es": "Cahokia|Poverty Point|Cañón del Chaco|Mesa Verde",
+    "extra_en": "Cahokia Mounds || Source: UNESCO World Heritage Centre — Cahokia Mounds",
+    "extra_es": "Montículos de Cahokia || Fuente: Centro del Patrimonio Mundial de la UNESCO — Cahokia",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_042",
+    "en": "In 1947, who became the first woman to win the Medicine Nobel?",
+    "es": "En 1947, ¿qué bioquímica fue la primera mujer laureada con el Nobel de Medicina?",
+    "sub_en": "Gerty Cori|Rosalyn Yalow|Barbara McClintock|Rita Levi-Montalcini",
+    "sub_es": "Gerty Cori|Rosalyn Yalow|Barbara McClintock|Rita Levi-Montalcini",
+    "extra_en": "Cori,Gerty Theresa Cori || Source: Nobel Prize Committee — Gerty Cori",
+    "extra_es": "Cori,Gerty Theresa Cori || Fuente: Comité del Premio Nobel — Gerty Cori",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_043",
+    "en": "High in Peru in 1824, what victory ended Spanish rule in South America?",
+    "es": "En Perú en 1824, ¿qué triunfo selló la independencia sudamericana?",
+    "sub_en": "Battle of Ayacucho|Battle of Carabobo|Battle of Maipú|Battle of Pichincha",
+    "sub_es": "Batalla de Ayacucho|Batalla de Carabobo|Batalla de Maipú|Batalla de Pichincha",
+    "extra_en": "Ayacucho || Source: Encyclopædia Britannica — Battle of Ayacucho",
+    "extra_es": "Ayacucho || Fuente: Encyclopædia Britannica — Batalla de Ayacucho",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_044",
+    "en": "Working in 11th-century Cairo, who penned the landmark Book of Optics?",
+    "es": "En el El Cairo del siglo XI, ¿quién escribió el influyente Libro de óptica?",
+    "sub_en": "Ibn al-Haytham|Al-Kindi|Al-Razi|Omar Khayyam",
+    "sub_es": "Alhacén|Al-Kindi|Al-Razi|Omar Jayam",
+    "extra_en": "Alhazen || Source: Encyclopædia Britannica — Ibn al-Haytham",
+    "extra_es": "Ibn al-Haytham || Fuente: Encyclopædia Britannica — Alhacén",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_045",
+    "en": "After London's 1858 Great Stink, who designed its modern sewer network?",
+    "es": "Tras el Gran Hedor de Londres (1858), ¿quién construyó su moderno drenaje?",
+    "sub_en": "Joseph Bazalgette|Isambard Kingdom Brunel|Thomas Telford|Robert Stephenson",
+    "sub_es": "Joseph Bazalgette|Isambard Kingdom Brunel|Thomas Telford|Robert Stephenson",
+    "extra_en": "Bazalgette || Source: Encyclopædia Britannica — Sir Joseph Bazalgette",
+    "extra_es": "Bazalgette || Fuente: Encyclopædia Britannica — Joseph Bazalgette",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_046",
+    "en": "In 1757 Bengal, what battle secured East India Company dominance?",
+    "es": "En Bengala en 1757, ¿qué batalla consolidó el control de la Compañía de Indias?",
+    "sub_en": "Battle of Plassey|Battle of Buxar|Battle of Panipat|Battle of Seringapatam",
+    "sub_es": "Batalla de Plassey|Batalla de Buxar|Batalla de Panipat|Batalla de Seringapatam",
+    "extra_en": "Plassey || Source: Encyclopædia Britannica — Battle of Plassey",
+    "extra_es": "Plassey || Fuente: Encyclopædia Britannica — Batalla de Plassey",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_047",
+    "en": "With minister Gajah Mada, what Javanese empire unified island trade?",
+    "es": "Bajo el ministro Gajah Mada, ¿qué imperio de Java unificó el archipiélago?",
+    "sub_en": "Majapahit|Srivijaya|Mataram|Singhasari",
+    "sub_es": "Majapahit|Srivijaya|Mataram|Singhasari",
+    "extra_en": "Majapahit Empire || Source: Encyclopædia Britannica — Majapahit empire",
+    "extra_es": "Imperio majapahit || Fuente: Encyclopædia Britannica — Imperio Majapahit",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_048",
+    "en": "Developed 1909–1913, what synthesis turned air nitrogen into fertilizer?",
+    "es": "Entre 1909 y 1913, ¿qué síntesis convirtió el nitrógeno del aire en abono?",
+    "sub_en": "Haber-Bosch process|Ostwald process|Fischer-Tropsch|Contact process",
+    "sub_es": "Proceso Haber-Bosch|Proceso Ostwald|Fischer-Tropsch|Proceso de contacto",
+    "extra_en": "Haber process || Source: Nobel Prize Committee — Fritz Haber",
+    "extra_es": "Proceso Haber || Fuente: Comité del Premio Nobel — Fritz Haber",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_049",
+    "en": "In 17th-century Angola, what queen held off Portuguese armies and envoys?",
+    "es": "¿Qué reina del siglo XVII resistió y negoció ante Portugal en Ndongo y Matamba?",
+    "sub_en": "Queen Nzinga|Queen Amina|Queen Makeda|Queen Hatshepsut",
+    "sub_es": "Reina Nzinga|Reina Amina|Reina Makeda|Reina Hatshepsut",
+    "extra_en": "Njinga Mbande,Anna Nzinga || Source: UNESCO Women in African History — Njinga Mbande",
+    "extra_es": "Njinga Mbande,Ana Nzinga || Fuente: UNESCO — Njinga Mbande",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_050",
+    "en": "Called China's Grand Historian, who compiled the monumental Shiji?",
+    "es": "Llamado el gran historiador de la dinastía Han, ¿quién compiló el Shiji?",
+    "sub_en": "Sima Qian|Ban Gu|Sima Guang|Dong Zhongshu",
+    "sub_es": "Sima Qian|Ban Gu|Sima Guang|Dong Zhongshu",
+    "extra_en": "Ssu-ma Ch'ien || Source: Encyclopædia Britannica — Sima Qian",
+    "extra_es": "Sima Tan y Qian || Fuente: Encyclopædia Britannica — Sima Qian",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_051",
+    "en": "Suspended above Paris in 1858, who snapped the first aerial photograph?",
+    "es": "Desde un globo sobre París en 1858, ¿quién tomó la primera foto aérea?",
+    "sub_en": "Nadar|Daguerre|Atget|Disdéri",
+    "sub_es": "Nadar|Daguerre|Atget|Disdéri",
+    "extra_en": "Gaspard-Félix Tournachon || Source: Bibliothèque nationale de France — Nadar",
+    "extra_es": "Gaspard-Félix Tournachon || Fuente: Encyclopædia Britannica — Nadar",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_052",
+    "en": "Adopted in 1997, what global treaty banned anti-personnel landmines?",
+    "es": "Aprobado en 1997, ¿qué tratado internacional prohibió las minas antipersona?",
+    "sub_en": "Ottawa Treaty|Geneva Protocol|Oslo Convention|Rome Statute",
+    "sub_es": "Tratado de Ottawa|Protocolo de Ginebra|Convención de Oslo|Estatuto de Roma",
+    "extra_en": "Mine Ban Treaty || Source: Nobel Prize Committee — Peace Prize 1997",
+    "extra_es": "Convención de Ottawa || Fuente: Comité del Premio Nobel — Premio de la Paz 1997",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_053",
+    "en": "In northern Sudan, what Kushite capital holds over 200 steep pyramids?",
+    "es": "En Sudán, ¿qué antigua capital nubia conserva más de 200 pirámides empinadas?",
+    "sub_en": "Meroë|Napata|Kerma|Dongola",
+    "sub_es": "Meroe|Napata|Kerma|Dongola",
+    "extra_en": "Meroe || Source: UNESCO World Heritage Centre — Archaeological Sites of the Island of Meroe",
+    "extra_es": "Isla de Meroe || Fuente: Centro del Patrimonio Mundial de la UNESCO — Sitios arqueológicos de Meroe",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_054",
+    "en": "In 1912, what German scientist argued continents drift?",
+    "es": "En 1912, ¿qué meteorólogo alemán planteó la deriva continental?",
+    "sub_en": "Alfred Wegener|Charles Lyell|Harry Hess|J. Tuzo Wilson",
+    "sub_es": "Alfred Wegener|Charles Lyell|Harry Hess|J. Tuzo Wilson",
+    "extra_en": "Wegener || Source: Encyclopædia Britannica — Alfred Wegener",
+    "extra_es": "Wegener || Fuente: Encyclopædia Britannica — Alfred Wegener",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_055",
+    "en": "Negotiated in Ohio in 1995, what pact ended the Bosnian War?",
+    "es": "Negociado en Ohio en 1995, ¿qué acuerdo terminó la guerra de Bosnia?",
+    "sub_en": "Dayton Agreement|Minsk Protocol|Rambouillet Accord|Brussels Agreement",
+    "sub_es": "Acuerdos de Dayton|Protocolo de Minsk|Acuerdo de Rambouillet|Acuerdo de Bruselas",
+    "extra_en": "Dayton Accords || Source: Encyclopædia Britannica — Dayton Accords",
+    "extra_es": "Acuerdo de Dayton || Fuente: Encyclopædia Britannica — Acuerdos de Dayton",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_056",
+    "en": "Around 690 CE, who became China's only officially recognized female emperor?",
+    "es": "Hacia 690 d. C., ¿quién fue la única emperatriz reinante reconocida en China?",
+    "sub_en": "Wu Zetian|Empress Cixi|Empress Lü|Yang Guifei",
+    "sub_es": "Wu Zetian|Emperatriz Cixí|Emperatriz Lü|Yang Guifei",
+    "extra_en": "Wu Zhao,Empress Wu || Source: Encyclopædia Britannica — Wu Zetian",
+    "extra_es": "Wu Zhao,Emperatriz Wu || Fuente: Encyclopædia Britannica — Wu Zetian",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_057",
+    "en": "Winner of the 1829 Rainhill Trials, what locomotive pulled Liverpool trains?",
+    "es": "Ganadora de las pruebas de Rainhill (1829), ¿qué locomotora marcó época?",
+    "sub_en": "Stephenson's Rocket|Tom Thumb|Puffing Billy|Flying Scotsman",
+    "sub_es": "Rocket de Stephenson|Tom Thumb|Puffing Billy|Flying Scotsman",
+    "extra_en": "Rocket || Source: Science Museum Group — Stephenson's Rocket",
+    "extra_es": "The Rocket || Fuente: Museo de la Ciencia de Londres — Rocket de Stephenson",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_058",
+    "en": "Signed in 1962, what accords ended Algeria's war against France?",
+    "es": "Firmados en 1962, ¿qué acuerdos concluyeron la guerra de independencia argelina?",
+    "sub_en": "Évian Accords|Brazzaville Pact|Algiers Charter|Tunis Treaty",
+    "sub_es": "Acuerdos de Évian|Pacto de Brazzaville|Carta de Argel|Tratado de Túnez",
+    "extra_en": "Evian Accords || Source: Encyclopædia Britannica — Évian Accords",
+    "extra_es": "Acuerdos de Evian || Fuente: Encyclopædia Britannica — Acuerdos de Évian",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_059",
+    "en": "On Tanzania's coast, what Swahili port raised the coral palace Husuni Kubwa?",
+    "es": "En la costa de Tanzania, ¿qué puerto suajili levantó el palacio Husuni Kubwa?",
+    "sub_en": "Kilwa Kisiwani|Mombasa|Sofala|Zanzibar Town",
+    "sub_es": "Kilwa Kisiwani|Mombasa|Sofala|Zanzíbar",
+    "extra_en": "Kilwa || Source: UNESCO World Heritage Centre — Ruins of Kilwa Kisiwani",
+    "extra_es": "Kilwa || Fuente: Centro del Patrimonio Mundial de la UNESCO — Ruinas de Kilwa Kisiwani",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_060",
+    "en": "Held in Washington in 1884, what summit fixed zero longitude at Greenwich?",
+    "es": "Reunida en 1884 en Washington, ¿qué cita fijó el grado cero en Greenwich?",
+    "sub_en": "International Meridian Conference|Universal Postal Congress|Geneva Congress|Paris Convention",
+    "sub_es": "Conferencia del Meridiano|Congreso Postal Universal|Congreso de Ginebra|Convención de París",
+    "extra_en": "Washington Meridian Conference || Source: Royal Museums Greenwich — Prime Meridian",
+    "extra_es": "Conferencia Internacional del Meridiano || Fuente: Museos Reales de Greenwich — Meridiano de Greenwich",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_061",
+    "en": "In 1709 Ukraine, what victory broke Sweden's northern dominance?",
+    "es": "En 1709, ¿qué triunfo ruso terminó con la supremacía sueca en el norte?",
+    "sub_en": "Battle of Poltava|Battle of Narva|Battle of Breitenfeld|Battle of Borodino",
+    "sub_es": "Batalla de Poltava|Batalla de Narva|Batalla de Breitenfeld|Batalla de Borodinó",
+    "extra_en": "Poltava || Source: Encyclopædia Britannica — Battle of Poltava",
+    "extra_es": "Poltava || Fuente: Encyclopædia Britannica — Batalla de Poltava",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_062",
+    "en": "In ancient Yemen, what kingdom maintained the Great Dam of Marib?",
+    "es": "¿Qué antiguo reino de Yemen edificó y cuidó la gran presa de Marib?",
+    "sub_en": "Kingdom of Saba|Kingdom of Himyar|Nabataean Kingdom|Dilmun",
+    "sub_es": "Reino de Saba|Reino de Himyar|Reino nabateo|Dilmun",
+    "extra_en": "Sheba,Sabaeans || Source: UNESCO World Heritage Centre — Landmarks of the Ancient Kingdom of Saba",
+    "extra_es": "Saba,Reino sabeo || Fuente: Centro del Patrimonio Mundial de la UNESCO — Reino de Saba",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_063",
+    "en": "In 1780s Paris, what chemist named oxygen and overturned phlogiston?",
+    "es": "En el París del siglo XVIII, ¿quién nombró al oxígeno y superó el flogisto?",
+    "sub_en": "Antoine Lavoisier|Joseph Priestley|Carl Scheele|Robert Boyle",
+    "sub_es": "Antoine Lavoisier|Joseph Priestley|Carl Scheele|Robert Boyle",
+    "extra_en": "Lavoisier || Source: Encyclopædia Britannica — Antoine Lavoisier",
+    "extra_es": "Lavoisier || Fuente: Encyclopædia Britannica — Antoine Lavoisier",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_064",
+    "en": "Agreed in 1569, what pact merged Poland and Lithuania into one state?",
+    "es": "En 1569, ¿qué unión fundió a Polonia y Lituania en una mancomunidad?",
+    "sub_en": "Union of Lublin|Union of Krewo|Union of Kalmar|Treaty of Oliva",
+    "sub_es": "Unión de Lublin|Unión de Krewo|Unión de Kalmar|Tratado de Oliva",
+    "extra_en": "Lublin Union || Source: Encyclopædia Britannica — Union of Lublin",
+    "extra_es": "Lublin || Fuente: Encyclopædia Britannica — Unión de Lublin",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_065",
+    "en": "Beside Lake Titicaca, what Andean ruin displays the Gate of the Sun?",
+    "es": "Cerca del lago Titicaca, ¿qué complejo andino resguarda la Puerta del Sol?",
+    "sub_en": "Tiwanaku|Chavín de Huántar|Chan Chan|Wari",
+    "sub_es": "Tiahuanaco|Chavín de Huántar|Chan Chan|Wari",
+    "extra_en": "Tiahuanaco || Source: UNESCO World Heritage Centre — Tiwanaku",
+    "extra_es": "Tiwanaku || Fuente: Centro del Patrimonio Mundial de la UNESCO — Tiahuanaco",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_066",
+    "en": "Transmitting a scanned line in 1927, who created all-electronic TV?",
+    "es": "En 1927, ¿quién realizó la primera transmisión de televisión electrónica?",
+    "sub_en": "Philo Farnsworth|John Logie Baird|Vladimir Zworykin|Paul Nipkow",
+    "sub_es": "Philo Farnsworth|John Logie Baird|Vladímir Zworykin|Paul Nipkow",
+    "extra_en": "Farnsworth || Source: Encyclopædia Britannica — Philo Farnsworth",
+    "extra_es": "Farnsworth || Fuente: Encyclopædia Britannica — Philo Farnsworth",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_067",
+    "en": "Issued by Charles IV, what decree named seven Holy Roman electors?",
+    "es": "Emitido por Carlos IV, ¿qué decreto fijó los siete electores imperiales?",
+    "sub_en": "Golden Bull of 1356|Pragmatic Sanction|Edict of Worms|Peace of Constance",
+    "sub_es": "Bula de Oro de 1356|Pragmática Sanción|Edicto de Worms|Paz de Constanza",
+    "extra_en": "Golden Bull || Source: Encyclopædia Britannica — Golden Bull of Emperor Charles IV",
+    "extra_es": "Bula de Oro || Fuente: Encyclopædia Britannica — Bula de Oro de 1356",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_068",
+    "en": "On the Yangtze in 208 CE, what sea clash halted Cao Cao's advance?",
+    "es": "En el año 208 d. C., ¿qué batalla fluvial frenó la conquista sur de Cao Cao?",
+    "sub_en": "Battle of Red Cliffs|Battle of Guandu|Battle of Fei River|Battle of Gaixia",
+    "sub_es": "Batalla de los Acantilados Rojos|Batalla de Guandu|Batalla del río Fei|Batalla de Gaixia",
+    "extra_en": "Battle of Chibi,Red Cliffs || Source: Encyclopædia Britannica — Battle of Red Cliffs",
+    "extra_es": "Batalla de Chibi || Fuente: Encyclopædia Britannica — Batalla de los Acantilados Rojos",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_069",
+    "en": "Published in 1628, what William Harvey book mapped blood circulation?",
+    "es": "En 1628, ¿qué obra de William Harvey demostró la circulación sanguínea?",
+    "sub_en": "De Motu Cordis|Micrographia|De Humani Corporis|Novum Organum",
+    "sub_es": "De Motu Cordis|Micrographia|De humani corporis|Novum Organum",
+    "extra_en": "Exercitatio Anatomica || Source: Encyclopædia Britannica — William Harvey",
+    "extra_es": "Sobre el movimiento del corazón || Fuente: Encyclopædia Britannica — William Harvey",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_070",
+    "en": "Signed in 1987, what global treaty phased out ozone-harming CFCs?",
+    "es": "En 1987, ¿qué tratado internacional eliminó poco a poco los CFC?",
+    "sub_en": "Montreal Protocol|Kyoto Protocol|Basel Convention|Stockholm Convention",
+    "sub_es": "Protocolo de Montreal|Protocolo de Kioto|Convenio de Basilea|Convenio de Estocolmo",
+    "extra_en": "Montréal Protocol || Source: United Nations Environment Programme — Montreal Protocol",
+    "extra_es": "Protocolo de Montréal || Fuente: ONU Medio Ambiente — Protocolo de Montreal",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_071",
+    "en": "Convened by Constantine in 325 CE, what council wrote a famous creed?",
+    "es": "Convocado por Constantino en 325, ¿qué concilio formuló un credo clásico?",
+    "sub_en": "Council of Nicaea|Council of Chalcedon|Council of Ephesus|Council of Trent",
+    "sub_es": "Concilio de Nicea|Concilio de Calcedonia|Concilio de Éfeso|Concilio de Trento",
+    "extra_en": "First Council of Nicaea || Source: Encyclopædia Britannica — First Council of Nicaea",
+    "extra_es": "Primer Concilio de Nicea || Fuente: Encyclopædia Britannica — Concilio de Nicea",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_072",
+    "en": "Unveiled at UPenn in 1946, what vacuum-tube giant pioneered computing?",
+    "es": "En 1946 en Pensilvania, ¿qué computadora de bulbos marcó un hito?",
+    "sub_en": "ENIAC|Colossus|Zuse Z3|Manchester Baby",
+    "sub_es": "ENIAC|Colossus|Zuse Z3|Manchester Baby",
+    "extra_en": "Electronic Numerical Integrator || Source: Smithsonian Institution — ENIAC",
+    "extra_es": "ENIAC || Fuente: Institución Smithsonian — ENIAC",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_073",
+    "en": "Signed in 1454, what pact kept forty years of peace across Italy?",
+    "es": "Firmada en 1454, ¿qué paz mantuvo décadas de equilibrio entre ciudades italianas?",
+    "sub_en": "Peace of Lodi|Peace of Cambrai|Treaty of Noyon|Peace of Bologna",
+    "sub_es": "Paz de Lodi|Paz de Cambrai|Tratado de Noyon|Paz de Bolonia",
+    "extra_en": "Treaty of Lodi || Source: Encyclopædia Britannica — Peace of Lodi",
+    "extra_es": "Tratado de Lodi || Fuente: Encyclopædia Britannica — Paz de Lodi",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_074",
+    "en": "Seizing Songhai's throne in 1493, who revived Timbuktu's scholarship?",
+    "es": "En 1493, ¿qué emperador songhai impulsó el esplendor intelectual de Tombuctú?",
+    "sub_en": "Askia Muhammad I|Sonni Ali|Mansa Suleyman|Idris Alooma",
+    "sub_es": "Askia Mohamed I|Sonni Alí|Mansa Suleimán|Idris Alooma",
+    "extra_en": "Askia the Great,Muhammad Ture || Source: Encyclopædia Britannica — Askia Muhammad I",
+    "extra_es": "Askia el Grande || Fuente: Encyclopædia Britannica — Askia Mohamed I",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_075",
+    "en": "Building the A-0 compiler, who helped spearhead the COBOL language?",
+    "es": "Creadora del primer compilador, ¿quién impulsó el lenguaje COBOL?",
+    "sub_en": "Grace Hopper|Jean Jennings|Frances Allen|Margaret Hamilton",
+    "sub_es": "Grace Hopper|Jean Jennings|Frances Allen|Margaret Hamilton",
+    "extra_en": "Admiral Grace Hopper || Source: Encyclopædia Britannica — Grace Hopper",
+    "extra_es": "Almirante Grace Hopper || Fuente: Encyclopædia Britannica — Grace Hopper",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_076",
+    "en": "Starting in 1780 Peru, who led a massive uprising against Bourbon taxes?",
+    "es": "En el Perú de 1780–1781, ¿quién lideró la rebelión contra reformas borbónicas?",
+    "sub_en": "Túpac Amaru II|Atahualpa|Manco Inca|Lautaro",
+    "sub_es": "Túpac Amaru II|Atahualpa|Manco Inca|Lautaro",
+    "extra_en": "José Gabriel Condorcanqui || Source: Encyclopædia Britannica — Túpac Amaru II",
+    "extra_es": "José Gabriel Condorcanqui || Fuente: Encyclopædia Britannica — Túpac Amaru II",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_077",
+    "en": "Across ancient Fezzan, what Sahara people built foggara tunnel farms?",
+    "es": "En el Sahara antiguo, ¿qué pueblo irrigó oasis con canales foggara?",
+    "sub_en": "Garamantes|Berbers of Fez|Tuareg Kel Ahaggar|Kushites",
+    "sub_es": "Garamantes|Bene Merín|Tuaregs del Ahaggar|Kushitas",
+    "extra_en": "Garamantian || Source: Encyclopædia Britannica — Garamantes",
+    "extra_es": "Garamantia || Fuente: Encyclopædia Britannica — Garamantes",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_078",
+    "en": "Illustrated in 1665, what Robert Hooke book coined the term 'cell'?",
+    "es": "¿Qué libro de 1665 escrito por Robert Hooke acuñó el término «célula»?",
+    "sub_en": "Micrographia|Systema Naturae|Opticks|Principia",
+    "sub_es": "Micrographia|Systema Naturae|Opticks|Principia",
+    "extra_en": "Hooke's Micrographia || Source: Royal Society — Micrographia",
+    "extra_es": "Micrografía || Fuente: Royal Society — Micrographia",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_079",
+    "en": "During India's 1857 revolt, what queen of Jhansi led fierce defense?",
+    "es": "En la rebelión india de 1857, ¿qué reina de Jhansi se volvió leyenda?",
+    "sub_en": "Rani Lakshmibai|Begum Hazrat Mahal|Kittur Chennamma|Razia Sultana",
+    "sub_es": "Rani Lakshmibai|Begum Hazrat Mahal|Kittur Chennamma|Razia Sultana",
+    "extra_en": "Lakshmibai || Source: Encyclopædia Britannica — Lakshmi Bai",
+    "extra_es": "Lakshmi Bai || Fuente: Encyclopædia Britannica — Rani Lakshmibai",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_080",
+    "en": "Standing in Nara, what temple preserves Earth's oldest wooden halls?",
+    "es": "En la prefectura de Nara, ¿qué templo guarda las salas de madera más antiguas?",
+    "sub_en": "Hōryū-ji|Tōdai-ji|Kinkaku-ji|Sensō-ji",
+    "sub_es": "Hōryū-ji|Tōdai-ji|Kinkaku-ji|Sensō-ji",
+    "extra_en": "Horyu-ji || Source: UNESCO World Heritage Centre — Buddhist Monuments in the Horyu-ji Area",
+    "extra_es": "Horyu-ji || Fuente: Centro del Patrimonio Mundial de la UNESCO — Monumentos de Horyu-ji",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_081",
+    "en": "Translating Newton into French, what 18th-century thinker studied energy?",
+    "es": "¿Qué física del siglo XVIII tradujo los Principia de Newton al francés?",
+    "sub_en": "Émilie du Châtelet|Sophie Germain|Laura Bassi|Caroline Herschel",
+    "sub_es": "Émilie du Châtelet|Sophie Germain|Laura Bassi|Caroline Herschel",
+    "extra_en": "Du Châtelet || Source: Encyclopædia Britannica — Émilie du Châtelet",
+    "extra_es": "Du Châtelet || Fuente: Encyclopædia Britannica — Émilie du Châtelet",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_082",
+    "en": "Signed in 1895, what treaty ceded Taiwan from Qing China to Japan?",
+    "es": "En 1895, ¿qué acuerdo cedió Taiwán de la China Qing a Japón?",
+    "sub_en": "Treaty of Shimonoseki|Treaty of Tianjin|Convention of Peking|Treaty of Kanagawa",
+    "sub_es": "Tratado de Shimonoseki|Tratado de Tianjin|Convención de Pekín|Tratado de Kanagawa",
+    "extra_en": "Shimonoseki || Source: Encyclopædia Britannica — Treaty of Shimonoseki",
+    "extra_es": "Shimonoseki || Fuente: Encyclopædia Britannica — Tratado de Shimonoseki",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_083",
+    "en": "Raising over 2,000 brick shrines, what Burmese realm centered on Bagan?",
+    "es": "Con miles de templos en Bagan, ¿qué reino birmano unificó la región?",
+    "sub_en": "Pagan Kingdom|Ayutthaya Kingdom|Sukhothai Kingdom|Konbaung Dynasty",
+    "sub_es": "Reino de Pagan|Reino de Ayutthaya|Reino de Sukhothai|Dinastía Konbaung",
+    "extra_en": "Bagan Kingdom || Source: UNESCO World Heritage Centre — Bagan",
+    "extra_es": "Reino de Bagan || Fuente: Centro del Patrimonio Mundial de la UNESCO — Bagan",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_084",
+    "en": "Using X-ray crystals, who mapped vitamin B12 and insulin?",
+    "es": "Con cristalografía de rayos X, ¿quién descifró la vitamina B12 e insulina?",
+    "sub_en": "Dorothy Hodgkin|Kathleen Lonsdale|Ada Yonath|Gertrude Elion",
+    "sub_es": "Dorothy Hodgkin|Kathleen Lonsdale|Ada Yonath|Gertrude Elion",
+    "extra_en": "Hodgkin,Dorothy Crowfoot Hodgkin || Source: Nobel Prize Committee — Dorothy Crowfoot Hodgkin",
+    "extra_es": "Hodgkin,Dorothy Crowfoot Hodgkin || Fuente: Comité del Premio Nobel — Dorothy Hodgkin",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_085",
+    "en": "Concluded in Belgium in 1814, what pact ended the War of 1812?",
+    "es": "Firmado en Bélgica en 1814, ¿qué acuerdo cerró la guerra de 1812?",
+    "sub_en": "Treaty of Ghent|Jay Treaty|Treaty of San Ildefonso|Adams-Onís Treaty",
+    "sub_es": "Tratado de Gante|Tratado de Jay|Tratado de San Ildefonso|Tratado Adams-Onís",
+    "extra_en": "Ghent || Source: National Archives — Treaty of Ghent",
+    "extra_es": "Gante || Fuente: Archivos Nacionales de EE. UU. — Tratado de Gante",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_086",
+    "en": "From 755 to 763 CE, what Chinese dynasty weathered An Lushan's revolt?",
+    "es": "Entre 755 y 763, ¿qué dinastía china sufrió la rebelión de An Lushan?",
+    "sub_en": "Tang dynasty|Song dynasty|Han dynasty|Ming dynasty",
+    "sub_es": "Dinastía Tang|Dinastía Song|Dinastía Han|Dinastía Ming",
+    "extra_en": "Tang || Source: Encyclopædia Britannica — An Lushan",
+    "extra_es": "Tang || Fuente: Encyclopædia Britannica — Rebelión de An Lushan",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_087",
+    "en": "Finishing the transatlantic telegraph in 1866, what ship spooled the cable?",
+    "es": "En 1866, ¿qué navío logró tender el cable telegráfico atlántico definitivo?",
+    "sub_en": "SS Great Eastern|RMS Mauretania|HMS Beagle|SS Savannah",
+    "sub_es": "SS Great Eastern|RMS Mauretania|HMS Beagle|SS Savannah",
+    "extra_en": "Great Eastern || Source: Encyclopædia Britannica — Transatlantic cable",
+    "extra_es": "Great Eastern || Fuente: Encyclopædia Britannica — Cable transatlántico",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_088",
+    "en": "In September 1792, what artillery stand saved France's young republic?",
+    "es": "En septiembre de 1792, ¿qué victoria frenó a Prusia y salvó la República?",
+    "sub_en": "Battle of Valmy|Battle of Jemappes|Battle of Fleurus|Battle of Marengo",
+    "sub_es": "Batalla de Valmy|Batalla de Jemappes|Batalla de Fleurus|Batalla de Marengo",
+    "extra_en": "Valmy || Source: Encyclopædia Britannica — Battle of Valmy",
+    "extra_es": "Valmy || Fuente: Encyclopædia Britannica — Batalla de Valmy",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_089",
+    "en": "In central Anatolia, what Hittite capital preserved thousands of tablets?",
+    "es": "En Anatolia central, ¿qué capital hitita legó miles de tablillas reales?",
+    "sub_en": "Hattusa|Sardis|Miletus|Gordium",
+    "sub_es": "Hattusa|Sardes|Mileto|Gordio",
+    "extra_en": "Hattusha || Source: UNESCO World Heritage Centre — Hattusha",
+    "extra_es": "Hattusha || Fuente: Centro del Patrimonio Mundial de la UNESCO — Hattusa",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_090",
+    "en": "For a Brooklyn printer in 1902, who built modern air conditioning?",
+    "es": "En Brooklyn en 1902, ¿quién inventó el aire acondicionado eléctrico?",
+    "sub_en": "Willis Carrier|Nikola Tesla|George Westinghouse|Thomas Midgley",
+    "sub_es": "Willis Carrier|Nikola Tesla|George Westinghouse|Thomas Midgley",
+    "extra_en": "Carrier || Source: Smithsonian Magazine — Willis Carrier",
+    "extra_es": "Carrier || Fuente: Encyclopædia Britannica — Willis Carrier",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_091",
+    "en": "Initialed in 1925, what accords secured Germany's western borders?",
+    "es": "En 1925, ¿qué pactos aseguraron las fronteras occidentales de Alemania?",
+    "sub_en": "Locarno Treaties|Dawes Plan|Treaty of Lausanne|Rapallo Treaty",
+    "sub_es": "Tratados de Locarno|Plan Dawes|Tratado de Lausana|Tratado de Rapallo",
+    "extra_en": "Pact of Locarno || Source: Nobel Prize Committee — Peace Prize 1926",
+    "extra_es": "Pacto de Locarno || Fuente: Comité del Premio Nobel — Premio de la Paz 1926",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_092",
+    "en": "Unearthed in Peru in 1987, what Moche grave dazzled with gold masks?",
+    "es": "Hallada en Perú en 1987, ¿qué tumba moche sorprendió con joyas de oro?",
+    "sub_en": "Lord of Sipán|Lady of Cao|Batán Grande|Kuelap",
+    "sub_es": "Señor de Sipán|Señora de Cao|Batán Grande|Kuélap",
+    "extra_en": "El Señor de Sipán || Source: National Geographic — Lord of Sipán",
+    "extra_es": "Sipán || Fuente: Museo Tumbas Reales de Sipán — Señor de Sipán",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_093",
+    "en": "Published in 1753, what Linnaeus catalog standardized plant binomials?",
+    "es": "Publicada en 1753, ¿qué obra de Linneo fijó la nomenclatura botánica?",
+    "sub_en": "Species Plantarum|Systema Naturae|Philosophia Botanica|Historia Plantarum",
+    "sub_es": "Species Plantarum|Systema Naturae|Philosophia Botanica|Historia Plantarum",
+    "extra_en": "The Species of Plants || Source: Encyclopædia Britannica — Species Plantarum",
+    "extra_es": "Especies de plantas || Fuente: Encyclopædia Britannica — Species Plantarum",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_094",
+    "en": "On August 7, 1819, what clash secured New Granada's liberation?",
+    "es": "El 7 de agosto de 1819, ¿qué triunfo liberó Nueva Granada?",
+    "sub_en": "Battle of Boyacá|Battle of Junín|Battle of Chacabuco|Battle of San Lorenzo",
+    "sub_es": "Batalla de Boyacá|Batalla de Junín|Batalla de Chacabuco|Batalla de San Lorenzo",
+    "extra_en": "Boyacá || Source: Encyclopædia Britannica — Battle of Boyacá",
+    "extra_es": "Boyacá || Fuente: Encyclopædia Britannica — Batalla de Boyacá",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_095",
+    "en": "Comparing noon shadows in Egypt, who estimated Earth's circumference?",
+    "es": "Midiendo sombras en Egipto, ¿qué sabio calculó el tamaño terrestre?",
+    "sub_en": "Eratosthenes|Hipparchus|Aristarchus|Strabo",
+    "sub_es": "Eratóstenes|Hiparco|Aristarco|Estrabón",
+    "extra_en": "Eratosthenes of Cyrene || Source: Encyclopædia Britannica — Eratosthenes",
+    "extra_es": "Eratóstenes de Cirene || Fuente: Encyclopædia Britannica — Eratóstenes",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_096",
+    "en": "With George Antheil in 1942, what film star patented frequency hopping?",
+    "es": "En 1942, ¿qué actriz e inventora patentó la técnica de salto de frecuencia?",
+    "sub_en": "Hedy Lamarr|Greta Garbo|Marlene Dietrich|Bette Davis",
+    "sub_es": "Hedy Lamarr|Greta Garbo|Marlene Dietrich|Bette Davis",
+    "extra_en": "Hedwig Eva Maria Kiesler || Source: National Inventors Hall of Fame — Hedy Lamarr",
+    "extra_es": "Hedwig Kiesler || Fuente: Salón de la Fama de Inventores — Hedy Lamarr",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_097",
+    "en": "Signed in June 1920, what treaty carved away much of Hungary's realm?",
+    "es": "En junio de 1920, ¿qué pacto redujo drásticamente el territorio húngaro?",
+    "sub_en": "Treaty of Trianon|Treaty of Neuilly|Treaty of Sèvres|Treaty of Rapallo",
+    "sub_es": "Tratado de Trianon|Tratado de Neuilly|Tratado de Sèvres|Tratado de Rapallo",
+    "extra_en": "Trianon || Source: Encyclopædia Britannica — Treaty of Trianon",
+    "extra_es": "Trianon || Fuente: Encyclopædia Britannica — Tratado de Trianon",
+    "tag": "l3:art_war_peace"
+  },
+  {
+    "id": "m_hist_3_098",
+    "en": "Rising along the Silk Road, what oasis city guards the Kalyan Minaret?",
+    "es": "En la Ruta de la Seda, ¿qué oasis conserva el alto minarete de Kalyan?",
+    "sub_en": "Bukhara|Khiva|Merv|Herat",
+    "sub_es": "Bujará|Jiva|Merv|Herat",
+    "extra_en": "Bokhara || Source: UNESCO World Heritage Centre — Historic Centre of Bukhara",
+    "extra_es": "Bujara || Fuente: Centro del Patrimonio Mundial de la UNESCO — Centro histórico de Bujará",
+    "tag": "l3:art_ancient"
+  },
+  {
+    "id": "m_hist_3_099",
+    "en": "Erupting in August 1883, what volcano's blast circled Earth four times?",
+    "es": "En agosto de 1883, ¿qué volcán indonesio generó ondas por todo el planeta?",
+    "sub_en": "Krakatoa|Mount Tambora|Mount Merapi|Mount Toba",
+    "sub_es": "Krakatoa|Monte Tambora|Monte Merapi|Monte Toba",
+    "extra_en": "Krakatau || Source: Smithsonian Global Volcanism Program — Krakatau",
+    "extra_es": "Krakatau || Fuente: Encyclopædia Britannica — Krakatoa",
+    "tag": "l3:art_modern_hist"
+  },
+  {
+    "id": "m_hist_3_100",
+    "en": "Fought in October 1600, what clash enabled Tokugawa Ieyasu's shogunate?",
+    "es": "En octubre de 1600, ¿qué victoria abrió paso al shogunato Tokugawa?",
+    "sub_en": "Battle of Sekigahara|Battle of Nagashino|Battle of Dan-no-ura|Battle of Okehazama",
+    "sub_es": "Batalla de Sekigahara|Batalla de Nagashino|Batalla de Dan-no-ura|Batalla de Okehazama",
+    "extra_en": "Sekigahara || Source: Encyclopædia Britannica — Battle of Sekigahara",
+    "extra_es": "Sekigahara || Fuente: Encyclopædia Britannica — Batalla de Sekigahara",
+    "tag": "l3:art_war_peace"
+  }
+]

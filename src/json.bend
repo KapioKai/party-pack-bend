@@ -106,23 +106,26 @@ def get_bool(j: JVal, key: String, defv: Bool) -> Bool:
 def get_obj(j: JVal, key: String) -> JVal:
   get(j, key)
 
-def to_list_go(fuel: Nat, v: EzV.Json, idx: U32, acc: List<&2, JVal>) -> List<&2, JVal>:
-  match fuel:
-    case 0n:
+def jcons_to_list_go(cells: EzV.Json, acc: List<&2, JVal>) -> List<&2, JVal>:
+  match cells:
+    case EzV.JCons{h, t}:
+      jcons_to_list_go(t, Con{JWrap{h}, acc})
+    case _:
       List.reverse(&2, JVal, acc)
-    case 1n+p:
-      +i = idx
-      +vv = v
-      to_list_go(p, vv, U32.add(i, 1), Con{JWrap{Ez.at(vv, i)}, acc})
+
+def to_list_v(v: EzV.Json) -> List<&2, JVal>:
+  match v:
+    case EzV.JArr{items}:
+      jcons_to_list_go(items, Nil{})
+    case _:
+      Nil{}
 
 def to_list(j: JVal) -> List<&2, JVal>:
   match j:
     case JNone{}:
       Nil{}
     case JWrap{v}:
-      +vv = v
-      +n = Ez.len(vv)
-      to_list_go(U32.to_nat(n), vv, 0, Nil{})
+      to_list_v(v)
 
 def get_arr(j: JVal, key: String) -> List<&2, JVal>:
   to_list(get(j, key))

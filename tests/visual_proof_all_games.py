@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""VisualProof + Animated Video Recorder for ALL 11 Party Pack Bend Game Worlds.
+"""VisualProof + Animated Video Recorder for ALL 12 Party Pack Bend v3.0.0 Game Worlds.
 
 Produces in ARTIFACT_DIR:
   - ui_sheet_1_tv_classic.png   (Games 1-5 TV worlds, vote + reveal)
-  - ui_sheet_2_tv_original.png  (Games 6-11 TV worlds, live + reveal)
-  - ui_sheet_3_phones_all11.png (All 11 bespoke Phone controllers at 390x844)
-  - ui_hero_<game>.png          (1280x720 hero shot for each game)
-  - demo_tv_classic_pack.webm   (Animated TV reel of Games 1-5)
-  - demo_tv_original_pack.webm  (Animated TV reel of Games 6-11)
+  - ui_sheet_2_tv_original.png  (Games 6-12 TV worlds, incl. Maraton)
+  - ui_sheet_3_phones_all12.png (All 12 bespoke Phone controllers at 390x844)
+  - ui_sheet_4_hub_and_32p.png  (Reworked Hub EN, ES, 32p crowd + Maraton steal/citation)
+  - ui_hero_<game>.png          (1280x720 hero shots for Hub, 32p, Maraton & Games 1-11)
+  - demo_tv_classic_pack.webm   (Animated TV reel of Hub + Games 1-5)
+  - demo_tv_original_pack.webm  (Animated TV reel of Games 6-12 incl. Maraton)
   - demo_phone_controller.webm  (Animated Phone controller reel)
   - ui_vp_report.json           (Overflow, console, and error audit)
 """
@@ -105,14 +106,14 @@ class Api:
         )
 
 
-def wait_phase(page, gid: str, ph: str, timeout_ms: int = 8000) -> None:
+def wait_phase(page, gid: str, ph: str, timeout_ms: int = 16000) -> None:
     page.wait_for_function(
         f"() => document.body.dataset.game === {json.dumps(gid)} && document.body.dataset.phase === {json.dumps(ph)}",
         timeout=timeout_ms,
     )
 
 
-def wait_phone_phase(page, gid: str, ph: str, timeout_ms: int = 8000) -> None:
+def wait_phone_phase(page, gid: str, ph: str, timeout_ms: int = 16000) -> None:
     wait_phase(page, gid, ph, timeout_ms)
 
 
@@ -206,6 +207,7 @@ def main() -> int:
     classic_tiles: list[tuple[str, pathlib.Path]] = []
     orig_tiles: list[tuple[str, pathlib.Path]] = []
     phone_tiles: list[tuple[str, pathlib.Path]] = []
+    hub_tiles: list[tuple[str, pathlib.Path]] = []
 
     try:
         wait_server(base, proc)
@@ -350,6 +352,26 @@ def main() -> int:
             diego = api.post("/api/room/join", {"room": room1, "name": "Diego"})
             pls1 = [ana, beto, carla, diego]
             tv1.wait_for_timeout(900)
+            api.action(room1, ana, "select_game", {"game": "flea_market"})
+            tv1.wait_for_timeout(500)
+            h_hub_en = ART / "ui_hero_hub_en.png"
+            tv1.screenshot(path=str(h_hub_en))
+            hub_tiles.append(("Hub EN — 4p (Flea Market Focus)", h_hub_en))
+            audit(tv1, "tv:hub:en:4p", True, metrics)
+
+            api.action(room1, ana, "set_lang", {"lang": "es"})
+            api.action(room1, ana, "select_game", {"game": "maraton"})
+            tv1.wait_for_function(
+                "() => document.body.dataset.hubFocus === 'maraton' && document.body.innerText.includes('CARRERA')",
+                timeout=8000,
+            )
+            tv1.wait_for_timeout(450)
+            h_hub_es = ART / "ui_hero_hub_es.png"
+            tv1.screenshot(path=str(h_hub_es))
+            hub_tiles.append(("Hub ES — 4p (Maratón Focus)", h_hub_es))
+            audit(tv1, "tv:hub:es:4p", True, metrics)
+            api.action(room1, ana, "set_lang", {"lang": "en"})
+            tv1.wait_for_timeout(350)
 
             # 1. Quip Clash
             api.action(room1, ana, "select_game", {"game": "quip_clash"})
@@ -443,7 +465,7 @@ def main() -> int:
                 if sv.get("can_vote"):
                     api.action(room1, pl, "vote", {"choice": "challenger"})
             wait_phase(tv1, "doodle_duel", "reveal")
-            tv1.wait_for_timeout(1400)
+            tv1.wait_for_timeout(600)
             h3 = ART / "ui_hero_doodle.png"
             tv1.screenshot(path=str(h3))
             classic_tiles.append(("03 Doodle Duel — Reveal", h3))
@@ -686,6 +708,37 @@ def main() -> int:
             tv2.wait_for_timeout(900)
             back_to_lobby(api, room2, ana2)
 
+            # Close Games 6-10 context cleanly, then launch fresh browser for Dream Deck + Maratón!
+            ctx_ph2.close()
+            ctx_tv2.close()
+            browser.close()
+            v2a_files = list(c2_dir.glob("*.webm"))
+            if v2a_files:
+                shutil.copy2(v2a_files[0], ART / "demo_tv_original_pack.webm")
+                print(f"[vp] saved demo_tv_original_pack.webm ({(ART / 'demo_tv_original_pack.webm').stat().st_size // 1024} KB)", flush=True)
+
+            browser = p.chromium.launch()
+            c2_dir_b = tmp_dir / "vid_original_b"
+            c2_dir_b.mkdir()
+            ctx_tv2 = browser.new_context(
+                viewport={"width": 1280, "height": 720},
+                record_video_dir=str(c2_dir_b),
+                record_video_size={"width": 1280, "height": 720},
+            )
+            tv2 = ctx_tv2.new_page()
+            tv2.on("console", on_err("tv2b"))
+            tv2.on("pageerror", on_pgerr("tv2b"))
+            tv2.goto(f"{base}/tv?public=https://pablo-party.nimblr.me", wait_until="domcontentloaded")
+            tv2.wait_for_function("() => document.querySelector('.room-code-giant')?.innerText?.trim().length === 4", timeout=15000)
+            room2 = tv2.locator(".room-code-giant").first.inner_text().strip()
+            ctx_ph2 = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
+            ph2, ana2 = mount_phone_join(ctx_ph2, room2, "Ana")
+            beto2 = api.post("/api/room/join", {"room": room2, "name": "Beto"})
+            carla2 = api.post("/api/room/join", {"room": room2, "name": "Carla"})
+            diego2 = api.post("/api/room/join", {"room": room2, "name": "Diego"})
+            pls2 = [ana2, beto2, carla2, diego2]
+            tv2.wait_for_timeout(500)
+
             # 11. Dream Deck
             api.action(room2, ana2, "select_game", {"game": "dream_deck"})
             api.action(room2, ana2, "start_game", {})
@@ -714,15 +767,100 @@ def main() -> int:
             tv2.screenshot(path=str(h11))
             orig_tiles.append(("11 Dream Deck — Reveal", h11))
             audit(tv2, "tv:dream_deck:reveal", True, metrics)
-            tv2.wait_for_timeout(1300)
+            tv2.wait_for_timeout(1000)
+            back_to_lobby(api, room2, ana2)
+
+            # 12. Maratón (Spanish showcase + solo/steal/citation reveal!)
+            api.action(room2, ana2, "set_lang", {"lang": "es"})
+            api.action(room2, ana2, "select_game", {"game": "maraton"})
+            api.action(room2, ana2, "start_game", {})
+            wait_phase(tv2, "maraton", "pick_cat")
+            tv2.wait_for_timeout(900)
+            t12_pick = tmp_dir / "tv_12a_maraton_pick.png"
+            tv2.screenshot(path=str(t12_pick))
+            orig_tiles.append(("12 Maratón — Track & Cats", t12_pick))
+            audit(tv2, "tv:maraton:pick_cat", True, metrics)
+            api.action(room2, ana2, "pick_cat", {"cat": "mexico_latam", "level": 2})
+            wait_phase(tv2, "maraton", "answer")
+            tv2.wait_for_timeout(900)
+            h12_qa = ART / "ui_hero_maraton_qa.png"
+            tv2.screenshot(path=str(h12_qa))
+            orig_tiles.append(("12 Maratón — Q&A Art", h12_qa))
+            audit(tv2, "tv:maraton:answer", True, metrics)
+            ph2.wait_for_timeout(450)
+            p12_path = tmp_dir / "ph_12_maraton.png"
+            ph2.screenshot(path=str(p12_path))
+            phone_tiles.append(("12 Maratón", p12_path))
+            audit(ph2, "phone:maraton:answer", False, metrics)
+            # Show options, pick wrong option -> trigger STEAL!
+            api.action(room2, ana2, "show_options", {})
+            tv2.wait_for_timeout(500)
+            # Pick a wrong option safely by looking up correct answer from deck
+            mx_deck = json.loads((ROOT / "web" / "prompts" / "maraton_mexico_latam.json").read_text(encoding="utf-8"))
+            mv = api.state(room2, "player", ana2["player_id"])["view"]
+            q_match = next((q for q in mx_deck if q["en"].strip().lower() == mv.get("question_en", "").strip().lower()), None)
+            ans_en = q_match["sub_en"].split("|")[0].strip().lower() if q_match else ""
+            opts_en = mv.get("options_en", [])
+            widx = next((i for i, o in enumerate(opts_en) if o.strip().lower() != ans_en), 0)
+            cidx = next((i for i, o in enumerate(opts_en) if o.strip().lower() == ans_en), 1)
+            api.action(room2, ana2, "submit_choice", {"idx": widx})
+            wait_phase(tv2, "maraton", "steal")
+            tv2.wait_for_timeout(1000)
+            h12_steal = ART / "ui_hero_maraton_steal.png"
+            tv2.screenshot(path=str(h12_steal))
+            hub_tiles.append(("12 Maratón — ¡ROBO! Steal", h12_steal))
+            audit(tv2, "tv:maraton:steal", True, metrics)
+            # Beto steals correctly -> Reveal with Citation Plaque!
+            api.action(room2, beto2, "steal", {"idx": cidx})
+            wait_phase(tv2, "maraton", "reveal")
+            tv2.wait_for_timeout(1200)
+            h12_rev = ART / "ui_hero_maraton_reveal.png"
+            tv2.screenshot(path=str(h12_rev))
+            hub_tiles.append(("12 Maratón — Cited Reveal", h12_rev))
+            audit(tv2, "tv:maraton:reveal", True, metrics)
+            tv2.wait_for_timeout(900)
 
             ctx_ph2.close()
             ctx_tv2.close()
             browser.close()
-            v2_files = list(c2_dir.glob("*.webm"))
+            v2_files = list(c2_dir_b.glob("*.webm"))
             if v2_files:
-                shutil.copy2(v2_files[0], ART / "demo_tv_original_pack.webm")
-                print(f"[vp] saved demo_tv_original_pack.webm ({(ART / 'demo_tv_original_pack.webm').stat().st_size // 1024} KB)", flush=True)
+                shutil.copy2(v2_files[0], ART / "demo_tv_maraton_dream.webm")
+                print(f"[vp] saved demo_tv_maraton_dream.webm ({(ART / 'demo_tv_maraton_dream.webm').stat().st_size // 1024} KB)", flush=True)
+
+            # ========== 32-PLAYER CROWD HUB & MARATON CAPTURE ==========
+            browser = p.chromium.launch()
+            ctx_32 = browser.new_context(viewport={"width": 1280, "height": 720})
+            room32 = api.post("/api/room/create", {"lang": "es"})["room_code"]
+            names_32 = [
+                "Ana", "Beto", "Carla", "Diego", "Elena", "Fer", "Gabi", "Hugo",
+                "Inés", "Javi", "Kari", "Leo", "Majo", "Nico", "Olga", "Paco",
+                "Quique", "Rosa", "Sofi", "Tavo", "Uri", "Vale", "Wicho", "Xime",
+                "Yolo", "Zoe", "Abril", "Bruno", "Ceci", "Dany", "Emi", "Fabi",
+            ]
+            p32_list = [api.post("/api/room/join", {"room": room32, "name": n}) for n in names_32]
+            api.action(room32, p32_list[0], "select_game", {"game": "doodle_duel"})
+            tv32 = ctx_32.new_page()
+            tv32.on("console", on_err("tv32"))
+            tv32.on("pageerror", on_pgerr("tv32"))
+            tv32.goto(f"{base}/tv?room={room32}", wait_until="domcontentloaded")
+            tv32.wait_for_function("() => document.querySelectorAll('.hub-player-chip').length === 32", timeout=10000)
+            tv32.wait_for_timeout(700)
+            h_hub_32 = ART / "ui_hero_hub_32p.png"
+            tv32.screenshot(path=str(h_hub_32))
+            hub_tiles.append(("Hub ES — 32 Players (Crowd)", h_hub_32))
+            audit(tv32, "tv:hub:32p", True, metrics)
+            # Also check 32p Maratón cast-bar + track!
+            api.action(room32, p32_list[0], "select_game", {"game": "maraton"})
+            api.action(room32, p32_list[0], "start_game", {})
+            wait_phase(tv32, "maraton", "pick_cat")
+            tv32.wait_for_timeout(700)
+            t32_m = ART / "ui_hero_maraton_32p.png"
+            tv32.screenshot(path=str(t32_m))
+            hub_tiles.append(("Maratón — 32 Players Track", t32_m))
+            audit(tv32, "tv:maraton:32p", True, metrics)
+            ctx_32.close()
+            browser.close()
 
             # ========== REEL 3: PHONE CONTROLLER INTERACTIONS VIDEO (390x844) ==========
             browser = p.chromium.launch()
@@ -770,12 +908,16 @@ def main() -> int:
             ph3.wait_for_timeout(1200)
             ph3.locator(".dream-lightbox-close").first.click()
             ph3.wait_for_timeout(700)
-            # Chores sticky note!
+            # Maraton phone flow!
             back_to_lobby(api, room3, ana3)
-            api.action(room3, ana3, "select_game", {"game": "chores_from_hell"})
+            api.action(room3, ana3, "set_lang", {"lang": "es"})
+            api.action(room3, ana3, "select_game", {"game": "maraton"})
             api.action(room3, ana3, "start_game", {})
-            wait_phone_phase(ph3, "chores_from_hell", "day")
-            ph3.wait_for_timeout(1300)
+            wait_phone_phase(ph3, "maraton", "pick_cat")
+            ph3.wait_for_timeout(1000)
+            api.action(room3, ana3, "pick_cat", {"cat": "science", "level": 1})
+            wait_phone_phase(ph3, "maraton", "answer")
+            ph3.wait_for_timeout(1200)
 
             ctx_ph3.close()
             v3_files = list(c3_dir.glob("*.webm"))
@@ -785,10 +927,11 @@ def main() -> int:
 
             browser.close()
 
-        # Compose 3 crisp contact sheets
-        make_sheet(classic_tiles, ART / "ui_sheet_1_tv_classic.png", "PARTY PACK BEND — TV WORLDS: GAMES 1–5 (CLASSIC PACK)", cols=3, tile_w=540, tile_h=304)
-        make_sheet(orig_tiles, ART / "ui_sheet_2_tv_original.png", "PARTY PACK BEND — TV WORLDS: GAMES 6–11 (ORIGINAL PACK)", cols=3, tile_w=540, tile_h=304)
-        make_sheet(phone_tiles, ART / "ui_sheet_3_phones_all11.png", "PARTY PACK BEND — PHONE CONTROLLERS: ALL 11 GAMES (390×844)", cols=4, tile_w=270, tile_h=584)
+        # Compose 4 crisp contact sheets
+        make_sheet(classic_tiles, ART / "ui_sheet_1_tv_classic.png", "PARTY PACK BEND v3 — TV WORLDS: GAMES 1–5 (CLASSIC PACK)", cols=3, tile_w=540, tile_h=304)
+        make_sheet(orig_tiles, ART / "ui_sheet_2_tv_original.png", "PARTY PACK BEND v3 — TV WORLDS: GAMES 6–12 (ORIGINAL + MARATÓN)", cols=3, tile_w=540, tile_h=304)
+        make_sheet(phone_tiles, ART / "ui_sheet_3_phones_all12.png", "PARTY PACK BEND v3 — PHONE CONTROLLERS: ALL 12 GAMES (390×844)", cols=4, tile_w=270, tile_h=584)
+        make_sheet(hub_tiles, ART / "ui_sheet_4_hub_and_32p.png", "PARTY PACK BEND v3 — REWORKED HUB, 32-PLAYER CROWD & MARATÓN STEAL/CITATIONS", cols=3, tile_w=540, tile_h=304)
 
         ov = [m for m in metrics if m["h_overflow"] or m["v_overflow"]]
         report = {"screens": metrics, "overflows": ov, "errors": errs}

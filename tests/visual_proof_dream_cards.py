@@ -689,12 +689,12 @@ def run_playwright_proof(base_url: str, records: list[dict[str, Any]]) -> dict[s
             room = tv_page.locator(".room-code-giant").first.inner_text().strip()
             log(f"TV created room: {room}")
 
-            # Wait for all 11 game cards artwork
+            # Wait for all 12 game cards artwork
             try:
                 tv_page.wait_for_function(
                     """() => {
                         const imgs = Array.from(document.querySelectorAll('img.game-card-art'));
-                        return imgs.length === 11 && imgs.every(i => i.complete && i.naturalWidth > 0);
+                        return imgs.length === 12 && imgs.every(i => i.complete && i.naturalWidth > 0);
                     }""",
                     timeout=8000,
                 )
@@ -710,14 +710,14 @@ def run_playwright_proof(base_url: str, records: list[dict[str, Any]]) -> dict[s
                     const cards = Array.from(document.querySelectorAll('.game-card'));
                     const bottoms = cards.map(el => Math.round(el.getBoundingClientRect().bottom * 10) / 10);
                     const maxBottom = bottoms.length ? Math.max(...bottoms) : 0;
-                    const grid = document.querySelector('.games-grid');
+                    const grid = document.querySelector('.game-grid');
                     const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 0;
                     return { count: cards.length, maxBottom, bottoms, cols, scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight };
                 }"""
             )
             log(f"TV lobby fold: count={fold_diag['count']}, cols={fold_diag['cols']}, maxBottom={fold_diag['maxBottom']}px, scrollH={fold_diag['scrollH']}px")
-            if fold_diag["count"] != 11:
-                issues.append(f"TV lobby card count={fold_diag['count']} (expected 11)")
+            if fold_diag["count"] != 12:
+                issues.append(f"TV lobby card count={fold_diag['count']} (expected 12)")
             if fold_diag["maxBottom"] > 720:
                 issues.append(f"TV lobby cards overflow 720px fold: maxBottom={fold_diag['maxBottom']}px")
 

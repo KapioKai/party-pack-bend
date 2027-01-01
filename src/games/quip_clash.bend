@@ -66,16 +66,17 @@ def ensure_nonempty(+primary: List<&2, T.PromptItem>, fallback: List<&2, T.Promp
   U.pick_a(List<&2, T.PromptItem>, U32.is_gt(len, 0), primary, fallback)
 
 # --- Build assigned matchups for R1, R2, R3 ---
-def build_round_pairs(fuel: Nat, +players: List<&2, T.Player>, +n: U32, +i: U32, +offset: U32, +base_slot: U32, +tag: String, +deck: List<&2, T.PromptItem>, +deck_off: U32) -> List<&2, T.PromptRef>:
+def build_round_pairs(fuel: Nat, +players: List<&2, T.Player>, +n: U32, +base_p: U32, +k: U32, +offset: U32, +base_slot: U32, +tag: String, +deck: List<&2, T.PromptItem>, +deck_off: U32) -> List<&2, T.PromptRef>:
   match fuel:
     case 0n: Nil{}
     case 1n+f:
+      +i = U32.mod(U32.add(base_p, k), n)
       +p1 = get_pid_at(players, i)
       +j = U32.mod(U32.add(i, offset), n)
       +p2 = get_pid_at(players, j)
-      +item = pick_from_deck(deck, U32.add(deck_off, i), fallback_normal(i))
-      +pref = U.prompt_item_to_ref(item, U32.add(base_slot, i), p1, p2)
-      Con{pref_with_tag(pref, tag), build_round_pairs(f, players, n, U32.add(i, 1), offset, base_slot, tag, deck, deck_off)}
+      +item = pick_from_deck(deck, U32.add(deck_off, k), fallback_normal(k))
+      +pref = U.prompt_item_to_ref(item, U32.add(base_slot, k), p1, p2)
+      Con{pref_with_tag(pref, tag), build_round_pairs(f, players, n, base_p, U32.add(k, 1), offset, base_slot, tag, deck, deck_off)}
 
 def list_concat(-A: Data, a: List<&2, A>, +b: List<&2, A>) -> List<&2, A>:
   match a:
@@ -85,10 +86,12 @@ def list_concat(-A: Data, a: List<&2, A>, +b: List<&2, A>) -> List<&2, A>:
 def init_finish(+players: List<&2, T.Player>, +norm_deck: List<&2, T.PromptItem>, fin_res: U32 & List<&2, T.PromptItem>) -> T.GameInit:
   (s2, fin_deck) = fin_res
   +n = U.players_count(players)
+  +pair_cnt = U.u32_min(n, 8)
   +off2 = U.pick_u32(U32.is_ge(n, 3), 2, 1)
   +off1 = U.pick_u32(U32.is_ge(n, 2), 1, 0)
-  r1 = build_round_pairs(U32.to_nat(n), players, n, 0, off1, 0, "r1", norm_deck, 0)
-  r2 = build_round_pairs(U32.to_nat(n), players, n, 0, off2, 100, "r2", norm_deck, n)
+  +base_p2 = U.pick_u32(U32.is_gt(n, 8), U32.div(n, 2), 0)
+  r1 = build_round_pairs(U32.to_nat(pair_cnt), players, n, 0, 0, off1, 0, "r1", norm_deck, 0)
+  r2 = build_round_pairs(U32.to_nat(pair_cnt), players, n, base_p2, 0, off2, 100, "r2", norm_deck, pair_cnt)
   +fitem = pick_from_deck(fin_deck, 0, fallback_finale())
   +fpref = U.prompt_item_to_ref(fitem, 200, "__ALL__", "__ALL__")
   r3 = {Con{pref_with_tag(fpref, "r3"), Nil{}} : List<&2, T.PromptRef>}

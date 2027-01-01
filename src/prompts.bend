@@ -56,11 +56,28 @@ def load_all() -> IO(T.PromptBank):
     p9 : List<&2, T.PromptItem> <- load_slug("sort_sprint")
     p10 : List<&2, T.PromptItem> <- load_slug("chores_from_hell")
     p11 : List<&2, T.PromptItem> <- load_slug("dream_deck")
-    return T.PBank{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11}
+    mh : List<&2, T.PromptItem> <- load_slug("maraton_history")
+    mg : List<&2, T.PromptItem> <- load_slug("maraton_geography")
+    ms : List<&2, T.PromptItem> <- load_slug("maraton_science")
+    ma : List<&2, T.PromptItem> <- load_slug("maraton_arts_sports")
+    mn : List<&2, T.PromptItem> <- load_slug("maraton_general_nature")
+    mm : List<&2, T.PromptItem> <- load_slug("maraton_mexico_latam")
+    return T.PBank{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, T.MBank{mh, mg, ms, ma, mn, mm}}
+
+def maraton_count(mb: T.MaratonBank) -> U32:
+  match mb:
+    case T.MBank{mh, mg, ms, ma, mn, mm}:
+      ch = U.list_len_u32(T.PromptItem, mh)
+      cg = U.list_len_u32(T.PromptItem, mg)
+      cs = U.list_len_u32(T.PromptItem, ms)
+      ca = U.list_len_u32(T.PromptItem, ma)
+      cn = U.list_len_u32(T.PromptItem, mn)
+      cm = U.list_len_u32(T.PromptItem, mm)
+      U32.add(U32.add(U32.add(ch, cg), U32.add(cs, ca)), U32.add(cn, cm))
 
 def total_count(bank: T.PromptBank) -> U32:
   match bank:
-    case T.PBank{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11}:
+    case T.PBank{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, mb}:
       c1 = U.list_len_u32(T.PromptItem, p1)
       c2 = U.list_len_u32(T.PromptItem, p2)
       c3 = U.list_len_u32(T.PromptItem, p3)
@@ -72,5 +89,6 @@ def total_count(bank: T.PromptBank) -> U32:
       c9 = U.list_len_u32(T.PromptItem, p9)
       c10 = U.list_len_u32(T.PromptItem, p10)
       c11 = U.list_len_u32(T.PromptItem, p11)
+      cm = maraton_count(mb)
       s10 = U32.add(U32.add(U32.add(U32.add(c1, c2), U32.add(c3, c4)), U32.add(c5, c6)), U32.add(U32.add(c7, c8), U32.add(c9, c10)))
-      U32.add(s10, c11)
+      U32.add(U32.add(s10, c11), cm)

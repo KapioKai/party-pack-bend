@@ -32,16 +32,23 @@ import BendUI from './ui_bend.mjs';
   const I18N = {
     en: {
       appTitle: 'Party Pack Bend',
-      lobbyTag: '11 original offline party games for your living room',
+      lobbyTag: '12 original offline party games for your living room',
       roomCode: 'Room Code',
       scanToJoin: 'Scan with your phone or visit:',
       playersJoined: 'Players',
-      waitingPlayers: 'Waiting for players to join… (min 2)',
+      playersShort: 'players',
+      waitingPlayers: 'Waiting for players to join…',
+      hubEmptyMsg: 'Scan QR to join!',
+      hubStartCue: 'Press START on the VIP phone',
+      hubNeedPlayers: 'Need {n}+ players to start',
+      newBadge: 'NEW',
+      podiumMore: '+{n} more',
       chooseGame: 'Pick a Game',
       minPlayers: '{n}+ players',
       selectedBadge: 'Selected',
       startGame: 'Start Game',
       needTwoPlayers: 'Need at least 2 players to start',
+      needMinPlayers: 'Need at least {n} player(s) to start',
       waitForVip: 'Waiting for {vip} (VIP) to start {game}…',
       youAreVip: 'You are the VIP host!',
       joinTitle: 'Join the Party',
@@ -108,6 +115,7 @@ import BendUI from './ui_bend.mjs';
       qcYourAnswer: 'Your answer',
       qcVotePrompt: 'Pick the funniest answer!',
       qcMultBadge: '{m}× Points',
+      qcThriplash: 'THRIPLASH ×3',
       qcSweep: 'SWEEP BONUS!',
       qcNoVote: 'Your matchup — relax and watch the votes roll in!',
       qcBy: 'By {name}',
@@ -198,6 +206,7 @@ import BendUI from './ui_bend.mjs';
       fmBasePrice: 'Paid ${n}',
       fmShopStage: 'Shoppers are bargaining…',
       fmPitchStage: 'Vendors are writing pitches…',
+      fmAwningUpTo: 'APPRAISAL UP TO ×3!',
       // Housemate Chaos
       hcEpisode: 'Episode {e}',
       hcYourTrait: 'Secret Trait',
@@ -216,6 +225,7 @@ import BendUI from './ui_bend.mjs';
       ssRemaining: '{n} left in stack',
       ssCurrentItem: 'Place this item',
       ssStreak: 'Longest streak: {n}',
+      ssStreakFire: 'STREAK ×{n}',
       ssTeamPoints: 'Team points: +{n}',
       // Chores from Hell
       cfDay: 'Day {d}',
@@ -253,6 +263,7 @@ import BendUI from './ui_bend.mjs';
       drmPickDecoy: 'Pick a card that matches the clue!',
       drmPlayDecoy: 'Play Decoy',
       drmWaitDecoys: 'Players are picking matching cards…',
+      drmCircleWait: 'Dream Circle is picking decoys — get ready to vote!',
       drmDecoySent: 'Decoy locked in — watch the table!',
       drmProgressSubmitted: '{done} / {total} cards in',
       drmProgressVotes: '{done} / {total} votes in',
@@ -274,29 +285,59 @@ import BendUI from './ui_bend.mjs';
       drmCardNum: 'Card #{n}',
       drmNoVotes: 'No votes',
       drmRoundPts: 'Round',
-      // Android APK Download
-      apkCardTitle: 'Android App',
-      apkCardDesc: 'Scan or tap for APK',
-      apkCardBadge: 'APK',
-      apkDialogTitle: 'Download Android App',
-      apkDialogBody: 'Scan with your Android camera or tap Download to install the standalone Party Pack Bend controller.',
-      apkDownloadBtn: 'Download APK',
-      apkShowQr: 'Share QR',
-      apkInstallHint: 'If Android asks, enable “Install unknown apps” for your browser. (Optional — web play works with zero install!)',
-      apkClose: 'Close'
+      // Maratón
+      maratonTurn: 'Turn {n}',
+      maratonGoalLabel: 'Race Distance (VIP)',
+      maratonDifficulty: 'Difficulty',
+      maratonDiff1: 'Easy',
+      maratonDiff2: 'Medium',
+      maratonDiff3: 'Hard',
+      maratonPickCategory: 'Pick a category!',
+      maratonPickingCat: '{name} is picking a category…',
+      maratonYourTurn: 'Your Turn!',
+      maratonWatchTurn: 'Watch the runner pick a question…',
+      maratonYourKm: 'You',
+      maratonIgnorancia: 'La Ignorancia',
+      maratonIgnoranciaWins: 'La Ignorancia wins the race!',
+      maratonPtsSolo: '+2 SOLO',
+      maratonPtsOptions: '+1 OPTIONS',
+      maratonAnsweringSolo: '{name} is answering solo…',
+      maratonSoloPlaceholder: 'Type your solo answer (+2 km)…',
+      maratonSubmitSolo: 'Submit Solo (+2 km)',
+      maratonShowOptions: 'Show 4 Choices (+1)',
+      maratonPass: 'Pass',
+      maratonReadySteal: 'Get ready to STEAL! (+1 km)',
+      maratonStealOpen: 'STEAL OPEN! +1 km',
+      maratonStealCta: 'STEAL! (+1 km)',
+      maratonThievesCount: '{n} tried',
+      maratonOopsSteal: 'Oops! Watch the steal!',
+      maratonMissedWait: 'Missed! Waiting for the outcome…',
+      maratonOutSolo: '{name} nailed it solo! (+{pts} km)',
+      maratonOutChoice: '{name} got it right! (+{pts} km)',
+      maratonOutSteal: '{name} stole it! (+{pts} km)',
+      maratonOutIgnorancia: 'La Ignorancia scores +1 km!',
+      maratonCorrectAnswer: 'Correct Answer',
+      maratonSourcePrefix: 'Source'
     },
     es: {
       appTitle: 'Party Pack Bend',
-      lobbyTag: '11 juegos originales de fiesta sin internet para tu sala',
+      lobbyTag: '12 juegos originales de fiesta sin internet para tu sala',
       roomCode: 'Código de Sala',
       scanToJoin: 'Escanea con tu cel o entra a:',
       playersJoined: 'Jugadores',
-      waitingPlayers: 'Esperando jugadores… (mín. 2)',
+      playersShort: 'jug.',
+      waitingPlayers: 'Esperando jugadores…',
+      hubEmptyMsg: '¡Escanea el QR para entrar!',
+      hubStartCue: 'Toca ¡EMPEZAR! en el cel VIP',
+      hubNeedPlayers: 'Se necesitan {n}+ jug. para empezar',
+      newBadge: 'NUEVO',
+      podiumMore: '+{n} más',
       chooseGame: 'Elige un Juego',
       minPlayers: '{n}+ jug.',
       selectedBadge: 'Elegido',
       startGame: '¡Empezar!',
       needTwoPlayers: 'Se necesitan al menos 2 jugadores',
+      needMinPlayers: 'Se necesitan al menos {n} jugador(es)',
       waitForVip: 'Esperando a {vip} (VIP) para iniciar {game}…',
       youAreVip: '¡Eres el anfitrión VIP!',
       joinTitle: 'Únete a la Fiesta',
@@ -363,6 +404,7 @@ import BendUI from './ui_bend.mjs';
       qcYourAnswer: 'Tu respuesta',
       qcVotePrompt: '¡Elige la más graciosa!',
       qcMultBadge: 'Puntos ×{m}',
+      qcThriplash: '¡TRIPLE ×3!',
       qcSweep: '¡ARRASA TOTAL!',
       qcNoVote: 'Es tu duelo — ¡mira cómo llegan los votos!',
       qcBy: 'De {name}',
@@ -453,6 +495,7 @@ import BendUI from './ui_bend.mjs';
       fmBasePrice: 'Pagó ${n}',
       fmShopStage: 'Están regateando…',
       fmPitchStage: 'Están preparando sus ventas…',
+      fmAwningUpTo: '¡AVALÚO HASTA ×3!',
       // Housemate Chaos
       hcEpisode: 'Episodio {e}',
       hcYourTrait: 'Rasgo Secreto',
@@ -471,6 +514,7 @@ import BendUI from './ui_bend.mjs';
       ssRemaining: '{n} restantes',
       ssCurrentItem: 'Coloca este objeto',
       ssStreak: 'Mejor racha: {n}',
+      ssStreakFire: 'RACHA ×{n}',
       ssTeamPoints: 'Puntos de equipo: +{n}',
       // Chores from Hell
       cfDay: 'Día {d}',
@@ -508,6 +552,7 @@ import BendUI from './ui_bend.mjs';
       drmPickDecoy: '¡Elige una carta que combine con la pista!',
       drmPlayDecoy: 'Jugar Señuelo',
       drmWaitDecoys: 'Los jugadores eligen su carta señuelo…',
+      drmCircleWait: 'El Círculo de Sueños elige señuelos — ¡prepárate para votar!',
       drmDecoySent: '¡Señuelo listo — mira la mesa!',
       drmProgressSubmitted: '{done} / {total} cartas listas',
       drmProgressVotes: '{done} / {total} votos listos',
@@ -529,33 +574,171 @@ import BendUI from './ui_bend.mjs';
       drmCardNum: 'Carta #{n}',
       drmNoVotes: 'Sin votos',
       drmRoundPts: 'Ronda',
-      // Android APK Download
-      apkCardTitle: 'App Android',
-      apkCardDesc: 'Escanea o toca el APK',
-      apkCardBadge: 'APK',
-      apkDialogTitle: 'Descargar App Android',
-      apkDialogBody: 'Escanea con la cámara de tu Android o toca Descargar para instalar el control de Party Pack Bend.',
-      apkDownloadBtn: 'Descargar APK',
-      apkShowQr: 'Ver QR',
-      apkInstallHint: 'Si Android lo pide, activa “Instalar apps desconocidas” para tu navegador. (¡Opcional: en el navegador no hace falta instalar nada!)',
-      apkClose: 'Cerrar'
+      // Maratón
+      maratonTurn: 'Turno {n}',
+      maratonGoalLabel: 'Meta de la carrera (VIP)',
+      maratonDifficulty: 'Dificultad',
+      maratonDiff1: 'Fácil',
+      maratonDiff2: 'Media',
+      maratonDiff3: 'Experto',
+      maratonPickCategory: '¡Elige una categoría!',
+      maratonPickingCat: '{name} está eligiendo categoría…',
+      maratonYourTurn: '¡Tu Turno!',
+      maratonWatchTurn: 'Mira qué categoría elige el corredor…',
+      maratonYourKm: 'Tú',
+      maratonIgnorancia: 'La Ignorancia',
+      maratonIgnoranciaWins: '¡La Ignorancia gana la carrera!',
+      maratonPtsSolo: '+2 SOLO',
+      maratonPtsOptions: '+1 OPCIONES',
+      maratonAnsweringSolo: '{name} responde solo…',
+      maratonSoloPlaceholder: 'Escribe tu respuesta solo (+2 km)…',
+      maratonSubmitSolo: 'Enviar Solo (+2 km)',
+      maratonShowOptions: 'Ver 4 opciones (+1)',
+      maratonPass: 'Pasar',
+      maratonReadySteal: '¡Prepárate para ROBAR! (+1 km)',
+      maratonStealOpen: '¡ROBO ABIERTO! +1 km',
+      maratonStealCta: '¡ROBA! (+1 km)',
+      maratonThievesCount: '{n} intentos',
+      maratonOopsSteal: '¡Ups! ¡Mira quién te roba!',
+      maratonMissedWait: '¡Fallaste! Esperando el resultado…',
+      maratonOutSolo: '¡{name} acertó solo! (+{pts} km)',
+      maratonOutChoice: '¡{name} acertó! (+{pts} km)',
+      maratonOutSteal: '¡{name} robó el km! (+{pts} km)',
+      maratonOutIgnorancia: '¡La Ignorancia suma +1 km!',
+      maratonCorrectAnswer: 'Respuesta Correcta',
+      maratonSourcePrefix: 'Fuente'
+    }
+  };
+
+  const GAME_STYLE_MAP = {
+    quip_clash:       'cartoon',
+    bluffalo:         'retro70',
+    doodle_duel:      'comic',
+    vibe_scale:       'bouncy',
+    slide_sabotage:   'broadcast',
+    clue_babble:      'hand',
+    flea_market:      'circus',
+    housemate_chaos:  'neon',
+    sort_sprint:      'arcade',
+    chores_from_hell: 'sitcom',
+    dream_deck:       'ornate',
+    maraton:          'fiesta'
+  };
+
+  const GENRE_TAGS = {
+    en: {
+      quip_clash:       'Comedy Theater',
+      bluffalo:         '70s Quiz Show',
+      doodle_duel:      'Comic Arena',
+      vibe_scale:       'Mind Dial',
+      slide_sabotage:   'Live Keynote',
+      clue_babble:      'Word Scramble',
+      flea_market:      'Auction Big-Top',
+      housemate_chaos:  'Reality Villa',
+      sort_sprint:      'Sorting Factory',
+      chores_from_hell: '50s Crisis Sitcom',
+      dream_deck:       'Storybook Salon',
+      maraton:          'Trivia Race · 1,800 Qs'
+    },
+    es: {
+      quip_clash:       'Teatro de Comedia',
+      bluffalo:         'Concurso 70s',
+      doodle_duel:      'Arena Cómic',
+      vibe_scale:       'Dial Mental',
+      slide_sabotage:   'Conferencia en Vivo',
+      clue_babble:      'Caos de Pistas',
+      flea_market:      'Circo de Subastas',
+      housemate_chaos:  'Villa Reality',
+      sort_sprint:      'Fábrica de Orden',
+      chores_from_hell: 'Sitcom Infernal 50s',
+      dream_deck:       'Salón de Sueños',
+      maraton:          'Carrera Trivia · 1,800 Preg.'
+    }
+  };
+
+  const GAME_HOOKS = {
+    en: {
+      quip_clash:       'Write razor-sharp punchlines head-to-head — unanimous sweeps and 3× Thriplash finales flip the leaderboard!',
+      bluffalo:         'Invent believable lies to real bizarre trivia. Fool the room, spot the truth, double-blank the finale.',
+      doodle_duel:      'Sketch ridiculous champions on your phone and throw them into comic-book brawls for the crowd vote!',
+      vibe_scale:       'Drop one laser-sharp clue for a secret spot on the dial while everyone tries to read your mind.',
+      slide_sabotage:   'Deliver a dead-serious improv keynote while a saboteur ambushes your slides in real time!',
+      clue_babble:      'No speaking allowed! Build wild magnet clues from a tiny word bank before rivals snipe your word.',
+      flea_market:      'Haggle weird treasures, spin royal backstories, and chase ×3 auction appraisals for maximum profit!',
+      housemate_chaos:  'Stay in secret reality-TV character, stir polite villa drama, and survive the Boomerang twist!',
+      sort_sprint:      'Race as a team to slot crazy items onto the factory conveyor — keep a 3+ streak burning!',
+      chores_from_hell: 'Co-op household panic vs. secret greedy bonuses. Save the house or trigger the crisis siren!',
+      dream_deck:       'Whisper a poetic clue over illustrated dream cards — hit the sweet spot where some guess right!',
+      maraton:          'Sprint 42 km across 6 cited trivia categories! Answer solo for +2 km, show choices for +1, or steal from rivals before La Ignorancia wins.'
+    },
+    es: {
+      quip_clash:       'Escribe remates filosos frente a frente — ¡arrasas totales y finales Triple ×3 voltean el marcador!',
+      bluffalo:         'Inventa mentiras creíbles para trivia real rarísima. Engaña a todos y caza la verdad en la final doble.',
+      doodle_duel:      'Dibuja campeones absurdos en tu celular y mándalos a pelear en arena cómic por el voto de la sala.',
+      vibe_scale:       'Da una pista exacta para un punto secreto del dial mientras todos intentan leerte la mente.',
+      slide_sabotage:   'Improvisa una charla muy seria mientras un saboteador cambia tus diapositivas en vivo.',
+      clue_babble:      '¡Prohibido hablar! Arma pistas con imanes limitados antes de que alguien adivine tu palabra.',
+      flea_market:      'Regatea cháchara extraña, inventa una historia épica y busca avalúos ×3 en el circo de subastas.',
+      housemate_chaos:  'Actúa tu rasgo secreto de reality, arma drama en la villa y sobrevive al giro Bumerán.',
+      sort_sprint:      'Ordena objetos locos en equipo sobre la banda transportadora — ¡enciende una racha ×3 o más!',
+      chores_from_hell: 'Caos familiar cooperativo contra tentaciones egoístas. ¡Salva la casa o activa la sirena!',
+      dream_deck:       'Susurra una pista poética sobre cartas ilustradas — logra el punto exacto donde solo algunos acierten.',
+      maraton:          '¡Corre 42 km con 6 categorías de trivia verificada! Solo vale +2 km, con opciones +1, o roba antes de que gane La Ignorancia.'
     }
   };
 
   const GAME_META = {
-    quip_clash:      { icon: '🎤', title_en: 'Quip Clash', title_es: 'Duelo de Ingenio', pack: 'Classic', min: 2, desc_en: 'Head-to-head punchlines', desc_es: 'Chistes frente a frente' },
-    bluffalo:        { icon: '🦬', title_en: 'Bluffalo', title_es: 'Búfalo de Mentiras', pack: 'Classic', min: 2, desc_en: 'Bluff weird true trivia', desc_es: 'Inventa mentiras creíbles' },
-    doodle_duel:     { icon: '✏️', title_en: 'Doodle Duel', title_es: 'Duelo de Garabatos', pack: 'Draw', min: 2, desc_en: 'Sketch & battle champions', desc_es: 'Dibuja luchadores locos' },
-    vibe_scale:      { icon: '🎚️', title_en: 'Vibe Scale', title_es: 'Escala de Vibra', pack: 'Brain', min: 2, desc_en: 'Guess the secret spectrum', desc_es: 'Adivina el número secreto' },
-    slide_sabotage:  { icon: '📊', title_en: 'Slide Sabotage', title_es: 'Sabotaje de Diapositivas', pack: 'Stage', min: 2, desc_en: 'Improv talk with wild slides', desc_es: 'Expón con diapos sorpresa' },
-    clue_babble:     { icon: '🧩', title_en: 'Clue Babble', title_es: 'Charla de Pistas', pack: 'Word', min: 2, desc_en: 'Describe with word tiles', desc_es: 'Da pistas con fichas' },
-    flea_market:     { icon: '🏷️', title_en: 'Flea Market', title_es: 'Mercado de Curiosidades', pack: 'Pitch', min: 2, desc_en: 'Haggle & hype junk items', desc_es: 'Regatea y vende chacharas' },
-    housemate_chaos: { icon: '🎭', title_en: 'Housemate Chaos', title_es: 'Caos de Roomies', pack: 'Drama', min: 2, desc_en: 'Reality-TV secret traits', desc_es: 'Drama con rasgos secretos' },
-    sort_sprint:     { icon: '📶', title_en: 'Sort Sprint', title_es: 'Carrera de Orden', pack: 'Team', min: 2, desc_en: 'Team timeline ranking', desc_es: 'Ordena en equipo' },
-    chores_from_hell:{ icon: '🧹', title_en: 'Chores from Hell', title_es: 'Tareas del Caos', pack: 'Co-op', min: 2, desc_en: 'Co-op tasks vs. greed', desc_es: 'Tareas vs. tentación' },
-    dream_deck:      { icon: '🌙', title_en: 'Dream Deck', title_es: 'Baraja de Sueños', pack: 'Story', min: 2, desc_en: 'Poetic clues & dream cards', desc_es: 'Pistas poéticas y cartas' }
+    quip_clash:       { icon: '🎤', title_en: 'Quip Clash',       title_es: 'Duelo de Ingenio',        pack: 'Classic', style: 'cartoon',   min: 2, max: 32, desc_en: 'Head-to-head punchlines',       desc_es: 'Chistes frente a frente' },
+    bluffalo:         { icon: '🦬', title_en: 'Bluffalo',         title_es: 'Búfalo de Mentiras',      pack: 'Classic', style: 'retro70',   min: 2, max: 32, desc_en: 'Bluff weird true trivia',       desc_es: 'Inventa mentiras creíbles' },
+    doodle_duel:      { icon: '✏️', title_en: 'Doodle Duel',      title_es: 'Duelo de Garabatos',      pack: 'Draw',    style: 'comic',     min: 2, max: 32, desc_en: 'Sketch & battle champions',     desc_es: 'Dibuja luchadores locos' },
+    vibe_scale:       { icon: '🎚️', title_en: 'Vibe Scale',       title_es: 'Escala de Vibra',         pack: 'Brain',   style: 'bouncy',    min: 2, max: 32, desc_en: 'Guess the secret spectrum',     desc_es: 'Adivina el número secreto' },
+    slide_sabotage:   { icon: '📊', title_en: 'Slide Sabotage',   title_es: 'Sabotaje de Diapositivas',pack: 'Stage',   style: 'broadcast', min: 2, max: 32, desc_en: 'Improv talk with wild slides',  desc_es: 'Expón con diapos sorpresa' },
+    clue_babble:      { icon: '🧩', title_en: 'Clue Babble',      title_es: 'Charla de Pistas',        pack: 'Word',    style: 'hand',      min: 2, max: 32, desc_en: 'Describe with word tiles',      desc_es: 'Da pistas con fichas' },
+    flea_market:      { icon: '🏷️', title_en: 'Flea Market',      title_es: 'Mercado de Curiosidades', pack: 'Pitch',   style: 'circus',    min: 2, max: 32, desc_en: 'Haggle & hype junk items',      desc_es: 'Regatea y vende chácharas' },
+    housemate_chaos:  { icon: '🎭', title_en: 'Housemate Chaos',  title_es: 'Caos de Roomies',         pack: 'Drama',   style: 'neon',      min: 2, max: 32, desc_en: 'Reality-TV secret traits',      desc_es: 'Drama con rasgos secretos' },
+    sort_sprint:      { icon: '📶', title_en: 'Sort Sprint',      title_es: 'Carrera de Orden',        pack: 'Team',    style: 'arcade',    min: 2, max: 32, desc_en: 'Team timeline ranking',         desc_es: 'Ordena en equipo' },
+    chores_from_hell: { icon: '🧹', title_en: 'Chores from Hell', title_es: 'Tareas del Caos',         pack: 'Co-op',   style: 'sitcom',    min: 2, max: 32, desc_en: 'Co-op tasks vs. greed',         desc_es: 'Tareas vs. tentación' },
+    dream_deck:       { icon: '🌙', title_en: 'Dream Deck',       title_es: 'Baraja de Sueños',        pack: 'Story',   style: 'ornate',    min: 2, max: 32, desc_en: 'Poetic clues & dream cards',    desc_es: 'Pistas poéticas y cartas' },
+    maraton:          { icon: '🏁', title_en: 'Maratón',          title_es: 'Maratón',                 pack: 'Fiesta',  style: 'fiesta',    min: 1, max: 32, desc_en: '42 km trivia race vs Ignorancia', desc_es: 'Carrera trivia 42 km' }
+  };
+
+  const GAME_META_ES = {
+    quip_clash:       { title: 'Duelo de Ingenio',         genre: 'Teatro de Comedia' },
+    bluffalo:         { title: 'Búfalo de Mentiras',       genre: 'Concurso 70s' },
+    doodle_duel:      { title: 'Duelo de Garabatos',       genre: 'Arena Cómic' },
+    vibe_scale:       { title: 'Escala de Vibra',          genre: 'Dial Mental' },
+    slide_sabotage:   { title: 'Sabotaje de Diapositivas', genre: 'Conferencia en Vivo' },
+    clue_babble:      { title: 'Charla de Pistas',         genre: 'Caos de Pistas' },
+    flea_market:      { title: 'Mercado de Curiosidades',  genre: 'Circo de Subastas' },
+    housemate_chaos:  { title: 'Caos de Roomies',          genre: 'Villa Reality' },
+    sort_sprint:      { title: 'Carrera de Orden',         genre: 'Fábrica de Orden' },
+    chores_from_hell: { title: 'Tareas del Caos',          genre: 'Sitcom Infernal 50s' },
+    dream_deck:       { title: 'Baraja de Sueños',         genre: 'Salón de Sueños' },
+    maraton:          { title: 'Maratón',                  genre: 'Carrera Trivia · 1,800 Preg.' }
   };
   const GAME_ORDER = Object.keys(GAME_META);
+
+  function minPlayersForGame(id) {
+    return asNum(GAME_META[id] && GAME_META[id].min, 2);
+  }
+
+  function genreTag(id) {
+    const langPack = GENRE_TAGS[app.lang === 'es' ? 'es' : 'en'];
+    return asStr(langPack[id], GAME_META[id] ? GAME_META[id].pack : 'Party');
+  }
+
+  function gameHook(id) {
+    const langPack = GAME_HOOKS[app.lang === 'es' ? 'es' : 'en'];
+    return asStr(langPack[id], app.lang === 'es' ? (GAME_META[id]?.desc_es || '') : (GAME_META[id]?.desc_en || ''));
+  }
+
+  function getGameCardArtUrl(id) {
+    const partyUrl = hasPartyAssets() ? asStr(window.PartyAssets.gameCard(id)) : '';
+    if (partyUrl) return partyUrl;
+    if (id === 'dream_deck') return assetUrl('/dream_cards/lobby_card.svg');
+    if (id === 'maraton') return assetUrl('/maraton_art/lobby_card.svg');
+    return '';
+  }
 
   /* ------------------------------------------------------------------ */
   /* 2. Safe DOM Helpers (NO innerHTML anywhere)                       */
@@ -1163,12 +1346,15 @@ import BendUI from './ui_bend.mjs';
     } else if (hasPartyAssets()) {
       const candidate = asStr(window.PartyAssets.stageBg(gid));
       const lobbyFallback = asStr(window.PartyAssets.lobbyBanner());
-      if (candidate && (gid !== 'dream_deck' || candidate !== lobbyFallback)) {
+      if (candidate && ((gid !== 'dream_deck' && gid !== 'maraton') || candidate !== lobbyFallback)) {
         nextUrl = candidate;
       }
     }
     if (!nextUrl && gid === 'dream_deck') {
       nextUrl = assetUrl('/dream_cards/stage_bg.svg');
+    }
+    if (!nextUrl && gid === 'maraton') {
+      nextUrl = assetUrl('/maraton_art/stage_bg.svg');
     }
     if (nextUrl) {
       if (img.getAttribute('src') !== nextUrl) {
@@ -1185,7 +1371,7 @@ import BendUI from './ui_bend.mjs';
     const gid = asStr(st && st.game_id, 'lobby');
     if (ph === 'lobby' || gid === 'lobby') return { key: 'lobby_lounge', vol: 0.24 };
     if (ph === 'scoreboard' || ph === 'gameover') return { key: 'victory_party', vol: 0.28 };
-    if (ph === 'vote' || ph === 'guess' || ph === 'awards' || ph === 'bid' || ph === 'assign') {
+    if (ph === 'vote' || ph === 'guess' || ph === 'awards' || ph === 'bid' || ph === 'assign' || ph === 'steal') {
       return { key: 'voting_tension', vol: 0.26 };
     }
     if (ph === 'reveal' || ph === 'present' || ph === 'boomerang' || ph === 'day_summary') {
@@ -1266,6 +1452,16 @@ import BendUI from './ui_bend.mjs';
         case 'urgent':
           this.tone(1046, 0.055, 'square', 0.075, 0);
           this.tone(1175, 0.07, 'square', 0.075, 0.07);
+          break;
+        case 'steal_alarm':
+          this.tone(660, 0.11, 'sawtooth', 0.11, 0, 990);
+          this.tone(880, 0.13, 'sawtooth', 0.12, 0.12, 1320);
+          this.tone(660, 0.11, 'sawtooth', 0.11, 0.26, 990);
+          break;
+        case 'chime_hit':
+          this.tone(587, 0.12, 'triangle', 0.15, 0);
+          this.tone(784, 0.14, 'triangle', 0.15, 0.09);
+          this.tone(1046, 0.26, 'sine', 0.16, 0.18);
           break;
         case 'buzzer':
           this.tone(155, 0.28, 'sawtooth', 0.11, 0, 120);
@@ -1680,6 +1876,7 @@ import BendUI from './ui_bend.mjs';
     assetsReady: false,
     lastMusicKey: '',
     lastVoiceGameIntro: '',
+    maratonRulesToken: '',
     pollTimer: null,
     toastTimer: null,
     drafts: Object.create(null),
@@ -1809,65 +2006,6 @@ import BendUI from './ui_bend.mjs';
   function buildDreamCrownMiniSvg(cls = 'dream-pill-icon') {
     return svgEl('svg', { viewBox: '0 0 24 24', class: cls, fill: 'currentColor', 'aria-hidden': 'true' },
       svgEl('path', { d: 'M3 18l1.6-10 4.6 4 2.8-5.5 2.8 5.5 4.6-4L21 18H3zm1 2h16v2H4v-2z' }));
-  }
-
-  function apkDownloadUrl() {
-    const params = new URLSearchParams(window.location.search);
-    const publicBase = sanitizeServerBase(params.get('public'));
-    const proto = window.location.protocol === 'https:' ? 'https:' : 'http:';
-    const base = publicBase || app.serverBase || `${proto}//${window.location.host}`;
-    return `${base.replace(/\/+$/, '')}/download/party-pack-bend.apk`;
-  }
-
-  let apkQrDialogEl = null;
-  function ensureApkQrDialog() {
-    if (apkQrDialogEl && document.body.contains(apkQrDialogEl)) return apkQrDialogEl;
-    const dlg = el('dialog', { id: 'apk-qr-dialog', class: 'dream-lightbox apk-qr-dialog', closedby: 'any', 'aria-label': t('apkDialogTitle') });
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      let pressedOutside = false;
-      const isOutside = (e) => {
-        const r = dlg.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      dlg.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
-      dlg.addEventListener('pointerup', (e) => { if (pressedOutside && isOutside(e)) dlg.close(); });
-    }
-    document.body.appendChild(dlg);
-    apkQrDialogEl = dlg;
-    return dlg;
-  }
-
-  function openApkQrDialog() {
-    const dlg = ensureApkQrDialog();
-    const url = apkDownloadUrl();
-    const displayUrl = url.replace(/^https?:\/\//, '');
-    dlg.setAttribute('aria-label', t('apkDialogTitle'));
-    const closeBtn = el('button', {
-      type: 'submit',
-      class: 'btn btn-secondary btn-chip',
-      autofocus: true,
-      text: `✕ ${t('apkClose')}`
-    });
-    const header = el('form', { method: 'dialog', class: 'dream-lightbox-head' },
-      el('div', { class: 'badge-row' },
-        el('span', { class: 'pill pill-teal', text: t('apkCardBadge') }),
-        el('strong', { class: 'apk-dialog-title', text: t('apkDialogTitle') })
-      ),
-      closeBtn
-    );
-    const body = el('div', { class: 'apk-dialog-body' },
-      el('p', { class: 'apk-dialog-desc', text: t('apkDialogBody') }),
-      el('div', { class: 'qr-frame apk-qr-frame-lg' }, buildQrSvg(url, `${t('apkDialogTitle')} ${url}`)),
-      el('p', { class: 'join-url-hint apk-url-hint', text: displayUrl }),
-      el('a', {
-        href: url,
-        download: 'party-pack-bend.apk',
-        class: 'btn btn-primary btn-block'
-      }, `⬇ ${t('apkDownloadBtn')}`),
-      el('p', { class: 'small-note apk-install-note', text: t('apkInstallHint') })
-    );
-    replaceChildrenSafe(dlg, header, body);
-    if (!dlg.open) dlg.showModal();
   }
 
   function openDreamLightbox({ image, num, whisper, ownerLabel, isStoryteller, isPhantom, voteSummary }) {
@@ -2343,6 +2481,21 @@ import BendUI from './ui_bend.mjs';
         if (ph === 'vote') return 'dream_deck_vote';
         if (ph === 'reveal') return 'reveal_time';
         break;
+      case 'maraton':
+        if (ph === 'pick_cat') return '';
+        if (ph === 'answer') {
+          const rTok = `${app.room}|maraton`;
+          if (app.maratonRulesToken !== rTok) {
+            app.maratonRulesToken = rTok;
+            return 'maraton_rules';
+          }
+          return '';
+        }
+        if (ph === 'steal') return 'maraton_steal';
+        if (ph === 'reveal') {
+          return asStr(v.outcome) === 'ignorancia' ? 'maraton_ignorancia' : 'reveal_time';
+        }
+        break;
       default:
         break;
     }
@@ -2395,7 +2548,7 @@ import BendUI from './ui_bend.mjs';
       }
 
       const v = st.view || {};
-      const timerToken = `${asStr(st.game_id)}|${asStr(st.phase)}|${asNum(st.round)}|${asStr(v.cursor)}|${asStr(v.slide_num)}`;
+      const timerToken = `${asStr(st.game_id)}|${asStr(st.phase)}|${asNum(st.round)}|${asStr(v.turn)}|${asStr(v.cursor)}|${asStr(v.slide_num)}`;
       if (timerToken !== app.lastTimerPhaseToken) {
         app.lastTimerPhaseToken = timerToken;
         app.firedTimerAlerts = Object.create(null);
@@ -2453,6 +2606,7 @@ import BendUI from './ui_bend.mjs';
 
     if (ph === 'lobby' || gid === 'lobby') {
       app.lastVoiceGameIntro = '';
+      app.maratonRulesToken = '';
     }
 
     updateTvMusic(st);
@@ -2470,10 +2624,13 @@ import BendUI from './ui_bend.mjs';
       if (phaseChanged && (prevPh === 'lobby' || asStr(prev.game_id) === 'lobby') && ph !== 'lobby' && gid !== 'lobby') {
         SFX.play('start');
         playedStartSfx = true;
+      } else if (gid === 'maraton' && phaseChanged && ph === 'steal') {
+        SFX.play('steal_alarm');
+        playedVoteSfx = true;
       } else if (phaseChanged && (ph === 'vote' || ph === 'guess' || ph === 'awards')) {
         SFX.play('vote');
         playedVoteSfx = true;
-      } else if (bendCue) {
+      } else if (bendCue && !(gid === 'maraton' && ph === 'reveal')) {
         SFX.play(bendCue);
       } else if (submittedCount > app.lastCounts.submitted && ph !== 'lobby') {
         SFX.play((ph === 'vote' || ph === 'guess' || ph === 'awards') ? 'vote' : 'submit');
@@ -2491,7 +2648,7 @@ import BendUI from './ui_bend.mjs';
       if (asNum(v.selfish_count) > app.lastCounts.selfish && bendCue !== 'buzzer') SFX.play('buzzer');
     }
 
-    const phaseKey = `${gid}|${ph}|${st.round}|${v.cursor ?? ''}|${v.slide_num ?? ''}`;
+    const phaseKey = `${gid}|${ph}|${st.round}|${v.turn ?? ''}|${v.cursor ?? ''}|${v.slide_num ?? ''}|${asStr(v.outcome)}`;
     if (phaseKey !== app.lastPhaseEventKey) {
       app.lastPhaseEventKey = phaseKey;
       let speech = '';
@@ -2503,10 +2660,28 @@ import BendUI from './ui_bend.mjs';
 
       if (ph === 'gameover') {
         app.lastVoiceGameIntro = '';
-        if (bendCue !== 'fanfare') SFX.play('fanfare');
-        const winner = asStr(v.winner_name);
-        const fallback = speech || (winner ? t('winnerBanner', { name: winner }) : t('gameOverTitle'));
-        VOICE.playClip(voiceKey || 'winner_fanfare', dedupToken, fallback, app.lang);
+        app.maratonRulesToken = '';
+        if (gid === 'maraton' && v.ignorancia_won) {
+          SFX.play('buzzer');
+          VOICE.playClip('maraton_ignorancia', dedupToken, t('maratonIgnoranciaWins'), app.lang);
+        } else {
+          if (bendCue !== 'fanfare') SFX.play('fanfare');
+          const winner = asStr(v.winner_name);
+          const fallback = speech || (winner ? t('winnerBanner', { name: winner }) : t('gameOverTitle'));
+          VOICE.playClip(voiceKey || 'winner_fanfare', dedupToken, fallback, app.lang);
+        }
+      } else if (gid === 'maraton' && ph === 'reveal') {
+        const out = asStr(v.outcome);
+        if (out === 'ignorancia') {
+          SFX.play('buzzer');
+          VOICE.playClip('maraton_ignorancia', dedupToken, t('maratonOutIgnorancia'), app.lang);
+        } else if (out === 'solo_hit' || out === 'choice_hit' || out === 'stolen') {
+          SFX.play('chime_hit');
+          VOICE.playClip(voiceKey || 'reveal_time', dedupToken, speech, app.lang);
+        } else {
+          SFX.play('reveal');
+          VOICE.playClip(voiceKey || 'reveal_time', dedupToken, speech, app.lang);
+        }
       } else if (ph === 'reveal' || ph === 'boomerang' || ph === 'day_summary') {
         if (bendCue !== 'reveal') SFX.play('reveal');
         const fallback = speech || asStr(v.prompt || v.title || v.secret_word || '');
@@ -2580,14 +2755,27 @@ import BendUI from './ui_bend.mjs';
       }
       if (gid === 'dream_deck') {
         parts.push(`ist:${v.is_storyteller ? 1 : 0}`);
-        if (ph === 'decoy') parts.push(`hs:${v.has_submitted ? 1 : 0}`);
+        if (ph === 'decoy') parts.push(`hs:${v.has_submitted ? 1 : 0}`, `ids:${v.is_decoy_submitter === false ? 0 : 1}`);
         if (ph === 'vote') parts.push(`hv:${v.has_voted ? 1 : 0}`, `tc:${asArr(v.table_cards).length}`);
         if (ph === 'clue') parts.push(`hn:${asArr(v.hand).length}`);
+      }
+      if (gid === 'maraton') {
+        const myTried = myPid && asArr(v.thieves_tried).map(String).includes(String(myPid)) ? 1 : 0;
+        parts.push(
+          `tn:${v.turn ?? 0}`,
+          `act:${v.is_active ? 1 : 0}`,
+          `os:${v.options_shown ? 1 : 0}`,
+          `el:${v.elim_idx ?? -1}`,
+          `cs:${v.can_steal ? 1 : 0}`,
+          `out:${asStr(v.outcome)}`,
+          `ttm:${myTried}`
+        );
       }
       // NOTE: Deliberately EXCLUDE live feeds from screen key:
       // clue_babble (clues, guesses), slide_sabotage (cheers, groans, current_slide),
       // chores_from_hell (family_score, selfish_count, selfish_alert, partner_clue, recent_feed),
-      // dream_deck (submitted_count, votes_count, needed_count).
+      // dream_deck (submitted_count, votes_count, needed_count),
+      // maraton (goal during turn 0 pick_cat, thieves_tried count on TV steal).
     } else {
       if (v.cursor !== undefined) parts.push(`c:${v.cursor}`);
       if (v.stage !== undefined) parts.push(`st:${v.stage}`);
@@ -2598,28 +2786,442 @@ import BendUI from './ui_bend.mjs';
       if (gid === 'dream_deck' && ph === 'vote') {
         parts.push(`tc:${asArr(v.table_cards).length}`);
       }
+      if (gid === 'maraton') {
+        parts.push(
+          `tn:${v.turn ?? 0}`,
+          `os:${v.options_shown ? 1 : 0}`,
+          `el:${v.elim_idx ?? -1}`,
+          `out:${asStr(v.outcome)}`,
+          `g:${v.goal ?? 42}`
+        );
+      }
     }
     return parts.join('|');
   }
 
   /* ------------------------------------------------------------------ */
-  /* 10. Shared UI Components                                           */
+  /* 10. Shared UI Components & Bespoke Bilingual Vector Lockups        */
   /* ------------------------------------------------------------------ */
+  function playerDensity(count) {
+    const n = asNum(count, 0);
+    if (n <= 0) return 'empty';
+    if (n <= 8) return 'few';
+    if (n <= 16) return 'medium';
+    return 'crowd';
+  }
+
+  function shortName(name, maxLen = 8) {
+    const s = asStr(name, '?').trim();
+    return s.length > maxLen ? `${s.slice(0, maxLen - 1)}…` : s;
+  }
+
+  function capCrowdGrid(items, isTv, maxTv = 12, prioritizeFn = null) {
+    const list = asArr(items);
+    if (!isTv || list.length <= 8) {
+      return { visible: list, overflow: 0, isCrowd: false };
+    }
+    if (list.length <= maxTv) {
+      return { visible: list, overflow: 0, isCrowd: true };
+    }
+    let chosen = list;
+    if (typeof prioritizeFn === 'function') {
+      const prio = [];
+      const rest = [];
+      list.forEach((item) => (prioritizeFn(item) ? prio.push(item) : rest.push(item)));
+      chosen = [...prio, ...rest].slice(0, maxTv);
+    } else {
+      chosen = list.slice(0, maxTv);
+    }
+    return { visible: chosen, overflow: Math.max(0, list.length - chosen.length), isCrowd: true };
+  }
+
+  function buildHubPlayerDock(players, newIds = null) {
+    const list = asArr(players);
+    const density = playerDensity(list.length);
+    if (!list.length) {
+      return el('div', { id: 'live-players-grid', class: 'hub-player-list', dataset: { density: 'empty' } },
+        el('p', { class: 'hub-player-empty hub-empty-msg', text: t('hubEmptyMsg') })
+      );
+    }
+    const isCompact = density === 'medium';
+    const isCrowd = density === 'crowd';
+    return el('div', { id: 'live-players-grid', class: 'hub-player-list', dataset: { density } },
+      list.map((p) => {
+        const pid = asStr(p.id || p.name);
+        const cls = ['hub-player-chip'];
+        if (p.is_vip) cls.push('is-vip');
+        if (isCompact) cls.push('is-compact');
+        if (isCrowd) cls.push('is-crowd');
+        if (!newIds || newIds.has(pid)) cls.push('as-chip-in');
+        const label = isCrowd ? shortName(p.name, 8) : asStr(p.name, '?');
+        return el('div', { class: cls.join(' '), dataset: { playerId: pid }, title: asStr(p.name) },
+          buildAvatarDot(p, 'hub-chip-avatar'),
+          el('span', { class: 'hub-chip-name', text: label }),
+          p.is_vip ? el('span', { class: 'hub-vip-crown', 'aria-label': t('vipBadge'), text: '👑' }) : null
+        );
+      })
+    );
+  }
+
   function buildPlayerChips(players, showSubmitted = false, showScore = false, isLobby = false, newIds = null) {
-    return el('div', { class: 'players-grid', id: 'live-players-grid' },
-      asArr(players).map((p) => {
+    const list = asArr(players);
+    const density = playerDensity(list.length);
+    const isCrowd = density === 'crowd';
+    return el('div', { class: `players-grid ${density !== 'few' ? `is-${density}` : ''}`.trim(), id: 'live-players-grid', dataset: { density } },
+      list.map((p) => {
         const cls = ['player-chip'];
         if (showSubmitted && p.submitted) cls.push('is-done');
         if (p.is_vip) cls.push('is-vip');
+        if (isCrowd) cls.push('is-crowd');
         if (isLobby && (!newIds || newIds.has(asStr(p.id || p.name)))) cls.push('as-chip-in');
         return el('div', { class: cls.join(' '), dataset: { playerId: asStr(p.id || p.name) } },
-          buildAvatarDot(p, '', { inlineSize: '1.9rem', blockSize: '1.9rem', fontSize: '1rem' }),
-          el('span', { text: asStr(p.name, '?') }),
-          p.is_vip ? el('span', { class: 'pill pill-amber', style: { fontSize: '0.68rem', paddingInline: '0.45rem' }, text: t('vipBadge') }) : null,
+          buildAvatarDot(p, '', { inlineSize: isCrowd ? '1.45rem' : '1.9rem', blockSize: isCrowd ? '1.45rem' : '1.9rem', fontSize: isCrowd ? '0.82rem' : '1rem' }),
+          el('span', { text: isCrowd ? shortName(p.name, 8) : asStr(p.name, '?') }),
+          p.is_vip && !isCrowd ? el('span', { class: 'pill pill-amber', style: { fontSize: '0.68rem', paddingInline: '0.45rem' }, text: t('vipBadge') }) : null,
+          p.is_vip && isCrowd ? el('span', { 'aria-label': t('vipBadge'), text: '👑' }) : null,
           showSubmitted && p.submitted ? el('span', { 'aria-label': t('submitted'), text: '✅' }) : null,
           showScore ? el('span', { class: 'player-chip-score', text: String(asNum(p.score)) }) : null
         );
       })
+    );
+  }
+
+  let logoSvgUid = 0;
+
+  function buildPackCrestSvg(lang = app.lang) {
+    const uid = ++logoSvgUid;
+    const isEs = lang === 'es';
+    const label = isEs ? 'FIESTA PACK BEND' : 'PARTY PACK BEND';
+    const gradId = `crest-grad-${uid}`;
+    return svgEl('svg', {
+      viewBox: '0 0 280 56',
+      width: 280,
+      height: 56,
+      class: 'pack-crest-svg',
+      role: 'img',
+      'aria-label': label
+    },
+      svgEl('defs', null,
+        svgEl('linearGradient', { id: gradId, x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
+          svgEl('stop', { offset: '0%', 'stop-color': '#fef08a' }),
+          svgEl('stop', { offset: '55%', 'stop-color': '#f59e0b' }),
+          svgEl('stop', { offset: '100%', 'stop-color': '#f04e23' })
+        )
+      ),
+      svgEl('path', { d: 'M12,12 L268,8 L272,44 L8,48 Z', fill: '#1b0f2e', stroke: '#fde047', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }),
+      svgEl('polygon', { points: '18,28 24,22 30,28 24,34', fill: '#d4ff3f' }),
+      svgEl('polygon', { points: '250,26 256,20 262,26 256,32', fill: '#ec4899' }),
+      svgEl('text', {
+        x: 140,
+        y: 35,
+        'text-anchor': 'middle',
+        'font-family': "'Luckiest Guy', 'Fredoka', sans-serif",
+        'font-size': isEs ? 22 : 23,
+        'letter-spacing': 1.2,
+        fill: '#070606',
+        transform: 'translate(2.5 2.5)'
+      }, label),
+      svgEl('text', {
+        x: 140,
+        y: 35,
+        'text-anchor': 'middle',
+        'font-family': "'Luckiest Guy', 'Fredoka', sans-serif",
+        'font-size': isEs ? 22 : 23,
+        'letter-spacing': 1.2,
+        fill: `url(#${gradId})`,
+        stroke: '#070606',
+        'stroke-width': 3.5,
+        'paint-order': 'stroke',
+        'stroke-linejoin': 'round'
+      }, label)
+    );
+  }
+
+  function buildGameLogoSvg(gid, lang = app.lang, compact = false) {
+    const uid = ++logoSvgUid;
+    const isEs = lang === 'es';
+    const g = `gl-${gid}-${uid}`;
+    const cls = `game-logo-svg game-logo-${gid}${compact ? ' is-compact' : ''}`;
+    const SPECS = {
+      quip_clash: {
+        en: 'QUIP CLASH', es: 'DUELO DE INGENIO',
+        font: "'Luckiest Guy', sans-serif", szEn: 52, szEs: 36, tilt: -2,
+        c1: '#fff3a0', c2: '#fbbf24', c3: '#f97316', ink: '#181330', shadow: '#0d091b',
+        bg: () => [
+          svgEl('polygon', { points: '24,48 56,18 96,26 124,10 176,22 210,8 258,22 308,10 342,26 394,16 378,52 396,76 332,74 282,88 228,74 172,88 124,72 62,84 44,58', fill: '#ef4444', stroke: '#181330', 'stroke-width': 4, 'stroke-linejoin': 'round' }),
+          svgEl('path', { d: 'M30,44 Q28,18 68,18 L112,18 L86,52 Z', fill: '#38bdf8', stroke: '#181330', 'stroke-width': 3, opacity: 0.9 }),
+          svgEl('path', { d: 'M390,48 Q392,78 348,78 L312,78 L338,42 Z', fill: '#fde047', stroke: '#181330', 'stroke-width': 3, opacity: 0.9 })
+        ]
+      },
+      bluffalo: {
+        en: 'BLUFFALO', es: 'BÚFALO MENTIRAS',
+        font: "'Shrikhand', serif", szEn: 54, szEs: 36, tilt: 0,
+        c1: '#fef3c7', c2: '#fb923c', c3: '#e11d48', ink: '#2d0a1e', shadow: '#160410',
+        bg: () => [
+          svgEl('rect', { x: 26, y: 14, width: 368, height: 68, rx: 34, fill: '#4c0519', stroke: '#fbbf24', 'stroke-width': 4 }),
+          svgEl('line', { x1: 48, y1: 24, x2: 372, y2: 24, stroke: '#fde68a', 'stroke-width': 2, 'stroke-dasharray': '8 8', opacity: 0.75 }),
+          svgEl('line', { x1: 48, y1: 72, x2: 372, y2: 72, stroke: '#fde68a', 'stroke-width': 2, 'stroke-dasharray': '8 8', opacity: 0.75 }),
+          svgEl('polygon', { points: '48,48 56,40 64,48 56,56', fill: '#fde047', stroke: '#2d0a1e', 'stroke-width': 2 }),
+          svgEl('polygon', { points: '356,48 364,40 372,48 364,56', fill: '#fde047', stroke: '#2d0a1e', 'stroke-width': 2 })
+        ]
+      },
+      doodle_duel: {
+        en: 'DOODLE DUEL', es: 'DUELO GARABATOS',
+        font: "'Bangers', sans-serif", szEn: 60, szEs: 46, tilt: -3,
+        c1: '#fef08a', c2: '#facc15', c3: '#f97316', ink: '#0a0a0a', shadow: '#0284c7',
+        bg: () => [
+          svgEl('polygon', { points: '14,48 52,20 74,34 114,8 148,26 196,4 236,24 294,6 322,28 372,10 384,36 410,50 372,72 350,86 298,74 256,92 204,76 150,90 108,74 58,86 42,64', fill: '#22d3ee', stroke: '#0a0a0a', 'stroke-width': 4, 'stroke-linejoin': 'miter' }),
+          svgEl('path', { d: 'M30,82 L106,14 M314,82 L390,14', stroke: '#f43f5e', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.72 })
+        ]
+      },
+      vibe_scale: {
+        en: 'VIBE SCALE', es: 'ESCALA DE VIBRA',
+        font: "'Boogaloo', sans-serif", szEn: 56, szEs: 42, tilt: 0,
+        c1: '#a7f3d0', c2: '#2dd4bf', c3: '#d4ff3f', ink: '#0f172a', shadow: '#042f2e',
+        bg: () => [
+          svgEl('path', { d: 'M46,78 A164,62 0 0 1 374,78', fill: '#0f2f36', stroke: '#0f172a', 'stroke-width': 5 }),
+          svgEl('path', { d: 'M72,72 A138,48 0 0 1 178,28', fill: 'none', stroke: '#f04e23', 'stroke-width': 9 }),
+          svgEl('path', { d: 'M182,27 A138,48 0 0 1 242,27', fill: 'none', stroke: '#facc15', 'stroke-width': 9 }),
+          svgEl('path', { d: 'M246,28 A138,48 0 0 1 348,72', fill: 'none', stroke: '#22c55e', 'stroke-width': 9 })
+        ]
+      },
+      slide_sabotage: {
+        en: 'SLIDE SABOTAGE', es: 'SABOTAJE DIAPOS',
+        font: "'Archivo Black', sans-serif", szEn: 36, szEs: 36, tilt: -1,
+        c1: '#ffffff', c2: '#bae6fd', c3: '#38bdf8', ink: '#0f172a', shadow: '#1e293b',
+        bg: () => [
+          svgEl('polygon', { points: '24,18 398,10 388,82 14,88', fill: '#0f172a', stroke: '#38bdf8', 'stroke-width': 3.5 }),
+          svgEl('rect', { x: 30, y: 12, width: 66, height: 18, rx: 4, fill: '#ef4444' }),
+          svgEl('text', { x: 63, y: 25, 'text-anchor': 'middle', 'font-family': "'Space Mono', monospace", 'font-size': 10, 'font-weight': 700, fill: '#fff' }, isEs ? 'EN VIVO' : 'ON AIR'),
+          svgEl('polygon', { points: '356,14 374,14 362,40 378,40 344,76 352,48 338,48', fill: '#facc15', opacity: 0.9 })
+        ]
+      },
+      clue_babble: {
+        en: 'CLUE BABBLE', es: 'CHARLA DE PISTAS',
+        font: "'Patrick Hand', cursive", szEn: 52, szEs: 40, tilt: 1.5,
+        c1: '#fffbeb', c2: '#fde68a', c3: '#fb923c', ink: '#292524', shadow: '#78350f',
+        bg: () => [
+          svgEl('rect', { x: 24, y: 16, width: 170, height: 64, rx: 8, fill: '#fef3c7', stroke: '#292524', 'stroke-width': 3.5, transform: 'rotate(-2 109 48)' }),
+          svgEl('rect', { x: 198, y: 14, width: 196, height: 64, rx: 8, fill: '#ccfbf1', stroke: '#292524', 'stroke-width': 3.5, transform: 'rotate(1.8 296 46)' }),
+          svgEl('circle', { cx: 44, cy: 26, r: 6, fill: '#ef4444', stroke: '#292524', 'stroke-width': 2 }),
+          svgEl('circle', { cx: 374, cy: 24, r: 6, fill: '#f59e0b', stroke: '#292524', 'stroke-width': 2 })
+        ]
+      },
+      flea_market: {
+        en: 'FLEA MARKET', es: 'MERCADO LOCO',
+        font: "'Rye', serif", szEn: 36, szEs: 36, tilt: 0,
+        c1: '#fffbeb', c2: '#fcd34d', c3: '#f59e0b', ink: '#450a0a', shadow: '#2d0606',
+        bg: () => [
+          svgEl('polygon', { points: '8,28 38,48 8,70 42,70 42,28', fill: '#991b1b', stroke: '#fde047', 'stroke-width': 2 }),
+          svgEl('polygon', { points: '412,28 382,48 412,70 378,70 378,28', fill: '#991b1b', stroke: '#fde047', 'stroke-width': 2 }),
+          svgEl('rect', { x: 34, y: 14, width: 352, height: 68, rx: 10, fill: '#7f1d1d', stroke: '#fbbf24', 'stroke-width': 4 }),
+          svgEl('path', { d: 'M34,26 Q64,8 94,26 Q124,8 154,26 Q184,8 214,26 Q244,8 274,26 Q304,8 334,26 Q360,10 386,26', fill: 'none', stroke: '#fef08a', 'stroke-width': 2.5 })
+        ]
+      },
+      housemate_chaos: {
+        en: 'HOUSEMATE CHAOS', es: 'CAOS DE ROOMIES',
+        font: "'Righteous', sans-serif", szEn: 36, szEs: 36, tilt: 0,
+        c1: '#fdf2f8', c2: '#f472b6', c3: '#22d3ee', ink: '#1e1b4b', shadow: '#0f0a2e',
+        bg: () => [
+          svgEl('rect', { x: 18, y: 14, width: 384, height: 68, rx: 34, fill: '#1e1b4b', stroke: '#f472b6', 'stroke-width': 4 }),
+          svgEl('rect', { x: 24, y: 20, width: 372, height: 56, rx: 28, fill: 'none', stroke: '#22d3ee', 'stroke-width': 2, opacity: 0.78 }),
+          svgEl('circle', { cx: 46, cy: 34, r: 6.5, fill: '#ef4444' })
+        ]
+      },
+      sort_sprint: {
+        en: 'SORT SPRINT', es: 'CARRERA ORDEN',
+        font: "'Bungee Shade', sans-serif", szEn: 34, szEs: 31, tilt: 0,
+        c1: '#67e8f9', c2: '#facc15', c3: '#fb923c', ink: '#0f172a', shadow: '#020617',
+        bg: () => [
+          svgEl('polygon', { points: '12,48 44,14 376,14 408,48 376,82 44,82', fill: '#1e293b', stroke: '#facc15', 'stroke-width': 4, 'stroke-linejoin': 'round' }),
+          svgEl('path', { d: 'M32,14 L48,14 L26,48 L48,82 L32,82 L12,48 Z', fill: '#facc15' }),
+          svgEl('path', { d: 'M388,14 L372,14 L394,48 L372,82 L388,82 L408,48 Z', fill: '#facc15' })
+        ]
+      },
+      chores_from_hell: {
+        en: 'CHORES FROM HELL', es: 'TAREAS DEL CAOS',
+        font: "'Emilys Candy', serif", szEn: 33, szEs: 36, tilt: -1,
+        c1: '#fef08a', c2: '#fb923c', c3: '#ef4444', ink: '#290d0a', shadow: '#1c0605',
+        bg: () => [
+          svgEl('path', { d: 'M140,26 L124,4 L162,18 Z M280,26 L296,4 L258,18 Z', fill: '#dc2626', stroke: '#290d0a', 'stroke-width': 3 }),
+          svgEl('rect', { x: 20, y: 18, width: 380, height: 62, rx: 18, fill: '#450a0a', stroke: '#fde047', 'stroke-width': 3.5 }),
+          svgEl('circle', { cx: 38, cy: 49, r: 5, fill: '#facc15' }),
+          svgEl('circle', { cx: 382, cy: 49, r: 5, fill: '#facc15' })
+        ]
+      },
+      dream_deck: {
+        en: 'DREAM DECK', es: 'BARAJA DE SUEÑOS',
+        font: "'Cinzel Decorative', serif", szEn: 38, szEs: 29, tilt: 0,
+        c1: '#fefce8', c2: '#f5d061', c3: '#d4a24c', ink: '#140b2e', shadow: '#090418',
+        bg: () => [
+          svgEl('ellipse', { cx: 210, cy: 48, rx: 188, ry: 36, fill: '#1e1042', stroke: '#e8b954', 'stroke-width': 3 }),
+          svgEl('path', { d: 'M52,32 A16,16 0 1,0 52,64 A12,12 0 1,1 52,32 Z', fill: '#f5c96b' }),
+          svgEl('path', { d: 'M370,34 L374,44 L384,48 L374,52 L370,62 L366,52 L356,48 L366,44 Z', fill: '#fde68a' })
+        ]
+      },
+      maraton: {
+        en: 'MARATÓN', es: 'MARATÓN',
+        font: "'Luckiest Guy', sans-serif", szEn: 56, szEs: 56, tilt: -1,
+        c1: '#fef08a', c2: '#f59e0b', c3: '#ec4899', ink: '#1b0f2e', shadow: '#0e061c',
+        bg: () => {
+          const flags = [];
+          const cols = ['#ec4899', '#f59e0b', '#06b6d4', '#84cc16', '#f97316', '#a855f7'];
+          for (let i = 0; i < 10; i++) {
+            const x = 36 + i * 35;
+            flags.push(svgEl('polygon', { points: `${x},8 ${x + 32},8 ${x + 16},32`, fill: cols[i % cols.length], stroke: '#1b0f2e', 'stroke-width': 2 }));
+          }
+          const checks = [];
+          for (let i = 0; i < 14; i++) {
+            checks.push(svgEl('rect', { x: 46 + i * 24, y: 74, width: 12, height: 8, fill: i % 2 === 0 ? '#fff' : '#1b0f2e' }));
+            checks.push(svgEl('rect', { x: 58 + i * 24, y: 82, width: 12, height: 8, fill: i % 2 === 0 ? '#fff' : '#1b0f2e' }));
+          }
+          return [
+            ...flags,
+            svgEl('rect', { x: 30, y: 16, width: 360, height: 60, rx: 14, fill: '#2e1065', stroke: '#fde047', 'stroke-width': 4 }),
+            ...checks
+          ];
+        }
+      }
+    };
+    const spec = SPECS[gid] || SPECS.quip_clash;
+    const label = isEs ? spec.es : spec.en;
+    const fontSize = isEs ? spec.szEs : spec.szEn;
+    const textY = gid === 'maraton' ? 62 : 63;
+    const transform = spec.tilt ? `rotate(${spec.tilt} 210 48)` : null;
+    const nodes = [
+      svgEl('defs', null,
+        svgEl('linearGradient', { id: g, x1: '0%', y1: '0%', x2: '0%', y2: '100%' },
+          svgEl('stop', { offset: '0%', 'stop-color': spec.c1 }),
+          svgEl('stop', { offset: '55%', 'stop-color': spec.c2 }),
+          svgEl('stop', { offset: '100%', 'stop-color': spec.c3 })
+        )
+      ),
+      svgEl('g', { transform },
+        ...spec.bg(),
+        svgEl('text', {
+          x: 210,
+          y: textY,
+          'text-anchor': 'middle',
+          'font-family': spec.font,
+          'font-size': fontSize,
+          'letter-spacing': 1,
+          fill: spec.shadow,
+          transform: 'translate(3.5 3.5)'
+        }, label),
+        svgEl('text', {
+          x: 210,
+          y: textY,
+          'text-anchor': 'middle',
+          'font-family': spec.font,
+          'font-size': fontSize,
+          'letter-spacing': 1,
+          fill: `url(#${g})`,
+          stroke: spec.ink,
+          'stroke-width': 5.5,
+          'paint-order': 'stroke',
+          'stroke-linejoin': 'round'
+        }, label)
+      )
+    ];
+    if (gid === 'maraton' && !compact) {
+      nodes.push(svgEl('text', {
+        x: 210,
+        y: 94,
+        'text-anchor': 'middle',
+        'font-family': "'Space Mono', monospace",
+        'font-size': 10,
+        'font-weight': 700,
+        'letter-spacing': 1.5,
+        fill: '#fef08a'
+      }, isEs ? 'CARRERA DE 42 KM' : '42 KM TRIVIA RACE'));
+    }
+    return svgEl('svg', {
+      viewBox: '0 0 420 96',
+      width: 420,
+      height: 96,
+      class: cls,
+      role: 'img',
+      'aria-label': label
+    }, ...nodes);
+  }
+
+  function buildComicBurstSvg(label, variant = 'pow', extraCls = '') {
+    const fills = {
+      pow: { outer: '#facc15', inner: '#ef4444', ink: '#11100f', txt: '#ffffff' },
+      ko: { outer: '#ef4444', inner: '#fde047', ink: '#11100f', txt: '#11100f' },
+      zap: { outer: '#22d3ee', inner: '#facc15', ink: '#11100f', txt: '#11100f' },
+      sweep: { outer: '#d4ff3f', inner: '#f97316', ink: '#11100f', txt: '#ffffff' }
+    };
+    const pal = fills[variant] || fills.pow;
+    return svgEl('svg', {
+      viewBox: '0 0 110 64',
+      class: `comic-burst-svg is-${variant} ${extraCls}`.trim(),
+      role: 'img',
+      'aria-label': label
+    },
+      svgEl('polygon', {
+        points: '55,3 69,18 96,10 88,30 108,38 85,48 92,62 63,54 50,63 38,50 10,58 22,40 2,28 28,22 22,6 45,16',
+        fill: pal.outer,
+        stroke: pal.ink,
+        'stroke-width': 3,
+        'stroke-linejoin': 'round'
+      }),
+      svgEl('polygon', {
+        points: '55,11 66,22 86,16 80,31 94,37 78,44 82,53 62,48 52,55 42,45 22,50 30,37 16,30 35,25 32,14 48,21',
+        fill: pal.inner
+      }),
+      svgEl('text', {
+        x: 55,
+        y: 38,
+        'text-anchor': 'middle',
+        'font-family': "'Bangers', 'Luckiest Guy', sans-serif",
+        'font-size': label.length > 6 ? 15 : 20,
+        'letter-spacing': 0.8,
+        fill: pal.txt,
+        stroke: pal.ink,
+        'stroke-width': 3.5,
+        'paint-order': 'stroke'
+      }, label)
+    );
+  }
+
+  function buildBoomerangCrestSvg(lang = app.lang) {
+    const label = lang === 'es' ? '¡BUMERÁN!' : 'BOOMERANG!';
+    return svgEl('svg', {
+      viewBox: '0 0 148 44',
+      class: 'hc-boomerang-crest-svg',
+      role: 'img',
+      'aria-label': label
+    },
+      svgEl('path', { d: 'M12,30 Q30,4 74,10 Q118,16 136,6 Q116,28 74,26 Q34,24 12,30 Z', fill: '#fbbf24', stroke: '#1e1b4b', 'stroke-width': 3 }),
+      svgEl('path', { d: 'M24,26 Q66,12 118,14', fill: 'none', stroke: '#fef9c3', 'stroke-width': 2.2, opacity: 0.9 }),
+      svgEl('text', {
+        x: 74,
+        y: 40,
+        'text-anchor': 'middle',
+        'font-family': "'Righteous', sans-serif",
+        'font-size': 13,
+        'letter-spacing': 1.2,
+        fill: '#fde047',
+        stroke: '#1e1b4b',
+        'stroke-width': 3,
+        'paint-order': 'stroke'
+      }, label)
+    );
+  }
+
+  function buildSirenImpSvg(active = false) {
+    return svgEl('svg', {
+      viewBox: '0 0 28 28',
+      class: `ch-siren-imp-svg ${active ? 'is-active' : ''}`.trim(),
+      'aria-hidden': 'true'
+    },
+      svgEl('path', { d: 'M6,10 L3,3 L10,7 Z M22,10 L25,3 L18,7 Z', fill: active ? '#ef4444' : '#f97316', stroke: '#1c0605', 'stroke-width': 1.6 }),
+      svgEl('path', { d: 'M6,22 A8,8 0 0 1 22,22 Z', fill: active ? '#dc2626' : '#f59e0b', stroke: '#1c0605', 'stroke-width': 1.8 }),
+      svgEl('rect', { x: 4, y: 21, width: 20, height: 4, rx: 1.5, fill: '#290d0a' }),
+      svgEl('circle', { cx: 11, cy: 16, r: 1.5, fill: '#fef08a' }),
+      svgEl('circle', { cx: 17, cy: 16, r: 1.5, fill: '#fef08a' }),
+      active ? svgEl('path', { d: 'M14,2 L14,6 M2,14 L5,14 M23,14 L26,14', stroke: '#fde047', 'stroke-width': 2, 'stroke-linecap': 'round' }) : null
     );
   }
 
@@ -2676,6 +3278,12 @@ import BendUI from './ui_bend.mjs';
           svgEl('path', { d: 'M13.5 8.5a3.8 3.8 0 1 0 0 6.5 3.1 3.1 0 1 1 0-6.5z', fill: 'currentColor' }),
           svgEl('circle', { cx: 15.2, cy: 7.4, r: 0.75, fill: 'currentColor', stroke: 'none' }),
           svgEl('line', { x1: 8.5, y1: 17.5, x2: 15.5, y2: 17.5 }));
+      case 'maraton':
+        return svgEl('svg', base,
+          svgEl('path', { d: 'M5 21V4' }),
+          svgEl('path', { d: 'M5 5h12l-2 4 2 4H5' }),
+          svgEl('rect', { x: 7.5, y: 7, width: 2.5, height: 2, fill: 'currentColor', stroke: 'none' }),
+          svgEl('rect', { x: 10, y: 9, width: 2.5, height: 2, fill: 'currentColor', stroke: 'none' }));
       case 'chores_from_hell':
       default:
         return svgEl('svg', base,
@@ -2685,89 +3293,85 @@ import BendUI from './ui_bend.mjs';
   }
 
   function buildGameCards(games, selectedGame, onSelect, compactPhone = false) {
-    const list = asArr(games).length
-      ? asArr(games)
-      : GAME_ORDER.map((id) => ({ id, title_en: GAME_META[id].title_en, title_es: GAME_META[id].title_es, pack: GAME_META[id].pack, min_players: GAME_META[id].min }));
-    return el('div', { class: `games-grid ${compactPhone ? 'games-grid-phone' : ''}`, id: 'live-games-grid' },
-      list.map((g, i) => {
+    const serverList = asArr(games);
+    const seen = new Set(serverList.map((g) => asStr(g.id)));
+    const list = serverList.length ? [...serverList] : [];
+    GAME_ORDER.forEach((id) => {
+      if (!seen.has(id)) {
+        const m = GAME_META[id];
+        list.push({ id, title_en: m.title_en, title_es: m.title_es, pack: m.pack, min_players: m.min });
+      }
+    });
+    const gridCls = compactPhone ? 'games-grid games-grid-phone' : 'game-grid';
+    return el('div', { class: gridCls, id: 'live-games-grid' },
+      list.slice(0, 12).map((g, i) => {
         const id = asStr(g.id);
         const meta = GAME_META[id] || { icon: '•', desc_en: '', desc_es: '', pack: 'Party', min: 2 };
+        const styleKey = GAME_STYLE_MAP[id] || 'cartoon';
         const isSel = id === selectedGame;
-        const title = app.lang === 'es' ? asStr(g.title_es, meta.title_es || id) : asStr(g.title_en, meta.title_en || id);
-        const desc = app.lang === 'es' ? meta.desc_es : meta.desc_en;
+        const title = app.lang === 'es'
+          ? asStr(GAME_META_ES[id]?.title || g.title_es, meta.title_es || id)
+          : asStr(g.title_en, meta.title_en || id);
+        const badgeText = id === 'maraton' ? t('newBadge') : genreTag(id);
         const num = String(i + 1).padStart(2, '0');
-        const partyCardUrl = hasPartyAssets() ? asStr(window.PartyAssets.gameCard(id)) : '';
-        const cardUrl = partyCardUrl || (id === 'dream_deck' ? assetUrl('/dream_cards/lobby_card.svg') : '');
-        const descText = compactPhone ? `${desc} · ${t('minPlayers', { n: asNum(g.min_players, meta.min) })}` : desc;
-        if (cardUrl) {
-          const artImg = el('img', {
+        const cardUrl = getGameCardArtUrl(id);
+        const minP = minPlayersForGame(id);
+        const descText = compactPhone ? `${app.lang === 'es' ? meta.desc_es : meta.desc_en} · ${minP}–${asNum(meta.max, 32)}` : '';
+        const artImg = cardUrl
+          ? el('img', {
             class: 'game-card-art',
             src: cardUrl,
             alt: '',
-            decoding: id === 'dream_deck' ? 'sync' : 'async',
-            loading: compactPhone ? 'lazy' : false
-          });
-          if (id === 'dream_deck' && !partyCardUrl && IS_TAURI) {
-            const localCardUrl = dreamLocalFallbackPath('/dream_cards/lobby_card.svg');
-            if (localCardUrl && cardUrl !== localCardUrl) {
-              artImg.addEventListener('error', () => {
-                if (!artImg.dataset.fellBackLocal) {
-                  artImg.dataset.fellBackLocal = '1';
-                  artImg.setAttribute('src', localCardUrl);
-                }
-              }, { once: true });
+            decoding: 'sync',
+            loading: 'eager'
+          })
+          : null;
+        if (artImg && (id === 'dream_deck' || id === 'maraton')) {
+          const localFallback = assetUrl(id === 'maraton' ? '/maraton_art/lobby_card.svg' : '/dream_cards/lobby_card.svg');
+          artImg.addEventListener('error', () => {
+            if (!artImg.dataset.fellBackLocal) {
+              artImg.dataset.fellBackLocal = '1';
+              artImg.setAttribute('src', localFallback);
             }
-          }
+          }, { once: true });
+        }
+        if (cardUrl) {
           return el('button', {
             type: 'button',
-            class: `game-card as-press has-art ${isSel ? 'is-selected' : ''}`,
-            dataset: { gameId: id },
+            class: `game-card as-press has-art ${isSel ? 'selected is-selected' : ''}`.trim(),
+            dataset: { gameId: id, game: id, style: styleKey },
             'aria-pressed': isSel ? 'true' : 'false',
             onClick: () => onSelect(id)
           },
             el('div', { class: 'game-card-media' },
               artImg,
-              el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: isSel ? '● ' + num : num })
+              el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: isSel ? '● ' + num : num }),
+              el('span', { class: `game-card-badge ${id === 'maraton' ? 'is-new' : ''}`.trim(), text: badgeText })
             ),
             el('div', { class: 'game-card-body' },
               el('div', { class: 'game-card-title', text: title }),
-              el('div', { class: 'game-card-desc', text: descText })
+              compactPhone ? el('div', { class: 'game-card-desc', text: descText }) : null
             )
           );
         }
         return el('button', {
           type: 'button',
-          class: `game-card as-press ${isSel ? 'is-selected' : ''}`,
-          dataset: { gameId: id },
+          class: `game-card as-press ${isSel ? 'selected is-selected' : ''}`.trim(),
+          dataset: { gameId: id, game: id, style: styleKey },
           'aria-pressed': isSel ? 'true' : 'false',
           onClick: () => onSelect(id)
         },
           el('div', { class: 'game-card-head' },
             el('span', { class: 'game-card-icon-box', 'aria-hidden': 'true' }, gameIconSvg(id)),
+            el('span', { class: `game-card-badge ${id === 'maraton' ? 'is-new' : ''}`.trim(), text: badgeText }),
             el('span', { class: 'game-index-tag', dataset: { num }, text: isSel ? '● ' + num : num })
           ),
           el('div', { class: 'game-card-body' },
             el('div', { class: 'game-card-title', text: title }),
-            el('div', { class: 'game-card-desc', text: descText })
+            compactPhone ? el('div', { class: 'game-card-desc', text: descText }) : null
           )
         );
-      }),
-      !compactPhone
-        ? el('button', {
-          type: 'button',
-          id: 'tv-apk-slot-btn',
-          class: 'apk-slot-card as-press',
-          'aria-label': `${t('apkDialogTitle')} — ${t('apkCardDesc')}`,
-          onClick: () => openApkQrDialog()
-        },
-          el('span', { class: 'apk-slot-badge', text: t('apkCardBadge') }),
-          el('div', { class: 'apk-slot-qr' }, buildQrSvg(apkDownloadUrl(), `${t('apkDialogTitle')} ${apkDownloadUrl()}`)),
-          el('div', { class: 'apk-slot-body' },
-            el('div', { class: 'apk-slot-title', text: t('apkCardTitle') }),
-            el('div', { class: 'apk-slot-desc', text: t('apkCardDesc') })
-          )
-        )
-        : null
+      })
     );
   }
 
@@ -2999,7 +3603,8 @@ import BendUI from './ui_bend.mjs';
     housemate_chaos: 'REALITY',
     sort_sprint: 'SORT',
     chores_from_hell: 'CHORES',
-    dream_deck: 'DREAMS'
+    dream_deck: 'DREAMS',
+    maraton: 'FIESTA'
   };
 
   const HOST_QUIPS = {
@@ -3058,6 +3663,12 @@ import BendUI from './ui_bend.mjs';
         decoy: ['Pick the card that tricks one friend.'],
         vote: ['Follow your intuition across the velvet.'],
         reveal: ['Every dream leaves a clue behind.']
+      },
+      maraton: {
+        pick_cat: ['Pick your best turf — or dare a ★★★ sprint!', 'La Ignorancia never stops jogging.'],
+        answer: ['Go solo for +2 km, or take options for +1!', 'Trust the memory before peaking at A/B/C/D!'],
+        steal: ['Buzz fast! One km is up for grabs!', 'Steal the spotlight before Ignorancia scores!'],
+        reveal: ['Every kilometer counts on the road to 42!', 'Verified trivia keeps the crown honest.']
       },
       default: {
         any: ['Warm up those thumbs — game night is live!', 'Snacks recommended. Honesty optional.', 'Great vibes detected in the living room.']
@@ -3118,6 +3729,12 @@ import BendUI from './ui_bend.mjs';
         decoy: ['Elige la carta que confunda a alguien.'],
         vote: ['Deja que tu instinto elija en el terciopelo.'],
         reveal: ['Cada sueño deja su señal.']
+      },
+      maraton: {
+        pick_cat: ['¡Elige tu fuerte o arriésgate en ★★★!', 'La Ignorancia no se detiene nunca.'],
+        answer: ['¡Solo vale +2 km, o pide opciones por +1!', '¡Confía en tu memoria antes de ver A/B/C/D!'],
+        steal: ['¡Roba rápido antes que La Ignorancia avance!', '¡1 km gratis para el más veloz!'],
+        reveal: ['¡Cada kilómetro cuenta rumbo a los 42!', 'Datos verificados para jugar con orgullo.']
       },
       default: {
         any: ['¡Calienten pulgares, arrancó la noche de juegos!', 'Botana recomendada. Sinceridad opcional.', 'Buena vibra detectada en la sala.']
@@ -3250,7 +3867,7 @@ import BendUI from './ui_bend.mjs';
   function triggerStageStinger(gid, ph, st) {
     if (ROLE !== 'tv') return;
     const v = (st && st.view) || {};
-    const dedupKey = `${app.room}|${gid}|${ph}|${st.round ?? ''}|${v.cursor ?? ''}|${v.slide_num ?? ''}|${v.day_num ?? ''}|${v.episode ?? ''}|${v.is_sweep ? 1 : 0}|${v.underdog_won ? 1 : 0}|${asStr(v.outcome)}`;
+    const dedupKey = `${app.room}|${gid}|${ph}|${st.round ?? ''}|${v.turn ?? ''}|${v.cursor ?? ''}|${v.slide_num ?? ''}|${v.day_num ?? ''}|${v.episode ?? ''}|${v.is_sweep ? 1 : 0}|${v.underdog_won ? 1 : 0}|${asStr(v.outcome)}`;
     if (dedupKey === app.lastStingerKey) return;
     app.lastStingerKey = dedupKey;
 
@@ -3262,8 +3879,29 @@ import BendUI from './ui_bend.mjs';
     let variant = '';
     let burstKind = '';
 
-    if (gid === 'quip_clash' && ph === 'reveal' && v.is_sweep) {
-      label = es ? '¡ARRASÓ!' : 'QUIP SWEEP!';
+    if (gid === 'maraton' && ph === 'steal') {
+      label = es ? '¡ROBO ABIERTO!' : 'STEAL OPEN!';
+      variant = 'is-vote';
+    } else if (gid === 'maraton' && ph === 'reveal') {
+      const out = asStr(v.outcome);
+      if (out === 'solo_hit') {
+        label = es ? '¡SOLO +2 km!' : 'SOLO +2 km!';
+        variant = 'is-sweep';
+        burstKind = 'sweep';
+      } else if (out === 'choice_hit') {
+        label = es ? '¡ACIERTO +1!' : 'CORRECT +1!';
+        variant = 'is-sweet';
+        burstKind = 'confetti';
+      } else if (out === 'stolen') {
+        label = es ? '¡ROBO +1!' : 'STOLEN +1!';
+        variant = 'is-underdog';
+        burstKind = 'underdog';
+      } else {
+        label = es ? '¡LA IGNORANCIA!' : 'IGNORANCIA!';
+        variant = 'is-underdog';
+      }
+    } else if (gid === 'quip_clash' && ph === 'reveal' && v.is_sweep) {
+      label = es ? '¡ARRASA!' : 'QUIP SWEEP!';
       variant = 'is-sweep';
       burstKind = 'sweep';
     } else if (gid === 'doodle_duel' && ph === 'reveal' && v.underdog_won) {
@@ -3312,9 +3950,11 @@ import BendUI from './ui_bend.mjs';
       variant = 'is-reveal';
       burstKind = 'confetti';
     } else if (ph === 'gameover') {
-      label = es ? '¡CAMPEÓN!' : 'CHAMPION!';
-      variant = 'is-gameover';
-      burstKind = 'gameover';
+      label = (gid === 'maraton' && v.ignorancia_won)
+        ? (es ? '¡LA IGNORANCIA!' : 'IGNORANCIA WINS!')
+        : (es ? '¡CAMPEÓN!' : 'CHAMPION!');
+      variant = (gid === 'maraton' && v.ignorancia_won) ? 'is-underdog' : 'is-gameover';
+      burstKind = (gid === 'maraton' && v.ignorancia_won) ? '' : 'gameover';
     }
 
     if (!label) return;
@@ -3578,6 +4218,7 @@ import BendUI from './ui_bend.mjs';
 
   function buildScoreboard(st, isGameOver) {
     const v = st.view || {};
+    const gid = asStr(st.game_id);
     const standings = asArr(v.standings).length
       ? asArr(v.standings)
       : [...asArr(st.players)].sort((a, b) => asNum(b.score) - asNum(a.score)).map((p, i) => ({ ...p, rank: i + 1 }));
@@ -3585,19 +4226,24 @@ import BendUI from './ui_bend.mjs';
     const winnerName = asStr(v.winner_name, standings[0] ? standings[0].name : '');
     const extraNote = asStr(v.extra_note);
     const me = getMe(st);
+    const ignoWon = gid === 'maraton' && isGameOver && Boolean(v.ignorancia_won);
+    const unitFmt = (score) => (gid === 'maraton' ? `${asNum(score)} km` : t('pts', { n: asNum(score) }));
 
-    // Podium order: 2nd, 1st, 3rd
+    // Podium order: 2nd, 1st, 3rd (only actual joined players, 1..3!)
     const podiumNodes = [];
-    if (standings.length >= 2) {
-      const order = [standings[1], standings[0], standings[2]].filter(Boolean);
-      const ranks = standings.length >= 3 ? [2, 1, 3] : [2, 1];
+    const podiumCount = Math.min(3, standings.length);
+    if (podiumCount >= 1) {
+      const order = podiumCount === 1
+        ? [standings[0]]
+        : (podiumCount === 2 ? [standings[1], standings[0]] : [standings[1], standings[0], standings[2]]);
+      const ranks = podiumCount === 1 ? [1] : (podiumCount === 2 ? [2, 1] : [2, 1, 3]);
       order.forEach((p, idx) => {
         const rk = ranks[idx];
         podiumNodes.push(
           el('div', { class: `podium-col podium-${rk}` },
             buildAvatarDot(p, 'avatar-dot-lg'),
             el('div', { class: 'podium-name', text: asStr(p.name) }),
-            el('div', { class: 'podium-score', text: String(asNum(p.score)) }),
+            el('div', { class: 'podium-score', text: gid === 'maraton' ? `${asNum(p.score)} km` : String(asNum(p.score)) }),
             el('div', { class: `podium-pillar as-podium-rise as-podium-${rk}`, 'aria-label': t('rankNum', { r: rk }) },
               buildPodiumEmblemSvg(rk)
             )
@@ -3605,6 +4251,10 @@ import BendUI from './ui_bend.mjs';
         );
       });
     }
+
+    const runnerCap = 7;
+    const runners = ROLE === 'tv' ? standings.slice(podiumCount, podiumCount + runnerCap) : [];
+    const overflowCount = Math.max(0, standings.length - (podiumCount + runnerCap));
 
     const actions = [];
     if (ROLE === 'player' && me && me.is_vip && isGameOver) {
@@ -3618,27 +4268,57 @@ import BendUI from './ui_bend.mjs';
       actions.push(el('button', { type: 'button', class: 'btn btn-amber', text: `${t('skip')} ▶`, onClick: () => sendAction('skip_timer', {}) }));
     }
 
-    return el('section', { class: `card scoreboard-card ${isGameOver ? 'card-amber as-stamp is-gameover' : 'card-accent as-card-rise'} center-stage` },
-      isGameOver ? buildCornerBurstSvg('is-top-left', '#d4ff3f', '#f04e23') : null,
-      isGameOver ? buildCornerBurstSvg('is-top-right', '#f7b731', '#f6f1e7') : null,
-      isGameOver ? buildSplashBanner('splash_05_champion') : null,
-      el('div', { class: 'badge-row' },
-        el('span', { class: 'pill pill-amber', text: isGameOver ? t('finaleBadge') : '📊 ' + t('scoreboardTitle') })
-      ),
-      el('h1', { class: 'stage-title', text: title }),
-      isGameOver && winnerName ? el('p', { class: 'prompt-headline', style: { color: '#d4ff3f' }, text: t('winnerBanner', { name: winnerName }) }) : null,
-      extraNote ? el('p', { class: 'subtitle', text: extraNote }) : null,
-      podiumNodes.length ? el('div', { class: 'podium-wrap' }, podiumNodes) : null,
-      el('ol', { class: ROLE === 'tv' ? 'standings-strip' : 'standings-list' },
+    const ignoBanner = ignoWon
+      ? el('div', { class: 'maraton-igno-victory' },
+        el('img', { class: 'maraton-igno-hero-img', src: assetUrl('/maraton_art/ignorancia.svg'), alt: t('maratonIgnorancia'), decoding: 'sync' }),
+        el('div', { class: 'maraton-igno-victory-copy' },
+          el('span', { class: 'pill pill-coral', text: t('maratonIgnorancia') }),
+          el('h2', { class: 'prompt-headline', text: t('maratonIgnoranciaWins') }),
+          el('p', { class: 'subtitle', text: `${asNum(v.ignorancia, asNum(v.goal, 42))} / ${asNum(v.goal, 42)} km` })
+        )
+      )
+      : null;
+
+    const listNode = ROLE === 'tv'
+      ? (runners.length
+        ? el('div', { class: 'podium-runners' },
+          runners.map((p, i) =>
+            el('div', { class: 'podium-runner-chip' },
+              el('span', { class: 'runner-rank standing-rank', text: t('rankNum', { r: asNum(p.rank, podiumCount + i + 1) }) }),
+              buildAvatarDot(p),
+              el('span', { class: 'standing-name', text: asStr(p.name) }),
+              el('span', { class: 'runner-score standing-score', text: unitFmt(p.score) })
+            )
+          ),
+          overflowCount > 0
+            ? el('span', { class: 'podium-more-pill', text: t('podiumMore', { n: overflowCount }) })
+            : null
+        )
+        : null)
+      : el('ol', { class: 'standings-list' },
         standings.map((p, i) =>
           el('li', { class: 'standing-row' },
             el('span', { class: 'standing-rank', text: t('rankNum', { r: asNum(p.rank, i + 1) }) }),
             buildAvatarDot(p),
             el('span', { class: 'standing-name', text: asStr(p.name) }),
-            el('span', { class: 'standing-score', text: t('pts', { n: asNum(p.score) }) })
+            el('span', { class: 'standing-score', text: unitFmt(p.score) })
           )
         )
+      );
+
+    return el('section', { class: `card scoreboard-card ${ignoWon ? 'card-coral as-stamp is-gameover' : (isGameOver ? 'card-amber as-stamp is-gameover' : 'card-accent as-card-rise')} center-stage` },
+      isGameOver && !ignoWon ? buildCornerBurstSvg('is-top-left', '#d4ff3f', '#f04e23') : null,
+      isGameOver && !ignoWon ? buildCornerBurstSvg('is-top-right', '#f7b731', '#f6f1e7') : null,
+      isGameOver && !ignoWon ? buildSplashBanner('splash_05_champion') : null,
+      ignoBanner,
+      el('div', { class: 'badge-row' },
+        el('span', { class: `pill ${ignoWon ? 'pill-coral' : 'pill-amber'}`, text: isGameOver ? t('finaleBadge') : '📊 ' + t('scoreboardTitle') })
       ),
+      el('h1', { class: 'stage-title', text: title }),
+      isGameOver && !ignoWon && winnerName ? el('p', { class: 'prompt-headline', style: { color: '#d4ff3f' }, text: t('winnerBanner', { name: winnerName }) }) : null,
+      extraNote ? el('p', { class: 'subtitle', text: extraNote }) : null,
+      podiumNodes.length ? el('div', { class: 'podium-wrap' }, podiumNodes) : null,
+      listNode,
       ...actions
     );
   }
@@ -3659,51 +4339,88 @@ import BendUI from './ui_bend.mjs';
     const gid = asStr(st.game_id);
     const ph = asStr(st.phase);
 
-    // Lobby players + game selection + VIP start button
+    // Lobby players + game selection + dynamic hub spotlight + VIP start button
     if (ph === 'lobby' || gid === 'lobby') {
-      const pGrid = document.getElementById('live-players-grid');
-      if (pGrid) {
-        const existingIds = new Set();
-        pGrid.querySelectorAll('.player-chip[data-player-id]').forEach((node) => {
-          existingIds.add(node.dataset.playerId);
-        });
-        const newIds = new Set();
-        asArr(st.players).forEach((p) => {
-          const pid = asStr(p.id || p.name);
-          if (!existingIds.has(pid)) newIds.add(pid);
-        });
-        const fresh = buildPlayerChips(st.players, false, false, true, newIds);
-        pGrid.replaceWith(fresh);
+      const players = asArr(st.players);
+      const density = playerDensity(players.length);
+      const selGid = GAME_META[st.selected_game] ? st.selected_game : 'quip_clash';
+      const minNeeded = minPlayersForGame(selGid);
+      const canStart = players.length >= minNeeded;
+
+      if (ROLE === 'tv') {
+        document.body.dataset.hubFocus = selGid;
+        const dock = document.getElementById('live-players-dock');
+        if (dock) dock.dataset.density = density;
+        const pGrid = document.getElementById('live-players-grid');
+        if (pGrid) {
+          const existingIds = new Set();
+          pGrid.querySelectorAll('.hub-player-chip[data-player-id], .player-chip[data-player-id]').forEach((node) => {
+            existingIds.add(node.dataset.playerId);
+          });
+          const newIds = new Set();
+          players.forEach((p) => {
+            const pid = asStr(p.id || p.name);
+            if (!existingIds.has(pid)) newIds.add(pid);
+          });
+          pGrid.replaceWith(buildHubPlayerDock(players, newIds));
+        }
+        const spot = document.getElementById('hub-spotlight');
+        if (spot) {
+          const prevSpotGame = spot.dataset.game;
+          const prevSpotLang = spot.dataset.lang || app.lang;
+          spot.dataset.lang = app.lang;
+          if (prevSpotGame !== selGid || prevSpotLang !== app.lang) {
+            spot.replaceWith(buildHubSpotlight(selGid, st));
+          } else {
+            const cta = document.getElementById('hub-spot-cta');
+            if (cta) {
+              cta.classList.toggle('is-ready', canStart);
+              cta.textContent = canStart ? t('hubStartCue') : t('hubNeedPlayers', { n: minNeeded });
+            }
+          }
+        }
+      } else {
+        const dock = document.querySelector('.hub-player-dock');
+        if (dock) dock.dataset.density = density;
+        const pGrid = document.getElementById('live-players-grid');
+        if (pGrid) {
+          const existingIds = new Set();
+          pGrid.querySelectorAll('.player-chip[data-player-id]').forEach((node) => {
+            existingIds.add(node.dataset.playerId);
+          });
+          const newIds = new Set();
+          players.forEach((p) => {
+            const pid = asStr(p.id || p.name);
+            if (!existingIds.has(pid)) newIds.add(pid);
+          });
+          pGrid.replaceWith(buildPlayerChips(players, false, false, true, newIds));
+        }
       }
+
       const pCount = document.getElementById('live-player-count');
-      if (pCount) pCount.textContent = `${t('playersJoined')} (${asArr(st.players).length})`;
+      if (pCount) pCount.textContent = `${t('playersJoined')} (${players.length} / 32)`;
       const gGrid = document.getElementById('live-games-grid');
       if (gGrid) {
         gGrid.querySelectorAll('.game-card').forEach((btn) => {
-          const isSel = btn.dataset.gameId === st.selected_game;
+          const isSel = btn.dataset.gameId === selGid;
           btn.classList.toggle('is-selected', isSel);
+          btn.classList.toggle('selected', isSel);
           btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
           const idxTag = btn.querySelector('.game-index-tag');
           if (idxTag && idxTag.dataset.num) {
             idxTag.textContent = isSel ? `● ${idxTag.dataset.num}` : idxTag.dataset.num;
-          }
-          const pill = btn.querySelector('.pill');
-          if (pill) {
-            pill.className = `pill ${isSel ? 'pill-amber' : 'pill-ghost'}`;
-            pill.textContent = isSel ? t('selectedBadge') : (GAME_META[btn.dataset.gameId]?.pack || 'Party');
           }
         });
       }
       const waitVip = document.getElementById('live-wait-vip');
       if (waitVip) {
         const vip = getVip(st);
-        waitVip.textContent = t('waitForVip', { vip: vip ? vip.name : 'VIP', game: gameTitle(st.selected_game) });
+        waitVip.textContent = t('waitForVip', { vip: vip ? vip.name : 'VIP', game: gameTitle(selGid) });
       }
       const startBtn = document.getElementById('phone-start-btn');
       if (startBtn) {
-        const canStart = asArr(st.players).length >= 2;
         startBtn.disabled = !canStart;
-        startBtn.textContent = canStart ? `${t('startGame')} · ${gameTitle(st.selected_game)}` : t('needTwoPlayers');
+        startBtn.textContent = canStart ? `${t('startGame')} · ${gameTitle(selGid)}` : t('needMinPlayers', { n: minNeeded });
       }
       return;
     }
@@ -3856,6 +4573,21 @@ import BendUI from './ui_bend.mjs';
       const pGrid = document.getElementById('live-players-grid');
       if (pGrid) pGrid.replaceWith(buildPlayerChips(st.players, true, true));
     }
+
+    // Maratón live goal selector & thieves counter
+    if (gid === 'maraton') {
+      const gp = document.getElementById('maraton-goal-pill');
+      if (gp && v.goal !== undefined) gp.textContent = `${asNum(v.goal, 42)} km`;
+      document.querySelectorAll('.maraton-goal-btn').forEach((btn) => {
+        const match = Number(btn.dataset.goal) === asNum(v.goal, 42);
+        btn.classList.toggle('is-selected', match);
+        btn.classList.toggle('btn-teal', match);
+        btn.classList.toggle('btn-secondary', !match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+      const tc = document.getElementById('maraton-thieves-count');
+      if (tc) tc.textContent = t('maratonThievesCount', { n: asArr(v.thieves_tried).length });
+    }
     if (ROLE === 'tv') updateTvCastBar(st);
   }
 
@@ -3925,23 +4657,27 @@ import BendUI from './ui_bend.mjs';
         const opts = asArr(v.options);
         if (isTv) {
           const isDuel = opts.length === 2;
-          const cards = opts.map((o) => el('div', { class: 'option-card qc-placard' },
+          const qcCap = capCrowdGrid(opts, true, 12);
+          const cards = qcCap.visible.map((o) => el('div', { class: 'option-card qc-placard' },
             el('p', { class: 'option-text', text: asStr(o.text) }),
             o.text2 ? el('p', { class: 'muted', text: asStr(o.text2) }) : null
           ));
           if (isDuel) cards.splice(1, 0, buildVsBoltSvg('VS'));
+          if (qcCap.overflow > 0) cards.push(el('span', { class: 'crowd-more-pill', text: `+${qcCap.overflow}` }));
           return el('section', { class: 'card card-accent qc-arena' },
             isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
-            el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) })),
+            el('div', { class: 'badge-row' },
+              el('span', { class: `pill ${mult >= 3 ? 'pill-coral qc-thriplash-ribbon' : 'pill-amber'}`, text: mult >= 3 ? t('qcThriplash') : t('qcMultBadge', { m: mult }) })
+            ),
             el('h1', { class: 'prompt-headline qc-prompt-banner', text: asStr(v.prompt) }),
-            el('div', { class: isDuel ? 'options-grid qc-duel-row' : 'options-grid' }, cards),
+            el('div', { class: `${isDuel ? 'options-grid qc-duel-row' : 'options-grid'} ${qcCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: qcCap.isCrowd ? 'true' : undefined } }, cards),
             buildHostQuipBubble(gid, ph, st.round)
           );
         }
         if (me && me.submitted) return buildPhoneSubmittedCard();
         if (v.can_vote === false) return el('section', { class: 'card center-stage qc-phone-bubble' }, el('div', { class: 'big-emoji', text: '👀' }), el('h2', { class: 'phone-prompt', text: t('qcNoVote') }));
         return el('section', { class: 'card qc-phone-bubble' },
-          el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) }),
+          el('span', { class: `pill ${mult >= 3 ? 'pill-coral qc-thriplash-ribbon' : 'pill-amber'}`, text: mult >= 3 ? t('qcThriplash') : t('qcMultBadge', { m: mult }) }),
           el('h1', { class: 'phone-prompt', text: asStr(v.prompt, t('qcVotePrompt')) }),
           el('div', { class: 'options-stack' },
             opts.map((o) => el('button', {
@@ -3961,14 +4697,15 @@ import BendUI from './ui_bend.mjs';
         const qcSplash = isTv
           ? (v.is_sweep ? buildSplashBanner('splash_01_unanimous') : (isTie ? buildSplashBanner('splash_02_tie_breaker') : null))
           : null;
-        const cards = opts.map((o) => {
+        const qcRevCap = capCrowdGrid(opts, isTv, 12, (o) => asNum(o.votes) === maxVotes && maxVotes > 0);
+        const cards = qcRevCap.visible.map((o) => {
           const votes = asNum(o.votes);
           const isWin = votes === maxVotes && maxVotes > 0;
           const pct = Math.round((votes / totalVotes) * 100);
           const ptsPill = el('span', { class: 'pill pill-amber', text: `+${asNum(o.points)}` });
           if (isTv && asNum(o.points) > 0) animateScoreTick(ptsPill, asNum(o.points), '+');
           return el('div', { class: `option-card qc-placard ${isWin ? 'is-winner' : ''}` },
-            v.is_sweep && isWin ? el('span', { class: 'qc-sweep-stamp', text: app.lang === 'es' ? '¡ARRASÓ!' : 'SWEEP!' }) : null,
+            v.is_sweep && isWin ? el('span', { class: 'qc-sweep-stamp', text: app.lang === 'es' ? '¡ARRASA!' : 'SWEEP!' }) : null,
             el('p', { class: 'option-text', text: asStr(o.text) }),
             o.text2 ? el('p', { class: 'muted', text: asStr(o.text2) }) : null,
             el('div', { class: 'gs-meter-bar qc-vote-bar', 'aria-label': `${pct}%` },
@@ -3983,14 +4720,16 @@ import BendUI from './ui_bend.mjs';
           );
         });
         if (isDuel) cards.splice(1, 0, buildVsBoltSvg('VS'));
+        if (qcRevCap.overflow > 0) cards.push(el('span', { class: 'crowd-more-pill', text: `+${qcRevCap.overflow}` }));
         return el('section', { class: 'card card-amber qc-arena' },
           qcSplash,
           el('div', { class: 'badge-row' },
-            el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) }),
+            el('span', { class: `pill ${mult >= 3 ? 'pill-coral qc-thriplash-ribbon' : 'pill-amber'}`, text: mult >= 3 ? t('qcThriplash') : t('qcMultBadge', { m: mult }) }),
+            v.is_sweep ? buildComicBurstSvg(app.lang === 'es' ? '¡ARRASA!' : 'SWEEP!', 'sweep') : null,
             v.is_sweep ? el('span', { class: 'pill pill-accent', text: `🔥 ${t('qcSweep')}` }) : null
           ),
           el('h1', { class: 'prompt-headline qc-prompt-banner', text: asStr(v.prompt) }),
-          el('div', { class: isDuel ? 'options-grid qc-duel-row' : 'options-grid' }, cards),
+          el('div', { class: `${isDuel ? 'options-grid qc-duel-row' : 'options-grid'} ${qcRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: qcRevCap.isCrowd ? 'true' : undefined } }, cards),
           isTv ? buildHostQuipBubble(gid, ph, st.round) : null
         );
       }
@@ -4073,17 +4812,19 @@ import BendUI from './ui_bend.mjs';
         const opts = asArr(v.options);
         const balancedCls = (opts.length === 5 || opts.length === 3) ? 'options-grid options-grid-balanced' : 'options-grid';
         if (isTv) {
+          const bfCap = capCrowdGrid(opts, true, 12);
           return el('section', { class: 'card card-accent bf-studio' },
             isFinalRound ? buildSplashBanner('splash_04_final_round') : null,
             v.is_double ? el('span', { class: 'pill pill-accent', text: t('bfDouble') }) : null,
             el('div', { class: 'bf-monitor' },
               el('h1', { class: 'prompt-headline' }, ...formatBluffaloPromptNodes(asStr(v.prompt)))
             ),
-            el('div', { class: `${balancedCls} bf-tiles-grid gs-stagger` },
-              opts.map((o, idx) => el('div', { class: 'option-card bf-tile' },
+            el('div', { class: `${balancedCls} bf-tiles-grid gs-stagger ${bfCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: bfCap.isCrowd ? 'true' : undefined } },
+              bfCap.visible.map((o, idx) => el('div', { class: 'option-card bf-tile' },
                 el('span', { class: 'bf-tile-letter', 'aria-hidden': 'true', text: String.fromCharCode(65 + (idx % 26)) }),
                 el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') })
-              ))
+              )),
+              bfCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${bfCap.overflow}` }) : null
             ),
             buildHostQuipBubble(gid, ph, st.round)
           );
@@ -4129,6 +4870,7 @@ import BendUI from './ui_bend.mjs';
       if (ph === 'reveal') {
         const opts = asArr(v.options);
         const balancedCls = (opts.length === 5 || opts.length === 3) ? 'options-grid options-grid-balanced' : 'options-grid';
+        const bfRevCap = capCrowdGrid(opts, isTv, 12, (o) => Boolean(o.is_truth) || asArr(o.fooled_names).length > 0);
         return el('section', { class: 'card card-teal bf-studio' },
           el('div', { class: 'bf-monitor' },
             el('h1', { class: 'prompt-headline' }, ...formatBluffaloPromptNodes(asStr(v.prompt)))
@@ -4136,8 +4878,8 @@ import BendUI from './ui_bend.mjs';
           el('div', { class: 'badge-row' },
             el('span', { class: 'pill pill-lime bf-truth-ribbon', text: `${t('bfTruthBadge')}: ${asStr(v.truth_text)}${v.truth_text2 ? ' / ' + asStr(v.truth_text2) : ''}` })
           ),
-          el('div', { class: `${balancedCls} bf-tiles-grid gs-stagger` },
-            opts.map((o, idx) => {
+          el('div', { class: `${balancedCls} bf-tiles-grid gs-stagger ${bfRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: bfRevCap.isCrowd ? 'true' : undefined } },
+            bfRevCap.visible.map((o, idx) => {
               const fooledCount = asArr(o.fooled_names).length;
               const ptsPill = el('span', { class: 'pill pill-amber', text: `+${asNum(o.points)}` });
               if (isTv && asNum(o.points) > 0) animateScoreTick(ptsPill, asNum(o.points), '+');
@@ -4156,7 +4898,8 @@ import BendUI from './ui_bend.mjs';
                   ? el('p', { class: 'small-note bf-meta-note', text: t(o.is_truth ? 'bfFoundBy' : 'bfFooled', { names: asArr(o.fooled_names).join(', ') }) })
                   : null
               );
-            })
+            }),
+            bfRevCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${bfRevCap.overflow}` }) : null
           ),
           isTv ? buildHostQuipBubble(gid, ph, st.round) : null
         );
@@ -4222,6 +4965,11 @@ import BendUI from './ui_bend.mjs';
         if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
         if (!isTv && v.can_vote === false) return el('section', { class: 'card center-stage dd-ring' }, el('div', { class: 'big-emoji', text: '⚔️' }), el('h2', { class: 'phone-prompt', text: t('qcNoVote') }));
         return el('section', { class: 'card card-accent dd-ring' },
+          el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+            buildComicBurstSvg(app.lang === 'es' ? '¡PUM!' : 'POW!', 'pow'),
+            el('span', { class: 'pill pill-amber', text: app.lang === 'es' ? 'ARENA CÓMIC' : 'COMIC ARENA' }),
+            buildComicBurstSvg(app.lang === 'es' ? '¡ZAS!' : 'ZAP!', 'zap')
+          ),
           el('h1', { class: 'prompt-headline dd-title-banner', text: asStr(v.title, t('ddVotePrompt')) }),
           el('div', { class: 'duel-grid dd-matchup' },
             el('div', { class: 'option-card dd-corner-champ' },
@@ -4260,13 +5008,15 @@ import BendUI from './ui_bend.mjs';
         if (isTv && asNum(cr.points) > 0) animateScoreTick(crPts, asNum(cr.points), `${app.lang === 'es' ? 'RETADOR' : 'CHALLENGER'} · +`);
         return el('section', { class: 'card card-amber dd-ring' },
           ddSplash,
-          el('div', { class: 'badge-row' },
+          el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+            !isTie ? buildComicBurstSvg(app.lang === 'es' ? '¡KO!' : 'KO!', 'ko') : buildComicBurstSvg(app.lang === 'es' ? '¡ZAS!' : 'ZAP!', 'zap'),
             v.underdog_won ? el('span', { class: 'pill pill-coral dd-underdog-stamp', text: app.lang === 'es' ? '¡NUEVO CAMPEÓN!' : 'NEW CHAMP!' }) : null,
             v.underdog_won ? el('span', { class: 'pill pill-amber', text: `🔥 ${t('ddUnderdog')}` }) : null
           ),
           el('h1', { class: 'prompt-headline dd-title-banner', text: asStr(v.title) }),
           el('div', { class: 'duel-grid dd-matchup' },
             el('div', { class: `option-card dd-corner-champ ${cWin ? 'is-winner' : ''}` },
+              cWin && !isTie ? buildComicBurstSvg(app.lang === 'es' ? '¡PUM!' : 'POW!', 'pow', 'dd-card-burst') : null,
               cPts,
               el('h2', { class: 'section-title', text: asStr(ch.name) }),
               renderDrawingCanvas(ch.drawing, asStr(ch.name)),
@@ -4278,6 +5028,7 @@ import BendUI from './ui_bend.mjs';
             ),
             buildVsBoltSvg('VS'),
             el('div', { class: `option-card dd-corner-challenger ${!cWin ? 'is-winner' : ''}` },
+              !cWin && !isTie ? buildComicBurstSvg(app.lang === 'es' ? '¡KO!' : 'KO!', 'ko', 'dd-card-burst') : null,
               crPts,
               el('h2', { class: 'section-title', text: asStr(cr.name) }),
               renderDrawingCanvas(cr.drawing, asStr(cr.name)),
@@ -4414,6 +5165,8 @@ import BendUI from './ui_bend.mjs';
             return { g, pct, row, edgeCls };
           });
         const rowCount = Math.max(1, rowLastPct.length);
+        const vsSorted = [...guesses].sort((a, b) => asNum(b.points) - asNum(a.points));
+        const vsCap = capCrowdGrid(vsSorted, isTv, 12);
         return el('section', { class: 'card card-amber vs-lab vs-clipboard' },
           el('div', { class: 'badge-row' },
             el('span', { class: 'pill pill-amber', text: t('vsTargetWas', { n: `${targetVal}${maxS === 100 ? '%' : ''}` }) }),
@@ -4424,26 +5177,27 @@ import BendUI from './ui_bend.mjs';
           el('div', { class: 'vs-specimen' },
             v.mode === 'draw' ? renderDrawingCanvas(v.clue_drawing, asStr(v.prompt)) : el('p', { class: 'section-title', text: `“${asStr(v.clue_text)}”` })
           ),
-          el('div', { class: 'spectrum-wrap', style: { paddingBlockEnd: `${2.4 + rowCount * 2.15}rem` } },
+          el('div', { class: 'spectrum-wrap', style: { paddingBlockEnd: `${2.4 + Math.min(rowCount, 4) * 2.15}rem` } },
             el('div', { class: 'spectrum-track' },
               el('div', { class: `spectrum-pin spectrum-pin-target${targetEdge}`, style: { insetInlineStart: `${targetPct}%` } },
                 el('span', { class: 'pin-tag', text: `★ ${targetVal}` }),
                 el('span', { class: 'pin-dot' })
               ),
-              ...placedGuesses.map(({ g, pct, row, edgeCls }) =>
+              ...placedGuesses.slice(0, isTv && guesses.length > 8 ? 12 : placedGuesses.length).map(({ g, pct, row, edgeCls }) =>
                 el('div', { class: `spectrum-pin spectrum-pin-guess${edgeCls}`, style: { insetInlineStart: `${pct}%` } },
                   el('span', { class: 'pin-dot' }),
-                  el('span', { class: 'pin-tag', style: { transform: `translateY(${2.05 + row * 2.15}rem)` }, text: `${asStr(g.player_name)} (${asNum(g.value)})` })
+                  el('span', { class: 'pin-tag', style: { transform: `translateY(${2.05 + (isTv && guesses.length > 8 ? row % 4 : row) * 2.15}rem)` }, text: `${asStr(g.player_name)} (${asNum(g.value)})` })
                 )
               )
             )
           ),
           el('div', { class: 'vibe-ends' }, el('span', { text: asStr(v.low_label) }), el('span', { text: asStr(v.high_label) })),
-          el('ol', { class: 'standings-list' },
-            guesses.map((g) => el('li', { class: 'standing-row' },
+          el('ol', { class: `standings-list ${vsCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: vsCap.isCrowd ? 'true' : undefined } },
+            vsCap.visible.map((g) => el('li', { class: 'standing-row' },
               el('span', { class: 'standing-name', text: `${asStr(g.player_name)} → ${asNum(g.value)}` }),
               el('span', { class: 'standing-score', text: `+${asNum(g.points)}` })
-            ))
+            )),
+            vsCap.overflow > 0 ? el('li', { class: 'crowd-more-pill', text: `+${vsCap.overflow}` }) : null
           ),
           isTv ? buildHostQuipBubble(gid, ph, st.round) : null
         );
@@ -4778,10 +5532,14 @@ import BendUI from './ui_bend.mjs';
       }
       if (ph === 'vote') {
         if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
+        const fmVoteCap = capCrowdGrid(asArr(v.items), isTv, 12);
         return el('section', { class: 'card card-accent fm-auction' },
+          el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+            el('span', { class: 'pill pill-amber fm-awning-ribbon', text: `🎪 ${t('fmAwningUpTo')}` })
+          ),
           el('h1', { class: 'prompt-headline', text: t('fmVotePrompt') }),
-          el('div', { class: 'market-grid' },
-            asArr(v.items).map((it, i) => {
+          el('div', { class: `market-grid ${fmVoteCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: fmVoteCap.isCrowd ? 'true' : undefined } },
+            fmVoteCap.visible.map((it, i) => {
               const isMine = v.my_entry_id && it.id === v.my_entry_id;
               return el('div', { class: 'market-card fm-lot-card' },
                 el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
@@ -4799,25 +5557,33 @@ import BendUI from './ui_bend.mjs';
                   onClick: (e) => sendAction('vote', { choice: it.id }, { btn: e.currentTarget })
                 }) : null
               );
-            })
+            }),
+            fmVoteCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${fmVoteCap.overflow}` }) : null
           ),
           isTv ? buildHostQuipBubble(gid, ph, st.round) : null
         );
       }
       if (ph === 'reveal') {
+        const fmRevCap = capCrowdGrid(asArr(v.items), isTv, 12);
         return el('section', { class: 'card card-amber fm-auction' },
           el('h1', { class: 'prompt-headline', text: t('fmRevealTitle') }),
-          el('div', { class: 'market-grid' },
-            asArr(v.items).map((it, i) => el('div', { class: 'market-card fm-lot-card is-sold' },
-              el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
-              el('span', { class: 'fm-sold-stamp', text: app.lang === 'es' ? '¡VENDIDO!' : 'SOLD!' }),
-              buildFleaItemArt(it),
-              el('h2', { class: 'section-title', text: asStr(it.name) }),
-              el('span', { class: 'pill pill-teal', text: asStr(it.owner_name, '?') }),
-              el('p', { class: 'small-note', text: `${t('fmBasePrice', { n: asNum(it.base_price) })} → ${t('fmValue', { n: asNum(it.final_value) })}` }),
-              el('span', { class: `price-tag fm-tag ${it.haggled || v.haggled ? 'is-haggled' : ''}`, text: t('fmProfit', { n: `${asNum(it.profit) >= 0 ? '+' : ''}${asNum(it.profit)}` }) }),
-              el('span', { class: 'pill pill-ghost', text: asNum(it.votes) === 1 ? t('voteSingle') : t('votesCount', { n: asNum(it.votes) }) })
-            ))
+          el('div', { class: `market-grid ${fmRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: fmRevCap.isCrowd ? 'true' : undefined } },
+            fmRevCap.visible.map((it, i) => {
+              const votes = asNum(it.votes);
+              const multVal = asNum(it.mult, votes >= 3 ? 3 : (votes >= 1 ? 2 : 1));
+              return el('div', { class: 'market-card fm-lot-card is-sold' },
+                el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
+                el('span', { class: `fm-multiplier-badge fm-mult-ribbon is-x${Math.min(3, Math.max(1, multVal))}`, text: `×${multVal}` }),
+                el('span', { class: 'fm-sold-stamp', text: app.lang === 'es' ? '¡VENDIDO!' : 'SOLD!' }),
+                buildFleaItemArt(it),
+                el('h2', { class: 'section-title', text: asStr(it.name) }),
+                el('span', { class: 'pill pill-teal', text: asStr(it.owner_name, '?') }),
+                el('p', { class: 'small-note', text: `${t('fmBasePrice', { n: asNum(it.base_price) })} → ${t('fmValue', { n: asNum(it.final_value) })}` }),
+                el('span', { class: `price-tag fm-tag ${it.haggled || v.haggled ? 'is-haggled' : ''}`, text: t('fmProfit', { n: `${asNum(it.profit) >= 0 ? '+' : ''}${asNum(it.profit)}` }) }),
+                el('span', { class: 'pill pill-ghost', text: votes === 1 ? t('voteSingle') : t('votesCount', { n: votes }) })
+              );
+            }),
+            fmRevCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${fmRevCap.overflow}` }) : null
           ),
           isTv ? buildHostQuipBubble(gid, ph, st.round) : null
         );
@@ -4877,12 +5643,13 @@ import BendUI from './ui_bend.mjs';
       }
       if (ph === 'vote') {
         if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
+        const hcCap = capCrowdGrid(asArr(v.entries), isTv, 12);
         return el('section', { class: 'card card-coral hc-cam' },
           buildHcRecBar(v.episode),
           el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
           el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
-          el('div', { class: 'options-grid' },
-            asArr(v.entries).map((e) => {
+          el('div', { class: `options-grid ${hcCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: hcCap.isCrowd ? 'true' : undefined } },
+            hcCap.visible.map((e) => {
               const isSelf = app.session && e.player_id === app.session.player_id;
               const entryPortrait = buildHousematePortrait(e.player_id || e.player_name, 'housemate-art-sm');
               return el('div', { class: 'option-card hc-confessional' },
@@ -4897,7 +5664,8 @@ import BendUI from './ui_bend.mjs';
                   el('button', { type: 'button', class: 'btn btn-amber hc-bravo-btn', text: t('hcBravo'), onClick: (ev) => sendAction('bravo', { choice: e.player_id }, { btn: ev.currentTarget }) })
                 ) : null
               );
-            })
+            }),
+            hcCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${hcCap.overflow}` }) : null
           ),
           isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null
         );
@@ -4908,20 +5676,25 @@ import BendUI from './ui_bend.mjs';
         const elimPortrait = elimName && elimName !== '—' && elimName !== '?'
           ? buildHousematePortrait(elimPlayer || elimName, 'housemate-art-lg')
           : null;
+        const hcRevCap = capCrowdGrid(asArr(v.entries), isTv, 12);
         return el('section', { class: 'card card-coral center-stage hc-cam hc-boomerang-card as-boomerang' },
           buildHcRecBar(v.episode),
           isTv ? buildSplashBanner('splash_03_plot_twist') : null,
-          el('span', { class: 'pill pill-amber', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+          el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+            buildBoomerangCrestSvg(app.lang),
+            el('span', { class: 'pill pill-amber', text: t('hcEpisode', { e: asNum(v.episode, 1) }) })
+          ),
           elimPortrait ? el('div', { class: 'housemate-spotlight as-stamp' }, elimPortrait) : null,
           el('h1', { class: 'prompt-headline', text: t('hcEliminated', { name: elimName }) }),
           el('p', { class: 'subtitle', text: `${asStr(v.eliminated_trait)} · ${asStr(v.comeback_title)}` }),
           v.bravo_winner ? el('span', { class: 'pill pill-lime', text: `★ ${t('hcBravoWinner', { name: asStr(v.bravo_winner) })}` }) : null,
-          el('ol', { class: ROLE === 'tv' ? 'standings-strip' : 'standings-list' },
-            asArr(v.entries).map((e) => el('li', { class: 'standing-row' },
+          el('ol', { class: `${ROLE === 'tv' ? 'standings-strip' : 'standings-list'} ${hcRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: hcRevCap.isCrowd ? 'true' : undefined } },
+            hcRevCap.visible.map((e) => el('li', { class: 'standing-row' },
               el('span', { class: 'standing-name', text: asStr(e.player_name) }),
               el('span', { class: 'pill pill-coral', text: asNum(e.votes) === 1 ? t('voteSingle') : t('hcVotesOut', { n: asNum(e.votes) }) }),
               el('span', { class: 'pill pill-amber', text: `★ ${asNum(e.bravos)}` })
-            ))
+            )),
+            hcRevCap.overflow > 0 ? el('li', { class: 'crowd-more-pill', text: `+${hcRevCap.overflow}` }) : null
           ),
           isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null
         );
@@ -4931,6 +5704,7 @@ import BendUI from './ui_bend.mjs';
     /* ---- 9. SORT SPRINT ---- */
     if (gid === 'sort_sprint') {
       const buildHazardBar = () => el('div', { class: 'sp-hazard-bar', 'aria-hidden': 'true' });
+      const liveStreak = asNum(v.streak, asNum(v.longest_streak, 0));
       if (ph === 'place') {
         const placed = asArr(v.placed);
         const canPlace = !isTv && Boolean(v.is_my_turn);
@@ -4952,7 +5726,8 @@ import BendUI from './ui_bend.mjs';
           buildHazardBar(),
           el('div', { class: 'badge-row' },
             el('span', { class: 'pill pill-teal', text: t('ssActiveTeam', { team: asStr(v.active_team_name, '?') }) }),
-            el('span', { class: 'pill pill-ghost', text: t('ssRemaining', { n: asNum(v.remaining_count) }) })
+            el('span', { class: 'pill pill-ghost', text: t('ssRemaining', { n: asNum(v.remaining_count) }) }),
+            liveStreak >= 3 ? el('span', { class: 'pill pill-coral sp-streak-badge sp-streak-fire', text: `🔥 ${t('ssStreakFire', { n: liveStreak })}` }) : null
           ),
           el('h1', { class: 'prompt-headline', text: asStr(v.category) }),
           el('div', { class: 'card card-amber center-stage sp-crane-card', style: { paddingBlock: '0.9rem' } },
@@ -4967,11 +5742,13 @@ import BendUI from './ui_bend.mjs';
         );
       }
       if (ph === 'reveal') {
+        const revStreak = asNum(v.longest_streak, 0);
         return el('section', { class: 'card card-amber sp-factory' },
           buildHazardBar(),
           el('div', { class: 'badge-row' },
             el('span', { class: 'pill pill-teal', text: asStr(v.active_team_name) }),
-            el('span', { class: 'pill pill-lime', text: t('ssStreak', { n: asNum(v.longest_streak) }) }),
+            el('span', { class: 'pill pill-lime', text: t('ssStreak', { n: revStreak }) }),
+            revStreak >= 3 ? el('span', { class: 'pill pill-coral sp-streak-badge sp-streak-fire', text: `🔥 ${t('ssStreakFire', { n: revStreak })}` }) : null,
             el('span', { class: 'pill pill-amber', text: t('ssTeamPoints', { n: asNum(v.team_points) }) })
           ),
           el('h1', { class: 'prompt-headline', text: asStr(v.category) }),
@@ -4997,13 +5774,19 @@ import BendUI from './ui_bend.mjs';
         el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
           el('span', { class: 'pill pill-lime', text: t('cfFamilyMeter') }),
           el('strong', { id: 'ch-family-text', class: 'progress-stat', style: { fontSize: '1.2rem' }, text: `${fScore} / ${fGoal}` }),
-          el('span', { id: 'ch-selfish-count', class: 'pill pill-coral', text: t('cfSelfishCount', { n: asNum(v.selfish_count) }) })
+          el('span', { class: 'ch-siren-badge-wrap' },
+            buildSirenImpSvg(alarmActive),
+            el('span', { id: 'ch-selfish-count', class: 'pill pill-coral', text: t('cfSelfishCount', { n: asNum(v.selfish_count) }) })
+          )
         ),
         el('progress', { id: 'ch-family-meter', class: 'native-meter visually-hidden', value: fScore, max: fGoal }),
         el('div', { class: 'progress-bar-lg', style: { maxInlineSize: '100%' } },
           el('div', { id: 'ch-family-fill', class: `progress-bar-fill ${pct >= 100 ? 'is-success' : 'is-warn'}`, style: { inlineSize: `${pct}%` } })
         ),
-        el('div', { id: 'ch-selfish-banner', class: 'selfish-banner', role: 'alert', hidden: !alarmActive, text: t('cfSelfishAlert') })
+        el('div', { id: 'ch-selfish-banner', class: 'selfish-banner', role: 'alert', hidden: !alarmActive },
+          buildSirenImpSvg(true),
+          ` ${t('cfSelfishAlert')}`
+        )
       );
 
       if (ph === 'day') {
@@ -5136,7 +5919,7 @@ import BendUI from './ui_bend.mjs';
             taskWidget
           ),
           stask && stask.id ? el('div', { class: 'card card-coral ch-devil-slip' },
-            el('span', { class: 'pill pill-coral', text: `😈 ${t('cfSelfishOffer')}` }),
+            el('span', { class: 'pill pill-coral ch-siren-badge-wrap' }, buildSirenImpSvg(true), ` ${t('cfSelfishOffer')}`),
             el('p', { class: 'subtitle', text: asStr(stask.title) }),
             el('button', {
               type: 'button',
@@ -5412,6 +6195,14 @@ import BendUI from './ui_bend.mjs';
             buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false)
           );
         }
+        if (v.is_decoy_submitter === false) {
+          return el('section', { class: 'card card-amber drm-velvet-stage center-stage form-stack' },
+            el('div', { class: 'big-emoji', text: '🌙' }),
+            buildClueBanner(v.clue, v.storyteller_name),
+            el('h1', { class: 'phone-prompt', text: t('drmCircleWait') }),
+            buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false)
+          );
+        }
         const hand = asArr(v.hand);
         const decoyDraftKey = `dd_decoy_${roundNum}`;
         let selectedIdx = app.drafts[decoyDraftKey] !== undefined ? Number(app.drafts[decoyDraftKey]) : null;
@@ -5460,14 +6251,16 @@ import BendUI from './ui_bend.mjs';
 
       if (ph === 'vote') {
         const tableCards = asArr(v.table_cards);
+        const voteCap = capCrowdGrid(tableCards, isTv, 12);
+        const shownVoteCards = voteCap.visible;
         const voteCount = asNum(v.votes_count);
         const needCount = asNum(v.needed_count);
         const canVote = !isTv && !v.is_storyteller && !v.has_voted;
         const gallery = el('div', {
-          class: `dream-gallery gs-stagger ${isTv ? 'dream-gallery-tv' : 'dream-gallery-phone'}`,
-          dataset: { count: String(tableCards.length) }
+          class: `dream-gallery gs-stagger ${isTv ? 'dream-gallery-tv' : 'dream-gallery-phone'} ${voteCap.isCrowd ? 'crowd-grid' : ''}`.trim(),
+          dataset: { count: String(shownVoteCards.length), crowd: voteCap.isCrowd ? 'true' : undefined }
         },
-          tableCards.map((card, idx) => {
+          shownVoteCards.map((card, idx) => {
             const num = idx + 1;
             const isMine = !isTv && Boolean(card.is_mine);
             const cardInfo = {
@@ -5495,7 +6288,8 @@ import BendUI from './ui_bend.mjs';
                 })
                 : null
             );
-          })
+          }),
+          voteCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${voteCap.overflow}` }) : null
         );
         if (isTv) {
           return el('section', { class: 'card card-accent dream-stage-card dream-tv-board drm-velvet-stage' },
@@ -5516,6 +6310,8 @@ import BendUI from './ui_bend.mjs';
 
       if (ph === 'reveal') {
         const tableCards = asArr(v.table_cards);
+        const revCap = capCrowdGrid(tableCards, isTv, 12, (c) => Boolean(c.is_storyteller));
+        const shownRevCards = revCap.visible;
         const deltas = asArr(v.round_deltas);
         const outcomeMap = {
           sweet: { cls: 'is-sweet', svgIcon: buildDreamSparkSvg, label: t('drmOutcomeSweet') },
@@ -5526,10 +6322,10 @@ import BendUI from './ui_bend.mjs';
         };
         const out = outcomeMap[asStr(v.outcome)] || outcomeMap.sweet;
         const gallery = el('div', {
-          class: `dream-gallery dream-gallery-reveal gs-stagger ${isTv ? 'dream-gallery-tv' : 'dream-gallery-phone'}`,
-          dataset: { count: String(tableCards.length) }
+          class: `dream-gallery dream-gallery-reveal gs-stagger ${isTv ? 'dream-gallery-tv' : 'dream-gallery-phone'} ${revCap.isCrowd ? 'crowd-grid' : ''}`.trim(),
+          dataset: { count: String(shownRevCards.length), crowd: revCap.isCrowd ? 'true' : undefined }
         },
-          tableCards.map((card, idx) => {
+          shownRevCards.map((card, idx) => {
             const num = idx + 1;
             const isSt = Boolean(card.is_storyteller);
             const isPh = Boolean(card.is_phantom);
@@ -5563,19 +6359,22 @@ import BendUI from './ui_bend.mjs';
                   : el('span', { class: `pill ${isPh ? 'pill-ghost' : 'pill-teal'} dream-owner-pill`, text: ownerText }),
                 el('div', { class: 'dream-voters-strip' },
                   votes.length
-                    ? votes.map((vp) => el('span', { class: 'dream-voter-pill', title: asStr(vp.name) },
+                    ? votes.slice(0, isTv && revCap.isCrowd ? 4 : votes.length).map((vp) => el('span', { class: 'dream-voter-pill', title: asStr(vp.name) },
                       buildAvatarDot(vp, 'dream-voter-avatar'),
                       el('span', { class: 'dream-voter-name', text: asStr(vp.name) })
                     ))
-                    : el('span', { class: 'dream-no-votes', text: t('drmNoVotes') })
+                    : el('span', { class: 'dream-no-votes', text: t('drmNoVotes') }),
+                  isTv && revCap.isCrowd && votes.length > 4 ? el('span', { class: 'crowd-more-pill is-mini', text: `+${votes.length - 4}` }) : null
                 )
               )
             );
-          })
+          }),
+          revCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${revCap.overflow}` }) : null
         );
+        const deltasCap = capCrowdGrid(deltas, isTv, 12);
         const deltasRow = deltas.length
-          ? el('div', { class: 'dream-deltas-row', 'aria-label': t('drmRoundPts') },
-            deltas.map((d) => {
+          ? el('div', { class: `dream-deltas-row ${deltasCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: deltasCap.isCrowd ? 'true' : undefined }, 'aria-label': t('drmRoundPts') },
+            deltasCap.visible.map((d) => {
               const dv = asNum(d.delta);
               const valNode = el('strong', { class: 'dream-delta-val', text: dv > 0 ? `+${dv}` : String(dv) });
               if (isTv && dv > 0) animateScoreTick(valNode, dv, '+');
@@ -5584,7 +6383,8 @@ import BendUI from './ui_bend.mjs';
                 el('span', { class: 'dream-delta-name', text: asStr(d.name) }),
                 valNode
               );
-            })
+            }),
+            deltasCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${deltasCap.overflow}` }) : null
           )
           : null;
         return el('section', { class: `card ${out.cls === 'is-sweet' ? 'card-amber' : 'card-coral'} dream-stage-card dream-tv-board drm-velvet-stage` },
@@ -5601,10 +6401,689 @@ import BendUI from './ui_bend.mjs';
       }
     }
 
+    /* ---- 12. MARATÓN ---- */
+    if (gid === 'maraton') {
+      return isTv ? renderTvMaraton(st) : renderPhoneMaraton(st);
+    }
+
     /* Fallback generic view if a phase name is unexpected */
     return el('section', { class: 'card center-stage' },
       el('h1', { class: 'stage-title', text: asStr(st.game_title, gameTitle(gid)) }),
       el('p', { class: 'subtitle', text: ph || t('watchTv') })
+    );
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 12b. Game 12: Maratón (Bilingual 42-km Trivia Race)                */
+  /* ------------------------------------------------------------------ */
+  const MARATON_CATS = [
+    { id: 'history',        en: 'History',          es: 'Historia',        art: '/maraton_art/cat_history.svg',        color: '#f59e0b' },
+    { id: 'geography',      en: 'Geography',        es: 'Geografía',       art: '/maraton_art/cat_geography.svg',      color: '#0ea5e9' },
+    { id: 'science',        en: 'Science & Tech',   es: 'Ciencia y Tec.',  art: '/maraton_art/cat_science.svg',        color: '#10b981' },
+    { id: 'arts_sports',    en: 'Arts & Sports',    es: 'Artes y Deportes',art: '/maraton_art/cat_arts_sports.svg',    color: '#ec4899' },
+    { id: 'general_nature', en: 'Culture & Nature', es: 'Cultura y Nat.',  art: '/maraton_art/cat_general_nature.svg', color: '#84cc16' },
+    { id: 'mexico_latam',   en: 'Mexico & LatAm',   es: 'México y LatAm',  art: '/maraton_art/cat_mexico_latam.svg',   color: '#f97316' }
+  ];
+
+  function maratonCatMeta(catId) {
+    return MARATON_CATS.find((c) => c.id === catId) || MARATON_CATS[0];
+  }
+
+  function maratonCatLabel(catId) {
+    const c = maratonCatMeta(catId);
+    return app.lang === 'es' ? c.es : c.en;
+  }
+
+  function maratonText(enVal, esVal) {
+    return app.lang === 'es' ? asStr(esVal || enVal) : asStr(enVal || esVal);
+  }
+
+  function maratonArtUrl(artKey, catId) {
+    const raw = asStr(artKey).trim();
+    if (raw) {
+      if (raw.startsWith('/')) return assetUrl(raw.endsWith('.svg') ? raw : `${raw}.svg`);
+      const clean = raw.replace(/\.svg$/i, '').replace(/^maraton_art\//, '');
+      return assetUrl(`/maraton_art/${clean}.svg`);
+    }
+    return assetUrl(maratonCatMeta(catId).art);
+  }
+
+  function maratonDifficultyStars(level) {
+    const lv = Math.max(1, Math.min(3, asNum(level, 1)));
+    return '★'.repeat(lv) + '☆'.repeat(3 - lv);
+  }
+
+  function maratonDifficultyLabel(level) {
+    const lv = Math.max(1, Math.min(3, asNum(level, 1)));
+    if (lv === 1) return t('maratonDiff1');
+    if (lv === 2) return t('maratonDiff2');
+    return t('maratonDiff3');
+  }
+
+  function formatMaratonCitation(raw) {
+    const s = asStr(raw).trim();
+    if (!s) return '';
+    const cleaned = s.replace(/^(Source|Fuente)\s*:\s*/i, '');
+    return `📚 ${t('maratonSourcePrefix')}: ${cleaned}`;
+  }
+
+  function buildMaratonArtImg(artKey, catId, cls = 'maraton-art-img', alt = '') {
+    const fallbackUrl = assetUrl(maratonCatMeta(catId).art);
+    const img = el('img', {
+      class: cls,
+      src: maratonArtUrl(artKey, catId),
+      alt,
+      decoding: 'sync',
+      loading: 'eager'
+    });
+    img.addEventListener('error', () => {
+      if (!img.dataset.fellBackCat) {
+        img.dataset.fellBackCat = '1';
+        img.setAttribute('src', fallbackUrl);
+      }
+    }, { once: true });
+    return img;
+  }
+
+  function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
+    const safeGoal = Math.max(1, asNum(goal, 42));
+    const W = 920;
+    const H = 148;
+    const xStart = 58;
+    const xEnd = 862;
+    const span = xEnd - xStart;
+    // Winding stadium S-curve centerline: player lane above, La Ignorancia lane below
+    const trackPoint = (ratio) => {
+      const r = Math.max(0, Math.min(1, ratio));
+      const x = xStart + r * span;
+      const y = 62 - Math.sin(r * Math.PI * 2) * 18;
+      return [x, y];
+    };
+    const pathPts = [];
+    const igPts = [];
+    for (let i = 0; i <= 48; i++) {
+      const u = i / 48;
+      const [px, py] = trackPoint(u);
+      pathPts.push(`${i === 0 ? 'M' : 'L'}${px.toFixed(1)},${py.toFixed(1)}`);
+      igPts.push(`${i === 0 ? 'M' : 'L'}${px.toFixed(1)},${(py + 38).toFixed(1)}`);
+    }
+    const mainPath = pathPts.join(' ');
+    const igPath = igPts.join(' ');
+
+    const checks = (cx, cy, h) => {
+      const items = [];
+      for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 2; col++) {
+          items.push(svgEl('rect', {
+            x: (cx - 5 + col * 5).toFixed(1),
+            y: (cy - h / 2 + row * (h / 4)).toFixed(1),
+            width: 5,
+            height: (h / 4).toFixed(1),
+            fill: (row + col) % 2 === 0 ? '#ffffff' : '#181330'
+          }));
+        }
+      }
+      return items;
+    };
+
+    const [sx, sy] = trackPoint(0);
+    const [mx, my] = trackPoint(0.5);
+    const [fx, fy] = trackPoint(1);
+
+    const children = [
+      // Stadium turf strip backdrop
+      svgEl('rect', { x: 8, y: 10, width: W - 16, height: H - 20, rx: 22, fill: 'rgba(24, 14, 48, 0.72)', stroke: 'rgba(253, 230, 138, 0.28)', 'stroke-width': 2 }),
+      // Main runner road
+      svgEl('path', { d: mainPath, fill: 'none', stroke: '#120b24', 'stroke-width': 32, 'stroke-linecap': 'round' }),
+      svgEl('path', { d: mainPath, fill: 'none', stroke: '#f97316', 'stroke-width': 24, 'stroke-linecap': 'round', opacity: 0.92 }),
+      svgEl('path', { d: mainPath, fill: 'none', stroke: '#fff8d6', 'stroke-width': 2, 'stroke-dasharray': '10 10', opacity: 0.65 }),
+      // Lower La Ignorancia shadow lane
+      svgEl('path', { d: igPath, fill: 'none', stroke: '#1a0a2e', 'stroke-width': 18, 'stroke-linecap': 'round' }),
+      svgEl('path', { d: igPath, fill: 'none', stroke: '#7e22ce', 'stroke-width': 11, 'stroke-linecap': 'round', opacity: 0.68 }),
+      // Checkered start & finish gates
+      ...checks(sx, sy, 32),
+      ...checks(fx, fy, 36),
+      // Distance markers
+      svgEl('text', { x: sx, y: 31, fill: '#fef3c7', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, '0'),
+      svgEl('circle', { cx: mx, cy: my, r: 4, fill: '#fff8d6' }),
+      svgEl('text', { x: mx, y: my - 20, fill: '#fef3c7', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, `${Math.round(safeGoal / 2)} km`),
+      svgEl('text', { x: fx, y: 30, fill: '#fde047', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, `${safeGoal} km`)
+    ];
+
+    // Group actual joined players by km bucket so 32p crowds cluster cleanly
+    const pList = asArr(players);
+    const isCrowd = pList.length > 8;
+    const buckets = new Map();
+    const leaderScore = pList.reduce((acc, p) => Math.max(acc, asNum(p.score)), -1);
+    pList.forEach((p, idx) => {
+      const km = Math.max(0, Math.min(safeGoal, Math.round(asNum(p.score))));
+      if (!buckets.has(km)) buckets.set(km, []);
+      buckets.get(km).push({ p, idx });
+    });
+
+    const highlightPins = [];
+    buckets.forEach((entries, km) => {
+      const [bx, by] = trackPoint(km / safeGoal);
+      if (isCrowd && entries.length >= 3) {
+        const hasActive = entries.some(({ p }) => activePid && asStr(p.id) === activePid);
+        children.push(svgEl('g', { transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)})` },
+          svgEl('circle', { cx: 0, cy: 0, r: 14, fill: hasActive ? '#f59e0b' : '#06b6d4', stroke: '#ffffff', 'stroke-width': 2.5 }),
+          svgEl('text', { x: 0, y: 4.5, fill: '#11100f', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, String(entries.length))
+        ));
+        // Still float active player pin on top of cluster
+        entries.forEach(({ p }) => {
+          const isAct = activePid && asStr(p.id) === activePid;
+          if (isAct) {
+            highlightPins.push({ x: bx, y: by - 18, p, isAct: true, isLeader: asNum(p.score) === leaderScore && leaderScore > 0 });
+          }
+        });
+      } else {
+        entries.forEach(({ p }, k) => {
+          const offset = (k - (entries.length - 1) / 2) * 12;
+          const isAct = Boolean(activePid && asStr(p.id) === activePid);
+          const isLeader = asNum(p.score) === leaderScore && leaderScore > 0;
+          if (isAct) {
+            highlightPins.push({ x: bx + offset, y: by - 6, p, isAct: true, isLeader });
+          } else {
+            const col = asStr(p.color, '#22d3ee');
+            const initial = asStr(p.name, '?').trim().charAt(0).toUpperCase();
+            children.push(svgEl('g', { transform: `translate(${(bx + offset).toFixed(1)} ${by.toFixed(1)})` },
+              svgEl('circle', { cx: 0, cy: 0, r: isLeader ? 10.5 : 8.5, fill: col, stroke: isLeader ? '#fde047' : '#ffffff', 'stroke-width': 2 }),
+              svgEl('text', { x: 0, y: 3.5, fill: '#11100f', 'font-size': 9.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial)
+            ));
+          }
+        });
+      }
+    });
+
+    // Paint active player pins last so they always stand out on top
+    highlightPins.forEach(({ x, y, p }) => {
+      const col = asStr(p.color, '#f59e0b');
+      const initial = asStr(p.name, '?').trim().charAt(0).toUpperCase();
+      children.push(svgEl('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: 'maraton-active-pin' },
+        svgEl('circle', { cx: 0, cy: 0, r: 16, fill: 'none', stroke: '#fde047', 'stroke-width': 2.5, opacity: 0.85 }),
+        svgEl('circle', { cx: 0, cy: 0, r: 11.5, fill: col, stroke: '#ffffff', 'stroke-width': 2.8 }),
+        svgEl('text', { x: 0, y: 4, fill: '#11100f', 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial),
+        svgEl('polygon', { points: '-5,-16 5,-16 0,-23', fill: '#fde047', stroke: '#181330', 'stroke-width': 1.2 })
+      ));
+    });
+
+    // La Ignorancia silhouette pin along lower lane
+    const igKm = Math.max(0, Math.min(safeGoal, asNum(ignorancia)));
+    const [ix, iyBase] = trackPoint(igKm / safeGoal);
+    const iy = iyBase + 38;
+    children.push(svgEl('g', { transform: `translate(${ix.toFixed(1)} ${iy.toFixed(1)})`, class: 'maraton-ignorancia-pin' },
+      svgEl('circle', { cx: 0, cy: 0, r: 19, fill: 'none', stroke: '#fbbf24', 'stroke-width': 2.2, opacity: 0.72, class: 'maraton-ignorancia-ring' }),
+      svgEl('circle', { cx: 0, cy: 0, r: 15, fill: '#581c87', stroke: '#fbbf24', 'stroke-width': 2.4 }),
+      svgEl('path', { d: 'M-8,-5 L-2,-2 L-8,0 Z M8,-5 L2,-2 L8,0 Z', fill: '#fbbf24' }),
+      svgEl('path', { d: 'M-5,5 Q0,9 5,5', fill: 'none', stroke: '#fbbf24', 'stroke-width': 2, 'stroke-linecap': 'round' })
+    ));
+    children.push(svgEl('text', {
+      x: 58,
+      y: 132,
+      fill: '#e9d5ff',
+      'font-size': 11,
+      'font-weight': 700,
+      'font-family': 'Space Mono, monospace'
+    }, lang === 'es' ? `La Ignorancia: ${igKm} / ${safeGoal} km` : `La Ignorancia: ${igKm} / ${safeGoal} km`));
+
+    return svgEl('svg', {
+      viewBox: `0 0 ${W} ${H}`,
+      class: 'maraton-track-svg',
+      role: 'img',
+      'aria-label': lang === 'es'
+        ? `Pista de Maratón ${safeGoal} km, La Ignorancia en ${igKm} km`
+        : `Maratón ${safeGoal} km race track, La Ignorancia at ${igKm} km`
+    }, ...children);
+  }
+
+  function renderTvMaraton(st) {
+    const v = st.view || {};
+    const ph = asStr(st.phase);
+    const goal = asNum(v.goal, 42);
+    const igno = asNum(v.ignorancia, 0);
+    const activePid = asStr(v.active_pid);
+    const activeName = asStr(v.active_name, '?');
+    const turn = asNum(v.turn, 0);
+    const players = asArr(st.players);
+    const catId = asStr(v.cat, 'history');
+    const catMeta = maratonCatMeta(catId);
+    const level = asNum(v.level, 1);
+    const track = el('div', { class: 'maraton-track-wrap' }, buildMaratonTrackSvg(players, igno, goal, activePid, app.lang));
+    const goalPill = el('span', { id: 'maraton-goal-pill', class: 'pill pill-amber', text: `${goal} km` });
+    const ignoPill = el('span', { class: 'pill pill-coral maraton-igno-pill', text: `😈 ${t('maratonIgnorancia')}: ${igno} km` });
+
+    if (ph === 'pick_cat') {
+      return el('section', { class: 'card maraton-stage maraton-pick-stage' },
+        el('div', { class: 'maraton-head-bar' },
+          el('div', { class: 'badge-row' },
+            el('span', { class: 'pill pill-teal', text: t('maratonTurn', { n: turn + 1 }) }),
+            goalPill,
+            ignoPill
+          ),
+          el('div', { class: 'maraton-active-chip' },
+            el('span', { class: 'pill pill-amber', text: `🏃 ${t('maratonPickingCat', { name: activeName })}` })
+          )
+        ),
+        el('div', { class: 'maraton-cat-grid' },
+          MARATON_CATS.map((c) => el('div', {
+            class: 'maraton-cat-card',
+            style: { '--cat-accent': c.color }
+          },
+            el('img', {
+              class: 'maraton-cat-icon maraton-cat-img',
+              src: assetUrl(c.art),
+              alt: '',
+              decoding: 'sync',
+              loading: 'eager'
+            }),
+            el('span', { class: 'maraton-cat-label maraton-cat-title', text: app.lang === 'es' ? c.es : c.en })
+          ))
+        ),
+        el('div', { class: 'maraton-lvl-row maraton-diff-row' },
+          [1, 2, 3].map((lv) => el('span', { class: `pill pill-ghost maraton-lvl-btn is-lvl-${lv} maraton-diff-pill`, dataset: { level: String(lv) }, text: `${maratonDifficultyStars(lv)} ${maratonDifficultyLabel(lv)}` }))
+        ),
+        track
+      );
+    }
+
+    const qText = maratonText(v.question_en, v.question_es);
+    const opts = app.lang === 'es'
+      ? (asArr(v.options_es).length ? asArr(v.options_es) : asArr(v.options_en))
+      : (asArr(v.options_en).length ? asArr(v.options_en) : asArr(v.options_es));
+    const elimIdx = v.elim_idx !== undefined && v.elim_idx !== null ? asNum(v.elim_idx, -1) : -1;
+    const thievesTried = asArr(v.thieves_tried);
+
+    if (ph === 'answer') {
+      const optsShown = Boolean(v.options_shown);
+      return el('section', { class: 'card maraton-stage maraton-qa-stage' },
+        el('div', { class: 'maraton-qa-split has-art' },
+          el('div', { class: 'maraton-art-col' },
+            el('div', { class: 'maraton-art-card maraton-art-frame', style: { '--cat-accent': catMeta.color } },
+              buildMaratonArtImg(v.art, catId, 'maraton-art-img', maratonCatLabel(catId)),
+              el('span', { class: 'maraton-cat-medallion', style: { backgroundColor: catMeta.color }, text: maratonCatLabel(catId) })
+            ),
+            el('div', { class: 'badge-row' },
+              el('span', { class: 'pill pill-ghost', text: `${maratonDifficultyStars(level)} ${maratonDifficultyLabel(level)}` }),
+              el('span', { class: `pill maraton-pts-pill ${optsShown ? 'is-opts' : 'is-solo'}`, text: optsShown ? t('maratonPtsOptions') : t('maratonPtsSolo') })
+            )
+          ),
+          el('div', { class: 'maraton-question-card maraton-q-col' },
+            el('div', { class: 'badge-row' },
+              el('span', { class: 'pill pill-amber', text: `🏃 ${activeName}` }),
+              goalPill,
+              ignoPill
+            ),
+            el('h1', { class: 'maraton-question-text maraton-q-text', text: qText }),
+            optsShown && opts.length
+              ? el('div', { class: 'maraton-opts-grid' },
+                opts.map((opt, idx) => el('div', { class: 'maraton-opt-tile maraton-opt-btn is-readonly' },
+                  el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
+                  el('span', { class: 'maraton-opt-label', text: asStr(opt) })
+                ))
+              )
+              : el('div', { class: 'maraton-status-pill' },
+                el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }),
+                t('maratonAnsweringSolo', { name: activeName })
+              )
+          )
+        ),
+        track
+      );
+    }
+
+    if (ph === 'steal') {
+      return el('section', { class: 'card maraton-stage maraton-steal-stage' },
+        el('div', { class: 'maraton-steal-banner' },
+          el('span', { class: 'maraton-steal-text', text: t('maratonStealOpen') }),
+          el('span', { id: 'maraton-thieves-count', class: 'pill pill-amber', text: t('maratonThievesCount', { n: thievesTried.length }) })
+        ),
+        el('div', { class: 'maraton-qa-split has-art' },
+          el('div', { class: 'maraton-art-col' },
+            el('div', { class: 'maraton-art-card maraton-art-frame is-compact', style: { '--cat-accent': catMeta.color } },
+              buildMaratonArtImg(v.art, catId, 'maraton-art-img', maratonCatLabel(catId))
+            ),
+            el('span', { class: 'pill pill-teal', text: maratonCatLabel(catId) })
+          ),
+          el('div', { class: 'maraton-question-card maraton-q-col' },
+            el('h1', { class: 'maraton-question-text maraton-q-text', text: qText }),
+            el('div', { class: 'maraton-opts-grid' },
+              opts.map((opt, idx) => {
+                const isElim = idx === elimIdx;
+                return el('div', { class: `maraton-opt-tile maraton-opt-btn is-readonly ${isElim ? 'is-elim' : ''}`.trim() },
+                  el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
+                  el('span', { class: 'maraton-opt-label', text: asStr(opt) })
+                );
+              })
+            )
+          )
+        ),
+        track
+      );
+    }
+
+    if (ph === 'reveal') {
+      const outcome = asStr(v.outcome, 'ignorancia');
+      const isIgno = outcome === 'ignorancia';
+      const outcomeCls = outcome === 'solo_hit' ? 'is-solo' : (outcome === 'choice_hit' ? 'is-choice' : (outcome === 'stolen' ? 'is-steal' : 'is-ignorancia'));
+      const winnerName = asStr(v.winner_name);
+      const pts = asNum(v.points_awarded, 0);
+      const outcomeTitle = outcome === 'solo_hit'
+        ? t('maratonOutSolo', { name: winnerName || activeName, pts: pts || 2 })
+        : (outcome === 'choice_hit'
+          ? t('maratonOutChoice', { name: winnerName || activeName, pts: pts || 1 })
+          : (outcome === 'stolen'
+            ? t('maratonOutSteal', { name: winnerName, pts: pts || 1 })
+            : t('maratonOutIgnorancia')));
+      const ansText = maratonText(v.answer_en, v.answer_es) || (opts[asNum(v.correct_idx, -1)] ? asStr(opts[asNum(v.correct_idx)]) : '');
+      const citRaw = maratonText(v.citation_en, v.citation_es);
+      return el('section', { class: 'card maraton-stage maraton-reveal-stage' },
+        el('div', { class: `maraton-outcome-banner ${outcomeCls}` },
+          isIgno
+            ? el('img', { class: 'maraton-igno-mini', src: assetUrl('/maraton_art/ignorancia.svg'), alt: '', decoding: 'sync' })
+            : null,
+          el('span', { class: 'maraton-outcome-text', text: outcomeTitle })
+        ),
+        el('div', { class: 'maraton-reveal-body' },
+          el('p', { class: 'maraton-reveal-q', text: qText }),
+          el('div', { class: 'maraton-answer-card' },
+            el('span', { class: 'pill pill-lime', text: t('maratonCorrectAnswer') }),
+            el('strong', { class: 'maraton-answer-text', text: ansText })
+          ),
+          citRaw ? el('div', { class: 'maraton-citation-plaque', text: formatMaratonCitation(citRaw) }) : null
+        ),
+        track
+      );
+    }
+
+    return el('section', { class: 'card maraton-stage center-stage' },
+      el('h1', { class: 'stage-title', text: gameTitle('maraton') }),
+      track
+    );
+  }
+
+  function renderPhoneMaraton(st) {
+    const v = st.view || {};
+    const ph = asStr(st.phase);
+    const me = getMe(st);
+    const myPid = app.session ? asStr(app.session.player_id) : '';
+    const isActive = Boolean(v.is_active || (myPid && asStr(v.active_pid) === myPid));
+    const goal = asNum(v.goal, 42);
+    const igno = asNum(v.ignorancia, 0);
+    const turn = asNum(v.turn, 0);
+    const myKm = me ? asNum(me.score) : 0;
+    const catId = asStr(v.cat, 'history');
+    const catMeta = maratonCatMeta(catId);
+    const level = asNum(v.level, 1);
+
+    const raceMini = el('div', { class: 'maraton-phone-race-mini' },
+      el('span', { class: 'pill pill-teal', text: `${t('maratonYourKm')}: ${myKm} / ${goal} km` }),
+      el('span', { class: 'pill pill-coral', text: `😈 ${igno} km` })
+    );
+
+    if (ph === 'pick_cat') {
+      if (!isActive) {
+        return el('section', { class: 'card center-stage form-stack maraton-phone-shell' },
+          el('div', { class: 'big-emoji', text: '🏁' }),
+          el('h1', { class: 'phone-prompt', text: t('maratonPickingCat', { name: asStr(v.active_name, '?') }) }),
+          raceMini,
+          el('p', { class: 'small-note', text: t('maratonWatchTurn') })
+        );
+      }
+      let selLevel = asNum(app.drafts.maratonLevel, 1);
+      if (selLevel < 1 || selLevel > 3) selLevel = 1;
+      const diffBtns = [];
+      const diffRow = el('div', { class: 'maraton-lvl-row maraton-diff-picker', role: 'group', 'aria-label': t('maratonDifficulty') },
+        [1, 2, 3].map((lv) => {
+          const b = el('button', {
+            type: 'button',
+            class: `maraton-lvl-btn is-lvl-${lv} btn btn-chip maraton-diff-btn ${selLevel === lv ? 'is-selected btn-amber' : 'btn-secondary'}`,
+            dataset: { level: String(lv) },
+            'aria-pressed': selLevel === lv ? 'true' : 'false',
+            text: `${maratonDifficultyStars(lv)} ${maratonDifficultyLabel(lv)}`,
+            onClick: () => {
+              selLevel = lv;
+              app.drafts.maratonLevel = lv;
+              diffBtns.forEach((btnNode, idx) => {
+                const on = idx + 1 === lv;
+                btnNode.classList.toggle('is-selected', on);
+                btnNode.classList.toggle('btn-amber', on);
+                btnNode.classList.toggle('btn-secondary', !on);
+                btnNode.setAttribute('aria-pressed', on ? 'true' : 'false');
+              });
+            }
+          });
+          diffBtns.push(b);
+          return b;
+        })
+      );
+      const goalRow = (turn === 0 && me && me.is_vip)
+        ? el('div', { class: 'maraton-goal-picker', role: 'group', 'aria-label': t('maratonGoalLabel') },
+          el('span', { class: 'field-label', text: t('maratonGoalLabel') }),
+          el('div', { class: 'maraton-goal-row btn-row' },
+            [10, 21, 42].map((gVal) => el('button', {
+              type: 'button',
+              class: `btn btn-chip maraton-goal-btn ${goal === gVal ? 'is-selected btn-teal' : 'btn-secondary'}`,
+              dataset: { goal: String(gVal) },
+              'aria-pressed': goal === gVal ? 'true' : 'false',
+              text: `${gVal} km`,
+              onClick: (e) => sendAction('set_goal', { goal: gVal }, { btn: e.currentTarget })
+            }))
+          )
+        )
+        : null;
+
+      return el('section', { class: 'card form-stack maraton-phone-shell' },
+        el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
+          el('span', { class: 'pill pill-amber', text: t('maratonYourTurn') }),
+          el('span', { id: 'maraton-goal-pill', class: 'pill pill-teal', text: `${goal} km` })
+        ),
+        goalRow,
+        el('span', { class: 'field-label', text: t('maratonDifficulty') }),
+        diffRow,
+        el('h1', { class: 'phone-prompt', text: t('maratonPickCategory') }),
+        el('div', { class: 'maraton-cat-grid is-phone' },
+          MARATON_CATS.map((c) => el('button', {
+            type: 'button',
+            class: 'maraton-cat-card maraton-cat-btn as-press',
+            style: { '--cat-accent': c.color },
+            onClick: (e) => sendAction('pick_cat', { cat: c.id, level: selLevel }, { btn: e.currentTarget })
+          },
+            el('img', {
+              class: 'maraton-cat-icon maraton-cat-img',
+              src: assetUrl(c.art),
+              alt: '',
+              decoding: 'sync'
+            }),
+            el('span', { class: 'maraton-cat-label maraton-cat-title', text: app.lang === 'es' ? c.es : c.en })
+          ))
+        )
+      );
+    }
+
+    const qText = maratonText(v.question_en, v.question_es);
+    const opts = app.lang === 'es'
+      ? (asArr(v.options_es).length ? asArr(v.options_es) : asArr(v.options_en))
+      : (asArr(v.options_en).length ? asArr(v.options_en) : asArr(v.options_es));
+    const elimIdx = v.elim_idx !== undefined && v.elim_idx !== null ? asNum(v.elim_idx, -1) : -1;
+    const thievesTried = asArr(v.thieves_tried).map(String);
+
+    if (ph === 'answer') {
+      if (!isActive) {
+        return el('section', { class: 'card center-stage form-stack maraton-phone-shell' },
+          el('div', { class: 'big-emoji', text: '⚡' }),
+          el('h1', { class: 'phone-prompt', text: t('maratonReadySteal') }),
+          el('p', { class: 'subtitle', text: t('maratonAnsweringSolo', { name: asStr(v.active_name, '?') }) }),
+          raceMini
+        );
+      }
+      const optsShown = Boolean(v.options_shown);
+      const artThumb = el('div', { class: 'maraton-art-card maraton-art-frame is-phone', style: { '--cat-accent': catMeta.color } },
+        buildMaratonArtImg(v.art, catId, 'maraton-art-img', maratonCatLabel(catId))
+      );
+      if (!optsShown) {
+        const dk = `m_solo_${turn}`;
+        const soloIn = el('input', {
+          type: 'text',
+          id: 'maraton-solo-in',
+          class: 'maraton-solo-input',
+          maxlength: 80,
+          autocomplete: 'off',
+          value: app.drafts[dk] || '',
+          placeholder: t('maratonSoloPlaceholder'),
+          onInput: (e) => { app.drafts[dk] = e.target.value; soloIn.removeAttribute('aria-invalid'); errBox.hidden = true; }
+        });
+        const errBox = el('p', { class: 'field-error', role: 'alert', hidden: true });
+        const submitBtn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('maratonSubmitSolo') });
+        const doSolo = () => {
+          const txt = soloIn.value.trim();
+          if (!txt) {
+            errBox.hidden = false;
+            errBox.textContent = t('maratonSoloPlaceholder');
+            soloIn.setAttribute('aria-invalid', 'true');
+            soloIn.focus();
+            return;
+          }
+          sendAction('submit_solo', { text: txt }, {
+            btn: submitBtn,
+            onSuccess: () => { delete app.drafts[dk]; }
+          });
+        };
+        bindImeEnter(soloIn, doSolo);
+        return el('section', { class: 'card form-stack maraton-phone-shell' },
+          el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
+            el('span', { class: 'pill pill-teal', text: `${maratonCatLabel(catId)} · ${maratonDifficultyStars(level)}` }),
+            el('span', { class: 'pill maraton-pts-pill is-solo', text: t('maratonPtsSolo') })
+          ),
+          artThumb,
+          el('h1', { class: 'phone-prompt', text: qText }),
+          el('form', { class: 'maraton-solo-form form-stack', onSubmit: (e) => { e.preventDefault(); doSolo(); } },
+            el('label', { for: 'maraton-solo-in', class: 'visually-hidden', text: t('maratonSoloPlaceholder') }),
+            soloIn,
+            errBox,
+            submitBtn
+          ),
+          el('div', { class: 'maraton-action-row btn-row' },
+            el('button', {
+              type: 'button',
+              class: 'btn btn-amber maraton-btn-options',
+              text: t('maratonShowOptions'),
+              onClick: (e) => sendAction('show_options', {}, { btn: e.currentTarget })
+            }),
+            el('button', {
+              type: 'button',
+              class: 'btn btn-ghost maraton-btn-pass',
+              text: t('maratonPass'),
+              onClick: (e) => sendAction('pass', {}, { btn: e.currentTarget })
+            })
+          )
+        );
+      }
+      return el('section', { class: 'card form-stack maraton-phone-shell' },
+        el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
+          el('span', { class: 'pill pill-teal', text: `${maratonCatLabel(catId)} · ${maratonDifficultyStars(level)}` }),
+          el('span', { class: 'pill maraton-pts-pill is-opts', text: t('maratonPtsOptions') })
+        ),
+        artThumb,
+        el('h1', { class: 'phone-prompt', text: qText }),
+        el('div', { class: 'maraton-opts-stack' },
+          opts.map((opt, idx) => el('button', {
+            type: 'button',
+            class: 'maraton-opt-btn as-press',
+            onClick: (e) => sendAction('submit_choice', { idx }, { btn: e.currentTarget })
+          },
+            el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
+            el('span', { class: 'maraton-opt-label', text: asStr(opt) })
+          ))
+        ),
+        el('button', {
+          type: 'button',
+          class: 'btn btn-ghost maraton-btn-pass',
+          text: t('maratonPass'),
+          onClick: (e) => sendAction('pass', {}, { btn: e.currentTarget })
+        })
+      );
+    }
+
+    if (ph === 'steal') {
+      if (isActive) {
+        return el('section', { class: 'card center-stage form-stack maraton-phone-shell' },
+          el('div', { class: 'big-emoji', text: '😬' }),
+          el('h1', { class: 'phone-prompt', text: t('maratonOopsSteal') }),
+          raceMini
+        );
+      }
+      const alreadyTried = myPid && thievesTried.includes(myPid);
+      if (alreadyTried) {
+        return el('section', { class: 'card center-stage form-stack maraton-phone-shell' },
+          el('div', { class: 'big-emoji', text: '⌛' }),
+          el('h1', { class: 'phone-prompt', text: t('maratonMissedWait') }),
+          raceMini
+        );
+      }
+      if (!v.can_steal) {
+        return el('section', { class: 'card center-stage form-stack maraton-phone-shell' },
+          el('div', { class: 'big-emoji', text: '👀' }),
+          el('h1', { class: 'phone-prompt', text: t('maratonStealOpen') }),
+          raceMini
+        );
+      }
+      return el('section', { class: 'card form-stack maraton-phone-shell maraton-steal-stage' },
+        el('div', { class: 'maraton-steal-banner is-phone' },
+          el('span', { class: 'maraton-steal-text', text: t('maratonStealCta') })
+        ),
+        el('h1', { class: 'phone-prompt', text: qText }),
+        el('div', { class: 'maraton-opts-stack' },
+          opts.map((opt, idx) => {
+            const isElim = idx === elimIdx;
+            return el('button', {
+              type: 'button',
+              class: `maraton-opt-btn as-press ${isElim ? 'is-elim' : ''}`.trim(),
+              disabled: isElim,
+              onClick: (e) => sendAction('steal', { idx }, { btn: e.currentTarget })
+            },
+              el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
+              el('span', { class: 'maraton-opt-label', text: asStr(opt) })
+            );
+          })
+        )
+      );
+    }
+
+    if (ph === 'reveal') {
+      const outcome = asStr(v.outcome, 'ignorancia');
+      const isIgno = outcome === 'ignorancia';
+      const outcomeCls = outcome === 'solo_hit' ? 'is-solo' : (outcome === 'choice_hit' ? 'is-choice' : (outcome === 'stolen' ? 'is-steal' : 'is-ignorancia'));
+      const winnerName = asStr(v.winner_name);
+      const pts = asNum(v.points_awarded, 0);
+      const outcomeTitle = outcome === 'solo_hit'
+        ? t('maratonOutSolo', { name: winnerName || asStr(v.active_name), pts: pts || 2 })
+        : (outcome === 'choice_hit'
+          ? t('maratonOutChoice', { name: winnerName || asStr(v.active_name), pts: pts || 1 })
+          : (outcome === 'stolen'
+            ? t('maratonOutSteal', { name: winnerName, pts: pts || 1 })
+            : t('maratonOutIgnorancia')));
+      const ansText = maratonText(v.answer_en, v.answer_es) || (opts[asNum(v.correct_idx, -1)] ? asStr(opts[asNum(v.correct_idx)]) : '');
+      const citRaw = maratonText(v.citation_en, v.citation_es);
+      return el('section', { class: 'card form-stack maraton-phone-shell maraton-reveal-stage' },
+        el('div', { class: `maraton-outcome-banner is-phone ${outcomeCls}` },
+          isIgno
+            ? el('img', { class: 'maraton-igno-mini', src: assetUrl('/maraton_art/ignorancia.svg'), alt: '', decoding: 'sync' })
+            : null,
+          el('span', { class: 'maraton-outcome-text', text: outcomeTitle })
+        ),
+        el('div', { class: 'maraton-answer-card' },
+          el('span', { class: 'pill pill-lime', text: t('maratonCorrectAnswer') }),
+          el('strong', { class: 'maraton-answer-text', text: ansText })
+        ),
+        citRaw ? el('div', { class: 'maraton-citation-plaque', text: formatMaratonCitation(citRaw) }) : null,
+        raceMini
+      );
+    }
+
+    return el('section', { class: 'card center-stage maraton-phone-shell' },
+      el('h1', { class: 'phone-prompt', text: gameTitle('maraton') }),
+      raceMini
     );
   }
 
@@ -6087,6 +7566,62 @@ import BendUI from './ui_bend.mjs';
       ]);
     }
 
+    if (gid === 'maraton') {
+      const flagColors = ['#ec4899', '#f59e0b', '#06b6d4', '#84cc16', '#f97316', '#a855f7'];
+      const buildBunting = (x1, y1, x2, y2, count) => {
+        const nodes = [svgEl('path', {
+          d: `M${x1},${y1} Q${(x1 + x2) / 2},${Math.max(y1, y2) + 46} ${x2},${y2}`,
+          fill: 'none',
+          stroke: '#fde68a',
+          'stroke-width': 2.4,
+          opacity: 0.72
+        })];
+        for (let i = 0; i < count; i++) {
+          const u = (i + 0.5) / count;
+          const cx = (1 - u) * (1 - u) * x1 + 2 * (1 - u) * u * ((x1 + x2) / 2) + u * u * x2;
+          const cy = (1 - u) * (1 - u) * y1 + 2 * (1 - u) * u * (Math.max(y1, y2) + 46) + u * u * y2;
+          const col = flagColors[i % flagColors.length];
+          nodes.push(svgEl('g', { transform: `translate(${cx.toFixed(1)} ${cy.toFixed(1)})` },
+            svgEl('path', { d: 'M-18,0 L18,0 L18,24 L9,18 L0,27 L-9,18 L-18,24 Z', fill: col, stroke: '#1b0f2e', 'stroke-width': 1.5, opacity: 0.86 }),
+            svgEl('circle', { cx: 0, cy: 10, r: 3.5, fill: '#fff8d6', opacity: 0.75 }),
+            svgEl('circle', { cx: -9, cy: 7, r: 1.6, fill: '#1b0f2e', opacity: 0.45 }),
+            svgEl('circle', { cx: 9, cy: 7, r: 1.6, fill: '#1b0f2e', opacity: 0.45 })
+          ));
+        }
+        return nodes;
+      };
+      const checks = [];
+      for (let i = 0; i < 32; i++) {
+        if (i % 2 === 0) {
+          checks.push(svgEl('rect', { x: i * 40, y: 698, width: 40, height: 11, fill: '#fff8d6', opacity: 0.2 }));
+        } else {
+          checks.push(svgEl('rect', { x: i * 40, y: 709, width: 40, height: 11, fill: '#fff8d6', opacity: 0.2 }));
+        }
+      }
+      const crowd = [];
+      for (let i = 0; i < 28; i++) {
+        const cx = 22 + i * 46;
+        const r = 14 + (i % 3) * 4;
+        const cy = 690 + (i % 2) * 8;
+        crowd.push(svgEl('circle', { cx, cy, r, fill: '#1e0b36', opacity: 0.62 }));
+        crowd.push(svgEl('ellipse', { cx, cy: cy + 20, rx: r + 8, ry: 16, fill: '#1e0b36', opacity: 0.62 }));
+      }
+      return root([
+        // Warm fiesta stadium floodlights
+        svgEl('polygon', { points: '120,0 440,0 520,720 40,720', fill: '#f59e0b', opacity: 0.07 }),
+        svgEl('polygon', { points: '840,0 1160,0 1240,720 760,720', fill: '#ec4899', opacity: 0.07 }),
+        svgEl('polygon', { points: '480,0 800,0 920,720 360,720', fill: '#06b6d4', opacity: 0.05 }),
+        // Subtle sunlit stadium arches
+        svgEl('path', { d: 'M-20,660 Q640,510 1300,660 L1300,720 L-20,720 Z', fill: '#2e1065', opacity: 0.36 }),
+        // Papel picado bunting strung across both top corners
+        ...buildBunting(-10, 44, 460, 12, 9),
+        ...buildBunting(820, 12, 1290, 44, 9),
+        // Cheering crowd silhouettes & subtle checkered race trim
+        ...crowd,
+        ...checks
+      ]);
+    }
+
     return null;
   }
 
@@ -6105,30 +7640,135 @@ import BendUI from './ui_bend.mjs';
     replaceChildrenSafe(host, svg);
   }
 
+  function getActivePlayerId(st) {
+    const v = (st && st.view) || {};
+    if (v.active_pid) return asStr(v.active_pid);
+    if (v.storyteller_id) return asStr(v.storyteller_id);
+    if (v.presenter_id) return asStr(v.presenter_id);
+    if (v.active_player_id) return asStr(v.active_player_id);
+    return '';
+  }
+
+  function selectCastBarPlayers(players, activePid) {
+    const list = asArr(players);
+    const n = list.length;
+    if (n <= 8) return { density: 'few', shown: list, overflow: 0 };
+    const ranked = [...list].sort((a, b) => asNum(b.score) - asNum(a.score));
+    const cap = n <= 16 ? 10 : 8;
+    const topCount = n <= 16 ? Math.min(cap, n) : 6;
+    const chosen = [];
+    const seen = new Set();
+    const pushIfNew = (p) => {
+      if (!p) return;
+      const pid = asStr(p.id || p.name);
+      if (seen.has(pid) || chosen.length >= cap) return;
+      seen.add(pid);
+      chosen.push(p);
+    };
+    if (activePid) {
+      pushIfNew(list.find((p) => asStr(p.id) === activePid || asStr(p.name) === activePid));
+    }
+    ranked.slice(0, topCount).forEach(pushIfNew);
+    list.forEach((p) => {
+      if (chosen.length < cap && (p.is_active || p.is_presenter)) pushIfNew(p);
+    });
+    ranked.forEach((p) => {
+      if (chosen.length < cap) pushIfNew(p);
+    });
+    return {
+      density: n <= 16 ? 'medium' : 'crowd',
+      shown: chosen,
+      overflow: Math.max(0, n - chosen.length)
+    };
+  }
+
   function updateTvCastBar(st) {
     if (ROLE !== 'tv') return;
     const bar = document.getElementById('tv-cast-bar');
     if (!bar) return;
     const gid = asStr(st && st.game_id);
     const ph = asStr(st && st.phase);
-    const hide = !st || gid === 'lobby' || ph === 'lobby' || ph === 'gameover' || ph === 'scoreboard';
+    const players = asArr(st && st.players);
+    const hide = !st || players.length === 0 || gid === 'lobby' || ph === 'lobby' || ph === 'gameover' || ph === 'scoreboard';
     bar.hidden = hide;
     if (hide) {
+      delete bar.dataset.density;
       app.lastCastKey = '';
+      replaceChildrenSafe(bar, null);
       return;
     }
-    const players = asArr(st.players);
-    const key = players.map((p) => `${asStr(p.id || p.name)}:${asNum(p.score)}:${p.submitted ? 1 : 0}`).join('|');
+    const activePid = getActivePlayerId(st);
+    const key = `${activePid}|` + players.map((p) => `${asStr(p.id || p.name)}:${asNum(p.score)}:${p.submitted ? 1 : 0}`).join('|');
     if (key === app.lastCastKey) return;
     app.lastCastKey = key;
-    replaceChildrenSafe(bar, players.slice(0, 8).map((p) => el('div', {
-      class: `cast-pod ${p.submitted ? 'is-done' : ''}`.trim()
+    const { density, shown, overflow } = selectCastBarPlayers(players, activePid);
+    bar.dataset.density = density;
+    const nodes = shown.map((p) => {
+      const pid = asStr(p.id || p.name);
+      const isAct = Boolean(activePid && (pid === activePid || asStr(p.id) === activePid));
+      return el('div', {
+        class: `cast-pod ${p.submitted ? 'is-done' : ''} ${isAct ? 'is-active' : ''}`.trim()
+      },
+        buildAvatarDot(p, 'cast-avatar'),
+        el('span', { class: 'cast-name', text: density === 'crowd' ? shortName(p.name, 9) : asStr(p.name) }),
+        el('span', { class: 'cast-score', text: String(asNum(p.score)) }),
+        p.submitted ? el('span', { class: 'cast-check', 'aria-label': t('submitted'), text: '✓' }) : null
+      );
+    });
+    if (overflow > 0) {
+      nodes.push(el('span', { class: 'cast-more-pill', text: `+${overflow}` }));
+    }
+    replaceChildrenSafe(bar, nodes);
+  }
+
+  function buildHubSpotlight(selGid, st) {
+    const meta = GAME_META[selGid] || GAME_META.quip_clash;
+    const styleKey = GAME_STYLE_MAP[selGid] || 'cartoon';
+    const artUrl = getGameCardArtUrl(selGid);
+    const minP = minPlayersForGame(selGid);
+    const maxP = asNum(meta.max, 32);
+    const pCount = asArr(st && st.players).length;
+    const canStart = pCount >= minP;
+    const spotImg = artUrl
+      ? el('img', {
+        id: 'hub-spot-art',
+        class: 'hub-spot-art',
+        src: artUrl,
+        alt: '',
+        decoding: 'sync',
+        loading: 'eager'
+      })
+      : null;
+    if (spotImg && selGid === 'maraton') {
+      spotImg.addEventListener('error', () => {
+        if (!spotImg.dataset.fellBackLocal) {
+          spotImg.dataset.fellBackLocal = '1';
+          spotImg.setAttribute('src', assetUrl('/maraton_art/lobby_card.svg'));
+        }
+      }, { once: true });
+    }
+    return el('section', {
+      id: 'hub-spotlight',
+      class: 'hub-spotlight',
+      dataset: { game: selGid, style: styleKey, lang: app.lang }
     },
-      buildAvatarDot(p, 'cast-avatar'),
-      el('span', { class: 'cast-name', text: asStr(p.name) }),
-      el('span', { class: 'cast-score', text: String(asNum(p.score)) }),
-      p.submitted ? el('span', { class: 'cast-check', 'aria-label': 'Ready', text: '✓' }) : null
-    )));
+      spotImg,
+      el('div', { class: 'hub-spot-scrim', 'aria-hidden': 'true' }),
+      el('div', { class: 'hub-spot-content' },
+        el('div', { class: 'hub-spot-logo', id: 'hub-spot-logo' }, buildGameLogoSvg(selGid, app.lang)),
+        el('div', { class: 'hub-spot-meta', id: 'hub-spot-meta' },
+          selGid === 'maraton' ? el('span', { class: 'pill pill-amber hub-new-pill', text: t('newBadge') }) : null,
+          el('span', { class: 'pill pill-teal', text: genreTag(selGid) }),
+          el('span', { class: 'pill pill-ghost', text: `${minP}–${maxP} ${t('playersShort')}` })
+        ),
+        el('p', { class: 'hub-spot-desc', id: 'hub-spot-desc', text: gameHook(selGid) }),
+        el('div', {
+          class: `hub-spot-cta ${canStart ? 'is-ready' : ''}`.trim(),
+          id: 'hub-spot-cta',
+          text: canStart ? t('hubStartCue') : t('hubNeedPlayers', { n: minP })
+        })
+      )
+    );
   }
 
   function renderTV(st) {
@@ -6139,8 +7779,14 @@ import BendUI from './ui_bend.mjs';
     const gid = asStr(st.game_id);
     const ph = asStr(st.phase);
     const isLobby = ph === 'lobby' || gid === 'lobby';
+    const selGid = GAME_META[st.selected_game] ? st.selected_game : 'quip_clash';
     document.body.dataset.game = isLobby ? 'lobby' : gid;
     document.body.dataset.phase = isLobby ? 'lobby' : ph;
+    if (isLobby) {
+      document.body.dataset.hubFocus = selGid;
+    } else {
+      delete document.body.dataset.hubFocus;
+    }
     updateTvWorldScenery(isLobby ? 'lobby' : gid, isLobby ? 'lobby' : ph);
     updateTvCastBar(st);
     if (topbar) topbar.hidden = isLobby;
@@ -6151,12 +7797,18 @@ import BendUI from './ui_bend.mjs';
         replaceChildrenSafe(bb, gameIconSvg(gid), el('span', { class: 'brand-pack-tag', text: PACK_TAGS[gid] || 'PARTY' }));
       }
       const gt = document.getElementById('tv-game-title');
-      if (gt) gt.textContent = asStr(st.game_title, gameTitle(st.game_id));
+      if (gt && (gt.dataset.logoGame !== gid || gt.dataset.logoLang !== app.lang)) {
+        gt.dataset.logoGame = gid;
+        gt.dataset.logoLang = app.lang;
+        replaceChildrenSafe(gt, buildGameLogoSvg(gid, app.lang, true));
+      }
       const rb = document.getElementById('tv-round-badge');
       if (rb) {
-        rb.textContent = asNum(st.total_rounds) > 0
-          ? t('roundLabel', { r: asNum(st.round, 1), t: asNum(st.total_rounds) })
-          : t('roundSingle', { r: asNum(st.round, 1) });
+        rb.textContent = gid === 'maraton'
+          ? `${t('maratonTurn', { n: asNum(st.view && st.view.turn, 0) + 1 })} · ${asNum(st.view && st.view.goal, 42)} km`
+          : (asNum(st.total_rounds) > 0
+            ? t('roundLabel', { r: asNum(st.round, 1), t: asNum(st.total_rounds) })
+            : t('roundSingle', { r: asNum(st.round, 1) }));
       }
       const rm = document.getElementById('tv-room-mini');
       if (rm) rm.textContent = app.room;
@@ -6184,6 +7836,7 @@ import BendUI from './ui_bend.mjs';
       const qr = buildQrSvg(joinUrl, `${t('scanToJoin')} ${joinUrl}`);
       const langBtn = el('button', {
         type: 'button',
+        id: 'tv-lobby-lang-btn',
         class: 'btn btn-chip btn-secondary',
         text: app.lang === 'es' ? '🇺🇸 EN' : '🇲🇽 ES-MX',
         onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' })
@@ -6204,40 +7857,50 @@ import BendUI from './ui_bend.mjs';
         text: VOICE.enabled ? `🎙️ ${t('hostVoiceOn')}` : `🔕 ${t('hostVoiceOff')}`,
         onClick: toggleTvVoice
       });
+      const players = asArr(st.players);
+      const density = playerDensity(players.length);
 
-      const content = el('div', { class: 'tv-lobby-shell' },
-        el('div', { class: 'tv-lobby-header' },
-          el('div', { class: 'tv-lobby-title-group' },
+      const content = el('div', { class: 'hub-shell has-header' },
+        el('div', { class: 'hub-header' },
+          el('div', { class: 'hub-brand-cluster' },
+            el('div', { class: 'hub-pack-crest' }, buildPackCrestSvg(app.lang)),
             el('span', { class: 'on-air-badge' },
               el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }),
               t('onAir')
             ),
-            el('h1', { class: 'brand-display', text: t('appTitle') }),
-            el('p', { class: 'subtitle', text: t('lobbyTag') })
+            el('p', { class: 'hub-tagline', text: t('lobbyTag') })
           ),
           el('div', { class: 'tv-lobby-actions' }, langBtn, audioBtn, voiceBtn)
         ),
-        el('div', { class: 'tv-lobby-grid' },
-          el('section', { class: 'card join-panel' },
-            el('span', { class: 'pill pill-teal', text: t('roomCode') }),
-            el('div', { class: 'room-code-giant', text: app.room }),
-            el('div', { class: 'qr-frame' }, qr),
-            el('p', { class: 'small-note', text: t('scanToJoin') }),
-            el('p', { class: 'join-url-hint', text: joinUrlDisplay })
-          ),
-          el('div', { class: 'form-stack tv-lobby-right' },
-            el('section', { class: 'card' },
-              el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
-              asArr(st.players).length
-                ? buildPlayerChips(st.players, false, false, true)
-                : el('div', { id: 'live-players-grid', class: 'players-grid' }, el('p', { class: 'muted', text: t('waitingPlayers') }))
+        el('div', { class: 'lobby-hero-grid' },
+          buildHubSpotlight(selGid, st),
+          el('aside', { class: 'hub-join-ticket' },
+            el('div', { class: 'hub-ticket-top' },
+              el('div', { class: 'hub-ticket-code-col hub-ticket-code' },
+                el('span', { class: 'pill pill-teal', text: t('roomCode') }),
+                el('div', { class: 'room-code-giant', text: app.room }),
+                el('p', { class: 'small-note', text: t('scanToJoin') }),
+                el('p', { class: 'join-url-hint', text: joinUrlDisplay })
+              ),
+              el('div', { class: 'qr-frame' }, qr)
             ),
-            el('section', { class: 'card' },
-              el('h2', { class: 'section-title', text: t('chooseGame') }),
-              buildGameCards(st.view && st.view.games, st.selected_game, (id) => sendAction('select_game', { game: id }))
+            el('div', {
+              id: 'live-players-dock',
+              class: 'hub-player-dock',
+              dataset: { density }
+            },
+              el('div', { class: 'hub-dock-head' },
+                el('span', {
+                  class: 'hub-dock-title',
+                  id: 'live-player-count',
+                  text: `${t('playersJoined')} (${players.length} / 32)`
+                })
+              ),
+              buildHubPlayerDock(players)
             )
           )
-        )
+        ),
+        buildGameCards(st.view && st.view.games, selGid, (id) => sendAction('select_game', { game: id }), false)
       );
       replaceChildrenSafe(main, content);
       return;
@@ -6438,24 +8101,6 @@ import BendUI from './ui_bend.mjs';
       );
     }
 
-    const apkBar = !IS_TAURI
-      ? el('div', { class: 'apk-phone-bar', id: 'phone-apk-bar' },
-        el('a', {
-          href: apkDownloadUrl(),
-          download: 'party-pack-bend.apk',
-          id: 'phone-apk-download-link',
-          class: 'btn btn-teal'
-        }, `⬇ ${t('apkDownloadBtn')}`),
-        el('button', {
-          type: 'button',
-          id: 'phone-apk-qr-btn',
-          class: 'btn btn-secondary apk-share-btn',
-          text: t('apkShowQr'),
-          onClick: () => openApkQrDialog()
-        })
-      )
-      : null;
-
     const langToggle = el('button', {
       type: 'button',
       class: 'btn btn-ghost btn-chip',
@@ -6463,7 +8108,7 @@ import BendUI from './ui_bend.mjs';
       text: app.lang === 'es' ? '🇺🇸 English' : '🇲🇽 Español (MX)',
       onClick: () => { app.lang = app.lang === 'es' ? 'en' : 'es'; document.documentElement.lang = app.lang === 'es' ? 'es-MX' : 'en'; renderPhoneJoin(); }
     });
-    replaceChildrenSafe(main, form, apkBar, serverBox, langToggle);
+    replaceChildrenSafe(main, form, serverBox, langToggle);
   }
 
   function renderPhone(st) {
@@ -6488,10 +8133,14 @@ import BendUI from './ui_bend.mjs';
     if (isLobby) {
       const vip = getVip(st);
       const isVip = Boolean(me && me.is_vip);
-      const canStart = asArr(st.players).length >= 2;
+      const selGid = asStr(st.selected_game, 'quip_clash');
+      const minNeeded = minPlayersForGame(selGid);
+      const pCount = asArr(st.players).length;
+      const canStart = pCount >= minNeeded;
+      const density = playerDensity(pCount);
       if (isVip) {
         replaceChildrenSafe(main,
-          el('section', { class: 'card card-amber' },
+          el('section', { class: 'card card-amber phone-vip-card' },
             el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
               el('span', { class: 'pill pill-amber', text: `👑 ${t('youAreVip')}` }),
               el('button', {
@@ -6506,28 +8155,30 @@ import BendUI from './ui_bend.mjs';
               id: 'phone-start-btn',
               class: 'btn btn-primary btn-xl btn-block',
               disabled: !canStart,
-              text: canStart ? `${t('startGame')} · ${gameTitle(st.selected_game)}` : t('needTwoPlayers'),
-              onClick: (e) => sendAction('start_game', { game: st.selected_game }, { btn: e.currentTarget })
+              text: canStart ? `${t('startGame')} · ${gameTitle(selGid)}` : t('needMinPlayers', { n: minNeeded }),
+              onClick: (e) => sendAction('start_game', { game: selGid }, { btn: e.currentTarget })
             })
           ),
-          el('section', { class: 'card' },
-            el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
+          el('section', { class: 'card hub-player-dock', dataset: { density } },
+            el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${pCount} / 32)` }),
             buildPlayerChips(st.players, false, false, true)
           ),
           el('section', { class: 'card' },
             el('h2', { class: 'section-title', text: t('chooseGame') }),
-            buildGameCards(st.view && st.view.games, st.selected_game, (id) => sendAction('select_game', { game: id }), true)
+            buildGameCards(st.view && st.view.games, selGid, (id) => sendAction('select_game', { game: id }), true)
           )
         );
       } else {
+        const selMeta = GAME_META[selGid] || {};
         replaceChildrenSafe(main,
-          el('section', { class: 'card card-accent center-stage' },
-            el('div', { class: 'big-emoji', text: GAME_META[st.selected_game]?.icon || '🎉' }),
-            el('h1', { class: 'stage-title', text: gameTitle(st.selected_game) }),
-            el('p', { class: 'subtitle', id: 'live-wait-vip', text: t('waitForVip', { vip: vip ? vip.name : 'VIP', game: gameTitle(st.selected_game) }) })
+          el('section', { class: 'card card-accent center-stage phone-wait-card', dataset: { style: GAME_STYLE_MAP[selGid] || 'cartoon' } },
+            el('div', { class: 'big-emoji', text: selMeta.icon || '🎉' }),
+            el('div', { class: 'phone-wait-logo' }, buildGameLogoSvg(selGid, app.lang)),
+            el('span', { class: 'pill pill-teal', text: genreTag(selGid) }),
+            el('p', { class: 'subtitle', id: 'live-wait-vip', text: t('waitForVip', { vip: vip ? vip.name : 'VIP', game: gameTitle(selGid) }) })
           ),
-          el('section', { class: 'card' },
-            el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${asArr(st.players).length})` }),
+          el('section', { class: 'card hub-player-dock', dataset: { density } },
+            el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${pCount} / 32)` }),
             buildPlayerChips(st.players, false, false, true)
           )
         );

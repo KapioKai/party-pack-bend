@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270">
+  <defs>
+    <clipPath id="lc_clip"><rect x="10" y="10" width="460" height="250" rx="12"/></clipPath>
+    <linearGradient id="lc_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04161a"/>
+      <stop offset="36%" stop-color="#0a3330"/>
+      <stop offset="72%" stop-color="#16574c"/>
+      <stop offset="92%" stop-color="#5a4224"/>
+      <stop offset="100%" stop-color="#994b28"/>
+    </linearGradient>
+    <radialGradient id="lc_horizon_glow" cx="0.64" cy="0.56" r="0.45">
+      <stop offset="0%" stop-color="#ffe699" stop-opacity="0.62"/>
+      <stop offset="38%" stop-color="#ffb703" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#16574c" stop-opacity="0.00"/>
+    </radialGradient>
+    <linearGradient id="lc_beam_l" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#fff1b8" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#ffd166" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0.00"/>
+    </linearGradient>
+    <linearGradient id="lc_beam_r" x1="1" y1="0" x2="0.1" y2="1">
+      <stop offset="0%" stop-color="#a8ffef" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#06d6a0" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06d6a0" stop-opacity="0.00"/>
+    </linearGradient>
+    <linearGradient id="lc_track" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#7c2112"/>
+      <stop offset="42%" stop-color="#c84628"/>
+      <stop offset="76%" stop-color="#e76f51"/>
+      <stop offset="100%" stop-color="#f4a261"/>
+    </linearGradient>
+    <linearGradient id="lc_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff3bf"/>
+      <stop offset="40%" stop-color="#ffb703"/>
+      <stop offset="80%" stop-color="#c97610"/>
+      <stop offset="100%" stop-color="#ffd166"/>
+    </linearGradient>
+    <linearGradient id="lc_cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5e2ca5"/>
+      <stop offset="45%" stop-color="#28144a"/>
+      <stop offset="100%" stop-color="#110824"/>
+    </linearGradient>
+    <linearGradient id="lc_jersey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3ef0c0"/>
+      <stop offset="55%" stop-color="#118ab2"/>
+      <stop offset="100%" stop-color="#073b4c"/>
+    </linearGradient>
+    <filter id="lc_glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="4.0" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="lc_sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#060a0a" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="480" height="270" fill="#081312"/>
+  <g clip-path="url(#lc_clip)">
+    <rect x="10" y="10" width="460" height="250" fill="url(#lc_sky)"/>
+    <ellipse cx="320" cy="148" rx="195" ry="96" fill="url(#lc_horizon_glow)"/>
+    <polygon points="390.0,129.1 607.7,139.5 600.4,187.9 389.3,133.5" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="387.9,137.4 585.1,230.4 559.8,272.2 385.6,141.2" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="382.8,144.3 529.4,305.6 490.0,334.7 379.2,146.9" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="375.4,148.7 449.1,353.9 401.6,365.6 371.1,149.8" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="366.9,150.0 356.5,367.7 308.1,360.4 362.5,149.3" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="358.6,147.9 265.6,345.1 223.8,319.8 354.8,145.6" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="351.7,142.8 190.4,289.4 161.3,250.0 349.1,139.2" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="347.3,135.4 142.1,209.1 130.4,161.6 346.2,131.1" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="346.0,126.9 128.3,116.5 135.6,68.1 346.7,122.5" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="348.1,118.6 150.9,25.6 176.2,-16.2 350.4,114.8" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="353.2,111.7 206.6,-49.6 246.0,-78.7 356.8,109.1" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="360.6,107.3 286.9,-97.9 334.4,-109.6 364.9,106.2" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="369.1,106.0 379.5,-111.7 427.9,-104.4 373.5,106.7" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="377.4,108.1 470.4,-89.1 512.2,-63.8 381.2,110.4" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="384.3,113.2 545.6,-33.4 574.7,6.0 386.9,116.8" fill="#ffe8a3" opacity="0.08"/>
+<polygon points="388.7,120.6 593.9,46.9 605.6,94.4 389.8,124.9" fill="#ffe8a3" opacity="0.08"/>
+    <circle cx="104.1" cy="63.8" r="1.0" fill="#faf2df" opacity="0.37"/>
+<circle cx="68.8" cy="142.3" r="0.8" fill="#b2fff0" opacity="0.85"/>
+<circle cx="82.0" cy="52.7" r="1.4" fill="#ffe8a3" opacity="0.53"/>
+<circle cx="221.6" cy="93.0" r="1.7" fill="#b2fff0" opacity="0.50"/>
+<circle cx="461.5" cy="127.4" r="0.8" fill="#faf2df" opacity="0.55"/>
+<circle cx="132.2" cy="66.2" r="1.4" fill="#ffe8a3" opacity="0.87"/>
+<circle cx="223.2" cy="29.0" r="1.5" fill="#faf2df" opacity="0.68"/>
+<circle cx="41.7" cy="77.5" r="1.3" fill="#b2fff0" opacity="0.88"/>
+<circle cx="373.4" cy="91.6" r="1.0" fill="#b2fff0" opacity="0.72"/>
+<circle cx="272.8" cy="56.5" r="0.9" fill="#b2fff0" opacity="0.60"/>
+<circle cx="159.2" cy="39.9" r="0.7" fill="#b2fff0" opacity="0.38"/>
+<circle cx="202.0" cy="32.8" r="1.4" fill="#b2fff0" opacity="0.37"/>
+<circle cx="392.9" cy="51.5" r="1.1" fill="#faf2df" opacity="0.86"/>
+<circle cx="67.2" cy="29.8" r="1.0" fill="#b2fff0" opacity="0.37"/>
+<circle cx="93.5" cy="130.1" r="0.8" fill="#faf2df" opacity="0.67"/>
+<circle cx="231.9" cy="106.2" r="0.8" fill="#b2fff0" opacity="0.89"/>
+<circle cx="95.2" cy="109.7" r="1.3" fill="#b2fff0" opacity="0.37"/>
+<circle cx="54.7" cy="131.3" r="1.0" fill="#ffe8a3" opacity="0.57"/>
+<circle cx="125.4" cy="143.7" r="1.3" fill="#ffe8a3" opacity="0.51"/>
+<circle cx="122.6" cy="43.7" r="1.4" fill="#faf2df" opacity="0.49"/>
+<circle cx="134.2" cy="139.7" r="1.3" fill="#ffe8a3" opacity="0.45"/>
+<circle cx="401.1" cy="130.6" r="0.9" fill="#faf2df" opacity="0.85"/>
+<circle cx="327.3" cy="79.1" r="1.0" fill="#b2fff0" opacity="0.46"/>
+<circle cx="266.8" cy="96.0" r="1.1" fill="#faf2df" opacity="0.41"/>
+<circle cx="379.3" cy="77.9" r="1.4" fill="#faf2df" opacity="0.83"/>
+<circle cx="274.7" cy="100.5" r="1.1" fill="#b2fff0" opacity="0.62"/>
+<circle cx="326.4" cy="70.5" r="1.4" fill="#b2fff0" opacity="0.69"/>
+<circle cx="395.3" cy="70.9" r="1.1" fill="#b2fff0" opacity="0.37"/>
+<circle cx="102.6" cy="52.1" r="0.7" fill="#b2fff0" opacity="0.38"/>
+<circle cx="369.0" cy="34.1" r="1.4" fill="#b2fff0" opacity="0.69"/>
+<circle cx="204.3" cy="117.3" r="1.6" fill="#b2fff0" opacity="0.49"/>
+<circle cx="353.7" cy="86.1" r="1.1" fill="#faf2df" opacity="0.91"/>
+<circle cx="298.0" cy="143.0" r="1.0" fill="#ffe8a3" opacity="0.77"/>
+<circle cx="417.0" cy="39.4" r="1.6" fill="#b2fff0" opacity="0.47"/>
+
+    <!-- Stadium Floodlight Towers + Crossing Volumetric Beams -->
+    <polygon points="36,24 94,14 270,224 115,244" fill="url(#lc_beam_l)"/>
+    <polygon points="444,24 386,14 218,220 380,248" fill="url(#lc_beam_r)"/>
+    <g stroke="#0e2c29" stroke-width="2.4" fill="none">
+      <line x1="28" y1="168" x2="38" y2="54"/><line x1="48" y1="168" x2="46" y2="54"/>
+    </g>
+    <rect x="26" y="42" width="32" height="14" rx="2" fill="#173835" stroke="#140e0b" stroke-width="1"/>
+    <circle cx="33" cy="49" r="3" fill="#fff7cc" filter="url(#lc_glow)"/>
+    <circle cx="42" cy="49" r="3" fill="#fff7cc" filter="url(#lc_glow)"/>
+    <circle cx="51" cy="49" r="3" fill="#fff7cc" filter="url(#lc_glow)"/>
+    <g stroke="#0e2c29" stroke-width="2.4" fill="none">
+      <line x1="432" y1="168" x2="434" y2="54"/><line x1="452" y1="168" x2="442" y2="54"/>
+    </g>
+    <rect x="422" y="42" width="32" height="14" rx="2" fill="#173835" stroke="#140e0b" stroke-width="1"/>
+    <circle cx="429" cy="49" r="3" fill="#d9fff6" filter="url(#lc_glow)"/>
+    <circle cx="438" cy="49" r="3" fill="#d9fff6" filter="url(#lc_glow)"/>
+    <circle cx="447" cy="49" r="3" fill="#d9fff6" filter="url(#lc_glow)"/>
+
+    <!-- Distant Stadium Grandstands & Crowd Glow Bokeh -->
+    <path d="M10,168 Q135,126 248,134 Q360,126 470,162 L470,210 L10,210 Z" fill="#082423"/>
+    <path d="M10,152 Q135,112 248,120 Q360,112 470,146 L470,156 Q360,124 248,132 Q135,124 10,164 Z" fill="#12453e"/>
+    <path d="M10,136 Q130,98 248,108 Q365,98 470,130" fill="none" stroke="#ffb703" stroke-width="1.4" opacity="0.55"/>
+    <circle cx="102.1" cy="163.6" r="3.4" fill="#ff9f1c" opacity="0.40"/>
+<circle cx="405.1" cy="144.0" r="1.8" fill="#06d6a0" opacity="0.27"/>
+<circle cx="436.6" cy="168.3" r="2.1" fill="#ffe8a3" opacity="0.28"/>
+<circle cx="358.2" cy="175.9" r="4.1" fill="#ff5c8a" opacity="0.36"/>
+<circle cx="49.3" cy="159.6" r="3.8" fill="#06d6a0" opacity="0.26"/>
+<circle cx="178.7" cy="154.1" r="3.9" fill="#ff5c8a" opacity="0.31"/>
+<circle cx="270.4" cy="121.6" r="3.3" fill="#06d6a0" opacity="0.22"/>
+<circle cx="324.6" cy="166.4" r="2.2" fill="#06d6a0" opacity="0.34"/>
+<circle cx="129.1" cy="161.6" r="2.9" fill="#ff5c8a" opacity="0.30"/>
+<circle cx="232.7" cy="148.8" r="2.0" fill="#ff5c8a" opacity="0.27"/>
+<circle cx="384.8" cy="168.3" r="2.4" fill="#faf2df" opacity="0.26"/>
+<circle cx="304.6" cy="142.1" r="4.1" fill="#ff5c8a" opacity="0.19"/>
+<circle cx="157.4" cy="171.8" r="4.0" fill="#ffe8a3" opacity="0.30"/>
+<circle cx="92.3" cy="153.5" r="4.1" fill="#ff9f1c" opacity="0.41"/>
+<circle cx="206.2" cy="150.5" r="3.6" fill="#06d6a0" opacity="0.14"/>
+<circle cx="179.9" cy="174.9" r="3.9" fill="#faf2df" opacity="0.15"/>
+<circle cx="264.5" cy="166.7" r="3.6" fill="#ffe8a3" opacity="0.22"/>
+<circle cx="192.1" cy="166.1" r="3.8" fill="#ffe8a3" opacity="0.21"/>
+<circle cx="361.1" cy="120.9" r="3.8" fill="#faf2df" opacity="0.38"/>
+<circle cx="405.8" cy="132.7" r="3.9" fill="#ffe8a3" opacity="0.32"/>
+<circle cx="215.5" cy="176.3" r="3.5" fill="#06d6a0" opacity="0.16"/>
+<circle cx="314.9" cy="152.4" r="1.7" fill="#faf2df" opacity="0.21"/>
+<circle cx="183.6" cy="161.4" r="2.5" fill="#faf2df" opacity="0.26"/>
+<circle cx="302.3" cy="169.9" r="3.0" fill="#faf2df" opacity="0.21"/>
+<circle cx="86.9" cy="159.9" r="2.0" fill="#ff5c8a" opacity="0.24"/>
+<circle cx="392.1" cy="122.7" r="1.7" fill="#06d6a0" opacity="0.29"/>
+
+    <!-- Sweeping Terracotta & Gold Curved Race Track -->
+    <path d="M10,260 C72,188 188,160 318,158 C392,157 444,164 470,170 L470,260 Z" fill="#0d2e2b"/>
+    <path d="M10,260 C68,200 176,170 302,164 C382,160 440,168 470,178 L470,260 Z" fill="url(#lc_track)" stroke="#140e0b" stroke-width="1.6"/>
+    <!-- Alternating Track Lane Tints -->
+    <path d="M10,260 C92,208 198,180 314,173 C392,168 442,175 470,185 L470,206 C434,194 378,186 300,192 C196,200 104,228 42,260 Z" fill="#9e3018" opacity="0.55"/>
+    <path d="M98,260 C168,224 252,206 346,202 C406,200 446,208 470,218 L470,260 Z" fill="#822211" opacity="0.65"/>
+    <!-- Crisp White & Gold Perspective Lanes -->
+    <path d="M10,248 C78,194 188,166 312,163 C386,161 440,168 470,177" fill="none" stroke="#ffe8a3" stroke-width="2.2"/>
+    <path d="M22,260 C98,208 206,182 324,176 C394,172 442,179 470,188" fill="none" stroke="#faf2df" stroke-width="1.8" opacity="0.92"/>
+    <path d="M68,260 C142,216 238,194 344,190 C406,188 446,195 470,204" fill="none" stroke="#faf2df" stroke-width="1.8" opacity="0.9"/>
+    <path d="M132,260 C200,226 286,210 374,208 C422,207 452,213 470,220" fill="none" stroke="#faf2df" stroke-width="1.8" opacity="0.88"/>
+    <path d="M214,260 C268,238 334,226 406,225 C438,225 456,229 470,234" fill="none" stroke="#ffb703" stroke-width="2.0" stroke-dasharray="9 6" opacity="0.82"/>
+
+    <!-- Victory Pedestal & Shining Golden Trophy Behind Finish Line -->
+    <g filter="url(#lc_sh)">
+      <ellipse cx="364" cy="148" rx="30" ry="7" fill="#071a18" opacity="0.58"/>
+      <rect x="342" y="139" width="44" height="9" rx="2" fill="#214d47" stroke="#140e0b" stroke-width="1.2"/>
+      <rect x="347" y="134" width="34" height="6" rx="1.5" fill="url(#lc_gold)" stroke="#140e0b" stroke-width="1.1"/>
+      <g transform="translate(364.0,108.0) scale(0.720)">
+  <path d="M-20,-24 C-38,-26 -38,0 -15,2" fill="none" stroke="url(#lc_gold)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M-20,-24 C-38,-26 -38,0 -15,2" fill="none" stroke="#140e0b" stroke-width="1.2" opacity="0.55"/>
+  <path d="M20,-24 C38,-26 38,0 15,2" fill="none" stroke="url(#lc_gold)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M20,-24 C38,-26 38,0 15,2" fill="none" stroke="#140e0b" stroke-width="1.2" opacity="0.55"/>
+  <path d="M-22,-28 L22,-28 C21,2 11,14 0,15 C-11,14 -21,2 -22,-28 Z" fill="url(#lc_gold)" stroke="#140e0b" stroke-width="1.6"/>
+  <path d="M-14,-23 C-13,-4 -7,5 -2,8" fill="none" stroke="#fff9d9" stroke-width="3.0" stroke-linecap="round" opacity="0.72"/>
+  <ellipse cx="0" cy="-28" rx="22" ry="3.8" fill="#ffe9a6" stroke="#140e0b" stroke-width="1.2"/>
+  <ellipse cx="0" cy="-28" rx="16.5" ry="2.2" fill="#8f5407"/>
+  <rect x="-4.5" y="13" width="9" height="12" rx="1.5" fill="url(#lc_gold)" stroke="#140e0b" stroke-width="1.3"/>
+  <ellipse cx="0" cy="14" rx="7" ry="2.5" fill="#ffe38a" stroke="#140e0b" stroke-width="1.0"/>
+  <rect x="-15" y="24" width="30" height="6" rx="2" fill="url(#lc_gold)" stroke="#140e0b" stroke-width="1.3"/>
+  <rect x="-20" y="30" width="40" height="9" rx="2" fill="#3b2112" stroke="#140e0b" stroke-width="1.4"/>
+  <rect x="-10" y="32.2" width="20" height="4.5" rx="1" fill="#ffd166"/>
+  <polygon points="0,-16 2.8,-9.2 10,-9.2 4.2,-4.8 6.4,2.2 0,-2.0 -6.4,2.2 -4.2,-4.8 -10,-9.2 -2.8,-9.2" fill="#fff7d6" stroke="#8a5204" stroke-width="0.9"/>
+</g>
+    </g>
+    <!-- Finish Line Posts & Checkered Ribbon (foreground) -->
+    <rect x="318" y="134" width="4.8" height="44" rx="2" fill="#faf2df" stroke="#140e0b" stroke-width="1.1"/>
+    <rect x="394" y="138" width="4.8" height="42" rx="2" fill="#faf2df" stroke="#140e0b" stroke-width="1.1"/>
+    <polygon points="324.0,148.0 331.2,149.1 331.2,157.1 324.0,156.0" fill="#faf2df" opacity="0.92"/><polygon points="331.2,149.1 338.4,150.2 338.4,158.2 331.2,157.1" fill="#140e0b" opacity="0.92"/><polygon points="338.4,150.2 345.6,151.3 345.6,159.3 338.4,158.2" fill="#faf2df" opacity="0.92"/><polygon points="345.6,151.3 352.8,152.4 352.8,160.4 345.6,159.3" fill="#140e0b" opacity="0.92"/><polygon points="352.8,152.4 360.0,153.5 360.0,161.5 352.8,160.4" fill="#faf2df" opacity="0.92"/><polygon points="360.0,153.5 367.2,154.6 367.2,162.6 360.0,161.5" fill="#140e0b" opacity="0.92"/><polygon points="367.2,154.6 374.4,155.7 374.4,163.7 367.2,162.6" fill="#faf2df" opacity="0.92"/><polygon points="374.4,155.7 381.6,156.8 381.6,164.8 374.4,163.7" fill="#140e0b" opacity="0.92"/><polygon points="381.6,156.8 388.8,157.9 388.8,165.9 381.6,164.8" fill="#faf2df" opacity="0.92"/><polygon points="388.8,157.9 396.0,159.0 396.0,167.0 388.8,165.9" fill="#140e0b" opacity="0.92"/>
+    <path d="M338.0,80.0 L339.4,84.6 L344.0,86.0 L339.4,87.4 L338.0,92.0 L336.6,87.4 L332.0,86.0 L336.6,84.6 Z" fill="#ffe8a3" opacity="0.92"/>
+    <path d="M392.0,87.0 L393.2,90.8 L397.0,92.0 L393.2,93.2 L392.0,97.0 L390.8,93.2 L387.0,92.0 L390.8,90.8 Z" fill="#faf2df" opacity="0.92"/>
+    <path d="M364.0,62.5 L365.8,68.2 L371.5,70.0 L365.8,71.8 L364.0,77.5 L362.2,71.8 L356.5,70.0 L362.2,68.2 Z" fill="#ffb703" opacity="0.92"/>
+
+    <!-- Trailing Sly Phantom: La Ignorancia (lower-left curve) -->
+    <g transform="translate(108,194) scale(0.96)" filter="url(#lc_sh)">
+      <path d="M-12,26 C-38,32 -58,18 -70,28 C-52,40 -30,44 -4,36 Z" fill="#170b2b" opacity="0.78"/>
+      <path d="M-18,14 C-46,8 -62,-4 -72,5 C-54,18 -34,24 -10,20 Z" fill="#2c154d" opacity="0.68"/>
+      <path d="M-24,38 C-26,8 -18,-22 -2,-34 C12,-44 26,-30 22,-10 C28,8 30,24 22,34 C6,38 -10,42 -24,38 Z" fill="url(#lc_cloak)" stroke="#140e0b" stroke-width="1.8"/>
+      <path d="M4,-24 C18,-26 24,-10 18,4 C10,10 0,6 -4,-4 C-6,-14 -2,-22 4,-24 Z" fill="#0c0618"/>
+      <circle cx="3" cy="-8" r="5.4" fill="#ffb703" stroke="#fff3c4" stroke-width="1.1" filter="url(#lc_glow)"/>
+      <circle cx="15" cy="-9" r="5.0" fill="#ffb703" stroke="#fff3c4" stroke-width="1.1" filter="url(#lc_glow)"/>
+      <line x1="8" y1="-8.5" x2="10.2" y2="-8.8" stroke="#fff3c4" stroke-width="1.2"/>
+      <circle cx="10" cy="11" r="5.4" fill="url(#lc_gold)" stroke="#140e0b" stroke-width="0.9"/>
+      <path d="M8.5,9.2 C8.5,7.4 11.7,7.4 11.7,9.4 C11.7,10.7 10.0,11.0 10.0,12.2" fill="none" stroke="#140e0b" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="10.0" cy="14.0" r="0.9" fill="#140e0b"/>
+    </g>
+
+    <!-- Hero Athletic Runner Surging Forward (Sculpted Tapered Silhouette) -->
+    <g stroke="#ffe8a3" stroke-width="1.8" stroke-linecap="round" opacity="0.70">
+      <line x1="164" y1="156" x2="208" y2="152"/>
+      <line x1="148" y1="176" x2="200" y2="170"/>
+      <line x1="170" y1="196" x2="214" y2="188"/>
+    </g>
+    <g transform="translate(254,178) scale(1.04)" filter="url(#lc_sh)">
+      <!-- Ground contact shadow -->
+      <ellipse cx="0" cy="40" rx="30" ry="6" fill="#3a1108" opacity="0.54"/>
+      <!-- Back leg (sculpted thigh & calf kicked up) -->
+      <path d="M-8,12 C-16,18 -24,22 -30,22 C-34,17 -38,10 -42,4 C-39,1 -35,2 -32,6 C-28,11 -25,14 -22,13 C-16,10 -10,6 -4,6 Z" fill="#b8734d" stroke="#140e0b" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Back sneaker -->
+      <path d="M-47,2 L-38,-2 L-35,4 L-45,9 Z" fill="#ffb703" stroke="#140e0b" stroke-width="1.2"/>
+      <!-- Back arm sculpted -->
+      <path d="M-8,-14 C-18,-10 -24,-6 -28,-6 C-32,-12 -35,-16 -38,-18 C-34,-21 -30,-20 -26,-14 C-22,-13 -16,-16 -10,-19 Z" fill="#b8734d" stroke="#140e0b" stroke-width="1.3"/>
+      <!-- Front leg (driving athletic stride) -->
+      <path d="M0,10 C12,9 22,10 26,15 C27,21 23,30 19,37 L13,34 C16,28 17,22 16,18 C11,17 4,18 -4,16 Z" fill="#d99a72" stroke="#140e0b" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Front sneaker -->
+      <path d="M12,33 L24,35 L33,39 L26,43 L11,40 Z" fill="#faf2df" stroke="#140e0b" stroke-width="1.3"/>
+      <path d="M15,36.5 L26,38.5" stroke="#d64527" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Tapered shorts & dynamic leaning torso -->
+      <path d="M-12,3 L10,5 L12,18 L-10,16 Z" fill="#d64527" stroke="#140e0b" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M-6,-22 C4,-22 12,-18 14,-12 L8,8 L-12,5 Z" fill="url(#lc_jersey)" stroke="#140e0b" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Racing bib chevron highlight -->
+      <path d="M-6,-10 L8,-6 L6,-1 L-7,-5 Z" fill="#ffb703" opacity="0.92"/>
+      <!-- Front arm pumping forward -->
+      <path d="M8,-14 C16,-7 22,-2 28,-3 C32,-8 35,-12 37,-15 C41,-13 40,-8 34,-1 C29,4 23,4 16,-1 C11,-5 6,-8 4,-11 Z" fill="#d99a72" stroke="#140e0b" stroke-width="1.3"/>
+      <!-- Fluttering marigold-magenta headband ribbon -->
+      <path d="M3,-34 C-12,-42 -28,-32 -44,-37 C-32,-26 -16,-24 0,-28 Z" fill="#e0218a" stroke="#140e0b" stroke-width="1.1"/>
+      <path d="M1,-31 C-10,-32 -22,-25 -34,-27 C-24,-21 -12,-21 -1,-25 Z" fill="#ffb703" opacity="0.88"/>
+      <!-- Sculpted Head + Joyful Expression -->
+      <circle cx="10" cy="-32" r="10.2" fill="#d99a72" stroke="#140e0b" stroke-width="1.6"/>
+      <path d="M0,-34 C2,-45 17,-45 19,-34 C13,-38 5,-38 0,-34 Z" fill="#21130d"/>
+      <rect x="-0.5" y="-36.5" width="21" height="4.0" rx="1.8" fill="#ffb703" stroke="#140e0b" stroke-width="1.0"/>
+      <circle cx="15" cy="-30.5" r="1.4" fill="#140e0b"/>
+      <path d="M12,-25.5 Q16,-23.5 18.5,-26" fill="none" stroke="#140e0b" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Rim highlight along jersey shoulder -->
+      <path d="M-4,-20 C4,-20 10,-17 12,-12" fill="none" stroke="#b8fff0" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+    </g>
+
+    <!-- Papel Picado Pennant Festoons Across Top -->
+    <path d="M6.0,18.0 Q119.0,58.0 232.0,46.0" fill="none" stroke="#ffe8a3" stroke-width="1.3" opacity="0.88"/>
+<g transform="translate(22.1,23.4) rotate(8.5)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M0,5.6 L5.3,12.3 L0,19.0 L-5.3,12.3 Z" fill="#e0218a" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(54.4,32.8) rotate(6.9)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M-3.6,12.3 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0 Z" fill="#ffb703" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(86.7,39.9) rotate(5.2)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M-5.8,6.7 L-1.2,6.7 L-3.5,14.6 Z M1.2,6.7 L5.8,6.7 L3.5,14.6 Z M0,12.9 L2.6,19.0 L-2.6,19.0 Z" fill="#06d6a0" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(119.0,45.0) rotate(3.4)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M0,5.6 L5.3,12.3 L0,19.0 L-5.3,12.3 Z" fill="#d64527" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(151.3,47.9) rotate(1.6)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M-3.6,12.3 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0 Z" fill="#8338ec" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(183.6,48.8) rotate(-0.2)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M-5.8,6.7 L-1.2,6.7 L-3.5,14.6 Z M1.2,6.7 L5.8,6.7 L3.5,14.6 Z M0,12.9 L2.6,19.0 L-2.6,19.0 Z" fill="#ff5c8a" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(215.9,47.4) rotate(-2.0)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M0,5.6 L5.3,12.3 L0,19.0 L-5.3,12.3 Z" fill="#3a86ff" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+    <path d="M250.0,48.0 Q362.0,57.0 474.0,18.0" fill="none" stroke="#ffe8a3" stroke-width="1.3" opacity="0.88"/>
+<g transform="translate(266.0,49.0) rotate(1.4)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M0,5.6 L5.3,12.3 L0,19.0 L-5.3,12.3 Z" fill="#e0218a" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(298.0,49.7) rotate(-0.3)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M-3.6,12.3 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0 Z" fill="#ffb703" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(330.0,48.3) rotate(-2.0)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M-5.8,6.7 L-1.2,6.7 L-3.5,14.6 Z M1.2,6.7 L5.8,6.7 L3.5,14.6 Z M0,12.9 L2.6,19.0 L-2.6,19.0 Z" fill="#06d6a0" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(362.0,45.0) rotate(-3.7)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M0,5.6 L5.3,12.3 L0,19.0 L-5.3,12.3 Z" fill="#d64527" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(394.0,39.7) rotate(-5.3)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M-3.6,12.3 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0 Z" fill="#8338ec" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(426.0,32.5) rotate(-6.9)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M-5.8,6.7 L-1.2,6.7 L-3.5,14.6 Z M1.2,6.7 L5.8,6.7 L3.5,14.6 Z M0,12.9 L2.6,19.0 L-2.6,19.0 Z" fill="#ff5c8a" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+<g transform="translate(458.0,23.3) rotate(-8.5)" opacity="0.96"><path d="M-12.0,0 L12.0,0 L12.0,21.3 Q6.0,28.0 0,22.4 Q-6.0,28.0 -12.0,21.3 Z  M0,5.6 L5.3,12.3 L0,19.0 L-5.3,12.3 Z" fill="#3a86ff" fill-rule="evenodd" stroke="#140e0b" stroke-width="0.7" stroke-opacity="0.45"/><line x1="-10.5" y1="1.8" x2="10.5" y2="1.8" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/></g>
+    <rect x="157.9" y="52.1" width="4.2" height="2.0" rx="0.6" transform="rotate(99.9 157.9 52.1)" fill="#ffb703" opacity="0.82"/><rect x="27.5" y="167.4" width="4.2" height="2.0" rx="0.6" transform="rotate(98.5 27.5 167.4)" fill="#8338ec" opacity="0.82"/><rect x="169.5" y="83.8" width="4.2" height="2.0" rx="0.6" transform="rotate(53.4 169.5 83.8)" fill="#e0218a" opacity="0.82"/><rect x="111.8" y="198.7" width="4.2" height="2.0" rx="0.6" transform="rotate(28.8 111.8 198.7)" fill="#faf2df" opacity="0.82"/><rect x="25.5" y="108.5" width="4.2" height="2.0" rx="0.6" transform="rotate(155.3 25.5 108.5)" fill="#8338ec" opacity="0.82"/><rect x="124.4" y="84.9" width="4.2" height="2.0" rx="0.6" transform="rotate(14.8 124.4 84.9)" fill="#8338ec" opacity="0.82"/><rect x="79.0" y="63.3" width="4.2" height="2.0" rx="0.6" transform="rotate(153.9 79.0 63.3)" fill="#ffb703" opacity="0.82"/><rect x="154.6" y="67.2" width="4.2" height="2.0" rx="0.6" transform="rotate(11.2 154.6 67.2)" fill="#06d6a0" opacity="0.82"/><rect x="347.3" y="158.6" width="4.2" height="2.0" rx="0.6" transform="rotate(162.5 347.3 158.6)" fill="#06d6a0" opacity="0.82"/><rect x="453.1" y="88.6" width="4.2" height="2.0" rx="0.6" transform="rotate(141.6 453.1 88.6)" fill="#e0218a" opacity="0.82"/><rect x="156.7" y="190.4" width="4.2" height="2.0" rx="0.6" transform="rotate(81.4 156.7 190.4)" fill="#faf2df" opacity="0.82"/><rect x="409.2" y="124.3" width="4.2" height="2.0" rx="0.6" transform="rotate(44.2 409.2 124.3)" fill="#e76f51" opacity="0.82"/><rect x="245.0" y="110.5" width="4.2" height="2.0" rx="0.6" transform="rotate(77.7 245.0 110.5)" fill="#06d6a0" opacity="0.82"/><rect x="366.1" y="123.5" width="4.2" height="2.0" rx="0.6" transform="rotate(28.7 366.1 123.5)" fill="#8338ec" opacity="0.82"/><rect x="332.9" y="148.9" width="4.2" height="2.0" rx="0.6" transform="rotate(127.4 332.9 148.9)" fill="#e0218a" opacity="0.82"/><rect x="181.0" y="76.0" width="4.2" height="2.0" rx="0.6" transform="rotate(19.0 181.0 76.0)" fill="#e0218a" opacity="0.82"/><rect x="196.7" y="193.3" width="4.2" height="2.0" rx="0.6" transform="rotate(64.0 196.7 193.3)" fill="#8338ec" opacity="0.82"/><rect x="130.7" y="109.4" width="4.2" height="2.0" rx="0.6" transform="rotate(20.2 130.7 109.4)" fill="#e76f51" opacity="0.82"/><rect x="94.9" y="114.9" width="4.2" height="2.0" rx="0.6" transform="rotate(49.4 94.9 114.9)" fill="#06d6a0" opacity="0.82"/><rect x="410.0" y="190.6" width="4.2" height="2.0" rx="0.6" transform="rotate(102.0 410.0 190.6)" fill="#ffb703" opacity="0.82"/><rect x="457.8" y="66.0" width="4.2" height="2.0" rx="0.6" transform="rotate(122.0 457.8 66.0)" fill="#e76f51" opacity="0.82"/><rect x="26.9" y="204.6" width="4.2" height="2.0" rx="0.6" transform="rotate(42.8 26.9 204.6)" fill="#06d6a0" opacity="0.82"/><rect x="113.4" y="195.4" width="4.2" height="2.0" rx="0.6" transform="rotate(64.6 113.4 195.4)" fill="#ffb703" opacity="0.82"/><rect x="222.0" y="157.8" width="4.2" height="2.0" rx="0.6" transform="rotate(92.9 222.0 157.8)" fill="#e76f51" opacity="0.82"/><rect x="263.3" y="155.6" width="4.2" height="2.0" rx="0.6" transform="rotate(19.0 263.3 155.6)" fill="#06d6a0" opacity="0.82"/><rect x="373.6" y="31.9" width="4.2" height="2.0" rx="0.6" transform="rotate(131.0 373.6 31.9)" fill="#ffb703" opacity="0.82"/><rect x="199.6" y="180.6" width="4.2" height="2.0" rx="0.6" transform="rotate(139.9 199.6 180.6)" fill="#06d6a0" opacity="0.82"/><rect x="409.9" y="41.3" width="4.2" height="2.0" rx="0.6" transform="rotate(7.1 409.9 41.3)" fill="#06d6a0" opacity="0.82"/>
+  </g>
+  <rect x="6.0" y="6.0" width="468.0" height="258.0" rx="15.0" fill="none" stroke="#faf2df" stroke-width="2.4"/>
+<rect x="10.0" y="10.0" width="460.0" height="250.0" rx="12.0" fill="none" stroke="#140e0b" stroke-width="2.2"/>
+<rect x="12.5" y="12.5" width="455.0" height="245.0" rx="10.0" fill="none" stroke="#ffb703" stroke-width="1.0" opacity="0.88"/>
+<polygon points="16.0,12.4 19.6,16.0 16.0,19.6 12.4,16.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.7"/><circle cx="16.0" cy="16.0" r="1.1" fill="#faf2df"/>
+<polygon points="464.0,12.4 467.6,16.0 464.0,19.6 460.4,16.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.7"/><circle cx="464.0" cy="16.0" r="1.1" fill="#faf2df"/>
+<polygon points="16.0,250.4 19.6,254.0 16.0,257.6 12.4,254.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.7"/><circle cx="16.0" cy="254.0" r="1.1" fill="#faf2df"/>
+<polygon points="464.0,250.4 467.6,254.0 464.0,257.6 460.4,254.0" fill="#ffb703" stroke="#140e0b" stroke-width="0.7"/><circle cx="464.0" cy="254.0" r="1.1" fill="#faf2df"/>
+</svg>

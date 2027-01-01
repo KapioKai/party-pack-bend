@@ -119,8 +119,9 @@
 
 /* =====================================================================
  * GPU-Composited Keyframes (transform, opacity, clip-path, filter only)
+ * Strictly gated under prefers-reduced-motion: no-preference.
  * ===================================================================== */
-
+@media (prefers-reduced-motion: no-preference) {
 @keyframes as-stamp-in {
   0% {
     opacity: 0;
@@ -496,7 +497,6 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
   @keyframes gs-spot-sway {
     0%, 100% { transform: rotate(-4deg); opacity: 0.72; }
     50% { transform: rotate(4deg); opacity: 0.92; }
@@ -520,6 +520,38 @@
   @keyframes gs-clock-pulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.1); }
+  }
+
+  /* v3.0.0 Compositor-only Showtime Keyframes (strictly <= 1.25 Hz flashes) */
+  @keyframes v3-marquee-pulse {
+    0%, 100% { opacity: 0.9; scale: 1; }
+    50% { opacity: 1; scale: 1.018; }
+  }
+
+  @keyframes v3-steal-siren {
+    0%, 100% { opacity: 0.9; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.022); }
+  }
+
+  @keyframes v3-pennant-sway {
+    0%, 100% { transform: rotate(-2.2deg); }
+    50% { transform: rotate(2.2deg); }
+  }
+
+  @keyframes v3-comic-burst-pop {
+    0% { opacity: 0; transform: scale(0.45) rotate(-18deg); }
+    62% { opacity: 1; transform: scale(1.12) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+  }
+
+  @keyframes v3-spotlight-crossfade {
+    0% { opacity: 0.25; transform: scale(1.03); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes v3-ignorancia-float {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.92; }
+    50% { transform: translateY(-4px) scale(1.06); opacity: 1; }
   }
 }
 
@@ -633,6 +665,32 @@
     animation: gs-ribbon-sweep 300ms var(--ease-out) both;
   }
 
+  /* v3.0.0 Opt-in Utility Motion Classes */
+  .v3-marquee-pulse {
+    animation: v3-marquee-pulse 2.2s ease-in-out infinite;
+  }
+
+  .v3-steal-siren {
+    animation: v3-steal-siren 1.05s ease-in-out infinite;
+  }
+
+  .v3-pennant-sway {
+    transform-origin: top center;
+    animation: v3-pennant-sway 3.2s ease-in-out infinite;
+  }
+
+  .v3-comic-burst-pop {
+    animation: v3-comic-burst-pop 340ms var(--ease-spring) both;
+  }
+
+  .v3-spotlight-crossfade {
+    animation: v3-spotlight-crossfade 240ms var(--ease-out) both;
+  }
+
+  .v3-ignorancia-float {
+    animation: v3-ignorancia-float 2.8s ease-in-out infinite;
+  }
+
   /* Staggered sibling entrances with sibling-index() + :nth-child fallback */
   .gs-stagger > * {
     --gs-stagger-step: 55ms;
@@ -700,7 +758,13 @@
   .gs-tile-flip,
   .gs-bolt-pop,
   .gs-ribbon-in,
-  .gs-stagger > * {
+  .gs-stagger > *,
+  .v3-marquee-pulse,
+  .v3-steal-siren,
+  .v3-pennant-sway,
+  .v3-comic-burst-pop,
+  .v3-spotlight-crossfade,
+  .v3-ignorancia-float {
     animation: none !important;
     opacity: 1;
     transform: none;
