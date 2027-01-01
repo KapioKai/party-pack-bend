@@ -8940,3 +8940,759 @@ body.role-tv[data-game="lobby"] .hub-player-dock[data-density="crowd"] .hub-play
   block-size: 16px;
 }
 
+
+/* ================================================================== */
+/* New Party Mechanics: Quip Triple/Last Lash, Tag-In, Tug, Medallion */
+/* ================================================================== */
+
+/* Quip Clash: 3-box triple inputs, Safety Quip, stacked lines & Last Lash medals */
+.qc-triple-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  inline-size: 100%;
+}
+
+.qc-triple-field {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.qc-triple-num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 8px;
+  background: #f97316;
+  color: #11100f;
+  font-family: var(--font-broadcast);
+  font-size: 0.88rem;
+  border: 2px solid #070606;
+}
+
+.qc-write-actions,
+.bf-write-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  inline-size: 100%;
+}
+
+.qc-write-actions .btn,
+.bf-write-actions .btn {
+  flex: 1 1 140px;
+}
+
+.btn-safety,
+.btn-lie-for-me {
+  border: 2.5px solid #070606;
+  box-shadow: 0 3px 0 #070606;
+  font-family: var(--font-broadcast);
+  letter-spacing: 0.02em;
+}
+
+.qc-stacked-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.qc-sub-line {
+  opacity: 0.92;
+}
+
+.qc-safety-pill,
+.bf-assist-pill {
+  font-size: 0.68rem;
+  padding-inline: 0.45rem;
+}
+
+.ll-ballot-card .ll-status-line {
+  text-align: center;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.ll-ballot-card .btn-ghost {
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 2px solid #0f172a;
+}
+
+.ll-ballot-card .btn-ghost:disabled {
+  color: #475569;
+  background: #e2e8f0;
+  opacity: 0.72;
+}
+
+.ll-medal-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 0.72rem 0.9rem;
+  transition: transform 90ms var(--ease-out), border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.ll-medal-btn.is-gold {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #11100f;
+  border-color: #fef9c3;
+}
+
+.ll-medal-btn.is-silver {
+  background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%);
+  color: #0f172a;
+  border-color: #ffffff;
+}
+
+.ll-medal-btn.is-bronze {
+  background: linear-gradient(135deg, #fdba74 0%, #c2410c 100%);
+  color: #1c0a00;
+  border-color: #fed7aa;
+}
+
+.ll-rank-badge {
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-start: 10px;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #11100f;
+  color: #fde047;
+  font-family: var(--font-broadcast);
+  font-size: 0.7rem;
+  border: 1.5px solid #fde047;
+}
+
+.ll-medal-pills {
+  display: flex;
+  justify-content: center;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+}
+
+.ll-pill-gold {
+  background: #facc15;
+  color: #11100f;
+  border: 1.5px solid #070606;
+}
+
+.ll-pill-silver {
+  background: #cbd5e1;
+  color: #0f172a;
+  border: 1.5px solid #070606;
+}
+
+.ll-pill-bronze {
+  background: #ea580c;
+  color: #ffffff;
+  border: 1.5px solid #070606;
+}
+
+/* Bluffalo custom photo */
+.bf-custom-photo-wrap {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+.bf-custom-photo {
+  max-inline-size: min(100%, 340px);
+  max-block-size: 190px;
+  border-radius: 14px;
+  border: 3px solid #fbbf24;
+  box-shadow: 4px 4px 0 #070606;
+  object-fit: cover;
+}
+
+/* Doodle Duel: Tag-In card & live tug-of-war momentum bar */
+.dd-tagin-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.2) 0%, rgba(14, 165, 233, 0.2) 100%);
+  border: 2.5px solid #facc15;
+  box-shadow: 3px 3px 0 #070606;
+}
+
+.dd-tagin-thumb .draw-view-frame,
+.dd-tagin-thumb .draw-view {
+  inline-size: 72px;
+  block-size: 72px;
+  min-block-size: 72px;
+  border-radius: 10px;
+}
+
+.dd-tagin-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+}
+
+.dd-belt-badge {
+  border: 2px solid #070606;
+  box-shadow: 2px 2px 0 #070606;
+}
+
+.dd-tug-bar {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: min(100%, 620px);
+  margin-inline: auto;
+}
+
+.dd-tug-num {
+  text-align: center;
+  font-family: var(--font-broadcast);
+  font-size: 1.05rem;
+  padding: 0.14rem 0.35rem;
+  border-radius: 8px;
+  border: 2px solid #070606;
+}
+
+.dd-tug-num.is-champ {
+  background: #14b8a6;
+  color: #042f2e;
+}
+
+.dd-tug-num.is-chall {
+  background: #fb7185;
+  color: #4c0519;
+}
+
+.dd-tug-track {
+  display: flex;
+  block-size: 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2.5px solid #070606;
+  background: #0f172a;
+}
+
+.dd-tug-fill {
+  block-size: 100%;
+  transition: inline-size 260ms var(--ease-out);
+}
+
+.dd-tug-fill.is-champ {
+  background: linear-gradient(90deg, #2dd4bf 0%, #0d9488 100%);
+}
+
+.dd-tug-fill.is-chall {
+  background: linear-gradient(90deg, #f43f5e 0%, #fb7185 100%);
+}
+
+/* Slide Sabotage Presenter Clicker */
+.ss-presenter-clicker {
+  gap: 0.55rem;
+}
+
+.ss-clicker-btn {
+  border: 3px solid #070606;
+  box-shadow: 0 4px 0 #070606;
+}
+
+/* Clue Babble Assist & Flea Market Twist / Housemate Alliance */
+.cb-assist-callout,
+.hc-alliance-banner {
+  display: flex;
+  justify-content: center;
+  margin-block: 0.25rem;
+}
+
+.fm-twist-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--font-broadcast);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  border: 2px solid #070606;
+  box-shadow: 2px 2px 0 #070606;
+}
+
+.fm-twist-ribbon.is-cursed { background: #581c87; color: #f3e8ff; }
+.fm-twist-ribbon.is-royal { background: #facc15; color: #11100f; }
+.fm-twist-ribbon.is-viral { background: #06b6d4; color: #082f49; }
+.fm-twist-ribbon.is-vintage { background: #92400e; color: #fef3c7; }
+
+.market-art-img.is-custom-photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* CRITICAL FIX: Maratón .maraton-cat-medallion pinned top-left with high-contrast dark navy backing */
+.maraton-art-card,
+.maraton-art-frame {
+  position: relative;
+}
+
+.maraton-cat-medallion {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.66rem;
+  border-radius: 999px;
+  background: rgba(18, 8, 38, 0.92);
+  color: #ffffff;
+  border: 2px solid var(--cat-accent, #fde047);
+  font-family: var(--font-broadcast);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  box-shadow: 0 3px 0 rgba(7, 6, 6, 0.82);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dd-belt-badge {
+    animation: v3-marquee-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+/* =====================================================================
+ * DOODLE DUEL v4 — Transparent Cutout Fighters, Dynamic Ring & Name Card
+ * ===================================================================== */
+
+/* Phone 1. Draw -> 2. Name step bar & prominent comic Fighter Name card */
+.dd-step-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.dd-name-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem 0.9rem;
+  border: 3.5px solid #070606;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fff8d6 0%, #fde68a 100%);
+  color: #11132e;
+  box-shadow: 4px 4px 0 #070606;
+}
+
+.dd-name-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-comic);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: #11132e;
+  margin: 0;
+}
+
+.dd-name-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.dd-name-row input[type="text"] {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  background: #ffffff;
+  color: #0f172a;
+  border: 3px solid #070606;
+  box-shadow: 2px 2px 0 #070606;
+}
+
+.dd-rand-name-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border: 3px solid #070606;
+  box-shadow: 2px 2px 0 #070606;
+  background: #11132e;
+  color: #fde047;
+  font-family: var(--font-broadcast);
+  font-size: 0.82rem;
+  padding-inline: 0.72rem;
+}
+
+.dd-name-card .field-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #991b1b;
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* Fighter stage wrapper (both TV & Phone) */
+.dd-fighter-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: clamp(190px, 30dvb, 240px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.dd-fighter-spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.dd-corner-champ .dd-fighter-spotlight {
+  background: radial-gradient(circle at 50% 62%, rgba(56, 189, 248, 0.52) 0%, rgba(2, 132, 199, 0.14) 48%, transparent 72%);
+}
+
+.dd-corner-challenger .dd-fighter-spotlight {
+  background: radial-gradient(circle at 50% 62%, rgba(251, 113, 133, 0.52) 0%, rgba(225, 29, 72, 0.14) 48%, transparent 72%);
+}
+
+.dd-fighter-shadow {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  inline-size: clamp(120px, 52%, 200px);
+  block-size: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(7, 6, 6, 0.58) 0%, rgba(7, 6, 6, 0.22) 55%, transparent 78%);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.dd-fighter-sprite {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: 50% 92%;
+  will-change: transform;
+}
+
+.dd-fighter-sprite .draw-view-frame.is-transparent,
+.dd-fighter-sprite canvas.draw-view.is-transparent {
+  inline-size: clamp(175px, 28dvb, 220px);
+  block-size: clamp(175px, 28dvb, 220px);
+  max-inline-size: 225px;
+  max-block-size: 225px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.dd-fighter-sprite canvas.draw-view.is-transparent {
+  filter:
+    drop-shadow(2px 0 0 rgba(255, 255, 255, 0.96))
+    drop-shadow(-2px 0 0 rgba(255, 255, 255, 0.96))
+    drop-shadow(0 2px 0 rgba(255, 255, 255, 0.96))
+    drop-shadow(0 -2px 0 rgba(255, 255, 255, 0.96))
+    drop-shadow(0 12px 14px rgba(7, 6, 6, 0.58));
+}
+
+.dd-fighter-nameplate {
+  position: relative;
+  z-index: 3;
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0.95rem;
+  font-family: var(--font-comic);
+  font-weight: 400;
+  font-size: clamp(1.08rem, 0.95rem + 0.65vw, 1.48rem);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  background: #fff8ea;
+  color: #11100f;
+  border: 3px solid #070606;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #070606;
+  text-shadow: none;
+  transform: skewX(-5deg);
+}
+
+.dd-corner-champ .dd-fighter-nameplate {
+  background: #e0f2fe;
+  color: #0c4a6e;
+}
+
+.dd-corner-challenger .dd-fighter-nameplate {
+  background: #ffe4e6;
+  color: #881337;
+}
+
+/* Open theatrical wrestling ring on TV: NO opaque box or white square behind fighters! */
+body.role-tv[data-game="doodle_duel"] .dd-ring {
+  max-inline-size: 1200px;
+  gap: 0.25rem;
+  padding: 0.1rem 0.6rem;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-matchup {
+  align-items: end;
+  justify-items: center;
+  gap: clamp(0.6rem, 2vw, 1.8rem);
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger,
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ:not(.is-winner),
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger:not(.is-winner),
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ.is-winner,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger.is-winner {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  clip-path: none;
+  box-shadow: none;
+  filter: none;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  outline: 0;
+  transform: none;
+  padding: 0.15rem 0.5rem 0.3rem;
+  gap: 0.28rem;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ .dd-corner-tag,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger .dd-corner-tag {
+  align-self: center;
+  margin-inline: auto;
+  clip-path: none;
+  border-radius: 999px;
+  padding: 0.22rem 1rem;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ:not(.is-winner) .section-title.dd-fighter-nameplate,
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ:not(.is-winner) .dd-fighter-nameplate {
+  background: #e0f2fe;
+  color: #0c4a6e;
+  text-shadow: none;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger:not(.is-winner) .section-title.dd-fighter-nameplate,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger:not(.is-winner) .dd-fighter-nameplate {
+  background: #ffe4e6;
+  color: #881337;
+  text-shadow: none;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ.is-winner .section-title.dd-fighter-nameplate,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger.is-winner .section-title.dd-fighter-nameplate,
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ.is-winner .dd-fighter-nameplate,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger.is-winner .dd-fighter-nameplate {
+  background: #ffd23f;
+  color: #11100f;
+  text-shadow: none;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring > .splash-banner {
+  display: none;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-fighter-stage {
+  block-size: clamp(236px, 34dvb, 268px);
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring .dd-fighter-sprite .draw-view-frame.is-transparent,
+body.role-tv[data-game="doodle_duel"] .dd-ring .dd-fighter-sprite canvas.draw-view.is-transparent {
+  inline-size: clamp(230px, 33dvb, 262px);
+  block-size: clamp(230px, 33dvb, 262px);
+  max-inline-size: 266px;
+  max-block-size: 266px;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ .subtitle,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger .subtitle {
+  display: inline-block;
+  padding: 0.14rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  text-shadow: none;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring .dd-vote-bar {
+  inline-size: min(100%, 300px);
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring .dd-matchup .option-card .dd-card-burst {
+  z-index: 4;
+}
+
+/* KO comic badge over losing fighter */
+.dd-ko-label {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-12deg);
+  z-index: 5;
+  padding: 0.18rem 0.72rem;
+  background: #ef4444;
+  color: #fef08a;
+  border: 3px solid #070606;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 #070606;
+  font-family: var(--font-comic);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+}
+
+/* Reduced-motion-safe Champ'd Up fighter motion choreography */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes dd-enter-left {
+    0% { transform: translateX(-140px) translateY(-48px) rotate(-14deg) scale(0.84); opacity: 0; }
+    62% { transform: translateX(10px) translateY(0) rotate(3deg) scaleX(1.08) scaleY(0.92); opacity: 1; }
+    82% { transform: translateX(-4px) translateY(-14px) rotate(-2deg) scaleX(0.96) scaleY(1.04); opacity: 1; }
+    100% { transform: translateX(0) translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  }
+
+  @keyframes dd-enter-right {
+    0% { transform: translateX(140px) translateY(-48px) rotate(14deg) scale(0.84); opacity: 0; }
+    62% { transform: translateX(-10px) translateY(0) rotate(-3deg) scaleX(1.08) scaleY(0.92); opacity: 1; }
+    82% { transform: translateX(4px) translateY(-14px) rotate(2deg) scaleX(0.96) scaleY(1.04); opacity: 1; }
+    100% { transform: translateX(0) translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  }
+
+  @keyframes dd-hop-champ {
+    0%, 100% { transform: translateY(0) scaleX(1.05) scaleY(0.94) rotate(0deg); }
+    16% { transform: translateY(-20px) scaleX(0.95) scaleY(1.06) rotate(-3deg); }
+    32% { transform: translateY(0) scaleX(1.04) scaleY(0.95) rotate(2deg); }
+    50% { transform: translateY(-12px) scaleX(0.97) scaleY(1.04) rotate(4deg); }
+    66% { transform: translateY(-2px) scaleX(1.03) scaleY(0.97) rotate(0deg); }
+    82% { transform: translateY(-24px) translateX(6px) scaleX(0.94) scaleY(1.07) rotate(-4deg); }
+  }
+
+  @keyframes dd-hop-chall {
+    0%, 100% { transform: translateY(0) scaleX(1.05) scaleY(0.94) rotate(0deg); }
+    18% { transform: translateY(-22px) scaleX(0.94) scaleY(1.07) rotate(4deg); }
+    35% { transform: translateY(0) scaleX(1.04) scaleY(0.95) rotate(-2deg); }
+    52% { transform: translateY(-28px) scaleX(-0.95) scaleY(1.06) rotate(-4deg); }
+    70% { transform: translateY(0) scaleX(1.04) scaleY(0.95) rotate(2deg); }
+    85% { transform: translateY(-14px) translateX(-6px) scaleX(0.97) scaleY(1.04) rotate(3deg); }
+  }
+
+  @keyframes dd-shadow-hop {
+    0%, 100% { transform: translateX(-50%) scaleX(1.06); opacity: 0.92; }
+    18% { transform: translateX(-50%) scaleX(0.76); opacity: 0.52; }
+    34% { transform: translateX(-50%) scaleX(1.02); opacity: 0.88; }
+    52% { transform: translateX(-50%) scaleX(0.7); opacity: 0.44; }
+    70% { transform: translateX(-50%) scaleX(1.02); opacity: 0.88; }
+    84% { transform: translateX(-50%) scaleX(0.78); opacity: 0.54; }
+  }
+
+  @keyframes dd-flex-pop {
+    0% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-38px) scaleX(-1.12) scaleY(1.12) rotate(-6deg); }
+    65% { transform: translateY(-16px) scaleX(1.14) scaleY(1.14) rotate(6deg); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  @keyframes dd-rattle-hit {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    20% { transform: translateX(-14px) rotate(-8deg) scaleY(0.92); }
+    45% { transform: translateX(12px) rotate(6deg) scaleY(0.95); }
+    70% { transform: translateX(-6px) rotate(-3deg); }
+  }
+
+  @keyframes dd-victory-leap {
+    0%, 100% { transform: translateY(0) scaleX(1.08) scaleY(0.93) rotate(-2deg); }
+    28% { transform: translateY(-34px) scaleX(0.96) scaleY(1.1) rotate(4deg); }
+    55% { transform: translateY(-4px) scaleX(1.06) scaleY(0.96) rotate(-1deg); }
+    78% { transform: translateY(-28px) scaleX(-1.02) scaleY(1.08) rotate(-4deg); }
+  }
+
+  @keyframes dd-ko-tumble {
+    0% { transform: rotate(0deg) translateY(0); }
+    30% { transform: rotate(-22deg) translateX(-14px) translateY(10px) scaleY(0.86); }
+    100% { transform: rotate(-16deg) translateX(-8px) translateY(16px) scaleX(0.94) scaleY(0.84); opacity: 0.78; filter: saturate(0.55); }
+  }
+
+  .dd-fighter-sprite.is-champ {
+    animation: dd-enter-left 520ms var(--ease-spring) both, dd-hop-champ 2.2s ease-in-out 520ms infinite;
+  }
+
+  .dd-fighter-sprite.is-chall {
+    animation: dd-enter-right 520ms var(--ease-spring) both, dd-hop-chall 2.45s ease-in-out 520ms infinite;
+  }
+
+  .dd-fighter-sprite.is-winner {
+    animation: dd-victory-leap 1.35s ease-in-out infinite;
+  }
+
+  .dd-fighter-sprite.is-loser {
+    animation: dd-ko-tumble 480ms var(--ease-spring) both;
+  }
+
+  .dd-fighter-sprite.is-flexing {
+    animation: dd-flex-pop 620ms var(--ease-spring) both;
+  }
+
+  .dd-fighter-sprite.is-rattled {
+    animation: dd-rattle-hit 520ms ease-out both;
+  }
+
+  .dd-fighter-stage .dd-fighter-shadow {
+    animation: dd-shadow-hop 2.3s ease-in-out 520ms infinite;
+  }
+
+  .dd-fighter-stage.is-loser .dd-fighter-shadow {
+    animation: none;
+    transform: translateX(-56%) scaleX(1.15);
+    opacity: 0.72;
+  }
+}
+
+/* Keep sticky phone topbar fully opaque above scrolled cards/draw studio */
+body.role-player .phone-topbar {
+  z-index: 50;
+}
+
+body.role-player[data-game="doodle_duel"] .phone-topbar {
+  background: #11132e;
+}
+
+body.role-player[data-game="quip_clash"] .phone-topbar {
+  background: #101e58;
+}
+
+body.role-player[data-game="bluffalo"] .phone-topbar {
+  background: #2a180f;
+}
+
+body.role-player[data-game="vibe_scale"] .phone-topbar {
+  background: #0e2621;
+}
+
+body.role-player[data-game="slide_sabotage"] .phone-topbar {
+  background: #14171f;
+}

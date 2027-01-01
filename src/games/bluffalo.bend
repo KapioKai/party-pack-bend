@@ -149,6 +149,15 @@ def prompt_extra_en(p: T.PromptRef) -> String:
 def prompt_extra_es(p: T.PromptRef) -> String:
   match p: case T.PRef{_, _, _, _, _, _, _, _, es, _}: es
 
+def prompt_tag(p: T.PromptRef) -> String:
+  match p: case T.PRef{_, _, _, _, _, _, _, _, _, tag}: tag
+
+def custom_image_of(p: T.PromptRef) -> String:
+  +tg = prompt_tag(p)
+  U.if_lazy(String, String.starts_with(tg, "img:/custom_media/"),
+    _ => String.drop(tg, 4n),
+    _ => "")
+
 # --- Strict normalized truth matching ---
 def eq_stripped(+guess: String, +target: String) -> Bool:
   +ng = U.strip_article(guess)
@@ -241,8 +250,8 @@ def list_concat(-A: Data, a: List<&2, A>, +b: List<&2, A>) -> List<&2, A>:
 def has_truth_entry(es: List<&2, T.Entry>) -> Bool:
   match es:
     case Nil{}: False{}
-    case Con{T.EntryRec{_, _, _, _, _, _, fl}, t}:
-      U.bool_or_lazy(fl, _ => has_truth_entry(t))
+    case Con{T.EntryRec{_, ow, _, _, _, _, _}, t}:
+      U.bool_or_lazy(String.eq(ow, "__TRUTH__"), _ => has_truth_entry(t))
 
 def prepare_vote_finish(+others: List<&2, T.Entry>, shuf: U32 & List<&2, T.Entry>) -> U32 & List<&2, T.Entry>:
   (s2, shuffled_round) = shuf
@@ -261,18 +270,27 @@ def prepare_vote_entries(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.E
   +with_decoys = add_decoys_go(decoys, round_es, round, 0, is_dbl, need)
   +t1 = U.if_lazy(String, is_dbl, _ => truth_first(sub), _ => sub)
   +t2 = U.if_lazy(String, is_dbl, _ => truth_second(sub), _ => "")
-  +truth_e = {T.EntryRec{truth_id(round), "__TRUTH__", round, t1, t2, round, True{}} : T.Entry}
+  +truth_e = {T.EntryRec{truth_id(round), "__TRUTH__", round, t1, t2, round, False{}} : T.Entry}
   +full = U.if_lazy(List<&2, T.Entry>, has_truth_entry(with_decoys), _ => with_decoys, _ => Con{truth_e, with_decoys})
   prepare_vote_finish(others, U.shuffle_entries(full, seed))
 
 # --- Scoring on vote -> reveal transition ---
-def unwrap_truth_flag(me: Maybe<&2, T.Entry>) -> Bool:
+def unwrap_is_truth(me: Maybe<&2, T.Entry>) -> Bool:
   match me:
     case None{}: False{}
-    case Some{T.EntryRec{_, _, _, _, _, _, fl}}: fl
+    case Some{T.EntryRec{_, ow, _, _, _, _, _}}: String.eq(ow, "__TRUTH__")
 
 def is_truth_choice(round_es: List<&2, T.Entry>, +choice: String) -> Bool:
-  unwrap_truth_flag(U.find_entry_by_id(round_es, choice))
+  unwrap_is_truth(U.find_entry_by_id(round_es, choice))
+
+def unwrap_is_assist(me: Maybe<&2, T.Entry>) -> Bool:
+  match me:
+    case None{}: False{}
+    case Some{T.EntryRec{_, ow, _, _, _, _, fl}}:
+      Bool.and(U.bool_not(String.eq(ow, "__TRUTH__")), fl)
+
+def is_assist_choice(round_es: List<&2, T.Entry>, +choice: String) -> Bool:
+  unwrap_is_assist(U.find_entry_by_id(round_es, choice))
 
 def unwrap_owner(me: Maybe<&2, T.Entry>) -> String:
   match me:
@@ -291,7 +309,7 @@ def apply_vote_scores(votes: List<&2, T.VoteRec>, +round_es: List<&2, T.Entry>, 
       +new_ps = U.if_lazy(List<&2, T.Player>, is_vote,
         _ => U.if_lazy(List<&2, T.Player>, is_truth_choice(round_es, ch),
           _ => U.add_score(players, voter, U32.mul(1000, mult)),
-          _ => U.add_score(players, entry_owner_of(round_es, ch), U32.mul(500, mult))),
+          _ => U.add_score(players, entry_owner_of(round_es, ch), U32.mul(U.pick_u32(is_assist_choice(round_es, ch), 250, 500), mult))),
         _ => U.if_lazy(List<&2, T.Player>, is_like,
           _ => U.add_score(players, entry_owner_of(round_es, ch), 100),
           _ => players))
@@ -359,6 +377,61 @@ def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, 
       _ => U.err_step("TRUTH_REJECTED", "You found the truth! Write a sneaky lie instead.", "¡Encontraste la verdad! Escribe una mentira.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
       _ => after_submit(prompts, U.replace_entry_by_owner_slot(entries, pid, round, T.EntryRec{"lie_" ++ U32.show(round) ++ "_" ++ pid, pid, round, t1, U.pick_str(is_dbl, t2, ""), round, False{}}), votes, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang)))
 
+def safe_fallback_decoys(+is_dbl: Bool, +lang: T.Lang) -> List<&2, String>:
+  match lang:
+    case T.LangEN{}:
+      U.pick_a(List<&2, String>, is_dbl,
+        ["sponge~cheese", "velvet llamas~disco boots", "tin foil~cinnamon", "cardboard~sparkle dust"],
+        ["mystery cheese", "velvet llama", "left-handed spoon", "disco potato", "vintage stapler", "cosmic pickle"])
+    case T.LangES{}:
+      U.pick_a(List<&2, String>, is_dbl,
+        ["esponja~queso", "llamas de seda~botas disco", "aluminio~canela", "cartón~brillantina"],
+        ["queso misterioso", "llama de seda", "cuchara zurda", "papa disco", "engrapadora retro", "pepino cósmico"])
+
+def check_decoy_pair(pair: String & String, +p: T.PromptRef, +round_es: List<&2, T.Entry>, +is_dbl: Bool, rest: Unit -> Maybe<&2, T.KV>) -> Maybe<&2, T.KV>:
+  (+d1, +d2) = pair
+  +missing = Bool.or(String.is_empty(d1), Bool.and(is_dbl, String.is_empty(d2)))
+  +dup = entries_have_pair(round_es, d1, d2, is_dbl)
+  +is_t = is_truth_guess(p, is_dbl, d1, d2)
+  +ok = U.bool_not(Bool.or(missing, Bool.or(dup, is_t)))
+  U.if_lazy(Maybe<&2, T.KV>, ok,
+    _ => Some{T.KVPair{d1, d2}},
+    rest)
+
+def find_unused_decoy_pair(decoys: List<&2, String>, +p: T.PromptRef, +round_es: List<&2, T.Entry>, +is_dbl: Bool) -> Maybe<&2, T.KV>:
+  match decoys:
+    case Nil{}: None{}
+    case Con{raw, t}:
+      check_decoy_pair(pair_from_decoy(raw, is_dbl), p, round_es, is_dbl, _ => find_unused_decoy_pair(t, p, round_es, is_dbl))
+
+def unwrap_decoy_or(m: Maybe<&2, T.KV>, fb: String & String) -> String & String:
+  match m:
+    case Some{T.KVPair{d1, d2}}: (d1, d2)
+    case None{}: fb
+
+def pick_lie_for_me_pair(+p: T.PromptRef, +round_es: List<&2, T.Entry>, +is_dbl: Bool, +lang: T.Lang, +round: U32, +seed: U32) -> String & String:
+  +extra = U.prompt_extra(p, lang)
+  +decoys = U.split_pipe(dpipe_right(extra))
+  +m1 = find_unused_decoy_pair(decoys, p, round_es, is_dbl)
+  +fbs = safe_fallback_decoys(is_dbl, lang)
+  +m2 = find_unused_decoy_pair(fbs, p, round_es, is_dbl)
+  ult = U.if_lazy(String & String, is_dbl,
+    _ => (U.lang_text(lang, "tin hat ", "sombrero ") ++ U32.show(U32.mod(U32.add(seed, round), 99)), U.lang_text(lang, "rubber duck", "hule loco")),
+    _ => (U.lang_text(lang, "secret cheese #", "queso secreto #") ++ U32.show(U32.mod(U32.add(seed, round), 99)), ""))
+  unwrap_decoy_or(m1, unwrap_decoy_or(m2, ult))
+
+def handle_lie_for_me_commit(pair: String & String, +prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +is_dbl: Bool) -> T.GameStep:
+  (d1, d2) = pair
+  +new_e = {T.EntryRec{"lie_" ++ U32.show(round) ++ "_" ++ pid, pid, round, d1, U.pick_str(is_dbl, d2, ""), round, True{}} : T.Entry}
+  after_submit(prompts, U.replace_entry_by_owner_slot(entries, pid, round, new_e), votes, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang)
+
+def handle_lie_for_me(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String) -> T.GameStep:
+  +p = current_prompt(prompts, round)
+  +is_dbl = is_double_round(round)
+  +round_es = U.entries_for_slot(entries, round)
+  pair = pick_lie_for_me_pair(p, round_es, is_dbl, lang, round, seed)
+  handle_lie_for_me_commit(pair, prompts, entries, votes, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, is_dbl)
+
 def after_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +new_votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32) -> T.GameStep:
   +pc = U.players_count(players)
   +got = U.count_votes_slot(new_votes, round, 0)
@@ -420,11 +493,13 @@ def on_action_bf(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +
     _ => advance_phase(prompts, entries, votes, kv, players, phase, round, total_rounds, seed, lang),
     _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "submit"), String.eq(phase, "write")),
       _ => handle_submit(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
-      _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "vote"), String.eq(phase, "vote")),
-        _ => handle_vote(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
-        _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "like"), String.eq(phase, "vote")),
-          _ => handle_like(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
-          _ => U.err_step("WRONG_PHASE", "That action is not available right now.", "Esa acción no está disponible ahora.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)))))
+      _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "lie_for_me"), String.eq(phase, "write")),
+        _ => handle_lie_for_me(prompts, entries, votes, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid),
+        _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "vote"), String.eq(phase, "vote")),
+          _ => handle_vote(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
+          _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "like"), String.eq(phase, "vote")),
+            _ => handle_like(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
+            _ => U.err_step("WRONG_PHASE", "That action is not available right now.", "Esa acción no está disponible ahora.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))))))
 
 def on_action(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
   match state:
@@ -489,21 +564,25 @@ def owner_label(+owner: String, +is_truth: Bool, +players: List<&2, T.Player>, +
 def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +round: U32, +lang: T.Lang) -> List<&2, String>:
   match es:
     case Nil{}: Nil{}
-    case Con{T.EntryRec{+id, +owner, _, txt, txt2, _, +is_truth}, t}:
+    case Con{T.EntryRec{+id, +owner, _, txt, txt2, _, +is_flag}, t}:
+      +is_truth = String.eq(owner, "__TRUTH__")
+      +is_house_assist = Bool.and(U.bool_not(is_truth), is_flag)
       +vc = U.count_votes_choice(votes, round, id, 0)
       +lc = U.count_votes_choice(votes, like_slot(round), id, 0)
       +mult = round_mult(round)
+      +fool_pts = U.pick_u32(is_house_assist, 250, 500)
       +pts = U.if_lazy(U32, is_truth,
         _ => U32.mul(vc, U32.mul(1000, mult)),
         _ => U.if_lazy(U32, String.eq(owner, "__HOUSE__"),
           _ => 0,
-          _ => U32.add(U32.mul(vc, U32.mul(500, mult)), U32.mul(lc, 100))))
+          _ => U32.add(U32.mul(vc, U32.mul(fool_pts, mult)), U32.mul(lc, 100))))
       +names = voter_names_for_choice(votes, players, round, id)
       item = J.obj([
         J.field_str("id", id),
         J.field_str("text", txt),
         J.field_str("text2", txt2),
         J.field_bool("is_truth", is_truth),
+        J.field_bool("is_house_assist", is_house_assist),
         J.field_str("owner_name", owner_label(owner, is_truth, players, lang)),
         J.field("fooled_names", J.str_list(names)),
         J.field_u32("likes", lc),
@@ -511,25 +590,31 @@ def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, 
       ])
       Con{item, render_reveal_opts_json(t, votes, players, round, lang)}
 
+def with_image_field(+p: T.PromptRef, +fields: List<&2, String>) -> List<&2, String>:
+  +img = custom_image_of(p)
+  U.if_lazy(List<&2, String>, String.is_empty(img),
+    _ => fields,
+    _ => Con{J.field_str("image", img), fields})
+
 def render_write_view(+p: T.PromptRef, +round: U32, +lang: T.Lang) -> String:
-  J.obj([
+  J.obj(with_image_field(p, [
     J.field_bool("is_double", is_double_round(round)),
     J.field_str("prompt", U.prompt_text(p, lang)),
     J.field_str("prompt_after", ""),
     J.field_str("rejected_hint", "")
-  ])
+  ]))
 
 def render_vote_view(+p: T.PromptRef, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +round_es = U.entries_for_slot(entries, round)
   +my_eid = U.if_lazy(String, is_tv, _ => "", _ => my_entry_id_of(U.find_entry_owner_slot(round_es, viewer_id, round)))
   +can_v = U.if_lazy(Bool, is_tv, _ => False{}, _ => U.bool_not(U.has_voted_slot(votes, viewer_id, round)))
-  J.obj([
+  J.obj(with_image_field(p, [
     J.field_bool("is_double", is_double_round(round)),
     J.field_str("prompt", U.prompt_text(p, lang)),
     J.field_str("my_entry_id", my_eid),
     J.field_bool("can_vote", can_v),
     J.field("options", J.arr(render_vote_opts_json(round_es)))
-  ])
+  ]))
 
 def render_reveal_view(+p: T.PromptRef, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +round: U32, +lang: T.Lang) -> String:
   +is_dbl = is_double_round(round)
@@ -537,13 +622,13 @@ def render_reveal_view(+p: T.PromptRef, +entries: List<&2, T.Entry>, +votes: Lis
   +t1 = U.if_lazy(String, is_dbl, _ => truth_first(sub), _ => sub)
   +t2 = U.if_lazy(String, is_dbl, _ => truth_second(sub), _ => "")
   +round_es = U.entries_for_slot(entries, round)
-  J.obj([
+  J.obj(with_image_field(p, [
     J.field_bool("is_double", is_dbl),
     J.field_str("prompt", U.prompt_text(p, lang)),
     J.field_str("truth_text", t1),
     J.field_str("truth_text2", t2),
     J.field("options", J.arr(render_reveal_opts_json(round_es, votes, players, round, lang)))
-  ])
+  ]))
 
 def render_view_bf(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +phase: String, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +p = current_prompt(prompts, round)

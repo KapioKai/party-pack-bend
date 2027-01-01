@@ -1,10 +1,12 @@
 # src/main.bend — HTTP server entrypoint and 100ms tick/accept event loop for Party Pack Bend
 import Base
 import ./types.bend as T
+import ./json.bend as J
 import ./util.bend as U
 import ./http.bend as H
 import ./asset_path.bend as AP
 import ./prompts.bend as P
+import ./custom_packs.bend as CP
 import ./engine.bend as E
 
 def parse_port_arg(args: List<String>) -> U32:
@@ -76,11 +78,101 @@ def finish_api_send(sock: Socket, res: T.ServerState & String, burst: U32) -> IO
     _ : Unit <- send_and_close(sock, resp)
     return maybe_tick(nstate, U32.add(burst, 1))
 
-def dispatch_http_api(sock: Socket, state: T.ServerState, req: H.HttpReq, burst: U32) -> IO(T.ServerState & U32):
+def upload_write_finish(ok: Bool, resp: String) -> String:
+  match ok:
+    case True{}:
+      H.resp_json(H.status_ok(), resp)
+    case False{}:
+      H.resp_json("500 Internal Server Error", E.err_json("write_failed", "Failed to save uploaded image."))
+
+def upload_handle_res(sock: Socket, state: T.ServerState, ur: CP.UploadResult, burst: U32) -> IO(T.ServerState & U32):
+  match ur:
+    case CP.UpErr{status, resp}:
+      finish_api_send(sock, (state, H.resp_json(status, resp)), burst)
+    case CP.UpOk{_, fpath, _, bytes, resp}:
+      do IO<T.ServerState & U32>:
+        ok : Bool <- H.write_file_bytes(fpath, bytes)
+        finish_api_send(sock, (state, upload_write_finish(ok, resp)), burst)
+
+def dispatch_custom_upload(sock: Socket, state: T.ServerState, body: String, burst: U32) -> IO(T.ServerState & U32):
+  do IO<T.ServerState & U32>:
+    rr : Result<&1, &1, U32 & String, U32> <- IO.random_u32()
+    upload_handle_res(sock, state, CP.prepare_upload(body, unwrap_rand(rr)), burst)
+
+def save_write_finish(ok: Bool, rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, old_packs: List<&2, T.CustomPack>, next_packs: List<&2, T.CustomPack>, resp: String) -> T.ServerState & String:
+  match ok:
+    case True{}:
+      (T.SState{rooms, bank, rng, next_packs}, H.resp_json(H.status_ok(), resp))
+    case False{}:
+      (T.SState{rooms, bank, rng, old_packs}, H.resp_json("500 Internal Server Error", E.err_json("write_failed", "Failed to save custom episodes.")))
+
+def save_handle_res(sock: Socket, rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, old_packs: List<&2, T.CustomPack>, ur: CP.UpsertResult, burst: U32) -> IO(T.ServerState & U32):
+  match ur:
+    case CP.UR_Err{status, resp}:
+      finish_api_send(sock, (T.SState{rooms, bank, rng, old_packs}, H.resp_json(status, resp)), burst)
+    case CP.UR_Ok{_, +next_packs, resp}:
+      do IO<T.ServerState & U32>:
+        ok : Bool <- CP.save_packs(next_packs)
+        finish_api_send(sock, save_write_finish(ok, rooms, bank, rng, old_packs, next_packs, resp), burst)
+
+def dispatch_custom_save(sock: Socket, state: T.ServerState, body: String, burst: U32) -> IO(T.ServerState & U32):
+  match state:
+    case T.SState{rooms, bank, rng, +cpacks}:
+      do IO<T.ServerState & U32>:
+        rr : Result<&1, &1, U32 & String, U32> <- IO.random_u32()
+        save_handle_res(sock, rooms, bank, rng, cpacks, CP.upsert_pack(cpacks, body, unwrap_rand(rr)), burst)
+
+def del_write_finish(ok: Bool, rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, old_packs: List<&2, T.CustomPack>, +next_packs: List<&2, T.CustomPack>) -> T.ServerState & String:
+  match ok:
+    case True{}:
+      body = J.obj([J.field_bool("ok", True{}), J.field("packs", CP.packs_summary_json(next_packs))])
+      (T.SState{rooms, bank, rng, next_packs}, H.resp_json(H.status_ok(), body))
+    case False{}:
+      (T.SState{rooms, bank, rng, old_packs}, H.resp_json("500 Internal Server Error", E.err_json("write_failed", "Failed to save custom episodes.")))
+
+def del_handle_branch(sock: Socket, rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, old_packs: List<&2, T.CustomPack>, deleted: Bool, +next_packs: List<&2, T.CustomPack>, burst: U32) -> IO(T.ServerState & U32):
+  match deleted:
+    case False{}:
+      finish_api_send(sock, (T.SState{rooms, bank, rng, old_packs}, H.resp_json("404 Not Found", E.err_json("pack_not_found", "Custom episode not found."))), burst)
+    case True{}:
+      do IO<T.ServerState & U32>:
+        ok : Bool <- CP.save_packs(next_packs)
+        finish_api_send(sock, del_write_finish(ok, rooms, bank, rng, old_packs, next_packs), burst)
+
+def del_handle_res(sock: Socket, rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, old_packs: List<&2, T.CustomPack>, dr: Bool & List<&2, T.CustomPack>, burst: U32) -> IO(T.ServerState & U32):
+  (deleted, next_packs) = dr
+  del_handle_branch(sock, rooms, bank, rng, old_packs, deleted, next_packs, burst)
+
+def dispatch_custom_delete(sock: Socket, state: T.ServerState, body: String, burst: U32) -> IO(T.ServerState & U32):
+  match state:
+    case T.SState{rooms, bank, rng, +cpacks}:
+      del_handle_res(sock, rooms, bank, rng, cpacks, CP.delete_pack(cpacks, body), burst)
+
+def dispatch_pure_api(sock: Socket, state: T.ServerState, req: H.HttpReq, burst: U32) -> IO(T.ServerState & U32):
   do IO<T.ServerState & U32>:
     rr : Result<&1, &1, U32 & String, U32> <- IO.random_u32()
     res : T.ServerState & String <- IO.pure(T.ServerState & String, E.handle_request(state, req, unwrap_rand(rr)))
     finish_api_send(sock, res, burst)
+
+def dispatch_api_kind(sock: Socket, state: T.ServerState, req: H.HttpReq, body: String, is_up: Bool, is_sv: Bool, is_dl: Bool, burst: U32) -> IO(T.ServerState & U32):
+  match is_up is_sv is_dl:
+    case True{} _ _:
+      dispatch_custom_upload(sock, state, body, burst)
+    case False{} True{} _:
+      dispatch_custom_save(sock, state, body, burst)
+    case False{} False{} True{}:
+      dispatch_custom_delete(sock, state, body, burst)
+    case False{} False{} False{}:
+      dispatch_pure_api(sock, state, req, burst)
+
+def dispatch_http_api(sock: Socket, state: T.ServerState, req: H.HttpReq, burst: U32) -> IO(T.ServerState & U32):
+  match req:
+    case H.Req{+method, +path, qs, +body, +ok}:
+      +is_post = Bool.and(ok, String.eq(method, "POST"))
+      is_up = Bool.and(is_post, String.eq(path, "/api/custom/upload"))
+      is_sv = Bool.and(is_post, String.eq(path, "/api/custom/save"))
+      is_dl = Bool.and(is_post, String.eq(path, "/api/custom/delete"))
+      dispatch_api_kind(sock, state, H.Req{method, path, qs, body, ok}, body, is_up, is_sv, is_dl, burst)
 
 def match_asset_or_api(sock: Socket, state: T.ServerState, req: H.HttpReq, ar: AP.AssetRoute, is_asset_prefix: Bool, burst: U32) -> IO(T.ServerState & U32):
   match ar is_asset_prefix:
@@ -114,7 +206,10 @@ def handle_req_route(sock: Socket, state: T.ServerState, req: H.HttpReq, burst: 
       m_static = U.if_lazy(Maybe<&2, T.KV>, is_get, _ => H.static_route(path), _ => None{})
       is_apk = Bool.and(is_get, String.eq(path, "/download/party-pack-bend.apk"))
       ar = U.if_lazy(AP.AssetRoute, is_get, _ => AP.resolve_asset_route(path), _ => AP.AR_None{})
-      is_ap = Bool.and(is_get, Bool.or(Bool.or(String.starts_with(path, "/assets/"), String.starts_with(path, "/dream_cards/")), Bool.or(String.starts_with(path, "/maraton_art/"), String.starts_with(path, "/fonts/"))))
+      ap_1 = Bool.or(String.starts_with(path, "/assets/"), String.starts_with(path, "/dream_cards/"))
+      ap_2 = Bool.or(String.starts_with(path, "/maraton_art/"), String.starts_with(path, "/fonts/"))
+      ap_3 = Bool.or(String.starts_with(path, "/js/"), String.starts_with(path, "/custom_media/"))
+      is_ap = Bool.and(is_get, Bool.or(Bool.or(ap_1, ap_2), ap_3))
       match_static_or_api(sock, state, H.Req{method, path, qs, body, ok}, m_static, is_apk, ar, is_ap, burst)
 
 def handle_conn_pair(pair: Socket & H.HttpReq, state: T.ServerState, burst: U32) -> IO(T.ServerState & U32):
@@ -159,9 +254,12 @@ def main() -> IO(Unit):
     +bank : T.PromptBank <- P.load_all()
     +pcount : U32 <- IO.pure(U32, P.total_count(bank))
     _ : Unit <- IO.print("Loaded " ++ U32.show(pcount) ++ " bilingual prompts across 12 games.")
+    +cpacks : List<&2, T.CustomPack> <- CP.load_packs()
+    +ccount : U32 <- IO.pure(U32, U.list_len_u32(T.CustomPack, cpacks))
+    _ : Unit <- IO.print("Loaded " ++ U32.show(ccount) ++ " custom episodes.")
     listener : Listener <- IO.try(Listener, TCP.listen("0.0.0.0", port))
     +ps : String <- IO.pure(String, U32.show(port))
     _ : Unit <- IO.print("Party Pack Bend listening on http://0.0.0.0:" ++ ps)
     _ : Unit <- IO.print("  TV stage:    http://127.0.0.1:" ++ ps ++ "/tv")
     _ : Unit <- IO.print("  Phone join:  http://127.0.0.1:" ++ ps ++ "/")
-    serve_loop(4294967295n, listener, T.SState{Nil{}, bank, unwrap_rand(rr)}, 0)
+    serve_loop(4294967295n, listener, T.SState{Nil{}, bank, unwrap_rand(rr), cpacks}, 0)

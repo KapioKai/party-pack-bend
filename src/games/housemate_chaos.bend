@@ -179,22 +179,109 @@ def award_bravos(ps: List<&2, T.Player>, +votes: List<&2, T.VoteRec>, +bslot: U3
 def maybe_add_bonus(+players: List<&2, T.Player>, +pid: String, +bonus: U32) -> List<&2, T.Player>:
   U.if_lazy(List<&2, T.Player>, String.is_empty(pid), _ => players, _ => U.add_score(players, pid, bonus))
 
+def is_npc_id(+pid: String) -> Bool:
+  Bool.or(String.eq(pid, "__NPC1__"), String.eq(pid, "__NPC2__"))
+
+def housemate_name(+players: List<&2, T.Player>, +owner: String, +lang: T.Lang) -> String:
+  U.if_lazy(String, String.eq(owner, "__NPC1__"),
+    _ => U.lang_text(lang, "🤖 Drama Bot", "🤖 Don Drama"),
+    _ => U.if_lazy(String, String.eq(owner, "__NPC2__"),
+      _ => U.lang_text(lang, "🤖 Nosy Neighbor", "🤖 La Vecina Chismosa"),
+      _ => U.player_name(players, owner)))
+
+def npc1_line_go(+m: U32, lang: T.Lang) -> String:
+  match lang:
+    case T.LangEN{}:
+      U.pick_str(U32.is_eq(m, 0), "I was charging my toaster and saw NOTHING. Check the fridge.",
+        U.pick_str(U32.is_eq(m, 1), "I literally just got promoted to House Supervisor, so no.", "Plot twist: I have video proof from the smart blender."))
+    case T.LangES{}:
+      U.pick_str(U32.is_eq(m, 0), "Yo estaba cargando mi tostador y no vi NADA. Revisen el refri.",
+        U.pick_str(U32.is_eq(m, 1), "Me acaban de nombrar Jefe de la Casa, así que imposible.", "Giro dramático: tengo video desde la licuadora inteligente."))
+
+def npc1_line(+idx: U32, lang: T.Lang) -> String:
+  npc1_line_go(U32.mod(idx, 3), lang)
+
+def npc2_line_go(+m: U32, lang: T.Lang) -> String:
+  match lang:
+    case T.LangEN{}:
+      U.pick_str(U32.is_eq(m, 0), "Heard footsteps at 2:14 AM sharp — not naming names, just glaring.",
+        U.pick_str(U32.is_eq(m, 1), "I took notes on the hallway curtains. Somebody looks guilty.", "Oh honey, I watched the whole thing from my balcony with popcorn."))
+    case T.LangES{}:
+      U.pick_str(U32.is_eq(m, 0), "Escuché pasos a las 2:14 AM en punto; no doy nombres, solo miro feo.",
+        U.pick_str(U32.is_eq(m, 1), "Tomé notas desde la cortina del pasillo. Alguien se ve culpable.", "Ay cariño, lo vi todo desde mi balcón con palomitas."))
+
+def npc2_line(+idx: U32, lang: T.Lang) -> String:
+  npc2_line_go(U32.mod(idx, 3), lang)
+
+def maybe_inject_npcs(+entries: List<&2, T.Entry>, +players: List<&2, T.Player>, +ep: U32, +seed: U32, +lang: T.Lang) -> List<&2, T.Entry>:
+  +is_duet = U32.is_eq(U.players_count(players), 2)
+  +has_npc = U.has_entry_owner_slot(entries, "__NPC1__", ep)
+  +e1 = {T.EntryRec{"hc_" ++ U32.show(ep) ++ "_npc1", "__NPC1__", ep, npc1_line(U32.add(ep, seed), lang), "", ep, False{}} : T.Entry}
+  +e2 = {T.EntryRec{"hc_" ++ U32.show(ep) ++ "_npc2", "__NPC2__", ep, npc2_line(U32.add(ep, U32.add(seed, 1)), lang), "", ep, False{}} : T.Entry}
+  U.if_lazy(List<&2, T.Entry>, Bool.and(is_duet, U.bool_not(has_npc)),
+    _ => list_concat(T.Entry, entries, [e1, e2]),
+    _ => entries)
+
+def has_bravo_choice(votes: List<&2, T.VoteRec>, +voter: String, +bslot: U32, +choice: String) -> Bool:
+  match votes:
+    case Nil{}: False{}
+    case Con{T.VoteItem{v, s, ch, _}, t}:
+      hit = Bool.and(U32.is_eq(s, bslot), Bool.and(String.eq(v, voter), String.eq(ch, choice)))
+      U.bool_or_lazy(hit, _ => has_bravo_choice(t, voter, bslot, choice))
+
+def join_alliance(+cur: String, +pair_lbl: String) -> String:
+  U.pick_str(String.is_empty(cur), pair_lbl, cur ++ ", " ++ pair_lbl)
+
+def check_alliance_inner(ps2: List<&2, T.Player>, +p1_id: String, +p1_nm: String, +votes: List<&2, T.VoteRec>, +bslot: U32, +players: List<&2, T.Player>, +names: String) -> List<&2, T.Player> & String:
+  match ps2:
+    case Nil{}: (players, names)
+    case Con{T.PlayerRec{+p2_id, +p2_nm, _, _, _, _, _}, t}:
+      +ab = has_bravo_choice(votes, p1_id, bslot, p2_id)
+      +ba = has_bravo_choice(votes, p2_id, bslot, p1_id)
+      +mutual = Bool.and(ab, ba)
+      +n_ps = U.if_lazy(List<&2, T.Player>, mutual,
+        _ => U.add_score(U.add_score(players, p1_id, 250), p2_id, 250),
+        _ => players)
+      +n_nm = U.if_lazy(String, mutual,
+        _ => join_alliance(names, p1_nm ++ " & " ++ p2_nm),
+        _ => names)
+      check_alliance_inner(t, p1_id, p1_nm, votes, bslot, n_ps, n_nm)
+
+def unpack_alliance_step(res: List<&2, T.Player> & String, k: List<&2, T.Player> -> String -> List<&2, T.Player> & String) -> List<&2, T.Player> & String:
+  (ps, nms) = res
+  k(ps, nms)
+
+def apply_alliances(ps1: List<&2, T.Player>, +votes: List<&2, T.VoteRec>, +bslot: U32, +players: List<&2, T.Player>, +names: String) -> List<&2, T.Player> & String:
+  match ps1:
+    case Nil{}: (players, names)
+    case Con{T.PlayerRec{+p1_id, +p1_nm, _, _, _, _, _}, +t}:
+      unpack_alliance_step(
+        check_alliance_inner(t, p1_id, p1_nm, votes, bslot, players, names),
+        p2 => n2 => apply_alliances(t, votes, bslot, p2, n2))
+
+def finish_boomerang(res: List<&2, T.Player> & String, prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, kv: List<&2, T.KV>, +ep: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
+  (p_final, alliance_names) = res
+  +k5 = U.kv_set(kv, "alliance_names", alliance_names)
+  U.ok_step(T.GS_HousemateChaos{prompts, entries, votes, 0, k5}, p_final, "boomerang", ep, total_rounds, boom_ms(), boom_ms(), seed)
+
 # --- Phase transitions ---
-def enter_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +ep: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
+def enter_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +ep: U32, +total_rounds: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
+  +es2 = maybe_inject_npcs(entries, players, ep, seed, lang)
   +kv2 = U.kv_set_u32(kv, "round", ep)
-  U.ok_step(T.GS_HousemateChaos{prompts, entries, votes, 0, kv2}, players, "vote", ep, total_rounds, vote_ms(), vote_ms(), seed)
+  U.ok_step(T.GS_HousemateChaos{prompts, es2, votes, 0, kv2}, players, "vote", ep, total_rounds, vote_ms(), vote_ms(), seed)
 
 def enter_boomerang(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +ep: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +elim = elim_pid_for(players, votes, ep)
   +bwin = bravo_winner_for(players, votes, ep)
-  +p1 = award_bravos(players, votes, bravo_slot(ep), players)
+  +bslot = bravo_slot(ep)
+  +p1 = award_bravos(players, votes, bslot, players)
   +p2 = maybe_add_bonus(p1, elim, 300)
   +p3 = maybe_add_bonus(p2, bwin, 400)
   +k1 = U.kv_set(kv, k_elim(ep), elim)
   +k2 = U.kv_set(k1, k_bravo_win(ep), bwin)
   +k3 = U.if_lazy(List<&2, T.KV>, String.is_empty(elim), _ => k2, _ => U.kv_set(k2, k_cb_active(elim), "1"))
   +k4 = U.kv_set_u32(k3, "round", ep)
-  U.ok_step(T.GS_HousemateChaos{prompts, entries, votes, 0, k4}, p3, "boomerang", ep, total_rounds, boom_ms(), boom_ms(), seed)
+  finish_boomerang(apply_alliances(players, votes, bslot, p3, ""), prompts, entries, votes, k4, ep, total_rounds, seed)
 
 def advance_from_board(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +ep: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +next_ep = U32.add(ep, 1)
@@ -202,9 +289,9 @@ def advance_from_board(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Ent
     _ => U.ok_step(T.GS_HousemateChaos{prompts, entries, votes, 0, U.kv_set_u32(kv, "round", next_ep)}, players, "write", next_ep, total_rounds, write_ms(), write_ms(), seed),
     _ => U.ok_step(T.GS_HousemateChaos{prompts, entries, votes, 0, kv}, players, "gameover", ep, total_rounds, 0, 0, seed))
 
-def advance_phase(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
+def advance_phase(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
   U.if_lazy(T.GameStep, String.eq(phase, "write"),
-    _ => enter_vote(prompts, entries, votes, kv, players, ep, total_rounds, seed),
+    _ => enter_vote(prompts, entries, votes, kv, players, ep, total_rounds, seed, lang),
     _ => U.if_lazy(T.GameStep, String.eq(phase, "vote"),
       _ => enter_boomerang(prompts, entries, votes, kv, players, ep, total_rounds, seed),
       _ => U.if_lazy(T.GameStep, String.eq(phase, "boomerang"),
@@ -214,20 +301,20 @@ def advance_phase(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, 
           _ => U.noop_step(T.GS_HousemateChaos{prompts, entries, votes, 0, kv}, players, phase, ep, total_rounds, 0, 0, seed)))))
 
 # --- Actions ---
-def after_submit(+prompts: List<&2, T.PromptRef>, +new_entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32) -> T.GameStep:
+def after_submit(+prompts: List<&2, T.PromptRef>, +new_entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
   +pc = U.players_count(players)
   +got = count_written(players, new_entries, ep, 0)
   +kv2 = U.kv_set_u32(kv, "round", ep)
   U.if_lazy(T.GameStep, Bool.and(U32.is_gt(pc, 0), U32.is_ge(got, pc)),
-    _ => enter_vote(prompts, new_entries, votes, kv2, players, ep, total_rounds, seed),
+    _ => enter_vote(prompts, new_entries, votes, kv2, players, ep, total_rounds, seed, lang),
     _ => U.ok_step(T.GS_HousemateChaos{prompts, new_entries, votes, 0, kv2}, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed))
 
-def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
+def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_HousemateChaos{prompts, entries, votes, cursor, kv} : T.GameState}
   +txt = cap_str(String.trim(J.get_str(payload, "text", "")), 160)
   U.if_lazy(T.GameStep, String.is_empty(txt),
     _ => U.err_step("EMPTY_ANSWER", "Drop some reality-TV drama first!", "¡Escribe algo de drama primero!", st, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed),
-    _ => after_submit(prompts, U.replace_entry_by_owner_slot(entries, pid, ep, T.EntryRec{"hc_" ++ U32.show(ep) ++ "_" ++ pid, pid, ep, txt, "", ep, False{}}), votes, kv, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed))
+    _ => after_submit(prompts, U.replace_entry_by_owner_slot(entries, pid, ep, T.EntryRec{"hc_" ++ U32.show(ep) ++ "_" ++ pid, pid, ep, txt, "", ep, False{}}), votes, kv, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed, lang))
 
 def player_exists(m: Maybe<&2, T.Player>) -> Bool:
   match m:
@@ -244,7 +331,8 @@ def after_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +ne
 def handle_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_HousemateChaos{prompts, entries, votes, cursor, kv} : T.GameState}
   +choice = J.get_str(payload, "choice", "")
-  +valid = player_exists(U.find_player(players, choice))
+  +is_duet = U32.is_eq(U.players_count(players), 2)
+  +valid = Bool.or(player_exists(U.find_player(players, choice)), Bool.and(is_duet, is_npc_id(choice)))
   +is_self = String.eq(choice, pid)
   +already = U.has_voted_slot(votes, pid, ep)
   U.if_lazy(T.GameStep, U.bool_not(valid),
@@ -255,18 +343,12 @@ def handle_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +v
         _ => U.err_step("ALREADY_VOTED", "You already voted this episode.", "Ya votaste en este episodio.", st, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed),
         _ => after_vote(prompts, entries, Con{T.VoteItem{pid, ep, choice, 0}, votes}, kv, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed))))
 
-def has_bravo_choice(votes: List<&2, T.VoteRec>, +voter: String, +bslot: U32, +choice: String) -> Bool:
-  match votes:
-    case Nil{}: False{}
-    case Con{T.VoteItem{v, s, ch, _}, t}:
-      hit = Bool.and(U32.is_eq(s, bslot), Bool.and(String.eq(v, voter), String.eq(ch, choice)))
-      U.bool_or_lazy(hit, _ => has_bravo_choice(t, voter, bslot, choice))
-
 def handle_bravo(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_HousemateChaos{prompts, entries, votes, cursor, kv} : T.GameState}
   +choice = J.get_str(payload, "choice", "")
   +bslot = bravo_slot(ep)
-  +valid = player_exists(U.find_player(players, choice))
+  +is_duet = U32.is_eq(U.players_count(players), 2)
+  +valid = Bool.or(player_exists(U.find_player(players, choice)), Bool.and(is_duet, is_npc_id(choice)))
   +is_self = String.eq(choice, pid)
   +dup = has_bravo_choice(votes, pid, bslot, choice)
   U.if_lazy(T.GameStep, U.bool_not(valid),
@@ -277,39 +359,39 @@ def handle_bravo(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +
         _ => U.noop_step(st, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed),
         _ => U.ok_step(T.GS_HousemateChaos{prompts, entries, Con{T.VoteItem{pid, bslot, choice, 0}, votes}, cursor, kv}, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed))))
 
-def on_action_hc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +kind: String, +payload: J.JVal) -> T.GameStep:
+def on_action_hc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +kind: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_HousemateChaos{prompts, entries, votes, cursor, kv} : T.GameState}
   U.if_lazy(T.GameStep, String.eq(kind, "skip_timer"),
-    _ => advance_phase(prompts, entries, votes, kv, players, phase, ep, total_rounds, seed),
+    _ => advance_phase(prompts, entries, votes, kv, players, phase, ep, total_rounds, seed, lang),
     _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "submit"), String.eq(phase, "write")),
-      _ => handle_submit(prompts, entries, votes, cursor, kv, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
+      _ => handle_submit(prompts, entries, votes, cursor, kv, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
       _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "vote"), String.eq(phase, "vote")),
         _ => handle_vote(prompts, entries, votes, cursor, kv, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
         _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "bravo"), String.eq(phase, "vote")),
           _ => handle_bravo(prompts, entries, votes, cursor, kv, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
           _ => U.err_step("WRONG_PHASE", "That action is not available right now.", "Esa acción no está disponible ahora.", st, players, phase, ep, total_rounds, timer_ms, timer_total_ms, seed)))))
 
-def on_action(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, _lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
+def on_action(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
   match state:
     case T.GS_HousemateChaos{prompts, entries, votes, cursor, kv}:
-      on_action_hc(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, kind, payload)
+      on_action_hc(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
     case other:
       U.noop_step(other, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
 
 # --- Tick ---
-def on_tick_hc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +dt_ms: U32) -> T.GameStep:
+def on_tick_hc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +dt_ms: U32) -> T.GameStep:
   +is_over = String.eq(phase, "gameover")
   +new_t = U.u32_sub_sat(timer_ms, dt_ms)
   U.if_lazy(T.GameStep, is_over,
     _ => U.noop_step(T.GS_HousemateChaos{prompts, entries, votes, cursor, kv}, players, phase, ep, total_rounds, 0, 0, seed),
     _ => U.if_lazy(T.GameStep, U32.is_zero(new_t),
-      _ => advance_phase(prompts, entries, votes, kv, players, phase, ep, total_rounds, seed),
+      _ => advance_phase(prompts, entries, votes, kv, players, phase, ep, total_rounds, seed, lang),
       _ => U.noop_step(T.GS_HousemateChaos{prompts, entries, votes, cursor, kv}, players, phase, ep, total_rounds, new_t, timer_total_ms, seed)))
 
-def on_tick(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, _lang: T.Lang, dt_ms: U32) -> T.GameStep:
+def on_tick(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, dt_ms: U32) -> T.GameStep:
   match state:
     case T.GS_HousemateChaos{prompts, entries, votes, cursor, kv}:
-      on_tick_hc(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, dt_ms)
+      on_tick_hc(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
     case other:
       U.noop_step(other, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
 
@@ -320,9 +402,10 @@ def render_vote_entries(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, 
     case Con{T.EntryRec{_, +owner, _, txt, _, _, _}, t}:
       item = J.obj([
         J.field_str("player_id", owner),
-        J.field_str("player_name", U.player_name(players, owner)),
+        J.field_str("player_name", housemate_name(players, owner, lang)),
         J.field_str("text", txt),
-        J.field_str("comeback", active_comeback_title(prompts, kv, owner, lang))
+        J.field_str("comeback", active_comeback_title(prompts, kv, owner, lang)),
+        J.field_bool("is_npc", is_npc_id(owner))
       ])
       Con{item, render_vote_entries(t, prompts, kv, players, lang)}
 
@@ -337,20 +420,40 @@ def render_boom_entries(ps: List<&2, T.Player>, +votes: List<&2, T.VoteRec>, +ep
       ])
       Con{item, render_boom_entries(t, votes, ep)}
 
+def render_boom_entries_all(+players: List<&2, T.Player>, +votes: List<&2, T.VoteRec>, +ep: U32, +lang: T.Lang) -> List<&2, String>:
+  +base = render_boom_entries(players, votes, ep)
+  +is_duet = U32.is_eq(U.players_count(players), 2)
+  +npc1 = J.obj([
+    J.field_str("player_name", U.lang_text(lang, "🤖 Drama Bot", "🤖 Don Drama")),
+    J.field_u32("votes", U.count_votes_choice(votes, ep, "__NPC1__", 0)),
+    J.field_u32("bravos", U.count_votes_choice(votes, bravo_slot(ep), "__NPC1__", 0))
+  ])
+  +npc2 = J.obj([
+    J.field_str("player_name", U.lang_text(lang, "🤖 Nosy Neighbor", "🤖 La Vecina Chismosa")),
+    J.field_u32("votes", U.count_votes_choice(votes, ep, "__NPC2__", 0)),
+    J.field_u32("bravos", U.count_votes_choice(votes, bravo_slot(ep), "__NPC2__", 0))
+  ])
+  U.if_lazy(List<&2, String>, is_duet,
+    _ => list_concat(String, base, [npc1, npc2]),
+    _ => base)
+
 def render_write_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +ep: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +pr = U.prompt_text(episode_prompt(prompts, ep), lang)
   +tr = trait_ref_for(prompts, viewer_id)
   +cb = active_comeback_title(prompts, kv, viewer_id, lang)
+  +is_duet = U32.is_eq(U.players_count(players), 2)
   U.if_lazy(String, is_tv,
     _ => J.obj([
       J.field_u32("episode", ep),
       J.field_str("prompt", pr),
+      J.field_bool("is_duet", is_duet),
       J.field_u32("done_count", count_written(players, entries, ep, 0)),
       J.field_u32("total_count", U.players_count(players))
     ]),
     _ => J.obj([
       J.field_u32("episode", ep),
       J.field_str("prompt", pr),
+      J.field_bool("is_duet", is_duet),
       J.field_str("my_trait", U.prompt_text(tr, lang)),
       J.field_str("my_trait_rule", U.prompt_sub(tr, lang)),
       J.field_str("my_comeback", cb)
@@ -364,6 +467,7 @@ def render_vote_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry
   J.obj([
     J.field_u32("episode", ep),
     J.field_str("prompt", pr),
+    J.field_bool("is_duet", U32.is_eq(U.players_count(players), 2)),
     J.field_str("my_trait", my_tr),
     J.field_bool("can_vote", can_v),
     J.field("entries", J.arr(render_vote_entries(round_es, prompts, kv, players, lang)))
@@ -372,17 +476,20 @@ def render_vote_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry
 def render_boomerang_view(+prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +ep: U32, +lang: T.Lang) -> String:
   +elim = U.kv_get(kv, k_elim(ep), "")
   +bwin = U.kv_get(kv, k_bravo_win(ep), "")
-  +elim_nm = U.if_lazy(String, String.is_empty(elim), _ => "—", _ => U.player_name(players, elim))
+  +elim_nm = U.if_lazy(String, String.is_empty(elim), _ => "—", _ => housemate_name(players, elim, lang))
   +elim_tr = U.if_lazy(String, String.is_empty(elim), _ => "", _ => U.prompt_text(trait_ref_for(prompts, elim), lang))
   +cb_title = U.if_lazy(String, String.is_empty(elim), _ => "", _ => U.prompt_text(comeback_ref_for(prompts, elim), lang))
-  +bwin_nm = U.if_lazy(String, String.is_empty(bwin), _ => U.lang_text(lang, "Nobody", "Nadie"), _ => U.player_name(players, bwin))
+  +bwin_nm = U.if_lazy(String, String.is_empty(bwin), _ => U.lang_text(lang, "Nobody", "Nadie"), _ => housemate_name(players, bwin, lang))
+  +ally_nm = U.kv_get(kv, "alliance_names", "")
   J.obj([
     J.field_u32("episode", ep),
+    J.field_bool("is_duet", U32.is_eq(U.players_count(players), 2)),
     J.field_str("eliminated_name", elim_nm),
     J.field_str("eliminated_trait", elim_tr),
     J.field_str("comeback_title", cb_title),
     J.field_str("bravo_winner", bwin_nm),
-    J.field("entries", J.arr(render_boom_entries(players, votes, ep)))
+    J.field_str("alliance_names", ally_nm),
+    J.field("entries", J.arr(render_boom_entries_all(players, votes, ep, lang)))
   ])
 
 def render_view_hc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +ep: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:

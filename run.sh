@@ -139,7 +139,7 @@ if [ -f "$SCRIPT_DIR/src/ui_client.bend" ]; then
   if [ ! -f "$UI_MJS" ]; then
     need_ui_build=1
   else
-    for dep in "$SCRIPT_DIR/src"/ui_*.bend "$SCRIPT_DIR/src/json.bend" "$SCRIPT_DIR/src/types.bend" "$SCRIPT_DIR/src/util.bend"; do
+    for dep in "$SCRIPT_DIR/src"/ui_*.bend "$SCRIPT_DIR/src/custom_packs.bend" "$SCRIPT_DIR/src/json.bend" "$SCRIPT_DIR/src/types.bend" "$SCRIPT_DIR/src/util.bend"; do
       if [ -f "$dep" ] && [ "$dep" -nt "$UI_MJS" ]; then
         need_ui_build=1
         break
@@ -231,6 +231,11 @@ if [ "$OPEN_BROWSER" -eq 1 ]; then
       fi
     ) </dev/null >/dev/null 2>&1 &
   fi
+fi
+
+mkdir -p "$SCRIPT_DIR/custom_packs/media"
+if [ ! -f "$SCRIPT_DIR/custom_packs/packs.json" ]; then
+  printf '[]\n' > "$SCRIPT_DIR/custom_packs/packs.json"
 fi
 
 exec "$BIN" "$PORT"

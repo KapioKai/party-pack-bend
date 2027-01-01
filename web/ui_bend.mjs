@@ -4345,6 +4345,10 @@ function $json_str_list(_items_0) {
   return $json_arr($$json_quote_list(_items_0));
 }
 
+function $types_default_room_config() {
+  return {$: "RConfig", "custom_pack_id": "", "timer_mode": "normal", "quip_finale_mode": "thriplash", "mix_builtin": true, "maraton_goal": 42};
+}
+
 function $types_lang_to_str(_lang_0) {
   if (_lang_0.$ === "LangEN") {
     return "en";
@@ -6395,12 +6399,1144 @@ function $ui_scene3d_scene3d_json(_state_json_0, _vw_0, _vh_0) {
   return $ui_scene3d_scene3d_from_pal(_gid_0, _phase_0, _round_0, _timer_ms_0, _timer_total_ms_0, _players_0, _vw_0, _vh_0, $$ui_scene3d_palette_for_game(_gid_0));
 }
 
+function $ui_canvas_canvas_max_bytes() {
+  return 10000;
+}
+
+function $ui_canvas_canvas_color_count() {
+  return 10;
+}
+
+function $ui_canvas_canvas_logical_size() {
+  return 320;
+}
+
+function $ui_canvas_canvas_fill_width(_size_idx_0) {
+  return TAB_0[Math.min(_size_idx_0, 2)];
+}
+
+function $ui_canvas_canvas_contour_width(_size_idx_0) {
+  return TAB_1[Math.min(_size_idx_0, 2)];
+}
+
+function $ui_canvas_canvas_brush_width(_is_contour_0, _size_idx_0) {
+  if (_is_contour_0) {
+    return $ui_canvas_canvas_contour_width(_size_idx_0);
+  } else {
+    return $ui_canvas_canvas_fill_width(_size_idx_0);
+  }
+}
+
+function $ui_canvas_canvas_v2_within_limit(_s_0) {
+  const _x_0 = $$util_utf8_byte_len(_s_0);
+  const _x_1 = $$ui_canvas_canvas_max_bytes();
+  return (_x_0 <= _x_1);
+}
+
+function $ui_canvas_canvas_validate_v2_json(_s_0) {
+  return $util_if_lazy($$util_bool_not($$ui_canvas_canvas_v2_within_limit(_s_0)), run_clo($ui_canvas_canvas_validate_v2_json_c0()), run_clo($ui_canvas_canvas_validate_v2_json_c1(_s_0)));
+}
+
+function $ui_canvas_canvas_validate_v2_json_c0() {
+  return (_x_0) => {
+    return false;
+  }
+}
+function $ui_canvas_canvas_validate_v2_json_c1(_s_0) {
+  return (_x_1) => {
+    const _j_0 = $$json_parse(_s_0);
+    const _has_wh_0 = $$Bool_and($$json_has(_j_0, "w"), $$json_has(_j_0, "h"));
+    const _x_2 = $$json_has(_j_0, "s");
+    const _x_3 = $$json_has(_j_0, "bg");
+    const _has_layers_0 = (_x_2 || _x_3);
+    return $Bool_and($$json_is_ok(_j_0), $$Bool_and(_has_wh_0, _has_layers_0));
+  }
+}
+function $ui_audio_is_timed_interactive(_ph_0) {
+  return $util_bool_or_lazy($$String_eq(_ph_0, "write"), run_clo($ui_audio_is_timed_interactive_c0(_ph_0)));
+}
+
+function $ui_audio_is_timed_interactive_c0(_ph_0) {
+  return (_x_0) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "vote"), run_clo($ui_audio_is_timed_interactive_c1(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c1(_ph_0) {
+  return (_x_1) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "guess"), run_clo($ui_audio_is_timed_interactive_c2(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c2(_ph_0) {
+  return (_x_2) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "draw_champ"), run_clo($ui_audio_is_timed_interactive_c3(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c3(_ph_0) {
+  return (_x_3) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "draw_challenger"), run_clo($ui_audio_is_timed_interactive_c4(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c4(_ph_0) {
+  return (_x_4) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "create"), run_clo($ui_audio_is_timed_interactive_c5(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c5(_ph_0) {
+  return (_x_5) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "answer"), run_clo($ui_audio_is_timed_interactive_c6(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c6(_ph_0) {
+  return (_x_6) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "steal"), run_clo($ui_audio_is_timed_interactive_c7(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c7(_ph_0) {
+  return (_x_7) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "active"), run_clo($ui_audio_is_timed_interactive_c8(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c8(_ph_0) {
+  return (_x_8) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "place"), run_clo($ui_audio_is_timed_interactive_c9(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c9(_ph_0) {
+  return (_x_9) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "decoy"), run_clo($ui_audio_is_timed_interactive_c10(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c10(_ph_0) {
+  return (_x_10) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "clue"), run_clo($ui_audio_is_timed_interactive_c11(_ph_0)));
+  }
+}
+function $ui_audio_is_timed_interactive_c11(_ph_0) {
+  return (_x_11) => {
+    return $String_eq(_ph_0, "describe");
+  }
+}
+function $ui_audio_theme_name(_gid_0) {
+  return $util_if_lazy($$String_eq(_gid_0, "quip_clash"), run_clo($ui_audio_theme_name_c0()), run_clo($ui_audio_theme_name_c1(_gid_0)));
+}
+
+function $ui_audio_theme_name_c0() {
+  return (_x_0) => {
+    return "quip_clash";
+  }
+}
+function $ui_audio_theme_name_c1(_gid_0) {
+  return (_x_1) => {
+    return $util_if_lazy($$String_eq(_gid_0, "bluffalo"), run_clo($ui_audio_theme_name_c2()), run_clo($ui_audio_theme_name_c3(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c2() {
+  return (_x_2) => {
+    return "bluffalo";
+  }
+}
+function $ui_audio_theme_name_c3(_gid_0) {
+  return (_x_3) => {
+    return $util_if_lazy($$String_eq(_gid_0, "doodle_duel"), run_clo($ui_audio_theme_name_c4()), run_clo($ui_audio_theme_name_c5(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c4() {
+  return (_x_4) => {
+    return "doodle_duel";
+  }
+}
+function $ui_audio_theme_name_c5(_gid_0) {
+  return (_x_5) => {
+    return $util_if_lazy($$String_eq(_gid_0, "vibe_scale"), run_clo($ui_audio_theme_name_c6()), run_clo($ui_audio_theme_name_c7(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c6() {
+  return (_x_6) => {
+    return "vibe_scale";
+  }
+}
+function $ui_audio_theme_name_c7(_gid_0) {
+  return (_x_7) => {
+    return $util_if_lazy($$String_eq(_gid_0, "slide_sabotage"), run_clo($ui_audio_theme_name_c8()), run_clo($ui_audio_theme_name_c9(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c8() {
+  return (_x_8) => {
+    return "slide_sabotage";
+  }
+}
+function $ui_audio_theme_name_c9(_gid_0) {
+  return (_x_9) => {
+    return $util_if_lazy($$String_eq(_gid_0, "clue_babble"), run_clo($ui_audio_theme_name_c10()), run_clo($ui_audio_theme_name_c11(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c10() {
+  return (_x_10) => {
+    return "clue_babble";
+  }
+}
+function $ui_audio_theme_name_c11(_gid_0) {
+  return (_x_11) => {
+    return $util_if_lazy($$String_eq(_gid_0, "flea_market"), run_clo($ui_audio_theme_name_c12()), run_clo($ui_audio_theme_name_c13(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c12() {
+  return (_x_12) => {
+    return "flea_market";
+  }
+}
+function $ui_audio_theme_name_c13(_gid_0) {
+  return (_x_13) => {
+    return $util_if_lazy($$String_eq(_gid_0, "housemate_chaos"), run_clo($ui_audio_theme_name_c14()), run_clo($ui_audio_theme_name_c15(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c14() {
+  return (_x_14) => {
+    return "housemate_chaos";
+  }
+}
+function $ui_audio_theme_name_c15(_gid_0) {
+  return (_x_15) => {
+    return $util_if_lazy($$String_eq(_gid_0, "sort_sprint"), run_clo($ui_audio_theme_name_c16()), run_clo($ui_audio_theme_name_c17(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c16() {
+  return (_x_16) => {
+    return "sort_sprint";
+  }
+}
+function $ui_audio_theme_name_c17(_gid_0) {
+  return (_x_17) => {
+    return $util_if_lazy($$String_eq(_gid_0, "chores_from_hell"), run_clo($ui_audio_theme_name_c18()), run_clo($ui_audio_theme_name_c19(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c18() {
+  return (_x_18) => {
+    return "chores_from_hell";
+  }
+}
+function $ui_audio_theme_name_c19(_gid_0) {
+  return (_x_19) => {
+    return $util_if_lazy($$String_eq(_gid_0, "dream_deck"), run_clo($ui_audio_theme_name_c20()), run_clo($ui_audio_theme_name_c21(_gid_0)));
+  }
+}
+function $ui_audio_theme_name_c20() {
+  return (_x_20) => {
+    return "dream_deck";
+  }
+}
+function $ui_audio_theme_name_c21(_gid_0) {
+  return (_x_21) => {
+    return $util_if_lazy($$String_eq(_gid_0, "maraton"), run_clo($ui_audio_theme_name_c22()), run_clo($ui_audio_theme_name_c23()));
+  }
+}
+function $ui_audio_theme_name_c22() {
+  return (_x_22) => {
+    return "maraton";
+  }
+}
+function $ui_audio_theme_name_c23() {
+  return (_x_23) => {
+    return "lobby";
+  }
+}
+function $ui_audio_base_bpm_for(_theme_0) {
+  return $util_if_lazy($$String_eq(_theme_0, "quip_clash"), run_clo($ui_audio_base_bpm_for_c0()), run_clo($ui_audio_base_bpm_for_c1(_theme_0)));
+}
+
+function $ui_audio_base_bpm_for_c0() {
+  return (_x_0) => {
+    return 118;
+  }
+}
+function $ui_audio_base_bpm_for_c1(_theme_0) {
+  return (_x_1) => {
+    return $util_if_lazy($$String_eq(_theme_0, "bluffalo"), run_clo($ui_audio_base_bpm_for_c2()), run_clo($ui_audio_base_bpm_for_c3(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c2() {
+  return (_x_2) => {
+    return 106;
+  }
+}
+function $ui_audio_base_bpm_for_c3(_theme_0) {
+  return (_x_3) => {
+    return $util_if_lazy($$String_eq(_theme_0, "doodle_duel"), run_clo($ui_audio_base_bpm_for_c4()), run_clo($ui_audio_base_bpm_for_c5(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c4() {
+  return (_x_4) => {
+    return 136;
+  }
+}
+function $ui_audio_base_bpm_for_c5(_theme_0) {
+  return (_x_5) => {
+    return $util_if_lazy($$String_eq(_theme_0, "vibe_scale"), run_clo($ui_audio_base_bpm_for_c6()), run_clo($ui_audio_base_bpm_for_c7(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c6() {
+  return (_x_6) => {
+    return 112;
+  }
+}
+function $ui_audio_base_bpm_for_c7(_theme_0) {
+  return (_x_7) => {
+    return $util_if_lazy($$String_eq(_theme_0, "slide_sabotage"), run_clo($ui_audio_base_bpm_for_c8()), run_clo($ui_audio_base_bpm_for_c9(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c8() {
+  return (_x_8) => {
+    return 122;
+  }
+}
+function $ui_audio_base_bpm_for_c9(_theme_0) {
+  return (_x_9) => {
+    return $util_if_lazy($$String_eq(_theme_0, "clue_babble"), run_clo($ui_audio_base_bpm_for_c10()), run_clo($ui_audio_base_bpm_for_c11(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c10() {
+  return (_x_10) => {
+    return 114;
+  }
+}
+function $ui_audio_base_bpm_for_c11(_theme_0) {
+  return (_x_11) => {
+    return $util_if_lazy($$String_eq(_theme_0, "flea_market"), run_clo($ui_audio_base_bpm_for_c12()), run_clo($ui_audio_base_bpm_for_c13(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c12() {
+  return (_x_12) => {
+    return 128;
+  }
+}
+function $ui_audio_base_bpm_for_c13(_theme_0) {
+  return (_x_13) => {
+    return $util_if_lazy($$String_eq(_theme_0, "housemate_chaos"), run_clo($ui_audio_base_bpm_for_c14()), run_clo($ui_audio_base_bpm_for_c15(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c14() {
+  return (_x_14) => {
+    return 124;
+  }
+}
+function $ui_audio_base_bpm_for_c15(_theme_0) {
+  return (_x_15) => {
+    return $util_if_lazy($$String_eq(_theme_0, "sort_sprint"), run_clo($ui_audio_base_bpm_for_c16()), run_clo($ui_audio_base_bpm_for_c17(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c16() {
+  return (_x_16) => {
+    return 142;
+  }
+}
+function $ui_audio_base_bpm_for_c17(_theme_0) {
+  return (_x_17) => {
+    return $util_if_lazy($$String_eq(_theme_0, "chores_from_hell"), run_clo($ui_audio_base_bpm_for_c18()), run_clo($ui_audio_base_bpm_for_c19(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c18() {
+  return (_x_18) => {
+    return 146;
+  }
+}
+function $ui_audio_base_bpm_for_c19(_theme_0) {
+  return (_x_19) => {
+    return $util_if_lazy($$String_eq(_theme_0, "dream_deck"), run_clo($ui_audio_base_bpm_for_c20()), run_clo($ui_audio_base_bpm_for_c21(_theme_0)));
+  }
+}
+function $ui_audio_base_bpm_for_c20() {
+  return (_x_20) => {
+    return 96;
+  }
+}
+function $ui_audio_base_bpm_for_c21(_theme_0) {
+  return (_x_21) => {
+    return $util_if_lazy($$String_eq(_theme_0, "maraton"), run_clo($ui_audio_base_bpm_for_c22()), run_clo($ui_audio_base_bpm_for_c23()));
+  }
+}
+function $ui_audio_base_bpm_for_c22() {
+  return (_x_22) => {
+    return 132;
+  }
+}
+function $ui_audio_base_bpm_for_c23() {
+  return (_x_23) => {
+    return 108;
+  }
+}
+function $ui_audio_swing_for(_theme_0) {
+  return $util_if_lazy($$String_eq(_theme_0, "lobby"), run_clo($ui_audio_swing_for_c0()), run_clo($ui_audio_swing_for_c1(_theme_0)));
+}
+
+function $ui_audio_swing_for_c0() {
+  return (_x_0) => {
+    return 18;
+  }
+}
+function $ui_audio_swing_for_c1(_theme_0) {
+  return (_x_1) => {
+    return $util_if_lazy($$String_eq(_theme_0, "quip_clash"), run_clo($ui_audio_swing_for_c2()), run_clo($ui_audio_swing_for_c3(_theme_0)));
+  }
+}
+function $ui_audio_swing_for_c2() {
+  return (_x_2) => {
+    return 14;
+  }
+}
+function $ui_audio_swing_for_c3(_theme_0) {
+  return (_x_3) => {
+    return $util_if_lazy($$String_eq(_theme_0, "bluffalo"), run_clo($ui_audio_swing_for_c4()), run_clo($ui_audio_swing_for_c5(_theme_0)));
+  }
+}
+function $ui_audio_swing_for_c4() {
+  return (_x_4) => {
+    return 22;
+  }
+}
+function $ui_audio_swing_for_c5(_theme_0) {
+  return (_x_5) => {
+    return $util_if_lazy($$String_eq(_theme_0, "flea_market"), run_clo($ui_audio_swing_for_c6()), run_clo($ui_audio_swing_for_c7(_theme_0)));
+  }
+}
+function $ui_audio_swing_for_c6() {
+  return (_x_6) => {
+    return 26;
+  }
+}
+function $ui_audio_swing_for_c7(_theme_0) {
+  return (_x_7) => {
+    return $util_if_lazy($$String_eq(_theme_0, "slide_sabotage"), run_clo($ui_audio_swing_for_c8()), run_clo($ui_audio_swing_for_c9(_theme_0)));
+  }
+}
+function $ui_audio_swing_for_c8() {
+  return (_x_8) => {
+    return 16;
+  }
+}
+function $ui_audio_swing_for_c9(_theme_0) {
+  return (_x_9) => {
+    return $util_if_lazy($$String_eq(_theme_0, "clue_babble"), run_clo($ui_audio_swing_for_c10()), run_clo($ui_audio_swing_for_c11(_theme_0)));
+  }
+}
+function $ui_audio_swing_for_c10() {
+  return (_x_10) => {
+    return 12;
+  }
+}
+function $ui_audio_swing_for_c11(_theme_0) {
+  return (_x_11) => {
+    return $util_if_lazy($$String_eq(_theme_0, "maraton"), run_clo($ui_audio_swing_for_c12()), run_clo($ui_audio_swing_for_c13()));
+  }
+}
+function $ui_audio_swing_for_c12() {
+  return (_x_12) => {
+    return 10;
+  }
+}
+function $ui_audio_swing_for_c13() {
+  return (_x_13) => {
+    return 0;
+  }
+}
+function $ui_audio_section_for(_ph_0) {
+  const _is_fan_0 = $$util_bool_or_lazy($$String_eq(_ph_0, "scoreboard"), run_clo($ui_audio_section_for_c0(_ph_0)));
+  const _is_ten_0 = $$util_bool_or_lazy($$String_eq(_ph_0, "vote"), run_clo($ui_audio_section_for_c1(_ph_0)));
+  const _is_show_0 = $$util_bool_or_lazy($$String_eq(_ph_0, "reveal"), run_clo($ui_audio_section_for_c6(_ph_0)));
+  const _is_gr_0 = $$util_bool_or_lazy($$String_eq(_ph_0, "lobby"), run_clo($ui_audio_section_for_c9(_ph_0)));
+  return $util_pick_str(_is_fan_0, "fanfare", $$util_pick_str(_is_ten_0, "tension", $$util_pick_str(_is_show_0, "showdown", $$util_pick_str(_is_gr_0, "groove", "think"))));
+}
+
+function $ui_audio_section_for_c0(_ph_0) {
+  return (_x_0) => {
+    return $String_eq(_ph_0, "gameover");
+  }
+}
+function $ui_audio_section_for_c1(_ph_0) {
+  return (_x_1) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "guess"), run_clo($ui_audio_section_for_c2(_ph_0)));
+  }
+}
+function $ui_audio_section_for_c2(_ph_0) {
+  return (_x_2) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "steal"), run_clo($ui_audio_section_for_c3(_ph_0)));
+  }
+}
+function $ui_audio_section_for_c3(_ph_0) {
+  return (_x_3) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "awards"), run_clo($ui_audio_section_for_c4(_ph_0)));
+  }
+}
+function $ui_audio_section_for_c4(_ph_0) {
+  return (_x_4) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "bid"), run_clo($ui_audio_section_for_c5(_ph_0)));
+  }
+}
+function $ui_audio_section_for_c5(_ph_0) {
+  return (_x_5) => {
+    return $String_eq(_ph_0, "assign");
+  }
+}
+function $ui_audio_section_for_c6(_ph_0) {
+  return (_x_6) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "present"), run_clo($ui_audio_section_for_c7(_ph_0)));
+  }
+}
+function $ui_audio_section_for_c7(_ph_0) {
+  return (_x_7) => {
+    return $util_bool_or_lazy($$String_eq(_ph_0, "boomerang"), run_clo($ui_audio_section_for_c8(_ph_0)));
+  }
+}
+function $ui_audio_section_for_c8(_ph_0) {
+  return (_x_8) => {
+    return $String_eq(_ph_0, "day_summary");
+  }
+}
+function $ui_audio_section_for_c9(_ph_0) {
+  return (_x_9) => {
+    return $String_eq(_ph_0, "pick_cat");
+  }
+}
+function $ui_audio_energy_for(_sec_0) {
+  return $util_if_lazy($$String_eq(_sec_0, "hurry"), run_clo($ui_audio_energy_for_c0()), run_clo($ui_audio_energy_for_c1(_sec_0)));
+}
+
+function $ui_audio_energy_for_c0() {
+  return (_x_0) => {
+    return 96;
+  }
+}
+function $ui_audio_energy_for_c1(_sec_0) {
+  return (_x_1) => {
+    return $util_if_lazy($$String_eq(_sec_0, "showdown"), run_clo($ui_audio_energy_for_c2()), run_clo($ui_audio_energy_for_c3(_sec_0)));
+  }
+}
+function $ui_audio_energy_for_c2() {
+  return (_x_2) => {
+    return 84;
+  }
+}
+function $ui_audio_energy_for_c3(_sec_0) {
+  return (_x_3) => {
+    return $util_if_lazy($$String_eq(_sec_0, "fanfare"), run_clo($ui_audio_energy_for_c4()), run_clo($ui_audio_energy_for_c5(_sec_0)));
+  }
+}
+function $ui_audio_energy_for_c4() {
+  return (_x_4) => {
+    return 90;
+  }
+}
+function $ui_audio_energy_for_c5(_sec_0) {
+  return (_x_5) => {
+    return $util_if_lazy($$String_eq(_sec_0, "tension"), run_clo($ui_audio_energy_for_c6()), run_clo($ui_audio_energy_for_c7(_sec_0)));
+  }
+}
+function $ui_audio_energy_for_c6() {
+  return (_x_6) => {
+    return 74;
+  }
+}
+function $ui_audio_energy_for_c7(_sec_0) {
+  return (_x_7) => {
+    return $util_if_lazy($$String_eq(_sec_0, "think"), run_clo($ui_audio_energy_for_c8()), run_clo($ui_audio_energy_for_c9()));
+  }
+}
+function $ui_audio_energy_for_c8() {
+  return (_x_8) => {
+    return 62;
+  }
+}
+function $ui_audio_energy_for_c9() {
+  return (_x_9) => {
+    return 56;
+  }
+}
+function $ui_audio_music_bpm_val(_gid_0, _ph_0, _round_0, _timer_ms_0) {
+  const _theme_0 = $$util_pick_str($$String_eq(_ph_0, "lobby"), "lobby", $$ui_audio_theme_name(_gid_0));
+  const _base_0 = $$ui_audio_base_bpm_for(_theme_0);
+  const _hurry_0 = $$Bool_and($$ui_audio_is_timed_interactive(_ph_0), $$Bool_and((_timer_ms_0 > 0), (_timer_ms_0 <= 10000)));
+  const _r_boost_0 = $$util_pick_u32((_round_0 >= 3), 4, 0);
+  const _x_0 = ((_base_0 + _r_boost_0) >>> 0);
+  const _x_1 = $$util_pick_u32(_hurry_0, 16, 0);
+  return $util_u32_clamp(((_x_0 + _x_1) >>> 0), 60, 180);
+}
+
+function $ui_audio_audio_music_spec(_game_id_0, _phase_0, _round_0, _timer_ms_0, _timer_total_ms_0) {
+  const _theme_0 = $$util_pick_str($$String_eq(_phase_0, "lobby"), "lobby", $$ui_audio_theme_name(_game_id_0));
+  const _hurry_0 = $$Bool_and($$ui_audio_is_timed_interactive(_phase_0), $$Bool_and((_timer_ms_0 > 0), (_timer_ms_0 <= 10000)));
+  const _sec_0 = $$util_pick_str(_hurry_0, "hurry", $$ui_audio_section_for(_phase_0));
+  const _bpm_0 = $$ui_audio_music_bpm_val(_game_id_0, _phase_0, _round_0, _timer_ms_0);
+  const _energy_0 = $$ui_audio_energy_for(_sec_0);
+  const _swing_0 = $$ui_audio_swing_for(_theme_0);
+  const _key_shift_0 = $$util_pick_u32(_hurry_0, 2, $$util_pick_u32((_round_0 >= 3), 1, 0));
+  return $json_obj({$: "Con", "head": $$json_field_str("theme", _theme_0), "tail": {$: "Con", "head": $$json_field_str("section", _sec_0), "tail": {$: "Con", "head": $$json_field_u32("bpm", _bpm_0), "tail": {$: "Con", "head": $$json_field_u32("energy", _energy_0), "tail": {$: "Con", "head": $$json_field_u32("swing", _swing_0), "tail": {$: "Con", "head": $$json_field_u32("key_shift", _key_shift_0), "tail": {$: "Nil"}}}}}}});
+}
+
+function $ui_audio_push_cue_if(_cond_0, _cue_0, _rest_0) {
+  if (_cond_0) {
+    return {$: "Con", "head": _cue_0, "tail": _rest_0};
+  } else {
+    return _rest_0;
+  }
+}
+
+function $ui_audio_reveal_cue_for(_gid_0, _next_v_0) {
+  const _outcome_0 = $$json_get_str(_next_v_0, "outcome", "");
+  return $util_if_lazy($$String_eq(_gid_0, "quip_clash"), run_clo($ui_audio_reveal_cue_for_c0(_next_v_0)), run_clo($ui_audio_reveal_cue_for_c1(_next_v_0,_gid_0,_outcome_0)));
+}
+
+function $ui_audio_reveal_cue_for_c0(_next_v_0) {
+  return (_x_0) => {
+    return $util_pick_str($$json_get_bool(_next_v_0, "is_sweep", false), "quiplash_fanfare", "quip_slam");
+  }
+}
+function $ui_audio_reveal_cue_for_c1(_next_v_0,_gid_0,_outcome_0) {
+  return (_x_1) => {
+    return $util_if_lazy($$String_eq(_gid_0, "bluffalo"), run_clo($ui_audio_reveal_cue_for_c2()), run_clo($ui_audio_reveal_cue_for_c3(_next_v_0,_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c2() {
+  return (_x_2) => {
+    return "truth_choir";
+  }
+}
+function $ui_audio_reveal_cue_for_c3(_next_v_0,_gid_0,_outcome_0) {
+  return (_x_3) => {
+    return $util_if_lazy($$String_eq(_gid_0, "doodle_duel"), run_clo($ui_audio_reveal_cue_for_c4(_next_v_0)), run_clo($ui_audio_reveal_cue_for_c5(_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c4(_next_v_0) {
+  return (_x_4) => {
+    return $util_pick_str($$json_get_bool(_next_v_0, "underdog_win", false), "tag_in_roar", "wrestling_bell");
+  }
+}
+function $ui_audio_reveal_cue_for_c5(_gid_0,_outcome_0) {
+  return (_x_5) => {
+    return $util_if_lazy($$String_eq(_gid_0, "vibe_scale"), run_clo($ui_audio_reveal_cue_for_c6()), run_clo($ui_audio_reveal_cue_for_c7(_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c6() {
+  return (_x_6) => {
+    return "dial_sweep";
+  }
+}
+function $ui_audio_reveal_cue_for_c7(_gid_0,_outcome_0) {
+  return (_x_7) => {
+    return $util_if_lazy($$String_eq(_gid_0, "slide_sabotage"), run_clo($ui_audio_reveal_cue_for_c8()), run_clo($ui_audio_reveal_cue_for_c9(_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c8() {
+  return (_x_8) => {
+    return "projector_click";
+  }
+}
+function $ui_audio_reveal_cue_for_c9(_gid_0,_outcome_0) {
+  return (_x_9) => {
+    return $util_if_lazy($$String_eq(_gid_0, "clue_babble"), run_clo($ui_audio_reveal_cue_for_c10()), run_clo($ui_audio_reveal_cue_for_c11(_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c10() {
+  return (_x_10) => {
+    return "clue_chime";
+  }
+}
+function $ui_audio_reveal_cue_for_c11(_gid_0,_outcome_0) {
+  return (_x_11) => {
+    return $util_if_lazy($$String_eq(_gid_0, "flea_market"), run_clo($ui_audio_reveal_cue_for_c12()), run_clo($ui_audio_reveal_cue_for_c13(_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c12() {
+  return (_x_12) => {
+    return "gavel_bang";
+  }
+}
+function $ui_audio_reveal_cue_for_c13(_gid_0,_outcome_0) {
+  return (_x_13) => {
+    return $util_if_lazy($$String_eq(_gid_0, "housemate_chaos"), run_clo($ui_audio_reveal_cue_for_c14()), run_clo($ui_audio_reveal_cue_for_c15(_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c14() {
+  return (_x_14) => {
+    return "boomerang_whoosh";
+  }
+}
+function $ui_audio_reveal_cue_for_c15(_gid_0,_outcome_0) {
+  return (_x_15) => {
+    return $util_if_lazy($$String_eq(_gid_0, "sort_sprint"), run_clo($ui_audio_reveal_cue_for_c16()), run_clo($ui_audio_reveal_cue_for_c17(_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c16() {
+  return (_x_16) => {
+    return "sort_streak";
+  }
+}
+function $ui_audio_reveal_cue_for_c17(_gid_0,_outcome_0) {
+  return (_x_17) => {
+    return $util_if_lazy($$String_eq(_gid_0, "chores_from_hell"), run_clo($ui_audio_reveal_cue_for_c18()), run_clo($ui_audio_reveal_cue_for_c19(_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c18() {
+  return (_x_18) => {
+    return "chore_ding";
+  }
+}
+function $ui_audio_reveal_cue_for_c19(_gid_0,_outcome_0) {
+  return (_x_19) => {
+    return $util_if_lazy($$String_eq(_gid_0, "dream_deck"), run_clo($ui_audio_reveal_cue_for_c20()), run_clo($ui_audio_reveal_cue_for_c21(_gid_0,_outcome_0)));
+  }
+}
+function $ui_audio_reveal_cue_for_c20() {
+  return (_x_20) => {
+    return "dream_harp";
+  }
+}
+function $ui_audio_reveal_cue_for_c21(_gid_0,_outcome_0) {
+  return (_x_21) => {
+    return $util_if_lazy($$String_eq(_gid_0, "maraton"), run_clo($ui_audio_reveal_cue_for_c22(_outcome_0)), run_clo($ui_audio_reveal_cue_for_c23()));
+  }
+}
+function $ui_audio_reveal_cue_for_c22(_outcome_0) {
+  return (_x_22) => {
+    return $util_pick_str($$String_eq(_outcome_0, "ignorancia"), "ignorancia_trombone", $$util_pick_str($$String_eq(_outcome_0, "stolen"), "steal_siren", "maraton_trumpet"));
+  }
+}
+function $ui_audio_reveal_cue_for_c23() {
+  return (_x_23) => {
+    return "quip_slam";
+  }
+}
+function $ui_audio_phase_cue_for(_prev_gid_0, _gid_0, _prev_ph_0, _ph_0, _next_v_0) {
+  const _started_0 = $$Bool_and($$String_eq(_prev_gid_0, "lobby"), $$util_bool_not($$String_eq(_gid_0, "lobby")));
+  return $util_if_lazy(_started_0, run_clo($ui_audio_phase_cue_for_c0()), run_clo($ui_audio_phase_cue_for_c1(_next_v_0,_gid_0,_ph_0)));
+}
+
+function $ui_audio_phase_cue_for_c0() {
+  return (_x_0) => {
+    return "game_start_sting";
+  }
+}
+function $ui_audio_phase_cue_for_c1(_next_v_0,_gid_0,_ph_0) {
+  return (_x_1) => {
+    return $util_if_lazy($$String_eq(_ph_0, "gameover"), run_clo($ui_audio_phase_cue_for_c2()), run_clo($ui_audio_phase_cue_for_c3(_next_v_0,_gid_0,_ph_0)));
+  }
+}
+function $ui_audio_phase_cue_for_c2() {
+  return (_x_2) => {
+    return "podium_fanfare";
+  }
+}
+function $ui_audio_phase_cue_for_c3(_next_v_0,_gid_0,_ph_0) {
+  return (_x_3) => {
+    return $util_if_lazy($$String_eq(_ph_0, "scoreboard"), run_clo($ui_audio_phase_cue_for_c4()), run_clo($ui_audio_phase_cue_for_c5(_next_v_0,_gid_0,_ph_0)));
+  }
+}
+function $ui_audio_phase_cue_for_c4() {
+  return (_x_4) => {
+    return "quiplash_fanfare";
+  }
+}
+function $ui_audio_phase_cue_for_c5(_next_v_0,_gid_0,_ph_0) {
+  return (_x_5) => {
+    return $util_if_lazy($$String_eq(_ph_0, "steal"), run_clo($ui_audio_phase_cue_for_c6()), run_clo($ui_audio_phase_cue_for_c7(_next_v_0,_gid_0,_ph_0)));
+  }
+}
+function $ui_audio_phase_cue_for_c6() {
+  return (_x_6) => {
+    return "steal_siren";
+  }
+}
+function $ui_audio_phase_cue_for_c7(_next_v_0,_gid_0,_ph_0) {
+  return (_x_7) => {
+    const _x_8 = $$String_eq(_ph_0, "boomerang");
+    const _x_9 = $$String_eq(_ph_0, "day_summary");
+    const _x_10 = $$String_eq(_ph_0, "reveal");
+    const _x_11 = (_x_8 || _x_9);
+    return $util_if_lazy((_x_10 || _x_11), run_clo($ui_audio_phase_cue_for_c8(_next_v_0,_gid_0)), run_clo($ui_audio_phase_cue_for_c9(_gid_0,_ph_0)));
+  }
+}
+function $ui_audio_phase_cue_for_c8(_next_v_0,_gid_0) {
+  return (_x_12) => {
+    return $ui_audio_reveal_cue_for(_gid_0, _next_v_0);
+  }
+}
+function $ui_audio_phase_cue_for_c9(_gid_0,_ph_0) {
+  return (_x_13) => {
+    const _x_14 = $$String_eq(_ph_0, "guess");
+    const _x_15 = $$String_eq(_ph_0, "awards");
+    const _x_16 = $$String_eq(_ph_0, "vote");
+    const _x_17 = (_x_14 || _x_15);
+    return $util_if_lazy((_x_16 || _x_17), run_clo($ui_audio_phase_cue_for_c10()), run_clo($ui_audio_phase_cue_for_c11(_gid_0,_ph_0)));
+  }
+}
+function $ui_audio_phase_cue_for_c10() {
+  return (_x_18) => {
+    return "vote_pop";
+  }
+}
+function $ui_audio_phase_cue_for_c11(_gid_0,_ph_0) {
+  return (_x_19) => {
+    return $util_if_lazy($$Bool_and($$String_eq(_gid_0, "slide_sabotage"), $$String_eq(_ph_0, "present")), run_clo($ui_audio_phase_cue_for_c12()), run_clo($ui_audio_phase_cue_for_c13(_ph_0)));
+  }
+}
+function $ui_audio_phase_cue_for_c12() {
+  return (_x_20) => {
+    return "projector_click";
+  }
+}
+function $ui_audio_phase_cue_for_c13(_ph_0) {
+  return (_x_21) => {
+    return $util_if_lazy($$String_eq(_ph_0, "buzzer"), run_clo($ui_audio_phase_cue_for_c14()), run_clo($ui_audio_phase_cue_for_c15()));
+  }
+}
+function $ui_audio_phase_cue_for_c14() {
+  return (_x_22) => {
+    return "buzzer_horn";
+  }
+}
+function $ui_audio_phase_cue_for_c15() {
+  return (_x_23) => {
+    return "";
+  }
+}
+function $ui_audio_audio_transition_cues(_prev_json_0, _next_json_0) {
+  return $util_if_lazy($$String_eq(_prev_json_0, _next_json_0), run_clo($ui_audio_audio_transition_cues_c0()), run_clo($ui_audio_audio_transition_cues_c1(_prev_json_0,_next_json_0)));
+}
+
+function $ui_audio_audio_transition_cues_c0() {
+  return (_x_0) => {
+    return "[]";
+  }
+}
+function $ui_audio_audio_transition_cues_c1(_prev_json_0,_next_json_0) {
+  return (_x_1) => {
+    const _pr_0 = $$json_parse(_prev_json_0);
+    const _nr_0 = $$json_parse(_next_json_0);
+    const _prev_gid_0 = $$json_get_str(_pr_0, "game_id", "lobby");
+    const _gid_0 = $$json_get_str(_nr_0, "game_id", "lobby");
+    const _prev_ph_0 = $$json_get_str(_pr_0, "phase", "lobby");
+    const _ph_0 = $$json_get_str(_nr_0, "phase", "lobby");
+    const _prev_pc_0 = $$util_list_len_u32($$json_get_arr(_pr_0, "players"));
+    const _next_pc_0 = $$util_list_len_u32($$json_get_arr(_nr_0, "players"));
+    const _pv_0 = $$json_get_obj(_pr_0, "view");
+    const _nv_0 = $$json_get_obj(_nr_0, "view");
+    const _x_2 = $$util_bool_not($$String_eq(_prev_ph_0, _ph_0));
+    const _x_3 = $$util_bool_not($$String_eq(_prev_gid_0, _gid_0));
+    const _ph_changed_0 = (_x_2 || _x_3);
+    const _pc_up_0 = (_next_pc_0 > _prev_pc_0);
+    const _x_4 = $$json_get_u32(_nv_0, "cheers", 0);
+    const _x_5 = $$json_get_u32(_pv_0, "cheers", 0);
+    const _cheer_up_0 = (_x_4 > _x_5);
+    const _x_6 = $$json_get_u32(_nv_0, "groans", 0);
+    const _x_7 = $$json_get_u32(_pv_0, "groans", 0);
+    const _groan_up_0 = (_x_6 > _x_7);
+    const _x_8 = $$json_get_u32(_nv_0, "selfish_count", 0);
+    const _x_9 = $$json_get_u32(_pv_0, "selfish_count", 0);
+    const _selfish_up_0 = (_x_8 > _x_9);
+    const _x_10 = $$json_get_u32(_nv_0, "slide_num", 0);
+    const _x_11 = $$json_get_u32(_pv_0, "slide_num", 0);
+    const _slide_up_0 = (_x_10 > _x_11);
+    const _ph_cue_0 = $$util_pick_str(_ph_changed_0, $$ui_audio_phase_cue_for(_prev_gid_0, _gid_0, _prev_ph_0, _ph_0, _nv_0), "");
+    const _c1_0 = $$ui_audio_push_cue_if(_selfish_up_0, "selfish_siren", {$: "Nil"});
+    const _c2_0 = $$ui_audio_push_cue_if(_groan_up_0, "crowd_groan", _c1_0);
+    const _c3_0 = $$ui_audio_push_cue_if(_cheer_up_0, "crowd_cheer", _c2_0);
+    const _c4_0 = $$ui_audio_push_cue_if($$Bool_and($$util_bool_not(_ph_changed_0), _slide_up_0), "projector_click", _c3_0);
+    const _c5_0 = $$ui_audio_push_cue_if($$Bool_and(_pc_up_0, $$util_bool_not(_ph_changed_0)), "player_join", _c4_0);
+    const _c6_0 = $$ui_audio_push_cue_if($$util_bool_not($$String_is_empty(_ph_cue_0)), _ph_cue_0, _c5_0);
+    return $json_str_list(_c6_0);
+  }
+}
+function $ui_audio_audio_action_cue(_kind_0, _ok_0) {
+  if (!_ok_0) {
+    return "error_bonk";
+  } else {
+    return $util_if_lazy($$String_eq(_kind_0, "submit"), run_clo($ui_audio_audio_action_cue_c0()), run_clo($ui_audio_audio_action_cue_c1(_kind_0)));
+  }
+}
+
+function $ui_audio_audio_action_cue_c0() {
+  return (_x_0) => {
+    return "submit_lock";
+  }
+}
+function $ui_audio_audio_action_cue_c1(_kind_0) {
+  return (_x_1) => {
+    return $util_if_lazy($$String_eq(_kind_0, "vote"), run_clo($ui_audio_audio_action_cue_c2()), run_clo($ui_audio_audio_action_cue_c3(_kind_0)));
+  }
+}
+function $ui_audio_audio_action_cue_c2() {
+  return (_x_2) => {
+    return "vote_pop";
+  }
+}
+function $ui_audio_audio_action_cue_c3(_kind_0) {
+  return (_x_3) => {
+    return $util_if_lazy($$String_eq(_kind_0, "safety_quip"), run_clo($ui_audio_audio_action_cue_c4()), run_clo($ui_audio_audio_action_cue_c5(_kind_0)));
+  }
+}
+function $ui_audio_audio_action_cue_c4() {
+  return (_x_4) => {
+    return "bluff_boing";
+  }
+}
+function $ui_audio_audio_action_cue_c5(_kind_0) {
+  return (_x_5) => {
+    return $util_if_lazy($$String_eq(_kind_0, "lie_for_me"), run_clo($ui_audio_audio_action_cue_c6()), run_clo($ui_audio_audio_action_cue_c7(_kind_0)));
+  }
+}
+function $ui_audio_audio_action_cue_c6() {
+  return (_x_6) => {
+    return "bluff_boing";
+  }
+}
+function $ui_audio_audio_action_cue_c7(_kind_0) {
+  return (_x_7) => {
+    return $util_if_lazy($$String_eq(_kind_0, "tag_in"), run_clo($ui_audio_audio_action_cue_c8()), run_clo($ui_audio_audio_action_cue_c9(_kind_0)));
+  }
+}
+function $ui_audio_audio_action_cue_c8() {
+  return (_x_8) => {
+    return "tag_in_roar";
+  }
+}
+function $ui_audio_audio_action_cue_c9(_kind_0) {
+  return (_x_9) => {
+    return $util_if_lazy($$String_eq(_kind_0, "swap"), run_clo($ui_audio_audio_action_cue_c10()), run_clo($ui_audio_audio_action_cue_c11(_kind_0)));
+  }
+}
+function $ui_audio_audio_action_cue_c10() {
+  return (_x_10) => {
+    return "boomerang_whoosh";
+  }
+}
+function $ui_audio_audio_action_cue_c11(_kind_0) {
+  return (_x_11) => {
+    return $util_if_lazy($$String_eq(_kind_0, "refresh_bank"), run_clo($ui_audio_audio_action_cue_c12()), run_clo($ui_audio_audio_action_cue_c13(_kind_0)));
+  }
+}
+function $ui_audio_audio_action_cue_c12() {
+  return (_x_12) => {
+    return "projector_click";
+  }
+}
+function $ui_audio_audio_action_cue_c13(_kind_0) {
+  return (_x_13) => {
+    return $util_if_lazy($$String_eq(_kind_0, "next_slide"), run_clo($ui_audio_audio_action_cue_c14()), run_clo($ui_audio_audio_action_cue_c15(_kind_0)));
+  }
+}
+function $ui_audio_audio_action_cue_c14() {
+  return (_x_14) => {
+    return "projector_click";
+  }
+}
+function $ui_audio_audio_action_cue_c15(_kind_0) {
+  return (_x_15) => {
+    return $util_if_lazy($$String_eq(_kind_0, "save_pack"), run_clo($ui_audio_audio_action_cue_c16()), run_clo($ui_audio_audio_action_cue_c17(_kind_0)));
+  }
+}
+function $ui_audio_audio_action_cue_c16() {
+  return (_x_16) => {
+    return "chore_ding";
+  }
+}
+function $ui_audio_audio_action_cue_c17(_kind_0) {
+  return (_x_17) => {
+    return $util_if_lazy($$String_eq(_kind_0, "start_game"), run_clo($ui_audio_audio_action_cue_c18()), run_clo($ui_audio_audio_action_cue_c19(_kind_0)));
+  }
+}
+function $ui_audio_audio_action_cue_c18() {
+  return (_x_18) => {
+    return "game_start_sting";
+  }
+}
+function $ui_audio_audio_action_cue_c19(_kind_0) {
+  return (_x_19) => {
+    return $util_if_lazy($$String_eq(_kind_0, "select_game"), run_clo($ui_audio_audio_action_cue_c20()), run_clo($ui_audio_audio_action_cue_c21()));
+  }
+}
+function $ui_audio_audio_action_cue_c20() {
+  return (_x_20) => {
+    return "ui_tick";
+  }
+}
+function $ui_audio_audio_action_cue_c21() {
+  return (_x_21) => {
+    return "ui_tap";
+  }
+}
+function $ui_custom_timer_mode_factor_pct(_mode_0) {
+  const _lm_0 = $$String_to_lower($$String_trim(_mode_0));
+  return $util_if_lazy($$String_eq(_lm_0, "relaxed"), run_clo($ui_custom_timer_mode_factor_pct_c0()), run_clo($ui_custom_timer_mode_factor_pct_c1(_lm_0)));
+}
+
+function $ui_custom_timer_mode_factor_pct_c0() {
+  return (_x_0) => {
+    return 150;
+  }
+}
+function $ui_custom_timer_mode_factor_pct_c1(_lm_0) {
+  return (_x_1) => {
+    return $util_pick_u32($$String_eq(_lm_0, "turbo"), 65, 100);
+  }
+}
+function $ui_custom_is_non_lobby_gid(_g_0) {
+  if (_g_0.$ === "G_Lobby") {
+    return false;
+  } else {
+    return true;
+  }
+}
+
+function $ui_custom_is_valid_custom_game(_gid_0) {
+  return $ui_custom_is_non_lobby_gid($$types_game_id_from_str($$String_to_lower($$String_trim(_gid_0))));
+}
+
+function $ui_custom_count_valid_custom_items($0, $1) {
+  for (;;) {
+    {
+      const _xs_0 = $0;
+      const _acc_0 = $1;
+      if (_xs_0.$ === "Nil") {
+        return _acc_0;
+      } else {
+        const _j_0 = _xs_0["head"];
+        const _t_0 = _xs_0["tail"];
+        const _en_0 = $$String_trim($$json_get_str(_j_0, "en", ""));
+        const _es_0 = $$String_trim($$json_get_str(_j_0, "es", ""));
+        const _x_0 = $$util_bool_not($$String_is_empty(_en_0));
+        const _x_1 = $$util_bool_not($$String_is_empty(_es_0));
+        const _ok_0 = (_x_0 || _x_1);
+        $0 = _t_0;
+        $1 = $$util_pick_u32(_ok_0, ((_acc_0 + 1) >>> 0), _acc_0);
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_custom_validate_custom_pack_json(_raw_0) {
+  const _j_0 = $$json_parse(_raw_0);
+  const _gid_0 = $$json_get_str(_j_0, "game_id", "");
+  const _t_en_0 = $$String_trim($$json_get_str(_j_0, "title_en", ""));
+  const _t_es_0 = $$String_trim($$json_get_str(_j_0, "title_es", ""));
+  const _icnt_0 = $$ui_custom_count_valid_custom_items($$json_get_arr(_j_0, "items"), 0);
+  return $util_if_lazy($$util_bool_not($$json_is_ok(_j_0)), run_clo($ui_custom_validate_custom_pack_json_c0()), run_clo($ui_custom_validate_custom_pack_json_c1(_t_en_0,_icnt_0,_t_es_0,_gid_0)));
+}
+
+function $ui_custom_validate_custom_pack_json_c0() {
+  return (_x_0) => {
+    return $json_obj({$: "Con", "head": $$json_field_bool("ok", false), "tail": {$: "Con", "head": $$json_field_str("error", "bad_json"), "tail": {$: "Con", "head": $$json_field_u32("item_count", 0), "tail": {$: "Nil"}}}});
+  }
+}
+function $ui_custom_validate_custom_pack_json_c1(_t_en_0,_icnt_0,_t_es_0,_gid_0) {
+  return (_x_1) => {
+    return $util_if_lazy($$util_bool_not($$ui_custom_is_valid_custom_game(_gid_0)), run_clo($ui_custom_validate_custom_pack_json_c2()), run_clo($ui_custom_validate_custom_pack_json_c3(_t_en_0,_icnt_0,_t_es_0)));
+  }
+}
+function $ui_custom_validate_custom_pack_json_c2() {
+  return (_x_2) => {
+    return $json_obj({$: "Con", "head": $$json_field_bool("ok", false), "tail": {$: "Con", "head": $$json_field_str("error", "bad_game"), "tail": {$: "Con", "head": $$json_field_u32("item_count", 0), "tail": {$: "Nil"}}}});
+  }
+}
+function $ui_custom_validate_custom_pack_json_c3(_t_en_0,_icnt_0,_t_es_0) {
+  return (_x_3) => {
+    return $util_if_lazy($$Bool_and($$String_is_empty(_t_en_0), $$String_is_empty(_t_es_0)), run_clo($ui_custom_validate_custom_pack_json_c4()), run_clo($ui_custom_validate_custom_pack_json_c5(_icnt_0)));
+  }
+}
+function $ui_custom_validate_custom_pack_json_c4() {
+  return (_x_4) => {
+    return $json_obj({$: "Con", "head": $$json_field_bool("ok", false), "tail": {$: "Con", "head": $$json_field_str("error", "empty_title"), "tail": {$: "Con", "head": $$json_field_u32("item_count", 0), "tail": {$: "Nil"}}}});
+  }
+}
+function $ui_custom_validate_custom_pack_json_c5(_icnt_0) {
+  return (_x_5) => {
+    return $util_if_lazy((_icnt_0 === 0), run_clo($ui_custom_validate_custom_pack_json_c6()), run_clo($ui_custom_validate_custom_pack_json_c7(_icnt_0)));
+  }
+}
+function $ui_custom_validate_custom_pack_json_c6() {
+  return (_x_6) => {
+    return $json_obj({$: "Con", "head": $$json_field_bool("ok", false), "tail": {$: "Con", "head": $$json_field_str("error", "empty_items"), "tail": {$: "Con", "head": $$json_field_u32("item_count", 0), "tail": {$: "Nil"}}}});
+  }
+}
+function $ui_custom_validate_custom_pack_json_c7(_icnt_0) {
+  return (_x_7) => {
+    return $util_if_lazy((_icnt_0 > 120), run_clo($ui_custom_validate_custom_pack_json_c8(_icnt_0)), run_clo($ui_custom_validate_custom_pack_json_c9(_icnt_0)));
+  }
+}
+function $ui_custom_validate_custom_pack_json_c8(_icnt_0) {
+  return (_x_8) => {
+    return $json_obj({$: "Con", "head": $$json_field_bool("ok", false), "tail": {$: "Con", "head": $$json_field_str("error", "too_many_items"), "tail": {$: "Con", "head": $$json_field_u32("item_count", _icnt_0), "tail": {$: "Nil"}}}});
+  }
+}
+function $ui_custom_validate_custom_pack_json_c9(_icnt_0) {
+  return (_x_9) => {
+    return $json_obj({$: "Con", "head": $$json_field_bool("ok", true), "tail": {$: "Con", "head": $$json_field_str("error", ""), "tail": {$: "Con", "head": $$json_field_u32("item_count", _icnt_0), "tail": {$: "Nil"}}}});
+  }
+}
+function $ui_custom_validate_last_lash_ballot(_gold_0, _silver_0, _bronze_0, _max_medals_0) {
+  const _hg_0 = $$util_bool_not($$String_is_empty(_gold_0));
+  const _hs_0 = $$util_bool_not($$String_is_empty(_silver_0));
+  const _hb_0 = $$util_bool_not($$String_is_empty(_bronze_0));
+  const _dup_gs_0 = $$Bool_and(_hs_0, $$String_eq(_gold_0, _silver_0));
+  const _dup_gb_0 = $$Bool_and(_hb_0, $$String_eq(_gold_0, _bronze_0));
+  const _dup_sb_0 = $$Bool_and($$Bool_and(_hs_0, _hb_0), $$String_eq(_silver_0, _bronze_0));
+  const _too_many_s_0 = $$Bool_and(_hs_0, (_max_medals_0 < 2));
+  const _too_many_b_0 = $$Bool_and(_hb_0, (_max_medals_0 < 3));
+  return $Bool_and(_hg_0, $$Bool_and($$util_bool_not(_dup_gs_0), $$Bool_and($$util_bool_not(_dup_gb_0), $$Bool_and($$util_bool_not(_dup_sb_0), $$Bool_and($$util_bool_not(_too_many_s_0), $$util_bool_not(_too_many_b_0))))));
+}
+
 function $layout_css_vars(_is_tv_0, _vw_0, _vh_0) {
   return $ui_layout_layout_css_vars(_is_tv_0, _vw_0, _vh_0);
 }
 
 function $scene3d_state(_state_json_0, _vw_0, _vh_0) {
   return $ui_scene3d_scene3d_json(_state_json_0, _vw_0, _vh_0);
+}
+
+function $canvas_max_bytes() {
+  return $ui_canvas_canvas_max_bytes();
+}
+
+function $canvas_color_count() {
+  return $ui_canvas_canvas_color_count();
+}
+
+function $canvas_logical_size() {
+  return $ui_canvas_canvas_logical_size();
+}
+
+function $canvas_brush_width(_is_contour_0, _size_idx_0) {
+  return $ui_canvas_canvas_brush_width(_is_contour_0, _size_idx_0);
+}
+
+function $canvas_v2_within_limit(_s_0) {
+  return $ui_canvas_canvas_v2_within_limit(_s_0);
+}
+
+function $canvas_validate_v2_json(_s_0) {
+  return $ui_canvas_canvas_validate_v2_json(_s_0);
+}
+
+function $audio_music_spec(_game_id_0, _phase_0, _round_0, _timer_ms_0, _timer_total_ms_0) {
+  return $ui_audio_audio_music_spec(_game_id_0, _phase_0, _round_0, _timer_ms_0, _timer_total_ms_0);
+}
+
+function $audio_transition_cues(_prev_json_0, _next_json_0) {
+  return $ui_audio_audio_transition_cues(_prev_json_0, _next_json_0);
+}
+
+function $audio_action_cue(_kind_0, _ok_0) {
+  return $ui_audio_audio_action_cue(_kind_0, _ok_0);
+}
+
+function $validate_custom_pack_json(_raw_0) {
+  return $ui_custom_validate_custom_pack_json(_raw_0);
+}
+
+function $validate_last_lash_ballot(_gold_0, _silver_0, _bronze_0, _max_medals_0) {
+  return $ui_custom_validate_last_lash_ballot(_gold_0, _silver_0, _bronze_0, _max_medals_0);
+}
+
+function $timer_mode_factor_pct(_mode_0) {
+  return $ui_custom_timer_mode_factor_pct(_mode_0);
 }
 
 function $is_angle_code(_code_0) {
@@ -6600,6 +7736,28 @@ function $extract_view_cursor(_v_0) {
   return $util_pick_str($$String_is_empty(_c10_0), "0", _c10_0);
 }
 
+function $lobby_cursor_extra(_root_0, _gid_0, _phase_0, _base_0) {
+  const _x_0 = $$String_eq(_gid_0, "lobby");
+  const _x_1 = $$String_eq(_phase_0, "lobby");
+  const _is_lob_0 = (_x_0 || _x_1);
+  return $util_if_lazy(_is_lob_0, run_clo($lobby_cursor_extra_c0(_base_0,_root_0)), run_clo($lobby_cursor_extra_c1(_base_0)));
+}
+
+function $lobby_cursor_extra_c0(_base_0,_root_0) {
+  return (_x_2) => {
+    const _sel_0 = $$json_get_str(_root_0, "selected_game", "");
+    const _cfg_0 = $$json_get_obj(_root_0, "room_config");
+    const _l1_0 = $$append_key_part(_base_0, "sg", _sel_0);
+    const _l2_0 = $$add_field_cursor(_l1_0, _cfg_0, "custom_pack_id", "cp");
+    const _l3_0 = $$add_field_cursor(_l2_0, _cfg_0, "timer_mode", "tm");
+    return $add_field_cursor(_l3_0, _cfg_0, "quip_finale_mode", "qf");
+  }
+}
+function $lobby_cursor_extra_c1(_base_0) {
+  return (_x_3) => {
+    return _base_0;
+  }
+}
 function $screen_key(_state_json_0, _my_pid_0) {
   const _root_0 = $$json_parse(_state_json_0);
   const _gid_0 = $$json_get_str(_root_0, "game_id", "lobby");
@@ -6607,7 +7765,8 @@ function $screen_key(_state_json_0, _my_pid_0) {
   const _round_0 = $$json_get_u32(_root_0, "round", 0);
   const _lang_0 = $$json_get_str(_root_0, "lang", "en");
   const _my_sub_0 = $$find_my_submitted($$json_get_arr(_root_0, "players"), _my_pid_0);
-  const _cursor_0 = $$extract_view_cursor($$json_get_obj(_root_0, "view"));
+  const _base_cur_0 = $$extract_view_cursor($$json_get_obj(_root_0, "view"));
+  const _cursor_0 = $$lobby_cursor_extra(_root_0, _gid_0, _phase_0, _base_cur_0);
   return $screen_key_parts(_gid_0, _phase_0, _round_0, _my_sub_0, _cursor_0, _lang_0);
 }
 
@@ -7703,21 +8862,37 @@ const $$ui_scene3d_spotlight_intensity = $ui_scene3d_spotlight_intensity;
 const $$json_parse = $json_parse;
 const $$json_get_arr = $json_get_arr;
 const $$ui_scene3d_palette_for_game = $ui_scene3d_palette_for_game;
+const $$util_utf8_byte_len = $util_utf8_byte_len;
+const $$ui_canvas_canvas_max_bytes = $ui_canvas_canvas_max_bytes;
+const $$ui_canvas_canvas_v2_within_limit = $ui_canvas_canvas_v2_within_limit;
+const $$util_bool_not = $util_bool_not;
+const $$json_has = (a0,a1) => run_loop($json_has(a0,a1));
+const $$json_is_ok = $json_is_ok;
+const $$ui_audio_theme_name = (a0) => run_loop($ui_audio_theme_name(a0));
+const $$ui_audio_base_bpm_for = (a0) => run_loop($ui_audio_base_bpm_for(a0));
+const $$ui_audio_is_timed_interactive = (a0) => run_loop($ui_audio_is_timed_interactive(a0));
+const $$ui_audio_section_for = $ui_audio_section_for;
+const $$ui_audio_music_bpm_val = $ui_audio_music_bpm_val;
+const $$ui_audio_energy_for = (a0) => run_loop($ui_audio_energy_for(a0));
+const $$ui_audio_swing_for = (a0) => run_loop($ui_audio_swing_for(a0));
+const $$json_get_obj = $json_get_obj;
+const $$ui_audio_phase_cue_for = (a0,a1,a2,a3,a4) => run_loop($ui_audio_phase_cue_for(a0,a1,a2,a3,a4));
+const $$ui_audio_push_cue_if = $ui_audio_push_cue_if;
+const $$types_game_id_from_str = $types_game_id_from_str;
+const $$ui_custom_count_valid_custom_items = $ui_custom_count_valid_custom_items;
+const $$ui_custom_is_valid_custom_game = $ui_custom_is_valid_custom_game;
 const $$is_angle_code = $is_angle_code;
 const $$html_escape = $html_escape;
-const $$util_utf8_byte_len = $util_utf8_byte_len;
 const $$json_as_bool = $json_as_bool;
 const $$bool_eq = $bool_eq;
 const $$json_as_u32 = $json_as_u32;
 const $$json_as_str = $json_as_str;
-const $$json_has = (a0,a1) => run_loop($json_has(a0,a1));
 const $$scalar_or_empty = (a0) => run_loop($scalar_or_empty(a0));
 const $$append_key_part = $append_key_part;
 const $$add_field_cursor = $add_field_cursor;
-const $$json_get_obj = $json_get_obj;
 const $$find_my_submitted = (a0,a1) => run_loop($find_my_submitted(a0,a1));
 const $$extract_view_cursor = $extract_view_cursor;
-const $$util_bool_not = $util_bool_not;
+const $$lobby_cursor_extra = (a0,a1,a2,a3) => run_loop($lobby_cursor_extra(a0,a1,a2,a3));
 const $$phase_sfx_cue = $phase_sfx_cue;
 const $$first_nonempty = $first_nonempty;
 const $$String_order = $String_order;
@@ -7735,7 +8910,9 @@ const $$List_sort_pair = $List_sort_pair;
 const $$List_concat = $List_concat;
 const $$List_merge_go_0 = $List_merge_go_0;
 const $$List_append = $List_append;
-const $$List_merge_step = $List_merge_step;export default {
+const $$List_merge_step = $List_merge_step;
+const TAB_0 = [16, 26, 40];
+const TAB_1 = [3, 7, 13];export default {
   "0x81c67699424929b5c44cd8577e18117f/src/lazy:stop": run_lib((a0,a1,a2) => run_loop($0x81c67699424929b5c44cd8577e18117f_src_lazy_stop(a0,a1,a2)), 3),
   "0x81c67699424929b5c44cd8577e18117f/src/value:span.str": run_lib((a0,a1,a2) => str_out(run_loop($0x81c67699424929b5c44cd8577e18117f_src_value_span_str(str_in(a0),a1,a2))), 3),
   "0x81c67699424929b5c44cd8577e18117f/src/value:span.eq.go": run_lib((a0,a1,a2,a3,a4) => run_loop($0x81c67699424929b5c44cd8577e18117f_src_value_span_eq_go(str_in(a0),a1,a2,str_in(a3),a4)), 5),
@@ -8080,6 +9257,7 @@ const $$List_merge_step = $List_merge_step;export default {
   "json:obj": run_lib((a0) => str_out(run_loop($json_obj(a0))), 1),
   "json:quote_list": run_lib((a0) => run_loop($json_quote_list(a0)), 1),
   "json:str_list": run_lib((a0) => str_out(run_loop($json_str_list(a0))), 1),
+  "types:default_room_config": run_lib(() => run_loop($types_default_room_config()), 0),
   "types:lang_to_str": run_lib((a0) => str_out(run_loop($types_lang_to_str(a0))), 1),
   "types:lang_from_bool": run_lib((a0) => run_loop($types_lang_from_bool(a0)), 1),
   "types:lang_from_str": run_lib((a0) => run_loop($types_lang_from_str(str_in(a0))), 1),
@@ -8252,8 +9430,47 @@ const $$List_merge_step = $List_merge_step;export default {
   "ui_scene3d:spotlight_intensity": run_lib((a0,a1,a2) => str_out(run_loop($ui_scene3d_spotlight_intensity(str_in(a0),a1,a2))), 3),
   "ui_scene3d:scene3d_from_pal": run_lib((a0,a1,a2,a3,a4,a5,a6,a7,a8) => str_out(run_loop($ui_scene3d_scene3d_from_pal(str_in(a0),str_in(a1),a2,a3,a4,a5,a6,a7,a8))), 9),
   "ui_scene3d:scene3d_json": run_lib((a0,a1,a2) => str_out(run_loop($ui_scene3d_scene3d_json(str_in(a0),a1,a2))), 3),
+  "ui_canvas:canvas_max_bytes": run_lib(() => run_loop($ui_canvas_canvas_max_bytes()), 0),
+  "ui_canvas:canvas_color_count": run_lib(() => run_loop($ui_canvas_canvas_color_count()), 0),
+  "ui_canvas:canvas_logical_size": run_lib(() => run_loop($ui_canvas_canvas_logical_size()), 0),
+  "ui_canvas:canvas_fill_width": run_lib((a0) => run_loop($ui_canvas_canvas_fill_width(a0)), 1),
+  "ui_canvas:canvas_contour_width": run_lib((a0) => run_loop($ui_canvas_canvas_contour_width(a0)), 1),
+  "ui_canvas:canvas_brush_width": run_lib((a0,a1) => run_loop($ui_canvas_canvas_brush_width(a0,a1)), 2),
+  "ui_canvas:canvas_v2_within_limit": run_lib((a0) => run_loop($ui_canvas_canvas_v2_within_limit(str_in(a0))), 1),
+  "ui_canvas:canvas_validate_v2_json": run_lib((a0) => run_loop($ui_canvas_canvas_validate_v2_json(str_in(a0))), 1),
+  "ui_audio:is_timed_interactive": run_lib((a0) => run_loop($ui_audio_is_timed_interactive(str_in(a0))), 1),
+  "ui_audio:theme_name": run_lib((a0) => str_out(run_loop($ui_audio_theme_name(str_in(a0)))), 1),
+  "ui_audio:base_bpm_for": run_lib((a0) => run_loop($ui_audio_base_bpm_for(str_in(a0))), 1),
+  "ui_audio:swing_for": run_lib((a0) => run_loop($ui_audio_swing_for(str_in(a0))), 1),
+  "ui_audio:section_for": run_lib((a0) => str_out(run_loop($ui_audio_section_for(str_in(a0)))), 1),
+  "ui_audio:energy_for": run_lib((a0) => run_loop($ui_audio_energy_for(str_in(a0))), 1),
+  "ui_audio:music_bpm_val": run_lib((a0,a1,a2,a3) => run_loop($ui_audio_music_bpm_val(str_in(a0),str_in(a1),a2,a3)), 4),
+  "ui_audio:audio_music_spec": run_lib((a0,a1,a2,a3,a4) => str_out(run_loop($ui_audio_audio_music_spec(str_in(a0),str_in(a1),a2,a3,a4))), 5),
+  "ui_audio:push_cue_if": run_lib((a0,a1,a2) => run_loop($ui_audio_push_cue_if(a0,str_in(a1),a2)), 3),
+  "ui_audio:reveal_cue_for": run_lib((a0,a1) => str_out(run_loop($ui_audio_reveal_cue_for(str_in(a0),a1))), 2),
+  "ui_audio:phase_cue_for": run_lib((a0,a1,a2,a3,a4) => str_out(run_loop($ui_audio_phase_cue_for(str_in(a0),str_in(a1),str_in(a2),str_in(a3),a4))), 5),
+  "ui_audio:audio_transition_cues": run_lib((a0,a1) => str_out(run_loop($ui_audio_audio_transition_cues(str_in(a0),str_in(a1)))), 2),
+  "ui_audio:audio_action_cue": run_lib((a0,a1) => str_out(run_loop($ui_audio_audio_action_cue(str_in(a0),a1))), 2),
+  "ui_custom:timer_mode_factor_pct": run_lib((a0) => run_loop($ui_custom_timer_mode_factor_pct(str_in(a0))), 1),
+  "ui_custom:is_non_lobby_gid": run_lib((a0) => run_loop($ui_custom_is_non_lobby_gid(a0)), 1),
+  "ui_custom:is_valid_custom_game": run_lib((a0) => run_loop($ui_custom_is_valid_custom_game(str_in(a0))), 1),
+  "ui_custom:count_valid_custom_items": run_lib((a0,a1) => run_loop($ui_custom_count_valid_custom_items(a0,a1)), 2),
+  "ui_custom:validate_custom_pack_json": run_lib((a0) => str_out(run_loop($ui_custom_validate_custom_pack_json(str_in(a0)))), 1),
+  "ui_custom:validate_last_lash_ballot": run_lib((a0,a1,a2,a3) => run_loop($ui_custom_validate_last_lash_ballot(str_in(a0),str_in(a1),str_in(a2),a3)), 4),
   "layout_css_vars": run_lib((a0,a1,a2) => str_out(run_loop($layout_css_vars(a0,a1,a2))), 3),
   "scene3d_state": run_lib((a0,a1,a2) => str_out(run_loop($scene3d_state(str_in(a0),a1,a2))), 3),
+  "canvas_max_bytes": run_lib(() => run_loop($canvas_max_bytes()), 0),
+  "canvas_color_count": run_lib(() => run_loop($canvas_color_count()), 0),
+  "canvas_logical_size": run_lib(() => run_loop($canvas_logical_size()), 0),
+  "canvas_brush_width": run_lib((a0,a1) => run_loop($canvas_brush_width(a0,a1)), 2),
+  "canvas_v2_within_limit": run_lib((a0) => run_loop($canvas_v2_within_limit(str_in(a0))), 1),
+  "canvas_validate_v2_json": run_lib((a0) => run_loop($canvas_validate_v2_json(str_in(a0))), 1),
+  "audio_music_spec": run_lib((a0,a1,a2,a3,a4) => str_out(run_loop($audio_music_spec(str_in(a0),str_in(a1),a2,a3,a4))), 5),
+  "audio_transition_cues": run_lib((a0,a1) => str_out(run_loop($audio_transition_cues(str_in(a0),str_in(a1)))), 2),
+  "audio_action_cue": run_lib((a0,a1) => str_out(run_loop($audio_action_cue(str_in(a0),a1))), 2),
+  "validate_custom_pack_json": run_lib((a0) => str_out(run_loop($validate_custom_pack_json(str_in(a0)))), 1),
+  "validate_last_lash_ballot": run_lib((a0,a1,a2,a3) => run_loop($validate_last_lash_ballot(str_in(a0),str_in(a1),str_in(a2),a3)), 4),
+  "timer_mode_factor_pct": run_lib((a0) => run_loop($timer_mode_factor_pct(str_in(a0))), 1),
   "is_angle_code": run_lib((a0) => run_loop($is_angle_code(a0)), 1),
   "has_raw_angle_step": run_lib((a0,a1) => run_loop($has_raw_angle_step(a0,a1)), 2),
   "has_raw_angle": run_lib((a0) => run_loop($has_raw_angle(str_in(a0))), 1),
@@ -8272,6 +9489,7 @@ const $$List_merge_step = $List_merge_step;export default {
   "append_key_part": run_lib((a0,a1,a2) => str_out(run_loop($append_key_part(str_in(a0),str_in(a1),str_in(a2)))), 3),
   "add_field_cursor": run_lib((a0,a1,a2,a3) => str_out(run_loop($add_field_cursor(str_in(a0),a1,str_in(a2),str_in(a3)))), 4),
   "extract_view_cursor": run_lib((a0) => str_out(run_loop($extract_view_cursor(a0))), 1),
+  "lobby_cursor_extra": run_lib((a0,a1,a2,a3) => str_out(run_loop($lobby_cursor_extra(a0,str_in(a1),str_in(a2),str_in(a3)))), 4),
   "screen_key": run_lib((a0,a1) => str_out(run_loop($screen_key(str_in(a0),str_in(a1)))), 2),
   "phase_sfx_cue": run_lib((a0) => str_out(run_loop($phase_sfx_cue(str_in(a0)))), 1),
   "sfx_cue": run_lib((a0,a1,a2,a3) => str_out(run_loop($sfx_cue(str_in(a0),str_in(a1),a2,a3))), 4),

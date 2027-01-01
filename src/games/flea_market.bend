@@ -124,9 +124,10 @@ def init_players_loop(ps: List<&2, T.Player>, +pidx: U32, +deck: List<&2, T.Prom
       +next_kv = build_player_kv(pid, pidx, deck, kv)
       init_players_loop(t, U32.add(pidx, 1), deck, next_prefs, next_kv)
 
-def init_pack(s2: U32, res: List<&2, T.PromptRef> & List<&2, T.KV>) -> T.GameInit:
+def init_pack(+s2: U32, res: List<&2, T.PromptRef> & List<&2, T.KV>) -> T.GameInit:
   (all_prefs, kv0) = res
-  T.GInit{T.GS_FleaMarket{all_prefs, Nil{}, Nil{}, 0, kv0}, "shop", 1, 1, shop_ms(), shop_ms(), s2}
+  +kv1 = U.kv_set_u32(kv0, "twist_seed", s2)
+  T.GInit{T.GS_FleaMarket{all_prefs, Nil{}, Nil{}, 0, kv1}, "shop", 1, 1, shop_ms(), shop_ms(), s2}
 
 def init_finish(+players: List<&2, T.Player>, shuf: U32 & List<&2, T.PromptItem>) -> T.GameInit:
   (s2, deck) = shuf
@@ -136,6 +137,58 @@ def init(players: List<&2, T.Player>, +prompts: List<&2, T.PromptItem>, seed: U3
   +raw = U.filter_prompts_tag(prompts, "curiosity")
   +src = ensure_nonempty(raw, prompts)
   init_finish(players, U.shuffle_prompts(src, seed))
+
+# --- Appraisal twists, custom images & 2P House Curiosities ---
+def pref_tag(p: T.PromptRef) -> String:
+  match p:
+    case T.PRef{_, _, _, _, _, _, _, _, _, tg}: tg
+
+def item_image_of(+p: T.PromptRef, +lang: T.Lang) -> String:
+  +sub = U.prompt_sub(p, lang)
+  +tg = pref_tag(p)
+  U.if_lazy(String, String.starts_with(sub, "/custom_media/"),
+    _ => sub,
+    _ => U.if_lazy(String, String.starts_with(tg, "img:/custom_media/"),
+      _ => String.drop(tg, 4n),
+      _ => ""))
+
+def str_hash_go(s: String, +acc: U32) -> U32:
+  match s:
+    case SNil{}: acc
+    case SCon{Chr{c}, t}:
+      str_hash_go(t, U32.add(U32.mul(acc, 31), c))
+
+def twist_tag_go(m: U32) -> String:
+  match m:
+    case 0: "cursed"
+    case 1: "royal"
+    case 2: "viral"
+    case _: "vintage"
+
+def twist_tag_for(+eid: String, +tseed: U32) -> String:
+  twist_tag_go(U32.mod(U32.add(str_hash_go(eid, 0), tseed), 4))
+
+def twist_bonus(+tag: String) -> U32:
+  U.pick_u32(Bool.or(String.eq(tag, "viral"), String.eq(tag, "royal")), 100, 0)
+
+def maybe_inject_house_items(+entries: List<&2, T.Entry>, +players: List<&2, T.Player>, +lang: T.Lang) -> List<&2, T.Entry>:
+  +is_duet = U32.is_eq(U.players_count(players), 2)
+  +has_house = U.has_entry_owner_slot(entries, "__HOUSE__", 1)
+  +ha = {T.EntryRec{
+    "house_a", "__HOUSE__", 1,
+    U.lang_text(lang, "Velvet Garden Gnome", "Gnomo de Terciopelo"),
+    U.lang_text(lang, "Inherited from a disco-loving pirate.", "Heredado de un pirata fan de la música disco."),
+    180, False{}
+  } : T.Entry}
+  +hb = {T.EntryRec{
+    "house_b", "__HOUSE__", 1,
+    U.lang_text(lang, "Haunted Cuckoo Toaster", "Tostador Cucú Embrujado"),
+    U.lang_text(lang, "Pops out toast strictly at midnight.", "Saca el pan exactamente a medianoche."),
+    220, False{}
+  } : T.Entry}
+  U.if_lazy(List<&2, T.Entry>, Bool.and(is_duet, U.bool_not(has_house)),
+    _ => Con{ha, Con{hb, entries}},
+    _ => entries)
 
 # --- Prompt lookup helpers ---
 def find_player_item(prompts: List<&2, T.PromptRef>, +pid: String, +idx: U32) -> Maybe<&2, T.PromptRef>:
@@ -210,37 +263,40 @@ def count_eligible_voters(ps: List<&2, T.Player>, +entries: List<&2, T.Entry>, +
 def calc_final_value(+base_price: U32, +vc: U32) -> U32:
   U32.add(base_price, U32.mul(vc, 350))
 
-def apply_market_scores(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, players: List<&2, T.Player>) -> List<&2, T.Player>:
+def apply_market_scores(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +tseed: U32, players: List<&2, T.Player>) -> List<&2, T.Player>:
   match es:
     case Nil{}: players
-    case Con{T.EntryRec{id, +owner, _, _, _, base_price, _}, t}:
+    case Con{T.EntryRec{+id, +owner, _, _, _, base_price, _}, t}:
       +vc = U.count_votes_choice(votes, 1, id, 0)
-      +fval = calc_final_value(base_price, vc)
+      +tw = twist_tag_for(id, tseed)
+      +fval = U32.add(calc_final_value(base_price, vc), twist_bonus(tw))
       +cash_left = U.kv_get_u32(kv, k_cash(owner), 0)
       +score_add = U32.add(fval, cash_left)
-      apply_market_scores(t, votes, kv, U.add_score(players, owner, score_add))
+      apply_market_scores(t, votes, kv, tseed, U.add_score(players, owner, score_add))
 
 # --- Phase transitions ---
 def enter_pitch(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +kv2 = autobuy_missing(players, kv)
   U.ok_step(T.GS_FleaMarket{prompts, entries, votes, 0, kv2}, players, "pitch", 1, total_rounds, pitch_ms(), pitch_ms(), seed)
 
-def enter_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +total_rounds: U32, +seed: U32) -> T.GameStep:
-  +cnt = U.list_len_u32(T.Entry, U.entries_for_slot(entries, 1))
+def enter_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +total_rounds: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
+  +es2 = maybe_inject_house_items(entries, players, lang)
+  +cnt = U.list_len_u32(T.Entry, U.entries_for_slot(es2, 1))
   U.if_lazy(T.GameStep, U32.is_zero(cnt),
-    _ => U.ok_step(T.GS_FleaMarket{prompts, entries, votes, 0, kv}, players, "scoreboard", 1, total_rounds, board_ms(), board_ms(), seed),
-    _ => U.ok_step(T.GS_FleaMarket{prompts, entries, votes, 0, kv}, players, "vote", 1, total_rounds, vote_ms(), vote_ms(), seed))
+    _ => U.ok_step(T.GS_FleaMarket{prompts, es2, votes, 0, kv}, players, "scoreboard", 1, total_rounds, board_ms(), board_ms(), seed),
+    _ => U.ok_step(T.GS_FleaMarket{prompts, es2, votes, 0, kv}, players, "vote", 1, total_rounds, vote_ms(), vote_ms(), seed))
 
 def enter_reveal(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +round_es = U.entries_for_slot(entries, 1)
-  +new_ps = apply_market_scores(round_es, votes, kv, players)
+  +tseed = U.kv_get_u32(kv, "twist_seed", seed)
+  +new_ps = apply_market_scores(round_es, votes, kv, tseed, players)
   U.ok_step(T.GS_FleaMarket{prompts, entries, votes, 0, kv}, new_ps, "reveal", 1, total_rounds, reveal_ms(), reveal_ms(), seed)
 
-def advance_phase(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
+def advance_phase(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
   U.if_lazy(T.GameStep, String.eq(phase, "shop"),
     _ => enter_pitch(prompts, entries, votes, kv, players, total_rounds, seed),
     _ => U.if_lazy(T.GameStep, String.eq(phase, "pitch"),
-      _ => enter_vote(prompts, entries, votes, kv, players, total_rounds, seed),
+      _ => enter_vote(prompts, entries, votes, kv, players, total_rounds, seed, lang),
       _ => U.if_lazy(T.GameStep, String.eq(phase, "vote"),
         _ => enter_reveal(prompts, entries, votes, kv, players, total_rounds, seed),
         _ => U.if_lazy(T.GameStep, String.eq(phase, "reveal"),
@@ -291,14 +347,14 @@ def handle_buy(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +vo
       _ => U.err_step("ALREADY_BOUGHT", "You already bought your item!", "¡Ya compraste tu artículo!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
       _ => after_buy(prompts, entries, votes, kv2, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)))
 
-def after_pitch(+prompts: List<&2, T.PromptRef>, +new_entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv2: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32) -> T.GameStep:
+def after_pitch(+prompts: List<&2, T.PromptRef>, +new_entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv2: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
   +pc = U.players_count(players)
   +got = count_pitched(players, new_entries, 0)
   U.if_lazy(T.GameStep, Bool.and(U32.is_gt(pc, 0), U32.is_ge(got, pc)),
-    _ => enter_vote(prompts, new_entries, votes, kv2, players, total_rounds, seed),
+    _ => enter_vote(prompts, new_entries, votes, kv2, players, total_rounds, seed, lang),
     _ => U.ok_step(T.GS_FleaMarket{prompts, new_entries, votes, 0, kv2}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))
 
-def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
+def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_FleaMarket{prompts, entries, votes, cursor, kv} : T.GameState}
   +nm_raw = String.trim(J.get_str(payload, "name", ""))
   +nm = cap_str(U.pick_str(String.is_empty(nm_raw), String.trim(J.get_str(payload, "text", "")), nm_raw), 60)
@@ -309,7 +365,7 @@ def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, 
   +kv2 = U.kv_set(kv, k_fact2(pid), f2)
   U.if_lazy(T.GameStep, String.is_empty(nm),
     _ => U.err_step("EMPTY_NAME", "Give your antique a catchy name!", "¡Ponle un nombre llamativo a tu antigüedad!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
-    _ => after_pitch(prompts, new_es, votes, kv2, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))
+    _ => after_pitch(prompts, new_es, votes, kv2, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang))
 
 def after_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +new_votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32) -> T.GameStep:
   +round_es = U.entries_for_slot(entries, 1)
@@ -338,57 +394,62 @@ def handle_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +v
   +me = U.find_entry_by_id(U.entries_for_slot(entries, 1), choice)
   handle_vote_entry(me, prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, choice)
 
-def on_action_fm(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +kind: String, +payload: J.JVal) -> T.GameStep:
+def on_action_fm(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +kind: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_FleaMarket{prompts, entries, votes, cursor, kv} : T.GameState}
   U.if_lazy(T.GameStep, String.eq(kind, "skip_timer"),
-    _ => advance_phase(prompts, entries, votes, kv, players, phase, round, total_rounds, seed),
+    _ => advance_phase(prompts, entries, votes, kv, players, phase, round, total_rounds, seed, lang),
     _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "haggle"), String.eq(phase, "shop")),
       _ => handle_haggle(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
       _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "buy"), String.eq(phase, "shop")),
         _ => handle_buy(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
         _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "submit"), String.eq(phase, "pitch")),
-          _ => handle_submit(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
+          _ => handle_submit(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
           _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "vote"), String.eq(phase, "vote")),
             _ => handle_vote(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
             _ => U.err_step("WRONG_PHASE", "That action is not available right now.", "Esa acción no está disponible ahora.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))))))
 
-def on_action(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, _lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
+def on_action(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
   match state:
     case T.GS_FleaMarket{prompts, entries, votes, cursor, kv}:
-      on_action_fm(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, kind, payload)
+      on_action_fm(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
     case other:
       U.noop_step(other, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
 
 # --- Tick ---
-def on_tick_fm(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +dt_ms: U32) -> T.GameStep:
+def on_tick_fm(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +dt_ms: U32) -> T.GameStep:
   +is_over = String.eq(phase, "gameover")
   +new_t = U.u32_sub_sat(timer_ms, dt_ms)
   U.if_lazy(T.GameStep, is_over,
     _ => U.noop_step(T.GS_FleaMarket{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, 0, 0, seed),
     _ => U.if_lazy(T.GameStep, U32.is_zero(new_t),
-      _ => advance_phase(prompts, entries, votes, kv, players, phase, round, total_rounds, seed),
+      _ => advance_phase(prompts, entries, votes, kv, players, phase, round, total_rounds, seed, lang),
       _ => U.noop_step(T.GS_FleaMarket{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, new_t, timer_total_ms, seed)))
 
-def on_tick(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, _lang: T.Lang, dt_ms: U32) -> T.GameStep:
+def on_tick(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, dt_ms: U32) -> T.GameStep:
   match state:
     case T.GS_FleaMarket{prompts, entries, votes, cursor, kv}:
-      on_tick_fm(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, dt_ms)
+      on_tick_fm(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
     case other:
       U.noop_step(other, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
 
 # --- View rendering ---
+def with_opt_image(+img: String, +fields: List<&2, String>) -> List<&2, String>:
+  U.if_lazy(List<&2, String>, String.is_empty(img),
+    _ => fields,
+    _ => Con{J.field_str("image", img), fields})
+
 def render_shop_items(ps: List<&2, T.PromptRef>, +kv: List<&2, T.KV>, +pid: String, +lang: T.Lang) -> List<&2, String>:
   match ps:
     case Nil{}: Nil{}
     case Con{+p, t}:
       +idx = pref_idx(p)
       +price = U.kv_get_u32(kv, k_price(pid, idx), 200)
-      item = J.obj([
+      item = J.obj(with_opt_image(item_image_of(p, lang), [
         J.field_u32("idx", idx),
         J.field_str("desc", U.prompt_text(p, lang)),
         J.field_str("emoji", U.prompt_sub(p, lang)),
         J.field_u32("price", price)
-      ])
+      ]))
       Con{item, render_shop_items(t, kv, pid, lang)}
 
 def my_entry_id_of(me: Maybe<&2, T.Entry>) -> String:
@@ -396,82 +457,118 @@ def my_entry_id_of(me: Maybe<&2, T.Entry>) -> String:
     case None{}: ""
     case Some{T.EntryRec{id, _, _, _, _, _, _}}: id
 
+def house_item_desc(+id: String, +lang: T.Lang) -> String:
+  U.pick_str(String.eq(id, "house_a"),
+    U.lang_text(lang, "A porcelain gnome wearing tiny sunglasses", "Un gnomo de porcelana con lentes oscuros"),
+    U.lang_text(lang, "A chrome toaster with a wooden owl clock", "Un tostador cromado con reloj de búho"))
+
+def house_item_emoji(+id: String) -> String:
+  U.pick_str(String.eq(id, "house_a"), "🧙", "🍞")
+
+def house_item_fact2(+id: String, +lang: T.Lang) -> String:
+  U.pick_str(String.eq(id, "house_a"),
+    U.lang_text(lang, "Whispers stock tips during thunderstorms.", "Susurra consejos de bolsa en las tormentas."),
+    U.lang_text(lang, "Refuses to brown sourdough without an apology.", "Se niega a tostar masa madre sin disculpas."))
+
 def render_vote_items(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, +kv: List<&2, T.KV>, +lang: T.Lang) -> List<&2, String>:
   match es:
     case Nil{}: Nil{}
-    case Con{T.EntryRec{id, +owner, _, name, fact1, price, _}, t}:
+    case Con{T.EntryRec{+id, +owner, _, name, fact1, price, _}, t}:
+      +is_house = String.eq(owner, "__HOUSE__")
       +p = bought_item_of(prompts, kv, owner)
-      item = J.obj([
+      +desc = U.if_lazy(String, is_house, _ => house_item_desc(id, lang), _ => U.prompt_text(p, lang))
+      +emo = U.if_lazy(String, is_house, _ => house_item_emoji(id), _ => U.prompt_sub(p, lang))
+      +f2 = U.if_lazy(String, is_house, _ => house_item_fact2(id, lang), _ => U.kv_get(kv, k_fact2(owner), ""))
+      +img = U.if_lazy(String, is_house, _ => "", _ => item_image_of(p, lang))
+      item = J.obj(with_opt_image(img, [
         J.field_str("id", id),
         J.field_str("name", name),
-        J.field_str("desc", U.prompt_text(p, lang)),
-        J.field_str("emoji", U.prompt_sub(p, lang)),
+        J.field_str("desc", desc),
+        J.field_str("emoji", emo),
         J.field_str("fact1", fact1),
-        J.field_str("fact2", U.kv_get(kv, k_fact2(owner), "")),
-        J.field_u32("price", price)
-      ])
+        J.field_str("fact2", f2),
+        J.field_u32("price", price),
+        J.field_bool("is_house", is_house)
+      ]))
       Con{item, render_vote_items(t, prompts, kv, lang)}
 
-def render_reveal_items(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +lang: T.Lang) -> List<&2, String>:
+def render_reveal_items(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +tseed: U32, +players: List<&2, T.Player>, +lang: T.Lang) -> List<&2, String>:
   match es:
     case Nil{}: Nil{}
     case Con{T.EntryRec{+id, +owner, _, name, _, +base_price, _}, t}:
+      +is_house = String.eq(owner, "__HOUSE__")
       +p = bought_item_of(prompts, kv, owner)
+      +desc = U.if_lazy(String, is_house, _ => house_item_desc(id, lang), _ => U.prompt_text(p, lang))
+      +emo = U.if_lazy(String, is_house, _ => house_item_emoji(id), _ => U.prompt_sub(p, lang))
+      +oname = U.if_lazy(String, is_house, _ => U.lang_text(lang, "🏺 House Antique", "🏺 Antigüedad de la Casa"), _ => U.player_name(players, owner))
+      +img = U.if_lazy(String, is_house, _ => "", _ => item_image_of(p, lang))
       +vc = U.count_votes_choice(votes, 1, id, 0)
-      +fval = calc_final_value(base_price, vc)
-      +cash_left = U.kv_get_u32(kv, k_cash(owner), 0)
-      +profit = U.u32_sub_sat(U32.add(fval, cash_left), start_cash())
-      item = J.obj([
+      +tw = twist_tag_for(id, tseed)
+      +tb = twist_bonus(tw)
+      +fval = U32.add(calc_final_value(base_price, vc), tb)
+      +cash_left = U.if_lazy(U32, is_house, _ => 0, _ => U.kv_get_u32(kv, k_cash(owner), 0))
+      +profit = U.if_lazy(U32, is_house, _ => 0, _ => U.u32_sub_sat(U32.add(fval, cash_left), start_cash()))
+      item = J.obj(with_opt_image(img, [
         J.field_str("id", id),
         J.field_str("name", name),
-        J.field_str("desc", U.prompt_text(p, lang)),
-        J.field_str("owner_name", U.player_name(players, owner)),
-        J.field_str("emoji", U.prompt_sub(p, lang)),
+        J.field_str("desc", desc),
+        J.field_str("owner_name", oname),
+        J.field_str("emoji", emo),
         J.field_u32("base_price", base_price),
         J.field_u32("final_value", fval),
         J.field_u32("votes", vc),
-        J.field_u32("profit", profit)
-      ])
-      Con{item, render_reveal_items(t, prompts, votes, kv, players, lang)}
+        J.field_u32("profit", profit),
+        J.field_str("twist_tag", tw),
+        J.field_u32("twist_bonus", tb),
+        J.field_bool("is_house", is_house)
+      ]))
+      Con{item, render_reveal_items(t, prompts, votes, kv, tseed, players, lang)}
 
 def render_shop_view(+prompts: List<&2, T.PromptRef>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
+  +is_duet = U32.is_eq(U.players_count(players), 2)
   U.if_lazy(String, is_tv,
     _ => J.obj([
       J.field_str("stage", "shop"),
+      J.field_bool("is_duet", is_duet),
       J.field_u32("done_count", count_bought(players, kv, 0)),
       J.field_u32("total_count", U.players_count(players))
     ]),
     _ => J.obj([
+      J.field_bool("is_duet", is_duet),
       J.field_u32("cash", U.kv_get_u32(kv, k_cash(viewer_id), start_cash())),
       J.field_bool("haggled", String.eq(U.kv_get(kv, k_haggled(viewer_id), "0"), "1")),
       J.field("items", J.arr(render_shop_items(player_items(prompts, viewer_id), kv, viewer_id, lang)))
     ]))
 
 def render_pitch_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
+  +is_duet = U32.is_eq(U.players_count(players), 2)
   +p = bought_item_of(prompts, kv, viewer_id)
   +bp = U.kv_get_u32(kv, k_bprice(viewer_id), 200)
   U.if_lazy(String, is_tv,
     _ => J.obj([
       J.field_str("stage", "pitch"),
+      J.field_bool("is_duet", is_duet),
       J.field_u32("done_count", count_pitched(players, entries, 0)),
       J.field_u32("total_count", U.players_count(players))
     ]),
     _ => J.obj([
-      J.field("my_item", J.obj([
+      J.field_bool("is_duet", is_duet),
+      J.field("my_item", J.obj(with_opt_image(item_image_of(p, lang), [
         J.field_str("desc", U.prompt_text(p, lang)),
         J.field_str("emoji", U.prompt_sub(p, lang)),
         J.field_u32("price", bp),
         J.field_str("q1", item_q1(p, lang)),
         J.field_str("q2", item_q2(p, lang))
-      ]))
+      ])))
     ]))
 
-def render_vote_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
+def render_vote_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +round_es = U.entries_for_slot(entries, 1)
   +my_eid = U.if_lazy(String, is_tv, _ => "", _ => my_entry_id_of(U.find_entry_owner_slot(round_es, viewer_id, 1)))
   +can_v = U.if_lazy(Bool, is_tv, _ => False{}, _ => Bool.and(has_non_self_entry(round_es, viewer_id), U.bool_not(U.has_voted_slot(votes, viewer_id, 1))))
   J.obj([
     J.field_u32("cursor", 0),
+    J.field_bool("is_duet", U32.is_eq(U.players_count(players), 2)),
     J.field_bool("can_vote", can_v),
     J.field_str("my_entry_id", my_eid),
     J.field("items", J.arr(render_vote_items(round_es, prompts, kv, lang)))
@@ -479,8 +576,10 @@ def render_vote_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry
 
 def render_reveal_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +lang: T.Lang) -> String:
   +round_es = U.entries_for_slot(entries, 1)
+  +tseed = U.kv_get_u32(kv, "twist_seed", 0)
   J.obj([
-    J.field("items", J.arr(render_reveal_items(round_es, prompts, votes, kv, players, lang)))
+    J.field_bool("is_duet", U32.is_eq(U.players_count(players), 2)),
+    J.field("items", J.arr(render_reveal_items(round_es, prompts, votes, kv, tseed, players, lang)))
   ])
 
 def render_view_fm(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
@@ -489,7 +588,7 @@ def render_view_fm(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>,
     _ => U.if_lazy(String, String.eq(phase, "pitch"),
       _ => render_pitch_view(prompts, entries, kv, players, lang, is_tv, viewer_id),
       _ => U.if_lazy(String, String.eq(phase, "vote"),
-        _ => render_vote_view(prompts, entries, votes, kv, lang, is_tv, viewer_id),
+        _ => render_vote_view(prompts, entries, votes, kv, players, lang, is_tv, viewer_id),
         _ => U.if_lazy(String, String.eq(phase, "reveal"),
           _ => render_reveal_view(prompts, entries, votes, kv, players, lang),
           _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Final Appraisal", "Valuación Final"), U.lang_text(lang, "Market Standings", "Posiciones del Mercado")), U.lang_text(lang, "Flea Market", "Mercado de Curiosidades"))))))

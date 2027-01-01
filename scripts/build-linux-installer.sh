@@ -19,7 +19,7 @@ if [ -f "$ROOT_DIR/src/ui_client.bend" ]; then
   if [ ! -f "$UI_MJS" ]; then
     need_ui=1
   else
-    for dep in "$ROOT_DIR/src"/ui_*.bend "$ROOT_DIR/src/json.bend" "$ROOT_DIR/src/types.bend" "$ROOT_DIR/src/util.bend"; do
+    for dep in "$ROOT_DIR/src"/ui_*.bend "$ROOT_DIR/src/custom_packs.bend" "$ROOT_DIR/src/json.bend" "$ROOT_DIR/src/types.bend" "$ROOT_DIR/src/util.bend"; do
       if [ -f "$dep" ] && [ "$dep" -nt "$UI_MJS" ]; then
         need_ui=1
         break
@@ -68,6 +68,13 @@ mkdir -p "$PKG_DIR"
 cp -a "$BIN" "$PKG_DIR/party-server"
 cp -a "$ROOT_DIR/src" "$PKG_DIR/src"
 cp -a "$ROOT_DIR/web" "$PKG_DIR/web"
+mkdir -p "$PKG_DIR/custom_packs/media"
+touch "$PKG_DIR/custom_packs/media/.gitkeep"
+if [ -f "$ROOT_DIR/custom_packs/packs.json" ]; then
+  cp -a "$ROOT_DIR/custom_packs/packs.json" "$PKG_DIR/custom_packs/packs.json"
+else
+  printf '[]\n' > "$PKG_DIR/custom_packs/packs.json"
+fi
 if [ -d "$ROOT_DIR/tests" ]; then
   tar -cf - --exclude='tests/__pycache__' --exclude='*.pyc' -C "$ROOT_DIR" tests | tar -xf - -C "$PKG_DIR"
 fi
@@ -144,6 +151,7 @@ echo "Extracting Party Pack Bend into ${TARGET_PARENT}/party-pack-bend ..."
 tail -n +"$ARCHIVE_LINE" "$0" | tar -xzf - -C "$TARGET_PARENT"
 
 DEST="${TARGET_PARENT}/party-pack-bend"
+mkdir -p "$DEST/custom_packs/media"
 chmod +x "$DEST/party-server" "$DEST/run.sh" "$DEST/install-linux.sh" "$DEST/install-ubuntu.sh"
 
 if command -v ldd >/dev/null 2>&1; then

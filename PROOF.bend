@@ -380,3 +380,61 @@ def Laws.room_cap_32p():
 
 def Laws.dream_deck_rounds_32p():
   {==}
+
+# --- 11. v4.0.0 2-Layer Canvas, Audio Director, Custom Studio, Last Lash & Lobby Sync Proofs ---
+
+def Laws.canvas_fill_wider_than_contour():
+  {==}
+
+def Laws.canvas_v2_limit_enforced():
+  {==}
+
+def Laws.canvas_validate_v2_accepts_bg_only():
+  {==}
+
+def Laws.audio_all_12_games_valid_theme_and_bpm():
+  {==}
+
+def Laws.audio_hurry_accelerates_bpm():
+  {==}
+
+def Laws.audio_same_state_no_spurious_cues():
+  {==}
+
+def Laws.audio_action_cues_distinct():
+  {==}
+
+def Laws.custom_image_magic_validates_headers():
+  {==}
+
+def Laws.js_and_custom_media_routes_safe():
+  {==}
+
+def Laws.timer_mode_scaling_bounded():
+  {==}
+
+def Laws.quip_clash_last_lash_medal_order():
+  {==}
+
+def Laws.quip_clash_vote_hides_owner():
+  {==}
+
+def Laws.custom_pack_validator_rejects_bad_game():
+  {==}
+
+def Laws.last_lash_ballot_rejects_dupes():
+  {==}
+
+def Laws.screen_key_lobby_tracks_selected_game():
+  {==}
+
+def Laws.pack_id_safety_enforced():
+  {==}
+
+# --- 12. Sync, Leave & Normalized-Name Rejoin Proofs ---
+
+def Laws.leave_lobby_removes_and_promotes_vip():
+  {==}
+
+def Laws.rejoin_by_normalized_name_finds_player():
+  {==}

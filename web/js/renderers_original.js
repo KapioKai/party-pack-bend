@@ -1,0 +1,1526 @@
+/* Party Pack Bend — Renderers for Original Games (6–12) */
+import { el, svgEl, asStr, asNum, asArr, bindImeEnter } from './dom.js';
+import { MARATON_CATS } from './i18n.js';
+import {
+  buildDreamMoonSvg,
+  buildDreamSparkSvg,
+  buildDreamCrownMiniSvg,
+  buildDreamCrownSvg
+} from './svg_art.js';
+
+function buildBoomerangCrestSvg(lang = 'en') {
+  const label = lang === 'es' ? '¡BUMERÁN!' : 'BOOMERANG!';
+  return svgEl('svg', {
+    viewBox: '0 0 148 44',
+    class: 'hc-boomerang-crest-svg',
+    role: 'img',
+    'aria-label': label
+  },
+    svgEl('path', { d: 'M12,30 Q30,4 74,10 Q118,16 136,6 Q116,28 74,26 Q34,24 12,30 Z', fill: '#fbbf24', stroke: '#1e1b4b', 'stroke-width': 3 }),
+    svgEl('path', { d: 'M24,26 Q66,12 118,14', fill: 'none', stroke: '#fef9c3', 'stroke-width': 2.2, opacity: 0.9 }),
+    svgEl('text', {
+      x: 74, y: 40, 'text-anchor': 'middle',
+      'font-family': "'Righteous', sans-serif", 'font-size': 13, 'letter-spacing': 1.2,
+      fill: '#fde047', stroke: '#1e1b4b', 'stroke-width': 3, 'paint-order': 'stroke'
+    }, label)
+  );
+}
+
+function buildSirenImpSvg(active = false) {
+  return svgEl('svg', {
+    viewBox: '0 0 28 28',
+    class: `ch-siren-imp-svg ${active ? 'is-active' : ''}`.trim(),
+    'aria-hidden': 'true'
+  },
+    svgEl('path', { d: 'M6,10 L3,3 L10,7 Z M22,10 L25,3 L18,7 Z', fill: active ? '#ef4444' : '#f97316', stroke: '#1c0605', 'stroke-width': 1.6 }),
+    svgEl('path', { d: 'M6,22 A8,8 0 0 1 22,22 Z', fill: active ? '#dc2626' : '#f59e0b', stroke: '#1c0605', 'stroke-width': 1.8 }),
+    svgEl('rect', { x: 4, y: 21, width: 20, height: 4, rx: 1.5, fill: '#290d0a' }),
+    svgEl('circle', { cx: 11, cy: 16, r: 1.5, fill: '#fef08a' }),
+    svgEl('circle', { cx: 17, cy: 16, r: 1.5, fill: '#fef08a' }),
+    active ? svgEl('path', { d: 'M14,2 L14,6 M2,14 L5,14 M23,14 L26,14', stroke: '#fde047', 'stroke-width': 2, 'stroke-linecap': 'round' }) : null
+  );
+}
+
+function tf(t, lang, key, fallbackEn, fallbackEs, vars) {
+  const res = typeof t === 'function' ? t(key, vars) : key;
+  if (res && res !== key) return res;
+  let out = lang === 'es' ? (fallbackEs || fallbackEn) : fallbackEn;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      out = out.replaceAll(`{${k}}`, String(v));
+    }
+  }
+  return out;
+}
+
+const TWIST_META = {
+  cursed:  { icon: '☠️', en: 'CURSED FIND', es: 'MALDITO' },
+  royal:   { icon: '👑', en: 'ROYAL PROVENANCE', es: 'REALEZA' },
+  viral:   { icon: '🚀', en: 'VIRAL HYPE', es: 'VIRAL' },
+  vintage: { icon: '🕰️', en: 'VINTAGE GEM', es: 'VINTAGE' }
+};
+
+function maratonCatMeta(catId) {
+  return MARATON_CATS.find((c) => c.id === catId) || MARATON_CATS[0];
+}
+
+function maratonCatLabel(catId, lang) {
+  const c = maratonCatMeta(catId);
+  return lang === 'es' ? c.es : c.en;
+}
+
+function maratonText(enVal, esVal, lang) {
+  return lang === 'es' ? asStr(esVal || enVal) : asStr(enVal || esVal);
+}
+
+function maratonDifficultyStars(level) {
+  const lv = Math.max(1, Math.min(3, asNum(level, 1)));
+  return '★'.repeat(lv) + '☆'.repeat(3 - lv);
+}
+
+function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
+  const safeGoal = Math.max(1, asNum(goal, 42));
+  const W = 920;
+  const H = 148;
+  const xStart = 58;
+  const xEnd = 862;
+  const span = xEnd - xStart;
+  const trackPoint = (ratio) => {
+    const r = Math.max(0, Math.min(1, ratio));
+    const x = xStart + r * span;
+    const y = 62 - Math.sin(r * Math.PI * 2) * 18;
+    return [x, y];
+  };
+  const pathPts = [];
+  const igPts = [];
+  for (let i = 0; i <= 48; i++) {
+    const u = i / 48;
+    const [px, py] = trackPoint(u);
+    pathPts.push(`${i === 0 ? 'M' : 'L'}${px.toFixed(1)},${py.toFixed(1)}`);
+    igPts.push(`${i === 0 ? 'M' : 'L'}${px.toFixed(1)},${(py + 38).toFixed(1)}`);
+  }
+  const checks = (cx, cy, h) => {
+    const items = [];
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 2; col++) {
+        items.push(svgEl('rect', {
+          x: (cx - 5 + col * 5).toFixed(1),
+          y: (cy - h / 2 + row * (h / 4)).toFixed(1),
+          width: 5,
+          height: (h / 4).toFixed(1),
+          fill: (row + col) % 2 === 0 ? '#ffffff' : '#181330'
+        }));
+      }
+    }
+    return items;
+  };
+  const [sx, sy] = trackPoint(0);
+  const [mx, my] = trackPoint(0.5);
+  const [fx, fy] = trackPoint(1);
+  const children = [
+    svgEl('rect', { x: 8, y: 10, width: W - 16, height: H - 20, rx: 22, fill: 'rgba(24, 14, 48, 0.72)', stroke: 'rgba(253, 230, 138, 0.28)', 'stroke-width': 2 }),
+    svgEl('path', { d: pathPts.join(' '), fill: 'none', stroke: '#120b24', 'stroke-width': 32, 'stroke-linecap': 'round' }),
+    svgEl('path', { d: pathPts.join(' '), fill: 'none', stroke: '#f97316', 'stroke-width': 24, 'stroke-linecap': 'round', opacity: 0.92 }),
+    svgEl('path', { d: pathPts.join(' '), fill: 'none', stroke: '#fff8d6', 'stroke-width': 2, 'stroke-dasharray': '10 10', opacity: 0.65 }),
+    svgEl('path', { d: igPts.join(' '), fill: 'none', stroke: '#1a0a2e', 'stroke-width': 18, 'stroke-linecap': 'round' }),
+    svgEl('path', { d: igPts.join(' '), fill: 'none', stroke: '#7e22ce', 'stroke-width': 11, 'stroke-linecap': 'round', opacity: 0.68 }),
+    ...checks(sx, sy, 32),
+    ...checks(fx, fy, 36),
+    svgEl('text', { x: sx, y: 31, fill: '#fef3c7', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, '0'),
+    svgEl('circle', { cx: mx, cy: my, r: 4, fill: '#fff8d6' }),
+    svgEl('text', { x: mx, y: my - 20, fill: '#fef3c7', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, `${Math.round(safeGoal / 2)} km`),
+    svgEl('text', { x: fx, y: 30, fill: '#fde047', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, `${safeGoal} km`)
+  ];
+
+  const pList = asArr(players);
+  const isCrowd = pList.length > 8;
+  const buckets = new Map();
+  const leaderScore = pList.reduce((acc, p) => Math.max(acc, asNum(p.score)), -1);
+  pList.forEach((p, idx) => {
+    const km = Math.max(0, Math.min(safeGoal, Math.round(asNum(p.score))));
+    if (!buckets.has(km)) buckets.set(km, []);
+    buckets.get(km).push({ p, idx });
+  });
+
+  const highlightPins = [];
+  buckets.forEach((entries, km) => {
+    const [bx, by] = trackPoint(km / safeGoal);
+    if (isCrowd && entries.length >= 3) {
+      const hasActive = entries.some(({ p }) => activePid && asStr(p.id) === activePid);
+      children.push(svgEl('g', { transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)})` },
+        svgEl('circle', { cx: 0, cy: 0, r: 14, fill: hasActive ? '#f59e0b' : '#06b6d4', stroke: '#ffffff', 'stroke-width': 2.5 }),
+        svgEl('text', { x: 0, y: 4.5, fill: '#11100f', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, String(entries.length))
+      ));
+      entries.forEach(({ p }) => {
+        if (activePid && asStr(p.id) === activePid) {
+          highlightPins.push({ x: bx, y: by - 18, p });
+        }
+      });
+    } else {
+      entries.forEach(({ p }, k) => {
+        const offset = (k - (entries.length - 1) / 2) * 12;
+        const isAct = Boolean(activePid && asStr(p.id) === activePid);
+        const isLeader = asNum(p.score) === leaderScore && leaderScore > 0;
+        if (isAct) {
+          highlightPins.push({ x: bx + offset, y: by - 6, p });
+        } else {
+          const col = asStr(p.color, '#22d3ee');
+          const initial = asStr(p.name, '?').trim().charAt(0).toUpperCase();
+          children.push(svgEl('g', { transform: `translate(${(bx + offset).toFixed(1)} ${by.toFixed(1)})` },
+            svgEl('circle', { cx: 0, cy: 0, r: isLeader ? 10.5 : 8.5, fill: col, stroke: isLeader ? '#fde047' : '#ffffff', 'stroke-width': 2 }),
+            svgEl('text', { x: 0, y: 3.5, fill: '#11100f', 'font-size': 9.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial)
+          ));
+        }
+      });
+    }
+  });
+
+  highlightPins.forEach(({ x, y, p }) => {
+    const col = asStr(p.color, '#f59e0b');
+    const initial = asStr(p.name, '?').trim().charAt(0).toUpperCase();
+    children.push(svgEl('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: 'maraton-active-pin' },
+      svgEl('circle', { cx: 0, cy: 0, r: 16, fill: 'none', stroke: '#fde047', 'stroke-width': 2.5, opacity: 0.85 }),
+      svgEl('circle', { cx: 0, cy: 0, r: 11.5, fill: col, stroke: '#ffffff', 'stroke-width': 2.8 }),
+      svgEl('text', { x: 0, y: 4, fill: '#11100f', 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial),
+      svgEl('polygon', { points: '-5,-16 5,-16 0,-23', fill: '#fde047', stroke: '#181330', 'stroke-width': 1.2 })
+    ));
+  });
+
+  const igKm = Math.max(0, Math.min(safeGoal, asNum(ignorancia)));
+  const [ix, iyBase] = trackPoint(igKm / safeGoal);
+  const iy = iyBase + 38;
+  children.push(svgEl('g', { transform: `translate(${ix.toFixed(1)} ${iy.toFixed(1)})`, class: 'maraton-ignorancia-pin' },
+    svgEl('circle', { cx: 0, cy: 0, r: 19, fill: 'none', stroke: '#fbbf24', 'stroke-width': 2.2, opacity: 0.72, class: 'maraton-ignorancia-ring' }),
+    svgEl('circle', { cx: 0, cy: 0, r: 15, fill: '#581c87', stroke: '#fbbf24', 'stroke-width': 2.4 }),
+    svgEl('path', { d: 'M-8,-5 L-2,-2 L-8,0 Z M8,-5 L2,-2 L8,0 Z', fill: '#fbbf24' }),
+    svgEl('path', { d: 'M-5,5 Q0,9 5,5', fill: 'none', stroke: '#fbbf24', 'stroke-width': 2, 'stroke-linecap': 'round' })
+  ));
+  children.push(svgEl('text', {
+    x: 58,
+    y: 132,
+    fill: '#e9d5ff',
+    'font-size': 11,
+    'font-weight': 700,
+    'font-family': 'Space Mono, monospace'
+  }, `La Ignorancia: ${igKm} / ${safeGoal} km`));
+
+  return svgEl('svg', {
+    viewBox: `0 0 ${W} ${H}`,
+    class: 'maraton-track-svg',
+    role: 'img',
+    'aria-label': lang === 'es'
+      ? `Pista de Maratón ${safeGoal} km, La Ignorancia en ${igKm} km`
+      : `Maratón ${safeGoal} km race track, La Ignorancia at ${igKm} km`
+  }, ...children);
+}
+
+export function renderOriginalGame(ctx) {
+  const {
+    st, isTv, gid, ph, v, me, app, t, gameTitle, assetUrl, sendAction,
+    capCrowdGrid, buildAvatarDot, buildWaitingProgress, buildHostQuipBubble,
+    buildPhoneSubmittedCard, buildPlayerChips, buildSplashBanner, animateScoreTick,
+    buildFleaItemArt, getHousemateMeta, buildHousematePortrait, buildChoreArt,
+    buildDreamCardImg, buildDreamZoomBtn
+  } = ctx;
+  const lang = app.lang;
+  const tr = (key, en, es, vars) => tf(t, lang, key, en, es, vars);
+
+  const maratonDiffLabel = (lv) => {
+    const n = Math.max(1, Math.min(3, asNum(lv, 1)));
+    return n === 1 ? t('maratonDiff1') : (n === 2 ? t('maratonDiff2') : t('maratonDiff3'));
+  };
+
+  const formatMaratonCitation = (raw) => {
+    const s = asStr(raw).trim();
+    if (!s) return '';
+    return `📚 ${t('maratonSourcePrefix')}: ${s.replace(/^(Source|Fuente)\s*:\s*/i, '')}`;
+  };
+
+  const buildMaratonArt = (artKey, catId, customImage, cls = 'maraton-art-img', alt = '') => {
+    const customUrl = asStr(customImage).trim() ? assetUrl(customImage) : '';
+    const fallbackUrl = assetUrl(maratonCatMeta(catId).art);
+    let srcUrl = customUrl;
+    if (!srcUrl) {
+      const raw = asStr(artKey).trim();
+      if (raw) {
+        srcUrl = raw.startsWith('/')
+          ? assetUrl(raw.endsWith('.svg') || raw.includes('/custom_media/') ? raw : `${raw}.svg`)
+          : assetUrl(`/maraton_art/${raw.replace(/\.svg$/i, '').replace(/^maraton_art\//, '')}.svg`);
+      } else {
+        srcUrl = fallbackUrl;
+      }
+    }
+    const img = el('img', { class: cls, src: srcUrl, alt, decoding: 'sync', loading: 'eager' });
+    img.addEventListener('error', () => {
+      if (!img.dataset.fellBackCat) {
+        img.dataset.fellBackCat = '1';
+        img.setAttribute('src', fallbackUrl);
+      }
+    }, { once: true });
+    return img;
+  };
+
+  const renderFleaArtWithCustom = (item, sizeClass = '') => {
+    const customUrl = asStr(item && item.image).trim() ? assetUrl(item.image) : '';
+    if (customUrl) {
+      return el('div', { class: `market-art-frame ${sizeClass}`.trim() },
+        el('img', { class: 'market-art-img is-custom-photo', src: customUrl, alt: asStr(item.name || item.desc, 'Curiosity'), decoding: 'async' }),
+        item.emoji ? el('span', { class: 'market-art-badge', 'aria-hidden': 'true', text: asStr(item.emoji) }) : null
+      );
+    }
+    return buildFleaItemArt(item, sizeClass);
+  };
+
+  /* ---- 6. CLUE BABBLE ---- */
+  if (gid === 'clue_babble') {
+    if (ph === 'describe') {
+      const cluesList = el('ul', { class: 'clue-feed', id: 'cb-clues-list' },
+        asArr(v.clues).length
+          ? asArr(v.clues).map((c) => el('li', { class: 'feed-item cb-magnet-clue', text: asStr(c) }))
+          : el('li', { class: 'muted', text: t('cbNoCluesYet') })
+      );
+      const guessesList = el('ul', { class: 'guess-feed', id: 'cb-guesses-list' },
+        asArr(v.guesses).length
+          ? asArr(v.guesses).map((g) => el('li', { class: 'feed-item feed-item-guess cb-sticky-guess', text: `${asStr(g.player_name)}: ${asStr(g.text)}` }))
+          : el('li', { class: 'muted', text: t('cbNoGuessesYet') })
+      );
+      if (isTv) {
+        return el('section', { class: 'card card-accent cb-board' },
+          el('div', { class: 'badge-row' },
+            el('span', { class: 'pill pill-teal', text: t('cbCategory', { cat: asStr(v.category) }) }),
+            el('span', { class: 'pill pill-peri', text: `🎤 ${asStr(v.presenter_name)}` })
+          ),
+          el('div', { class: 'duel-grid' },
+            el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbCluesTitle') }), cluesList),
+            el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbGuessesTitle') }), guessesList)
+          ),
+          buildHostQuipBubble(gid, ph, st.round)
+        );
+      }
+      if (v.is_presenter) {
+        const preview = el('div', { class: 'secret-code-box', style: { fontSize: '1.1rem', letterSpacing: '0.02em' }, text: app.cbDraft || '…' });
+        const updateDraft = (val) => { app.cbDraft = val.trim(); preview.textContent = app.cbDraft || '…'; };
+        const insertPiece = (piece, isTpl) => {
+          if (isTpl) updateDraft(app.cbDraft ? `${app.cbDraft} ${piece}` : piece);
+          else if (/_{2,}/.test(app.cbDraft)) updateDraft(app.cbDraft.replace(/_{2,}/, piece));
+          else updateDraft(app.cbDraft ? `${app.cbDraft} ${piece}` : piece);
+        };
+        const refreshesLeft = v.refreshes_left !== undefined ? asNum(v.refreshes_left, 0) : 2;
+        const refreshBtn = el('button', {
+          type: 'button',
+          id: 'cb-refresh-bank-btn',
+          class: 'btn btn-amber btn-chip',
+          disabled: refreshesLeft <= 0,
+          text: `🔄 ${tr('cbRefreshBank', 'New Words ({n})', 'Nuevas palabras ({n})', { n: refreshesLeft })}`,
+          onClick: (e) => sendAction('refresh_bank', {}, { btn: e.currentTarget })
+        });
+        return el('section', { class: 'form-stack cb-board' },
+          el('div', { class: 'card card-amber center-stage cb-secret-card' },
+            el('span', { class: 'pill pill-amber', text: t('cbSecretWord') }),
+            el('h1', { class: 'stage-title', text: asStr(v.secret_word) }),
+            el('p', { class: 'small-note', text: t('cbPresenterNote') })
+          ),
+          el('div', { class: 'card' },
+            el('span', { class: 'field-label', text: t('cbPreview') }),
+            preview,
+            el('div', { class: 'btn-row' },
+              el('button', {
+                type: 'button',
+                class: 'btn btn-teal',
+                text: t('cbSendClue'),
+                onClick: (e) => {
+                  if (!app.cbDraft) return;
+                  sendAction('add_clue', { text: app.cbDraft }, { btn: e.currentTarget, onSuccess: () => updateDraft('') });
+                }
+              }),
+              el('button', { type: 'button', class: 'btn btn-ghost', text: t('cbClearDraft'), onClick: () => updateDraft('') }),
+              refreshBtn
+            ),
+            el('span', { class: 'field-label', text: t('cbTemplates') }),
+            el('div', { class: 'pill-picker' }, asArr(v.templates).map((tp) => el('button', { type: 'button', class: 'word-pill is-template', text: asStr(tp), onClick: () => insertPiece(asStr(tp), true) }))),
+            el('span', { class: 'field-label', text: t('cbWordBank') }),
+            el('div', { class: 'pill-picker cb-phone-magnets', id: 'cb-word-bank' }, asArr(v.word_bank).map((wb) => el('button', { type: 'button', class: 'word-pill', text: asStr(wb), onClick: () => insertPiece(asStr(wb), false) })))
+          ),
+          el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbCluesTitle') }), cluesList),
+          el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbGuessesTitle') }), guessesList)
+        );
+      }
+      const dk = `cbg_${st.round}`;
+      const guessIn = el('input', {
+        type: 'text',
+        id: 'cb-guess-in',
+        maxlength: 60,
+        autocomplete: 'off',
+        value: app.drafts[dk] || '',
+        placeholder: t('cbGuessLabel'),
+        onInput: (e) => { app.drafts[dk] = e.target.value; }
+      });
+      const btn = el('button', { type: 'submit', class: 'btn btn-coral btn-xl btn-block', text: t('cbGuessBtn') });
+      const submit = () => {
+        const val = guessIn.value.trim();
+        if (!val) return;
+        sendAction('guess', { text: val }, { btn, onSuccess: () => { app.drafts[dk] = ''; guessIn.value = ''; } });
+      };
+      bindImeEnter(guessIn, submit);
+      return el('section', { class: 'form-stack cb-board' },
+        el('div', { class: 'card card-teal' },
+          el('span', { class: 'pill pill-teal', text: t('cbCategory', { cat: asStr(v.category) }) }),
+          el('h2', { class: 'section-title', text: t('cbCluesTitle') }),
+          cluesList
+        ),
+        el('form', { class: 'card form-stack', onSubmit: (e) => { e.preventDefault(); submit(); } },
+          el('label', { for: 'cb-guess-in', class: 'field-label', text: t('cbGuessLabel') }),
+          guessIn,
+          btn
+        ),
+        el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbGuessesTitle') }), guessesList)
+      );
+    }
+
+    if (ph === 'reveal') {
+      return el('section', { class: 'card card-amber center-stage cb-board' },
+        el('span', { class: 'pill pill-amber', text: t('cbSecretWord') }),
+        el('h1', { class: 'brand-display', text: asStr(v.secret_word) }),
+        el('p', { class: 'prompt-headline', text: v.winner_name ? t('cbWinnerIs', { name: asStr(v.winner_name) }) : t('cbNoWinner') }),
+        v.assist_name ? el('div', { class: 'cb-assist-callout' },
+          el('span', { class: 'pill pill-lime', text: `🤝 ${tr('cbAssistBonus', 'Assist Bonus: {name}', 'Bono de asistencia: {name}', { name: asStr(v.assist_name) })}` })
+        ) : null,
+        el('ul', { class: 'clue-feed', style: { inlineSize: '100%', maxInlineSize: '540px' } }, asArr(v.clues).map((c) => el('li', { class: 'feed-item cb-magnet-clue', text: asStr(c) }))),
+        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+      );
+    }
+  }
+
+  /* ---- 7. FLEA MARKET ---- */
+  if (gid === 'flea_market') {
+    const lotLabel = (idx) => `${lang === 'es' ? 'LOTE' : 'LOT'} #${idx + 1}`;
+    const isDuet = Boolean(v.is_duet);
+    if (ph === 'shop') {
+      if (isTv) {
+        return el('div', { class: 'fm-auction' },
+          isDuet ? el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+            el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('fmDuetHouseNote', '🏪 Duet vs House Appraiser', '🏪 Dúo vs Valuador de la Casa') })
+          ) : null,
+          buildWaitingProgress(asNum(v.done_count), asNum(v.total_count, asArr(st.players).length), t('fmShopStage'), st.players, { gid, ph, round: st.round })
+        );
+      }
+      if (me && me.submitted) return buildPhoneSubmittedCard();
+      return el('section', { class: 'form-stack fm-auction' },
+        el('div', { class: 'badge-row' },
+          el('span', { class: 'pill pill-amber', text: t('fmCash', { n: asNum(v.cash) }) }),
+          v.haggled ? el('span', { class: 'pill pill-lime', text: t('fmHaggled') }) : null,
+          isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('fmDuetHouseNote', '🏪 Duet vs House', '🏪 Dúo vs Casa') }) : null
+        ),
+        el('div', { class: 'market-grid' },
+          asArr(v.items).map((it, i) => el('div', { class: 'market-card fm-lot-card' },
+            el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
+            renderFleaArtWithCustom(it),
+            el('p', { class: 'phone-prompt', text: asStr(it.desc) }),
+            el('span', { class: `price-tag fm-tag ${v.haggled ? 'is-haggled' : ''}`, text: `$${asNum(it.price)}` }),
+            el('div', { class: 'btn-row' },
+              !v.haggled ? el('button', { type: 'button', class: 'btn btn-amber', text: t('fmHaggle'), onClick: (e) => sendAction('haggle', { idx: it.idx }, { btn: e.currentTarget }) }) : null,
+              el('button', { type: 'button', class: 'btn btn-teal', text: t('fmBuy'), onClick: (e) => sendAction('buy', { idx: it.idx }, { btn: e.currentTarget }) })
+            )
+          ))
+        )
+      );
+    }
+
+    if (ph === 'pitch') {
+      if (isTv) {
+        return el('div', { class: 'fm-auction' },
+          buildWaitingProgress(asNum(v.done_count), asNum(v.total_count, asArr(st.players).length), t('fmPitchStage'), st.players, { gid, ph, round: st.round })
+        );
+      }
+      if (me && me.submitted) return buildPhoneSubmittedCard();
+      const mi = v.my_item || {};
+      const dkN = 'fm_n'; const dk1 = 'fm_1'; const dk2 = 'fm_2';
+      const inN = el('input', { type: 'text', id: 'fm-name', maxlength: 50, value: app.drafts[dkN] || '', onInput: (e) => { app.drafts[dkN] = e.target.value; } });
+      const in1 = el('input', { type: 'text', id: 'fm-f1', maxlength: 90, value: app.drafts[dk1] || '', onInput: (e) => { app.drafts[dk1] = e.target.value; } });
+      const in2 = el('input', { type: 'text', id: 'fm-f2', maxlength: 90, value: app.drafts[dk2] || '', onInput: (e) => { app.drafts[dk2] = e.target.value; } });
+      const btn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('submit') });
+      return el('form', {
+        class: 'card form-stack fm-auction',
+        onSubmit: (e) => {
+          e.preventDefault();
+          sendAction('submit', { name: inN.value.trim(), fact1: in1.value.trim(), fact2: in2.value.trim() }, {
+            btn, onSuccess: () => { delete app.drafts[dkN]; delete app.drafts[dk1]; delete app.drafts[dk2]; }
+          });
+        }
+      },
+        el('div', { class: 'market-card market-card-inline fm-lot-card' },
+          el('span', { class: 'fm-lot-badge', text: lotLabel(0) }),
+          renderFleaArtWithCustom(mi, 'market-art-sm'),
+          el('div', { class: 'market-card-meta' },
+            el('p', { class: 'phone-prompt', text: asStr(mi.desc) }),
+            el('span', { class: `price-tag fm-tag ${v.haggled ? 'is-haggled' : ''}`, text: `$${asNum(mi.price)}` })
+          )
+        ),
+        el('h1', { class: 'section-title', text: t('fmPitchTitle') }),
+        el('div', { class: 'field' }, el('label', { for: 'fm-name', text: t('fmItemName') }), inN),
+        el('div', { class: 'field' }, el('label', { for: 'fm-f1', text: asStr(mi.q1, t('fmFact1')) }), in1),
+        el('div', { class: 'field' }, el('label', { for: 'fm-f2', text: asStr(mi.q2, t('fmFact2')) }), in2),
+        btn
+      );
+    }
+
+    if (ph === 'vote') {
+      if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
+      const fmVoteCap = capCrowdGrid(asArr(v.items), isTv, 12);
+      return el('section', { class: 'card card-accent fm-auction' },
+        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+          el('span', { class: 'pill pill-amber fm-awning-ribbon', text: `🎪 ${t('fmAwningUpTo')}` }),
+          isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('fmDuetHouseNote', '🏪 Duet vs House', '🏪 Dúo vs Casa') }) : null
+        ),
+        el('h1', { class: 'prompt-headline', text: t('fmVotePrompt') }),
+        el('div', { class: `market-grid ${fmVoteCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: fmVoteCap.isCrowd ? 'true' : undefined } },
+          fmVoteCap.visible.map((it, i) => {
+            const isMine = v.my_entry_id && it.id === v.my_entry_id;
+            return el('div', { class: 'market-card fm-lot-card' },
+              el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
+              renderFleaArtWithCustom(it),
+              el('h2', { class: 'section-title', text: asStr(it.name) }),
+              el('p', { class: 'small-note', text: asStr(it.desc) }),
+              it.fact1 ? el('p', { class: 'feed-item', text: asStr(it.fact1) }) : null,
+              it.fact2 ? el('p', { class: 'feed-item', text: asStr(it.fact2) }) : null,
+              el('span', { class: `price-tag fm-tag ${it.haggled || v.haggled ? 'is-haggled' : ''}`, text: `$${asNum(it.price)}` }),
+              !isTv ? el('button', {
+                type: 'button',
+                class: 'btn btn-teal btn-block',
+                disabled: Boolean(isMine || v.can_vote === false),
+                text: t('voteBtn'),
+                onClick: (e) => sendAction('vote', { choice: it.id }, { btn: e.currentTarget })
+              }) : null
+            );
+          }),
+          fmVoteCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${fmVoteCap.overflow}` }) : null
+        ),
+        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+      );
+    }
+
+    if (ph === 'reveal') {
+      const fmRevCap = capCrowdGrid(asArr(v.items), isTv, 12);
+      return el('section', { class: 'card card-amber fm-auction' },
+        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+          isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('fmDuetHouseNote', '🏪 Duet vs House', '🏪 Dúo vs Casa') }) : null
+        ),
+        el('h1', { class: 'prompt-headline', text: t('fmRevealTitle') }),
+        el('div', { class: `market-grid ${fmRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: fmRevCap.isCrowd ? 'true' : undefined } },
+          fmRevCap.visible.map((it, i) => {
+            const votes = asNum(it.votes);
+            const multVal = asNum(it.mult, votes >= 3 ? 3 : (votes >= 1 ? 2 : 1));
+            const twistKey = asStr(it.twist_tag).toLowerCase();
+            const twist = TWIST_META[twistKey] || null;
+            return el('div', { class: 'market-card fm-lot-card is-sold' },
+              el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
+              el('span', { class: `fm-multiplier-badge fm-mult-ribbon is-x${Math.min(3, Math.max(1, multVal))}`, text: `×${multVal}` }),
+              el('span', { class: 'fm-sold-stamp', text: lang === 'es' ? '¡VENDIDO!' : 'SOLD!' }),
+              twist ? el('span', { class: `fm-twist-ribbon is-${twistKey}`, text: `${twist.icon} ${lang === 'es' ? twist.es : twist.en}` }) : null,
+              renderFleaArtWithCustom(it),
+              el('h2', { class: 'section-title', text: asStr(it.name) }),
+              el('span', { class: 'pill pill-teal', text: asStr(it.owner_name, '?') }),
+              el('p', { class: 'small-note', text: `${t('fmBasePrice', { n: asNum(it.base_price) })} → ${t('fmValue', { n: asNum(it.final_value) })}` }),
+              el('span', { class: `price-tag fm-tag ${it.haggled || v.haggled ? 'is-haggled' : ''}`, text: t('fmProfit', { n: `${asNum(it.profit) >= 0 ? '+' : ''}${asNum(it.profit)}` }) }),
+              el('span', { class: 'pill pill-ghost', text: votes === 1 ? t('voteSingle') : t('votesCount', { n: votes }) })
+            );
+          }),
+          fmRevCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${fmRevCap.overflow}` }) : null
+        ),
+        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+      );
+    }
+  }
+
+  /* ---- 8. HOUSEMATE CHAOS ---- */
+  if (gid === 'housemate_chaos') {
+    const isDuet = Boolean(v.is_duet);
+    const buildHcRecBar = (ep) => el('div', { class: 'hc-rec-bar', 'aria-hidden': 'true' },
+      el('span', { class: 'hc-rec-live' }, el('span', { class: 'hc-rec-dot' }), ' REC'),
+      el('span', { class: 'hc-rec-ep', text: `${lang === 'es' ? 'EPISODIO' : 'EPISODE'} ${asNum(ep, 1)}` })
+    );
+
+    if (ph === 'write') {
+      if (isTv) {
+        return el('section', { class: 'card card-coral center-stage hc-cam' },
+          buildHcRecBar(v.episode),
+          el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+            el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+            isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('hcDuetNpcNote', '🎭 Duet + Producer NPC', '🎭 Dúo + NPC Productor') }) : null
+          ),
+          el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+          buildWaitingProgress(asNum(v.done_count), asNum(v.total_count, asArr(st.players).length), t('hcEpisode', { e: asNum(v.episode, 1) }), st.players, { gid, ph, round: v.episode ?? st.round })
+        );
+      }
+      if (me && me.submitted) return buildPhoneSubmittedCard();
+      const dk = `hc_${v.episode ?? st.round}`;
+      const ta = el('textarea', { id: 'hc-text', maxlength: 220, value: app.drafts[dk] || '', onInput: (e) => { app.drafts[dk] = e.target.value; } });
+      const btn = el('button', { type: 'submit', class: 'btn btn-coral btn-xl btn-block', text: t('submit') });
+      const submit = () => {
+        const val = ta.value.trim();
+        if (!val) return;
+        sendAction('submit', { text: val }, { btn, onSuccess: () => { delete app.drafts[dk]; } });
+      };
+      bindImeEnter(ta, submit);
+      const hmIdentity = me || (app.session && app.session.player_id);
+      const hmPortrait = buildHousematePortrait(hmIdentity);
+      const hmMeta = getHousemateMeta(hmIdentity);
+      return el('form', { class: 'card form-stack hc-cam hc-confessional', onSubmit: (e) => { e.preventDefault(); submit(); } },
+        buildHcRecBar(v.episode),
+        el('div', { class: 'housemate-trait-card' },
+          hmPortrait,
+          el('div', { class: 'housemate-trait-info' },
+            el('div', { class: 'badge-row' },
+              el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+              hmMeta ? el('span', { class: 'pill pill-ghost pill-wrap', text: lang === 'es' ? asStr(hmMeta.role_es) : asStr(hmMeta.role_en) }) : null
+            ),
+            el('span', { class: 'pill pill-amber pill-wrap', text: `${t('hcYourTrait')}: ${asStr(v.my_trait)}` }),
+            v.my_trait_rule ? el('p', { class: 'feed-item feed-item-warn', text: asStr(v.my_trait_rule) }) : null,
+            v.my_comeback ? el('p', { class: 'small-note', text: `${t('hcComeback')}: ${asStr(v.my_comeback)}` }) : null
+          )
+        ),
+        isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('hcDuetNpcNote', '🎭 Duet + Producer NPC', '🎭 Dúo + NPC Productor') }) : null,
+        el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
+        el('label', { for: 'hc-text', text: t('hcWriteLabel') }),
+        ta,
+        btn
+      );
+    }
+
+    if (ph === 'vote') {
+      if (!isTv && me && me.submitted) return buildPhoneSubmittedCard();
+      const hcCap = capCrowdGrid(asArr(v.entries), isTv, 12);
+      return el('section', { class: 'card card-coral hc-cam' },
+        buildHcRecBar(v.episode),
+        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+          el('span', { class: 'pill pill-coral', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+          isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet', text: tr('hcDuetNpcNote', '🎭 Duet + NPC', '🎭 Dúo + NPC') }) : null
+        ),
+        el('h1', { class: 'prompt-headline', text: asStr(v.prompt) }),
+        el('div', { class: `options-grid ${hcCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: hcCap.isCrowd ? 'true' : undefined } },
+          hcCap.visible.map((e) => {
+            const isSelf = app.session && e.player_id === app.session.player_id;
+            const entryPortrait = buildHousematePortrait(e.player_id || e.player_name, 'housemate-art-sm');
+            return el('div', { class: 'option-card hc-confessional' },
+              el('div', { class: 'housemate-entry-head' },
+                entryPortrait,
+                el('span', { class: 'pill pill-peri', text: asStr(e.player_name) })
+              ),
+              el('p', { class: 'option-text', text: asStr(e.text) }),
+              e.comeback ? el('p', { class: 'small-note', text: `“${asStr(e.comeback)}”` }) : null,
+              !isTv && !isSelf ? el('div', { class: 'btn-row' },
+                el('button', { type: 'button', class: 'btn btn-coral hc-voteout-btn', disabled: v.can_vote === false, text: t('hcVoteOut'), onClick: (ev) => sendAction('vote', { choice: e.player_id }, { btn: ev.currentTarget }) }),
+                el('button', { type: 'button', class: 'btn btn-amber hc-bravo-btn', text: t('hcBravo'), onClick: (ev) => sendAction('bravo', { choice: e.player_id }, { btn: ev.currentTarget }) })
+              ) : null
+            );
+          }),
+          hcCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${hcCap.overflow}` }) : null
+        ),
+        isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null
+      );
+    }
+
+    if (ph === 'boomerang') {
+      const elimName = asStr(v.eliminated_name, '?');
+      const elimPlayer = asArr(st.players).find((p) => asStr(p.name) === elimName);
+      const elimPortrait = elimName && elimName !== '—' && elimName !== '?'
+        ? buildHousematePortrait(elimPlayer || elimName, 'housemate-art-lg')
+        : null;
+      const allianceLabel = Array.isArray(v.alliance_names)
+        ? v.alliance_names.map(asStr).filter(Boolean).join(' & ')
+        : asStr(v.alliance_names).trim();
+      const hcRevCap = capCrowdGrid(asArr(v.entries), isTv, 12);
+      return el('section', { class: 'card card-coral center-stage hc-cam hc-boomerang-card as-boomerang' },
+        buildHcRecBar(v.episode),
+        isTv ? buildSplashBanner('splash_03_plot_twist') : null,
+        el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+          buildBoomerangCrestSvg(lang),
+          el('span', { class: 'pill pill-amber', text: t('hcEpisode', { e: asNum(v.episode, 1) }) })
+        ),
+        elimPortrait ? el('div', { class: 'housemate-spotlight as-stamp' }, elimPortrait) : null,
+        el('h1', { class: 'prompt-headline', text: t('hcEliminated', { name: elimName }) }),
+        el('p', { class: 'subtitle', text: `${asStr(v.eliminated_trait)} · ${asStr(v.comeback_title)}` }),
+        allianceLabel ? el('div', { class: 'hc-alliance-banner' },
+          el('span', { class: 'pill pill-teal', text: `🤝 ${tr('hcAllianceBonus', 'Mutual Alliance Bonus: {names}', 'Bono de Alianza Mutua: {names}', { names: allianceLabel })}` })
+        ) : null,
+        v.bravo_winner ? el('span', { class: 'pill pill-lime', text: `★ ${t('hcBravoWinner', { name: asStr(v.bravo_winner) })}` }) : null,
+        el('ol', { class: `${isTv ? 'standings-strip' : 'standings-list'} ${hcRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: hcRevCap.isCrowd ? 'true' : undefined } },
+          hcRevCap.visible.map((e) => el('li', { class: 'standing-row' },
+            el('span', { class: 'standing-name', text: asStr(e.player_name) }),
+            el('span', { class: 'pill pill-coral', text: asNum(e.votes) === 1 ? t('voteSingle') : t('hcVotesOut', { n: asNum(e.votes) }) }),
+            el('span', { class: 'pill pill-amber', text: `★ ${asNum(e.bravos)}` })
+          )),
+          hcRevCap.overflow > 0 ? el('li', { class: 'crowd-more-pill', text: `+${hcRevCap.overflow}` }) : null
+        ),
+        isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null
+      );
+    }
+  }
+
+  /* ---- 9. SORT SPRINT ---- */
+  if (gid === 'sort_sprint') {
+    const buildHazardBar = () => el('div', { class: 'sp-hazard-bar', 'aria-hidden': 'true' });
+    const liveStreak = asNum(v.streak, asNum(v.longest_streak, 0));
+    if (ph === 'place') {
+      const placed = asArr(v.placed);
+      const canPlace = !isTv && Boolean(v.is_my_turn);
+      const trackChildren = [];
+      for (let i = 0; i <= placed.length; i++) {
+        if (canPlace) {
+          trackChildren.push(el('button', {
+            type: 'button',
+            class: 'sort-insert-btn sp-drop-btn',
+            text: t('ssPlaceHere'),
+            onClick: (e) => sendAction('place', { pos: i }, { btn: e.currentTarget })
+          }));
+        }
+        if (i < placed.length) {
+          trackChildren.push(el('div', { class: 'sort-item sp-crate' }, el('span', { text: `${i + 1}. ${asStr(placed[i].text)}` })));
+        }
+      }
+      return el('section', { class: 'card card-teal sp-factory' },
+        buildHazardBar(),
+        el('div', { class: 'badge-row' },
+          el('span', { class: 'pill pill-teal', text: t('ssActiveTeam', { team: asStr(v.active_team_name, '?') }) }),
+          el('span', { class: 'pill pill-ghost', text: t('ssRemaining', { n: asNum(v.remaining_count) }) }),
+          liveStreak >= 3 ? el('span', { class: 'pill pill-coral sp-streak-badge sp-streak-fire', text: `🔥 ${t('ssStreakFire', { n: liveStreak })}` }) : null
+        ),
+        el('h1', { class: 'prompt-headline', text: asStr(v.category) }),
+        el('div', { class: 'card card-amber center-stage sp-crane-card', style: { paddingBlock: '0.9rem' } },
+          el('span', { class: 'pill pill-amber', text: t('ssCurrentItem') }),
+          el('p', { class: 'phone-prompt', text: asStr(v.current_item) })
+        ),
+        !isTv ? el('p', { class: 'subtitle', style: { textAlign: 'center' }, text: canPlace ? t('ssYourTurn') : t('ssWatchTeam', { team: asStr(v.active_team_name, '?') }) }) : null,
+        el('div', { class: 'muted', text: `▲ ${asStr(v.low_label)}` }),
+        el('div', { class: 'sort-track sp-belt' }, trackChildren),
+        el('div', { class: 'muted', text: `▼ ${asStr(v.high_label)}` }),
+        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+      );
+    }
+    if (ph === 'reveal') {
+      const revStreak = asNum(v.longest_streak, 0);
+      return el('section', { class: 'card card-amber sp-factory' },
+        buildHazardBar(),
+        el('div', { class: 'badge-row' },
+          el('span', { class: 'pill pill-teal', text: asStr(v.active_team_name) }),
+          el('span', { class: 'pill pill-lime', text: t('ssStreak', { n: revStreak }) }),
+          revStreak >= 3 ? el('span', { class: 'pill pill-coral sp-streak-badge sp-streak-fire', text: `🔥 ${t('ssStreakFire', { n: revStreak })}` }) : null,
+          el('span', { class: 'pill pill-amber', text: t('ssTeamPoints', { n: asNum(v.team_points) }) })
+        ),
+        el('h1', { class: 'prompt-headline', text: asStr(v.category) }),
+        el('div', { class: 'sort-track sp-belt' },
+          asArr(v.placed).map((it) => el('div', { class: `sort-item sp-crate ${it.in_order ? 'is-good' : 'is-bad'}` },
+            el('span', { text: `${it.in_order ? '✅' : '❌'} ${asStr(it.text)}` }),
+            el('span', { class: 'pill pill-ghost', text: `#${asNum(it.true_rank)}` })
+          ))
+        ),
+        isTv ? buildHostQuipBubble(gid, ph, st.round) : null
+      );
+    }
+  }
+
+  /* ---- 10. CHORES FROM HELL ---- */
+  if (gid === 'chores_from_hell') {
+    const fScore = asNum(v.family_score);
+    const fGoal = Math.max(1, asNum(v.family_goal, 100));
+    const pct = Math.max(0, Math.min(100, (fScore / fGoal) * 100));
+    const alarmActive = ph === 'day' && Boolean(v.selfish_alert);
+    const buildCheckerBar = () => el('div', { class: 'ch-checker-bar', 'aria-hidden': 'true' });
+    const meterBlock = el('div', { id: 'ch-thermo-wrap', class: `chore-meter-wrap ch-thermo-wrap ${alarmActive ? 'ch-alarm-active' : ''}` },
+      el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
+        el('span', { class: 'pill pill-lime', text: t('cfFamilyMeter') }),
+        el('strong', { id: 'ch-family-text', class: 'progress-stat', style: { fontSize: '1.2rem' }, text: `${fScore} / ${fGoal}` }),
+        el('span', { class: 'ch-siren-badge-wrap' },
+          buildSirenImpSvg(alarmActive),
+          el('span', { id: 'ch-selfish-count', class: 'pill pill-coral', text: t('cfSelfishCount', { n: asNum(v.selfish_count) }) })
+        )
+      ),
+      el('progress', { id: 'ch-family-meter', class: 'native-meter visually-hidden', value: fScore, max: fGoal }),
+      el('div', { class: 'progress-bar-lg', style: { maxInlineSize: '100%' } },
+        el('div', { id: 'ch-family-fill', class: `progress-bar-fill ${pct >= 100 ? 'is-success' : 'is-warn'}`, style: { inlineSize: `${pct}%` } })
+      ),
+      el('div', { id: 'ch-selfish-banner', class: 'selfish-banner', role: 'alert', hidden: !alarmActive },
+        buildSirenImpSvg(true),
+        ` ${t('cfSelfishAlert')}`
+      )
+    );
+
+    if (ph === 'day') {
+      if (isTv) {
+        const feedItems = asArr(v.recent_feed);
+        const choreTvArt = buildChoreArt(String(asNum(v.day_num, 1)), 'chore-art-tv');
+        return el('section', { class: 'card card-accent ch-fridge' },
+          buildCheckerBar(),
+          el('div', { class: 'chore-day-header' },
+            el('div', { class: 'chore-day-meta' },
+              el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) })),
+              el('h1', { class: 'stage-title', text: gameTitle(gid) })
+            ),
+            choreTvArt
+          ),
+          meterBlock,
+          el('h2', { class: 'section-title', text: t('cfRecentFeed') }),
+          el('ul', { id: 'ch-recent-feed', class: 'clue-feed' },
+            feedItems.length
+              ? feedItems.map((it) => el('li', { class: 'feed-item feed-item-warn', text: typeof it === 'string' ? it : asStr(it && (it.text || `${asStr(it.name)} ${asStr(it.kind)}`)) }))
+              : el('li', { class: 'muted', text: t('cfNoFeed') })
+          ),
+          buildHostQuipBubble(gid, ph, v.day_num ?? st.round)
+        );
+      }
+      const task = v.my_task || {};
+      const stask = v.selfish_task || null;
+      const pclue = v.partner_clue || null;
+      let taskWidget = el('p', { class: 'muted', text: t('waitingOthers') });
+      if (task.id) {
+        if (task.kind === 'tap_seq') {
+          const rawSeq = Array.isArray(task.seq) ? task.seq : asStr(task.seq).split(/[,|]+/).map((s) => s.trim()).filter(Boolean);
+          const expected = rawSeq.map(String);
+          if (!app.choreSeqProgress[task.id]) {
+            const display = [...expected];
+            if (display.length > 1) {
+              let h = 0;
+              const tid = asStr(task.id);
+              for (let i = 0; i < tid.length; i++) h = (h * 31 + tid.charCodeAt(i)) >>> 0;
+              for (let i = display.length - 1; i > 0; i--) {
+                h = (h * 1664525 + 1013904223) >>> 0;
+                const j = h % (i + 1);
+                const tmp = display[i]; display[i] = display[j]; display[j] = tmp;
+              }
+              if (display.every((x, i) => x === expected[i])) display.push(display.shift());
+            }
+            app.choreSeqProgress[task.id] = { step: 0, display };
+          }
+          const prog = app.choreSeqProgress[task.id];
+          const statusLine = el('p', { class: 'small-note', text: t('cfSeqHint', { done: prog.step, total: expected.length }) });
+          const btns = [];
+          const seqWrap = el('div', { class: 'seq-grid' });
+          prog.display.forEach((lbl) => {
+            const b = el('button', {
+              type: 'button',
+              class: `btn btn-peri seq-btn ${expected.slice(0, prog.step).includes(lbl) ? 'is-hit' : ''}`,
+              text: lbl,
+              onClick: () => {
+                if (lbl === expected[prog.step]) {
+                  prog.step++;
+                  b.classList.add('is-hit');
+                  statusLine.textContent = t('cfSeqHint', { done: prog.step, total: expected.length });
+                  if (prog.step >= expected.length) {
+                    sendAction('complete_task', { task_id: task.id, code: '' }, { onSuccess: () => delete app.choreSeqProgress[task.id] });
+                  }
+                } else {
+                  prog.step = 0;
+                  btns.forEach((x) => x.classList.remove('is-hit'));
+                  statusLine.textContent = t('cfWrongStep');
+                  seqWrap.classList.remove('is-shaking');
+                  void seqWrap.offsetWidth;
+                  seqWrap.classList.add('is-shaking');
+                }
+              }
+            });
+            btns.push(b);
+            seqWrap.appendChild(b);
+          });
+          taskWidget = el('div', { class: 'form-stack' }, statusLine, seqWrap);
+        } else {
+          const dk = `ch_${task.id}`;
+          const codeIn = el('input', {
+            type: 'text',
+            id: 'ch-code-in',
+            maxlength: 30,
+            autocomplete: 'off',
+            value: app.drafts[dk] || '',
+            placeholder: t('cfCodeInput'),
+            onInput: (e) => { app.drafts[dk] = e.target.value; }
+          });
+          const btn = el('button', { type: 'submit', class: 'btn btn-teal btn-xl btn-block', text: t('cfComplete') });
+          const submit = () => sendAction('complete_task', { task_id: task.id, code: codeIn.value.trim() }, { btn, onSuccess: () => { delete app.drafts[dk]; } });
+          bindImeEnter(codeIn, submit);
+          taskWidget = el('form', { class: 'form-stack', onSubmit: (e) => { e.preventDefault(); submit(); } },
+            task.kind === 'partner_handoff' && task.target_name ? el('div', { class: 'feed-item feed-item-warn' }, el('strong', { text: t('cfRelayHint', { name: asStr(task.target_name) }) })) : null,
+            task.kind === 'word_code' && task.code ? el('div', { class: 'secret-code-box', text: asStr(task.code) }) : null,
+            task.hint ? el('p', { class: 'small-note', text: asStr(task.hint) }) : null,
+            el('label', { for: 'ch-code-in', text: t('cfCodeInput') }),
+            codeIn,
+            btn
+          );
+        }
+      }
+      const clueBox = el('div', { id: 'ch-partner-clue-box', class: 'feed-item', hidden: !(pclue && pclue.code) },
+        el('strong', { id: 'ch-partner-clue-text', text: pclue && pclue.code ? `${t('cfPartnerClue', { name: asStr(pclue.from_name, '?') })} ${asStr(pclue.code)}` : '' })
+      );
+      return el('section', { class: 'form-stack ch-fridge' },
+        el('div', { class: 'card' }, buildCheckerBar(), el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) }), meterBlock),
+        el('div', { class: 'card card-teal ch-sticky-chore' },
+          el('span', { class: 'pill pill-teal', text: t('cfYourChore') }),
+          buildChoreArt(asStr(task.id || task.title || asNum(v.day_num, 1)), 'chore-art-phone'),
+          el('h1', { class: 'phone-prompt', text: asStr(task.title, t('waitingOthers')) }),
+          clueBox,
+          taskWidget
+        ),
+        stask && stask.id ? el('div', { class: 'card card-coral ch-devil-slip' },
+          el('span', { class: 'pill pill-coral ch-siren-badge-wrap' }, buildSirenImpSvg(true), ` ${t('cfSelfishOffer')}`),
+          el('p', { class: 'subtitle', text: asStr(stask.title) }),
+          el('button', { type: 'button', class: 'btn btn-coral btn-xl btn-block', text: t('cfDoSelfish', { n: asNum(stask.reward, 300) }), onClick: (e) => sendAction('do_selfish', { task_id: stask.id }, { btn: e.currentTarget }) })
+        ) : null
+      );
+    }
+
+    if (ph === 'day_summary') {
+      return el('section', { class: `card ${v.survived ? 'card-teal' : 'card-coral'} center-stage ch-fridge` },
+        buildCheckerBar(),
+        el('div', { class: 'big-emoji', text: v.survived ? '🎉' : '💥' }),
+        el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) }),
+        el('h1', { class: 'stage-title', text: v.survived ? t('cfSurvived') : t('cfFailed') }),
+        meterBlock,
+        el('div', { class: 'badge-row' },
+          v.mvp_name ? el('span', { class: 'pill pill-lime', text: t('cfMvp', { name: asStr(v.mvp_name) }) }) : null,
+          v.selfish_name ? el('span', { class: 'pill pill-coral', text: t('cfMostSelfish', { name: asStr(v.selfish_name) }) }) : null
+        ),
+        isTv ? buildHostQuipBubble(gid, ph, v.day_num ?? st.round) : null
+      );
+    }
+  }
+
+  /* ---- 11. DREAM DECK ---- */
+  if (gid === 'dream_deck') {
+    const roundNum = asNum(st.round, 1);
+    const buildClueBanner = (clueText, storytellerName, rightMeta = null) =>
+      el('div', { class: 'dream-clue-banner' },
+        el('div', { class: 'dream-clue-meta' },
+          el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${t('drmStoryteller')}: ${asStr(storytellerName, '?')}`),
+          rightMeta
+        ),
+        el('p', { class: 'dream-clue-text', text: `“${asStr(clueText)}”` })
+      );
+
+    const buildProgressInline = (done, total, i18nKey, compact = false) => {
+      const safeTotal = Math.max(1, asNum(total, 1));
+      const pct = Math.max(0, Math.min(100, (asNum(done) / safeTotal) * 100));
+      return el('div', { class: `dream-progress-wrap ${compact ? 'is-compact' : ''}` },
+        el('div', { id: 'dd-progress-bar', class: `progress-bar-lg ${compact ? 'dream-progress-bar-sm' : ''}`, role: 'progressbar', 'aria-valuenow': asNum(done), 'aria-valuemin': 0, 'aria-valuemax': asNum(total) },
+          el('div', { id: 'dd-progress-fill', class: `progress-bar-fill ${asNum(done) >= asNum(total) && asNum(total) > 0 ? 'is-success' : ''}`, style: { inlineSize: `${pct}%` } })
+        ),
+        el('span', { id: 'dd-progress-text', class: compact ? 'pill pill-teal dream-progress-pill' : 'progress-stat', 'aria-live': 'polite', text: t(i18nKey, { done: asNum(done), total: asNum(total) }) })
+      );
+    };
+
+    const buildHandGrid = (hand, interactive, selectedIdx, onPick) =>
+      el('div', { class: 'dream-hand-grid gs-stagger', role: interactive ? 'group' : undefined },
+        asArr(hand).map((card) => {
+          const idx = asNum(card.idx);
+          const isPicked = interactive && selectedIdx !== null && Number(selectedIdx) === idx;
+          const whisper = asStr(card.whisper);
+          const cardInfo = { image: asStr(card.image), whisper, num: null };
+          const inner = [
+            el('div', { class: 'dream-card-art-wrap' },
+              buildDreamCardImg(card.image, whisper || t('drmCardNum', { n: idx + 1 }), 'dream-card-img'),
+              isPicked ? el('span', { class: 'dream-picked-badge', 'aria-hidden': 'true', text: '✓' }) : null
+            ),
+            whisper ? el('span', { class: 'dream-card-whisper', text: whisper }) : null
+          ];
+          return el('div', { class: `dream-hand-slot ${isPicked ? 'is-picked' : ''}`, dataset: { cardIdx: String(idx) } },
+            interactive
+              ? el('button', { type: 'button', class: 'dream-hand-card', 'aria-pressed': isPicked ? 'true' : 'false', onClick: () => onPick(idx, card) }, inner)
+              : el('div', { class: 'dream-hand-card is-readonly' }, inner),
+            buildDreamZoomBtn(cardInfo)
+          );
+        })
+      );
+
+    const syncHandSelection = (gridEl, pickedIdx, previewEl, pickedCard) => {
+      gridEl.querySelectorAll('.dream-hand-slot').forEach((slot) => {
+        const match = Number(slot.dataset.cardIdx) === Number(pickedIdx);
+        slot.classList.toggle('is-picked', match);
+        const btn = slot.querySelector('.dream-hand-card');
+        if (btn) btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        const wrap = slot.querySelector('.dream-card-art-wrap');
+        const oldBadge = wrap ? wrap.querySelector('.dream-picked-badge') : null;
+        if (match && wrap && !oldBadge) wrap.appendChild(el('span', { class: 'dream-picked-badge', 'aria-hidden': 'true', text: '✓' }));
+        else if (!match && oldBadge) oldBadge.remove();
+      });
+      if (previewEl) {
+        const w = pickedCard ? asStr(pickedCard.whisper) : '';
+        previewEl.textContent = w ? `“${w}”` : '';
+        previewEl.hidden = !w;
+      }
+    };
+
+    const buildDecorativeFan = () =>
+      el('div', { class: 'dream-fan-stage', 'aria-hidden': 'true' },
+        el('div', { class: 'dream-fan-card is-left' },
+          svgEl('svg', { viewBox: '0 0 120 166', class: 'dream-back-svg' },
+            svgEl('rect', { x: 4, y: 4, width: 112, height: 158, rx: 6, fill: '#1b1917', stroke: '#f7b731', 'stroke-width': 3 }),
+            svgEl('rect', { x: 12, y: 12, width: 96, height: 142, rx: 3, fill: 'none', stroke: 'rgba(246,241,231,0.35)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }),
+            svgEl('circle', { cx: 60, cy: 83, r: 22, fill: 'none', stroke: '#d4ff3f', 'stroke-width': 2 }),
+            svgEl('path', { d: 'M60 51l6 20 20 6-20 6-6 20-6-20-20-6 20-6z', fill: '#f7b731' })
+          )
+        ),
+        el('div', { class: 'dream-fan-card is-center' },
+          svgEl('svg', { viewBox: '0 0 120 166', class: 'dream-back-svg' },
+            svgEl('rect', { x: 4, y: 4, width: 112, height: 158, rx: 6, fill: '#221f1c', stroke: '#d4ff3f', 'stroke-width': 3.5 }),
+            svgEl('rect', { x: 12, y: 12, width: 96, height: 142, rx: 3, fill: 'none', stroke: '#f7b731', 'stroke-width': 1.8 }),
+            svgEl('path', { d: 'M72 56a28 28 0 1 0 0 54 22 22 0 1 1 0-54z', fill: '#f7b731', stroke: '#070606', 'stroke-width': 2 }),
+            svgEl('circle', { cx: 78, cy: 52, r: 4, fill: '#d4ff3f' }),
+            svgEl('circle', { cx: 88, cy: 70, r: 2.6, fill: '#f6f1e7' }),
+            svgEl('circle', { cx: 38, cy: 118, r: 3, fill: '#f04e23' })
+          )
+        ),
+        el('div', { class: 'dream-fan-card is-right' },
+          svgEl('svg', { viewBox: '0 0 120 166', class: 'dream-back-svg' },
+            svgEl('rect', { x: 4, y: 4, width: 112, height: 158, rx: 6, fill: '#1b1917', stroke: '#f04e23', 'stroke-width': 3 }),
+            svgEl('rect', { x: 12, y: 12, width: 96, height: 142, rx: 3, fill: 'none', stroke: 'rgba(246,241,231,0.35)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }),
+            svgEl('polygon', { points: '60,44 82,83 60,122 38,83', fill: 'none', stroke: '#f04e23', 'stroke-width': 2.5 }),
+            svgEl('circle', { cx: 60, cy: 83, r: 10, fill: '#f6f1e7' })
+          )
+        )
+      );
+
+    if (ph === 'clue') {
+      const deckPill = el('span', { class: 'pill pill-ghost', text: t('drmDeckCount', { n: asNum(v.deck_count) }) });
+      if (isTv) {
+        return el('section', { class: 'card card-amber dream-stage-card drm-velvet-stage center-stage' },
+          el('div', { class: 'badge-row', style: { justifyContent: 'center' } }, el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${t('drmStoryteller')}`), deckPill),
+          buildDecorativeFan(),
+          el('h1', { class: 'prompt-headline', text: t('drmWaitClue', { name: asStr(v.storyteller_name, '?') }) }),
+          buildHostQuipBubble(gid, ph, roundNum),
+          buildPlayerChips(st.players, false, true)
+        );
+      }
+      const hand = asArr(v.hand);
+      if (!v.is_storyteller) {
+        return el('section', { class: 'form-stack dream-phone-shell drm-velvet-stage' },
+          el('div', { class: 'card card-accent center-stage dream-compact-card' },
+            el('div', { class: 'badge-row', style: { justifyContent: 'center' } }, el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${asStr(v.storyteller_name, '?')}`), deckPill),
+            el('h1', { class: 'phone-prompt', text: t('drmWaitClue', { name: asStr(v.storyteller_name, '?') }) }),
+            el('p', { class: 'small-note', text: t('drmWaitClueSub') })
+          ),
+          hand.length ? buildHandGrid(hand, false, null, null) : null
+        );
+      }
+      const cardDraftKey = `dd_card_${roundNum}`;
+      const clueDraftKey = `dd_clue_${roundNum}`;
+      let selectedIdx = app.drafts[cardDraftKey] !== undefined ? Number(app.drafts[cardDraftKey]) : null;
+      if (selectedIdx !== null && !hand.some((c) => asNum(c.idx) === selectedIdx)) selectedIdx = null;
+      const pickedInit = selectedIdx !== null ? hand.find((c) => asNum(c.idx) === selectedIdx) : null;
+      const previewEl = el('p', { class: 'dream-picked-whisper', hidden: !(pickedInit && pickedInit.whisper), text: pickedInit && pickedInit.whisper ? `“${asStr(pickedInit.whisper)}”` : '' });
+      const errBox = el('div', { class: 'field-error', role: 'alert', hidden: true });
+      const clueIn = el('input', {
+        type: 'text', id: 'dd-clue-input', maxlength: 100, autocomplete: 'off',
+        value: asStr(app.drafts[clueDraftKey]), placeholder: t('drmCluePlaceholder'),
+        onInput: (e) => { app.drafts[clueDraftKey] = e.target.value; clueIn.removeAttribute('aria-invalid'); errBox.hidden = true; }
+      });
+      const submitBtn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('drmSendClue') });
+      const handGrid = buildHandGrid(hand, true, selectedIdx, (idx, card) => { selectedIdx = idx; app.drafts[cardDraftKey] = idx; errBox.hidden = true; syncHandSelection(handGrid, idx, previewEl, card); });
+      const doSubmit = () => {
+        const clue = clueIn.value.trim();
+        if (selectedIdx === null) { errBox.hidden = false; errBox.textContent = t('drmNeedCard'); return; }
+        if (!clue) { errBox.hidden = false; errBox.textContent = t('drmNeedClue'); clueIn.setAttribute('aria-invalid', 'true'); clueIn.focus(); return; }
+        errBox.hidden = true;
+        clueIn.removeAttribute('aria-invalid');
+        sendAction('submit_clue', { card_idx: Number(selectedIdx), clue }, { btn: submitBtn, onSuccess: () => { delete app.drafts[cardDraftKey]; delete app.drafts[clueDraftKey]; } });
+      };
+      bindImeEnter(clueIn, doSubmit);
+      return el('section', { class: 'form-stack dream-phone-shell drm-velvet-stage' },
+        el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } }, el('span', { class: 'pill pill-amber' }, buildDreamMoonSvg(), ` ${t('drmStorytellerYou')}`), deckPill),
+        el('h1', { class: 'phone-prompt', text: t('drmPickCardClue') }),
+        handGrid,
+        el('form', { class: 'card form-stack dream-clue-form', onSubmit: (e) => { e.preventDefault(); doSubmit(); } },
+          previewEl,
+          el('div', { class: 'field' }, el('label', { for: 'dd-clue-input', text: t('drmClueLabel') }), clueIn),
+          errBox,
+          submitBtn
+        )
+      );
+    }
+
+    if (ph === 'decoy') {
+      const subCount = asNum(v.submitted_count);
+      const needCount = asNum(v.needed_count);
+      if (isTv) {
+        return el('section', { class: 'card card-accent dream-stage-card drm-velvet-stage center-stage' },
+          buildClueBanner(v.clue, v.storyteller_name),
+          el('h1', { class: 'section-title', text: t('drmWaitDecoys') }),
+          buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false),
+          buildHostQuipBubble(gid, ph, roundNum),
+          buildPlayerChips(st.players, true, true)
+        );
+      }
+      if (v.is_storyteller || v.has_submitted) return buildPhoneSubmittedCard(t('drmDecoySent'));
+      if (v.is_decoy_submitter === false) {
+        return el('section', { class: 'card card-accent center-stage form-stack drm-velvet-stage' },
+          el('div', { class: 'big-emoji', text: '🌙' }),
+          buildClueBanner(v.clue, v.storyteller_name),
+          el('h1', { class: 'phone-prompt', text: t('drmCircleWait') }),
+          buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false)
+        );
+      }
+      const hand = asArr(v.hand);
+      const decoyDraftKey = `dd_decoy_${roundNum}`;
+      let selectedIdx = app.drafts[decoyDraftKey] !== undefined ? Number(app.drafts[decoyDraftKey]) : null;
+      if (selectedIdx !== null && !hand.some((c) => asNum(c.idx) === selectedIdx)) selectedIdx = null;
+      const pickedInit = selectedIdx !== null ? hand.find((c) => asNum(c.idx) === selectedIdx) : null;
+      const previewEl = el('p', { class: 'dream-picked-whisper', hidden: !(pickedInit && pickedInit.whisper), text: pickedInit && pickedInit.whisper ? `“${asStr(pickedInit.whisper)}”` : '' });
+      const errBox = el('div', { class: 'field-error', role: 'alert', hidden: true });
+      const playBtn = el('button', {
+        type: 'button', class: 'btn btn-primary btn-xl btn-block', text: t('drmPlayDecoy'),
+        onClick: () => {
+          if (selectedIdx === null) { errBox.hidden = false; errBox.textContent = t('drmNeedCard'); return; }
+          errBox.hidden = true;
+          sendAction('submit_decoy', { card_idx: Number(selectedIdx) }, { btn: playBtn, onSuccess: () => { delete app.drafts[decoyDraftKey]; } });
+        }
+      });
+      const handGrid = buildHandGrid(hand, true, selectedIdx, (idx, card) => { selectedIdx = idx; app.drafts[decoyDraftKey] = idx; errBox.hidden = true; syncHandSelection(handGrid, idx, previewEl, card); });
+      return el('section', { class: 'form-stack dream-phone-shell drm-velvet-stage' },
+        buildClueBanner(v.clue, v.storyteller_name, buildProgressInline(subCount, needCount, 'drmProgressSubmitted', true)),
+        el('h1', { class: 'phone-prompt', text: t('drmPickDecoy') }),
+        handGrid,
+        el('div', { class: 'card form-stack dream-action-bar' }, previewEl, errBox, playBtn)
+      );
+    }
+
+    if (ph === 'vote') {
+      const tableCards = asArr(v.table_cards);
+      const voteCap = capCrowdGrid(tableCards, isTv, 12);
+      const shownVoteCards = voteCap.visible;
+      const voteCount = asNum(v.votes_count);
+      const needCount = asNum(v.needed_count);
+      const canVote = !isTv && !v.is_storyteller && !v.has_voted;
+      const gallery = el('div', {
+        class: `dream-gallery gs-stagger ${isTv ? 'dream-gallery-tv' : 'dream-gallery-phone'} ${voteCap.isCrowd ? 'crowd-grid' : ''}`.trim(),
+        dataset: { count: String(shownVoteCards.length), crowd: voteCap.isCrowd ? 'true' : undefined }
+      },
+        shownVoteCards.map((card, idx) => {
+          const num = idx + 1;
+          const isMine = !isTv && Boolean(card.is_mine);
+          const cardInfo = { image: asStr(card.image), num, whisper: '', ownerLabel: isMine ? t('drmYourCard') : '' };
+          return el('div', { class: 'dream-table-slot' },
+            el('div', { class: `dream-card-frame ${isMine ? 'is-mine' : ''}`.trim() },
+              buildDreamCardImg(card.image, t('drmCardNum', { n: num }), 'dream-card-img'),
+              el('span', { class: 'dream-num-stamp', text: `#${num}` }),
+              isMine ? el('span', { class: 'dream-mine-stamp', text: t('drmYourCard') }) : null,
+              buildDreamZoomBtn(cardInfo)
+            ),
+            canVote ? el('button', {
+              type: 'button',
+              class: isMine ? 'btn btn-ghost btn-block dream-vote-btn' : 'btn btn-peri btn-block dream-vote-btn',
+              disabled: isMine,
+              text: isMine ? t('drmYourCard') : t('drmVoteBtn', { n: num }),
+              onClick: (e) => sendAction('vote', { choice: card.id }, { btn: e.currentTarget })
+            }) : null
+          );
+        }),
+        voteCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${voteCap.overflow}` }) : null
+      );
+      if (isTv) {
+        return el('section', { class: 'card card-accent dream-stage-card dream-tv-board drm-velvet-stage' },
+          buildClueBanner(v.clue, v.storyteller_name, buildProgressInline(voteCount, needCount, 'drmProgressVotes', true)),
+          gallery
+        );
+      }
+      return el('section', { class: 'form-stack dream-phone-shell drm-velvet-stage' },
+        buildClueBanner(v.clue, v.storyteller_name, buildProgressInline(voteCount, needCount, 'drmProgressVotes', true)),
+        v.is_storyteller
+          ? el('p', { class: 'pill pill-amber pill-wrap dream-status-pill' }, buildDreamMoonSvg(), ` ${t('drmStorytellerWaitVote')}`)
+          : v.has_voted
+            ? el('p', { class: 'pill pill-lime pill-wrap dream-status-pill', text: `✓ ${t('drmVoted')}` })
+            : el('h1', { class: 'phone-prompt', text: t('drmVotePrompt') }),
+        gallery
+      );
+    }
+
+    if (ph === 'reveal') {
+      const tableCards = asArr(v.table_cards);
+      const revCap = capCrowdGrid(tableCards, isTv, 12, (c) => Boolean(c.is_storyteller));
+      const shownRevCards = revCap.visible;
+      const deltas = asArr(v.round_deltas);
+      const outcomeMap = {
+        sweet: { cls: 'is-sweet', svgIcon: buildDreamSparkSvg, label: t('drmOutcomeSweet') },
+        all: { cls: 'is-miss', icon: '😅', label: t('drmOutcomeAll') },
+        none: { cls: 'is-miss', icon: '🌫️', label: t('drmOutcomeNone') },
+        duo_hit: { cls: 'is-sweet', svgIcon: buildDreamSparkSvg, label: t('drmOutcomeDuoHit') },
+        duo_miss: { cls: 'is-miss', icon: '🌑', label: t('drmOutcomeDuoMiss') }
+      };
+      const out = outcomeMap[asStr(v.outcome)] || outcomeMap.sweet;
+      const gallery = el('div', {
+        class: `dream-gallery dream-gallery-reveal gs-stagger ${isTv ? 'dream-gallery-tv' : 'dream-gallery-phone'} ${revCap.isCrowd ? 'crowd-grid' : ''}`.trim(),
+        dataset: { count: String(shownRevCards.length), crowd: revCap.isCrowd ? 'true' : undefined }
+      },
+        shownRevCards.map((card, idx) => {
+          const num = idx + 1;
+          const isSt = Boolean(card.is_storyteller);
+          const isPh = Boolean(card.is_phantom);
+          const votes = asArr(card.votes);
+          const vc = asNum(card.vote_count, votes.length);
+          const ownerText = isPh ? t('drmPhantom') : asStr(card.owner_name, '?');
+          const voteText = vc === 0 ? t('drmNoVotes') : (vc === 1 ? t('voteSingle') : t('votesCount', { n: vc }));
+          const frameCls = ['dream-card-frame'];
+          if (isSt) frameCls.push('is-storyteller-win', 'as-stamp');
+          if (isPh) frameCls.push('is-phantom');
+          return el('div', { class: 'dream-table-slot dream-reveal-slot' },
+            el('div', { class: frameCls.join(' ') },
+              buildDreamCardImg(card.image, t('drmCardNum', { n: num }), 'dream-card-img'),
+              el('span', { class: 'dream-num-stamp', text: `#${num}` }),
+              isSt ? el('span', { class: 'dream-crown-badge', title: t('drmStoryteller') }, buildDreamCrownSvg()) : null,
+              isPh ? el('span', { class: 'dream-phantom-stamp', text: `👻 ${t('drmPhantom')}` }) : null,
+              buildDreamZoomBtn({ image: asStr(card.image), num, whisper: '', ownerLabel: ownerText, isStoryteller: isSt, isPhantom: isPh, voteSummary: voteText })
+            ),
+            el('div', { class: 'dream-reveal-meta' },
+              isSt
+                ? el('span', { class: 'pill pill-amber dream-owner-pill' }, buildDreamCrownMiniSvg(), ` ${ownerText}`)
+                : el('span', { class: `pill ${isPh ? 'pill-ghost' : 'pill-teal'} dream-owner-pill`, text: ownerText }),
+              el('div', { class: 'dream-voters-strip' },
+                votes.length
+                  ? votes.slice(0, isTv && revCap.isCrowd ? 4 : votes.length).map((vp) => el('span', { class: 'dream-voter-pill', title: asStr(vp.name) },
+                    buildAvatarDot(vp, 'dream-voter-avatar'),
+                    el('span', { class: 'dream-voter-name', text: asStr(vp.name) })
+                  ))
+                  : el('span', { class: 'dream-no-votes', text: t('drmNoVotes') }),
+                isTv && revCap.isCrowd && votes.length > 4 ? el('span', { class: 'crowd-more-pill is-mini', text: `+${votes.length - 4}` }) : null
+              )
+            )
+          );
+        }),
+        revCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${revCap.overflow}` }) : null
+      );
+      const deltasCap = capCrowdGrid(deltas, isTv, 12);
+      const deltasRow = deltas.length
+        ? el('div', { class: `dream-deltas-row ${deltasCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: deltasCap.isCrowd ? 'true' : undefined }, 'aria-label': t('drmRoundPts') },
+          deltasCap.visible.map((d) => {
+            const dv = asNum(d.delta);
+            const valNode = el('strong', { class: 'dream-delta-val', text: dv > 0 ? `+${dv}` : String(dv) });
+            if (isTv && dv > 0) animateScoreTick(valNode, dv, '+');
+            return el('div', { class: `dream-delta-pill ${dv > 0 ? 'is-plus' : ''}` },
+              buildAvatarDot(d, 'dream-delta-avatar'),
+              el('span', { class: 'dream-delta-name', text: asStr(d.name) }),
+              valNode
+            );
+          }),
+          deltasCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${deltasCap.overflow}` }) : null
+        )
+        : null;
+      return el('section', { class: `card ${out.cls === 'is-sweet' ? 'card-amber' : 'card-coral'} dream-stage-card dream-tv-board drm-velvet-stage` },
+        el('div', { class: 'dream-reveal-head' },
+          buildClueBanner(v.clue, v.storyteller_name),
+          el('div', { class: `dream-outcome-banner ${out.cls}` },
+            out.svgIcon ? out.svgIcon() : el('span', { 'aria-hidden': 'true', text: out.icon }),
+            el('span', { text: out.label })
+          )
+        ),
+        gallery,
+        deltasRow
+      );
+    }
+  }
+
+  /* ---- 12. MARATÓN ---- */
+  if (gid === 'maraton') {
+    const goal = asNum(v.goal, 42);
+    const igno = asNum(v.ignorancia, 0);
+    const activePid = asStr(v.active_pid);
+    const activeName = asStr(v.active_name, '?');
+    const turn = asNum(v.turn, 0);
+    const catId = asStr(v.cat, 'history');
+    const catMeta = maratonCatMeta(catId);
+    const level = asNum(v.level, 1);
+    const qText = maratonText(v.question_en, v.question_es, lang);
+    const opts = lang === 'es'
+      ? (asArr(v.options_es).length ? asArr(v.options_es) : asArr(v.options_en))
+      : (asArr(v.options_en).length ? asArr(v.options_en) : asArr(v.options_es));
+    const elimIdx = v.elim_idx !== undefined && v.elim_idx !== null ? asNum(v.elim_idx, -1) : -1;
+
+    if (isTv) {
+      const track = el('div', { class: 'maraton-track-wrap' }, buildMaratonTrackSvg(st.players, igno, goal, activePid, lang));
+      const goalPill = el('span', { id: 'maraton-goal-pill', class: 'pill pill-amber', text: `${goal} km` });
+      const ignoPill = el('span', { class: 'pill pill-coral maraton-igno-pill', text: `😈 ${t('maratonIgnorancia')}: ${igno} km` });
+      const thievesTried = asArr(v.thieves_tried);
+
+      if (ph === 'pick_cat') {
+        return el('section', { class: 'card maraton-stage maraton-pick-stage' },
+          el('div', { class: 'maraton-head-bar' },
+            el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-teal', text: t('maratonTurn', { n: turn + 1 }) }), goalPill, ignoPill),
+            el('div', { class: 'maraton-active-chip' }, el('span', { class: 'pill pill-amber', text: `🏃 ${t('maratonPickingCat', { name: activeName })}` }))
+          ),
+          el('div', { class: 'maraton-cat-grid' },
+            MARATON_CATS.map((c) => el('div', { class: 'maraton-cat-card', style: { '--cat-accent': c.color } },
+              el('img', { class: 'maraton-cat-icon maraton-cat-img', src: assetUrl(c.art), alt: '', decoding: 'sync', loading: 'eager' }),
+              el('span', { class: 'maraton-cat-label maraton-cat-title', text: lang === 'es' ? c.es : c.en })
+            ))
+          ),
+          el('div', { class: 'maraton-lvl-row maraton-diff-row' },
+            [1, 2, 3].map((lv) => el('span', { class: `pill pill-ghost maraton-lvl-btn is-lvl-${lv} maraton-diff-pill`, dataset: { level: String(lv) }, text: `${maratonDifficultyStars(lv)} ${maratonDiffLabel(lv)}` }))
+          ),
+          track
+        );
+      }
+
+      if (ph === 'answer') {
+        const optsShown = Boolean(v.options_shown);
+        return el('section', { class: 'card maraton-stage maraton-qa-stage' },
+          el('div', { class: 'maraton-qa-split has-art' },
+            el('div', { class: 'maraton-art-col' },
+              el('div', { class: 'maraton-art-card maraton-art-frame', style: { '--cat-accent': catMeta.color } },
+                buildMaratonArt(v.art, catId, v.custom_image, 'maraton-art-img', maratonCatLabel(catId, lang)),
+                el('span', { class: 'maraton-cat-medallion', text: maratonCatLabel(catId, lang) })
+              ),
+              el('div', { class: 'badge-row' },
+                el('span', { class: 'pill pill-ghost', text: `${maratonDifficultyStars(level)} ${maratonDiffLabel(level)}` }),
+                el('span', { class: `pill maraton-pts-pill ${optsShown ? 'is-opts' : 'is-solo'}`, text: optsShown ? t('maratonPtsOptions') : t('maratonPtsSolo') })
+              )
+            ),
+            el('div', { class: 'maraton-question-card maraton-q-col' },
+              el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-amber', text: `🏃 ${activeName}` }), goalPill, ignoPill),
+              el('h1', { class: 'maraton-question-text maraton-q-text', text: qText }),
+              optsShown && opts.length
+                ? el('div', { class: 'maraton-opts-grid' },
+                  opts.map((opt, idx) => el('div', { class: 'maraton-opt-tile maraton-opt-btn is-readonly' },
+                    el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
+                    el('span', { class: 'maraton-opt-label', text: asStr(opt) })
+                  ))
+                )
+                : el('div', { class: 'maraton-status-pill' }, el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }), t('maratonAnsweringSolo', { name: activeName }))
+            )
+          ),
+          track
+        );
+      }
+
+      if (ph === 'steal') {
+        return el('section', { class: 'card maraton-stage maraton-steal-stage' },
+          el('div', { class: 'maraton-steal-banner' },
+            el('span', { class: 'maraton-steal-text', text: t('maratonStealOpen') }),
+            el('span', { id: 'maraton-thieves-count', class: 'pill pill-amber', text: t('maratonThievesCount', { n: thievesTried.length }) })
+          ),
+          el('div', { class: 'maraton-qa-split has-art' },
+            el('div', { class: 'maraton-art-col' },
+              el('div', { class: 'maraton-art-card maraton-art-frame is-compact', style: { '--cat-accent': catMeta.color } },
+                buildMaratonArt(v.art, catId, v.custom_image, 'maraton-art-img', maratonCatLabel(catId, lang)),
+                el('span', { class: 'maraton-cat-medallion', text: maratonCatLabel(catId, lang) })
+              )
+            ),
+            el('div', { class: 'maraton-question-card maraton-q-col' },
+              el('h1', { class: 'maraton-question-text maraton-q-text', text: qText }),
+              el('div', { class: 'maraton-opts-grid' },
+                opts.map((opt, idx) => el('div', { class: `maraton-opt-tile maraton-opt-btn is-readonly ${idx === elimIdx ? 'is-elim' : ''}`.trim() },
+                  el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
+                  el('span', { class: 'maraton-opt-label', text: asStr(opt) })
+                ))
+              )
+            )
+          ),
+          track
+        );
+      }
+
+      if (ph === 'reveal') {
+        const outcome = asStr(v.outcome, 'ignorancia');
+        const isIgno = outcome === 'ignorancia';
+        const outcomeCls = outcome === 'solo_hit' ? 'is-solo' : (outcome === 'choice_hit' ? 'is-choice' : (outcome === 'stolen' ? 'is-steal' : 'is-ignorancia'));
+        const winnerName = asStr(v.winner_name);
+        const pts = asNum(v.points_awarded, 0);
+        const outcomeTitle = outcome === 'solo_hit'
+          ? t('maratonOutSolo', { name: winnerName || activeName, pts: pts || 2 })
+          : (outcome === 'choice_hit'
+            ? t('maratonOutChoice', { name: winnerName || activeName, pts: pts || 1 })
+            : (outcome === 'stolen' ? t('maratonOutSteal', { name: winnerName, pts: pts || 1 }) : t('maratonOutIgnorancia')));
+        const ansText = maratonText(v.answer_en, v.answer_es, lang) || (opts[asNum(v.correct_idx, -1)] ? asStr(opts[asNum(v.correct_idx)]) : '');
+        const citRaw = maratonText(v.citation_en, v.citation_es, lang);
+        return el('section', { class: 'card maraton-stage maraton-reveal-stage' },
+          el('div', { class: `maraton-outcome-banner ${outcomeCls}` },
+            isIgno ? el('img', { class: 'maraton-igno-mini', src: assetUrl('/maraton_art/ignorancia.svg'), alt: '', decoding: 'sync' }) : null,
+            el('span', { class: 'maraton-outcome-text', text: outcomeTitle })
+          ),
+          el('div', { class: 'maraton-reveal-body' },
+            el('p', { class: 'maraton-reveal-q', text: qText }),
+            el('div', { class: 'maraton-answer-card' }, el('span', { class: 'pill pill-lime', text: t('maratonCorrectAnswer') }), el('strong', { class: 'maraton-answer-text', text: ansText })),
+            citRaw ? el('div', { class: 'maraton-citation-plaque', text: formatMaratonCitation(citRaw) }) : null
+          ),
+          track
+        );
+      }
+
+      return el('section', { class: 'card maraton-stage center-stage' }, el('h1', { class: 'stage-title', text: gameTitle('maraton') }), track);
+    }
+
+    // Phone Maratón
+    const myPid = app.session ? asStr(app.session.player_id) : '';
+    const isActive = Boolean(v.is_active || (myPid && activePid === myPid));
+    const myKm = me ? asNum(me.score) : 0;
+    const raceMini = el('div', { class: 'maraton-phone-race-mini' },
+      el('span', { class: 'pill pill-teal', text: `${t('maratonYourKm')}: ${myKm} / ${goal} km` }),
+      el('span', { class: 'pill pill-coral', text: `😈 ${igno} km` })
+    );
+
+    if (ph === 'pick_cat') {
+      if (!isActive) {
+        return el('section', { class: 'card center-stage form-stack maraton-phone-shell' },
+          el('div', { class: 'big-emoji', text: '🏁' }),
+          el('h1', { class: 'phone-prompt', text: t('maratonPickingCat', { name: activeName }) }),
+          raceMini,
+          el('p', { class: 'small-note', text: t('maratonWatchTurn') })
+        );
+      }
+      let selLevel = asNum(app.drafts.maratonLevel, 1);
+      if (selLevel < 1 || selLevel > 3) selLevel = 1;
+      const diffBtns = [];
+      const diffRow = el('div', { class: 'maraton-lvl-row maraton-diff-picker', role: 'group', 'aria-label': t('maratonDifficulty') },
+        [1, 2, 3].map((lv) => {
+          const b = el('button', {
+            type: 'button',
+            class: `maraton-lvl-btn is-lvl-${lv} btn btn-chip maraton-diff-btn ${selLevel === lv ? 'is-selected btn-amber' : 'btn-secondary'}`,
+            dataset: { level: String(lv) }, 'aria-pressed': selLevel === lv ? 'true' : 'false',
+            text: `${maratonDifficultyStars(lv)} ${maratonDiffLabel(lv)}`,
+            onClick: () => {
+              selLevel = lv; app.drafts.maratonLevel = lv;
+              diffBtns.forEach((btnNode, idx) => {
+                const on = idx + 1 === lv;
+                btnNode.classList.toggle('is-selected', on);
+                btnNode.classList.toggle('btn-amber', on);
+                btnNode.classList.toggle('btn-secondary', !on);
+                btnNode.setAttribute('aria-pressed', on ? 'true' : 'false');
+              });
+            }
+          });
+          diffBtns.push(b);
+          return b;
+        })
+      );
+      const goalRow = (turn === 0 && me && me.is_vip)
+        ? el('div', { class: 'maraton-goal-picker', role: 'group', 'aria-label': t('maratonGoalLabel') },
+          el('span', { class: 'field-label', text: t('maratonGoalLabel') }),
+          el('div', { class: 'maraton-goal-row btn-row' },
+            [10, 21, 42].map((gVal) => el('button', {
+              type: 'button',
+              class: `btn btn-chip maraton-goal-btn ${goal === gVal ? 'is-selected btn-teal' : 'btn-secondary'}`,
+              dataset: { goal: String(gVal) }, 'aria-pressed': goal === gVal ? 'true' : 'false',
+              text: `${gVal} km`,
+              onClick: (e) => sendAction('set_goal', { goal: gVal }, { btn: e.currentTarget })
+            }))
+          )
+        )
+        : null;
+      return el('section', { class: 'card form-stack maraton-phone-shell' },
+        el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } }, el('span', { class: 'pill pill-amber', text: t('maratonYourTurn') }), el('span', { id: 'maraton-goal-pill', class: 'pill pill-teal', text: `${goal} km` })),
+        goalRow,
+        el('span', { class: 'field-label', text: t('maratonDifficulty') }),
+        diffRow,
+        el('h1', { class: 'phone-prompt', text: t('maratonPickCategory') }),
+        el('div', { class: 'maraton-cat-grid is-phone' },
+          MARATON_CATS.map((c) => el('button', {
+            type: 'button', class: 'maraton-cat-card maraton-cat-btn as-press', style: { '--cat-accent': c.color },
+            onClick: (e) => sendAction('pick_cat', { cat: c.id, level: selLevel }, { btn: e.currentTarget })
+          },
+            el('img', { class: 'maraton-cat-icon maraton-cat-img', src: assetUrl(c.art), alt: '', decoding: 'sync' }),
+            el('span', { class: 'maraton-cat-label maraton-cat-title', text: lang === 'es' ? c.es : c.en })
+          ))
+        )
+      );
+    }
+
+    const thievesTried = asArr(v.thieves_tried).map(String);
+
+    if (ph === 'answer') {
+      if (!isActive) {
+        return el('section', { class: 'card center-stage form-stack maraton-phone-shell' },
+          el('div', { class: 'big-emoji', text: '⚡' }),
+          el('h1', { class: 'phone-prompt', text: t('maratonReadySteal') }),
+          el('p', { class: 'subtitle', text: t('maratonAnsweringSolo', { name: activeName }) }),
+          raceMini
+        );
+      }
+      const optsShown = Boolean(v.options_shown);
+      const artThumb = el('div', { class: 'maraton-art-card maraton-art-frame is-phone', style: { '--cat-accent': catMeta.color } },
+        buildMaratonArt(v.art, catId, v.custom_image, 'maraton-art-img', maratonCatLabel(catId, lang)),
+        el('span', { class: 'maraton-cat-medallion', text: maratonCatLabel(catId, lang) })
+      );
+      if (!optsShown) {
+        const dk = `m_solo_${turn}`;
+        const errBox = el('p', { class: 'field-error', role: 'alert', hidden: true });
+        const soloIn = el('input', {
+          type: 'text', id: 'maraton-solo-in', class: 'maraton-solo-input', maxlength: 80, autocomplete: 'off',
+          value: app.drafts[dk] || '', placeholder: t('maratonSoloPlaceholder'),
+          onInput: (e) => { app.drafts[dk] = e.target.value; soloIn.removeAttribute('aria-invalid'); errBox.hidden = true; }
+        });
+        const submitBtn = el('button', { type: 'submit', class: 'btn btn-primary btn-xl btn-block', text: t('maratonSubmitSolo') });
+        const doSolo = () => {
+          const txt = soloIn.value.trim();
+          if (!txt) { errBox.hidden = false; errBox.textContent = t('maratonSoloPlaceholder'); soloIn.setAttribute('aria-invalid', 'true'); soloIn.focus(); return; }
+          sendAction('submit_solo', { text: txt }, { btn: submitBtn, onSuccess: () => { delete app.drafts[dk]; } });
+        };
+        bindImeEnter(soloIn, doSolo);
+        return el('section', { class: 'card form-stack maraton-phone-shell' },
+          el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } }, el('span', { class: 'pill pill-teal', text: `${maratonCatLabel(catId, lang)} · ${maratonDifficultyStars(level)}` }), el('span', { class: 'pill maraton-pts-pill is-solo', text: t('maratonPtsSolo') })),
+          artThumb,
+          el('h1', { class: 'phone-prompt', text: qText }),
+          el('form', { class: 'maraton-solo-form form-stack', onSubmit: (e) => { e.preventDefault(); doSolo(); } },
+            el('label', { for: 'maraton-solo-in', class: 'visually-hidden', text: t('maratonSoloPlaceholder') }),
+            soloIn, errBox, submitBtn
+          ),
+          el('div', { class: 'maraton-action-row btn-row' },
+            el('button', { type: 'button', class: 'btn btn-amber maraton-btn-options', text: t('maratonShowOptions'), onClick: (e) => sendAction('show_options', {}, { btn: e.currentTarget }) }),
+            el('button', { type: 'button', class: 'btn btn-ghost maraton-btn-pass', text: t('maratonPass'), onClick: (e) => sendAction('pass', {}, { btn: e.currentTarget }) })
+          )
+        );
+      }
+      return el('section', { class: 'card form-stack maraton-phone-shell' },
+        el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } }, el('span', { class: 'pill pill-teal', text: `${maratonCatLabel(catId, lang)} · ${maratonDifficultyStars(level)}` }), el('span', { class: 'pill maraton-pts-pill is-opts', text: t('maratonPtsOptions') })),
+        artThumb,
+        el('h1', { class: 'phone-prompt', text: qText }),
+        el('div', { class: 'maraton-opts-stack' },
+          opts.map((opt, idx) => el('button', { type: 'button', class: 'maraton-opt-btn as-press', onClick: (e) => sendAction('submit_choice', { idx }, { btn: e.currentTarget }) },
+            el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
+            el('span', { class: 'maraton-opt-label', text: asStr(opt) })
+          ))
+        ),
+        el('button', { type: 'button', class: 'btn btn-ghost maraton-btn-pass', text: t('maratonPass'), onClick: (e) => sendAction('pass', {}, { btn: e.currentTarget }) })
+      );
+    }
+
+    if (ph === 'steal') {
+      if (isActive) return el('section', { class: 'card center-stage form-stack maraton-phone-shell' }, el('div', { class: 'big-emoji', text: '😬' }), el('h1', { class: 'phone-prompt', text: t('maratonOopsSteal') }), raceMini);
+      if (myPid && thievesTried.includes(myPid)) return el('section', { class: 'card center-stage form-stack maraton-phone-shell' }, el('div', { class: 'big-emoji', text: '⌛' }), el('h1', { class: 'phone-prompt', text: t('maratonMissedWait') }), raceMini);
+      if (!v.can_steal) return el('section', { class: 'card center-stage form-stack maraton-phone-shell' }, el('div', { class: 'big-emoji', text: '👀' }), el('h1', { class: 'phone-prompt', text: t('maratonStealOpen') }), raceMini);
+      return el('section', { class: 'card form-stack maraton-phone-shell maraton-steal-stage' },
+        el('div', { class: 'maraton-steal-banner is-phone' }, el('span', { class: 'maraton-steal-text', text: t('maratonStealCta') })),
+        el('h1', { class: 'phone-prompt', text: qText }),
+        el('div', { class: 'maraton-opts-stack' },
+          opts.map((opt, idx) => {
+            const isElim = idx === elimIdx;
+            return el('button', { type: 'button', class: `maraton-opt-btn as-press ${isElim ? 'is-elim' : ''}`.trim(), disabled: isElim, onClick: (e) => sendAction('steal', { idx }, { btn: e.currentTarget }) },
+              el('span', { class: 'opt-letter maraton-opt-letter', text: String.fromCharCode(65 + idx) }),
+              el('span', { class: 'maraton-opt-label', text: asStr(opt) })
+            );
+          })
+        )
+      );
+    }
+
+    if (ph === 'reveal') {
+      const outcome = asStr(v.outcome, 'ignorancia');
+      const isIgno = outcome === 'ignorancia';
+      const outcomeCls = outcome === 'solo_hit' ? 'is-solo' : (outcome === 'choice_hit' ? 'is-choice' : (outcome === 'stolen' ? 'is-steal' : 'is-ignorancia'));
+      const winnerName = asStr(v.winner_name);
+      const pts = asNum(v.points_awarded, 0);
+      const outcomeTitle = outcome === 'solo_hit'
+        ? t('maratonOutSolo', { name: winnerName || activeName, pts: pts || 2 })
+        : (outcome === 'choice_hit'
+          ? t('maratonOutChoice', { name: winnerName || activeName, pts: pts || 1 })
+          : (outcome === 'stolen' ? t('maratonOutSteal', { name: winnerName, pts: pts || 1 }) : t('maratonOutIgnorancia')));
+      const ansText = maratonText(v.answer_en, v.answer_es, lang) || (opts[asNum(v.correct_idx, -1)] ? asStr(opts[asNum(v.correct_idx)]) : '');
+      const citRaw = maratonText(v.citation_en, v.citation_es, lang);
+      return el('section', { class: 'card form-stack maraton-phone-shell maraton-reveal-stage' },
+        el('div', { class: `maraton-outcome-banner is-phone ${outcomeCls}` },
+          isIgno ? el('img', { class: 'maraton-igno-mini', src: assetUrl('/maraton_art/ignorancia.svg'), alt: '', decoding: 'sync' }) : null,
+          el('span', { class: 'maraton-outcome-text', text: outcomeTitle })
+        ),
+        el('div', { class: 'maraton-answer-card' }, el('span', { class: 'pill pill-lime', text: t('maratonCorrectAnswer') }), el('strong', { class: 'maraton-answer-text', text: ansText })),
+        citRaw ? el('div', { class: 'maraton-citation-plaque', text: formatMaratonCitation(citRaw) }) : null,
+        raceMini
+      );
+    }
+
+    return el('section', { class: 'card center-stage maraton-phone-shell' }, el('h1', { class: 'phone-prompt', text: gameTitle('maraton') }), raceMini);
+  }
+
+  return null;
+}

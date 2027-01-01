@@ -118,6 +118,30 @@ def resolve_font_rel(+rel: String) -> AssetRoute:
     _ => AR_Bin{"web/fonts/" ++ rel, "font/woff2"},
     _ => AR_None{})
 
+def resolve_js_rel(+rel: String) -> AssetRoute:
+  ok = U.if_lazy(Bool, is_safe_asset_rel(rel),
+    _ => str_ends_with(String.to_lower(rel), ".js"),
+    _ => False{})
+  U.if_lazy(AssetRoute, ok,
+    _ => AR_Text{"web/js/" ++ rel, "application/javascript; charset=utf-8"},
+    _ => AR_None{})
+
+def classify_custom_media(+rel: String) -> AssetRoute:
+  +low = String.to_lower(rel)
+  +fpath = "custom_packs/media/" ++ rel
+  U.if_lazy(AssetRoute, Bool.or(str_ends_with(low, ".jpg"), str_ends_with(low, ".jpeg")),
+    _ => AR_Bin{fpath, "image/jpeg"},
+    _ => U.if_lazy(AssetRoute, str_ends_with(low, ".png"),
+      _ => AR_Bin{fpath, "image/png"},
+      _ => U.if_lazy(AssetRoute, str_ends_with(low, ".webp"),
+        _ => AR_Bin{fpath, "image/webp"},
+        _ => AR_None{})))
+
+def resolve_custom_media_rel(+rel: String) -> AssetRoute:
+  U.if_lazy(AssetRoute, is_safe_asset_rel(rel),
+    _ => classify_custom_media(rel),
+    _ => AR_None{})
+
 def resolve_asset_route(+path: String) -> AssetRoute:
   U.if_lazy(AssetRoute, String.starts_with(path, "/assets/"),
     _ => resolve_asset_rel(String.drop(path, 8n)),
@@ -127,4 +151,8 @@ def resolve_asset_route(+path: String) -> AssetRoute:
         _ => resolve_maraton_art_rel(String.drop(path, 13n)),
         _ => U.if_lazy(AssetRoute, String.starts_with(path, "/fonts/"),
           _ => resolve_font_rel(String.drop(path, 7n)),
-          _ => AR_None{}))))
+          _ => U.if_lazy(AssetRoute, String.starts_with(path, "/js/"),
+            _ => resolve_js_rel(String.drop(path, 4n)),
+            _ => U.if_lazy(AssetRoute, String.starts_with(path, "/custom_media/"),
+              _ => resolve_custom_media_rel(String.drop(path, 14n)),
+              _ => AR_None{}))))))
