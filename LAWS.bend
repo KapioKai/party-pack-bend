@@ -14,6 +14,9 @@ import ./src/games/chores_from_hell.bend as GCF
 import ./src/games/sort_sprint.bend as GSS
 import ./src/games/dream_deck.bend as GDD
 import ./src/games/maraton.bend as GM
+import ./src/games/quip_clash.bend as GQC
+import ./src/custom_packs.bend as CP
+import ./src/ui_audio.bend as AU
 import ./src/engine.bend as Eng
 import ./src/asset_path.bend as AP
 
@@ -657,4 +660,199 @@ law dream_deck_rounds_32p:
       U32.is_eq(GDD.calc_total_rounds(4), 4),
       U32.is_eq(GDD.calc_total_rounds(2), 4)
     )
+  ) == True{} : Bool}
+
+# --- 11. v4.0.0 2-Layer Canvas, Audio Director, Custom Studio, Last Lash & Lobby Sync Laws ---
+
+law canvas_fill_wider_than_contour:
+  {Bool.and(
+    U32.is_gt(C.canvas_brush_width(False{}, 0), C.canvas_brush_width(True{}, 0)),
+    Bool.and(
+      U32.is_gt(C.canvas_brush_width(False{}, 1), C.canvas_brush_width(True{}, 1)),
+      U32.is_gt(C.canvas_brush_width(False{}, 2), C.canvas_brush_width(True{}, 2))
+    )
+  ) == True{} : Bool}
+
+def repeat_10001_a() -> String:
+  +s3 = repeat_10(repeat_10(repeat_10("a")))
+  +s4 = s3 ++ s3 ++ s3 ++ s3 ++ s3 ++ s3 ++ s3 ++ s3 ++ s3 ++ s3
+  "a" ++ s4
+
+law canvas_v2_limit_enforced:
+  {Bool.and(
+    C.canvas_v2_within_limit("{\"w\":320,\"h\":320,\"bg\":[[0,2,10,10,40,40]],\"s\":[[0,1,12,12,30,30]]}"),
+    Bool.not(C.canvas_v2_within_limit(repeat_10001_a()))
+  ) == True{} : Bool}
+
+law canvas_validate_v2_accepts_bg_only:
+  {Bool.and(
+    C.canvas_validate_v2_json("{\"w\":320,\"h\":320,\"bg\":[[1,2,20,20,80,80]]}"),
+    Bool.not(C.canvas_validate_v2_json("{\"foo\":123}"))
+  ) == True{} : Bool}
+
+def bpm_in_range(+gid: String) -> Bool:
+  +b = AU.music_bpm_val(gid, "write", 1, 30000)
+  Bool.and(U32.is_ge(b, 60), U32.is_le(b, 180))
+
+law audio_all_12_games_valid_theme_and_bpm:
+  {Bool.and(
+    Bool.and(bpm_in_range("quip_clash"), Bool.and(bpm_in_range("bluffalo"), bpm_in_range("doodle_duel"))),
+    Bool.and(
+      Bool.and(bpm_in_range("vibe_scale"), Bool.and(bpm_in_range("slide_sabotage"), bpm_in_range("clue_babble"))),
+      Bool.and(
+        Bool.and(bpm_in_range("flea_market"), Bool.and(bpm_in_range("housemate_chaos"), bpm_in_range("sort_sprint"))),
+        Bool.and(bpm_in_range("chores_from_hell"), Bool.and(bpm_in_range("dream_deck"), bpm_in_range("maraton")))
+      )
+    )
+  ) == True{} : Bool}
+
+law audio_hurry_accelerates_bpm:
+  {U32.is_gt(
+    AU.music_bpm_val("quip_clash", "write", 1, 5000),
+    AU.music_bpm_val("quip_clash", "write", 1, 30000)
+  ) == True{} : Bool}
+
+law audio_same_state_no_spurious_cues:
+  {String.eq(
+    C.audio_transition_cues("{\"game_id\":\"quip_clash\",\"phase\":\"write\",\"players\":[]}", "{\"game_id\":\"quip_clash\",\"phase\":\"write\",\"players\":[]}"),
+    "[]"
+  ) == True{} : Bool}
+
+law audio_action_cues_distinct:
+  {Bool.and(
+    String.eq(C.audio_action_cue("submit", True{}), "submit_lock"),
+    Bool.and(
+      String.eq(C.audio_action_cue("tag_in", True{}), "tag_in_roar"),
+      String.eq(C.audio_action_cue("submit", False{}), "error_bonk")
+    )
+  ) == True{} : Bool}
+
+law custom_image_magic_validates_headers:
+  {Bool.and(
+    String.eq(CP.detect_image_ext([255, 216, 255, 224]), "jpg"),
+    Bool.and(
+      String.eq(CP.detect_image_ext([137, 80, 78, 71, 13, 10, 26, 10]), "png"),
+      Bool.and(
+        String.eq(CP.detect_image_ext([82, 73, 70, 70, 0, 0, 0, 0, 87, 69, 66, 80]), "webp"),
+        Bool.and(
+          String.eq(CP.detect_image_ext([60, 115, 118, 103]), ""),
+          String.eq(CP.detect_image_ext(Nil{}), "")
+        )
+      )
+    )
+  ) == True{} : Bool}
+
+law js_and_custom_media_routes_safe:
+  {Bool.and(
+    asset_route_is_text(AP.resolve_asset_route("/js/audio_engine.js"), "web/js/audio_engine.js", "application/javascript; charset=utf-8"),
+    Bool.and(
+      asset_route_is_bin(AP.resolve_asset_route("/custom_media/cm_deadbeef.jpg"), "custom_packs/media/cm_deadbeef.jpg", "image/jpeg"),
+      Bool.and(
+        asset_route_is_bin(AP.resolve_asset_route("/custom_media/cm_01234567.png"), "custom_packs/media/cm_01234567.png", "image/png"),
+        Bool.and(
+          asset_route_is_none(AP.resolve_asset_route("/js/../src/main.bend")),
+          Bool.and(
+            asset_route_is_none(AP.resolve_asset_route("/custom_media/../packs.json")),
+            asset_route_is_none(AP.resolve_asset_route("/custom_media/evil.svg"))
+          )
+        )
+      )
+    )
+  ) == True{} : Bool}
+
+law timer_mode_scaling_bounded:
+  {Bool.and(
+    U32.is_gt(CP.scale_timer(60000, "relaxed"), CP.scale_timer(60000, "normal")),
+    Bool.and(
+      U32.is_gt(CP.scale_timer(60000, "normal"), CP.scale_timer(60000, "turbo")),
+      Bool.and(
+        U32.is_ge(CP.scale_timer(2000, "turbo"), 4000),
+        U32.is_eq(CP.scale_timer(0, "turbo"), 0)
+      )
+    )
+  ) == True{} : Bool}
+
+law quip_clash_last_lash_medal_order:
+  {Bool.and(
+    U32.is_gt(GQC.last_lash_medal_points(3, 3), GQC.last_lash_medal_points(2, 3)),
+    U32.is_gt(GQC.last_lash_medal_points(2, 3), GQC.last_lash_medal_points(1, 3))
+  ) == True{} : Bool}
+
+def sample_qc_vote_state() -> T.GameState:
+  T.GS_QuipClash{
+    [T.PRef{0, "p1", "p2", "Funny prompt", "Pregunta", "", "", "", "", "r1"}],
+    [
+      T.EntryRec{"e0_p1", "p1", 0, "Alpha", "", 1, False{}},
+      T.EntryRec{"e0_p2", "p2", 0, "Beta", "", 1, False{}}
+    ],
+    Nil{},
+    0,
+    [T.KVPair{"round", "1"}, T.KVPair{"slot", "0"}]
+  }
+
+law quip_clash_vote_hides_owner:
+  {Bool.or(
+    String.contains(GQC.render_view(sample_qc_vote_state(), sample_players_2(), "vote", 1, 3, T.LangEN{}, True{}, ""), "owner_name"),
+    String.contains(GQC.render_view(sample_qc_vote_state(), sample_players_2(), "vote", 1, 3, T.LangEN{}, False{}, "p1"), "owner_name")
+  ) == False{} : Bool}
+
+law custom_pack_validator_rejects_bad_game:
+  {Bool.and(
+    String.contains(C.validate_custom_pack_json("{\"game_id\":\"lobby\",\"title_en\":\"Bad\",\"items\":[{\"en\":\"Hi\"}]}"), "\"ok\":false"),
+    String.contains(C.validate_custom_pack_json("{\"game_id\":\"quip_clash\",\"title_en\":\"Good\",\"items\":[{\"en\":\"Hi\"}]}"), "\"ok\":true")
+  ) == True{} : Bool}
+
+law last_lash_ballot_rejects_dupes:
+  {Bool.and(
+    C.validate_last_lash_ballot("a", "b", "c", 3),
+    Bool.and(
+      Bool.not(C.validate_last_lash_ballot("a", "a", "c", 3)),
+      Bool.and(
+        Bool.not(C.validate_last_lash_ballot("", "b", "c", 3)),
+        Bool.not(C.validate_last_lash_ballot("a", "b", "", 1))
+      )
+    )
+  ) == True{} : Bool}
+
+law screen_key_lobby_tracks_selected_game:
+  {String.eq(
+    C.screen_key("{\"game_id\":\"lobby\",\"phase\":\"lobby\",\"selected_game\":\"quip_clash\",\"lang\":\"en\",\"players\":[]}", "p2"),
+    C.screen_key("{\"game_id\":\"lobby\",\"phase\":\"lobby\",\"selected_game\":\"maraton\",\"lang\":\"en\",\"players\":[]}", "p2")
+  ) == False{} : Bool}
+
+law pack_id_safety_enforced:
+  {Bool.and(
+    CP.is_safe_pack_id("pack_deadbeef"),
+    Bool.and(
+      Bool.not(CP.is_safe_pack_id("../evil")),
+      Bool.not(CP.is_safe_pack_id("a"))
+    )
+  ) == True{} : Bool}
+
+# --- 12. Sync, Leave & Normalized-Name Rejoin Laws ---
+
+def player_maybe_is_id(mp: Maybe<&2, T.Player>, want_id: String) -> Bool:
+  match mp:
+    case None{}: False{}
+    case Some{T.PlayerRec{id, _, _, _, _, _, _}}: String.eq(id, want_id)
+
+def player_maybe_is_none(mp: Maybe<&2, T.Player>) -> Bool:
+  match mp:
+    case None{}: True{}
+    case Some{_}: False{}
+
+def single_vip_id_ok(ps: List<&2, T.Player>, want_id: String) -> Bool:
+  match ps:
+    case Con{T.PlayerRec{id, _, _, _, _, _, vip}, Nil{}}:
+      Bool.and(String.eq(id, want_id), vip)
+    case _:
+      False{}
+
+law leave_lobby_removes_and_promotes_vip:
+  {single_vip_id_ok(Eng.leave_player_from_lobby(sample_players_2(), "p1"), "p2") == True{} : Bool}
+
+law rejoin_by_normalized_name_finds_player:
+  {Bool.and(
+    player_maybe_is_id(Eng.find_player_by_name(sample_players_2(), "  ana "), "p1"),
+    player_maybe_is_none(Eng.find_player_by_name(sample_players_2(), "Nobody"))
   ) == True{} : Bool}

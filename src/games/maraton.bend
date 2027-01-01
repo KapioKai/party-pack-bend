@@ -80,7 +80,12 @@ def art_from_tag_go(s: String) -> String:
       U.if_lazy(String, U32.is_eq(c, 58), _ => t, _ => art_from_tag_go(t))
 
 def art_from_tag(tag: String) -> String:
-  art_from_tag_go(tag)
+  +tg = tag
+  U.if_lazy(String, String.starts_with(tg, "/custom_media/"),
+    _ => tg,
+    _ => U.if_lazy(String, String.starts_with(tg, "img:/custom_media/"),
+      _ => String.drop(tg, 4n),
+      _ => art_from_tag_go(tg)))
 
 def level_prefix(+lvl: U32) -> String:
   U.pick_str(U32.is_eq(lvl, 1), "l1:", U.pick_str(U32.is_eq(lvl, 2), "l2:", "l3:"))
@@ -278,9 +283,9 @@ def max_player_score(players: List<&2, T.Player>, +acc: U32) -> U32:
       max_player_score(t, U.u32_max(acc, sc))
 
 # --- Initialization ---
-def init_kv() -> List<&2, T.KV>:
+def init_kv(+goal: U32) -> List<&2, T.KV>:
   +k1 = U.kv_set(Nil{}, "turn", "0")
-  +k2 = U.kv_set(k1, "goal", "10")
+  +k2 = U.kv_set_u32(k1, "goal", goal)
   +k3 = U.kv_set(k2, "ignorancia", "0")
   +k4 = U.kv_set(k3, "ignorancia_won", "0")
   +k5 = U.kv_set(k4, "cat", "")
@@ -294,9 +299,13 @@ def init_kv() -> List<&2, T.KV>:
   +k13 = U.kv_set(k12, "winner_id", "")
   U.kv_set(k13, "points_awarded", "0")
 
-def init(players: List<&2, T.Player>, mbank: T.MaratonBank, seed: U32) -> T.GameInit:
+def init_cfg(players: List<&2, T.Player>, mbank: T.MaratonBank, seed: U32, goal: U32) -> T.GameInit:
   _ = players
-  T.GInit{T.GS_Maraton{mbank, U.empty_prompt(), Nil{}, Nil{}, 0, init_kv()}, "pick_cat", 1, 10, pick_cat_ms(), pick_cat_ms(), seed}
+  +g = U.u32_clamp(goal, 10, 100)
+  T.GInit{T.GS_Maraton{mbank, U.empty_prompt(), Nil{}, Nil{}, 0, init_kv(g)}, "pick_cat", 1, g, pick_cat_ms(), pick_cat_ms(), seed}
+
+def init(players: List<&2, T.Player>, mbank: T.MaratonBank, seed: U32) -> T.GameInit:
+  init_cfg(players, mbank, seed, 42)
 
 # --- Shared transition helpers ---
 def enter_ignorancia_reveal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
@@ -350,7 +359,7 @@ def auto_pick_cat(+mbank: T.MaratonBank, +entries: List<&2, T.Entry>, +cursor: U
 
 def advance_from_reveal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +turn = U.kv_get_u32(kv, "turn", 0)
-  +goal = U.u32_clamp(U.kv_get_u32(kv, "goal", total_rounds), 10, 42)
+  +goal = U.u32_clamp(U.kv_get_u32(kv, "goal", total_rounds), 10, 100)
   +ig = U.kv_get_u32(kv, "ignorancia", 0)
   +max_sc = max_player_score(players, 0)
   +p_won = U32.is_ge(max_sc, goal)
@@ -390,7 +399,7 @@ def handle_set_goal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<
   +st = {T.GS_Maraton{mbank, cur_q, entries, votes, cursor, kv} : T.GameState}
   +turn = U.kv_get_u32(kv, "turn", 0)
   +is_vip = U.player_is_vip(players, pid)
-  +new_goal = U.u32_clamp(J.get_u32(payload, "goal", 10), 10, 42)
+  +new_goal = U.u32_clamp(J.get_u32(payload, "goal", 10), 10, 100)
   +kv2 = U.kv_set_u32(kv, "goal", new_goal)
   U.if_lazy(T.GameStep, U.bool_not(is_vip),
     _ => U.err_step("NOT_VIP", "Only the VIP can change the finish line.", "Solo el VIP puede cambiar la meta.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
@@ -644,12 +653,21 @@ def reveal_fields(+cur_q: T.PromptItem, +kv: List<&2, T.KV>, +players: List<&2, 
     _ => list_concat_s(core_rev, end_extra),
     _ => Nil{})
 
+def custom_image_fields(+kv: List<&2, T.KV>, +phase: String) -> List<&2, String>:
+  +show_img = U.bool_or_lazy(String.eq(phase, "answer"), _ =>
+    U.bool_or_lazy(String.eq(phase, "steal"), _ => String.eq(phase, "reveal")))
+  +art = U.kv_get(kv, "art", "")
+  U.if_lazy(List<&2, String>, Bool.and(show_img, String.starts_with(art, "/custom_media/")),
+    _ => [J.field_str("custom_image", art)],
+    _ => Nil{})
+
 def render_view_m(+cur_q: T.PromptItem, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +total_rounds: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +f_base = base_fields(cur_q, votes, kv, players, phase, total_rounds, is_tv, viewer_id)
   +f_q = question_fields(cur_q, phase)
   +f_opt = option_fields(cur_q, kv, phase)
+  +f_img = custom_image_fields(kv, phase)
   +f_rev = reveal_fields(cur_q, kv, players, phase, lang)
-  J.obj(list_concat_s(f_base, list_concat_s(f_q, list_concat_s(f_opt, f_rev))))
+  J.obj(list_concat_s(f_base, list_concat_s(f_q, list_concat_s(f_opt, list_concat_s(f_img, f_rev)))))
 
 def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, _round: U32, total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String) -> String:
   match state:

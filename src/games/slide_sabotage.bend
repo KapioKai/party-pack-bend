@@ -290,9 +290,11 @@ def handle_pick_visual(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Ent
   )
 
 def handle_next_slide(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String) -> T.GameStep:
+  +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
   +asst_id = U.kv_get(kv, "assistant_id", player_id_at_mod(players, round))
-  U.if_lazy(T.GameStep, U.bool_not(String.eq(pid, asst_id)),
-    _ => U.err_step("NOT_ASSISTANT", "Only the assistant can advance the slide.", "Solo el asistente puede avanzar la diapositiva.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed),
+  +allowed = Bool.or(String.eq(pid, pres_id), String.eq(pid, asst_id))
+  U.if_lazy(T.GameStep, U.bool_not(allowed),
+    _ => U.err_step("NOT_ASSISTANT", "Only the presenter or assistant can advance the slide.", "Solo quien presenta o su asistente puede avanzar la diapositiva.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed),
     _ => advance_from_present(U32.is_ge(cursor, total_slides_const()), prompts, entries, votes, cursor, kv, players, round, total_rounds, seed)
   )
 
@@ -398,13 +400,33 @@ def slide_choice_json(prompts: List<&2, T.PromptRef>, +base: U32, +i: U32, +lang
     J.field_str("caption", cap)
   ])
 
+def pref_tag(p: T.PromptRef) -> String:
+  match p:
+    case T.PRef{_, _, _, _, _, _, _, _, _, tag}: tag
+
+def visual_image_of(+vr: T.PromptRef, +lang: T.Lang) -> String:
+  +s = U.prompt_sub(vr, lang)
+  +e = U.prompt_extra(vr, lang)
+  +tg = pref_tag(vr)
+  U.if_lazy(String, String.starts_with(s, "/custom_media/"),
+    _ => s,
+    _ => U.if_lazy(String, String.starts_with(e, "/custom_media/"),
+      _ => e,
+      _ => U.if_lazy(String, String.starts_with(tg, "img:/custom_media/"),
+        _ => String.drop(tg, 4n),
+        _ => "")))
+
 def visual_choice_json(prompts: List<&2, T.PromptRef>, +base: U32, +i: U32, +lang: T.Lang) -> String:
   +vr = get_visual_ref(prompts, U32.add(base, i))
-  J.obj([
+  +img = visual_image_of(vr, lang)
+  +base_fields = {[
     J.field_u32("idx", i),
     J.field_str("emoji", U.prompt_sub(vr, lang)),
     J.field_str("label", U.prompt_text(vr, lang))
-  ])
+  ] : List<&2, String>}
+  J.obj(U.if_lazy(List<&2, String>, String.is_empty(img),
+    _ => base_fields,
+    _ => Con{J.field_str("image", img), base_fields}))
 
 def render_pick_title(+prompts: List<&2, T.PromptRef>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +lang: T.Lang, is_tv: Bool, +viewer_id: String) -> String:
   +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
@@ -442,12 +464,16 @@ def render_present(+prompts: List<&2, T.PromptRef>, +cursor: U32, +kv: List<&2, 
   +cur_vis = get_visual_ref(prompts, U32.add(vb, cv_idx))
   +cur_emoji = U.prompt_sub(cur_vis, lang)
   +cur_motif = sanitize_motif(U.prompt_extra(cur_vis, lang))
-  cur_slide = J.obj([
+  +cur_img = visual_image_of(cur_vis, lang)
+  +cur_base = {[
     J.field_str("caption", cur_cap),
     J.field_str("emoji", cur_emoji),
     J.field_str("motif", cur_motif),
     J.field_u32("visual_idx", cv_idx)
-  ])
+  ] : List<&2, String>}
+  cur_slide = J.obj(U.if_lazy(List<&2, String>, String.is_empty(cur_img),
+    _ => cur_base,
+    _ => Con{J.field_str("image", cur_img), cur_base}))
   s_choices = J.arr([
     slide_choice_json(prompts, sb, 0, lang),
     slide_choice_json(prompts, sb, 1, lang),

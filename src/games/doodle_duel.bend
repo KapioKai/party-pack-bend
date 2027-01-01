@@ -10,7 +10,7 @@ def timer_draw_ms() -> U32: 60000
 def timer_vote_ms() -> U32: 20000
 def timer_reveal_ms() -> U32: 6000
 def timer_board_ms() -> U32: 6000
-def max_drawing_chars() -> U32: 8192
+def max_drawing_chars() -> U32: 10240
 def max_name_chars() -> U32: 64
 def deck_offset() -> U32: 1000
 
@@ -284,27 +284,36 @@ def entry_drawing(me: Maybe<&2, T.Entry>) -> String:
     case None{}: ""
     case Some{T.EntryRec{_, _, _, _, t2, _, _}}: t2
 
+def entry_flag(me: Maybe<&2, T.Entry>) -> Bool:
+  match me:
+    case None{}: False{}
+    case Some{T.EntryRec{_, _, _, _, _, _, fl}}: fl
+
 # --- Scoring & Phase Transitions ---
 def score_and_enter_reveal(
   +prompts: List<&2, T.PromptRef>,
-  entries: List<&2, T.Entry>,
+  +entries: List<&2, T.Entry>,
   +votes: List<&2, T.VoteRec>,
   +cursor: U32,
   kv: List<&2, T.KV>,
-  players: List<&2, T.Player>,
+  +players: List<&2, T.Player>,
   +round: U32,
   total_rounds: U32,
-  seed: U32
+  seed: U32,
+  +lang: T.Lang
 ) -> T.GameStep:
   +mp = U.find_prompt_idx(prompts, cursor)
-  p1 = slot_p1(mp)
-  p2 = slot_p2(mp)
+  +p1 = slot_p1(mp)
+  +p2 = slot_p2(mp)
+  +is_duet = U32.is_eq(U.players_count(players), 2)
   +cv = U.count_votes_choice(votes, cursor, "champ", 0)
   +xv = U.count_votes_choice(votes, cursor, "challenger", 0)
   +mult = U32.mul(500, round)
   +cp = U32.mul(cv, mult)
   +chall_won = U32.is_gt(xv, cv)
-  bonus = U.pick_u32(chall_won, 300, 0)
+  +duet_tie = Bool.and(is_duet, U32.is_eq(cv, xv))
+  +bonus = U.pick_u32(chall_won, 300, U.pick_u32(duet_tie, 250, 0))
+  +uw_flag = Bool.or(chall_won, duet_tie)
   +xp = U32.add(U32.mul(xv, mult), bonus)
   ps1 = U.add_score(players, p1, cp)
   ps2 = U.add_score(ps1, p2, xp)
@@ -313,8 +322,18 @@ def score_and_enter_reveal(
   kv2 = U.kv_set_u32(kv1, "rv_xv_" ++ c_str, xv)
   kv3 = U.kv_set_u32(kv2, "rv_cp_" ++ c_str, cp)
   kv4 = U.kv_set_u32(kv3, "rv_xp_" ++ c_str, xp)
-  kv5 = U.kv_set(kv4, "rv_uw_" ++ c_str, U.pick_str(chall_won, "1", "0"))
-  U.ok_step(T.GS_DoodleDuel{prompts, entries, votes, cursor, kv5}, ps2, "reveal", round, total_rounds, timer_reveal_ms(), timer_reveal_ms(), seed)
+  +kv5 = U.kv_set(kv4, "rv_uw_" ++ c_str, U.pick_str(uw_flag, "1", "0"))
+  +ec = find_entry_slot_num(entries, cursor, 1)
+  +ex = find_entry_slot_num(entries, cursor, 2)
+  +wpid = U.pick_str(chall_won, p2, p1)
+  +w_name = U.pick_str(chall_won, entry_name(ex, ""), entry_name(ec, ""))
+  +w_draw = U.pick_str(chall_won, entry_drawing(ex), entry_drawing(ec))
+  +w_title = slot_title(mp, lang)
+  +save_r1 = Bool.and(U32.is_eq(round, 1), U.bool_not(String.is_empty(w_draw)))
+  kv6 = U.if_lazy(List<&2, T.KV>, save_r1,
+    _ => U.kv_set(U.kv_set(U.kv_set(kv5, "prev_win_name_" ++ wpid, w_name), "prev_win_draw_" ++ wpid, w_draw), "prev_win_title_" ++ wpid, w_title),
+    _ => kv5)
+  U.ok_step(T.GS_DoodleDuel{prompts, entries, votes, cursor, kv6}, ps2, "reveal", round, total_rounds, timer_reveal_ms(), timer_reveal_ms(), seed)
 
 def finish_next_round_deal(
   res: U32 & List<&2, T.PromptRef>,
@@ -395,7 +414,8 @@ def advance_phase_go(
   +phase: String,
   +round: U32,
   +total_rounds: U32,
-  +seed: U32
+  +seed: U32,
+  +lang: T.Lang
 ) -> T.GameStep:
   s4 = U.if_lazy(
     T.GameStep,
@@ -412,7 +432,7 @@ def advance_phase_go(
   s2 = U.if_lazy(
     T.GameStep,
     String.eq(phase, "vote"),
-    _ => score_and_enter_reveal(prompts, entries, votes, cursor, kv, players, round, total_rounds, seed),
+    _ => score_and_enter_reveal(prompts, entries, votes, cursor, kv, players, round, total_rounds, seed, lang),
     _ => s3
   )
   s1 = U.if_lazy(
@@ -434,11 +454,12 @@ def advance_phase(
   phase: String,
   round: U32,
   total_rounds: U32,
-  seed: U32
+  seed: U32,
+  lang: T.Lang
 ) -> T.GameStep:
   match state:
     case T.GS_DoodleDuel{prompts, entries, votes, cursor, kv}:
-      advance_phase_go(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed)
+      advance_phase_go(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed, lang)
     case other:
       U.noop_step(other, players, phase, round, total_rounds, 0, 0, seed)
 
@@ -519,8 +540,86 @@ def handle_champ_submit(
   U.if_lazy(
     T.GameStep,
     too_big,
-    _ => U.err_step("DRAWING_TOO_LARGE", "Drawing is too large (max 8 KB).", "El dibujo es demasiado grande (máx. 8 KB).", T.GS_DoodleDuel{prompts, entries, votes, cursor, kv}, players, "draw_champ", round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => U.err_step("DRAWING_TOO_LARGE", "Drawing is too large (max 10 KB).", "El dibujo es demasiado grande (máx. 10 KB).", T.GS_DoodleDuel{prompts, entries, votes, cursor, kv}, players, "draw_champ", round, total_rounds, timer_ms, timer_total_ms, seed),
     _ => handle_champ_submit_slot(find_champ_slot(prompts, pid), prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, J.get_str(payload, "name", ""), drawing)
+  )
+
+def handle_tag_in_save(
+  +prompts: List<&2, T.PromptRef>,
+  entries: List<&2, T.Entry>,
+  +votes: List<&2, T.VoteRec>,
+  +cursor: U32,
+  +kv: List<&2, T.KV>,
+  +players: List<&2, T.Player>,
+  +round: U32,
+  +total_rounds: U32,
+  +timer_ms: U32,
+  +timer_total_ms: U32,
+  +seed: U32,
+  lang: T.Lang,
+  +pid: String,
+  +slot: U32,
+  prev_draw: String
+) -> T.GameStep:
+  +raw_nm = U.kv_get(kv, "prev_win_name_" ++ pid, "")
+  nm = cap_text(U.pick_str(String.is_empty(String.trim(raw_nm)), U.lang_text(lang, "Returning Champ", "Campeón que Regresa"), raw_nm), max_name_chars())
+  +eid = entry_id_champ(slot)
+  new_e = {T.EntryRec{eid, pid, slot, nm, prev_draw, 1, True{}} : T.Entry}
+  +next_entries = replace_entry_by_id(entries, eid, new_e)
+  done = count_entries_num(next_entries, 1, 0)
+  need = U.players_count(players)
+  U.if_lazy(
+    T.GameStep,
+    U32.is_ge(done, need),
+    _ => U.ok_step(T.GS_DoodleDuel{prompts, next_entries, votes, 0, kv}, players, "draw_challenger", round, total_rounds, timer_draw_ms(), timer_draw_ms(), seed),
+    _ => U.ok_step(T.GS_DoodleDuel{prompts, next_entries, votes, cursor, kv}, players, "draw_champ", round, total_rounds, timer_ms, timer_total_ms, seed)
+  )
+
+def handle_tag_in_slot(
+  mp: Maybe<&2, T.PromptRef>,
+  prompts: List<&2, T.PromptRef>,
+  entries: List<&2, T.Entry>,
+  votes: List<&2, T.VoteRec>,
+  cursor: U32,
+  kv: List<&2, T.KV>,
+  players: List<&2, T.Player>,
+  round: U32,
+  total_rounds: U32,
+  timer_ms: U32,
+  timer_total_ms: U32,
+  seed: U32,
+  lang: T.Lang,
+  pid: String,
+  prev_draw: String
+) -> T.GameStep:
+  match mp:
+    case None{}:
+      U.err_step("NO_MATCHUP", "You have no matchup in this round.", "No tienes duelo en esta ronda.", T.GS_DoodleDuel{prompts, entries, votes, cursor, kv}, players, "draw_champ", round, total_rounds, timer_ms, timer_total_ms, seed)
+    case Some{T.PRef{slot, _, _, _, _, _, _, _, _, _}}:
+      handle_tag_in_save(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, slot, prev_draw)
+
+def handle_tag_in(
+  +prompts: List<&2, T.PromptRef>,
+  +entries: List<&2, T.Entry>,
+  +votes: List<&2, T.VoteRec>,
+  +cursor: U32,
+  +kv: List<&2, T.KV>,
+  +players: List<&2, T.Player>,
+  +round: U32,
+  +total_rounds: U32,
+  +timer_ms: U32,
+  +timer_total_ms: U32,
+  +seed: U32,
+  lang: T.Lang,
+  +pid: String
+) -> T.GameStep:
+  +prev_draw = U.kv_get(kv, "prev_win_draw_" ++ pid, "")
+  +can_tag = Bool.and(U32.is_eq(round, 2), U.bool_not(String.is_empty(prev_draw)))
+  U.if_lazy(
+    T.GameStep,
+    U.bool_not(can_tag),
+    _ => U.err_step("NO_PREV_CHAMP", "No previous winning champion available to tag in.", "No hay un campeón ganador previo disponible.", T.GS_DoodleDuel{prompts, entries, votes, cursor, kv}, players, "draw_champ", round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => handle_tag_in_slot(find_champ_slot(prompts, pid), prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, prev_draw)
   )
 
 def handle_swap_apply(
@@ -654,7 +753,7 @@ def handle_chall_submit_check(
   U.if_lazy(
     T.GameStep,
     too_big,
-    _ => U.err_step("DRAWING_TOO_LARGE", "Drawing is too large (max 8 KB).", "El dibujo es demasiado grande (máx. 8 KB).", T.GS_DoodleDuel{prompts, entries, votes, cursor, kv}, players, "draw_challenger", round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => U.err_step("DRAWING_TOO_LARGE", "Drawing is too large (max 10 KB).", "El dibujo es demasiado grande (máx. 10 KB).", T.GS_DoodleDuel{prompts, entries, votes, cursor, kv}, players, "draw_challenger", round, total_rounds, timer_ms, timer_total_ms, seed),
     _ => handle_chall_submit_slot(find_chall_slot(prompts, pid), prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, J.get_str(payload, "name", ""), drawing)
   )
 
@@ -700,6 +799,7 @@ def handle_vote_record(
   +timer_ms: U32,
   +timer_total_ms: U32,
   +seed: U32,
+  +lang: T.Lang,
   pid: String,
   p1: String,
   p2: String,
@@ -710,7 +810,7 @@ def handle_vote_record(
   U.if_lazy(
     T.GameStep,
     all_voted_slot(next_votes, cursor, p1, p2, n),
-    _ => score_and_enter_reveal(prompts, entries, next_votes, cursor, kv, players, round, total_rounds, seed),
+    _ => score_and_enter_reveal(prompts, entries, next_votes, cursor, kv, players, round, total_rounds, seed, lang),
     _ => U.ok_step(T.GS_DoodleDuel{prompts, entries, next_votes, cursor, kv}, players, "vote", round, total_rounds, timer_ms, timer_total_ms, seed)
   )
 
@@ -726,6 +826,7 @@ def handle_vote_action(
   +timer_ms: U32,
   +timer_total_ms: U32,
   +seed: U32,
+  +lang: T.Lang,
   +pid: String,
   payload: J.JVal
 ) -> T.GameStep:
@@ -741,7 +842,7 @@ def handle_vote_action(
     T.GameStep,
     already,
     _ => U.err_step("ALREADY_VOTED", "You already voted on this duel.", "Ya votaste en este duelo.", T.GS_DoodleDuel{prompts, entries, votes, cursor, kv}, players, "vote", round, total_rounds, timer_ms, timer_total_ms, seed),
-    _ => handle_vote_record(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid, p1, p2, n, ch)
+    _ => handle_vote_record(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, p1, p2, n, ch)
   )
   step_elig = U.if_lazy(
     T.GameStep,
@@ -775,10 +876,11 @@ def on_action_go(
   +payload: J.JVal
 ) -> T.GameStep:
   is_champ_sub = Bool.and(String.eq(phase, "draw_champ"), String.eq(kind, "submit"))
+  is_tag_in = Bool.and(String.eq(phase, "draw_champ"), String.eq(kind, "tag_in"))
   s3 = U.if_lazy(
     T.GameStep,
     Bool.and(String.eq(phase, "vote"), String.eq(kind, "vote")),
-    _ => handle_vote_action(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
+    _ => handle_vote_action(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
     _ => U.noop_step(T.GS_DoodleDuel{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
   )
   s2 = U.if_lazy(
@@ -787,16 +889,22 @@ def on_action_go(
     _ => handle_chall_action(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload),
     _ => s3
   )
+  s1b = U.if_lazy(
+    T.GameStep,
+    is_tag_in,
+    _ => handle_tag_in(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid),
+    _ => s2
+  )
   s1 = U.if_lazy(
     T.GameStep,
     is_champ_sub,
     _ => handle_champ_submit(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
-    _ => s2
+    _ => s1b
   )
   U.if_lazy(
     T.GameStep,
     String.eq(kind, "skip_timer"),
-    _ => advance_phase_go(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed),
+    _ => advance_phase_go(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed, lang),
     _ => s1
   )
 
@@ -831,7 +939,7 @@ def on_tick(
   +timer_ms: U32,
   +timer_total_ms: U32,
   +seed: U32,
-  _lang: T.Lang,
+  +lang: T.Lang,
   +dt_ms: U32
 ) -> T.GameStep:
   is_over = String.eq(phase, "gameover")
@@ -843,40 +951,65 @@ def on_tick(
     _ => U.if_lazy(
       T.GameStep,
       expired,
-      _ => advance_phase(state, players, phase, round, total_rounds, seed),
+      _ => advance_phase(state, players, phase, round, total_rounds, seed, lang),
       _ => U.noop_step(state, players, phase, round, total_rounds, U32.sub(timer_ms, dt_ms), timer_total_ms, seed)
     )
   )
 
 # --- View Renderers ---
-def render_draw_champ(
+def render_draw_champ_go(
   prompts: List<&2, T.PromptRef>,
   entries: List<&2, T.Entry>,
-  players: List<&2, T.Player>,
+  +kv: List<&2, T.KV>,
+  +players: List<&2, T.Player>,
+  +round: U32,
+  +is_duet: Bool,
   +lang: T.Lang,
   is_tv: Bool,
-  viewer_id: String
+  +viewer_id: String
 ) -> String:
   match is_tv:
     case True{}:
       J.obj([
         J.field_str("stage", "champ"),
+        J.field_bool("is_duet", is_duet),
         J.field_u32("done_count", count_entries_num(entries, 1, 0)),
         J.field_u32("total_count", U.players_count(players))
       ])
     case False{}:
       +mp = find_champ_slot(prompts, viewer_id)
-      J.obj([
+      +prev_draw = U.kv_get(kv, "prev_win_draw_" ++ viewer_id, "")
+      +prev_name = U.kv_get(kv, "prev_win_name_" ++ viewer_id, "")
+      +can_tag = Bool.and(U32.is_eq(round, 2), U.bool_not(String.is_empty(prev_draw)))
+      +base_fs = {[
         J.field_str("role", "champ"),
+        J.field_bool("is_duet", is_duet),
         J.field_str("title", slot_title(mp, lang)),
-        J.field_str("subtitle", slot_sub(mp, lang))
-      ])
+        J.field_str("subtitle", slot_sub(mp, lang)),
+        J.field_bool("can_tag_in", can_tag)
+      ] : List<&2, String>}
+      J.obj(U.if_lazy(List<&2, String>, can_tag,
+        _ => Con{J.field_str("prev_champ_name", prev_name), Con{J.field_str("prev_champ_drawing", prev_draw), base_fs}},
+        _ => base_fs))
 
-def render_draw_chall_phone(mp: Maybe<&2, T.PromptRef>, kv: List<&2, T.KV>, round: U32, +lang: T.Lang) -> String:
+def render_draw_champ(
+  prompts: List<&2, T.PromptRef>,
+  entries: List<&2, T.Entry>,
+  kv: List<&2, T.KV>,
+  +players: List<&2, T.Player>,
+  round: U32,
+  lang: T.Lang,
+  is_tv: Bool,
+  viewer_id: String
+) -> String:
+  render_draw_champ_go(prompts, entries, kv, players, round, U32.is_eq(U.players_count(players), 2), lang, is_tv, viewer_id)
+
+def render_draw_chall_phone(mp: Maybe<&2, T.PromptRef>, kv: List<&2, T.KV>, round: U32, +is_duet: Bool, +lang: T.Lang) -> String:
   match mp:
     case None{}:
       J.obj([
         J.field_str("role", "challenger"),
+        J.field_bool("is_duet", is_duet),
         J.field_str("title", U.lang_text(lang, "Challenger", "Retador")),
         J.field_str("subtitle", ""),
         J.field_bool("can_swap", False{}),
@@ -887,18 +1020,20 @@ def render_draw_chall_phone(mp: Maybe<&2, T.PromptRef>, kv: List<&2, T.KV>, roun
       +sw = is_swapped_slot(kv, round, slot)
       J.obj([
         J.field_str("role", "challenger"),
+        J.field_bool("is_duet", is_duet),
         J.field_str("title", U.prompt_text(pr, lang)),
         J.field_str("subtitle", U.prompt_sub(pr, lang)),
         J.field_bool("can_swap", U.bool_not(sw)),
         J.field_bool("swapped", sw)
       ])
 
-def render_draw_chall(
+def render_draw_chall_go(
   prompts: List<&2, T.PromptRef>,
   entries: List<&2, T.Entry>,
   kv: List<&2, T.KV>,
   players: List<&2, T.Player>,
   round: U32,
+  +is_duet: Bool,
   lang: T.Lang,
   is_tv: Bool,
   viewer_id: String
@@ -908,16 +1043,29 @@ def render_draw_chall(
     case True{}:
       J.obj([
         J.field_str("stage", "challenger"),
+        J.field_bool("is_duet", is_duet),
         J.field_u32("done_count", count_entries_num(entries, 2, 0)),
         J.field_u32("total_count", U.players_count(players))
       ])
     case False{}:
-      render_draw_chall_phone(find_chall_slot(prompts, viewer_id), kv, round, lang)
+      render_draw_chall_phone(find_chall_slot(prompts, viewer_id), kv, round, is_duet, lang)
+
+def render_draw_chall(
+  prompts: List<&2, T.PromptRef>,
+  entries: List<&2, T.Entry>,
+  kv: List<&2, T.KV>,
+  +players: List<&2, T.Player>,
+  round: U32,
+  lang: T.Lang,
+  is_tv: Bool,
+  viewer_id: String
+) -> String:
+  render_draw_chall_go(prompts, entries, kv, players, round, U32.is_eq(U.players_count(players), 2), lang, is_tv, viewer_id)
 
 def render_vote(
   prompts: List<&2, T.PromptRef>,
   +entries: List<&2, T.Entry>,
-  votes: List<&2, T.VoteRec>,
+  +votes: List<&2, T.VoteRec>,
   +cursor: U32,
   players: List<&2, T.Player>,
   +lang: T.Lang,
@@ -928,7 +1076,11 @@ def render_vote(
   +mp = U.find_prompt_idx(prompts, cursor)
   p1 = slot_p1(mp)
   p2 = slot_p2(mp)
-  n = U.players_count(players)
+  +n = U.players_count(players)
+  +is_duet = U32.is_eq(n, 2)
+  +live_cv = U.count_votes_choice(votes, cursor, "champ", 0)
+  +live_xv = U.count_votes_choice(votes, cursor, "challenger", 0)
+  +elig_cnt = eligible_voter_count(n)
   can_v = Bool.and(
     U.bool_not(is_tv),
     Bool.and(
@@ -948,8 +1100,13 @@ def render_vote(
   ])
   J.obj([
     J.field_u32("cursor", cursor),
+    J.field_bool("is_duet", is_duet),
     J.field_str("title", slot_title(mp, lang)),
     J.field_bool("can_vote", can_v),
+    J.field_u32("live_champ_votes", live_cv),
+    J.field_u32("live_chall_votes", live_xv),
+    J.field_u32("eligible_voters", elig_cnt),
+    J.field_bool("champ_tagged_in", entry_flag(ec)),
     J.field("champ", champ_obj),
     J.field("challenger", chall_obj)
   ])
@@ -965,6 +1122,7 @@ def render_reveal(
   +mp = U.find_prompt_idx(prompts, cursor)
   p1 = slot_p1(mp)
   p2 = slot_p2(mp)
+  +is_duet = U32.is_eq(U.players_count(players), 2)
   +ec = find_entry_slot_num(entries, cursor, 1)
   +ex = find_entry_slot_num(entries, cursor, 2)
   +c_str = U32.show(cursor)
@@ -989,6 +1147,8 @@ def render_reveal(
   ])
   J.obj([
     J.field_u32("cursor", cursor),
+    J.field_bool("is_duet", is_duet),
+    J.field_bool("champ_tagged_in", entry_flag(ec)),
     J.field_str("title", slot_title(mp, lang)),
     J.field_bool("underdog_won", uw),
     J.field("champ", champ_obj),
@@ -1047,7 +1207,7 @@ def render_view_go(
   U.if_lazy(
     String,
     String.eq(phase, "draw_champ"),
-    _ => render_draw_champ(prompts, entries, players, lang, is_tv, viewer_id),
+    _ => render_draw_champ(prompts, entries, kv, players, round, lang, is_tv, viewer_id),
     _ => v1
   )
 

@@ -1,0 +1,1543 @@
+/* Party Pack Bend — Broadcast Studio Procedural Audio Engine (Web Audio API) */
+import { asArr, asNum, asStr } from './dom.js';
+
+const MUTE_KEY = 'ppb_audio_muted';
+const MUSIC_MUTE_KEY = 'ppb_music_muted';
+
+const midiHz = (midi, shift = 0) => 440 * Math.pow(2, (midi + shift - 69) / 12);
+
+const readFlag = (key, fallback) => {
+  try {
+    const v = localStorage.getItem(key);
+    if (v === '1') return true;
+    if (v === '0') return false;
+  } catch {}
+  return fallback;
+};
+
+const writeFlag = (key, flag) => {
+  try { localStorage.setItem(key, flag ? '1' : '0'); } catch {}
+};
+
+const SECTION_FILTER_HZ = {
+  groove: 3600,
+  think: 2350,
+  tension: 3000,
+  showdown: 4900,
+  hurry: 5800,
+  fanfare: 6500
+};
+
+/* ------------------------------------------------------------------ */
+/* 13 Distinct Musical Themes (Real Chord Progressions & Catchy Hooks)*/
+/* Each bar has 16 steps (or 12 for dream_deck 3/4 waltz), 4-bar loop */
+/* ------------------------------------------------------------------ */
+const THEMES = {
+  // Warm funk-jazz Rhodes: Fmaj7 - Em7 - Dm7 - Cmaj7
+  lobby: {
+    stepsPerBar: 16,
+    chords: [
+      [53, 57, 60, 64],
+      [52, 55, 59, 62],
+      [50, 53, 57, 60],
+      [48, 52, 55, 59]
+    ],
+    bassRoots: [41, 40, 38, 36],
+    bassStyle: 'slap',
+    chordStyle: 'rhodes',
+    leadStyle: 'vibraphone',
+    drumStyle: 'jazz',
+    kick:   [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+    hat:    [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0],
+    openH:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+    chordH: [1,0,0,1, 0,0,1,0, 0,0,1,0, 0,1,0,0],
+    bassPt: [[0,1,0],[3,0.6,12],[6,0.8,7],[8,0.9,0],[11,0.55,10],[14,0.75,7]],
+    lead: [
+      [null,null,76,null, null,null,74,null, 72,null,null,69, null,null,null,null],
+      [null,null,74,null, null,76,null,74, 71,null,null,null, null,67,null,null],
+      [null,null,72,null, 74,null,76,null, 74,null,72,null, 69,null,null,null],
+      [null,null,76,null, null,null,79,null, 76,null,72,null, null,null,71,null]
+    ]
+  },
+
+  // Late-night TV brass funk: G7 - C7 - D7 - G7
+  quip_clash: {
+    stepsPerBar: 16,
+    chords: [
+      [55, 59, 62, 65],
+      [52, 55, 58, 60],
+      [54, 57, 60, 62],
+      [55, 59, 62, 65]
+    ],
+    bassRoots: [43, 36, 38, 43],
+    bassStyle: 'slap',
+    chordStyle: 'brass',
+    leadStyle: 'brass',
+    drumStyle: 'clap',
+    kick:   [1,0,0,0, 0,0,1,0, 1,0,0,1, 0,0,0,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    hat:    [1,1,1,0, 1,0,1,1, 1,1,1,0, 1,0,1,1],
+    openH:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0],
+    chordH: [1,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0],
+    bassPt: [[0,1,0],[2,0.5,12],[5,0.65,3],[6,0.9,5],[8,1,7],[11,0.7,10],[14,0.85,12]],
+    lead: [
+      [79,null,null,77, null,null,74,null, 71,null,74,null, 77,null,null,null],
+      [76,null,null,79, null,null,76,null, 72,null,null,null, 70,null,72,null],
+      [74,null,null,78, null,null,81,null, 79,null,78,null, 74,null,null,null],
+      [79,null,77,null, 74,null,71,null, 74,null,null,79, null,null,null,null]
+    ]
+  },
+
+  // 70s detective mystery clavinet & vibraphone: Dm7 - Gm7 - A7b9 - Dm7
+  bluffalo: {
+    stepsPerBar: 16,
+    chords: [
+      [50, 53, 57, 60],
+      [55, 58, 62, 65],
+      [52, 55, 58, 61],
+      [50, 53, 57, 60]
+    ],
+    bassRoots: [38, 43, 45, 38],
+    bassStyle: 'walking',
+    chordStyle: 'clav',
+    leadStyle: 'vibraphone',
+    drumStyle: 'brush',
+    kick:   [1,0,0,0, 0,0,0,0, 1,0,1,0, 0,0,0,0],
+    snare:  [0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0],
+    hat:    [1,0,0,1, 1,0,1,0, 1,0,0,1, 1,0,1,0],
+    openH:  [0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+    chordH: [1,0,0,1, 0,0,1,0, 0,1,0,0, 1,0,0,0],
+    bassPt: [[0,1,0],[4,0.85,3],[8,0.9,5],[12,0.8,6]],
+    lead: [
+      [69,null,null,null, 72,null,74,null, 73,null,null,null, 69,null,null,null],
+      [74,null,null,null, 70,null,67,null, 70,null,null,null, null,null,null,null],
+      [73,null,76,null, 79,null,76,null, 73,null,70,null, 69,null,null,null],
+      [74,null,null,72, 69,null,65,null, 69,null,null,null, null,null,62,null]
+    ]
+  },
+
+  // Arcade wrestling arena rock synth-brass: E5 - G5 - A5 - B5
+  doodle_duel: {
+    stepsPerBar: 16,
+    chords: [
+      [52, 59, 64],
+      [55, 62, 67],
+      [57, 64, 69],
+      [59, 66, 71]
+    ],
+    bassRoots: [40, 43, 45, 47],
+    bassStyle: 'rock',
+    chordStyle: 'brass',
+    leadStyle: 'brass',
+    drumStyle: 'rock',
+    kick:   [1,0,1,0, 0,0,1,0, 1,0,1,0, 0,0,1,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+    hat:    [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+    openH:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+    chordH: [1,0,1,0, 0,0,1,0, 1,0,0,0, 0,0,1,0],
+    bassPt: [[0,1,0],[2,0.8,0],[4,0.85,0],[6,0.9,0],[8,1,0],[10,0.8,0],[12,0.85,7],[14,0.9,10]],
+    lead: [
+      [76,null,76,null, 79,null,76,null, 71,null,null,null, 74,null,76,null],
+      [79,null,79,null, 83,null,79,null, 74,null,null,null, 76,null,79,null],
+      [81,null,81,null, 84,null,81,null, 76,null,null,null, 79,null,81,null],
+      [83,null,null,83, 81,null,78,null, 75,null,78,null, 83,null,null,null]
+    ]
+  },
+
+  // Bright synthwave marimba: Am - F - C - G
+  vibe_scale: {
+    stepsPerBar: 16,
+    chords: [
+      [57, 60, 64],
+      [53, 57, 60],
+      [55, 60, 64],
+      [55, 59, 62]
+    ],
+    bassRoots: [45, 41, 36, 43],
+    bassStyle: 'synth',
+    chordStyle: 'pad',
+    leadStyle: 'marimba',
+    drumStyle: 'clap',
+    kick:   [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    hat:    [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,1],
+    openH:  [0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+    chordH: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    bassPt: [[0,1,0],[3,0.65,12],[6,0.8,0],[8,0.95,0],[11,0.65,12],[14,0.8,7]],
+    lead: [
+      [69,72,76,72, 69,76,72,69, 72,76,81,76, 72,null,76,null],
+      [65,69,72,69, 65,72,69,65, 69,72,77,72, 69,null,72,null],
+      [67,72,76,72, 67,76,72,67, 72,76,79,76, 72,null,76,null],
+      [67,71,74,71, 67,74,71,67, 71,74,79,74, 71,null,67,null]
+    ]
+  },
+
+  // Snappy upbeat keynote jazz: Bbmaj7 - Gm7 - Cm7 - F7
+  slide_sabotage: {
+    stepsPerBar: 16,
+    chords: [
+      [58, 62, 65, 69],
+      [55, 58, 62, 65],
+      [55, 58, 60, 63],
+      [53, 57, 60, 63]
+    ],
+    bassRoots: [46, 43, 36, 41],
+    bassStyle: 'walking',
+    chordStyle: 'rhodes',
+    leadStyle: 'whistle',
+    drumStyle: 'brush',
+    kick:   [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,1,0, 1,0,0,0],
+    hat:    [1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,0],
+    openH:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+    chordH: [1,0,0,1, 0,0,0,0, 0,1,0,0, 0,0,1,0],
+    bassPt: [[0,1,0],[4,0.8,4],[8,0.9,7],[12,0.8,9]],
+    lead: [
+      [74,null,77,null, 79,null,77,null, 74,null,70,null, null,null,74,null],
+      [74,null,70,null, 67,null,70,null, 74,null,null,null, null,null,70,null],
+      [72,null,75,null, 79,null,75,null, 72,null,67,null, null,null,72,null],
+      [77,null,75,null, 74,null,72,null, 69,null,72,null, 74,null,null,null]
+    ]
+  },
+
+  // Playful pizzicato woodblock shuffle: C - Am - F - G7
+  clue_babble: {
+    stepsPerBar: 16,
+    chords: [
+      [55, 60, 64],
+      [57, 60, 64],
+      [53, 57, 60],
+      [55, 59, 62, 65]
+    ],
+    bassRoots: [36, 45, 41, 43],
+    bassStyle: 'walking',
+    chordStyle: 'rhodes',
+    leadStyle: 'marimba',
+    drumStyle: 'rim',
+    kick:   [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    hat:    [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1],
+    openH:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    chordH: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    wood:   [0,1,0,1, 0,0,0,1, 0,1,0,0, 0,0,1,0],
+    bassPt: [[0,1,0],[4,0.75,7],[8,0.9,0],[12,0.75,4]],
+    lead: [
+      [72,null,76,null, 79,null,76,null, 72,null,null,74, 76,null,null,null],
+      [76,null,72,null, 69,null,72,null, 76,null,null,null, 74,null,72,null],
+      [69,null,72,null, 77,null,74,null, 72,null,69,null, null,null,72,null],
+      [74,null,77,null, 79,null,77,null, 74,null,71,null, 67,null,null,null]
+    ]
+  },
+
+  // Carnival gypsy-swing calliope: Dm - A7 - Dm - Gm
+  flea_market: {
+    stepsPerBar: 16,
+    chords: [
+      [50, 53, 57],
+      [52, 55, 57, 61],
+      [50, 53, 57],
+      [55, 58, 62]
+    ],
+    bassRoots: [38, 45, 38, 43],
+    bassStyle: 'tuba',
+    chordStyle: 'guitar',
+    leadStyle: 'trumpet',
+    drumStyle: 'jazz',
+    kick:   [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+    hat:    [1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,0],
+    openH:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+    chordH: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    bassPt: [[0,1,0],[8,0.95,7]],
+    lead: [
+      [74,null,77,null, 81,null,77,null, 74,null,76,null, 77,null,74,null],
+      [73,null,76,null, 79,null,76,null, 73,null,70,null, 69,null,null,null],
+      [74,null,77,null, 81,null,86,null, 81,null,77,null, 74,null,null,null],
+      [79,null,77,null, 74,null,70,null, 74,null,73,null, 74,null,null,null]
+    ]
+  },
+
+  // Glossy reality-TV pop: F#m - D - A - E
+  housemate_chaos: {
+    stepsPerBar: 16,
+    chords: [
+      [54, 57, 61],
+      [50, 54, 57],
+      [57, 61, 64],
+      [52, 56, 59]
+    ],
+    bassRoots: [42, 38, 45, 40],
+    bassStyle: 'synth',
+    chordStyle: 'organ',
+    leadStyle: 'brass',
+    drumStyle: 'clap',
+    kick:   [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    hat:    [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    openH:  [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    chordH: [1,0,0,1, 0,0,1,0, 0,0,1,0, 1,0,0,0],
+    bassPt: [[0,1,0],[3,0.7,12],[6,0.85,0],[8,1,0],[11,0.7,7],[14,0.85,12]],
+    lead: [
+      [78,null,76,null, 73,null,null,73, 76,null,78,null, 81,null,null,null],
+      [74,null,null,74, 78,null,81,null, 78,null,74,null, null,null,73,null],
+      [76,null,73,null, 69,null,73,null, 76,null,81,null, 78,null,null,null],
+      [76,null,null,76, 75,null,71,null, 76,null,78,null, 76,null,null,null]
+    ]
+  },
+
+  // Crisp factory electro chiptune: Em - C - D - B7
+  sort_sprint: {
+    stepsPerBar: 16,
+    chords: [
+      [52, 55, 59],
+      [48, 52, 55],
+      [50, 54, 57],
+      [47, 51, 54, 57]
+    ],
+    bassRoots: [40, 36, 38, 35],
+    bassStyle: 'synth',
+    chordStyle: 'clav',
+    leadStyle: 'chip',
+    drumStyle: 'clap',
+    kick:   [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    hat:    [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+    openH:  [0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+    chordH: [1,0,1,0, 0,0,1,0, 1,0,1,0, 0,0,1,0],
+    bassPt: [[0,1,0],[2,0.7,12],[4,0.9,0],[6,0.7,12],[8,1,0],[10,0.7,12],[12,0.9,0],[14,0.8,7]],
+    lead: [
+      [76,79,83,79, 76,71,76,79, 83,79,76,71, 76,null,79,null],
+      [72,76,79,76, 72,67,72,76, 79,76,72,67, 72,null,76,null],
+      [74,78,81,78, 74,69,74,78, 81,78,74,69, 74,null,78,null],
+      [71,75,78,75, 71,78,81,78, 75,71,75,78, 83,null,null,null]
+    ]
+  },
+
+  // Frantic sitcom ska-punk brass: G - D - Em - C
+  chores_from_hell: {
+    stepsPerBar: 16,
+    chords: [
+      [55, 59, 62],
+      [50, 54, 57],
+      [52, 55, 59],
+      [48, 52, 55]
+    ],
+    bassRoots: [43, 38, 40, 36],
+    bassStyle: 'walking',
+    chordStyle: 'skank',
+    leadStyle: 'brass',
+    drumStyle: 'rock',
+    kick:   [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+    hat:    [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+    openH:  [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    chordH: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    bassPt: [[0,1,0],[4,0.85,4],[8,0.9,7],[12,0.85,4]],
+    lead: [
+      [79,null,79,null, 83,null,79,null, 74,null,79,null, 83,null,null,null],
+      [78,null,74,null, 78,null,81,null, 78,null,74,null, 69,null,null,null],
+      [76,null,79,null, 83,null,79,null, 76,null,71,null, 76,null,null,null],
+      [72,null,76,null, 79,null,76,null, 74,null,72,null, 71,null,null,null]
+    ]
+  },
+
+  // Lush dreamy 3/4 celesta & harp waltz: Emaj7 - C#m7 - Amaj7 - B7 (NO harsh drums!)
+  dream_deck: {
+    stepsPerBar: 12,
+    chords: [
+      [52, 56, 59, 63],
+      [49, 52, 56, 59],
+      [57, 61, 64, 68],
+      [59, 63, 66, 69]
+    ],
+    bassRoots: [40, 37, 45, 47],
+    bassStyle: 'walking',
+    chordStyle: 'pad',
+    leadStyle: 'celesta',
+    drumStyle: 'none',
+    kick:   [0,0,0,0, 0,0,0,0, 0,0,0,0],
+    snare:  [0,0,0,0, 0,0,0,0, 0,0,0,0],
+    hat:    [0,0,0,0, 0,0,0,0, 0,0,0,0],
+    openH:  [0,0,0,0, 0,0,0,0, 0,0,0,0],
+    chordH: [1,0,0,0, 0,0,0,0, 0,0,0,0],
+    bassPt: [[0,0.72,0],[4,0.45,7],[8,0.42,11]],
+    lead: [
+      [76,null,80,null, 83,null,75,null, 78,null,83,null],
+      [73,null,76,null, 80,null,83,null, 80,null,76,null],
+      [69,null,73,null, 76,null,80,null, 76,null,73,null],
+      [71,null,75,null, 78,null,81,null, 78,null,75,null]
+    ]
+  },
+
+  // Festive Mexican brass & marimba stadium fiesta: C - G7 - F - G7
+  maraton: {
+    stepsPerBar: 16,
+    chords: [
+      [55, 60, 64],
+      [55, 59, 62, 65],
+      [53, 57, 60, 65],
+      [55, 59, 62, 65]
+    ],
+    bassRoots: [36, 43, 41, 43],
+    bassStyle: 'tuba',
+    chordStyle: 'guitar',
+    leadStyle: 'trumpet',
+    drumStyle: 'fiesta',
+    kick:   [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0],
+    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,1],
+    hat:    [1,0,1,1, 1,0,1,1, 1,0,1,1, 1,1,1,1],
+    openH:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+    chordH: [0,0,1,0, 1,0,1,0, 0,0,1,0, 1,0,1,0],
+    wood:   [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,0,0],
+    bassPt: [[0,1,0],[6,0.7,4],[8,0.95,7],[14,0.8,5]],
+    // Harmonized mariachi thirds added automatically for maraton lead!
+    lead: [
+      [76,null,76,79, 84,null,79,null, 76,null,72,null, 74,null,76,null],
+      [74,null,74,77, 83,null,79,null, 77,null,74,null, 71,null,74,null],
+      [77,null,77,81, 84,null,81,null, 77,null,72,null, 77,null,81,null],
+      [79,null,77,74, 71,null,74,null, 77,null,79,null, 83,null,null,null]
+    ]
+  }
+};
+
+export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getLang } = {}) {
+  const isTv = role === 'tv';
+  let muted = readFlag(MUTE_KEY, false);
+  // TV music ON by default; phone music OFF by default so phones don't fight the TV!
+  let musicMuted = readFlag(MUSIC_MUTE_KEY, !isTv);
+
+  let ctx = null;
+  let musicBus = null;
+  let musicFilter = null;
+  let musicGain = null;
+  let duckGain = null;
+  let sfxBus = null;
+  let compressor = null;
+  let lowShelf = null;
+  let presenceEq = null;
+  let masterGain = null;
+  let noiseBuffer = null;
+  let pinkBuffer = null;
+  let voiceDucked = false;
+
+  // Lookahead sequencer state
+  let seqTimer = null;
+  let seqPlaying = false;
+  let nextNoteTime = 0;
+  let stepIdx = 0;
+  let barIdx = 0;
+
+  let activeSpec = {
+    theme: 'lobby',
+    section: 'groove',
+    bpm: 108,
+    energy: 56,
+    swing: 18,
+    key_shift: 0
+  };
+  let lastStateSnapshot = '';
+  let lastGameId = 'lobby';
+  let lastPhase = 'lobby';
+  let lastRound = 1;
+  let lastTimerMs = 0;
+  let lastTimerTotalMs = 0;
+  let lastTickSecond = -1;
+
+  function resolveBend() {
+    if (typeof getBendUI === 'function') {
+      try { return getBendUI() || null; } catch { return null; }
+    }
+    return null;
+  }
+
+  function resolvePartyAssets() {
+    if (typeof getPartyAssets === 'function') {
+      try { return getPartyAssets() || null; } catch { return null; }
+    }
+    return null;
+  }
+
+  function silenceLegacyMusic() {
+    if (!isTv) return;
+    const pa = resolvePartyAssets();
+    if (pa && typeof pa.setMusicMuted === 'function') {
+      try { pa.setMusicMuted(true); } catch {}
+    }
+  }
+
+  function buildNoiseBuffers(audioCtx) {
+    const len = Math.floor(audioCtx.sampleRate * 1.5);
+    const white = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const wd = white.getChannelData(0);
+    for (let i = 0; i < len; i++) wd[i] = Math.random() * 2 - 1;
+    noiseBuffer = white;
+
+    const pink = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const pd = pink.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (let i = 0; i < len; i++) {
+      const wn = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + wn * 0.0555179;
+      b1 = 0.99332 * b1 + wn * 0.0750759;
+      b2 = 0.96900 * b2 + wn * 0.1538520;
+      b3 = 0.86650 * b3 + wn * 0.3104856;
+      b4 = 0.55000 * b4 + wn * 0.5329522;
+      b5 = -0.7616 * b5 - wn * 0.0168980;
+      pd[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + wn * 0.5362) * 0.08;
+      b6 = wn * 0.115926;
+    }
+    pinkBuffer = pink;
+  }
+
+  function applyBusGains() {
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const mTarget = muted ? 0 : 0.9;
+    const baseMusic = isTv ? 0.38 : 0.24;
+    const musTarget = muted || musicMuted ? 0 : baseMusic;
+    const dTarget = voiceDucked ? 0.22 : 1.0;
+    masterGain.gain.setTargetAtTime(mTarget, now, 0.025);
+    musicGain.gain.setTargetAtTime(musTarget, now, 0.05);
+    duckGain.gain.setTargetAtTime(dTarget, now, 0.075);
+    const fTarget = SECTION_FILTER_HZ[activeSpec.section] || 3600;
+    musicFilter.frequency.setTargetAtTime(fTarget, now, 0.18);
+    musicFilter.Q.setTargetAtTime(activeSpec.section === 'tension' ? 2.2 : 0.7, now, 0.15);
+  }
+
+  function ensureContext() {
+    if (ctx) return ctx;
+    if (typeof window === 'undefined') return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      ctx = new AC();
+      musicBus = ctx.createGain();
+      musicBus.gain.value = 1.0;
+      musicFilter = ctx.createBiquadFilter();
+      musicFilter.type = 'lowpass';
+      musicFilter.frequency.value = 3600;
+      musicFilter.Q.value = 0.7;
+      musicGain = ctx.createGain();
+      musicGain.gain.value = 0;
+      duckGain = ctx.createGain();
+      duckGain.gain.value = 1.0;
+
+      sfxBus = ctx.createGain();
+      sfxBus.gain.value = 0.85;
+
+      compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -14;
+      compressor.knee.value = 18;
+      compressor.ratio.value = 4;
+      compressor.attack.value = 0.008;
+      compressor.release.value = 0.18;
+
+      lowShelf = ctx.createBiquadFilter();
+      lowShelf.type = 'lowshelf';
+      lowShelf.frequency.value = 110;
+      lowShelf.gain.value = 2.5;
+
+      presenceEq = ctx.createBiquadFilter();
+      presenceEq.type = 'peaking';
+      presenceEq.frequency.value = 2800;
+      presenceEq.Q.value = 1.1;
+      presenceEq.gain.value = 1.5;
+
+      masterGain = ctx.createGain();
+      masterGain.gain.value = muted ? 0 : 0.9;
+
+      musicBus.connect(musicFilter);
+      musicFilter.connect(musicGain);
+      musicGain.connect(duckGain);
+      duckGain.connect(compressor);
+
+      sfxBus.connect(compressor);
+
+      compressor.connect(lowShelf);
+      lowShelf.connect(presenceEq);
+      presenceEq.connect(masterGain);
+      masterGain.connect(ctx.destination);
+
+      buildNoiseBuffers(ctx);
+      applyBusGains();
+      return ctx;
+    } catch {
+      ctx = null;
+      return null;
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Instrument Voices (Warm, Punchy Broadcast Studio Synthesis)      */
+  /* ---------------------------------------------------------------- */
+  function playTone(dest, freq, time, dur, type, peak, opts = {}) {
+    if (!ctx || peak <= 0.0001) return;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(Math.max(20, freq), time);
+    if (opts.detune) osc.detune.setValueAtTime(opts.detune, time);
+    if (opts.slideTo) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, opts.slideTo), time + Math.max(0.015, opts.slideDur || dur));
+    }
+    const atk = opts.attack ?? 0.008;
+    const rel = opts.release ?? dur;
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.linearRampToValueAtTime(peak, time + atk);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + atk + rel);
+
+    if (opts.filterHz) {
+      const flt = ctx.createBiquadFilter();
+      flt.type = opts.filterType || 'lowpass';
+      flt.frequency.setValueAtTime(opts.filterHz, time);
+      if (opts.filterQ) flt.Q.setValueAtTime(opts.filterQ, time);
+      if (opts.filterEnd) {
+        flt.frequency.exponentialRampToValueAtTime(Math.max(40, opts.filterEnd), time + atk + rel);
+      }
+      osc.connect(flt);
+      flt.connect(g);
+    } else {
+      osc.connect(g);
+    }
+    g.connect(dest);
+    osc.start(time);
+    osc.stop(time + atk + rel + 0.03);
+  }
+
+  function playNoiseBurst(dest, time, dur, peak, opts = {}) {
+    if (!ctx || !noiseBuffer || peak <= 0.0001) return;
+    const src = ctx.createBufferSource();
+    src.buffer = opts.pink && pinkBuffer ? pinkBuffer : noiseBuffer;
+    const flt = ctx.createBiquadFilter();
+    flt.type = opts.filterType || 'bandpass';
+    flt.frequency.setValueAtTime(opts.freq || 2000, time);
+    if (opts.freqEnd) {
+      flt.frequency.exponentialRampToValueAtTime(Math.max(60, opts.freqEnd), time + dur);
+    }
+    flt.Q.setValueAtTime(opts.q || 1.2, time);
+    const g = ctx.createGain();
+    const atk = opts.attack ?? 0.003;
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.linearRampToValueAtTime(peak, time + atk);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    src.connect(flt);
+    flt.connect(g);
+    g.connect(dest);
+    const startOff = Math.random() * 0.4;
+    src.start(time, startOff, dur + 0.04);
+  }
+
+  function playKick(dest, time, vel = 0.8, style = 'tight') {
+    const startHz = style === 'rock' ? 165 : style === 'fiesta' ? 148 : 138;
+    const endHz = style === 'rock' ? 50 : 44;
+    const dur = style === 'rock' ? 0.22 : 0.18;
+    playTone(dest, startHz, time, dur, 'sine', 0.46 * vel, {
+      attack: 0.002,
+      release: dur,
+      slideTo: endHz,
+      slideDur: 0.085
+    });
+    // Subtle click transient for studio definition
+    playTone(dest, 1100, time, 0.02, 'triangle', 0.12 * vel, {
+      attack: 0.001,
+      release: 0.018,
+      slideTo: 180,
+      slideDur: 0.018
+    });
+  }
+
+  function playSnare(dest, time, vel = 0.6, style = 'tight') {
+    if (style === 'rim') {
+      playTone(dest, 820, time, 0.045, 'triangle', 0.18 * vel, { attack: 0.001, release: 0.04, slideTo: 520 });
+      playNoiseBurst(dest, time, 0.035, 0.1 * vel, { filterType: 'bandpass', freq: 2400, q: 2.0 });
+      return;
+    }
+    if (style === 'clap') {
+      // Multi-tap 3-burst studio handclap
+      for (let i = 0; i < 3; i++) {
+        playNoiseBurst(dest, time + i * 0.011, i === 2 ? 0.13 : 0.028, (i === 2 ? 0.2 : 0.14) * vel, {
+          filterType: 'bandpass',
+          freq: 1450 + i * 250,
+          q: 1.4
+        });
+      }
+      playTone(dest, 210, time, 0.06, 'triangle', 0.08 * vel, { attack: 0.002, release: 0.055, slideTo: 120 });
+      return;
+    }
+    if (style === 'brush') {
+      playNoiseBurst(dest, time, 0.11, 0.12 * vel, { pink: true, filterType: 'bandpass', freq: 3200, q: 0.9, attack: 0.008 });
+      playTone(dest, 185, time, 0.06, 'sine', 0.07 * vel, { attack: 0.003, release: 0.05, slideTo: 130 });
+      return;
+    }
+    const noiseDur = style === 'rock' ? 0.17 : 0.12;
+    playNoiseBurst(dest, time, noiseDur, (style === 'rock' ? 0.28 : 0.22) * vel, {
+      filterType: 'highpass',
+      freq: 1700,
+      q: 0.8
+    });
+    playNoiseBurst(dest, time, 0.08, 0.16 * vel, {
+      filterType: 'bandpass',
+      freq: 3600,
+      q: 1.2
+    });
+    playTone(dest, style === 'rock' ? 210 : 195, time, 0.09, 'triangle', 0.22 * vel, {
+      attack: 0.002,
+      release: 0.085,
+      slideTo: 122,
+      slideDur: 0.06
+    });
+  }
+
+  function playHat(dest, time, vel = 0.4, open = false, shaker = false) {
+    if (shaker) {
+      playNoiseBurst(dest, time, open ? 0.09 : 0.055, 0.09 * vel, {
+        pink: true,
+        filterType: 'bandpass',
+        freq: 5600,
+        q: 1.5,
+        attack: 0.009
+      });
+      return;
+    }
+    const dur = open ? 0.19 : 0.042;
+    playNoiseBurst(dest, time, dur, (open ? 0.1 : 0.085) * vel, {
+      filterType: 'highpass',
+      freq: 7600,
+      q: 0.9
+    });
+    playNoiseBurst(dest, time, dur * 0.8, 0.04 * vel, {
+      filterType: 'bandpass',
+      freq: 10800,
+      q: 1.8
+    });
+  }
+
+  function playWoodblock(dest, time, midi, vel = 0.35) {
+    const f = midiHz(midi);
+    playTone(dest, f, time, 0.06, 'sine', 0.16 * vel, { attack: 0.001, release: 0.055 });
+    playTone(dest, f * 2.1, time, 0.03, 'triangle', 0.07 * vel, { attack: 0.001, release: 0.025 });
+  }
+
+  function playBass(dest, time, midi, dur, vel = 0.7, style = 'slap') {
+    const f = midiHz(midi);
+    if (style === 'slap') {
+      playTone(dest, f, time, dur, 'sawtooth', 0.24 * vel, {
+        attack: 0.004,
+        release: dur * 0.85,
+        filterHz: 1150,
+        filterEnd: 220,
+        filterQ: 2.2
+      });
+      playTone(dest, f, time, dur, 'triangle', 0.2 * vel, { attack: 0.004, release: dur * 0.9 });
+    } else if (style === 'walking') {
+      playTone(dest, f, time, dur, 'triangle', 0.3 * vel, {
+        attack: 0.008,
+        release: dur * 0.92,
+        filterHz: 520,
+        filterEnd: 180
+      });
+      playTone(dest, f * 2, time, dur * 0.35, 'sine', 0.06 * vel, { attack: 0.005, release: dur * 0.3 });
+    } else if (style === 'rock') {
+      playTone(dest, f, time, dur, 'sawtooth', 0.22 * vel, {
+        detune: -5,
+        attack: 0.004,
+        release: dur * 0.85,
+        filterHz: 850,
+        filterEnd: 280
+      });
+      playTone(dest, f, time, dur, 'square', 0.14 * vel, {
+        detune: 5,
+        attack: 0.004,
+        release: dur * 0.85,
+        filterHz: 700
+      });
+    } else if (style === 'tuba') {
+      playTone(dest, f, time, dur, 'sawtooth', 0.24 * vel, {
+        attack: 0.018,
+        release: dur * 0.88,
+        filterHz: 460,
+        filterEnd: 210,
+        filterQ: 1.4
+      });
+      playTone(dest, f, time, dur, 'sine', 0.22 * vel, { attack: 0.015, release: dur * 0.9 });
+    } else {
+      // synth
+      playTone(dest, f, time, dur, 'sawtooth', 0.22 * vel, {
+        attack: 0.005,
+        release: dur * 0.88,
+        filterHz: 960,
+        filterEnd: 240,
+        filterQ: 2.0
+      });
+      playTone(dest, f * 0.5, time, dur, 'sine', 0.16 * vel, { attack: 0.006, release: dur * 0.9 });
+    }
+  }
+
+  function playRhodesNote(dest, time, midi, dur, vel) {
+    const f = midiHz(midi);
+    const carrier = ctx.createOscillator();
+    const mod = ctx.createOscillator();
+    const modGain = ctx.createGain();
+    const g = ctx.createGain();
+    carrier.type = 'sine';
+    carrier.frequency.setValueAtTime(f, time);
+    mod.type = 'sine';
+    mod.frequency.setValueAtTime(f * 2.0, time);
+    modGain.gain.setValueAtTime(f * 1.15 * vel, time);
+    modGain.gain.exponentialRampToValueAtTime(0.01, time + Math.min(0.45, dur));
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.linearRampToValueAtTime(0.095 * vel, time + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    mod.connect(modGain);
+    modGain.connect(carrier.frequency);
+    carrier.connect(g);
+    g.connect(dest);
+    carrier.start(time);
+    mod.start(time);
+    carrier.stop(time + dur + 0.04);
+    mod.stop(time + dur + 0.04);
+  }
+
+  function playChord(dest, time, midis, dur, vel = 0.5, style = 'rhodes') {
+    const n = midis.length || 1;
+    const perNote = vel / Math.sqrt(n);
+    for (let i = 0; i < midis.length; i++) {
+      const m = midis[i];
+      const f = midiHz(m);
+      if (style === 'rhodes') {
+        playRhodesNote(dest, time + i * 0.008, m, dur, perNote);
+      } else if (style === 'brass') {
+        playTone(dest, f, time, dur, 'sawtooth', 0.075 * perNote, {
+          detune: -6,
+          attack: 0.012,
+          release: dur * 0.85,
+          filterHz: 2600,
+          filterEnd: 880,
+          filterQ: 1.0
+        });
+        playTone(dest, f, time, dur, 'sawtooth', 0.075 * perNote, {
+          detune: 6,
+          attack: 0.012,
+          release: dur * 0.85,
+          filterHz: 2400,
+          filterEnd: 850
+        });
+      } else if (style === 'clav') {
+        playTone(dest, f, time, dur * 0.65, 'square', 0.07 * perNote, {
+          attack: 0.003,
+          release: dur * 0.5,
+          filterType: 'bandpass',
+          filterHz: 1850,
+          filterQ: 1.8
+        });
+      } else if (style === 'skank') {
+        playTone(dest, f, time, 0.075, 'sawtooth', 0.08 * perNote, {
+          attack: 0.002,
+          release: 0.068,
+          filterType: 'bandpass',
+          filterHz: 1650,
+          filterQ: 1.3
+        });
+      } else if (style === 'guitar') {
+        playTone(dest, f, time + i * 0.012, Math.min(0.24, dur), 'triangle', 0.1 * perNote, {
+          attack: 0.003,
+          release: Math.min(0.22, dur * 0.9),
+          filterHz: 2400,
+          filterEnd: 620
+        });
+      } else if (style === 'organ') {
+        playTone(dest, f, time, dur, 'sine', 0.06 * perNote, { attack: 0.01, release: dur * 0.9 });
+        playTone(dest, f * 2, time, dur, 'sine', 0.032 * perNote, { attack: 0.01, release: dur * 0.85 });
+        playTone(dest, f * 3, time, dur, 'sine', 0.018 * perNote, { attack: 0.01, release: dur * 0.8 });
+      } else {
+        // lush slow-attack pad
+        playTone(dest, f, time, dur, 'triangle', 0.065 * perNote, {
+          detune: -5,
+          attack: Math.min(0.28, dur * 0.28),
+          release: dur * 0.92,
+          filterHz: 1500
+        });
+        playTone(dest, f, time, dur, 'sawtooth', 0.03 * perNote, {
+          detune: 5,
+          attack: Math.min(0.32, dur * 0.3),
+          release: dur * 0.9,
+          filterHz: 1100
+        });
+      }
+    }
+  }
+
+  function playLead(dest, time, midi, dur, vel = 0.5, style = 'brass') {
+    const f = midiHz(midi);
+    if (style === 'marimba') {
+      playTone(dest, f, time, Math.min(0.32, dur), 'sine', 0.18 * vel, { attack: 0.002, release: Math.min(0.28, dur) });
+      playTone(dest, f * 4, time, 0.045, 'sine', 0.055 * vel, { attack: 0.001, release: 0.04 });
+    } else if (style === 'celesta') {
+      const carrier = ctx.createOscillator();
+      const mod = ctx.createOscillator();
+      const modGain = ctx.createGain();
+      const g = ctx.createGain();
+      carrier.type = 'sine';
+      carrier.frequency.setValueAtTime(f, time);
+      mod.type = 'sine';
+      mod.frequency.setValueAtTime(f * 3.0, time);
+      modGain.gain.setValueAtTime(f * 0.75 * vel, time);
+      modGain.gain.exponentialRampToValueAtTime(0.01, time + 0.38);
+      g.gain.setValueAtTime(0.0001, time);
+      g.gain.linearRampToValueAtTime(0.11 * vel, time + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+      mod.connect(modGain);
+      modGain.connect(carrier.frequency);
+      carrier.connect(g);
+      g.connect(dest);
+      carrier.start(time);
+      mod.start(time);
+      carrier.stop(time + dur + 0.05);
+      mod.stop(time + dur + 0.05);
+    } else if (style === 'vibraphone') {
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoG = ctx.createGain();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, time);
+      lfo.frequency.value = 5.2;
+      lfoG.gain.value = 0.028 * vel;
+      g.gain.setValueAtTime(0.0001, time);
+      g.gain.linearRampToValueAtTime(0.12 * vel, time + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+      lfo.connect(lfoG);
+      lfoG.connect(g.gain);
+      osc.connect(g);
+      g.connect(dest);
+      osc.start(time);
+      lfo.start(time);
+      osc.stop(time + dur + 0.04);
+      lfo.stop(time + dur + 0.04);
+    } else if (style === 'whistle') {
+      playTone(dest, f * 0.96, time, dur, 'sine', 0.11 * vel, {
+        attack: 0.025,
+        release: dur * 0.85,
+        slideTo: f,
+        slideDur: 0.035
+      });
+    } else if (style === 'chip') {
+      playTone(dest, f, time, dur * 0.85, 'square', 0.08 * vel, {
+        attack: 0.003,
+        release: dur * 0.72,
+        filterHz: 2600
+      });
+    } else if (style === 'trumpet') {
+      playTone(dest, f * 0.985, time, dur, 'sawtooth', 0.1 * vel, {
+        detune: -4,
+        attack: 0.015,
+        release: dur * 0.85,
+        slideTo: f,
+        slideDur: 0.022,
+        filterHz: 3200,
+        filterEnd: 1200,
+        filterQ: 1.4
+      });
+      playTone(dest, f, time, dur, 'triangle', 0.075 * vel, {
+        detune: 4,
+        attack: 0.015,
+        release: dur * 0.85,
+        filterHz: 2800
+      });
+    } else {
+      // saw-brass
+      playTone(dest, f, time, dur, 'sawtooth', 0.105 * vel, {
+        detune: -5,
+        attack: 0.01,
+        release: dur * 0.85,
+        filterHz: 2800,
+        filterEnd: 1050,
+        filterQ: 1.2
+      });
+      playTone(dest, f, time, dur, 'sawtooth', 0.08 * vel, {
+        detune: 5,
+        attack: 0.01,
+        release: dur * 0.85,
+        filterHz: 2500,
+        filterEnd: 980
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Lookahead 16-Step (and 12-Step Waltz) Procedural Sequencer       */
+  /* ---------------------------------------------------------------- */
+  function scheduleStep(bar, step, time, stepSec) {
+    if (!ctx || !musicBus || muted || musicMuted) return;
+    const theme = THEMES[activeSpec.theme] || THEMES.lobby;
+    const section = activeSpec.section || 'groove';
+    const shift = asNum(activeSpec.key_shift, 0);
+    const stepsPerBar = theme.stepsPerBar || 16;
+    const chord = theme.chords[bar % theme.chords.length];
+    const root = theme.bassRoots[bar % theme.bassRoots.length];
+    const isThink = section === 'think';
+    const isTension = section === 'tension';
+    const isShowdown = section === 'showdown';
+    const isHurry = section === 'hurry';
+    const isFanfare = section === 'fanfare';
+
+    const swingFrac = Math.min(0.32, Math.max(0, asNum(activeSpec.swing, 0) / 100));
+    const swingOffset = (step % 2 === 1) ? stepSec * swingFrac : 0;
+    const t = time + swingOffset;
+
+    // Drums (dream_deck uses zero harsh drums!)
+    if (theme.drumStyle !== 'none') {
+      const kickVel = isHurry ? 0.95 : isThink ? 0.58 : isShowdown || isFanfare ? 0.88 : 0.76;
+      const snareVel = isHurry ? 0.82 : isThink ? 0.45 : isShowdown || isFanfare ? 0.74 : 0.62;
+      const hatVel = isHurry ? 0.65 : isThink ? 0.34 : 0.5;
+
+      if (theme.kick[step]) playKick(musicBus, t, kickVel, theme.drumStyle);
+      if (isHurry && step % 4 === 0 && !theme.kick[step]) playKick(musicBus, t, 0.72, theme.drumStyle);
+
+      if (theme.snare[step]) {
+        playSnare(musicBus, t, snareVel, theme.drumStyle === 'fiesta' ? 'tight' : theme.drumStyle);
+      }
+      if ((isShowdown || isFanfare) && theme.drumStyle !== 'brush' && (step === 4 || step === 12)) {
+        playSnare(musicBus, t + 0.006, 0.42, 'clap');
+      }
+
+      if (theme.hat[step] || (isHurry && step % 2 === 1) || (isTension && step % 2 === 0)) {
+        const useShaker = theme.drumStyle === 'fiesta' || theme.drumStyle === 'jazz';
+        playHat(musicBus, t, hatVel * (step % 2 === 0 ? 1 : 0.72), false, useShaker);
+      }
+      if (theme.openH && theme.openH[step] && !isThink) {
+        playHat(musicBus, t, 0.42, true, false);
+      }
+      if (theme.wood && theme.wood[step]) {
+        playWoodblock(musicBus, t, 76 + (step % 3) * 2 + shift, isThink ? 0.25 : 0.38);
+      }
+      if (isHurry && step % 4 === 0) {
+        playWoodblock(musicBus, t, step === 0 ? 88 : 84, 0.28);
+      }
+      // Lively bar-4 fill for Fiesta / Maratón
+      if (theme.drumStyle === 'fiesta' && bar === 3 && step >= 12 && !isThink) {
+        playSnare(musicBus, t, 0.48 + (step - 12) * 0.08, 'tight');
+      }
+    }
+
+    // Bassline
+    if (theme.bassPt) {
+      for (let i = 0; i < theme.bassPt.length; i++) {
+        const [bs, bv, semi] = theme.bassPt[i];
+        if (bs === step) {
+          const bDur = theme.bassStyle === 'tuba' ? stepSec * 2.2 : stepSec * 2.4;
+          const bVel = isThink ? bv * 0.75 : isHurry ? bv * 0.92 : bv * 0.85;
+          playBass(musicBus, t, root + semi + shift, bDur, bVel, theme.bassStyle);
+          break;
+        }
+      }
+    }
+
+    // Chords
+    if (theme.chordH && theme.chordH[step]) {
+      const shifted = chord.map((m) => m + shift);
+      const isPad = theme.chordStyle === 'pad';
+      const cDur = isPad ? stepSec * (stepsPerBar * 0.96) : theme.chordStyle === 'skank' ? stepSec * 0.8 : stepSec * 2.6;
+      const cVel = isPad ? 0.7 : isThink ? 0.42 : isShowdown || isFanfare ? 0.68 : 0.56;
+      playChord(musicBus, t, shifted, cDur, cVel, theme.chordStyle);
+    }
+
+    // Lead Hook (sparingly pulled back during 'think', big and bold on 'showdown'/'fanfare')
+    const barLead = theme.lead[bar % theme.lead.length];
+    const leadNote = barLead ? barLead[step] : null;
+    if (leadNote !== null && leadNote !== undefined) {
+      const playIt = isShowdown || isFanfare || isHurry ||
+        (section === 'groove' && (bar % 2 === 1 || theme.leadStyle === 'celesta' || theme.leadStyle === 'marimba')) ||
+        (isTension && step < 12) ||
+        (isThink && bar % 2 === 0 && step % 4 === 0);
+      if (playIt) {
+        const lVel = isShowdown || isFanfare ? 0.62 : isThink ? 0.34 : 0.48;
+        const lDur = theme.leadStyle === 'celesta' ? stepSec * 4.5 : stepSec * 2.1;
+        playLead(musicBus, t, leadNote + shift, lDur, lVel, theme.leadStyle);
+        // Diatonic harmonized mariachi trumpets for Maratón (zero out-of-key clashes)
+        if (activeSpec.theme === 'maraton' && !isThink) {
+          const MARIACHI_THIRD = { 71: 67, 72: 67, 74: 71, 76: 72, 77: 74, 79: 76, 81: 77, 83: 79, 84: 79 };
+          const harm = (bar % 2 === 1 && leadNote === 79) ? 74
+            : (bar === 2 && leadNote === 72) ? 69
+            : (MARIACHI_THIRD[leadNote] ?? (leadNote - 4));
+          playLead(musicBus, t, harm + shift, lDur * 0.92, lVel * 0.72, 'trumpet');
+        }
+      }
+    }
+    // Fanfare shimmer chimes
+    if (isFanfare && step === 0) {
+      chord.forEach((m, idx) => {
+        playLead(musicBus, t + idx * 0.055, m + 12 + shift, stepSec * 3.8, 0.32, 'celesta');
+      });
+    }
+  }
+
+  function sequencerTick() {
+    if (!seqPlaying || !ctx || ctx.state !== 'running') return;
+    const lookahead = 0.12;
+    const bpm = Math.max(60, Math.min(185, asNum(activeSpec.bpm, 108)));
+    const theme = THEMES[activeSpec.theme] || THEMES.lobby;
+    const stepsPerBar = theme.stepsPerBar || 16;
+    const stepSec = (60 / bpm) / 4; // 16th note (or 3/4 waltz pulse)
+
+    // Guard against huge jumps after tab backgrounding
+    if (nextNoteTime < ctx.currentTime - 0.2) {
+      nextNoteTime = ctx.currentTime + 0.03;
+    }
+
+    while (nextNoteTime < ctx.currentTime + lookahead) {
+      scheduleStep(barIdx, stepIdx, nextNoteTime, stepSec);
+      nextNoteTime += stepSec;
+      stepIdx++;
+      if (stepIdx >= stepsPerBar) {
+        stepIdx = 0;
+        barIdx = (barIdx + 1) % 4;
+      }
+    }
+  }
+
+  function startSequencer() {
+    if (seqPlaying || muted || musicMuted) return;
+    if (!ctx || ctx.state !== 'running') return;
+    seqPlaying = true;
+    nextNoteTime = ctx.currentTime + 0.04;
+    if (!seqTimer) {
+      seqTimer = setInterval(sequencerTick, 25);
+    }
+  }
+
+  function stopSequencer() {
+    seqPlaying = false;
+    if (seqTimer) {
+      clearInterval(seqTimer);
+      seqTimer = null;
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 35+ Layered Broadcast Studio SFX + Legacy Aliases                */
+  /* ---------------------------------------------------------------- */
+  function playSfx(rawName) {
+    if (muted) return;
+    const c = ensureContext();
+    if (!c) return;
+    if (c.state === 'suspended') c.resume().catch(() => {});
+    if (c.state !== 'running') return;
+    const now = c.currentTime;
+    const out = sfxBus;
+
+    const ALIASES = {
+      join: 'player_join',
+      start: 'game_start_sting',
+      submit: 'submit_lock',
+      vote: 'vote_pop',
+      reveal: 'quip_slam',
+      fanfare: 'quiplash_fanfare',
+      buzzer: 'buzzer_horn',
+      cheer: 'crowd_cheer',
+      groan: 'crowd_groan',
+      steal_alarm: 'steal_siren',
+      chime_hit: 'clue_chime'
+    };
+    const name = ALIASES[rawName] || rawName;
+
+    switch (name) {
+      case 'game_start_sting':
+        playKick(out, now, 0.9, 'rock');
+        playChord(out, now, [48, 55, 60, 64], 0.24, 0.6, 'brass');
+        playChord(out, now + 0.14, [55, 62, 67, 71], 0.24, 0.65, 'brass');
+        playChord(out, now + 0.28, [60, 64, 67, 72], 0.55, 0.78, 'brass');
+        playSnare(out, now + 0.28, 0.55, 'clap');
+        playLead(out, now + 0.3, 84, 0.5, 0.45, 'celesta');
+        break;
+      case 'player_join':
+        playLead(out, now, 67, 0.16, 0.48, 'marimba');
+        playLead(out, now + 0.075, 72, 0.18, 0.52, 'marimba');
+        playLead(out, now + 0.15, 76, 0.28, 0.54, 'celesta');
+        break;
+      case 'quiplash_fanfare':
+        playChord(out, now, [60, 64, 67], 0.16, 0.58, 'brass');
+        playChord(out, now + 0.12, [64, 67, 72], 0.16, 0.6, 'brass');
+        playChord(out, now + 0.24, [67, 72, 76], 0.48, 0.72, 'brass');
+        playSnare(out, now + 0.24, 0.5, 'clap');
+        playLead(out, now + 0.26, 84, 0.52, 0.4, 'celesta');
+        break;
+      case 'quip_slam':
+        playKick(out, now, 1.0, 'rock');
+        playSnare(out, now + 0.015, 0.72, 'tight');
+        playChord(out, now, [55, 59, 62, 65], 0.28, 0.62, 'brass');
+        break;
+      case 'truth_choir':
+        playChord(out, now, [60, 64, 67, 71, 74], 0.85, 0.68, 'pad');
+        playLead(out, now + 0.06, 76, 0.5, 0.38, 'celesta');
+        playLead(out, now + 0.14, 79, 0.55, 0.4, 'celesta');
+        playLead(out, now + 0.22, 84, 0.65, 0.42, 'celesta');
+        break;
+      case 'bluff_boing':
+        playTone(out, 190, now, 0.3, 'triangle', 0.34, { attack: 0.004, release: 0.28, slideTo: 540, slideDur: 0.12 });
+        playTone(out, 520, now + 0.12, 0.22, 'sine', 0.22, { attack: 0.006, release: 0.2, slideTo: 280, slideDur: 0.2 });
+        break;
+      case 'wrestling_bell':
+        for (let i = 0; i < 3; i++) {
+          const bt = now + i * 0.19;
+          playTone(out, 1180, bt, 0.42, 'sine', 0.28, { attack: 0.001, release: 0.4 });
+          playTone(out, 2360, bt, 0.3, 'sine', 0.14, { attack: 0.001, release: 0.28 });
+          playTone(out, 3190, bt, 0.22, 'triangle', 0.09, { attack: 0.001, release: 0.2 });
+        }
+        break;
+      case 'tag_in_roar':
+        playNoiseBurst(out, now, 0.85, 0.24, { pink: true, filterType: 'bandpass', freq: 520, freqEnd: 1650, q: 0.7, attack: 0.12 });
+        playChord(out, now, [52, 59, 64], 0.42, 0.68, 'brass');
+        playKick(out, now, 0.9, 'rock');
+        break;
+      case 'dial_sweep':
+        playTone(out, 280, now, 0.28, 'triangle', 0.2, { attack: 0.01, release: 0.26, slideTo: 880, slideDur: 0.24 });
+        playLead(out, now + 0.24, 81, 0.35, 0.4, 'celesta');
+        break;
+      case 'projector_click':
+        playNoiseBurst(out, now, 0.035, 0.26, { filterType: 'bandpass', freq: 2600, q: 2.2 });
+        playTone(out, 640, now + 0.01, 0.025, 'square', 0.09, { attack: 0.001, release: 0.02, slideTo: 240 });
+        playNoiseBurst(out, now + 0.048, 0.03, 0.16, { filterType: 'bandpass', freq: 1800, q: 2.0 });
+        break;
+      case 'crowd_cheer':
+        playNoiseBurst(out, now, 0.95, 0.26, { pink: true, filterType: 'bandpass', freq: 950, freqEnd: 2100, q: 0.65, attack: 0.09 });
+        for (let i = 0; i < 6; i++) {
+          playSnare(out, now + 0.04 + i * 0.085 + Math.random() * 0.02, 0.26, 'clap');
+        }
+        playChord(out, now + 0.04, [60, 64, 67, 72], 0.45, 0.34, 'brass');
+        break;
+      case 'crowd_groan':
+        playNoiseBurst(out, now, 0.65, 0.2, { pink: true, filterType: 'bandpass', freq: 580, freqEnd: 280, q: 1.5, attack: 0.08 });
+        playTone(out, 260, now + 0.05, 0.45, 'sawtooth', 0.12, {
+          attack: 0.04,
+          release: 0.4,
+          slideTo: 155,
+          filterHz: 680
+        });
+        break;
+      case 'clue_chime':
+        playLead(out, now, 74, 0.24, 0.48, 'celesta');
+        playLead(out, now + 0.08, 79, 0.26, 0.5, 'celesta');
+        playLead(out, now + 0.16, 86, 0.42, 0.54, 'celesta');
+        break;
+      case 'gavel_bang':
+        playTone(out, 170, now, 0.12, 'triangle', 0.45, { attack: 0.001, release: 0.1, slideTo: 65 });
+        playNoiseBurst(out, now, 0.06, 0.28, { filterType: 'bandpass', freq: 1100, q: 2.4 });
+        playTone(out, 195, now + 0.16, 0.11, 'triangle', 0.38, { attack: 0.001, release: 0.1, slideTo: 70 });
+        playNoiseBurst(out, now + 0.16, 0.055, 0.22, { filterType: 'bandpass', freq: 1200, q: 2.4 });
+        break;
+      case 'boomerang_whoosh':
+        playNoiseBurst(out, now, 0.38, 0.24, { pink: true, filterType: 'bandpass', freq: 380, freqEnd: 2800, q: 1.6, attack: 0.06 });
+        playTone(out, 280, now, 0.34, 'sine', 0.18, { attack: 0.05, release: 0.28, slideTo: 720, slideDur: 0.16 });
+        playNoiseBurst(out, now + 0.22, 0.28, 0.16, { pink: true, filterType: 'bandpass', freq: 2400, freqEnd: 520, q: 1.8 });
+        break;
+      case 'sort_streak':
+        [69, 73, 76, 81].forEach((m, i) => playLead(out, now + i * 0.055, m, 0.2, 0.44, 'chip'));
+        break;
+      case 'chore_ding':
+        playTone(out, 1046.5, now, 0.35, 'sine', 0.26, { attack: 0.002, release: 0.34 });
+        playTone(out, 2093, now, 0.22, 'sine', 0.12, { attack: 0.002, release: 0.2 });
+        playLead(out, now + 0.08, 79, 0.32, 0.35, 'celesta');
+        break;
+      case 'selfish_siren':
+        for (let i = 0; i < 2; i++) {
+          const st = now + i * 0.22;
+          playTone(out, 620, st, 0.2, 'sawtooth', 0.16, {
+            attack: 0.01,
+            release: 0.18,
+            slideTo: 980,
+            slideDur: 0.1,
+            filterHz: 2200
+          });
+        }
+        break;
+      case 'dream_harp':
+        [64, 68, 71, 75, 76, 80, 83].forEach((m, i) => {
+          playLead(out, now + i * 0.052, m, 0.65, 0.38, 'celesta');
+        });
+        break;
+      case 'maraton_trumpet':
+        playLead(out, now, 72, 0.12, 0.46, 'trumpet');
+        playLead(out, now, 68, 0.12, 0.32, 'trumpet');
+        playLead(out, now + 0.11, 76, 0.12, 0.48, 'trumpet');
+        playLead(out, now + 0.11, 72, 0.12, 0.34, 'trumpet');
+        playLead(out, now + 0.22, 79, 0.42, 0.56, 'trumpet');
+        playLead(out, now + 0.22, 76, 0.42, 0.4, 'trumpet');
+        playKick(out, now + 0.22, 0.72, 'fiesta');
+        break;
+      case 'steal_siren':
+        [0, 0.14, 0.28].forEach((off, i) => {
+          playTone(out, i % 2 === 0 ? 740 : 1040, now + off, 0.13, 'sawtooth', 0.18, {
+            attack: 0.008,
+            release: 0.12,
+            slideTo: i % 2 === 0 ? 1120 : 880,
+            filterHz: 2600
+          });
+        });
+        break;
+      case 'ignorancia_trombone':
+        // Classic wah-wah-wah-waaaah muted trombone
+        playTone(out, 293.66, now, 0.18, 'sawtooth', 0.2, { attack: 0.02, release: 0.15, filterHz: 950, filterQ: 3 });
+        playTone(out, 277.18, now + 0.2, 0.18, 'sawtooth', 0.2, { attack: 0.02, release: 0.15, filterHz: 900, filterQ: 3 });
+        playTone(out, 261.63, now + 0.4, 0.18, 'sawtooth', 0.2, { attack: 0.02, release: 0.15, filterHz: 850, filterQ: 3 });
+        playTone(out, 246.94, now + 0.6, 0.62, 'sawtooth', 0.22, {
+          attack: 0.02,
+          release: 0.58,
+          slideTo: 215,
+          slideDur: 0.55,
+          filterHz: 880,
+          filterEnd: 460,
+          filterQ: 3.5
+        });
+        break;
+      case 'podium_fanfare':
+        playKick(out, now, 0.9, 'rock');
+        playChord(out, now, [60, 64, 67], 0.18, 0.58, 'brass');
+        playChord(out, now + 0.16, [65, 69, 72], 0.18, 0.62, 'brass');
+        playChord(out, now + 0.32, [67, 71, 74], 0.18, 0.65, 'brass');
+        playChord(out, now + 0.48, [60, 64, 67, 72], 0.85, 0.78, 'brass');
+        playNoiseBurst(out, now + 0.48, 0.85, 0.2, { pink: true, filterType: 'bandpass', freq: 1100, freqEnd: 2200, q: 0.7, attack: 0.08 });
+        [72, 76, 79, 84].forEach((m, i) => playLead(out, now + 0.5 + i * 0.06, m, 0.55, 0.38, 'celesta'));
+        break;
+      case 'submit_lock':
+        playTone(out, 480, now, 0.075, 'triangle', 0.22, { attack: 0.003, release: 0.07, slideTo: 720, slideDur: 0.05 });
+        playLead(out, now + 0.04, 79, 0.15, 0.3, 'celesta');
+        break;
+      case 'vote_pop':
+        playTone(out, 520, now, 0.08, 'sine', 0.24, { attack: 0.002, release: 0.075, slideTo: 920, slideDur: 0.05 });
+        playTone(out, 1040, now + 0.035, 0.09, 'triangle', 0.14, { attack: 0.002, release: 0.08 });
+        break;
+      case 'buzzer_horn':
+        playTone(out, 148, now, 0.4, 'sawtooth', 0.24, { attack: 0.006, release: 0.36, slideTo: 124, filterHz: 950 });
+        playTone(out, 155, now, 0.4, 'sawtooth', 0.18, { attack: 0.006, release: 0.36, slideTo: 128, filterHz: 850 });
+        playNoiseBurst(out, now, 0.12, 0.08, { filterType: 'bandpass', freq: 720, q: 2 });
+        break;
+      case 'error_bonk':
+        playTone(out, 210, now, 0.16, 'triangle', 0.26, { attack: 0.002, release: 0.15, slideTo: 95, slideDur: 0.12 });
+        playTone(out, 165, now + 0.09, 0.18, 'sawtooth', 0.12, { attack: 0.002, release: 0.16, slideTo: 82, filterHz: 520 });
+        break;
+      case 'ui_tick':
+        playWoodblock(out, now, 84, 0.35);
+        break;
+      case 'ui_tap':
+        playTone(out, 620, now, 0.04, 'sine', 0.14, { attack: 0.002, release: 0.035, slideTo: 420 });
+        break;
+      case 'tick':
+        playWoodblock(out, now, 88, 0.42);
+        break;
+      case 'urgent':
+        playWoodblock(out, now, 91, 0.5);
+        playWoodblock(out, now + 0.075, 95, 0.48);
+        break;
+      case 'brush_pop':
+        playTone(out, 420, now, 0.055, 'sine', 0.15, { attack: 0.002, release: 0.05, slideTo: 690, slideDur: 0.04 });
+        break;
+      case 'layer_flip':
+        playNoiseBurst(out, now, 0.075, 0.16, { pink: true, filterType: 'bandpass', freq: 1400, freqEnd: 2800, q: 1.5 });
+        playTone(out, 520, now + 0.015, 0.09, 'triangle', 0.16, { attack: 0.003, release: 0.08, slideTo: 780 });
+        break;
+      case 'undo_blip':
+        playTone(out, 580, now, 0.07, 'triangle', 0.16, { attack: 0.002, release: 0.065, slideTo: 320, slideDur: 0.06 });
+        break;
+      case 'medal_gold':
+        [72, 76, 79, 84, 88].forEach((m, i) => playLead(out, now + i * 0.05, m, 0.46, 0.42, 'celesta'));
+        playChord(out, now + 0.05, [60, 64, 67], 0.42, 0.42, 'brass');
+        break;
+      case 'medal_silver':
+        [69, 73, 76, 81].forEach((m, i) => playLead(out, now + i * 0.055, m, 0.36, 0.36, 'celesta'));
+        break;
+      case 'medal_bronze':
+        [64, 68, 71].forEach((m, i) => playLead(out, now + i * 0.06, m, 0.3, 0.34, 'marimba'));
+        break;
+      default:
+        break;
+    }
+  }
+
+  function playAction(kind, ok = true) {
+    const bend = resolveBend();
+    let cue = '';
+    if (bend && typeof bend.audio_action_cue === 'function') {
+      try { cue = asStr(bend.audio_action_cue(asStr(kind), Boolean(ok))); } catch {}
+    }
+    if (!cue) {
+      cue = ok ? 'ui_tap' : 'error_bonk';
+    }
+    playSfx(cue);
+    return cue;
+  }
+
+  function queryMusicSpec(gid, phase, round, timerMs, timerTotalMs) {
+    const bend = resolveBend();
+    if (bend && typeof bend.audio_music_spec === 'function') {
+      try {
+        const raw = bend.audio_music_spec(asStr(gid, 'lobby'), asStr(phase, 'lobby'), round | 0, timerMs | 0, timerTotalMs | 0);
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.theme) return parsed;
+      } catch {}
+    }
+    const theme = phase === 'lobby' || !THEMES[gid] ? 'lobby' : gid;
+    const isHurry = timerMs > 0 && timerMs <= 10000 && phase !== 'lobby' && phase !== 'gameover' && phase !== 'scoreboard';
+    const section = isHurry ? 'hurry'
+      : (phase === 'scoreboard' || phase === 'gameover') ? 'fanfare'
+      : (phase === 'vote' || phase === 'guess' || phase === 'steal' || phase === 'awards') ? 'tension'
+      : (phase === 'reveal' || phase === 'present' || phase === 'boomerang' || phase === 'day_summary') ? 'showdown'
+      : phase === 'lobby' ? 'groove' : 'think';
+    const baseBpm = theme === 'chores_from_hell' ? 146 : theme === 'sort_sprint' ? 142
+      : theme === 'doodle_duel' ? 136 : theme === 'maraton' ? 132 : theme === 'flea_market' ? 128
+      : theme === 'housemate_chaos' ? 124 : theme === 'slide_sabotage' ? 122 : theme === 'quip_clash' ? 118
+      : theme === 'clue_babble' ? 114 : theme === 'vibe_scale' ? 112 : theme === 'bluffalo' ? 106
+      : theme === 'dream_deck' ? 96 : 108;
+    return {
+      theme,
+      section,
+      bpm: baseBpm + (round >= 3 ? 4 : 0) + (isHurry ? 16 : 0),
+      energy: isHurry ? 96 : 64,
+      swing: theme === 'flea_market' ? 26 : theme === 'bluffalo' ? 22 : theme === 'lobby' ? 18 : 0,
+      key_shift: isHurry ? 2 : (round >= 3 ? 1 : 0)
+    };
+  }
+
+  function compactStateForBend(st) {
+    const v = (st && st.view) || {};
+    return JSON.stringify({
+      game_id: asStr(st && st.game_id, 'lobby'),
+      phase: asStr(st && st.phase, 'lobby'),
+      players: asArr(st && st.players).map(() => ({})),
+      view: {
+        outcome: asStr(v.outcome),
+        is_sweep: Boolean(v.is_sweep),
+        underdog_win: Boolean(v.underdog_win),
+        cheers: asNum(v.cheers, 0),
+        groans: asNum(v.groans, 0),
+        selfish_count: asNum(v.selfish_count, 0),
+        slide_num: asNum(v.slide_num, 0)
+      }
+    });
+  }
+
+  function syncState(st) {
+    if (!st) return;
+    silenceLegacyMusic();
+    lastGameId = asStr(st.game_id, 'lobby');
+    lastPhase = asStr(st.phase, 'lobby');
+    lastRound = Math.max(1, asNum(st.round, 1) | 0);
+    if (st.timer_ms !== undefined) lastTimerMs = Math.max(0, asNum(st.timer_ms, 0) | 0);
+    if (st.timer_total_ms !== undefined) lastTimerTotalMs = Math.max(0, asNum(st.timer_total_ms, 0) | 0);
+
+    const prevTheme = activeSpec.theme;
+    activeSpec = queryMusicSpec(lastGameId, lastPhase, lastRound, lastTimerMs, lastTimerTotalMs);
+    if (activeSpec.theme !== prevTheme) {
+      stepIdx = 0;
+      barIdx = 0;
+    }
+    applyBusGains();
+
+    const nextSnap = compactStateForBend(st);
+    if (lastStateSnapshot && lastStateSnapshot !== nextSnap) {
+      const bend = resolveBend();
+      let cues = [];
+      if (bend && typeof bend.audio_transition_cues === 'function') {
+        try {
+          const raw = bend.audio_transition_cues(lastStateSnapshot, nextSnap);
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) cues = parsed;
+        } catch {}
+      }
+      if (cues.length && isTv) {
+        cues.forEach((cue, i) => {
+          if (i === 0) playSfx(cue);
+          else setTimeout(() => playSfx(cue), i * 85);
+        });
+      }
+    }
+    lastStateSnapshot = nextSnap;
+  }
+
+  function updateTimer(timerMs, timerTotalMs = 0) {
+    const ms = Math.max(0, asNum(timerMs, 0) | 0);
+    const total = Math.max(0, asNum(timerTotalMs || lastTimerTotalMs, 0) | 0);
+    lastTimerMs = ms;
+    lastTimerTotalMs = total;
+    activeSpec = queryMusicSpec(lastGameId, lastPhase, lastRound, ms, total);
+    applyBusGains();
+
+    if (!isTv || ms <= 0 || ms > 10000 || lastPhase === 'lobby' || lastPhase === 'scoreboard' || lastPhase === 'gameover') {
+      lastTickSecond = -1;
+      return;
+    }
+    const sec = Math.ceil(ms / 1000);
+    if (sec !== lastTickSecond && sec >= 1 && sec <= 10) {
+      lastTickSecond = sec;
+      playSfx(sec <= 5 ? 'urgent' : 'tick');
+    }
+  }
+
+  function unlock() {
+    silenceLegacyMusic();
+    const c = ensureContext();
+    if (!c) return;
+    if (c.state === 'suspended') {
+      c.resume().then(() => {
+        applyBusGains();
+        if (!muted && !musicMuted) startSequencer();
+      }).catch(() => {});
+    } else if (c.state === 'running') {
+      applyBusGains();
+      if (!muted && !musicMuted) startSequencer();
+    }
+  }
+
+  function setMuted(flag) {
+    muted = Boolean(flag);
+    writeFlag(MUTE_KEY, muted);
+    const pa = resolvePartyAssets();
+    if (pa && typeof pa.setMuted === 'function') {
+      try { pa.setMuted(muted); } catch {}
+    }
+    if (muted) stopSequencer();
+    else if (!musicMuted && ctx && ctx.state === 'running') startSequencer();
+    applyBusGains();
+  }
+
+  function setMusicMuted(flag) {
+    musicMuted = Boolean(flag);
+    writeFlag(MUSIC_MUTE_KEY, musicMuted);
+    silenceLegacyMusic();
+    if (musicMuted) stopSequencer();
+    else if (!muted && ctx && ctx.state === 'running') startSequencer();
+    applyBusGains();
+  }
+
+  function setVoiceDucking(flag) {
+    voiceDucked = Boolean(flag);
+    applyBusGains();
+  }
+
+  function stopAll() {
+    stopSequencer();
+    voiceDucked = false;
+    lastTickSecond = -1;
+    applyBusGains();
+  }
+
+  // Expose lang helper usage softly without unused-param warnings
+  void getLang;
+
+  return {
+    unlock,
+    isMuted: () => muted,
+    isMusicMuted: () => musicMuted,
+    setMuted,
+    setMusicMuted,
+    toggleMuted: () => { setMuted(!muted); return muted; },
+    toggleMusicMuted: () => { setMusicMuted(!musicMuted); return musicMuted; },
+    playSfx,
+    playAction,
+    syncState,
+    updateTimer,
+    setVoiceDucking,
+    stopAll
+  };
+}

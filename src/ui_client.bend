@@ -4,6 +4,9 @@ import ./json.bend as J
 import ./util.bend as U
 import ./ui_layout.bend as L
 import ./ui_scene3d.bend as S3
+import ./ui_canvas.bend as CV
+import ./ui_audio.bend as AU
+import ./ui_custom.bend as CU
 
 # --- Exported Layout & 3D Scene Helpers ---
 def layout_css_vars(is_tv: Bool, vw: U32, vh: U32) -> String:
@@ -11,6 +14,30 @@ def layout_css_vars(is_tv: Bool, vw: U32, vh: U32) -> String:
 
 def scene3d_state(state_json: String, vw: U32, vh: U32) -> String:
   S3.scene3d_json(state_json, vw, vh)
+
+# --- Exported 2-Layer Canvas Studio Helpers ---
+def canvas_max_bytes() -> U32: CV.canvas_max_bytes()
+def canvas_color_count() -> U32: CV.canvas_color_count()
+def canvas_logical_size() -> U32: CV.canvas_logical_size()
+def canvas_brush_width(is_contour: Bool, size_idx: U32) -> U32: CV.canvas_brush_width(is_contour, size_idx)
+def canvas_v2_within_limit(s: String) -> Bool: CV.canvas_v2_within_limit(s)
+def canvas_validate_v2_json(s: String) -> Bool: CV.canvas_validate_v2_json(s)
+
+# --- Exported Audio Director Helpers ---
+def audio_music_spec(game_id: String, phase: String, round: U32, timer_ms: U32, timer_total_ms: U32) -> String:
+  AU.audio_music_spec(game_id, phase, round, timer_ms, timer_total_ms)
+
+def audio_transition_cues(prev_json: String, next_json: String) -> String:
+  AU.audio_transition_cues(prev_json, next_json)
+
+def audio_action_cue(kind: String, ok: Bool) -> String:
+  AU.audio_action_cue(kind, ok)
+
+# --- Exported Custom Mode & Last Lash Helpers ---
+def validate_custom_pack_json(raw: String) -> String: CU.validate_custom_pack_json(raw)
+def validate_last_lash_ballot(gold: String, silver: String, bronze: String, max_medals: U32) -> Bool:
+  CU.validate_last_lash_ballot(gold, silver, bronze, max_medals)
+def timer_mode_factor_pct(mode: String) -> U32: CU.timer_mode_factor_pct(mode)
 
 # --- XSS-safe HTML Escaping (universally provable zero raw '<' or '>') ---
 def is_angle_code(+code: U32) -> Bool:
@@ -135,14 +162,27 @@ def extract_view_cursor(+v: J.JVal) -> String:
   +c10 = add_field_cursor(c9, v, "is_storyteller", "ist")
   U.pick_str(String.is_empty(c10), "0", c10)
 
+def lobby_cursor_extra(+root: J.JVal, +gid: String, +phase: String, +base: String) -> String:
+  is_lob = Bool.or(String.eq(gid, "lobby"), String.eq(phase, "lobby"))
+  U.if_lazy(String, is_lob,
+    _ =>
+      +sel = J.get_str(root, "selected_game", "")
+      +cfg = J.get_obj(root, "room_config")
+      +l1 = append_key_part(base, "sg", sel)
+      +l2 = add_field_cursor(l1, cfg, "custom_pack_id", "cp")
+      +l3 = add_field_cursor(l2, cfg, "timer_mode", "tm")
+      add_field_cursor(l3, cfg, "quip_finale_mode", "qf"),
+    _ => base)
+
 def screen_key(state_json: String, my_pid: String) -> String:
   +root = J.parse(state_json)
-  gid = J.get_str(root, "game_id", "lobby")
-  phase = J.get_str(root, "phase", "lobby")
+  +gid = J.get_str(root, "game_id", "lobby")
+  +phase = J.get_str(root, "phase", "lobby")
   round = J.get_u32(root, "round", 0)
   lang = J.get_str(root, "lang", "en")
   my_sub = find_my_submitted(J.get_arr(root, "players"), my_pid)
-  cursor = extract_view_cursor(J.get_obj(root, "view"))
+  +base_cur = extract_view_cursor(J.get_obj(root, "view"))
+  cursor = lobby_cursor_extra(root, gid, phase, base_cur)
   screen_key_parts(gid, phase, round, my_sub, cursor, lang)
 
 # --- Web Audio SFX Cues ---

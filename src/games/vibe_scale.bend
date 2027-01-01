@@ -10,7 +10,7 @@ def timer_create_ms() -> U32: 60000
 def timer_guess_ms() -> U32: 25000
 def timer_reveal_ms() -> U32: 7000
 def timer_board_ms() -> U32: 6000
-def max_drawing_chars() -> U32: 8192
+def max_drawing_chars() -> U32: 10240
 def max_clue_chars() -> U32: 140
 def off_w10() -> U32: 1000
 def off_d10() -> U32: 2000
@@ -636,7 +636,7 @@ def handle_create_submit(
   U.if_lazy(
     T.GameStep,
     too_big,
-    _ => U.err_step("DRAWING_TOO_LARGE", "Drawing is too large (max 8 KB).", "El dibujo es demasiado grande (máx. 8 KB).", T.GS_VibeScale{prompts, entries, votes, cursor, kv}, players, "create", round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => U.err_step("DRAWING_TOO_LARGE", "Drawing is too large (max 10 KB).", "El dibujo es demasiado grande (máx. 10 KB).", T.GS_VibeScale{prompts, entries, votes, cursor, kv}, players, "create", round, total_rounds, timer_ms, timer_total_ms, seed),
     _ => handle_create_slot(find_owner_prompt(prompts, pid), prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid, J.get_str(payload, "text", ""), drawing)
   )
 

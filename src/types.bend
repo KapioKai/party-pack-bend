@@ -148,6 +148,30 @@ type GameStep is Data:
     changed: Bool
   }
 
+type RoomConfig is Data:
+  RConfig{
+    custom_pack_id: String,
+    timer_mode: String,
+    quip_finale_mode: String,
+    mix_builtin: Bool,
+    maraton_goal: U32
+  }
+
+type CustomPack is Data:
+  CPack{
+    id: String,
+    code: String,
+    game_id: String,
+    title_en: String,
+    title_es: String,
+    author: String,
+    timer_mode: String,
+    quip_finale_mode: String,
+    mix_builtin: Bool,
+    maraton_goal: U32,
+    items: List<&2, PromptItem>
+  }
+
 type Room is Data:
   RoomRec{
     code: String,
@@ -163,15 +187,20 @@ type Room is Data:
     players: List<&2, Player>,
     gstate: GameState,
     seed: U32,
-    next_pid: U32
+    next_pid: U32,
+    config: RoomConfig
   }
 
 type ServerState is Data:
   SState{
     rooms: List<&2, Room>,
     prompts: PromptBank,
-    rng: U32
+    rng: U32,
+    custom_packs: List<&2, CustomPack>
   }
+
+def default_room_config() -> RoomConfig:
+  RConfig{"", "normal", "thriplash", True{}, 42}
 
 def lang_to_str(lang: Lang) -> String:
   match lang:

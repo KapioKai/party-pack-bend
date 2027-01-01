@@ -59,7 +59,29 @@ def setup_round_kv(kv: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32)
   +pres_id = player_id_at_mod(players, U.u32_sub_sat(round, 1))
   k1 = U.kv_set_u32(kv, "round", round)
   k2 = U.kv_set(k1, "presenter_id", pres_id)
-  U.kv_set(k2, "winner_name", "")
+  k3 = U.kv_set(k2, "winner_name", "")
+  k4 = U.kv_set_u32(k3, "refreshes", 0)
+  k5 = U.kv_set(k4, "last_guesser_id", "")
+  k6 = U.kv_set(k5, "last_guesser_name", "")
+  U.kv_set(k6, "assist_name", "")
+
+def fresh_word_pool_go(+m: U32, lang: T.Lang) -> List<&2, String>:
+  match lang:
+    case T.LangEN{}:
+      U.pick_a(List<&2, String>, U32.is_eq(m, 0),
+        ["bright", "heavy", "noisy", "smooth", "tiny", "wild", "soft", "sharp"],
+        U.pick_a(List<&2, String>, U32.is_eq(m, 1),
+          ["home", "party", "school", "street", "night", "water", "travel", "music"],
+          ["wood", "glass", "paper", "plastic", "moving", "magic", "funny", "round"]))
+    case T.LangES{}:
+      U.pick_a(List<&2, String>, U32.is_eq(m, 0),
+        ["brillante", "pesado", "ruidoso", "suave", "pequeño", "loco", "blando", "filoso"],
+        U.pick_a(List<&2, String>, U32.is_eq(m, 1),
+          ["casa", "fiesta", "escuela", "calle", "noche", "agua", "viaje", "música"],
+          ["madera", "vidrio", "papel", "plástico", "rápido", "mágico", "chistoso", "redondo"]))
+
+def fresh_word_pool(+idx: U32, lang: T.Lang) -> List<&2, String>:
+  fresh_word_pool_go(U32.mod(idx, 3), lang)
 
 # --- Templates & constrained word bank ---
 def clue_templates(+lang: T.Lang) -> List<&2, String>:
@@ -172,14 +194,20 @@ def handle_add_clue(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>
     )
   )
 
-def finish_guess(is_match: Bool, prompts: List<&2, T.PromptRef>, entries2: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, kv2: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +pres_id: String, +pname: String) -> T.GameStep:
+def finish_guess(is_match: Bool, prompts: List<&2, T.PromptRef>, entries2: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, +kv2: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +pres_id: String, +pname: String) -> T.GameStep:
   match is_match:
     case True{}:
+      +lg_id = U.kv_get(kv2, "last_guesser_id", "")
+      +lg_nm = U.kv_get(kv2, "last_guesser_name", "")
+      +has_assist = Bool.and(U.bool_not(String.is_empty(lg_id)), U.bool_not(String.eq(lg_id, pid)))
       +p1 = U.add_score(players, pid, pts_guesser())
       +p2 = U.add_score(p1, pres_id, pts_presenter())
-      to_reveal(prompts, entries2, votes, cursor, kv2, p2, round, total_rounds, seed, lang, pname)
+      +p3 = U.if_lazy(List<&2, T.Player>, has_assist, _ => U.add_score(p2, lg_id, 250), _ => p2)
+      +kv3 = U.kv_set(kv2, "assist_name", U.pick_str(has_assist, lg_nm, ""))
+      to_reveal(prompts, entries2, votes, cursor, kv3, p3, round, total_rounds, seed, lang, pname)
     case False{}:
-      U.ok_step(T.GS_ClueBabble{prompts, entries2, votes, cursor, kv2}, players, "describe", round, total_rounds, timer_ms, timer_total_ms, seed)
+      +kv3 = U.kv_set(U.kv_set(kv2, "last_guesser_id", pid), "last_guesser_name", pname)
+      U.ok_step(T.GS_ClueBabble{prompts, entries2, votes, cursor, kv3}, players, "describe", round, total_rounds, timer_ms, timer_total_ms, seed)
 
 def commit_guess(+prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +pres_id: String, +txt: String) -> T.GameStep:
   +secret = U.prompt_text(get_prompt_at(prompts, cursor), lang)
@@ -201,6 +229,18 @@ def handle_guess(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +
     )
   )
 
+def handle_refresh_bank(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String) -> T.GameStep:
+  +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
+  +refs = U.kv_get_u32(kv, "refreshes", 0)
+  +kv2 = U.kv_set_u32(kv, "refreshes", U32.add(refs, 1))
+  U.if_lazy(T.GameStep, U.bool_not(String.eq(pid, pres_id)),
+    _ => U.err_step("NOT_PRESENTER", "Only the presenter can refresh the word bank.", "Solo quien presenta puede cambiar las palabras.", T.GS_ClueBabble{prompts, entries, votes, cursor, kv}, players, "describe", round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => U.if_lazy(T.GameStep, U32.is_ge(refs, 3),
+      _ => U.err_step("NO_REFRESHES", "No refreshes left this round.", "No quedan cambios en esta ronda.", T.GS_ClueBabble{prompts, entries, votes, cursor, kv}, players, "describe", round, total_rounds, timer_ms, timer_total_ms, seed),
+      _ => U.ok_step(T.GS_ClueBabble{prompts, entries, votes, cursor, kv2}, players, "describe", round, total_rounds, timer_ms, timer_total_ms, seed)
+    )
+  )
+
 def dispatch_action(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +kind: String, +payload: J.JVal) -> T.GameStep:
   U.if_lazy(T.GameStep, String.eq(kind, "skip_timer"),
     _ => advance_phase(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed, lang),
@@ -208,7 +248,10 @@ def dispatch_action(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>
       _ => handle_add_clue(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
       _ => U.if_lazy(T.GameStep, Bool.and(String.eq(phase, "describe"), String.eq(kind, "guess")),
         _ => handle_guess(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
-        _ => U.err_step("BAD_ACTION", "Action not allowed right now.", "Acción no permitida ahora.", T.GS_ClueBabble{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
+        _ => U.if_lazy(T.GameStep, Bool.and(String.eq(phase, "describe"), String.eq(kind, "refresh_bank")),
+          _ => handle_refresh_bank(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid),
+          _ => U.err_step("BAD_ACTION", "Action not allowed right now.", "Acción no permitida ahora.", T.GS_ClueBabble{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
+        )
       )
     )
   )
@@ -254,7 +297,10 @@ def render_describe(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>
   # STRICT PRIVACY: secret_word ONLY emitted when viewer_id == presenter_id and is_tv == False
   +secret_word = secret_if_presenter(is_pres, cur_p, lang)
   +category = U.prompt_sub(cur_p, lang)
-  +wbank = U.split_pipe(U.prompt_extra(cur_p, lang))
+  +refs = U.kv_get_u32(kv, "refreshes", 0)
+  +wbank = U.if_lazy(List<&2, String>, U32.is_zero(refs),
+    _ => U.split_pipe(U.prompt_extra(cur_p, lang)),
+    _ => fresh_word_pool(U.u32_sub_sat(refs, 1), lang))
   J.obj([
     J.field_str("presenter_id", pres_id),
     J.field_str("presenter_name", U.player_name(players, pres_id)),
@@ -263,6 +309,7 @@ def render_describe(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>
     J.field_str("secret_word", secret_word),
     J.field("templates", J.str_list(clue_templates(lang))),
     J.field("word_bank", J.str_list(wbank)),
+    J.field_u32("refreshes_left", U.u32_sub_sat(3, refs)),
     J.field("clues", J.str_list(collect_clues(entries, round))),
     J.field("guesses", J.arr(collect_guesses(entries, round)))
   ])
@@ -271,10 +318,12 @@ def render_reveal(+prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, +
   +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
   +secret = U.prompt_text(get_prompt_at(prompts, cursor), lang)
   +winner = U.kv_get(kv, "winner_name", "")
+  +assist = U.kv_get(kv, "assist_name", "")
   J.obj([
     J.field_str("presenter_name", U.player_name(players, pres_id)),
     J.field_str("secret_word", secret),
     J.field_str("winner_name", winner),
+    J.field_str("assist_name", assist),
     J.field("clues", J.str_list(collect_clues(entries, round)))
   ])
 

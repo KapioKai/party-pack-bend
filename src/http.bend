@@ -321,8 +321,9 @@ def resp_json(status: String, body: String) -> String:
 def resp_static(content_type: String, body: String) -> String:
   build_resp(status_ok(), content_type, "Cache-Control: no-cache\r\n", body)
 
-def resp_asset_text(content_type: String, body: String) -> String:
-  build_resp(status_ok(), content_type, "Cache-Control: public, max-age=86400\r\n", body)
+def resp_asset_text(+content_type: String, body: String) -> String:
+  cc = U.pick_str(String.starts_with(content_type, "application/javascript"), "Cache-Control: no-cache\r\n", "Cache-Control: public, max-age=86400\r\n")
+  build_resp(status_ok(), content_type, cc, body)
 
 def resp_text(status: String, body: String) -> String:
   build_resp(status, "text/plain; charset=utf-8", "Cache-Control: no-store\r\n", body)
@@ -385,6 +386,47 @@ def read_file_text(path: String, max_chunks: Nat) -> IO(Bool & String):
   do IO<Bool & String>:
     r : Result<&1, &1, U32 & String, File> <- File.open(path, "r")
     read_file_open_handle(max_chunks, r)
+
+# --- Safe File Writers (text and raw binary) ---
+def write_close_return(wr: File & Result<&1, &1, U32 & String, Unit>) -> IO(Bool):
+  (f2, res) = wr
+  match res:
+    case Fail{_}:
+      do IO<Bool>:
+        _ : Unit <- File.close(f2)
+        return False{}
+    case Done{_}:
+      do IO<Bool>:
+        _ : Unit <- File.close(f2)
+        return True{}
+
+def write_text_open_handle(content: String, r: Result<&1, &1, U32 & String, File>) -> IO(Bool):
+  match r:
+    case Fail{_}:
+      IO.pure(Bool, False{})
+    case Done{f}:
+      do IO<Bool>:
+        wr : File & Result<&1, &1, U32 & String, Unit> <- File.write(f, content)
+        write_close_return(wr)
+
+def write_file_text(path: String, content: String) -> IO(Bool):
+  do IO<Bool>:
+    r : Result<&1, &1, U32 & String, File> <- File.open(path, "w")
+    write_text_open_handle(content, r)
+
+def write_bytes_open_handle(bytes: List<&2, U32>, r: Result<&1, &1, U32 & String, File>) -> IO(Bool):
+  match r:
+    case Fail{_}:
+      IO.pure(Bool, False{})
+    case Done{f}:
+      do IO<Bool>:
+        wr : File & Result<&1, &1, U32 & String, Unit> <- File.write_bytes(f, bytes)
+        write_close_return(wr)
+
+def write_file_bytes(path: String, bytes: List<&2, U32>) -> IO(Bool):
+  do IO<Bool>:
+    r : Result<&1, &1, U32 & String, File> <- File.open(path, "w")
+    write_bytes_open_handle(bytes, r)
 
 # --- Raw Binary File Streamer (File.open 'r' + File.size + File.read_bytes + TCP.send_bytes) ---
 def close_sock_after_send(sr: Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>) -> IO(Unit):

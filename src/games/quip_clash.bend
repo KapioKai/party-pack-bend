@@ -13,6 +13,12 @@ def board_ms() -> U32: 6000
 def round_mult(+round: U32) -> U32:
   U.u32_clamp(round, 1, 3)
 
+def last_lash_medal_points(+rank: U32, +mult: U32) -> U32:
+  U32.mul(U32.mul(rank, 100), mult)
+
+def normalize_finale_mode(+fm: String) -> String:
+  U.pick_str(String.eq(String.to_lower(String.trim(fm)), "last_lash"), "last_lash", "thriplash")
+
 def round_tag(+round: U32) -> String:
   U.pick_str(U32.is_eq(round, 1), "r1", U.pick_str(U32.is_eq(round, 2), "r2", "r3"))
 
@@ -66,7 +72,7 @@ def ensure_nonempty(+primary: List<&2, T.PromptItem>, fallback: List<&2, T.Promp
   U.pick_a(List<&2, T.PromptItem>, U32.is_gt(len, 0), primary, fallback)
 
 # --- Build assigned matchups for R1, R2, R3 ---
-def build_round_pairs(fuel: Nat, +players: List<&2, T.Player>, +n: U32, +base_p: U32, +k: U32, +offset: U32, +base_slot: U32, +tag: String, +deck: List<&2, T.PromptItem>, +deck_off: U32) -> List<&2, T.PromptRef>:
+def build_round_pairs_fb(fuel: Nat, +players: List<&2, T.Player>, +n: U32, +base_p: U32, +k: U32, +offset: U32, +base_slot: U32, +tag: String, +deck: List<&2, T.PromptItem>, +deck_off: U32, +is_fin: Bool) -> List<&2, T.PromptRef>:
   match fuel:
     case 0n: Nil{}
     case 1n+f:
@@ -74,16 +80,30 @@ def build_round_pairs(fuel: Nat, +players: List<&2, T.Player>, +n: U32, +base_p:
       +p1 = get_pid_at(players, i)
       +j = U32.mod(U32.add(i, offset), n)
       +p2 = get_pid_at(players, j)
-      +item = pick_from_deck(deck, U32.add(deck_off, k), fallback_normal(k))
+      +fb = U.if_lazy(T.PromptItem, is_fin, _ => fallback_finale(), _ => fallback_normal(k))
+      +item = pick_from_deck(deck, U32.add(deck_off, k), fb)
       +pref = U.prompt_item_to_ref(item, U32.add(base_slot, k), p1, p2)
-      Con{pref_with_tag(pref, tag), build_round_pairs(f, players, n, base_p, U32.add(k, 1), offset, base_slot, tag, deck, deck_off)}
+      Con{pref_with_tag(pref, tag), build_round_pairs_fb(f, players, n, base_p, U32.add(k, 1), offset, base_slot, tag, deck, deck_off, is_fin)}
+
+def build_round_pairs(fuel: Nat, players: List<&2, T.Player>, n: U32, base_p: U32, k: U32, offset: U32, base_slot: U32, tag: String, deck: List<&2, T.PromptItem>, deck_off: U32) -> List<&2, T.PromptRef>:
+  build_round_pairs_fb(fuel, players, n, base_p, k, offset, base_slot, tag, deck, deck_off, False{})
 
 def list_concat(-A: Data, a: List<&2, A>, +b: List<&2, A>) -> List<&2, A>:
   match a:
     case Nil{}: b
     case Con{h, t}: Con{h, list_concat(A, t, b)}
 
-def init_finish(+players: List<&2, T.Player>, +norm_deck: List<&2, T.PromptItem>, fin_res: U32 & List<&2, T.PromptItem>) -> T.GameInit:
+def build_r3_prompts(+players: List<&2, T.Player>, +n: U32, +pair_cnt: U32, +fin_deck: List<&2, T.PromptItem>, +fmode: String) -> List<&2, T.PromptRef>:
+  +fitem = pick_from_deck(fin_deck, 0, fallback_finale())
+  +fpref = U.prompt_item_to_ref(fitem, 200, "__ALL__", "__ALL__")
+  +single_all = {Con{pref_with_tag(fpref, "r3"), Nil{}} : List<&2, T.PromptRef>}
+  +off3 = U.pick_u32(U32.is_ge(n, 4), 3, U.pick_u32(U32.is_ge(n, 2), 1, 0))
+  +use_single = Bool.or(String.eq(fmode, "last_lash"), U32.is_le(n, 1))
+  U.if_lazy(List<&2, T.PromptRef>, use_single,
+    _ => single_all,
+    _ => build_round_pairs_fb(U32.to_nat(pair_cnt), players, n, 0, 0, off3, 200, "r3", fin_deck, 0, True{}))
+
+def init_finish(+players: List<&2, T.Player>, +norm_deck: List<&2, T.PromptItem>, +fmode: String, fin_res: U32 & List<&2, T.PromptItem>) -> T.GameInit:
   (s2, fin_deck) = fin_res
   +n = U.players_count(players)
   +pair_cnt = U.u32_min(n, 8)
@@ -92,23 +112,25 @@ def init_finish(+players: List<&2, T.Player>, +norm_deck: List<&2, T.PromptItem>
   +base_p2 = U.pick_u32(U32.is_gt(n, 8), U32.div(n, 2), 0)
   r1 = build_round_pairs(U32.to_nat(pair_cnt), players, n, 0, 0, off1, 0, "r1", norm_deck, 0)
   r2 = build_round_pairs(U32.to_nat(pair_cnt), players, n, base_p2, 0, off2, 100, "r2", norm_deck, pair_cnt)
-  +fitem = pick_from_deck(fin_deck, 0, fallback_finale())
-  +fpref = U.prompt_item_to_ref(fitem, 200, "__ALL__", "__ALL__")
-  r3 = {Con{pref_with_tag(fpref, "r3"), Nil{}} : List<&2, T.PromptRef>}
+  r3 = build_r3_prompts(players, n, pair_cnt, fin_deck, fmode)
   +all_prefs = list_concat(T.PromptRef, r1, list_concat(T.PromptRef, r2, r3))
-  +kv0 = U.kv_set_u32(Nil{}, "round", 1)
+  +kv0 = U.kv_set(U.kv_set_u32(Nil{}, "round", 1), "finale_mode", fmode)
   T.GInit{T.GS_QuipClash{all_prefs, Nil{}, Nil{}, 0, kv0}, "write", 1, 3, write_ms(), write_ms(), s2}
 
-def init_with_shuffled(players: List<&2, T.Player>, norm_res: U32 & List<&2, T.PromptItem>, all_prompts: List<&2, T.PromptItem>) -> T.GameInit:
+def init_with_shuffled(players: List<&2, T.Player>, norm_res: U32 & List<&2, T.PromptItem>, all_prompts: List<&2, T.PromptItem>, fmode: String) -> T.GameInit:
   (s1, +norm_deck) = norm_res
   +fin_raw = U.filter_prompts_tag(all_prompts, "finale")
   +fin_src = ensure_nonempty(fin_raw, norm_deck)
-  init_finish(players, norm_deck, U.shuffle_prompts(fin_src, s1))
+  init_finish(players, norm_deck, fmode, U.shuffle_prompts(fin_src, s1))
 
-def init(players: List<&2, T.Player>, +prompts: List<&2, T.PromptItem>, seed: U32) -> T.GameInit:
+def init_cfg(players: List<&2, T.Player>, +prompts: List<&2, T.PromptItem>, seed: U32, finale_mode: String) -> T.GameInit:
+  +fmode = normalize_finale_mode(finale_mode)
   +raw_norm = U.filter_prompts_tag(prompts, "normal")
   +norm_src = ensure_nonempty(raw_norm, prompts)
-  init_with_shuffled(players, U.shuffle_prompts(norm_src, seed), prompts)
+  init_with_shuffled(players, U.shuffle_prompts(norm_src, seed), prompts, fmode)
+
+def init(players: List<&2, T.Player>, +prompts: List<&2, T.PromptItem>, seed: U32) -> T.GameInit:
+  init_cfg(players, prompts, seed, "thriplash")
 
 # --- Round prompt filtering & assignment helpers ---
 def prompts_for_round_if(p: T.PromptRef, rest: List<&2, T.PromptRef>, eq: Bool) -> List<&2, T.PromptRef>:
@@ -212,38 +234,127 @@ def entry_points(+vc: U32, +total_votes: U32, +mult: U32) -> U32:
   bonus = U.pick_u32(is_sweep_entry(vc, total_votes), U32.mul(500, mult), 0)
   U32.add(base, bonus)
 
-def apply_slot_scores(slot_entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +slot: U32, +total_votes: U32, +mult: U32, players: List<&2, T.Player>) -> List<&2, T.Player>:
+def count_rank_votes(votes: List<&2, T.VoteRec>, +slot: U32, +eid: String, +target_rank: U32, +acc: U32) -> U32:
+  match votes:
+    case Nil{}: acc
+    case Con{T.VoteItem{_, s, ch, rk}, t}:
+      hit = Bool.and(U32.is_eq(s, slot), Bool.and(String.eq(ch, eid), U32.is_eq(rk, target_rank)))
+      count_rank_votes(t, slot, eid, target_rank, U.pick_u32(hit, U32.add(acc, 1), acc))
+
+def sum_medal_points(votes: List<&2, T.VoteRec>, +slot: U32, +eid: String, +mult: U32, +acc: U32) -> U32:
+  match votes:
+    case Nil{}: acc
+    case Con{T.VoteItem{_, s, ch, +rk}, t}:
+      hit = Bool.and(U32.is_eq(s, slot), String.eq(ch, eid))
+      add_pts = U.pick_u32(hit, last_lash_medal_points(rk, mult), 0)
+      sum_medal_points(t, slot, eid, mult, U32.add(acc, add_pts))
+
+def calc_entry_points(+eid: String, +is_safety: Bool, +votes: List<&2, T.VoteRec>, +slot: U32, +total_votes: U32, +mult: U32, +is_ll: Bool) -> U32:
+  +raw = U.if_lazy(U32, is_ll,
+    _ => sum_medal_points(votes, slot, eid, mult, 0),
+    _ => entry_points(U.count_votes_choice(votes, slot, eid, 0), total_votes, mult))
+  U.pick_u32(is_safety, U32.div(raw, 2), raw)
+
+def apply_slot_scores(slot_entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +slot: U32, +total_votes: U32, +mult: U32, +is_ll: Bool, players: List<&2, T.Player>) -> List<&2, T.Player>:
   match slot_entries:
     case Nil{}: players
-    case Con{T.EntryRec{id, owner, _, _, _, _, _}, t}:
-      +vc = U.count_votes_choice(votes, slot, id, 0)
-      +pts = entry_points(vc, total_votes, mult)
-      apply_slot_scores(t, votes, slot, total_votes, mult, U.add_score(players, owner, pts))
+    case Con{T.EntryRec{id, owner, _, _, _, _, is_safety}, t}:
+      +pts = calc_entry_points(id, is_safety, votes, slot, total_votes, mult, is_ll)
+      apply_slot_scores(t, votes, slot, total_votes, mult, is_ll, U.add_score(players, owner, pts))
+
+def is_last_lash_kv(+kv: List<&2, T.KV>, +round: U32) -> Bool:
+  +fm = normalize_finale_mode(U.kv_get(kv, "finale_mode", "thriplash"))
+  Bool.and(String.eq(fm, "last_lash"), U32.is_eq(round, 3))
+
+def count_unique_voters_slot(ps: List<&2, T.Player>, +votes: List<&2, T.VoteRec>, +slot: U32, +acc: U32) -> U32:
+  match ps:
+    case Nil{}: acc
+    case Con{T.PlayerRec{pid, _, _, _, _, _, _}, t}:
+      count_unique_voters_slot(t, votes, slot, U.pick_u32(U.has_voted_slot(votes, pid, slot), U32.add(acc, 1), acc))
+
+def join_extra_fields(+t2: String, +t3: String) -> String:
+  +e2 = String.is_empty(t2)
+  +e3 = String.is_empty(t3)
+  U.if_lazy(String, e2,
+    _ => U.pick_str(e3, "", t3),
+    _ => U.pick_str(e3, t2, t2 ++ " / " ++ t3))
+
+def safety_line_go(+m: U32, lang: T.Lang) -> String:
+  match lang:
+    case T.LangEN{}:
+      U.pick_str(U32.is_eq(m, 0), "A suspiciously confident raccoon",
+        U.pick_str(U32.is_eq(m, 1), "Three pigeons in a trench coat",
+          U.pick_str(U32.is_eq(m, 2), "Grandma's haunted air fryer",
+            U.pick_str(U32.is_eq(m, 3), "Taxes paid exclusively in glitter", "A lukewarm burrito of destiny"))))
+    case T.LangES{}:
+      U.pick_str(U32.is_eq(m, 0), "Un mapache sospechosamente seguro",
+        U.pick_str(U32.is_eq(m, 1), "Tres palomas en una gabardina",
+          U.pick_str(U32.is_eq(m, 2), "La freidora embrujada de la abuela",
+            U.pick_str(U32.is_eq(m, 3), "Impuestos pagados en brillantina", "Un burrito tibio del destino"))))
+
+def safety_line(+idx: U32, lang: T.Lang) -> String:
+  safety_line_go(U32.mod(idx, 5), lang)
+
+def bot_line_go(+m: U32, lang: T.Lang) -> String:
+  match lang:
+    case T.LangEN{}:
+      U.pick_str(U32.is_eq(m, 0), "Wi-Fi that only works when you crouch",
+        U.pick_str(U32.is_eq(m, 1), "Socks soaked in iced horchata",
+          U.pick_str(U32.is_eq(m, 2), "A motivational poster taped to a toaster",
+            U.pick_str(U32.is_eq(m, 3), "Karaoke sung strictly in whispers", "An unlicensed parrot financial advisor"))))
+    case T.LangES{}:
+      U.pick_str(U32.is_eq(m, 0), "Un Wi-Fi que solo sirve agachado",
+        U.pick_str(U32.is_eq(m, 1), "Calcetines remojados en horchata fría",
+          U.pick_str(U32.is_eq(m, 2), "Un póster motivacional en un tostador",
+            U.pick_str(U32.is_eq(m, 3), "Karaoke cantado puro en susurros", "Un loro sin licencia dando finanzas"))))
+
+def bot_line(+idx: U32, lang: T.Lang) -> String:
+  bot_line_go(U32.mod(idx, 5), lang)
+
+def maybe_inject_bot(+entries: List<&2, T.Entry>, +players: List<&2, T.Player>, +slot: U32, +round: U32, +seed: U32, +lang: T.Lang) -> List<&2, T.Entry>:
+  +is_duet = U32.is_eq(U.players_count(players), 2)
+  +cnt = U.count_entries_slot(entries, slot, 0)
+  +has_bot = U.has_entry_owner_slot(entries, "__BOT__", slot)
+  +need = Bool.and(is_duet, Bool.and(U32.is_le(cnt, 2), U.bool_not(has_bot)))
+  +bseed = U32.add(slot, seed)
+  +b1 = bot_line(bseed, lang)
+  +b2 = bot_line(U32.add(bseed, 1), lang)
+  +b3 = bot_line(U32.add(bseed, 2), lang)
+  +bx = U.if_lazy(String, U32.is_eq(round, 3), _ => join_extra_fields(b2, b3), _ => "")
+  +be = {T.EntryRec{"bot_" ++ U32.show(slot), "__BOT__", slot, b1, bx, round, False{}} : T.Entry}
+  U.if_lazy(List<&2, T.Entry>, need, _ => Con{be, entries}, _ => entries)
+
+def qc_owner_label(+players: List<&2, T.Player>, +owner: String, +lang: T.Lang) -> String:
+  U.if_lazy(String, String.eq(owner, "__BOT__"),
+    _ => U.lang_text(lang, "🤖 House Bot", "🤖 Bot Comediante"),
+    _ => U.player_name(players, owner))
 
 # --- Phase transitions ---
 def current_prompt(+prompts: List<&2, T.PromptRef>, +round: U32, +cursor: U32) -> T.PromptRef:
   +rprompts = prompts_for_round(prompts, round_tag(round))
   U.list_get_u32(T.PromptRef, rprompts, cursor, T.PRef{0, "", "", "", "", "", "", "", "", ""})
 
-def enter_vote_from_opt(next_c: Maybe<&2, U32>, +prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
+def enter_vote_from_opt(next_c: Maybe<&2, U32>, +prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
   match next_c:
     case None{}:
       U.ok_step(T.GS_QuipClash{prompts, entries, votes, 0, U.kv_set_u32(kv, "round", round)}, players, "scoreboard", round, total_rounds, board_ms(), board_ms(), seed)
     case Some{+nc}:
       +slot = pref_idx(current_prompt(prompts, round, nc))
+      +es2 = maybe_inject_bot(entries, players, slot, round, seed, lang)
       +kv2 = U.kv_set_u32(U.kv_set_u32(kv, "round", round), "slot", slot)
-      U.ok_step(T.GS_QuipClash{prompts, entries, votes, nc, kv2}, players, "vote", round, total_rounds, vote_ms(), vote_ms(), seed)
+      U.ok_step(T.GS_QuipClash{prompts, es2, votes, nc, kv2}, players, "vote", round, total_rounds, vote_ms(), vote_ms(), seed)
 
-def enter_vote_or_board(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32, +start_cur: U32) -> T.GameStep:
+def enter_vote_or_board(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32, +lang: T.Lang, +start_cur: U32) -> T.GameStep:
   +rprompts = prompts_for_round(prompts, round_tag(round))
   +next_c = find_next_nonempty_cursor(rprompts, entries, start_cur, 0)
-  enter_vote_from_opt(next_c, prompts, entries, votes, kv, players, round, total_rounds, seed)
+  enter_vote_from_opt(next_c, prompts, entries, votes, kv, players, round, total_rounds, seed, lang)
 
 def enter_reveal(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +slot = pref_idx(current_prompt(prompts, round, cursor))
   +slot_entries = U.entries_for_slot(entries, slot)
   +total_votes = U.count_votes_slot(votes, slot, 0)
-  +new_players = apply_slot_scores(slot_entries, votes, slot, total_votes, round_mult(round), players)
+  +is_ll = is_last_lash_kv(kv, round)
+  +new_players = apply_slot_scores(slot_entries, votes, slot, total_votes, round_mult(round), is_ll, players)
   +kv2 = U.kv_set_u32(U.kv_set_u32(kv, "round", round), "slot", slot)
   U.ok_step(T.GS_QuipClash{prompts, entries, votes, cursor, kv2}, new_players, "reveal", round, total_rounds, reveal_ms(), reveal_ms(), seed)
 
@@ -253,35 +364,28 @@ def advance_from_board(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Ent
     _ => U.ok_step(T.GS_QuipClash{prompts, entries, votes, 0, U.kv_set_u32(kv, "round", next_r)}, players, "write", next_r, total_rounds, write_ms(), write_ms(), seed),
     _ => U.ok_step(T.GS_QuipClash{prompts, entries, votes, 0, kv}, players, "gameover", round, total_rounds, 0, 0, seed))
 
-def advance_phase(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
+def advance_phase(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
   U.if_lazy(T.GameStep, String.eq(phase, "write"),
-    _ => enter_vote_or_board(prompts, entries, votes, kv, players, round, total_rounds, seed, 0),
+    _ => enter_vote_or_board(prompts, entries, votes, kv, players, round, total_rounds, seed, lang, 0),
     _ => U.if_lazy(T.GameStep, String.eq(phase, "vote"),
       _ => enter_reveal(prompts, entries, votes, cursor, kv, players, round, total_rounds, seed),
       _ => U.if_lazy(T.GameStep, String.eq(phase, "reveal"),
-        _ => enter_vote_or_board(prompts, entries, votes, kv, players, round, total_rounds, seed, U32.add(cursor, 1)),
+        _ => enter_vote_or_board(prompts, entries, votes, kv, players, round, total_rounds, seed, lang, U32.add(cursor, 1)),
         _ => U.if_lazy(T.GameStep, String.eq(phase, "scoreboard"),
           _ => advance_from_board(prompts, entries, votes, kv, players, round, total_rounds, seed),
           _ => U.noop_step(T.GS_QuipClash{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, 0, 0, seed)))))
 
 # --- Action handlers ---
-def join_extra_fields(+t2: String, +t3: String) -> String:
-  +e2 = String.is_empty(t2)
-  +e3 = String.is_empty(t3)
-  U.if_lazy(String, e2,
-    _ => U.pick_str(e3, "", t3),
-    _ => U.pick_str(e3, t2, t2 ++ " / " ++ t3))
-
-def after_submit(+prompts: List<&2, T.PromptRef>, +new_entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32) -> T.GameStep:
+def after_submit(+prompts: List<&2, T.PromptRef>, +new_entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang) -> T.GameStep:
   +rprompts = prompts_for_round(prompts, round_tag(round))
   +expected = total_expected_round(rprompts, U.players_count(players), 0)
   +got = total_submitted_round(rprompts, new_entries, 0)
   +kv2 = U.kv_set_u32(kv, "round", round)
   U.if_lazy(T.GameStep, Bool.and(U32.is_gt(expected, 0), U32.is_ge(got, expected)),
-    _ => enter_vote_or_board(prompts, new_entries, votes, kv2, players, round, total_rounds, seed, 0),
+    _ => enter_vote_or_board(prompts, new_entries, votes, kv2, players, round, total_rounds, seed, lang, 0),
     _ => U.ok_step(T.GS_QuipClash{prompts, new_entries, votes, cursor, kv2}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))
 
-def handle_submit_check(mp: Maybe<&2, T.PromptRef>, +prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +slot: U32, +txt1: String, +txt2: String) -> T.GameStep:
+def handle_submit_check(mp: Maybe<&2, T.PromptRef>, +prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +slot: U32, +txt1: String, +txt2: String, +is_safety: Bool) -> T.GameStep:
   match mp:
     case None{}:
       U.err_step("BAD_SLOT", "That prompt is not in this round.", "Esa pregunta no es de esta ronda.", T.GS_QuipClash{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
@@ -292,9 +396,9 @@ def handle_submit_check(mp: Maybe<&2, T.PromptRef>, +prompts: List<&2, T.PromptR
         _ => U.err_step("NOT_ASSIGNED", "That prompt is not assigned to you.", "Esa pregunta no te fue asignada.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
         _ => U.if_lazy(T.GameStep, String.is_empty(txt1),
           _ => U.err_step("EMPTY_ANSWER", "Write something funny first!", "¡Escribe algo gracioso primero!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
-          _ => after_submit(prompts, U.replace_entry_by_owner_slot(entries, pid, slot, T.EntryRec{"e" ++ U32.show(slot) ++ "_" ++ pid, pid, slot, txt1, txt2, round, False{}}), votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)))
+          _ => after_submit(prompts, U.replace_entry_by_owner_slot(entries, pid, slot, T.EntryRec{"e" ++ U32.show(slot) ++ "_" ++ pid, pid, slot, txt1, txt2, round, is_safety}), votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang)))
 
-def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
+def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +payload: J.JVal) -> T.GameStep:
   +slot = J.get_u32(payload, "slot", 999)
   +t1 = cap_str(String.trim(J.get_str(payload, "text", "")), 160)
   +t2 = cap_str(String.trim(J.get_str(payload, "text2", "")), 120)
@@ -302,16 +406,72 @@ def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, 
   +joined_extra = join_extra_fields(t2, t3)
   +rprompts = prompts_for_round(prompts, round_tag(round))
   +mp = U.find_prompt_idx(rprompts, slot)
-  handle_submit_check(mp, prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, slot, t1, joined_extra)
+  handle_submit_check(mp, prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, slot, t1, joined_extra, False{})
+
+def handle_safety_quip(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +payload: J.JVal) -> T.GameStep:
+  +slot = J.get_u32(payload, "slot", 999)
+  +base_i = U32.add(slot, seed)
+  +t1 = safety_line(base_i, lang)
+  +t2 = safety_line(U32.add(base_i, 1), lang)
+  +t3 = safety_line(U32.add(base_i, 2), lang)
+  +joined_extra = U.if_lazy(String, U32.is_eq(round, 3), _ => join_extra_fields(t2, t3), _ => "")
+  +rprompts = prompts_for_round(prompts, round_tag(round))
+  +mp = U.find_prompt_idx(rprompts, slot)
+  handle_submit_check(mp, prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, slot, t1, joined_extra, True{})
 
 def after_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +new_votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +p: T.PromptRef, +slot: U32, +slot_entries: List<&2, T.Entry>) -> T.GameStep:
   +elig = count_eligible_voters(players, players, p, slot_entries, 0)
-  +got = U.count_votes_slot(new_votes, slot, 0)
+  +got = count_unique_voters_slot(players, new_votes, slot, 0)
   U.if_lazy(T.GameStep, Bool.and(U32.is_gt(elig, 0), U32.is_ge(got, elig)),
     _ => enter_reveal(prompts, entries, new_votes, cursor, kv, players, round, total_rounds, seed),
     _ => U.ok_step(T.GS_QuipClash{prompts, entries, new_votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))
 
-def handle_vote_entry(me: Maybe<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +p: T.PromptRef, +slot: U32, +slot_entries: List<&2, T.Entry>, +choice: String) -> T.GameStep:
+def entry_valid_non_self(me: Maybe<&2, T.Entry>, +pid: String) -> U32:
+  # 0 = ok, 1 = missing, 2 = self
+  match me:
+    case None{}: 1
+    case Some{T.EntryRec{_, owner, _, _, _, _, _}}:
+      U.pick_u32(String.eq(owner, pid), 2, 0)
+
+def check_opt_medal(slot_entries: List<&2, T.Entry>, +pid: String, +eid: String) -> U32:
+  U.if_lazy(U32, String.is_empty(eid),
+    _ => 0,
+    _ => entry_valid_non_self(U.find_entry_by_id(slot_entries, eid), pid))
+
+def append_vote_if_nonempty(+pid: String, +slot: U32, +eid: String, +rank: U32, +votes: List<&2, T.VoteRec>) -> List<&2, T.VoteRec>:
+  U.if_lazy(List<&2, T.VoteRec>, String.is_empty(eid),
+    _ => votes,
+    _ => Con{T.VoteItem{pid, slot, eid, rank}, votes})
+
+def handle_ranked_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +p: T.PromptRef, +slot: U32, +slot_entries: List<&2, T.Entry>, +gold: String, +silver: String, +bronze: String) -> T.GameStep:
+  +st = {T.GS_QuipClash{prompts, entries, votes, cursor, kv} : T.GameState}
+  +already = U.has_voted_slot(votes, pid, slot)
+  +elig = is_voter_eligible(players, p, slot_entries, pid)
+  +cg = entry_valid_non_self(U.find_entry_by_id(slot_entries, gold), pid)
+  +cs = check_opt_medal(slot_entries, pid, silver)
+  +cb = check_opt_medal(slot_entries, pid, bronze)
+  +dup_gs = Bool.and(U.bool_not(String.is_empty(silver)), String.eq(gold, silver))
+  +dup_gb = Bool.and(U.bool_not(String.is_empty(bronze)), String.eq(gold, bronze))
+  +dup_sb = Bool.and(U.bool_not(String.is_empty(bronze)), String.eq(silver, bronze))
+  +has_dup = Bool.or(dup_gs, Bool.or(dup_gb, dup_sb))
+  +any_self = Bool.or(U32.is_eq(cg, 2), Bool.or(U32.is_eq(cs, 2), U32.is_eq(cb, 2)))
+  +any_bad = Bool.or(U32.is_eq(cg, 1), Bool.or(U32.is_eq(cs, 1), U32.is_eq(cb, 1)))
+  +v1 = append_vote_if_nonempty(pid, slot, bronze, 1, votes)
+  +v2 = append_vote_if_nonempty(pid, slot, silver, 2, v1)
+  +v3 = append_vote_if_nonempty(pid, slot, gold, 3, v2)
+  U.if_lazy(T.GameStep, already,
+    _ => U.err_step("ALREADY_VOTED", "You already voted on this matchup.", "Ya votaste en este duelo.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => U.if_lazy(T.GameStep, U.bool_not(elig),
+      _ => U.err_step("AUTHOR_CANNOT_VOTE", "You wrote one of these answers—sit back and watch!", "Escribiste una de estas respuestas; ¡solo disfruta!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+      _ => U.if_lazy(T.GameStep, any_self,
+        _ => U.err_step("SELF_VOTE", "Nice try! You cannot vote for your own answer.", "¡Buen intento! No puedes votar por tu propia respuesta.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+        _ => U.if_lazy(T.GameStep, any_bad,
+          _ => U.err_step("BAD_CHOICE", "Invalid medal vote choice.", "Opción de voto inválida.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+          _ => U.if_lazy(T.GameStep, has_dup,
+            _ => U.err_step("DUP_CHOICE", "Pick different answers for Gold, Silver, and Bronze.", "Elige respuestas distintas para Oro, Plata y Bronce.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+            _ => after_vote(prompts, entries, v3, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, p, slot, slot_entries))))))
+
+def handle_vote_entry(me: Maybe<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +p: T.PromptRef, +slot: U32, +slot_entries: List<&2, T.Entry>, +choice: String, +rank: U32) -> T.GameStep:
   match me:
     case None{}:
       U.err_step("BAD_CHOICE", "Invalid vote choice.", "Opción de voto inválida.", T.GS_QuipClash{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
@@ -326,52 +486,62 @@ def handle_vote_entry(me: Maybe<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, +
           _ => U.err_step("ALREADY_VOTED", "You already voted on this matchup.", "Ya votaste en este duelo.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
           _ => U.if_lazy(T.GameStep, U.bool_not(elig),
             _ => U.err_step("AUTHOR_CANNOT_VOTE", "You wrote one of these answers—sit back and watch!", "Escribiste una de estas respuestas; ¡solo disfruta!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
-            _ => after_vote(prompts, entries, Con{T.VoteItem{pid, slot, choice, 0}, votes}, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, p, slot, slot_entries))))
+            _ => after_vote(prompts, entries, Con{T.VoteItem{pid, slot, choice, rank}, votes}, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, p, slot, slot_entries))))
 
 def handle_vote(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
   +p = current_prompt(prompts, round, cursor)
   +slot = pref_idx(p)
   +slot_entries = U.entries_for_slot(entries, slot)
+  +is_ll = is_last_lash_kv(kv, round)
+  +gold = String.trim(J.get_str(payload, "gold", ""))
+  +silver = String.trim(J.get_str(payload, "silver", ""))
+  +bronze = String.trim(J.get_str(payload, "bronze", ""))
+  +use_ranked = Bool.and(is_ll, Bool.or(J.has(payload, "gold"), U.bool_not(String.is_empty(gold))))
   +choice = J.get_str(payload, "choice", "")
   +me = U.find_entry_by_id(slot_entries, choice)
-  handle_vote_entry(me, prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, p, slot, slot_entries, choice)
+  +rank = U.pick_u32(is_ll, 3, 0)
+  U.if_lazy(T.GameStep, use_ranked,
+    _ => handle_ranked_vote(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, p, slot, slot_entries, gold, silver, bronze),
+    _ => handle_vote_entry(me, prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, p, slot, slot_entries, choice, rank))
 
-def on_action_qc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +kind: String, +payload: J.JVal) -> T.GameStep:
+def on_action_qc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +kind: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_QuipClash{prompts, entries, votes, cursor, kv} : T.GameState}
   U.if_lazy(T.GameStep, String.eq(kind, "skip_timer"),
-    _ => advance_phase(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed),
+    _ => advance_phase(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed, lang),
     _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "submit"), String.eq(phase, "write")),
-      _ => handle_submit(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
-      _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "vote"), String.eq(phase, "vote")),
-        _ => handle_vote(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
-        _ => U.err_step("WRONG_PHASE", "That action is not available right now.", "Esa acción no está disponible ahora.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))))
+      _ => handle_submit(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
+      _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "safety_quip"), String.eq(phase, "write")),
+        _ => handle_safety_quip(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
+        _ => U.if_lazy(T.GameStep, Bool.and(String.eq(kind, "vote"), String.eq(phase, "vote")),
+          _ => handle_vote(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
+          _ => U.err_step("WRONG_PHASE", "That action is not available right now.", "Esa acción no está disponible ahora.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)))))
 
-def on_action(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, _lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
+def on_action(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, pid: String, kind: String, payload: J.JVal) -> T.GameStep:
   match state:
     case T.GS_QuipClash{prompts, entries, votes, cursor, kv}:
-      on_action_qc(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, pid, kind, payload)
+      on_action_qc(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, kind, payload)
     case other:
       U.noop_step(other, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
 
 # --- Timer tick ---
-def on_tick_qc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +dt_ms: U32) -> T.GameStep:
+def on_tick_qc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +dt_ms: U32) -> T.GameStep:
   +is_over = String.eq(phase, "gameover")
   +new_t = U.u32_sub_sat(timer_ms, dt_ms)
   U.if_lazy(T.GameStep, is_over,
     _ => U.noop_step(T.GS_QuipClash{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, 0, 0, seed),
     _ => U.if_lazy(T.GameStep, U32.is_zero(new_t),
-      _ => advance_phase(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed),
+      _ => advance_phase(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, seed, lang),
       _ => U.noop_step(T.GS_QuipClash{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, new_t, timer_total_ms, seed)))
 
-def on_tick(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, _lang: T.Lang, dt_ms: U32) -> T.GameStep:
+def on_tick(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, total_rounds: U32, timer_ms: U32, timer_total_ms: U32, seed: U32, lang: T.Lang, dt_ms: U32) -> T.GameStep:
   match state:
     case T.GS_QuipClash{prompts, entries, votes, cursor, kv}:
-      on_tick_qc(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, dt_ms)
+      on_tick_qc(prompts, entries, votes, cursor, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang, dt_ms)
     case other:
       U.noop_step(other, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
 
 # --- View rendering (STRICT privacy: NO owner/owner_name in vote phase!) ---
-def render_write_prompts_json(ps: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +pid: String, +lang: T.Lang) -> List<&2, String>:
+def render_write_prompts_json(ps: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +round: U32, +pid: String, +lang: T.Lang) -> List<&2, String>:
   match ps:
     case Nil{}: Nil{}
     case Con{+p, t}:
@@ -380,9 +550,10 @@ def render_write_prompts_json(ps: List<&2, T.PromptRef>, +entries: List<&2, T.En
       item = J.obj([
         J.field_u32("slot", idx),
         J.field_str("text", U.prompt_text(p, lang)),
-        J.field_bool("submitted", sub)
+        J.field_bool("submitted", sub),
+        J.field_bool("is_triple", U32.is_eq(round, 3))
       ])
-      Con{item, render_write_prompts_json(t, entries, pid, lang)}
+      Con{item, render_write_prompts_json(t, entries, round, pid, lang)}
 
 def render_vote_opts_json(es: List<&2, T.Entry>) -> List<&2, String>:
   match es:
@@ -395,21 +566,28 @@ def render_vote_opts_json(es: List<&2, T.Entry>) -> List<&2, String>:
       ])
       Con{item, render_vote_opts_json(t)}
 
-def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +slot: U32, +total_votes: U32, +mult: U32) -> List<&2, String>:
+def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +slot: U32, +total_votes: U32, +mult: U32, +is_ll: Bool, +lang: T.Lang) -> List<&2, String>:
   match es:
     case Nil{}: Nil{}
-    case Con{T.EntryRec{+id, owner, _, txt, txt2, _, _}, t}:
+    case Con{T.EntryRec{+id, owner, _, txt, txt2, _, +is_safety}, t}:
       +vc = U.count_votes_choice(votes, slot, id, 0)
-      +pts = entry_points(vc, total_votes, mult)
+      +gv = count_rank_votes(votes, slot, id, 3, 0)
+      +sv = count_rank_votes(votes, slot, id, 2, 0)
+      +bv = count_rank_votes(votes, slot, id, 1, 0)
+      +pts = calc_entry_points(id, is_safety, votes, slot, total_votes, mult, is_ll)
       item = J.obj([
         J.field_str("id", id),
         J.field_str("text", txt),
         J.field_str("text2", txt2),
-        J.field_str("owner_name", U.player_name(players, owner)),
+        J.field_str("owner_name", qc_owner_label(players, owner, lang)),
         J.field_u32("votes", vc),
+        J.field_u32("gold_votes", gv),
+        J.field_u32("silver_votes", sv),
+        J.field_u32("bronze_votes", bv),
+        J.field_bool("is_safety", is_safety),
         J.field_u32("points", pts)
       ])
-      Con{item, render_reveal_opts_json(t, votes, players, slot, total_votes, mult)}
+      Con{item, render_reveal_opts_json(t, votes, players, slot, total_votes, mult, is_ll, lang)}
 
 def any_sweep(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +slot: U32, +total_votes: U32) -> Bool:
   match es:
@@ -422,62 +600,82 @@ def unwrap_shuffled_entries(res: U32 & List<&2, T.Entry>) -> List<&2, T.Entry>:
   (_s, xs) = res
   xs
 
-def render_write_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +players: List<&2, T.Player>, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
+def render_write_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +players: List<&2, T.Player>, +round: U32, +fmode: String, +is_duet: Bool, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +mult = round_mult(round)
+  +is_triple = U32.is_eq(round, 3)
   U.if_lazy(String, is_tv,
     _ => J.obj([
       J.field_u32("round_mult", mult),
+      J.field_str("finale_mode", fmode),
+      J.field_bool("is_duet", is_duet),
+      J.field_bool("is_triple", is_triple),
       J.field_u32("total_expected", total_expected_round(rprompts, U.players_count(players), 0)),
       J.field_u32("submitted_count", total_submitted_round(rprompts, entries, 0))
     ]),
     _ => J.obj([
       J.field_u32("round_mult", mult),
-      J.field("prompts", J.arr(render_write_prompts_json(prompts_for_player(rprompts, viewer_id), entries, viewer_id, lang)))
+      J.field_str("finale_mode", fmode),
+      J.field_bool("is_duet", is_duet),
+      J.field_bool("is_triple", is_triple),
+      J.field("prompts", J.arr(render_write_prompts_json(prompts_for_player(rprompts, viewer_id), entries, round, viewer_id, lang)))
     ]))
 
-def render_vote_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +round: U32, +cursor: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
+def render_vote_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +round: U32, +cursor: U32, +fmode: String, +is_duet: Bool, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +p = U.list_get_u32(T.PromptRef, rprompts, cursor, T.PRef{0, "", "", "", "", "", "", "", "", ""})
   +slot = pref_idx(p)
   +raw_es = U.entries_for_slot(entries, slot)
   +shuffled = unwrap_shuffled_entries(U.shuffle_entries(raw_es, U32.add(slot, 7919)))
   +can_v = U.if_lazy(Bool, is_tv, _ => False{}, _ => Bool.and(is_voter_eligible(players, p, raw_es, viewer_id), U.bool_not(U.has_voted_slot(votes, viewer_id, slot))))
+  +is_ll = Bool.and(String.eq(fmode, "last_lash"), U32.is_eq(round, 3))
   J.obj([
     J.field_u32("round_mult", round_mult(round)),
+    J.field_str("finale_mode", fmode),
+    J.field_bool("is_duet", is_duet),
+    J.field_bool("is_last_lash", is_ll),
+    J.field_bool("is_triple", U32.is_eq(round, 3)),
     J.field_u32("cursor", cursor),
     J.field_str("prompt", U.prompt_text(p, lang)),
     J.field_bool("can_vote", can_v),
     J.field("options", J.arr(render_vote_opts_json(shuffled)))
   ])
 
-def render_reveal_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +round: U32, +cursor: U32, +lang: T.Lang) -> String:
+def render_reveal_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +round: U32, +cursor: U32, +fmode: String, +is_duet: Bool, +lang: T.Lang) -> String:
   +p = U.list_get_u32(T.PromptRef, rprompts, cursor, T.PRef{0, "", "", "", "", "", "", "", "", ""})
   +slot = pref_idx(p)
   +raw_es = U.entries_for_slot(entries, slot)
   +shuffled = unwrap_shuffled_entries(U.shuffle_entries(raw_es, U32.add(slot, 7919)))
   +total_votes = U.count_votes_slot(votes, slot, 0)
   +mult = round_mult(round)
+  +is_ll = Bool.and(String.eq(fmode, "last_lash"), U32.is_eq(round, 3))
+  +sw = U.if_lazy(Bool, is_ll, _ => False{}, _ => any_sweep(shuffled, votes, slot, total_votes))
   J.obj([
     J.field_u32("round_mult", mult),
+    J.field_str("finale_mode", fmode),
+    J.field_bool("is_duet", is_duet),
+    J.field_bool("is_last_lash", is_ll),
+    J.field_bool("is_triple", U32.is_eq(round, 3)),
     J.field_u32("cursor", cursor),
     J.field_str("prompt", U.prompt_text(p, lang)),
-    J.field_bool("is_sweep", any_sweep(shuffled, votes, slot, total_votes)),
-    J.field("options", J.arr(render_reveal_opts_json(shuffled, votes, players, slot, total_votes, mult)))
+    J.field_bool("is_sweep", sw),
+    J.field("options", J.arr(render_reveal_opts_json(shuffled, votes, players, slot, total_votes, mult, is_ll, lang)))
   ])
 
-def render_view_qc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +players: List<&2, T.Player>, +phase: String, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
+def render_view_qc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +rprompts = prompts_for_round(prompts, round_tag(round))
+  +fmode = normalize_finale_mode(U.kv_get(kv, "finale_mode", "thriplash"))
+  +is_duet = U32.is_eq(U.players_count(players), 2)
   U.if_lazy(String, String.eq(phase, "write"),
-    _ => render_write_view(rprompts, entries, players, round, lang, is_tv, viewer_id),
+    _ => render_write_view(rprompts, entries, players, round, fmode, is_duet, lang, is_tv, viewer_id),
     _ => U.if_lazy(String, String.eq(phase, "vote"),
-      _ => render_vote_view(rprompts, entries, votes, players, round, cursor, lang, is_tv, viewer_id),
+      _ => render_vote_view(rprompts, entries, votes, players, round, cursor, fmode, is_duet, lang, is_tv, viewer_id),
       _ => U.if_lazy(String, String.eq(phase, "reveal"),
-        _ => render_reveal_view(rprompts, entries, votes, players, round, cursor, lang),
+        _ => render_reveal_view(rprompts, entries, votes, players, round, cursor, fmode, is_duet, lang),
         _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Final Standings", "Posiciones Finales"), U.lang_text(lang, "Round " ++ U32.show(round) ++ " Standings", "Posiciones Ronda " ++ U32.show(round))), U.lang_text(lang, "Quip Clash", "Duelo de Ingenio")))))
 
 def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, _total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String) -> String:
   match state:
-    case T.GS_QuipClash{prompts, entries, votes, cursor, _}:
-      render_view_qc(prompts, entries, votes, cursor, players, phase, round, lang, is_tv, viewer_id)
+    case T.GS_QuipClash{prompts, entries, votes, cursor, kv}:
+      render_view_qc(prompts, entries, votes, cursor, kv, players, phase, round, lang, is_tv, viewer_id)
     case _:
       U.render_scoreboard(players, U.lang_text(lang, "Quip Clash", "Duelo de Ingenio"), "")
 
