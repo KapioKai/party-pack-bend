@@ -1,6 +1,12 @@
 # Changelog
 
-All notable changes to **Party Pack Bend** from `v1.0.0` through `v8.1.0`. Entries reflect actual repository history (`git log`).
+All notable changes to **Party Pack Bend** from `v1.0.0` through `v8.2.0`. Entries reflect actual repository history (`git log`).
+
+## [8.2.0] - 2027-01-02
+
+- **Carousel (`shelf`) Default TV Lobby:** Switched default TV lobby view from the 4×3 grid to the panoramic Stage Shelf carousel across `src/types.bend` (`default_room_meta`), `src/maraton_save.bend` (`normalize_hub_view`), `src/engine.bend` (`apply_lobby_remote` fallback & `apply_back_lobby`), and `web/app.js` (`loadHubViewMode`, `saveHubViewMode`, `patchPhoneRemoteDeck`, VIP phone render). Bumped `app.js` cache-bust query to `?v=12` in `web/tv.html` and `web/phone.html`.
+- **Automatic Channels (`wii` 4×3) Vote Board:** Added `MS.vote_hub_view_for_open(open: Bool)` in `src/maraton_save.bend` and wired `apply_toggle_game_vote` in `src/engine.bend` so opening game voting automatically switches the TV to the 4×3 Channels Vote Board and clears any open preview modal (`tv_preview_game = ""`), while closing voting automatically returns the TV to the Carousel (`shelf`). Manual `Canales` / `Carrusel` toggle remains available on both TV header and VIP phone remote.
+- **Formal Proofs & Verification:** Updated `law maraton_save_hub_view_norm`, added `law lobby_vote_auto_view_board` + `PROOF.bend` proof (`113/113 ALL PROOFS CHECK`), fixed a random article-prefix quirk (`"The A ..."`) in `tests/smoke_test.py` `drive_maraton`, updated `verify_v8`/`verify_v7`/`record_v8_videos.py`, passed all 7 automated suites (`visual_proof_all_games` `38/38`, `overflows=0 errors=0`), re-recorded Opus-muxed Video 1 (`20.4s`, 8 audio cues), visually verified all refreshed stills, and rebuilt `releases/party-pack-bend-linux-x64-installer.sh` (`26M`).
 
 ## [8.1.0] - 2027-01-02
 

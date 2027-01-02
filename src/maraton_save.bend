@@ -12,7 +12,10 @@ def saves_file_path() -> String: "data/maraton_autosave.json"
 
 def normalize_hub_view(+s: String) -> String:
   +ls = String.to_lower(String.trim(s))
-  U.pick_str(String.eq(ls, "shelf"), "shelf", "wii")
+  U.pick_str(String.eq(ls, "wii"), "wii", "shelf")
+
+def vote_hub_view_for_open(open: Bool) -> String:
+  U.pick_str(open, "wii", "shelf")
 
 def normalize_drawer_mode(+s: String) -> String:
   +ls = String.to_lower(String.trim(s))

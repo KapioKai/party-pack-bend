@@ -120,19 +120,19 @@ def main() -> int:
             page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
             page.on("console", lambda m: errors.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
 
-            # 2. Wii Channels 4x3 + Channel Zoom Modal + Collapsible Room Drawer + Stage Shelf
+            # 2. Carousel (Stage Shelf) default + Collapsible Room Drawer + Toggle to Wii Channels 4x3 + Modal
             r_hub, p_hub = make_room(base, 4, "en")
             page.goto(f"{base}/tv?room={r_hub}", wait_until="domcontentloaded")
-            page.wait_for_selector(".wii-channels-grid", timeout=10000)
+            page.wait_for_selector(".shelf-rail", timeout=10000)
             page.wait_for_timeout(400)
             hub_info = page.evaluate("""() => {
-              const tiles = document.querySelectorAll('.wii-channel-tile').length;
+              const tiles = document.querySelectorAll('.game-card').length;
               const noise = /2[–-]32\\s*players?/i.test(document.body.innerText);
               const drawer = document.querySelector('.room-float-drawer');
               return { tiles, noise, hasDrawer: !!drawer };
             }""")
-            assert hub_info["tiles"] == 12 and not hub_info["noise"] and hub_info["hasDrawer"], f"Bad Wii hub: {hub_info}"
-            check_tv_overflow(page, "lobby_wii")
+            assert hub_info["tiles"] == 12 and not hub_info["noise"] and hub_info["hasDrawer"], f"Bad Carousel hub: {hub_info}"
+            check_tv_overflow(page, "lobby_shelf")
             # Floating room drawer starts smart-collapsed with 4 players; expand then re-collapse
             assert page.evaluate("() => document.querySelector('.room-float-drawer').classList.contains('is-collapsed')")
             page.click("#tv-room-drawer-btn")
@@ -141,16 +141,18 @@ def main() -> int:
             page.click("#tv-room-drawer-btn")
             page.wait_for_timeout(200)
             assert page.evaluate("() => document.querySelector('.room-float-drawer').classList.contains('is-collapsed')")
+            # Switch to Wii Channels 4x3 Grid
+            page.click("#tv-hub-view-btn")
+            page.wait_for_selector(".wii-channels-grid", timeout=5000)
+            wii_cnt = page.locator(".wii-channel-tile").count()
+            assert wii_cnt == 12, f"Expected 12 Wii channel tiles, got {wii_cnt}"
+            check_tv_overflow(page, "lobby_wii")
             # Open Wii Channel Zoom Modal
             page.locator(".wii-channel-tile").first.click()
             page.wait_for_selector("#wii-channel-modal[open]", timeout=5000)
             page.click("#wii-modal-back-btn")
             page.wait_for_timeout(200)
-            # Switch to Stage Shelf Carousel
-            page.click("#tv-hub-view-btn")
-            page.wait_for_selector(".shelf-rail", timeout=5000)
-            check_tv_overflow(page, "lobby_shelf")
-            print("PASS: Both TV Lobby views (Wii Channels 4x3 + modal, Stage Shelf carousel) + collapsible drawer + zero 2-32 noise")
+            print("PASS: Both TV Lobby views (Carousel default, Wii Channels 4x3 + modal) + collapsible drawer + zero 2-32 noise")
 
             # 3. Modular Live Tutorial + Skip + Auto-Skip on Rematch
             act(base, r_hub, p_hub[0]["id"], p_hub[0]["token"], "select_game", {"game": "quip_clash"})

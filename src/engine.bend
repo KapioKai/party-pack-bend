@@ -964,7 +964,7 @@ def action_select_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32,
 def apply_lobby_remote(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, msaves: List<&2, T.MaratonSave>, +code: String, +ver: U32, lang: T.Lang, +sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta, +payload: J.JVal) -> T.ServerState & String:
   +nver = U32.add(ver, 1)
   nview = U.if_lazy(String, J.has(payload, "view"),
-    _ => MS.normalize_hub_view(J.get_str(payload, "view", "wii")),
+    _ => MS.normalize_hub_view(J.get_str(payload, "view", "shelf")),
     _ => meta_tv_hub_view(meta))
   ndrawer = U.if_lazy(String, J.has(payload, "drawer"),
     _ => MS.normalize_drawer_mode(J.get_str(payload, "drawer", "auto")),
@@ -1000,7 +1000,8 @@ def apply_toggle_game_vote(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32
     _ => J.get_bool(payload, "open", cur_open),
     _ => U.bool_not(cur_open))
   +next_votes = U.pick_a(List<&2, T.VoteRec>, next_open, meta_game_votes(meta), Nil{})
-  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), meta_paused(meta), meta_pause_votes(meta), meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), next_open, next_votes} : T.RoomMeta}
+  +next_view = MS.vote_hub_view_for_open(next_open)
+  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), meta_paused(meta), meta_pause_votes(meta), next_view, "", meta_tv_drawer_mode(meta), next_open, next_votes} : T.RoomMeta}
   nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -1155,7 +1156,7 @@ def action_start_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, 
 
 def apply_back_lobby(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, msaves: List<&2, T.MaratonSave>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ps: List<&2, T.Player>, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta) -> T.ServerState & String:
   +nver = U32.add(ver, 1)
-  +nmeta = {T.RMeta{meta_played_mask(meta), False{}, 0, False{}, Nil{}, meta_tv_hub_view(meta), "", meta_tv_drawer_mode(meta), False{}, Nil{}} : T.RoomMeta}
+  +nmeta = {T.RMeta{meta_played_mask(meta), False{}, 0, False{}, Nil{}, "shelf", "", meta_tv_drawer_mode(meta), False{}, Nil{}} : T.RoomMeta}
   nr = {T.RoomRec{code, nver, lang, sg, T.G_Lobby{}, "lobby", 0, 0, 0, 0, ps, T.GS_Lobby{}, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 

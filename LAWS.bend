@@ -1260,9 +1260,13 @@ law slide_sabotage_off_the_charts_telemetry:
 
 law maraton_save_hub_view_norm:
   {L.bool_and_lazy(String.eq(MS.normalize_hub_view("shelf"), "shelf"), _ =>
-   L.bool_and_lazy(String.eq(MS.normalize_hub_view("  SHELF  "), "shelf"), _ =>
+   L.bool_and_lazy(String.eq(MS.normalize_hub_view("  WII  "), "wii"), _ =>
    L.bool_and_lazy(String.eq(MS.normalize_hub_view("wii"), "wii"), _ =>
-   String.eq(MS.normalize_hub_view("carousel"), "wii")))) == True{} : Bool}
+   String.eq(MS.normalize_hub_view("carousel"), "shelf")))) == True{} : Bool}
+
+law lobby_vote_auto_view_board:
+  {L.bool_and_lazy(String.eq(MS.vote_hub_view_for_open(True{}), "wii"), _ =>
+   String.eq(MS.vote_hub_view_for_open(False{}), "shelf")) == True{} : Bool}
 
 law maraton_save_drawer_mode_norm:
   {L.bool_and_lazy(String.eq(MS.normalize_drawer_mode("open"), "open"), _ =>

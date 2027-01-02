@@ -242,7 +242,7 @@ def default_room_config() -> RoomConfig:
   RConfig{"", "normal", "thriplash", True{}, 42, "brackets", 2, False{}}
 
 def default_room_meta() -> RoomMeta:
-  RMeta{0, False{}, 0, False{}, Nil{}, "wii", "", "auto", False{}, Nil{}}
+  RMeta{0, False{}, 0, False{}, Nil{}, "shelf", "", "auto", False{}, Nil{}}
 
 def lang_to_str(lang: Lang) -> String:
   match lang:
