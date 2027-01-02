@@ -1,21 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="g14" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#06d6a0"/>
-      <stop offset="100%" stop-color="#102138"/>
-    </radialGradient>
+    <pattern id="ht_hm08" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="6" cy="6" r="2.5" fill="#11100f" opacity="0.18"/>
+    </pattern>
+    <pattern id="hd_hm08" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="8" x2="16" y2="8" stroke="#11100f" stroke-width="1.6" opacity="0.11"/>
+    </pattern>
   </defs>
-  <rect width="512" height="512" fill="url(#g14)"/>
-  <circle cx="90" cy="90" r="18" fill="#ef476f" opacity="0.65"/>
-  <circle cx="426" cy="110" r="14" fill="#ffd166" opacity="0.7"/>
-  <circle cx="415" cy="410" r="22" fill="#ef476f" opacity="0.55"/>
-  <polygon points="82,390 96,422 68,422" fill="#ffd166" opacity="0.7"/>
-  <ellipse cx="130" cy="240" rx="42" ry="95" transform="rotate(14 130 240)" fill="#ffd166" stroke="#102138" stroke-width="14"/><ellipse cx="382" cy="240" rx="42" ry="95" transform="rotate(-14 382 240)" fill="#ffd166" stroke="#102138" stroke-width="14"/>
-  <ellipse cx="256" cy="272" rx="146" ry="136" fill="#ffd166" stroke="#102138" stroke-width="16"/>
-  <ellipse cx="164" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <ellipse cx="348" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <circle cx="206" cy="248" r="24" fill="#102138"/><circle cx="198" cy="239" r="8" fill="#fff"/><circle cx="306" cy="248" r="24" fill="#102138"/><circle cx="298" cy="239" r="8" fill="#fff"/>
-  <ellipse cx="256" cy="285" rx="16" ry="11" fill="#102138"/>
-  <path d="M222,326 Q256,304 290,326" fill="none" stroke="#102138" stroke-width="14" stroke-linecap="round"/>
-  <polygon points="175,155 200,90 256,125 312,90 337,155" fill="#ffd633" stroke="#102138" stroke-width="12" stroke-linejoin="round"/>
-  <polygon points="0,0 160,0 60,512 0,512" fill="#2ec4b6" opacity="0.14"/>  <polygon points="512,0 352,0 452,512 512,512" fill="#7b2cbf" opacity="0.14"/>  <rect x="18" y="18" width="476" height="476" rx="34" fill="none" stroke="#2ec4b6" stroke-width="12"/>  <circle cx="456" cy="56" r="16" fill="#ff2a6d" stroke="#140b2e" stroke-width="6"/></svg>
+  <rect width="512" height="512" fill="#2b2d42"/>
+  <rect width="512" height="512" fill="url(#ht_hm08)"/>
+  <rect width="512" height="512" fill="url(#hd_hm08)"/>
+  <polygon points="0,0 185,0 85,512 0,512" fill="#ff9f1c" opacity="0.22"/>
+  <polygon points="512,0 380,0 455,512 512,512" fill="#e63946" opacity="0.18"/>
+  <path d="M84,124 Q64,90 96,68 M428,124 Q448,90 416,68" fill="none" stroke="#f6f1e7" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+  <g stroke="#11100f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- White chef jacket with double-breasted buttons -->
+    <path d="M118,496 C128,402 184,378 256,378 C328,378 384,402 394,496 Z" fill="#f6f1e7"/>
+    <line x1="256" y1="382" x2="256" y2="496" stroke-width="9"/>
+    <circle cx="222" cy="426" r="8" fill="#11100f"/><circle cx="290" cy="426" r="8" fill="#11100f"/>
+    <circle cx="222" cy="466" r="8" fill="#11100f"/><circle cx="290" cy="466" r="8" fill="#11100f"/>
+    <polygon points="210,382 256,418 302,382" fill="#e63946"/>
+    <!-- Giant snapping crab claws waving on both sides (sharp open V-pincers!) -->
+    <path d="M98,328 C44,322 28,256 62,214 C78,196 106,204 114,224 L74,258 L122,256 C128,292 122,324 98,328 Z" fill="#e63946"/>
+    <path d="M414,328 C468,322 484,256 450,214 C434,196 406,204 398,224 L438,258 L390,256 C384,292 390,324 414,328 Z" fill="#e63946"/>
+    <!-- Wide angry crab shell head -->
+    <ellipse cx="256" cy="282" rx="134" ry="100" fill="#ef233c"/>
+    <!-- Eye stalks poking up -->
+    <line x1="204" y1="194" x2="196" y2="152" stroke="#ef233c" stroke-width="24"/>
+    <line x1="308" y1="194" x2="316" y2="152" stroke="#ef233c" stroke-width="24"/>
+    <!-- Tall pleated white chef toque hat -->
+    <path d="M168,186 C138,144 164,96 206,104 C218,58 294,58 306,104 C348,96 374,144 344,186 Z" fill="#f6f1e7"/>
+    <rect x="174" y="168" width="164" height="36" rx="8" fill="#f6f1e7"/>
+    <!-- Furious fiery eyes -->
+    <circle cx="204" cy="252" r="28" fill="#f6f1e7"/>
+    <circle cx="308" cy="252" r="28" fill="#f6f1e7"/>
+    <circle cx="210" cy="256" r="11" fill="#11100f"/>
+    <circle cx="302" cy="256" r="11" fill="#11100f"/>
+    <line x1="162" y1="216" x2="244" y2="242" stroke-width="14"/>
+    <line x1="350" y1="216" x2="268" y2="242" stroke-width="14"/>
+    <!-- Giant dramatic chef handlebar mustache + yelling mouth -->
+    <path d="M168,314 C194,282 238,292 256,310 C274,292 318,282 344,314 C314,334 276,326 256,316 C236,326 198,334 168,314 Z" fill="#1d1b18"/>
+    <path d="M214,332 Q256,374 298,332 Z" fill="#7a0d19"/>
+    
+  </g>
+  <rect x="14" y="14" width="484" height="484" fill="none" stroke="#11100f" stroke-width="14"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.45"/>
+</svg>

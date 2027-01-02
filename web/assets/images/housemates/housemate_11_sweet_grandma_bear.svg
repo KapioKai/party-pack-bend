@@ -1,21 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="g17" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#00d2ff"/>
-      <stop offset="100%" stop-color="#151a45"/>
-    </radialGradient>
+    <pattern id="ht_hm11" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="6" cy="6" r="2.5" fill="#11100f" opacity="0.18"/>
+    </pattern>
+    <pattern id="hd_hm11" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="8" x2="16" y2="8" stroke="#11100f" stroke-width="1.6" opacity="0.11"/>
+    </pattern>
   </defs>
-  <rect width="512" height="512" fill="url(#g17)"/>
-  <circle cx="90" cy="90" r="18" fill="#ffe66d" opacity="0.65"/>
-  <circle cx="426" cy="110" r="14" fill="#ff5e62" opacity="0.7"/>
-  <circle cx="415" cy="410" r="22" fill="#ffe66d" opacity="0.55"/>
-  <polygon points="82,390 96,422 68,422" fill="#ff5e62" opacity="0.7"/>
-  <polygon points="120,210 155,95 225,165" fill="#ff5e62" stroke="#151a45" stroke-width="14" stroke-linejoin="round"/><polygon points="392,210 357,95 287,165" fill="#ff5e62" stroke="#151a45" stroke-width="14" stroke-linejoin="round"/>
-  <ellipse cx="256" cy="272" rx="146" ry="136" fill="#ff5e62" stroke="#151a45" stroke-width="16"/>
-  <ellipse cx="164" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <ellipse cx="348" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <circle cx="206" cy="248" r="24" fill="#151a45"/><circle cx="198" cy="239" r="8" fill="#fff"/><circle cx="306" cy="248" r="24" fill="#151a45"/><circle cx="298" cy="239" r="8" fill="#fff"/>
-  <ellipse cx="256" cy="285" rx="16" ry="11" fill="#151a45"/>
-  <path d="M222,326 Q256,304 290,326" fill="none" stroke="#151a45" stroke-width="14" stroke-linecap="round"/>
-  <polygon points="185,150 256,55 327,150" fill="#ffe66d" stroke="#151a45" stroke-width="12" stroke-linejoin="round"/>
-  <polygon points="0,0 160,0 60,512 0,512" fill="#fee440" opacity="0.14"/>  <polygon points="512,0 352,0 452,512 512,512" fill="#f72585" opacity="0.14"/>  <rect x="18" y="18" width="476" height="476" rx="34" fill="none" stroke="#fee440" stroke-width="12"/>  <circle cx="456" cy="56" r="16" fill="#ff2a6d" stroke="#1b0d38" stroke-width="6"/></svg>
+  <rect width="512" height="512" fill="#8c3b52"/>
+  <rect width="512" height="512" fill="url(#ht_hm11)"/>
+  <rect width="512" height="512" fill="url(#hd_hm11)"/>
+  <polygon points="0,0 185,0 85,512 0,512" fill="#f4d35e" opacity="0.22"/>
+  <polygon points="512,0 380,0 455,512 512,512" fill="#74c69d" opacity="0.18"/>
+  
+  <g stroke="#11100f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Cozy floral knitted cardigan -->
+    <path d="M108,496 C122,396 180,374 256,374 C332,374 390,396 404,496 Z" fill="#40916c"/>
+    <path d="M178,382 C204,432 232,438 256,416 C280,438 308,432 334,382" fill="#f6f1e7"/>
+    <!-- Knitting needle stuck through silver hair bun -->
+    <line x1="150" y1="68" x2="362" y2="112" stroke="#e63946" stroke-width="10"/>
+    <circle cx="144" cy="66" r="14" fill="#e63946"/>
+    <circle cx="256" cy="96" r="52" fill="#dee2e6"/>
+    <!-- Round bear ears -->
+    <circle cx="136" cy="176" r="42" fill="#8d5524"/>
+    <circle cx="136" cy="176" r="20" fill="#d4a373" stroke-width="7"/>
+    <circle cx="376" cy="176" r="42" fill="#8d5524"/>
+    <circle cx="376" cy="176" r="20" fill="#d4a373" stroke-width="7"/>
+    <!-- Warm bear head -->
+    <path d="M124,274 C120,174 182,140 256,140 C330,140 392,174 388,274 C384,358 326,396 256,396 C186,396 128,358 124,274 Z" fill="#a46434"/>
+    <!-- Silver grandma bangs -->
+    <path d="M138,204 C156,140 218,128 256,154 C294,128 356,140 374,204 C338,180 288,176 256,192 C224,176 174,180 138,204 Z" fill="#dee2e6"/>
+    <!-- Cream muzzle -->
+    <ellipse cx="256" cy="316" rx="74" ry="54" fill="#f3d5b5"/>
+    <!-- Big round gold granny glasses with sly plotting eyes -->
+    <circle cx="196" cy="252" r="44" fill="#fff9db" stroke="#f7b731" stroke-width="10"/>
+    <circle cx="316" cy="252" r="44" fill="#fff9db" stroke="#f7b731" stroke-width="10"/>
+    <circle cx="196" cy="252" r="44" fill="none" stroke="#11100f" stroke-width="6"/>
+    <circle cx="316" cy="252" r="44" fill="none" stroke="#11100f" stroke-width="6"/>
+    <line x1="240" y1="252" x2="272" y2="252" stroke="#f7b731" stroke-width="10"/>
+    <circle cx="204" cy="254" r="14" fill="#11100f"/>
+    <circle cx="308" cy="254" r="14" fill="#11100f"/>
+    <path d="M168,230 L226,242" fill="none" stroke-width="9"/>
+    <path d="M344,230 L286,242" fill="none" stroke-width="9"/>
+    <!-- Nose & sweet mastermind smirk -->
+    <ellipse cx="256" cy="296" rx="22" ry="15" fill="#11100f"/>
+    <path d="M216,336 Q256,364 302,330" fill="none" stroke-width="10"/>
+    
+  </g>
+  <rect x="14" y="14" width="484" height="484" fill="none" stroke="#11100f" stroke-width="14"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.45"/>
+</svg>

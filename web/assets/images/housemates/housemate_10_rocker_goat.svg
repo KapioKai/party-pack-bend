@@ -1,21 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="g16" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#ff3e9d"/>
-      <stop offset="100%" stop-color="#1e1240"/>
-    </radialGradient>
+    <pattern id="ht_hm10" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="6" cy="6" r="2.5" fill="#11100f" opacity="0.18"/>
+    </pattern>
+    <pattern id="hd_hm10" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="8" x2="16" y2="8" stroke="#11100f" stroke-width="1.6" opacity="0.11"/>
+    </pattern>
   </defs>
-  <rect width="512" height="512" fill="url(#g16)"/>
-  <circle cx="90" cy="90" r="18" fill="#00e5ff" opacity="0.65"/>
-  <circle cx="426" cy="110" r="14" fill="#ffd633" opacity="0.7"/>
-  <circle cx="415" cy="410" r="22" fill="#00e5ff" opacity="0.55"/>
-  <polygon points="82,390 96,422 68,422" fill="#ffd633" opacity="0.7"/>
-  <circle cx="155" cy="175" r="56" fill="#ffd633" stroke="#1e1240" stroke-width="14"/><circle cx="357" cy="175" r="56" fill="#ffd633" stroke="#1e1240" stroke-width="14"/>
-  <ellipse cx="256" cy="272" rx="146" ry="136" fill="#ffd633" stroke="#1e1240" stroke-width="16"/>
-  <ellipse cx="164" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <ellipse cx="348" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <circle cx="206" cy="248" r="24" fill="#1e1240"/><circle cx="198" cy="239" r="8" fill="#fff"/><circle cx="306" cy="248" r="24" fill="#1e1240"/><circle cx="298" cy="239" r="8" fill="#fff"/>
-  <ellipse cx="256" cy="285" rx="16" ry="11" fill="#1e1240"/>
-  <path d="M205,310 Q256,365 307,310 Z" fill="#ff4d6d" stroke="#1e1240" stroke-width="12" stroke-linejoin="round"/>
-  
-  <polygon points="0,0 160,0 60,512 0,512" fill="#ff4d8d" opacity="0.14"/>  <polygon points="512,0 352,0 452,512 512,512" fill="#2ec4b6" opacity="0.14"/>  <rect x="18" y="18" width="476" height="476" rx="34" fill="none" stroke="#ff4d8d" stroke-width="12"/>  <circle cx="456" cy="56" r="16" fill="#ff2a6d" stroke="#0e1d36" stroke-width="6"/></svg>
+  <rect width="512" height="512" fill="#1f1d24"/>
+  <rect width="512" height="512" fill="url(#ht_hm10)"/>
+  <rect width="512" height="512" fill="url(#hd_hm10)"/>
+  <polygon points="0,0 185,0 85,512 0,512" fill="#e03131" opacity="0.22"/>
+  <polygon points="512,0 380,0 455,512 512,512" fill="#9c36b5" opacity="0.18"/>
+  <polygon points="62,62 118,62 94,132 134,132 68,224 88,152 48,152" fill="#ffd43b" stroke="#11100f" stroke-width="8"/>
+  <g stroke="#11100f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Studded leather jacket + collar -->
+    <path d="M104,496 L138,384 L374,384 L408,496 Z" fill="#212529"/>
+    <polygon points="138,384 218,450 256,398 294,450 374,384 328,496 184,496" fill="#343a40"/>
+    <polygon points="178,396 190,418 166,418" fill="#dee2e6" stroke-width="6"/>
+    <polygon points="334,396 346,418 322,418" fill="#dee2e6" stroke-width="6"/>
+    <!-- Curved ribbed rock horns -->
+    <path d="M184,158 C126,112 108,56 154,36 C168,68 188,108 214,142 Z" fill="#d8cfc0"/>
+    <path d="M328,158 C386,112 404,56 358,36 C344,68 324,108 298,142 Z" fill="#d8cfc0"/>
+    <!-- Floppy rock ears -->
+    <path d="M138,216 C74,208 62,256 118,266 Z" fill="#ced4da"/>
+    <path d="M374,216 C438,208 450,256 394,266 Z" fill="#ced4da"/>
+    <!-- Angular goat face -->
+    <path d="M148,224 C146,154 196,132 256,132 C316,132 366,154 364,224 L334,358 C312,388 200,388 178,358 Z" fill="#e9ecef"/>
+    <!-- Glam-rock lightning bolt over right eye -->
+    <polygon points="282,174 344,174 316,226 352,226 286,304 304,244 268,244" fill="#e03131" stroke-width="7"/>
+    <!-- Spiky punk mohawk -->
+    <polygon points="208,144 232,72 256,122 276,66 304,144" fill="#9c36b5"/>
+    <!-- Rectangular goat pupils -->
+    <circle cx="204" cy="238" r="24" fill="#ffd43b"/>
+    <rect x="190" y="232" width="28" height="12" rx="4" fill="#11100f"/>
+    <circle cx="308" cy="238" r="24" fill="#ffd43b"/>
+    <rect x="294" y="232" width="28" height="12" rx="4" fill="#11100f"/>
+    <!-- Snout + rock-on tongue out + pointed beard -->
+    <polygon points="236,284 276,284 256,306" fill="#343a40"/>
+    <path d="M204,328 Q256,350 308,328" fill="none" stroke-width="11"/>
+    <path d="M262,338 C264,380 302,380 300,334 Z" fill="#ff4d6d"/>
+    <polygon points="218,374 256,442 294,374" fill="#495057"/>
+    
+  </g>
+  <rect x="14" y="14" width="484" height="484" fill="none" stroke="#11100f" stroke-width="14"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.45"/>
+</svg>

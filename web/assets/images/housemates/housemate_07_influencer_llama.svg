@@ -1,21 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="g13" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#f72585"/>
-      <stop offset="100%" stop-color="#1b0d38"/>
-    </radialGradient>
+    <pattern id="ht_hm07" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="6" cy="6" r="2.5" fill="#11100f" opacity="0.18"/>
+    </pattern>
+    <pattern id="hd_hm07" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="8" x2="16" y2="8" stroke="#11100f" stroke-width="1.6" opacity="0.11"/>
+    </pattern>
   </defs>
-  <rect width="512" height="512" fill="url(#g13)"/>
-  <circle cx="90" cy="90" r="18" fill="#fee440" opacity="0.65"/>
-  <circle cx="426" cy="110" r="14" fill="#4cc9f0" opacity="0.7"/>
-  <circle cx="415" cy="410" r="22" fill="#fee440" opacity="0.55"/>
-  <polygon points="82,390 96,422 68,422" fill="#4cc9f0" opacity="0.7"/>
-  <polygon points="120,210 155,95 225,165" fill="#4cc9f0" stroke="#1b0d38" stroke-width="14" stroke-linejoin="round"/><polygon points="392,210 357,95 287,165" fill="#4cc9f0" stroke="#1b0d38" stroke-width="14" stroke-linejoin="round"/>
-  <ellipse cx="256" cy="272" rx="146" ry="136" fill="#4cc9f0" stroke="#1b0d38" stroke-width="16"/>
-  <ellipse cx="164" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <ellipse cx="348" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <circle cx="206" cy="248" r="24" fill="#1b0d38"/><circle cx="198" cy="239" r="8" fill="#fff"/><circle cx="306" cy="248" r="24" fill="#1b0d38"/><circle cx="298" cy="239" r="8" fill="#fff"/>
-  <ellipse cx="256" cy="285" rx="16" ry="11" fill="#1b0d38"/>
-  <path d="M205,310 Q256,365 307,310 Z" fill="#ff4d6d" stroke="#1b0d38" stroke-width="12" stroke-linejoin="round"/>
-  <polygon points="185,150 256,55 327,150" fill="#fee440" stroke="#1b0d38" stroke-width="12" stroke-linejoin="round"/>
-  <polygon points="0,0 160,0 60,512 0,512" fill="#ffe66d" opacity="0.14"/>  <polygon points="512,0 352,0 452,512 512,512" fill="#00d2ff" opacity="0.14"/>  <rect x="18" y="18" width="476" height="476" rx="34" fill="none" stroke="#ffe66d" stroke-width="12"/>  <circle cx="456" cy="56" r="16" fill="#ff2a6d" stroke="#151a45" stroke-width="6"/></svg>
+  <rect width="512" height="512" fill="#f06595"/>
+  <rect width="512" height="512" fill="url(#ht_hm07)"/>
+  <rect width="512" height="512" fill="url(#hd_hm07)"/>
+  <polygon points="0,0 185,0 85,512 0,512" fill="#ffe066" opacity="0.22"/>
+  <polygon points="512,0 380,0 455,512 512,512" fill="#66d9e8" opacity="0.18"/>
+  <circle cx="256" cy="242" r="186" fill="none" stroke="#f6f1e7" stroke-width="24" opacity="0.88"/><circle cx="256" cy="242" r="186" fill="none" stroke="#11100f" stroke-width="7"/>
+  <g stroke="#11100f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Long llama neck & trendy crop hoodie -->
+    <path d="M132,496 C144,418 188,396 256,396 C324,396 368,418 380,496 Z" fill="#3bc9db"/>
+    <path d="M204,418 L206,294 L306,294 L308,418 Z" fill="#fff5e6"/>
+    <!-- Tall banana llama ears -->
+    <path d="M188,186 C150,96 176,42 216,84 C228,112 224,158 220,184 Z" fill="#fff5e6"/>
+    <path d="M196,162 C180,116 188,88 206,104 Z" fill="#ff87ab" stroke-width="7"/>
+    <path d="M324,186 C362,96 336,42 296,84 C284,112 288,158 292,184 Z" fill="#fff5e6"/>
+    <path d="M316,162 C332,116 324,88 306,104 Z" fill="#ff87ab" stroke-width="7"/>
+    <!-- Star hoop earrings -->
+    <circle cx="152" cy="256" r="18" fill="#ffe066"/>
+    <circle cx="360" cy="256" r="18" fill="#ffe066"/>
+    <!-- Oval llama face -->
+    <ellipse cx="256" cy="254" rx="98" ry="104" fill="#fff5e6"/>
+    <!-- Fluffy curly influencer bangs -->
+    <circle cx="196" cy="172" r="32" fill="#ffe8cc"/>
+    <circle cx="256" cy="158" r="38" fill="#ffe8cc"/>
+    <circle cx="316" cy="172" r="32" fill="#ffe8cc"/>
+    <!-- Big glossy wink + starry eye -->
+    <circle cx="208" cy="242" r="24" fill="#11100f"/>
+    <circle cx="200" cy="234" r="8" fill="#f6f1e7" stroke="none"/>
+    <path d="M284,244 Q306,226 328,244" fill="none" stroke-width="11"/>
+    <line x1="176" y1="226" x2="188" y2="236" stroke-width="8"/>
+    <line x1="336" y1="230" x2="324" y2="240" stroke-width="8"/>
+    <!-- Cheeky influencer duck-face lips -->
+    <ellipse cx="256" cy="306" rx="48" ry="34" fill="#ffdeeb" stroke-width="8"/>
+    <path d="M242,286 L256,296 L270,286" fill="none" stroke-width="9"/>
+    <ellipse cx="256" cy="318" rx="22" ry="14" fill="#ff2a6d"/>
+    <line x1="236" y1="318" x2="276" y2="318" stroke-width="6"/>
+    
+  </g>
+  <rect x="14" y="14" width="484" height="484" fill="none" stroke="#11100f" stroke-width="14"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.45"/>
+</svg>

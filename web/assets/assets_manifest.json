@@ -176,7 +176,7 @@
       "name_en": "Dream Deck",
       "wave": 2,
       "card_image": "images/games/dream_deck.jpg?v=w6",
-      "stage_image": "",
+      "stage_image": "images/stages/stage_dream_deck.jpg?v=w8",
       "voices": [
         "dream_deck_clue",
         "dream_deck_intro",
@@ -191,7 +191,7 @@
       "name_en": "Maratón",
       "wave": 2,
       "card_image": "images/games/maraton.jpg?v=w6",
-      "stage_image": "",
+      "stage_image": "images/stages/stage_maraton.jpg?v=w8",
       "voices": [
         "maraton_ignorancia",
         "maraton_intro",
@@ -882,84 +882,84 @@
   "housemates": [
     {
       "id": "housemate_01_billionaire_poodle",
-      "image": "images/housemates/housemate_01_billionaire_poodle.svg",
+      "image": "images/housemates/housemate_01_billionaire_poodle.svg?v=w8",
       "source": "vector_svg",
       "role_es": "La Heredera Exigente",
       "role_en": "The Spoiled Heiress"
     },
     {
       "id": "housemate_02_conspiracy_squirrel",
-      "image": "images/housemates/housemate_02_conspiracy_squirrel.svg",
+      "image": "images/housemates/housemate_02_conspiracy_squirrel.svg?v=w8",
       "source": "vector_svg",
       "role_es": "El Teórico del Complot",
       "role_en": "The Conspiracy Buff"
     },
     {
       "id": "housemate_03_diva_peacock",
-      "image": "images/housemates/housemate_03_diva_peacock.svg",
+      "image": "images/housemates/housemate_03_diva_peacock.svg?v=w8",
       "source": "vector_svg",
       "role_es": "La Estrella Dramática",
       "role_en": "The Drama Superstar"
     },
     {
       "id": "housemate_04_yoga_sloth",
-      "image": "images/housemates/housemate_04_yoga_sloth.svg",
+      "image": "images/housemates/housemate_04_yoga_sloth.svg?v=w8",
       "source": "vector_svg",
       "role_es": "El Gurú Espiritual",
       "role_en": "The Zen Wellness Guru"
     },
     {
       "id": "housemate_05_gym_hamster",
-      "image": "images/housemates/housemate_05_gym_hamster.svg",
+      "image": "images/housemates/housemate_05_gym_hamster.svg?v=w8",
       "source": "vector_svg",
       "role_es": "El Ultra Competitivo",
       "role_en": "The Gym Bro Rival"
     },
     {
       "id": "housemate_06_masked_raccoon",
-      "image": "images/housemates/housemate_06_masked_raccoon.svg",
+      "image": "images/housemates/housemate_06_masked_raccoon.svg?v=w8",
       "source": "vector_svg",
       "role_es": "El Estratega Misterioso",
       "role_en": "The Secret Schemer"
     },
     {
       "id": "housemate_07_influencer_llama",
-      "image": "images/housemates/housemate_07_influencer_llama.svg",
+      "image": "images/housemates/housemate_07_influencer_llama.svg?v=w8",
       "source": "vector_svg",
       "role_es": "La Influencer Viral",
       "role_en": "The Viral Influencer"
     },
     {
       "id": "housemate_08_chef_crab",
-      "image": "images/housemates/housemate_08_chef_crab.svg",
+      "image": "images/housemates/housemate_08_chef_crab.svg?v=w8",
       "source": "vector_svg",
       "role_es": "El Chef Explosivo",
       "role_en": "The Fiery TV Chef"
     },
     {
       "id": "housemate_09_gossip_parrot",
-      "image": "images/housemates/housemate_09_gossip_parrot.svg",
+      "image": "images/housemates/housemate_09_gossip_parrot.svg?v=w8",
       "source": "vector_svg",
       "role_es": "El Rey del Chisme",
       "role_en": "The House Gossip"
     },
     {
       "id": "housemate_10_rocker_goat",
-      "image": "images/housemates/housemate_10_rocker_goat.svg",
+      "image": "images/housemates/housemate_10_rocker_goat.svg?v=w8",
       "source": "vector_svg",
       "role_es": "El Rebelde del Cuarto",
       "role_en": "The House Rebel"
     },
     {
       "id": "housemate_11_sweet_grandma_bear",
-      "image": "images/housemates/housemate_11_sweet_grandma_bear.svg",
+      "image": "images/housemates/housemate_11_sweet_grandma_bear.svg?v=w8",
       "source": "vector_svg",
       "role_es": "La Abuela Estratega",
       "role_en": "The Sweet Mastermind"
     },
     {
       "id": "housemate_12_crybaby_onion",
-      "image": "images/housemates/housemate_12_crybaby_onion.svg",
+      "image": "images/housemates/housemate_12_crybaby_onion.svg?v=w8",
       "source": "vector_svg",
       "role_es": "El Sensible del Drama",
       "role_en": "The Emotional Wildcard"
@@ -1025,31 +1025,31 @@
   ],
   "splashes": {
     "splash_01_unanimous": {
-      "image": "images/splashes/splash_01_unanimous.svg",
+      "image": "images/splashes/splash_01_unanimous.svg?v=w8",
       "source": "vector_svg",
       "title_es": "¡Voto Unánime!",
       "title_en": "Unanimous Sweep!"
     },
     "splash_02_tie_breaker": {
-      "image": "images/splashes/splash_02_tie_breaker.svg",
+      "image": "images/splashes/splash_02_tie_breaker.svg?v=w8",
       "source": "vector_svg",
       "title_es": "¡Empate Cerrado!",
       "title_en": "Dead Tie!"
     },
     "splash_03_plot_twist": {
-      "image": "images/splashes/splash_03_plot_twist.svg",
+      "image": "images/splashes/splash_03_plot_twist.svg?v=w8",
       "source": "vector_svg",
       "title_es": "¡Giro Inesperado!",
       "title_en": "Plot Twist!"
     },
     "splash_04_final_round": {
-      "image": "images/splashes/splash_04_final_round.svg",
+      "image": "images/splashes/splash_04_final_round.svg?v=w8",
       "source": "vector_svg",
       "title_es": "¡Gran Ronda Final!",
       "title_en": "Grand Final Round!"
     },
     "splash_05_champion": {
-      "image": "images/splashes/splash_05_champion.svg",
+      "image": "images/splashes/splash_05_champion.svg?v=w8",
       "source": "vector_svg",
       "title_es": "¡Campeón de la Noche!",
       "title_en": "Tonight's Champion!"
@@ -1252,7 +1252,7 @@
     "victory_party": "music/victory_party.mp3",
     "voting_tension": "music/voting_tension.mp3"
   },
-  "asset_version": "w7",
+  "asset_version": "w8",
   "music_lyria": {
     "lobby": "music_lyria/lobby.mp3",
     "quip_clash": "music_lyria/quip_clash.mp3",

@@ -1,21 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="g8" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#ff3e9d"/>
-      <stop offset="100%" stop-color="#1e1240"/>
-    </radialGradient>
+    <pattern id="ht_hm02" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="6" cy="6" r="2.5" fill="#11100f" opacity="0.18"/>
+    </pattern>
+    <pattern id="hd_hm02" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="8" x2="16" y2="8" stroke="#11100f" stroke-width="1.6" opacity="0.11"/>
+    </pattern>
   </defs>
-  <rect width="512" height="512" fill="url(#g8)"/>
-  <circle cx="90" cy="90" r="18" fill="#00e5ff" opacity="0.65"/>
-  <circle cx="426" cy="110" r="14" fill="#ffd633" opacity="0.7"/>
-  <circle cx="415" cy="410" r="22" fill="#00e5ff" opacity="0.55"/>
-  <polygon points="82,390 96,422 68,422" fill="#ffd633" opacity="0.7"/>
-  <circle cx="155" cy="175" r="56" fill="#ffd633" stroke="#1e1240" stroke-width="14"/><circle cx="357" cy="175" r="56" fill="#ffd633" stroke="#1e1240" stroke-width="14"/>
-  <ellipse cx="256" cy="272" rx="146" ry="136" fill="#ffd633" stroke="#1e1240" stroke-width="16"/>
-  <ellipse cx="164" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <ellipse cx="348" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <circle cx="206" cy="248" r="24" fill="#1e1240"/><circle cx="198" cy="239" r="8" fill="#fff"/><circle cx="306" cy="248" r="24" fill="#1e1240"/><circle cx="298" cy="239" r="8" fill="#fff"/>
-  <ellipse cx="256" cy="285" rx="16" ry="11" fill="#1e1240"/>
-  <path d="M222,326 Q256,304 290,326" fill="none" stroke="#1e1240" stroke-width="14" stroke-linecap="round"/>
-  
-  <polygon points="0,0 160,0 60,512 0,512" fill="#ff4d8d" opacity="0.14"/>  <polygon points="512,0 352,0 452,512 512,512" fill="#2ec4b6" opacity="0.14"/>  <rect x="18" y="18" width="476" height="476" rx="34" fill="none" stroke="#ff4d8d" stroke-width="12"/>  <circle cx="456" cy="56" r="16" fill="#ff2a6d" stroke="#0e1d36" stroke-width="6"/></svg>
+  <rect width="512" height="512" fill="#26362b"/>
+  <rect width="512" height="512" fill="url(#ht_hm02)"/>
+  <rect width="512" height="512" fill="url(#hd_hm02)"/>
+  <polygon points="0,0 185,0 85,512 0,512" fill="#e63946" opacity="0.22"/>
+  <polygon points="512,0 380,0 455,512 512,512" fill="#f4d35e" opacity="0.18"/>
+  <g stroke="#e63946" stroke-width="6" opacity="0.65"><line x1="40" y1="88" x2="465" y2="152"/><line x1="55" y1="192" x2="450" y2="76"/><line x1="40" y1="370" x2="470" y2="305"/><circle cx="72" cy="92" r="10" fill="#e63946" stroke="#11100f" stroke-width="5"/><circle cx="436" cy="144" r="10" fill="#f4d35e" stroke="#11100f" stroke-width="5"/></g>
+  <g stroke="#11100f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <g transform="translate(10,12)" opacity="0.85">
+      <path d="M126,250 C118,162 184,126 256,126 C328,126 394,162 386,250 C392,340 332,396 256,396 C180,396 120,340 126,250 Z" fill="#11100f"/>
+    </g>
+    <!-- Bushy tail curling up behind right shoulder -->
+    <path d="M356,480 C456,434 468,314 402,254 C368,224 342,262 360,308" fill="#c77738"/>
+    <!-- Rumpled trench collar -->
+    <path d="M122,496 L154,378 L358,378 L390,496 Z" fill="#4f5d4e"/>
+    <polygon points="154,378 214,442 256,400 298,442 358,378 320,496 192,496" fill="#2b332a"/>
+    <!-- Squirrel ears poking out under foil -->
+    <path d="M148,186 C112,130 146,96 192,146 Z" fill="#c77738"/>
+    <path d="M364,186 C400,130 366,96 320,146 Z" fill="#c77738"/>
+    <!-- Chubby cheeks & head -->
+    <path d="M132,272 C122,190 182,152 256,152 C330,152 390,190 380,272 C398,342 346,394 256,394 C166,394 114,342 132,272 Z" fill="#d98943"/>
+    <ellipse cx="256" cy="330" rx="92" ry="56" fill="#f7dec2" stroke="none"/>
+    <!-- Crinkled tinfoil cone hat + bent antenna -->
+    <path d="M256,70 L282,36 L268,24" fill="none" stroke-width="9"/>
+    <circle cx="268" cy="24" r="10" fill="#e63946"/>
+    <polygon points="136,184 176,128 218,92 256,56 298,96 336,126 376,184 328,170 288,184 256,166 220,184 182,168" fill="#cfd8dc"/>
+    <polyline points="176,128 220,154 256,96 292,152 336,126" fill="none" stroke="#11100f" stroke-width="7"/>
+    <!-- Manic mismatched paranoid eyes -->
+    <circle cx="204" cy="252" r="44" fill="#f6f1e7"/>
+    <circle cx="308" cy="252" r="34" fill="#f6f1e7"/>
+    <circle cx="212" cy="250" r="13" fill="#11100f"/>
+    <circle cx="300" cy="256" r="9" fill="#11100f"/>
+    <path d="M158,206 L236,222" fill="none" stroke-width="11"/>
+    <path d="M276,228 L346,204" fill="none" stroke-width="11"/>
+    <!-- Twitchy nose & giant buck teeth -->
+    <polygon points="242,286 270,286 256,304" fill="#11100f"/>
+    <path d="M196,334 Q256,314 316,334 Q256,374 196,334 Z" fill="#2c1618"/>
+    <rect x="234" y="324" width="21" height="28" rx="4" fill="#f6f1e7" stroke-width="8"/>
+    <rect x="257" y="324" width="21" height="28" rx="4" fill="#f6f1e7" stroke-width="8"/>
+    
+  </g>
+  <rect x="14" y="14" width="484" height="484" fill="none" stroke="#11100f" stroke-width="14"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.45"/>
+</svg>

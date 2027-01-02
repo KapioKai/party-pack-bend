@@ -1,21 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="g15" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#ff9f1c"/>
-      <stop offset="100%" stop-color="#1d1135"/>
-    </radialGradient>
+    <pattern id="ht_hm09" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="6" cy="6" r="2.5" fill="#11100f" opacity="0.18"/>
+    </pattern>
+    <pattern id="hd_hm09" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="8" x2="16" y2="8" stroke="#11100f" stroke-width="1.6" opacity="0.11"/>
+    </pattern>
   </defs>
-  <rect width="512" height="512" fill="url(#g15)"/>
-  <circle cx="90" cy="90" r="18" fill="#00f5d4" opacity="0.65"/>
-  <circle cx="426" cy="110" r="14" fill="#ff4d6d" opacity="0.7"/>
-  <circle cx="415" cy="410" r="22" fill="#00f5d4" opacity="0.55"/>
-  <polygon points="82,390 96,422 68,422" fill="#ff4d6d" opacity="0.7"/>
-  <path d="M125,200 C70,175 75,130 135,155 M115,245 C55,245 65,200 125,215" fill="none" stroke="#00f5d4" stroke-width="24" stroke-linecap="round"/><path d="M387,200 C442,175 437,130 377,155 M397,245 C457,245 447,200 387,215" fill="none" stroke="#00f5d4" stroke-width="24" stroke-linecap="round"/>
-  <ellipse cx="256" cy="272" rx="146" ry="136" fill="#ff4d6d" stroke="#1d1135" stroke-width="16"/>
-  <ellipse cx="164" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <ellipse cx="348" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <rect x="165" y="220" width="76" height="52" rx="14" fill="#1d1135" stroke="#00f5d4" stroke-width="9"/><rect x="271" y="220" width="76" height="52" rx="14" fill="#1d1135" stroke="#00f5d4" stroke-width="9"/><line x1="241" y1="244" x2="271" y2="244" stroke="#00f5d4" stroke-width="10"/>
-  <ellipse cx="256" cy="285" rx="16" ry="11" fill="#1d1135"/>
-  <path d="M210,312 Q256,360 302,312" fill="none" stroke="#1d1135" stroke-width="14" stroke-linecap="round"/>
-  
-  <polygon points="0,0 160,0 60,512 0,512" fill="#4cc9f0" opacity="0.14"/>  <polygon points="512,0 352,0 452,512 512,512" fill="#ff6b35" opacity="0.14"/>  <rect x="18" y="18" width="476" height="476" rx="34" fill="none" stroke="#4cc9f0" stroke-width="12"/>  <circle cx="456" cy="56" r="16" fill="#ff2a6d" stroke="#1c1038" stroke-width="6"/></svg>
+  <rect width="512" height="512" fill="#1864ab"/>
+  <rect width="512" height="512" fill="url(#ht_hm09)"/>
+  <rect width="512" height="512" fill="url(#hd_hm09)"/>
+  <polygon points="0,0 185,0 85,512 0,512" fill="#ffd43b" opacity="0.22"/>
+  <polygon points="512,0 380,0 455,512 512,512" fill="#ff4d6d" opacity="0.18"/>
+  <polygon points="354,60 468,60 468,148 402,148 372,182 378,148 354,148" fill="#ffd43b" stroke="#11100f" stroke-width="9"/><circle cx="388" cy="104" r="8" fill="#11100f"/><circle cx="412" cy="104" r="8" fill="#11100f"/><circle cx="436" cy="104" r="8" fill="#11100f"/>
+  <g stroke="#11100f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Tropical parrot shoulders -->
+    <path d="M116,496 C128,398 186,372 256,372 C326,372 384,398 396,496 Z" fill="#2b8a3e"/>
+    <path d="M162,496 L204,386 L256,436 L308,386 L350,496 Z" fill="#ffd43b"/>
+    <!-- Wild colorful punk feather crest -->
+    <path d="M236,154 C192,84 160,72 154,116 C182,124 202,142 214,164 Z" fill="#ffd43b"/>
+    <path d="M254,146 C234,62 276,42 288,88 C286,114 276,136 270,150 Z" fill="#ff2a6d"/>
+    <path d="M276,156 C306,86 352,88 338,132 C320,144 298,154 286,166 Z" fill="#00b4d8"/>
+    <!-- Scarlet parrot head -->
+    <circle cx="252" cy="264" r="118" fill="#e63946"/>
+    <!-- Big white macaw cheek patches -->
+    <ellipse cx="196" cy="252" rx="46" ry="38" fill="#f6f1e7"/>
+    <ellipse cx="308" cy="252" rx="46" ry="38" fill="#f6f1e7"/>
+    <!-- Sneaky gossip side-eye -->
+    <circle cx="208" cy="248" r="16" fill="#11100f"/><circle cx="212" cy="242" r="5" fill="#f6f1e7" stroke="none"/>
+    <circle cx="318" cy="248" r="16" fill="#11100f"/><circle cx="322" cy="242" r="5" fill="#f6f1e7" stroke="none"/>
+    <path d="M162,210 Q198,196 232,218" fill="none" stroke-width="11"/>
+    <path d="M276,220 L346,204" fill="none" stroke-width="11"/>
+    <!-- Wide-open chattering hooked beak -->
+    <path d="M208,296 C236,262 292,262 322,312 C292,324 250,322 208,296 Z" fill="#ffd43b"/>
+    <path d="M222,306 Q268,368 308,320 Z" fill="#212529"/>
+    <ellipse cx="264" cy="332" rx="22" ry="11" fill="#ff6b6b" stroke-width="7"/>
+    
+  </g>
+  <rect x="14" y="14" width="484" height="484" fill="none" stroke="#11100f" stroke-width="14"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.45"/>
+</svg>

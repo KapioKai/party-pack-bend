@@ -1,21 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="g11" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#ff6b35"/>
-      <stop offset="100%" stop-color="#1c1038"/>
-    </radialGradient>
+    <pattern id="ht_hm05" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="6" cy="6" r="2.5" fill="#11100f" opacity="0.18"/>
+    </pattern>
+    <pattern id="hd_hm05" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="8" x2="16" y2="8" stroke="#11100f" stroke-width="1.6" opacity="0.11"/>
+    </pattern>
   </defs>
-  <rect width="512" height="512" fill="url(#g11)"/>
-  <circle cx="90" cy="90" r="18" fill="#4cc9f0" opacity="0.65"/>
-  <circle cx="426" cy="110" r="14" fill="#f7c548" opacity="0.7"/>
-  <circle cx="415" cy="410" r="22" fill="#4cc9f0" opacity="0.55"/>
-  <polygon points="82,390 96,422 68,422" fill="#f7c548" opacity="0.7"/>
-  <path d="M125,200 C70,175 75,130 135,155 M115,245 C55,245 65,200 125,215" fill="none" stroke="#4cc9f0" stroke-width="24" stroke-linecap="round"/><path d="M387,200 C442,175 437,130 377,155 M397,245 C457,245 447,200 387,215" fill="none" stroke="#4cc9f0" stroke-width="24" stroke-linecap="round"/>
-  <ellipse cx="256" cy="272" rx="146" ry="136" fill="#f7c548" stroke="#1c1038" stroke-width="16"/>
-  <ellipse cx="164" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <ellipse cx="348" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <circle cx="206" cy="248" r="24" fill="#1c1038"/><circle cx="198" cy="239" r="8" fill="#fff"/><circle cx="306" cy="248" r="24" fill="#1c1038"/><circle cx="298" cy="239" r="8" fill="#fff"/>
-  <ellipse cx="256" cy="285" rx="16" ry="11" fill="#1c1038"/>
-  <path d="M222,326 Q256,304 290,326" fill="none" stroke="#1c1038" stroke-width="14" stroke-linecap="round"/>
-  
-  <polygon points="0,0 160,0 60,512 0,512" fill="#00f5d4" opacity="0.14"/>  <polygon points="512,0 352,0 452,512 512,512" fill="#ff9f1c" opacity="0.14"/>  <rect x="18" y="18" width="476" height="476" rx="34" fill="none" stroke="#00f5d4" stroke-width="12"/>  <circle cx="456" cy="56" r="16" fill="#ff2a6d" stroke="#1d1135" stroke-width="6"/></svg>
+  <rect width="512" height="512" fill="#c92a2a"/>
+  <rect width="512" height="512" fill="url(#ht_hm05)"/>
+  <rect width="512" height="512" fill="url(#hd_hm05)"/>
+  <polygon points="0,0 185,0 85,512 0,512" fill="#ffd43b" opacity="0.22"/>
+  <polygon points="512,0 380,0 455,512 512,512" fill="#1864ab" opacity="0.18"/>
+  <polygon points="48,90 132,124 88,162 150,200 66,184 94,140" fill="#ffd43b" stroke="#11100f" stroke-width="7"/>
+  <g stroke="#11100f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <g transform="translate(10,12)" opacity="0.85">
+      <circle cx="144" cy="144" r="46" fill="#11100f"/>
+      <circle cx="368" cy="144" r="46" fill="#11100f"/>
+      <path d="M98,284 C98,176 168,132 256,132 C344,132 414,176 414,284 C414,368 352,404 256,404 C160,404 98,368 98,284 Z" fill="#11100f"/>
+    </g>
+    <!-- Sleeveless gym tank -->
+    <path d="M108,496 C116,400 172,374 256,374 C340,374 396,400 404,496 Z" fill="#1c7ed6"/>
+    <path d="M198,376 Q256,434 314,376" fill="#f5a65b"/>
+    <!-- Round hamster ears -->
+    <circle cx="144" cy="144" r="44" fill="#e68a3e"/>
+    <circle cx="144" cy="144" r="22" fill="#ffb5a7" stroke-width="7"/>
+    <circle cx="368" cy="144" r="44" fill="#e68a3e"/>
+    <circle cx="368" cy="144" r="22" fill="#ffb5a7" stroke-width="7"/>
+    <!-- Huge puffed hamster cheeks + head -->
+    <path d="M98,292 C96,178 166,134 256,134 C346,134 416,178 414,292 C414,374 352,404 256,404 C160,404 98,374 98,292 Z" fill="#f5a65b"/>
+    <ellipse cx="164" cy="322" rx="56" ry="44" fill="#fff0d9" stroke="none"/>
+    <ellipse cx="348" cy="322" rx="56" ry="44" fill="#fff0d9" stroke="none"/>
+    <ellipse cx="256" cy="336" rx="76" ry="52" fill="#fff0d9" stroke="none"/>
+    <!-- Red/white athletic sweatband -->
+    <path d="M126,184 Q256,162 386,184 L388,224 Q256,202 124,224 Z" fill="#fa5252"/>
+    <path d="M125,204 Q256,182 387,204" fill="none" stroke="#f6f1e7" stroke-width="10"/>
+    <!-- Intense gym-bro furrowed eyes -->
+    <circle cx="204" cy="264" r="24" fill="#f6f1e7"/>
+    <circle cx="308" cy="264" r="24" fill="#f6f1e7"/>
+    <circle cx="208" cy="266" r="11" fill="#11100f"/>
+    <circle cx="304" cy="266" r="11" fill="#11100f"/>
+    <line x1="168" y1="230" x2="238" y2="254" stroke-width="14"/>
+    <line x1="344" y1="230" x2="274" y2="254" stroke-width="14"/>
+    <!-- Nose & pumped grit grin -->
+    <polygon points="242,292 270,292 256,308" fill="#ff6b6b"/>
+    <rect x="206" y="324" width="100" height="36" rx="14" fill="#f6f1e7"/>
+    <line x1="208" y1="342" x2="304" y2="342" stroke-width="6"/>
+    <line x1="236" y1="324" x2="236" y2="360" stroke-width="6"/>
+    <line x1="256" y1="324" x2="256" y2="360" stroke-width="6"/>
+    <line x1="276" y1="324" x2="276" y2="360" stroke-width="6"/>
+    <!-- Dumbbell peeking up bottom-right -->
+    <g transform="translate(362,402) rotate(-22)">
+      <rect x="-12" y="18" width="96" height="18" rx="6" fill="#adb5bd"/>
+      <rect x="-18" y="0" width="26" height="54" rx="6" fill="#343a40"/>
+      <rect x="64" y="0" width="26" height="54" rx="6" fill="#343a40"/>
+    </g>
+    
+  </g>
+  <rect x="14" y="14" width="484" height="484" fill="none" stroke="#11100f" stroke-width="14"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.45"/>
+</svg>

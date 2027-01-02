@@ -1,21 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="g7" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#ff9f1c"/>
-      <stop offset="100%" stop-color="#1d1135"/>
-    </radialGradient>
+    <pattern id="ht_hm01" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="6" cy="6" r="2.5" fill="#11100f" opacity="0.18"/>
+    </pattern>
+    <pattern id="hd_hm01" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="8" x2="16" y2="8" stroke="#11100f" stroke-width="1.6" opacity="0.11"/>
+    </pattern>
   </defs>
-  <rect width="512" height="512" fill="url(#g7)"/>
-  <circle cx="90" cy="90" r="18" fill="#00f5d4" opacity="0.65"/>
-  <circle cx="426" cy="110" r="14" fill="#ff4d6d" opacity="0.7"/>
-  <circle cx="415" cy="410" r="22" fill="#00f5d4" opacity="0.55"/>
-  <polygon points="82,390 96,422 68,422" fill="#ff4d6d" opacity="0.7"/>
-  <path d="M125,200 C70,175 75,130 135,155 M115,245 C55,245 65,200 125,215" fill="none" stroke="#00f5d4" stroke-width="24" stroke-linecap="round"/><path d="M387,200 C442,175 437,130 377,155 M397,245 C457,245 447,200 387,215" fill="none" stroke="#00f5d4" stroke-width="24" stroke-linecap="round"/>
-  <ellipse cx="256" cy="272" rx="146" ry="136" fill="#ff4d6d" stroke="#1d1135" stroke-width="16"/>
-  <ellipse cx="164" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <ellipse cx="348" cy="296" rx="22" ry="13" fill="#ff5e99" opacity="0.55"/>
-  <circle cx="206" cy="248" r="24" fill="#1d1135"/><circle cx="198" cy="239" r="8" fill="#fff"/><circle cx="306" cy="248" r="24" fill="#1d1135"/><circle cx="298" cy="239" r="8" fill="#fff"/>
-  <ellipse cx="256" cy="285" rx="16" ry="11" fill="#1d1135"/>
-  <path d="M205,310 Q256,365 307,310 Z" fill="#ff4d6d" stroke="#1d1135" stroke-width="12" stroke-linejoin="round"/>
-  
-  <polygon points="0,0 160,0 60,512 0,512" fill="#4cc9f0" opacity="0.14"/>  <polygon points="512,0 352,0 452,512 512,512" fill="#ff6b35" opacity="0.14"/>  <rect x="18" y="18" width="476" height="476" rx="34" fill="none" stroke="#4cc9f0" stroke-width="12"/>  <circle cx="456" cy="56" r="16" fill="#ff2a6d" stroke="#1c1038" stroke-width="6"/></svg>
+  <rect width="512" height="512" fill="#6d2858"/>
+  <rect width="512" height="512" fill="url(#ht_hm01)"/>
+  <rect width="512" height="512" fill="url(#hd_hm01)"/>
+  <polygon points="0,0 185,0 85,512 0,512" fill="#f7b731" opacity="0.22"/>
+  <polygon points="512,0 380,0 455,512 512,512" fill="#ff6b9d" opacity="0.18"/>
+  <polygon points="424,62 440,94 474,98 448,120 456,154 424,136 392,154 400,120 374,98 408,94" fill="#f7b731" stroke="#11100f" stroke-width="8"/>
+  <g stroke="#11100f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Hard shadow -->
+    <g transform="translate(10,12)" opacity="0.85">
+      <circle cx="136" cy="240" r="56" fill="#11100f"/>
+      <circle cx="376" cy="240" r="56" fill="#11100f"/>
+      <circle cx="256" cy="142" r="76" fill="#11100f"/>
+      <ellipse cx="256" cy="272" rx="112" ry="118" fill="#11100f"/>
+    </g>
+    <!-- Velvet shoulders & pearls -->
+    <path d="M124,496 C134,404 188,376 256,376 C324,376 378,404 388,496 Z" fill="#e84393"/>
+    <path d="M196,386 Q256,434 316,386" fill="none" stroke="#11100f" stroke-width="14"/>
+    <circle cx="204" cy="396" r="14" fill="#f6f1e7"/>
+    <circle cx="230" cy="410" r="14" fill="#f6f1e7"/>
+    <circle cx="256" cy="416" r="15" fill="#f6f1e7"/>
+    <circle cx="282" cy="410" r="14" fill="#f6f1e7"/>
+    <circle cx="308" cy="396" r="14" fill="#f6f1e7"/>
+    <!-- Fluffy poodle ear pom-poms -->
+    <circle cx="128" cy="214" r="46" fill="#ffd6e7"/>
+    <circle cx="118" cy="272" r="42" fill="#ffd6e7"/>
+    <circle cx="136" cy="322" r="34" fill="#ffd6e7"/>
+    <circle cx="384" cy="214" r="46" fill="#ffd6e7"/>
+    <circle cx="394" cy="272" r="42" fill="#ffd6e7"/>
+    <circle cx="376" cy="322" r="34" fill="#ffd6e7"/>
+    <!-- Head & giant bouffant pom-pom -->
+    <path d="M156,268 C152,184 198,154 256,154 C314,154 360,184 356,268 C352,344 310,384 256,384 C202,384 160,344 156,268 Z" fill="#fff0f6"/>
+    <circle cx="196" cy="146" r="48" fill="#ffd6e7"/>
+    <circle cx="316" cy="146" r="48" fill="#ffd6e7"/>
+    <circle cx="256" cy="126" r="64" fill="#ffe3ef"/>
+    <!-- Tiny golden tiara -->
+    <polygon points="212,92 224,44 246,74 256,34 266,74 288,44 300,92" fill="#f7b731"/>
+    <circle cx="256" cy="68" r="8" fill="#38d9a9" stroke-width="6"/>
+    <!-- Oversized cat-eye sunglasses -->
+    <path d="M142,216 L242,226 L232,276 C198,284 158,274 142,216 Z" fill="#1a1824"/>
+    <path d="M370,216 L270,226 L280,276 C314,284 354,274 370,216 Z" fill="#1a1824"/>
+    <line x1="238" y1="238" x2="274" y2="238" stroke-width="12"/>
+    <line x1="166" y1="234" x2="196" y2="256" stroke="#ff6b9d" stroke-width="7"/>
+    <line x1="344" y1="234" x2="314" y2="256" stroke="#ff6b9d" stroke-width="7"/>
+    <!-- Snooty snout & smirk -->
+    <ellipse cx="256" cy="296" rx="22" ry="15" fill="#11100f"/>
+    <circle cx="248" cy="292" r="5" fill="#f6f1e7" stroke="none"/>
+    <path d="M222,334 Q256,320 294,336" fill="none" stroke-width="10"/>
+    <path d="M286,326 L300,338" fill="none" stroke-width="9"/>
+    
+  </g>
+  <rect x="14" y="14" width="484" height="484" fill="none" stroke="#11100f" stroke-width="14"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#f6f1e7" stroke-width="4" opacity="0.45"/>
+</svg>
