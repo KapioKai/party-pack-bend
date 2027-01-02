@@ -171,7 +171,9 @@ type RoomMeta is Data:
     tv_preview_game: String,
     tv_drawer_mode: String,
     game_vote_open: Bool,
-    game_votes: List<&2, VoteRec>
+    game_votes: List<&2, VoteRec>,
+    emote_seq: U32,
+    emotes: List<&2, VoteRec>
   }
 
 type MaratonSavePlayer is Data:
@@ -242,7 +244,7 @@ def default_room_config() -> RoomConfig:
   RConfig{"", "normal", "thriplash", True{}, 42, "brackets", 2, False{}}
 
 def default_room_meta() -> RoomMeta:
-  RMeta{0, False{}, 0, False{}, Nil{}, "shelf", "", "auto", False{}, Nil{}}
+  RMeta{0, False{}, 0, False{}, Nil{}, "shelf", "", "auto", False{}, Nil{}, 0, Nil{}}
 
 def lang_to_str(lang: Lang) -> String:
   match lang:

@@ -29,14 +29,20 @@ const SFX_POWER_MS = 3150;
 const SFX_STATIC_MS = 3300;
 const SFX_LOCK_MS = 5400;
 
-/* 6 real game title channels surfed during Shot 4 (4050-5400ms) */
+/* All 12 real game title channels surfed during Shot 4 (3840-5400ms, 130ms each, zero flash spikes) */
 const CHANNEL_MONTAGE = [
-  { gid: 'quip_clash', ch: '02', bg1: '#2a0f26', bg2: '#8a1c34', glow: '#fb923c', start: 4050, end: 4275 },
-  { gid: 'bluffalo', ch: '03', bg1: '#270a1c', bg2: '#6b183a', glow: '#fbbf24', start: 4275, end: 4500 },
-  { gid: 'doodle_duel', ch: '04', bg1: '#0a1f36', bg2: '#0e5b82', glow: '#38bdf8', start: 4500, end: 4725 },
-  { gid: 'vibe_scale', ch: '05', bg1: '#082625', bg2: '#145a55', glow: '#d4ff3f', start: 4725, end: 4950 },
-  { gid: 'dream_deck', ch: '11', bg1: '#140c2e', bg2: '#3730a3', glow: '#f5d061', start: 4950, end: 5175 },
-  { gid: 'maraton', ch: '12', bg1: '#1e0b36', bg2: '#6b21a8', glow: '#f472b6', start: 5175, end: 5400 }
+  { gid: 'quip_clash', ch: '02', bg1: '#2a0f26', bg2: '#8a1c34', glow: '#fb923c', start: 3840, end: 3970 },
+  { gid: 'bluffalo', ch: '03', bg1: '#270a1c', bg2: '#6b183a', glow: '#fbbf24', start: 3970, end: 4100 },
+  { gid: 'doodle_duel', ch: '04', bg1: '#0a1f36', bg2: '#0e5b82', glow: '#38bdf8', start: 4100, end: 4230 },
+  { gid: 'vibe_scale', ch: '05', bg1: '#082625', bg2: '#145a55', glow: '#d4ff3f', start: 4230, end: 4360 },
+  { gid: 'slide_sabotage', ch: '06', bg1: '#18182e', bg2: '#3f3d73', glow: '#fde047', start: 4360, end: 4490 },
+  { gid: 'clue_babble', ch: '07', bg1: '#0b2230', bg2: '#135a68', glow: '#22d3ee', start: 4490, end: 4620 },
+  { gid: 'flea_market', ch: '08', bg1: '#2b1d0d', bg2: '#78481b', glow: '#f59e0b', start: 4620, end: 4750 },
+  { gid: 'housemate_chaos', ch: '09', bg1: '#2b0f22', bg2: '#7d1e4f', glow: '#fb7185', start: 4750, end: 4880 },
+  { gid: 'sort_sprint', ch: '10', bg1: '#141a21', bg2: '#334155', glow: '#facc15', start: 4880, end: 5010 },
+  { gid: 'chores_from_hell', ch: '11', bg1: '#092429', bg2: '#0f5c63', glow: '#4ade80', start: 5010, end: 5140 },
+  { gid: 'dream_deck', ch: '12', bg1: '#140c2e', bg2: '#3730a3', glow: '#f5d061', start: 5140, end: 5270 },
+  { gid: 'maraton', ch: '13', bg1: '#1e0b36', bg2: '#6b21a8', glow: '#f472b6', start: 5270, end: 5400 }
 ];
 
 function clamp(v, lo = 0, hi = 1) {
@@ -296,7 +302,7 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
     ctx.globalAlpha = (1 - u * 0.5) * 0.55;
     ctx.fillRect((W - beamW) * 0.5, H * 0.5 - lineH * 0.5, beamW, lineH);
     ctx.globalAlpha = 1;
-  } else if (ms < 3620) {
+  } else if (ms < 3580) {
     // 3. Calm muted SMPTE test card + gentle slow-stepped CRT static (zero aggressive flicker!)
     const stripes = ['#475569', '#a1822d', '#1d7588', '#2a7a4b', '#7e3b8d', '#993a3f', '#284a8c'];
     const sw = W / stripes.length;
@@ -330,9 +336,9 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(isEs ? 'SEÑAL DETECTADA' : 'SIGNAL FOUND', W * 0.5, H * 0.5 + 1);
-  } else if (ms < 4050) {
+  } else if (ms < 3840) {
     // 4. TUNING... with 5 climbing bars & bouncing needle
-    const u = invLerp(ms, 3620, 4050);
+    const u = invLerp(ms, 3580, 3840);
     const bg = ctx.createRadialGradient(W * 0.5, H * 0.5, 20, W * 0.5, H * 0.5, W * 0.7);
     bg.addColorStop(0, '#132a46');
     bg.addColorStop(1, '#080e1c');
@@ -383,7 +389,7 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
     ctx.fillStyle = '#f97316';
     ctx.fillRect(nx - 6, 376, 12, 54);
   } else if (ms < 5400) {
-    // 5. 6-Channel Real SVG Game Titles Surfing Montage (smooth slide-in, ZERO white zap flashes!)
+    // 5. 12-Channel Real SVG Game Titles Surfing Montage (smooth slide-in, ZERO white zap flashes!)
     let active = CHANNEL_MONTAGE[CHANNEL_MONTAGE.length - 1];
     for (const ch of CHANNEL_MONTAGE) {
       if (ms >= ch.start && ms < ch.end) {
@@ -415,11 +421,11 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
     // Real pre-rasterized SVG game title sliding smoothly in (zero flash spike!)
     const img = logoImgs[active.gid];
     if (img) {
-      const slideU = easeOutCubic(invLerp(localAge, 0, 140));
-      const slideX = lerp(32, 0, slideU);
-      const pop = easeOutBack(invLerp(localAge, 0, 140), 1.4);
-      const iw = 540 * (0.90 + 0.10 * pop);
-      const ih = 300 * (0.90 + 0.10 * pop);
+      const slideU = easeOutCubic(invLerp(localAge, 0, 95));
+      const slideX = lerp(28, 0, slideU);
+      const pop = easeOutBack(invLerp(localAge, 0, 95), 1.3);
+      const iw = 540 * (0.92 + 0.08 * pop);
+      const ih = 300 * (0.92 + 0.08 * pop);
       ctx.drawImage(img, (W - iw) * 0.5 + slideX, (H - ih) * 0.5 + 12, iw, ih);
     }
 
@@ -786,9 +792,9 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
       if (ms < 3150) {
         tvLight.color.setHex(0x7c8ea8);
         tvLight.intensity = 1.4;
-      } else if (ms < 4050) {
+      } else if (ms < 3840) {
         tvLight.color.setHex(0x4f9dc4);
-        tvLight.intensity = lerp(1.4, 1.9, invLerp(ms, 3150, 4050));
+        tvLight.intensity = lerp(1.4, 1.9, invLerp(ms, 3150, 3840));
       } else if (ms < 5400) {
         let ch = CHANNEL_MONTAGE[0];
         for (const c of CHANNEL_MONTAGE) {
@@ -814,6 +820,39 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
     renderer.render(scene, camera);
   };
 
+  /* Zero-404 optional hook for laptop claude-work 3D sofa-friends GLB via assets_manifest.json */
+  const resolveIntroGlbUrl = async () => {
+    try {
+      let man = null;
+      if (window.PartyAssets && typeof window.PartyAssets.manifest === 'function') {
+        man = window.PartyAssets.manifest();
+      } else if (window.__PARTY_MANIFEST && typeof window.__PARTY_MANIFEST === 'object') {
+        man = window.__PARTY_MANIFEST;
+      } else {
+        const res = await fetch('/assets/assets_manifest.json?v=w3', { cache: 'force-cache' });
+        if (res && res.ok) man = await res.json();
+      }
+      const raw = man && typeof man.intro_glb === 'string' ? man.intro_glb.trim() : '';
+      if (!raw || raw.includes('..')) return '';
+      const norm = raw.startsWith('/') ? raw : (raw.startsWith('assets/') ? `/${raw}` : `/assets/${raw}`);
+      return /^\/assets\/[a-zA-Z0-9._\-\/]+\.glb(?:\?.*)?$/.test(norm) ? norm : '';
+    } catch {
+      return '';
+    }
+  };
+
+  const loadIntroGlb = async () => {
+    const customUrl = await resolveIntroGlbUrl();
+    if (customUrl) {
+      try {
+        return await loadGlb(customUrl);
+      } catch (err) {
+        try { console.warn('Custom intro_glb failed, falling back to bundled GLB:', customUrl, err); } catch {}
+      }
+    }
+    return loadGlb(GLB_URL);
+  };
+
   /* Boot Three.js WebGL + Load Blender GLB + Rasterize Real Bilingual SVG Logos */
   const boot3D = async () => {
     try {
@@ -825,7 +864,7 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
       const [cImg, lPairs, glb] = await Promise.all([
         crestPromise,
         Promise.all(logoPromises),
-        loadGlb(GLB_URL)
+        loadIntroGlb()
       ]);
       if (finished) return;
 
@@ -937,8 +976,8 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
       [SFX_POWER_MS, 'tv_power_on'],
       [3160, 'crt_degauss'],
       [SFX_STATIC_MS, 'tv_static_tune'],
-      ...[0, 1, 2, 3, 4].map((i) => [3620 + i * 75, 'tuning_blip']),
-      ...CHANNEL_MONTAGE.map((c, i) => [c.start, 'tv_channel_zap', { step: i }]),
+      ...[0, 1, 2, 3, 4].map((i) => [3580 + i * 52, 'tuning_blip']),
+      ...CHANNEL_MONTAGE.filter((_, i) => i % 2 === 0).map((c, i) => [c.start, 'tv_channel_zap', { step: i }]),
       [SFX_LOCK_MS, 'tv_signal_lock'],
       [5440, 'hero_leap_boing'],
       [6560, 'tv_zoom_whoosh']

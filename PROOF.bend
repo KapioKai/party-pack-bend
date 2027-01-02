@@ -635,3 +635,18 @@ def Laws.sort_sprint_next_team_alternates():
 
 def Laws.dream_deck_spectator_omits_hand():
   {==}
+
+# --- 26. v9.6 Party Atmosphere, Avatar Picker & Live Emotes Proofs ---
+
+def Laws.set_avatar_updates_only_caller_in_lobby():
+  {==}
+
+def Laws.lobby_emote_caps_at_eight_and_validates():
+  {==}
+
+def Laws.lobby_emote_allowed_lobby_and_gameover_only():
+  {==}
+
+def Laws.leave_lobby_repromotes_vip_deterministically():
+  {==}
+
