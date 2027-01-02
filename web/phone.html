@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="./fonts.css?v=8">
   <link rel="stylesheet" href="./antislop-motion.css?v=9">
   <link rel="stylesheet" href="./style.css?v=13">
-  <link rel="stylesheet" href="./game-themes.css?v=14">
-  <script src="./assets/audio_helper.js?v=8"></script>
-  <script type="module" src="./app.js?v=16"></script>
+  <link rel="stylesheet" href="./game-themes.css?v=15">
+  <script src="./assets/audio_helper.js?v=9"></script>
+  <script type="module" src="./app.js?v=17"></script>
 </head>
 <body class="role-player" data-role="player">
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -72,9 +72,28 @@
     </header>
 
     <main id="phone-main" class="phone-main" tabindex="-1">
-      <section class="card boot-card" aria-live="polite">
+      <section class="boot-card tuner-boot" aria-live="polite">
+        <div class="tuner-crt-wrap" aria-hidden="true">
+          <svg class="tuner-crt-svg" viewBox="0 0 180 132" width="136" height="100">
+            <line x1="78" y1="26" x2="50" y2="4" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+            <line x1="102" y1="26" x2="132" y2="6" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="50" cy="4" r="4" fill="#facc15"/>
+            <circle cx="132" cy="6" r="4" fill="#facc15"/>
+            <rect x="20" y="24" width="140" height="94" rx="16" fill="#292638"/>
+            <rect x="30" y="34" width="102" height="74" rx="10" fill="#101521"/>
+            <rect class="tuner-scan-band" x="30" y="42" width="102" height="16" fill="#d4ff3f" opacity="0.28"/>
+            <rect class="tuner-bar tb-1" x="50" y="80" width="10" height="18" rx="2" fill="#d4ff3f"/>
+            <rect class="tuner-bar tb-2" x="65" y="70" width="10" height="28" rx="2" fill="#d4ff3f"/>
+            <rect class="tuner-bar tb-3" x="80" y="60" width="10" height="38" rx="2" fill="#d4ff3f"/>
+            <rect class="tuner-bar tb-4" x="95" y="50" width="10" height="48" rx="2" fill="#38bdf8"/>
+            <rect class="tuner-bar tb-5" x="110" y="42" width="10" height="56" rx="2" fill="#facc15"/>
+            <circle cx="147" cy="52" r="8" fill="#f59e0b"/>
+            <circle cx="147" cy="76" r="6" fill="#94a3b8"/>
+            <circle cx="147" cy="96" r="3.5" fill="#d4ff3f"/>
+          </svg>
+        </div>
         <h1 class="brand-display brand-display-sm">TV Slop</h1>
-        <p class="subtitle">Loading controller…</p>
+        <p class="subtitle tuner-status">Tuning signal…</p>
       </section>
     </main>
 

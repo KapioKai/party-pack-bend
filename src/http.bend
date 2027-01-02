@@ -261,7 +261,7 @@ def recv_decide_chunk(+next: String, waits_reset: U32) -> RecvNext:
       _ => RN_More{next, waits_reset}))
 
 def recv_decide_wait(+acc: String, +waits: U32) -> RecvNext:
-  stop = Bool.or(String.is_empty(acc), U32.is_ge(waits, 3))
+  stop = Bool.or(String.is_empty(acc), U32.is_ge(waits, 2))
   U.if_lazy(RecvNext, stop,
     _ => RN_Done{parse_request(acc)},
     _ => RN_More{acc, U32.add(waits, 1)})
@@ -290,7 +290,7 @@ def read_req_step(fuel: Nat, sock: Socket, +acc: String, waits: U32) -> IO(Socke
     case 0n:
       IO.pure(Socket & HttpReq, (sock, parse_request(acc)))
     case 1n+p:
-      +timeout_ms = U.pick_u32(String.is_empty(acc), 75, 200)
+      +timeout_ms = U.pick_u32(String.is_empty(acc), 40, 120)
       do IO<Socket & HttpReq>:
         r : Socket & Poll<&1, &1, Result<&1, &1, U32 & String, Maybe<&1, String>>, Unit> <- TCP.try_recv(sock, 65536, timeout_ms)
         read_req_handle(r, acc, waits, s => a => w => read_req_step(p, s, a, w))
@@ -436,22 +436,50 @@ def write_file_bytes(path: String, bytes: List<&2, U32>) -> IO(Bool):
     r : Result<&1, &1, U32 & String, File> <- File.open(path, "w")
     write_bytes_open_handle(bytes, r)
 
-# --- Raw Binary File Streamer (File.open 'r' + File.size + File.read_bytes + TCP.send_bytes) ---
-def close_sock_after_send(sr: Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>) -> IO(Unit):
-  (sock2, _) = sr
-  Socket.close(sock2)
+# --- Raw Binary File Streamer (File.open 'r' + File.size + File.read_bytes + bounded TCP.try_send_bytes) ---
+def send_bytes_retry_handle(sr: Socket & Poll<&1, &1, Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, List<&2, U32>>, k: Socket -> List<&2, U32> -> IO(Socket)) -> IO(Socket):
+  (sock2, poll) = sr
+  match poll:
+    case Wait{rest}:
+      k(sock2, rest)
+    case Ready{_}:
+      IO.pure(Socket, sock2)
+
+def send_bytes_retry(fuel: Nat, sock: Socket, data: List<&2, U32>) -> IO(Socket):
+  match fuel:
+    case 0n:
+      IO.pure(Socket, sock)
+    case 1n+p:
+      do IO<Socket>:
+        sr : Socket & Poll<&1, &1, Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, List<&2, U32>> <- TCP.try_send_bytes(sock, data, 600)
+        send_bytes_retry_handle(sr, s => r => send_bytes_retry(p, s, r))
+
+def send_str_after_first(sr: Socket & Poll<&1, &1, Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, List<&2, U32>>) -> IO(Unit):
+  (sock2, poll) = sr
+  match poll:
+    case Wait{rest}:
+      do IO<Unit>:
+        sock3 : Socket <- send_bytes_retry(4n, sock2, rest)
+        Socket.close(sock3)
+    case Ready{_}:
+      Socket.close(sock2)
+
+def send_str_bounded(sock: Socket, data: String) -> IO(Unit):
+  do IO<Unit>:
+    sr : Socket & Poll<&1, &1, Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, List<&2, U32>> <- TCP.try_send(sock, data, 800)
+    send_str_after_first(sr)
 
 def send_not_found_close(sock: Socket) -> IO(Unit):
-  do IO<Unit>:
-    sr : Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit> <- TCP.send(sock, resp_text("404 Not Found", "Not Found"))
-    close_sock_after_send(sr)
+  send_str_bounded(sock, resp_text("404 Not Found", "Not Found"))
 
-def stream_bin_after_send(f: File, sr: Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, k: Socket -> File -> IO(Socket & File)) -> IO(Socket & File):
-  (sock2, res) = sr
-  match res:
-    case Fail{_}:
+def stream_bin_after_send(f: File, sr: Socket & Poll<&1, &1, Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, List<&2, U32>>, k: Socket -> File -> IO(Socket & File)) -> IO(Socket & File):
+  (sock2, poll) = sr
+  match poll:
+    case Wait{_}:
       IO.pure(Socket & File, (sock2, f))
-    case Done{_}:
+    case Ready{Fail{_}}:
+      IO.pure(Socket & File, (sock2, f))
+    case Ready{Done{_}}:
       k(sock2, f)
 
 def stream_bin_chunk(sock: Socket, f: File, bytes: List<&2, U32>, k: Socket -> File -> IO(Socket & File)) -> IO(Socket & File):
@@ -460,7 +488,7 @@ def stream_bin_chunk(sock: Socket, f: File, bytes: List<&2, U32>, k: Socket -> F
       IO.pure(Socket & File, (sock, f))
     case Con{h, t}:
       do IO<Socket & File>:
-        sr : Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit> <- TCP.send_bytes(sock, Con{h, t})
+        sr : Socket & Poll<&1, &1, Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, List<&2, U32>> <- TCP.try_send_bytes(sock, Con{h, t}, 1500)
         stream_bin_after_send(f, sr, k)
 
 def stream_bin_read_handle(sock: Socket, r: File & Result<&1, &1, U32 & String, List<&2, U32>>, k: Socket -> File -> IO(Socket & File)) -> IO(Socket & File):
@@ -486,12 +514,14 @@ def close_sock_and_file(pair: Socket & File) -> IO(Unit):
     _ : Unit <- File.close(f2)
     Socket.close(sock2)
 
-def stream_bin_after_hdr(f: File, sr: Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>) -> IO(Unit):
-  (sock2, res) = sr
-  match res:
-    case Fail{_}:
+def stream_bin_after_hdr(f: File, sr: Socket & Poll<&1, &1, Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, List<&2, U32>>) -> IO(Unit):
+  (sock2, poll) = sr
+  match poll:
+    case Wait{_}:
       close_sock_and_file((sock2, f))
-    case Done{_}:
+    case Ready{Fail{_}}:
+      close_sock_and_file((sock2, f))
+    case Ready{Done{_}}:
       do IO<Unit>:
         pair : Socket & File <- stream_bin_chunks(1024n, sock2, f)
         close_sock_and_file(pair)
@@ -506,7 +536,7 @@ def stream_bin_size_hdr(sock: Socket, mime: String, extra_hdr: String, r: File &
     case Done{sz}:
       do IO<Unit>:
         hdr : String <- IO.pure(String, build_headers(status_ok(), mime, sz, extra_hdr))
-        sr : Socket & Result<&1, &1, (U32 & String) & List<&2, U32>, Unit> <- TCP.send(sock, hdr)
+        sr : Socket & Poll<&1, &1, Result<&1, &1, (U32 & String) & List<&2, U32>, Unit>, List<&2, U32>> <- TCP.try_send(sock, hdr, 1500)
         stream_bin_after_hdr(f2, sr)
 
 def stream_bin_open_hdr(sock: Socket, mime: String, extra_hdr: String, r: Result<&1, &1, U32 & String, File>) -> IO(Unit):
@@ -660,7 +690,8 @@ def core_js_files() -> List<&2, String>:
     "roman_column.js",
     "svg_art.js",
     "transitions.js",
-    "tutorial_stage.js"
+    "tutorial_stage.js",
+    "tv_intro.js"
   ]
 
 def preload_extra_assets(acc: List<&2, T.KV>) -> IO(List<&2, T.KV>):

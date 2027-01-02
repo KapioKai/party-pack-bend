@@ -1717,7 +1717,7 @@ def drive_maraton(
 
             if "solo_hit" not in seen_outcomes or ("choice_hit" in seen_outcomes and "stolen" in seen_outcomes and "ignorancia" in seen_outcomes):
                 scores_before = player_score_map(tv)
-                solo_guess = f"{correct_en}!" if correct_en.lower().startswith(("the ", "a ", "an ")) else f"The {correct_en}!"
+                solo_guess = f"{correct_en}!" if correct_en.lower().startswith(("the ", "a ", "an ", "el ", "la ", "los ", "las ")) else f"The {correct_en}!"
                 api.action(room, ap.player_id, ap.token, "submit_solo", {"text": solo_guess})
                 tv_after, _ = api.get_state(room, role="tv")
                 if tv_after.get("phase") == "steal":

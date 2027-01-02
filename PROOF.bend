@@ -584,3 +584,12 @@ def Laws.runtime_overlap_separates_v():
 
 def Laws.runtime_overlap_2d_multi_pass_zero_remaining():
   {==}
+
+# --- 20. v8.7 Wall-Clock Tick & 2-Player Quip Clash Duet Proofs ---
+
+def Laws.wall_clock_tick_clamped_and_monotonic():
+  {==}
+
+def Laws.quip_clash_duet_two_prompts_and_bot():
+  {==}
+

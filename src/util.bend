@@ -45,6 +45,18 @@ def u32_sub_sat(+a: U32, +b: U32) -> U32:
 def u32_clamp(+x: U32, +lo: U32, +hi: U32) -> U32:
   u32_min(u32_max(x, lo), hi)
 
+def nat_to_u32_cap(fuel: Nat, n: Nat, acc: U32) -> U32:
+  match fuel n:
+    case 0n _: acc
+    case _ 0n: acc
+    case 1n+f 1n+m: nat_to_u32_cap(f, m, U32.add(acc, 1))
+
+def clamp_tick_dt(+raw_ms: U32) -> U32:
+  u32_min(raw_ms, 1000)
+
+def elapsed_ms_clamped(t_prev: Nat, t_now: Nat) -> U32:
+  nat_to_u32_cap(U32.to_nat(1000), Nat.sub(t_now, t_prev), 0)
+
 # --- Exact UTF-8 byte length (for HTTP Content-Length) ---
 def char_utf8_len(+code: U32) -> U32:
   b1 = U32.is_lt(code, 128)

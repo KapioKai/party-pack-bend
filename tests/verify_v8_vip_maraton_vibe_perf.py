@@ -174,7 +174,7 @@ def main() -> int:
             s.settimeout(1.0)
             s.recv(16)
         tcp_ms = (time.perf_counter() - t0) * 1000.0
-        assert tcp_ms < 220.0, f"Empty TCP socket close too slow: {tcp_ms:.1f}ms"
+        assert tcp_ms < 140.0, f"Empty TCP socket close too slow: {tcp_ms:.1f}ms"
         print(f"PASS: Perf empty TCP socket closed in {tcp_ms:.1f}ms")
 
         # Mini BendUI state benchmark (< 3ms)
@@ -544,6 +544,145 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             ap_score = next(pl["score"] for pl in st_post["players"] if pl["name"] == ap["name"])
             assert ap_score == 2, f"Expected restored score 2 for {ap['name']}, got {ap_score}"
             print(f"PASS: Maraton disk autosave survived server restart & resumed {ap['name']} at {ap_score} km!")
+
+            # 9. v8.7.0 Wall-clock tick under continuous polling & static load (zero timer starvation)
+            r_tick, p_tick = make_room(base2, 2, "en", skip_tut=True)
+            act(base2, r_tick, p_tick[0]["id"], p_tick[0]["token"], "select_game", {"game": "quip_clash"})
+            act(base2, r_tick, p_tick[0]["id"], p_tick[0]["token"], "start_game", {"game": "quip_clash"})
+            t_start_ms = int(get_state(base2, r_tick)["timer_ms"])
+            poll_end = time.monotonic() + 1.5
+            hit_cnt = 0
+            while time.monotonic() < poll_end:
+                urllib.request.urlopen(f"{base2}/tv", timeout=4).read()
+                get_state(base2, r_tick, "tv")
+                hit_cnt += 1
+                time.sleep(0.025)
+            t_after_ms = int(get_state(base2, r_tick)["timer_ms"])
+            elapsed_tick = t_start_ms - t_after_ms
+            assert elapsed_tick >= 900, f"Wall-clock tick starved under load! start={t_start_ms} after={t_after_ms} elapsed={elapsed_tick}ms hits={hit_cnt}"
+            print(f"PASS: Wall-clock tick under continuous /tv + /api/state load ({hit_cnt} bursts): timer dropped {elapsed_tick}ms in 1.5s")
+
+            # 10. v8.7.0 2-Player Duet Quip Clash Phone Flow + sendAction auto-retry + borderless TV stage
+            r_duet, p_duet = make_room(base2, 2, "en", skip_tut=True)
+            act(base2, r_duet, p_duet[0]["id"], p_duet[0]["token"], "select_game", {"game": "quip_clash"})
+            act(base2, r_duet, p_duet[0]["id"], p_duet[0]["token"], "start_game", {"game": "quip_clash"})
+
+            duet_tv_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+            duet_tv = duet_tv_ctx.new_page()
+            duet_tv.on("pageerror", lambda e: errors.append(f"duet_tv pageerror: {e}"))
+            duet_tv.goto(f"{base2}/tv?room={r_duet}", wait_until="domcontentloaded")
+            duet_tv.wait_for_function("() => document.body.dataset.game === 'quip_clash' && document.body.dataset.phase === 'write'", timeout=8000)
+
+            duet_p1_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+            duet_p1 = duet_p1_ctx.new_page()
+            duet_p1.on("pageerror", lambda e: errors.append(f"duet_p1 pageerror: {e}"))
+            duet_p1.add_init_script(f"""
+              sessionStorage.setItem('partyPackBend.session', JSON.stringify({json.dumps({
+                'room': r_duet, 'player_id': p_duet[0]['id'], 'token': p_duet[0]['token'], 'name': p_duet[0]['name']
+              })}));
+            """)
+            # Abort exactly one /api/action request to prove automatic retry recovers seamlessly!
+            aborted_once = {"done": False}
+            def flake_once(route: Any) -> None:
+                if not aborted_once["done"]:
+                    aborted_once["done"] = True
+                    route.abort("failed")
+                    return
+                route.continue_()
+            duet_p1.route("**/api/action", flake_once)
+            duet_p1.goto(f"{base2}/?room={r_duet}", wait_until="domcontentloaded")
+            duet_p1.wait_for_selector("#qc-in-0", timeout=8000)
+            step_txt_1 = duet_p1.locator(".qc-prompt-step").inner_text()
+            assert "1 / 2" in step_txt_1, f"Expected Prompt 1 / 2 badge, got {step_txt_1!r}"
+            duet_p1.fill("#qc-in-0", "Taco Powered WiFi")
+            duet_p1.click("button[type='submit']")
+            # Wait for auto-retry to succeed and transition straight to Prompt #2 with sent chip!
+            duet_p1.wait_for_selector("#qc-in-1", timeout=8000)
+            assert aborted_once["done"], "Expected route interceptor to drop first /api/action"
+            sent_chip_txt = duet_p1.locator(".qc-sent-chip").first.inner_text()
+            assert "sent" in sent_chip_txt.lower(), f"Expected sent confirmation chip, got {sent_chip_txt!r}"
+            step_txt_2 = duet_p1.locator(".qc-prompt-step").inner_text()
+            assert "2 / 2" in step_txt_2, f"Expected Prompt 2 / 2 badge, got {step_txt_2!r}"
+            duet_p1.fill("#qc-in-1", "Haunted Microwave")
+            duet_p1.click("button[type='submit']")
+
+            # Complete P2 submissions via API
+            act(base2, r_duet, p_duet[1]["id"], p_duet[1]["token"], "submit", {"slot": 0, "text": "Disco Flamingo"})
+            act(base2, r_duet, p_duet[1]["id"], p_duet[1]["token"], "submit", {"slot": 1, "text": "Spicy Horchata"})
+
+            duet_tv.wait_for_function("() => document.body.dataset.phase === 'vote'", timeout=8000)
+            duet_tv.wait_for_selector(".qc-placard", timeout=8000)
+            qc_borders = duet_tv.evaluate("""() => {
+              const els = [...document.querySelectorAll('.qc-placard, .qc-prompt-banner, #tv-topbar .topbar-controls button')];
+              return els.map(e => ({
+                cls: e.className,
+                bt: getComputedStyle(e).borderTopWidth,
+                bb: getComputedStyle(e).borderBottomWidth
+              }));
+            }""")
+            assert qc_borders and all(x["bt"] == "0px" and x["bb"] == "0px" for x in qc_borders), f"Expected borderless Quip Clash TV stage: {qc_borders}"
+
+            # Both players vote in duet (House Bot injected!) -> transitions cleanly to reveal
+            st_vote = get_state(base2, r_duet, "player", p_duet[0]["id"])
+            assert st_vote["view"]["can_vote"] is True and len(st_vote["view"]["options"]) == 3, f"Expected duet vote with 3 options (House Bot): {st_vote['view']}"
+            act(base2, r_duet, p_duet[0]["id"], p_duet[0]["token"], "vote", {"choice": "bot_0"})
+            act(base2, r_duet, p_duet[1]["id"], p_duet[1]["token"], "vote", {"choice": "bot_0"})
+            duet_tv.wait_for_function("() => document.body.dataset.phase === 'reveal'", timeout=8000)
+            print("PASS: 2-Player Duet Quip Clash (Prompt 1/2 -> auto-retry -> sent chip -> Prompt 2/2 -> House Bot vote -> reveal) + borderless TV stage")
+            duet_p1_ctx.close()
+            duet_tv_ctx.close()
+
+            # 11. v8.7.0 Skippable Perspective Comic-Doodle SVG Intro + 3-Tier Mobile Buttons + Rich BG
+            intro_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+            intro_pg = intro_ctx.new_page()
+            intro_pg.on("pageerror", lambda e: errors.append(f"intro_pg pageerror: {e}"))
+            intro_pg.goto(f"{base2}/tv?intro=1", wait_until="domcontentloaded")
+            intro_pg.wait_for_selector("#tv-boot-overlay svg.tv-intro-svg", timeout=8000)
+            intro_pg.wait_for_selector("#tv-intro-skip-btn", timeout=5000)
+            intro_info = intro_pg.evaluate("""() => {
+              const svg = document.querySelector('#tv-boot-overlay svg.tv-intro-svg');
+              const skip = document.getElementById('tv-intro-skip-btn');
+              const cs = skip ? getComputedStyle(skip) : null;
+              return {
+                hasChar: Boolean(svg && svg.querySelector('.ti-character')),
+                hasRemote: Boolean(svg && svg.querySelector('.ti-remote-arm')),
+                hasStatic: Boolean(svg && svg.querySelector('.ti-static-layer')),
+                sigBars: svg ? svg.querySelectorAll('.ti-sig-bar').length : 0,
+                skipBg: cs ? cs.backgroundColor : '',
+                skipBorder: cs ? cs.borderTopWidth : ''
+              };
+            }""")
+            assert intro_info["hasChar"] and intro_info["hasRemote"] and intro_info["hasStatic"] and intro_info["sigBars"] == 5, f"Missing intro SVG elements: {intro_info}"
+            assert intro_info["skipBg"] == "rgba(0, 0, 0, 0)" and intro_info["skipBorder"] == "0px", f"Skip Intro must be text-only borderless/backgroundless: {intro_info}"
+            intro_pg.click("#tv-intro-skip-btn", force=True)
+            intro_pg.wait_for_function("() => !document.getElementById('tv-boot-overlay')", timeout=4000)
+            intro_ctx.close()
+
+            # Check 3-tier mobile buttons & ambient phone SVG on Phone Join
+            mob_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+            mob_pg = mob_ctx.new_page()
+            mob_pg.on("pageerror", lambda e: errors.append(f"mob_pg pageerror: {e}"))
+            mob_pg.goto(f"{base2}/", wait_until="domcontentloaded")
+            mob_pg.wait_for_selector("#join-btn", timeout=8000)
+            mob_check = mob_pg.evaluate("""() => {
+              const ghost = document.querySelector('#phone-main button.btn-ghost');
+              const joinBtn = document.getElementById('join-btn');
+              const amb = document.querySelector('#phone-world-scenery svg.phone-ambient-svg');
+              const gcs = ghost ? getComputedStyle(ghost) : null;
+              const jcs = joinBtn ? getComputedStyle(joinBtn) : null;
+              return {
+                ghostBg: gcs ? gcs.backgroundColor : '',
+                ghostBorder: gcs ? gcs.borderTopWidth : '',
+                joinBorder: jcs ? jcs.borderTopWidth : '',
+                joinShadow: jcs ? jcs.boxShadow : '',
+                hasAmbientSvg: Boolean(amb)
+              };
+            }""")
+            assert mob_check["ghostBg"] == "rgba(0, 0, 0, 0)" and mob_check["ghostBorder"] == "0px", f"Tier-1 text button should be transparent/borderless: {mob_check}"
+            assert mob_check["joinBorder"] == "0px" and mob_check["joinShadow"] not in ("", "none"), f"Tier-3 comic CTA missing 3D shadow: {mob_check}"
+            assert mob_check["hasAmbientSvg"], f"Missing ambient phone SVG scenery: {mob_check}"
+            mob_ctx.close()
+            print(f"PASS: Perspective comic-doodle SVG intro (5 signal bars, text-only Skip Intro) + 3-tier mobile buttons + ambient phone SVG")
 
             browser.close()
 

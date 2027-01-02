@@ -4570,6 +4570,42 @@ function $util_u32_clamp(_x_0, _lo_0, _hi_0) {
   return $util_u32_min($$util_u32_max(_x_0, _lo_0), _hi_0);
 }
 
+function $util_nat_to_u32_cap($0, $1, $2) {
+  for (;;) {
+    {
+      const _fuel_0 = $0;
+      const _n_0 = $1;
+      const _acc_0 = $2;
+      if (_fuel_0 == 0) {
+        if (_n_0 == 0) {
+          return _acc_0;
+        } else {
+          return _acc_0;
+        }
+      } else {
+        const _f_0 = (_fuel_0 - 1);
+        if (_n_0 == 0) {
+          return _acc_0;
+        } else {
+          const _m_0 = (_n_0 - 1);
+          $0 = _f_0;
+          $1 = _m_0;
+          $2 = ((_acc_0 + 1) >>> 0);
+          continue;
+        }
+      }
+    }
+  }
+}
+
+function $util_clamp_tick_dt(_raw_ms_0) {
+  return $util_u32_min(_raw_ms_0, 1000);
+}
+
+function $util_elapsed_ms_clamped(_t_prev_0, _t_now_0) {
+  return $util_nat_to_u32_cap((1000 ), (_t_now_0 < _t_prev_0 ? 0 : _t_now_0 - _t_prev_0), 0);
+}
+
 function $util_char_utf8_len(_code_0) {
   const _b1_0 = (_code_0 < 128);
   const _b2_0 = (_code_0 < 2048);
@@ -5046,11 +5082,11 @@ function $util_list_get_u32_go(_xs_0, _idx_0, _defv_0) {
   } else {
     const _h_0 = _xs_0["head"];
     const _t_0 = _xs_0["tail"];
-    return $util_list_get_u32_if(_h_0, run_clo($util_list_get_u32_go_c0(_defv_0,_t_0,_idx_0)), (_idx_0 === 0));
+    return $util_list_get_u32_if(_h_0, run_clo($util_list_get_u32_go_c0(_t_0,_defv_0,_idx_0)), (_idx_0 === 0));
   }
 }
 
-function $util_list_get_u32_go_c0(_defv_0,_t_0,_idx_0) {
+function $util_list_get_u32_go_c0(_t_0,_defv_0,_idx_0) {
   return (_x_0) => {
     return $util_list_get_u32_go(_t_0, ((_idx_0 - 1) >>> 0), _defv_0);
   }
@@ -5163,11 +5199,11 @@ function $util_insert_keyed(_sorted_0, _item_0) {
     const _t_1 = _sorted_0["tail"];
     const _ki_0 = _item_0["k"];
     const _vi_0 = _item_0["v"];
-    return $util_insert_keyed_if(_ki_0, _vi_0, _kh_0, _vh_0, _t_1, run_clo($util_insert_keyed_c0(_ki_0,_t_1,_vi_0)), (_ki_0 <= _kh_0));
+    return $util_insert_keyed_if(_ki_0, _vi_0, _kh_0, _vh_0, _t_1, run_clo($util_insert_keyed_c0(_ki_0,_vi_0,_t_1)), (_ki_0 <= _kh_0));
   }
 }
 
-function $util_insert_keyed_c0(_ki_0,_t_1,_vi_0) {
+function $util_insert_keyed_c0(_ki_0,_vi_0,_t_1) {
   return (_x_0) => {
     return $util_insert_keyed(_t_1, {$: "KPair", "k": _ki_0, "v": _vi_0});
   }
@@ -5219,11 +5255,11 @@ function $util_kv_get(_kvs_0, _key_0, _defv_0) {
     const _k_0 = _t_0["k"];
     const _v_0 = _t_0["v"];
     const _t_1 = _kvs_0["tail"];
-    return $util_kv_get_if(_v_0, run_clo($util_kv_get_c0(_key_0,_t_1,_defv_0)), $$String_eq(_k_0, _key_0));
+    return $util_kv_get_if(_v_0, run_clo($util_kv_get_c0(_key_0,_defv_0,_t_1)), $$String_eq(_k_0, _key_0));
   }
 }
 
-function $util_kv_get_c0(_key_0,_t_1,_defv_0) {
+function $util_kv_get_c0(_key_0,_defv_0,_t_1) {
   return (_x_0) => {
     return $util_kv_get(_t_1, _key_0, _defv_0);
   }
@@ -5419,11 +5455,11 @@ function $util_add_score(_players_0, _pid_0, _delta_0) {
     const _sc_0 = _t_0["score"];
     const _vip_0 = _t_0["is_vip"];
     const _t_1 = _players_0["tail"];
-    return $util_add_score_if(_id_0, _nm_0, _tok_0, _av_0, _col_0, _sc_0, _vip_0, _t_1, _delta_0, run_clo($util_add_score_c0(_pid_0,_t_1,_delta_0)), $$String_eq(_id_0, _pid_0));
+    return $util_add_score_if(_id_0, _nm_0, _tok_0, _av_0, _col_0, _sc_0, _vip_0, _t_1, _delta_0, run_clo($util_add_score_c0(_pid_0,_delta_0,_t_1)), $$String_eq(_id_0, _pid_0));
   }
 }
 
-function $util_add_score_c0(_pid_0,_t_1,_delta_0) {
+function $util_add_score_c0(_pid_0,_delta_0,_t_1) {
   return (_x_0) => {
     return $util_add_score(_t_1, _pid_0, _delta_0);
   }
@@ -5583,20 +5619,20 @@ function $util_edit_dist_le_go(_fuel_0, _budget_0, _a_0, _b_0) {
         const _aa_0 = (_t_0 + _ta_0);
         const _bb_0 = (_t_1 + _tb_0);
         const _b1_0 = $$util_u32_sub_sat(_budget_0, 1);
-        return $util_if_lazy((_ca_0 === _cb_0), run_clo($util_edit_dist_le_go_c0(_ta_0,_tb_0,_budget_0,_fu_0)), run_clo($util_edit_dist_le_go_c1(_ta_0,_aa_0,_tb_0,_b1_0,_cb_0,_bb_0,_budget_0,_fu_0,_ca_0)));
+        return $util_if_lazy((_ca_0 === _cb_0), run_clo($util_edit_dist_le_go_c0(_tb_0,_ta_0,_fu_0,_budget_0)), run_clo($util_edit_dist_le_go_c1(_b1_0,_tb_0,_ta_0,_aa_0,_ca_0,_fu_0,_cb_0,_budget_0,_bb_0)));
       }
     }
   }
 }
 
-function $util_edit_dist_le_go_c0(_ta_0,_tb_0,_budget_0,_fu_0) {
+function $util_edit_dist_le_go_c0(_tb_0,_ta_0,_fu_0,_budget_0) {
   return (_x_2) => {
     return $util_edit_dist_le_go(_fu_0, _budget_0, _ta_0, _tb_0);
   }
 }
-function $util_edit_dist_le_go_c1(_ta_0,_aa_0,_tb_0,_b1_0,_cb_0,_bb_0,_budget_0,_fu_0,_ca_0) {
+function $util_edit_dist_le_go_c1(_b1_0,_tb_0,_ta_0,_aa_0,_ca_0,_fu_0,_cb_0,_budget_0,_bb_0) {
   return (_x_3) => {
-    return $util_if_lazy((_budget_0 === 0), run_clo($util_edit_dist_le_go_c2()), run_clo($util_edit_dist_le_go_c3(_ta_0,_aa_0,_tb_0,_b1_0,_cb_0,_bb_0,_fu_0,_ca_0)));
+    return $util_if_lazy((_budget_0 === 0), run_clo($util_edit_dist_le_go_c2()), run_clo($util_edit_dist_le_go_c3(_b1_0,_tb_0,_ta_0,_aa_0,_ca_0,_fu_0,_cb_0,_bb_0)));
   }
 }
 function $util_edit_dist_le_go_c2() {
@@ -5604,27 +5640,27 @@ function $util_edit_dist_le_go_c2() {
     return false;
   }
 }
-function $util_edit_dist_le_go_c3(_ta_0,_aa_0,_tb_0,_b1_0,_cb_0,_bb_0,_fu_0,_ca_0) {
+function $util_edit_dist_le_go_c3(_b1_0,_tb_0,_ta_0,_aa_0,_ca_0,_fu_0,_cb_0,_bb_0) {
   return (_x_5) => {
-    return $util_bool_or_lazy($$util_bool_and_lazy($$util_is_adj_swap(_ca_0, _cb_0, _ta_0, _tb_0), run_clo($util_edit_dist_le_go_c4(_ta_0,_tb_0,_b1_0,_fu_0))), run_clo($util_edit_dist_le_go_c5(_ta_0,_aa_0,_tb_0,_b1_0,_bb_0,_fu_0)));
+    return $util_bool_or_lazy($$util_bool_and_lazy($$util_is_adj_swap(_ca_0, _cb_0, _ta_0, _tb_0), run_clo($util_edit_dist_le_go_c4(_b1_0,_tb_0,_ta_0,_fu_0))), run_clo($util_edit_dist_le_go_c5(_b1_0,_tb_0,_ta_0,_aa_0,_fu_0,_bb_0)));
   }
 }
-function $util_edit_dist_le_go_c4(_ta_0,_tb_0,_b1_0,_fu_0) {
+function $util_edit_dist_le_go_c4(_b1_0,_tb_0,_ta_0,_fu_0) {
   return (_x_6) => {
     return $util_edit_dist_le_go(_fu_0, _b1_0, $$util_str_tail(_ta_0), $$util_str_tail(_tb_0));
   }
 }
-function $util_edit_dist_le_go_c5(_ta_0,_aa_0,_tb_0,_b1_0,_bb_0,_fu_0) {
+function $util_edit_dist_le_go_c5(_b1_0,_tb_0,_ta_0,_aa_0,_fu_0,_bb_0) {
   return (_x_7) => {
-    return $util_bool_or_lazy($$util_edit_dist_le_go(_fu_0, _b1_0, _ta_0, _tb_0), run_clo($util_edit_dist_le_go_c6(_ta_0,_aa_0,_tb_0,_b1_0,_bb_0,_fu_0)));
+    return $util_bool_or_lazy($$util_edit_dist_le_go(_fu_0, _b1_0, _ta_0, _tb_0), run_clo($util_edit_dist_le_go_c6(_b1_0,_tb_0,_ta_0,_aa_0,_fu_0,_bb_0)));
   }
 }
-function $util_edit_dist_le_go_c6(_ta_0,_aa_0,_tb_0,_b1_0,_bb_0,_fu_0) {
+function $util_edit_dist_le_go_c6(_b1_0,_tb_0,_ta_0,_aa_0,_fu_0,_bb_0) {
   return (_x_8) => {
-    return $util_bool_or_lazy($$util_edit_dist_le_go(_fu_0, _b1_0, _ta_0, _bb_0), run_clo($util_edit_dist_le_go_c7(_aa_0,_tb_0,_b1_0,_fu_0)));
+    return $util_bool_or_lazy($$util_edit_dist_le_go(_fu_0, _b1_0, _ta_0, _bb_0), run_clo($util_edit_dist_le_go_c7(_b1_0,_tb_0,_aa_0,_fu_0)));
   }
 }
-function $util_edit_dist_le_go_c7(_aa_0,_tb_0,_b1_0,_fu_0) {
+function $util_edit_dist_le_go_c7(_b1_0,_tb_0,_aa_0,_fu_0) {
   return (_x_9) => {
     return $util_edit_dist_le_go(_fu_0, _b1_0, _aa_0, _tb_0);
   }
@@ -5636,7 +5672,7 @@ function $util_edit_dist_le(_budget_0, _a_0, _b_0) {
   const _x_0 = ((_la_0 + _lb_0) >>> 0);
   const _x_1 = $$util_u32_min(((_x_0 + 2) >>> 0), 96);
   const _fuel_0 = (_x_1 );
-  return $util_if_lazy((_diff_0 > _budget_0), run_clo($util_edit_dist_le_c0()), run_clo($util_edit_dist_le_c1(_a_0,_b_0,_fuel_0,_budget_0)));
+  return $util_if_lazy((_diff_0 > _budget_0), run_clo($util_edit_dist_le_c0()), run_clo($util_edit_dist_le_c1(_a_0,_budget_0,_b_0,_fuel_0)));
 }
 
 function $util_edit_dist_le_c0() {
@@ -5644,7 +5680,7 @@ function $util_edit_dist_le_c0() {
     return false;
   }
 }
-function $util_edit_dist_le_c1(_a_0,_b_0,_fuel_0,_budget_0) {
+function $util_edit_dist_le_c1(_a_0,_budget_0,_b_0,_fuel_0) {
   return (_x_3) => {
     return $util_edit_dist_le_go(_fuel_0, _budget_0, _a_0, _b_0);
   }
@@ -5677,7 +5713,7 @@ function $util_fuzzy_match_norm(_a_0, _b_0) {
   const _sub_ok_0 = $$Bool_and((_minl_0 >= 5), (_x_0 >= _maxl_0));
   const _x_1 = (_la_0 < 4);
   const _x_2 = (_lb_0 < 4);
-  return $util_if_lazy((_x_1 || _x_2), run_clo($util_fuzzy_match_norm_c0()), run_clo($util_fuzzy_match_norm_c1(_na_0,_budget_0,_nb_0,_sub_ok_0)));
+  return $util_if_lazy((_x_1 || _x_2), run_clo($util_fuzzy_match_norm_c0()), run_clo($util_fuzzy_match_norm_c1(_budget_0,_na_0,_sub_ok_0,_nb_0)));
 }
 
 function $util_fuzzy_match_norm_c0() {
@@ -5685,9 +5721,9 @@ function $util_fuzzy_match_norm_c0() {
     return false;
   }
 }
-function $util_fuzzy_match_norm_c1(_na_0,_budget_0,_nb_0,_sub_ok_0) {
+function $util_fuzzy_match_norm_c1(_budget_0,_na_0,_sub_ok_0,_nb_0) {
   return (_x_4) => {
-    return $util_if_lazy($$String_eq(_na_0, _nb_0), run_clo($util_fuzzy_match_norm_c2()), run_clo($util_fuzzy_match_norm_c3(_na_0,_budget_0,_nb_0,_sub_ok_0)));
+    return $util_if_lazy($$String_eq(_na_0, _nb_0), run_clo($util_fuzzy_match_norm_c2()), run_clo($util_fuzzy_match_norm_c3(_budget_0,_na_0,_sub_ok_0,_nb_0)));
   }
 }
 function $util_fuzzy_match_norm_c2() {
@@ -5695,12 +5731,12 @@ function $util_fuzzy_match_norm_c2() {
     return false;
   }
 }
-function $util_fuzzy_match_norm_c3(_na_0,_budget_0,_nb_0,_sub_ok_0) {
+function $util_fuzzy_match_norm_c3(_budget_0,_na_0,_sub_ok_0,_nb_0) {
   return (_x_6) => {
-    return $util_bool_or_lazy($$util_edit_dist_le(_budget_0, _na_0, _nb_0), run_clo($util_fuzzy_match_norm_c4(_na_0,_nb_0,_sub_ok_0)));
+    return $util_bool_or_lazy($$util_edit_dist_le(_budget_0, _na_0, _nb_0), run_clo($util_fuzzy_match_norm_c4(_na_0,_sub_ok_0,_nb_0)));
   }
 }
-function $util_fuzzy_match_norm_c4(_na_0,_nb_0,_sub_ok_0) {
+function $util_fuzzy_match_norm_c4(_na_0,_sub_ok_0,_nb_0) {
   return (_x_7) => {
     return $util_bool_and_lazy(_sub_ok_0, run_clo($util_fuzzy_match_norm_c5(_na_0,_nb_0)));
   }
@@ -5723,11 +5759,11 @@ function $util_has_entry_owner_slot(_entries_0, _owner_0, _slot_0) {
     const _ow_0 = _t_0["owner"];
     const _s_0 = _t_0["slot"];
     const _t_1 = _entries_0["tail"];
-    return $util_bool_or_lazy($$Bool_and((_s_0 === _slot_0), $$String_eq(_ow_0, _owner_0)), run_clo($util_has_entry_owner_slot_c0(_t_1,_slot_0,_owner_0)));
+    return $util_bool_or_lazy($$Bool_and((_s_0 === _slot_0), $$String_eq(_ow_0, _owner_0)), run_clo($util_has_entry_owner_slot_c0(_slot_0,_t_1,_owner_0)));
   }
 }
 
-function $util_has_entry_owner_slot_c0(_t_1,_slot_0,_owner_0) {
+function $util_has_entry_owner_slot_c0(_slot_0,_t_1,_owner_0) {
   return (_x_0) => {
     return $util_has_entry_owner_slot(_t_1, _owner_0, _slot_0);
   }
@@ -5754,11 +5790,11 @@ function $util_find_entry_owner_slot(_entries_0, _owner_0, _slot_0) {
     const _fl_0 = _t_0["flag"];
     const _t_1 = _entries_0["tail"];
     const _hit_0 = $$Bool_and((_s_0 === _slot_0), $$String_eq(_ow_0, _owner_0));
-    return $util_find_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, run_clo($util_find_entry_owner_slot_c0(_owner_0,_slot_0,_t_1)), _hit_0);
+    return $util_find_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, run_clo($util_find_entry_owner_slot_c0(_owner_0,_t_1,_slot_0)), _hit_0);
   }
 }
 
-function $util_find_entry_owner_slot_c0(_owner_0,_slot_0,_t_1) {
+function $util_find_entry_owner_slot_c0(_owner_0,_t_1,_slot_0) {
   return (_x_0) => {
     return $util_find_entry_owner_slot(_t_1, _owner_0, _slot_0);
   }
@@ -5807,11 +5843,11 @@ function $util_replace_entry_by_owner_slot(_entries_0, _owner_0, _slot_0, _new_e
     const _fl_0 = _t_0["flag"];
     const _t_1 = _entries_0["tail"];
     const _hit_0 = $$Bool_and((_s_0 === _slot_0), $$String_eq(_ow_0, _owner_0));
-    return $util_replace_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, _new_e_0, _t_1, run_clo($util_replace_entry_by_owner_slot_c0(_new_e_0,_owner_0,_t_1,_slot_0)), _hit_0);
+    return $util_replace_entry_if({$: "EntryRec", "id": _id_0, "owner": _ow_0, "slot": _s_0, "text": _txt_0, "text2": _txt2_0, "num": _num_0, "flag": _fl_0}, _new_e_0, _t_1, run_clo($util_replace_entry_by_owner_slot_c0(_owner_0,_new_e_0,_slot_0,_t_1)), _hit_0);
   }
 }
 
-function $util_replace_entry_by_owner_slot_c0(_new_e_0,_owner_0,_t_1,_slot_0) {
+function $util_replace_entry_by_owner_slot_c0(_owner_0,_new_e_0,_slot_0,_t_1) {
   return (_x_0) => {
     return $util_replace_entry_by_owner_slot(_t_1, _owner_0, _slot_0, _new_e_0);
   }
@@ -5824,11 +5860,11 @@ function $util_has_voted_slot(_votes_0, _voter_0, _slot_0) {
     const _v_0 = _t_0["voter"];
     const _s_0 = _t_0["slot"];
     const _t_1 = _votes_0["tail"];
-    return $util_bool_or_lazy($$Bool_and((_s_0 === _slot_0), $$String_eq(_v_0, _voter_0)), run_clo($util_has_voted_slot_c0(_voter_0,_t_1,_slot_0)));
+    return $util_bool_or_lazy($$Bool_and((_s_0 === _slot_0), $$String_eq(_v_0, _voter_0)), run_clo($util_has_voted_slot_c0(_voter_0,_slot_0,_t_1)));
   }
 }
 
-function $util_has_voted_slot_c0(_voter_0,_t_1,_slot_0) {
+function $util_has_voted_slot_c0(_voter_0,_slot_0,_t_1) {
   return (_x_0) => {
     return $util_has_voted_slot(_t_1, _voter_0, _slot_0);
   }
@@ -5997,10 +6033,10 @@ function $ui_layout_bool_and_lazy(_b_0, _rest_0) {
 }
 
 function $ui_layout_u32_add_le(_a_0, _b_0, _limit_0) {
-  return $ui_layout_bool_and_lazy((_a_0 <= _limit_0), run_clo($ui_layout_u32_add_le_c0(_b_0,_a_0,_limit_0)));
+  return $ui_layout_bool_and_lazy((_a_0 <= _limit_0), run_clo($ui_layout_u32_add_le_c0(_b_0,_limit_0,_a_0)));
 }
 
-function $ui_layout_u32_add_le_c0(_b_0,_a_0,_limit_0) {
+function $ui_layout_u32_add_le_c0(_b_0,_limit_0,_a_0) {
   return (_x_0) => {
     const _x_1 = ((_limit_0 - _a_0) >>> 0);
     return (_b_0 <= _x_1);
@@ -6020,17 +6056,17 @@ function $ui_layout_rect_is_empty_c0(_h_0) {
 function $ui_layout_rect_inside_go(_ox_0, _oy_0, _ow_0, _oh_0, _ix_0, _iy_0, _iw_0, _ih_0) {
   const _x_ge_0 = (_ix_0 >= _ox_0);
   const _y_ge_0 = (_iy_0 >= _oy_0);
-  const _x_ok_0 = $$ui_layout_bool_and_lazy(_x_ge_0, run_clo($ui_layout_rect_inside_go_c0(_iw_0,_ow_0,_ox_0,_ix_0)));
-  const _y_ok_0 = $$ui_layout_bool_and_lazy(_y_ge_0, run_clo($ui_layout_rect_inside_go_c1(_ih_0,_oh_0,_oy_0,_iy_0)));
+  const _x_ok_0 = $$ui_layout_bool_and_lazy(_x_ge_0, run_clo($ui_layout_rect_inside_go_c0(_ix_0,_ox_0,_iw_0,_ow_0)));
+  const _y_ok_0 = $$ui_layout_bool_and_lazy(_y_ge_0, run_clo($ui_layout_rect_inside_go_c1(_iy_0,_oy_0,_ih_0,_oh_0)));
   return $ui_layout_bool_and_lazy(_x_ok_0, run_clo($ui_layout_rect_inside_go_c2(_y_ok_0)));
 }
 
-function $ui_layout_rect_inside_go_c0(_iw_0,_ow_0,_ox_0,_ix_0) {
+function $ui_layout_rect_inside_go_c0(_ix_0,_ox_0,_iw_0,_ow_0) {
   return (_x_0) => {
     return $ui_layout_u32_add_le(((_ix_0 - _ox_0) >>> 0), _iw_0, _ow_0);
   }
 }
-function $ui_layout_rect_inside_go_c1(_ih_0,_oh_0,_oy_0,_iy_0) {
+function $ui_layout_rect_inside_go_c1(_iy_0,_oy_0,_ih_0,_oh_0) {
   return (_x_1) => {
     return $ui_layout_u32_add_le(((_iy_0 - _oy_0) >>> 0), _ih_0, _oh_0);
   }
@@ -6060,7 +6096,7 @@ function $ui_layout_rect_disjoint_coords(_ax_0, _ay_0, _aw_0, _ah_0, _bx_0, _by_
   const _sep_right_0 = $$ui_layout_u32_add_le(_bx_0, _bw_0, _ax_0);
   const _sep_above_0 = $$ui_layout_u32_add_le(_ay_0, _ah_0, _by_0);
   const _sep_below_0 = $$ui_layout_u32_add_le(_by_0, _bh_0, _ay_0);
-  return $util_bool_or_lazy(_any_empty_0, run_clo($ui_layout_rect_disjoint_coords_c3(_sep_left_0,_sep_above_0,_sep_right_0,_sep_below_0)));
+  return $util_bool_or_lazy(_any_empty_0, run_clo($ui_layout_rect_disjoint_coords_c3(_sep_above_0,_sep_left_0,_sep_below_0,_sep_right_0)));
 }
 
 function $ui_layout_rect_disjoint_coords_c0(_ah_0) {
@@ -6078,12 +6114,12 @@ function $ui_layout_rect_disjoint_coords_c2(_b_empty_0) {
     return _b_empty_0;
   }
 }
-function $ui_layout_rect_disjoint_coords_c3(_sep_left_0,_sep_above_0,_sep_right_0,_sep_below_0) {
+function $ui_layout_rect_disjoint_coords_c3(_sep_above_0,_sep_left_0,_sep_below_0,_sep_right_0) {
   return (_x_3) => {
-    return $util_bool_or_lazy(_sep_left_0, run_clo($ui_layout_rect_disjoint_coords_c4(_sep_above_0,_sep_right_0,_sep_below_0)));
+    return $util_bool_or_lazy(_sep_left_0, run_clo($ui_layout_rect_disjoint_coords_c4(_sep_above_0,_sep_below_0,_sep_right_0)));
   }
 }
-function $ui_layout_rect_disjoint_coords_c4(_sep_above_0,_sep_right_0,_sep_below_0) {
+function $ui_layout_rect_disjoint_coords_c4(_sep_above_0,_sep_below_0,_sep_right_0) {
   return (_x_4) => {
     return $util_bool_or_lazy(_sep_right_0, run_clo($ui_layout_rect_disjoint_coords_c5(_sep_above_0,_sep_below_0)));
   }
@@ -6258,45 +6294,45 @@ function $ui_layout_layout_all_valid(_ls_0) {
   const _c9_0 = $$ui_layout_rect_disjoint(_left_0, _right_0);
   const _c10_0 = (_canvas_px_0 <= _vw_0);
   const _c11_0 = (_btn_h_0 >= 48);
-  return $ui_layout_bool_and_lazy(_c1_0, run_clo($ui_layout_layout_all_valid_c0(_c8_0,_c4_0,_c2_0,_c10_0,_c6_0,_c9_0,_c5_0,_c3_0,_c11_0,_c7_0)));
+  return $ui_layout_bool_and_lazy(_c1_0, run_clo($ui_layout_layout_all_valid_c0(_c6_0,_c10_0,_c2_0,_c8_0,_c4_0,_c7_0,_c11_0,_c3_0,_c9_0,_c5_0)));
 }
 
-function $ui_layout_layout_all_valid_c0(_c8_0,_c4_0,_c2_0,_c10_0,_c6_0,_c9_0,_c5_0,_c3_0,_c11_0,_c7_0) {
+function $ui_layout_layout_all_valid_c0(_c6_0,_c10_0,_c2_0,_c8_0,_c4_0,_c7_0,_c11_0,_c3_0,_c9_0,_c5_0) {
   return (_x_0) => {
-    return $ui_layout_bool_and_lazy(_c2_0, run_clo($ui_layout_layout_all_valid_c1(_c8_0,_c4_0,_c10_0,_c6_0,_c9_0,_c5_0,_c3_0,_c11_0,_c7_0)));
+    return $ui_layout_bool_and_lazy(_c2_0, run_clo($ui_layout_layout_all_valid_c1(_c6_0,_c10_0,_c8_0,_c4_0,_c7_0,_c11_0,_c3_0,_c9_0,_c5_0)));
   }
 }
-function $ui_layout_layout_all_valid_c1(_c8_0,_c4_0,_c10_0,_c6_0,_c9_0,_c5_0,_c3_0,_c11_0,_c7_0) {
+function $ui_layout_layout_all_valid_c1(_c6_0,_c10_0,_c8_0,_c4_0,_c7_0,_c11_0,_c3_0,_c9_0,_c5_0) {
   return (_x_1) => {
-    return $ui_layout_bool_and_lazy(_c3_0, run_clo($ui_layout_layout_all_valid_c2(_c8_0,_c4_0,_c10_0,_c6_0,_c9_0,_c5_0,_c11_0,_c7_0)));
+    return $ui_layout_bool_and_lazy(_c3_0, run_clo($ui_layout_layout_all_valid_c2(_c6_0,_c10_0,_c8_0,_c4_0,_c7_0,_c11_0,_c9_0,_c5_0)));
   }
 }
-function $ui_layout_layout_all_valid_c2(_c8_0,_c4_0,_c10_0,_c6_0,_c9_0,_c5_0,_c11_0,_c7_0) {
+function $ui_layout_layout_all_valid_c2(_c6_0,_c10_0,_c8_0,_c4_0,_c7_0,_c11_0,_c9_0,_c5_0) {
   return (_x_2) => {
-    return $ui_layout_bool_and_lazy(_c4_0, run_clo($ui_layout_layout_all_valid_c3(_c8_0,_c10_0,_c6_0,_c9_0,_c5_0,_c11_0,_c7_0)));
+    return $ui_layout_bool_and_lazy(_c4_0, run_clo($ui_layout_layout_all_valid_c3(_c6_0,_c10_0,_c8_0,_c7_0,_c11_0,_c9_0,_c5_0)));
   }
 }
-function $ui_layout_layout_all_valid_c3(_c8_0,_c10_0,_c6_0,_c9_0,_c5_0,_c11_0,_c7_0) {
+function $ui_layout_layout_all_valid_c3(_c6_0,_c10_0,_c8_0,_c7_0,_c11_0,_c9_0,_c5_0) {
   return (_x_3) => {
-    return $ui_layout_bool_and_lazy(_c5_0, run_clo($ui_layout_layout_all_valid_c4(_c8_0,_c10_0,_c6_0,_c9_0,_c11_0,_c7_0)));
+    return $ui_layout_bool_and_lazy(_c5_0, run_clo($ui_layout_layout_all_valid_c4(_c6_0,_c10_0,_c8_0,_c7_0,_c11_0,_c9_0)));
   }
 }
-function $ui_layout_layout_all_valid_c4(_c8_0,_c10_0,_c6_0,_c9_0,_c11_0,_c7_0) {
+function $ui_layout_layout_all_valid_c4(_c6_0,_c10_0,_c8_0,_c7_0,_c11_0,_c9_0) {
   return (_x_4) => {
-    return $ui_layout_bool_and_lazy(_c6_0, run_clo($ui_layout_layout_all_valid_c5(_c8_0,_c10_0,_c9_0,_c11_0,_c7_0)));
+    return $ui_layout_bool_and_lazy(_c6_0, run_clo($ui_layout_layout_all_valid_c5(_c10_0,_c8_0,_c7_0,_c11_0,_c9_0)));
   }
 }
-function $ui_layout_layout_all_valid_c5(_c8_0,_c10_0,_c9_0,_c11_0,_c7_0) {
+function $ui_layout_layout_all_valid_c5(_c10_0,_c8_0,_c7_0,_c11_0,_c9_0) {
   return (_x_5) => {
-    return $ui_layout_bool_and_lazy(_c7_0, run_clo($ui_layout_layout_all_valid_c6(_c8_0,_c10_0,_c9_0,_c11_0)));
+    return $ui_layout_bool_and_lazy(_c7_0, run_clo($ui_layout_layout_all_valid_c6(_c10_0,_c8_0,_c11_0,_c9_0)));
   }
 }
-function $ui_layout_layout_all_valid_c6(_c8_0,_c10_0,_c9_0,_c11_0) {
+function $ui_layout_layout_all_valid_c6(_c10_0,_c8_0,_c11_0,_c9_0) {
   return (_x_6) => {
-    return $ui_layout_bool_and_lazy(_c8_0, run_clo($ui_layout_layout_all_valid_c7(_c10_0,_c9_0,_c11_0)));
+    return $ui_layout_bool_and_lazy(_c8_0, run_clo($ui_layout_layout_all_valid_c7(_c10_0,_c11_0,_c9_0)));
   }
 }
-function $ui_layout_layout_all_valid_c7(_c10_0,_c9_0,_c11_0) {
+function $ui_layout_layout_all_valid_c7(_c10_0,_c11_0,_c9_0) {
   return (_x_7) => {
     return $ui_layout_bool_and_lazy(_c9_0, run_clo($ui_layout_layout_all_valid_c8(_c10_0,_c11_0)));
   }
@@ -6437,9 +6473,9 @@ function $ui_layout_grid_spec_valid(_sw_0, _sh_0, _n_0, _gs_0) {
   const _c_down_0 = {$: "RectBox", "x": 0, "y": ((_cell_h_0 + _gap_0) >>> 0), "w": _cell_w_0, "h": _cell_h_0};
   const _c_diag_0 = {$: "RectBox", "x": ((_cell_w_0 + _gap_0) >>> 0), "y": ((_cell_h_0 + _gap_0) >>> 0), "w": _cell_w_0, "h": _cell_h_0};
   const _c_dx_0 = $$util_bool_or_lazy((_cols_0 < 2), run_clo($ui_layout_grid_spec_valid_c0(_c0_0,_c_right_0)));
-  const _c_dy_0 = $$util_bool_or_lazy((_rows_0 < 2), run_clo($ui_layout_grid_spec_valid_c1(_c_down_0,_c0_0)));
-  const _c_dd_0 = $$util_bool_or_lazy((_cols_0 < 2), run_clo($ui_layout_grid_spec_valid_c2(_c0_0,_rows_0,_c_diag_0)));
-  return $ui_layout_bool_and_lazy(_c_fit_x_0, run_clo($ui_layout_grid_spec_valid_c4(_c_h_pos_0,_c_dd_0,_c_cap_0,_c_dx_0,_c_fit_y_0,_c_font_0,_c_w_pos_0,_c_dy_0)));
+  const _c_dy_0 = $$util_bool_or_lazy((_rows_0 < 2), run_clo($ui_layout_grid_spec_valid_c1(_c0_0,_c_down_0)));
+  const _c_dd_0 = $$util_bool_or_lazy((_cols_0 < 2), run_clo($ui_layout_grid_spec_valid_c2(_c0_0,_c_diag_0,_rows_0)));
+  return $ui_layout_bool_and_lazy(_c_fit_x_0, run_clo($ui_layout_grid_spec_valid_c4(_c_dx_0,_c_cap_0,_c_dd_0,_c_h_pos_0,_c_dy_0,_c_w_pos_0,_c_fit_y_0,_c_font_0)));
 }
 
 function $ui_layout_grid_spec_valid_c0(_c0_0,_c_right_0) {
@@ -6447,12 +6483,12 @@ function $ui_layout_grid_spec_valid_c0(_c0_0,_c_right_0) {
     return $ui_layout_rect_disjoint(_c0_0, _c_right_0);
   }
 }
-function $ui_layout_grid_spec_valid_c1(_c_down_0,_c0_0) {
+function $ui_layout_grid_spec_valid_c1(_c0_0,_c_down_0) {
   return (_x_4) => {
     return $ui_layout_rect_disjoint(_c0_0, _c_down_0);
   }
 }
-function $ui_layout_grid_spec_valid_c2(_c0_0,_rows_0,_c_diag_0) {
+function $ui_layout_grid_spec_valid_c2(_c0_0,_c_diag_0,_rows_0) {
   return (_x_5) => {
     return $util_bool_or_lazy((_rows_0 < 2), run_clo($ui_layout_grid_spec_valid_c3(_c0_0,_c_diag_0)));
   }
@@ -6462,32 +6498,32 @@ function $ui_layout_grid_spec_valid_c3(_c0_0,_c_diag_0) {
     return $ui_layout_rect_disjoint(_c0_0, _c_diag_0);
   }
 }
-function $ui_layout_grid_spec_valid_c4(_c_h_pos_0,_c_dd_0,_c_cap_0,_c_dx_0,_c_fit_y_0,_c_font_0,_c_w_pos_0,_c_dy_0) {
+function $ui_layout_grid_spec_valid_c4(_c_dx_0,_c_cap_0,_c_dd_0,_c_h_pos_0,_c_dy_0,_c_w_pos_0,_c_fit_y_0,_c_font_0) {
   return (_x_7) => {
-    return $ui_layout_bool_and_lazy(_c_fit_y_0, run_clo($ui_layout_grid_spec_valid_c5(_c_h_pos_0,_c_dd_0,_c_cap_0,_c_dx_0,_c_font_0,_c_w_pos_0,_c_dy_0)));
+    return $ui_layout_bool_and_lazy(_c_fit_y_0, run_clo($ui_layout_grid_spec_valid_c5(_c_dx_0,_c_cap_0,_c_dd_0,_c_h_pos_0,_c_dy_0,_c_w_pos_0,_c_font_0)));
   }
 }
-function $ui_layout_grid_spec_valid_c5(_c_h_pos_0,_c_dd_0,_c_cap_0,_c_dx_0,_c_font_0,_c_w_pos_0,_c_dy_0) {
+function $ui_layout_grid_spec_valid_c5(_c_dx_0,_c_cap_0,_c_dd_0,_c_h_pos_0,_c_dy_0,_c_w_pos_0,_c_font_0) {
   return (_x_8) => {
-    return $ui_layout_bool_and_lazy(_c_cap_0, run_clo($ui_layout_grid_spec_valid_c6(_c_h_pos_0,_c_dd_0,_c_dx_0,_c_font_0,_c_w_pos_0,_c_dy_0)));
+    return $ui_layout_bool_and_lazy(_c_cap_0, run_clo($ui_layout_grid_spec_valid_c6(_c_dx_0,_c_dd_0,_c_h_pos_0,_c_dy_0,_c_w_pos_0,_c_font_0)));
   }
 }
-function $ui_layout_grid_spec_valid_c6(_c_h_pos_0,_c_dd_0,_c_dx_0,_c_font_0,_c_w_pos_0,_c_dy_0) {
+function $ui_layout_grid_spec_valid_c6(_c_dx_0,_c_dd_0,_c_h_pos_0,_c_dy_0,_c_w_pos_0,_c_font_0) {
   return (_x_9) => {
-    return $ui_layout_bool_and_lazy(_c_w_pos_0, run_clo($ui_layout_grid_spec_valid_c7(_c_h_pos_0,_c_dd_0,_c_dx_0,_c_font_0,_c_dy_0)));
+    return $ui_layout_bool_and_lazy(_c_w_pos_0, run_clo($ui_layout_grid_spec_valid_c7(_c_dx_0,_c_dd_0,_c_h_pos_0,_c_dy_0,_c_font_0)));
   }
 }
-function $ui_layout_grid_spec_valid_c7(_c_h_pos_0,_c_dd_0,_c_dx_0,_c_font_0,_c_dy_0) {
+function $ui_layout_grid_spec_valid_c7(_c_dx_0,_c_dd_0,_c_h_pos_0,_c_dy_0,_c_font_0) {
   return (_x_10) => {
-    return $ui_layout_bool_and_lazy(_c_h_pos_0, run_clo($ui_layout_grid_spec_valid_c8(_c_dd_0,_c_dx_0,_c_font_0,_c_dy_0)));
+    return $ui_layout_bool_and_lazy(_c_h_pos_0, run_clo($ui_layout_grid_spec_valid_c8(_c_dx_0,_c_dd_0,_c_dy_0,_c_font_0)));
   }
 }
-function $ui_layout_grid_spec_valid_c8(_c_dd_0,_c_dx_0,_c_font_0,_c_dy_0) {
+function $ui_layout_grid_spec_valid_c8(_c_dx_0,_c_dd_0,_c_dy_0,_c_font_0) {
   return (_x_11) => {
-    return $ui_layout_bool_and_lazy(_c_font_0, run_clo($ui_layout_grid_spec_valid_c9(_c_dd_0,_c_dx_0,_c_dy_0)));
+    return $ui_layout_bool_and_lazy(_c_font_0, run_clo($ui_layout_grid_spec_valid_c9(_c_dx_0,_c_dd_0,_c_dy_0)));
   }
 }
-function $ui_layout_grid_spec_valid_c9(_c_dd_0,_c_dx_0,_c_dy_0) {
+function $ui_layout_grid_spec_valid_c9(_c_dx_0,_c_dd_0,_c_dy_0) {
   return (_x_12) => {
     return $ui_layout_bool_and_lazy(_c_dx_0, run_clo($ui_layout_grid_spec_valid_c10(_c_dd_0,_c_dy_0)));
   }
@@ -6526,19 +6562,19 @@ function $ui_layout_tv_adaptive_text_ok(_vw_0, _vh_0) {
   const _p1080_0 = $$ui_layout_tv_prompt_px(1080);
   const _b1080_0 = $$ui_layout_tv_body_px(1080);
   const _m1080_0 = $$ui_layout_tv_meta_px(1080);
-  const _ok_order_0 = $$ui_layout_bool_and_lazy((_t_0 >= _p_0), run_clo($ui_layout_tv_adaptive_text_ok_c0(_m_0,_a_0,_p_0,_b_0)));
+  const _ok_order_0 = $$ui_layout_bool_and_lazy((_t_0 >= _p_0), run_clo($ui_layout_tv_adaptive_text_ok_c0(_a_0,_m_0,_b_0,_p_0)));
   const _ok_min_0 = $$ui_layout_bool_and_lazy((_b_0 >= 18), run_clo($ui_layout_tv_adaptive_text_ok_c3(_vw_0,_p_0)));
   const _x_5 = $$ui_layout_tv_title_px(720);
-  const _ok_mono_0 = $$ui_layout_bool_and_lazy((_x_5 <= _t1080_0), run_clo($ui_layout_tv_adaptive_text_ok_c5(_m1080_0,_p1080_0,_b1080_0)));
+  const _ok_mono_0 = $$ui_layout_bool_and_lazy((_x_5 <= _t1080_0), run_clo($ui_layout_tv_adaptive_text_ok_c5(_p1080_0,_m1080_0,_b1080_0)));
   return $ui_layout_bool_and_lazy(_ok_order_0, run_clo($ui_layout_tv_adaptive_text_ok_c9(_ok_min_0,_ok_mono_0)));
 }
 
-function $ui_layout_tv_adaptive_text_ok_c0(_m_0,_a_0,_p_0,_b_0) {
+function $ui_layout_tv_adaptive_text_ok_c0(_a_0,_m_0,_b_0,_p_0) {
   return (_x_0) => {
-    return $ui_layout_bool_and_lazy((_a_0 >= _p_0), run_clo($ui_layout_tv_adaptive_text_ok_c1(_m_0,_p_0,_b_0)));
+    return $ui_layout_bool_and_lazy((_a_0 >= _p_0), run_clo($ui_layout_tv_adaptive_text_ok_c1(_m_0,_b_0,_p_0)));
   }
 }
-function $ui_layout_tv_adaptive_text_ok_c1(_m_0,_p_0,_b_0) {
+function $ui_layout_tv_adaptive_text_ok_c1(_m_0,_b_0,_p_0) {
   return (_x_1) => {
     return $ui_layout_bool_and_lazy((_p_0 >= _b_0), run_clo($ui_layout_tv_adaptive_text_ok_c2(_m_0,_b_0)));
   }
@@ -6558,7 +6594,7 @@ function $ui_layout_tv_adaptive_text_ok_c4(_vw_0) {
     return (_vw_0 > 0);
   }
 }
-function $ui_layout_tv_adaptive_text_ok_c5(_m1080_0,_p1080_0,_b1080_0) {
+function $ui_layout_tv_adaptive_text_ok_c5(_p1080_0,_m1080_0,_b1080_0) {
   return (_x_6) => {
     const _x_7 = $$ui_layout_tv_prompt_px(720);
     return $ui_layout_bool_and_lazy((_x_7 <= _p1080_0), run_clo($ui_layout_tv_adaptive_text_ok_c6(_m1080_0,_b1080_0)));
@@ -6659,11 +6695,11 @@ function $ui_layout_boxes_disjoint_gap(_a_0, _b_0, _gap_0) {
   const _a_empty_0 = $$util_bool_or_lazy((_aw_0 === 0), run_clo($ui_layout_boxes_disjoint_gap_c0(_ah_0)));
   const _b_empty_0 = $$util_bool_or_lazy((_bw_0 === 0), run_clo($ui_layout_boxes_disjoint_gap_c1(_bh_0)));
   const _any_empty_0 = $$util_bool_or_lazy(_a_empty_0, run_clo($ui_layout_boxes_disjoint_gap_c2(_b_empty_0)));
-  const _sep_left_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ax_0, _aw_0, _bx_0), run_clo($ui_layout_boxes_disjoint_gap_c3(_gap_0,_ax_0,_aw_0,_bx_0)));
-  const _sep_right_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_bx_0, _bw_0, _ax_0), run_clo($ui_layout_boxes_disjoint_gap_c4(_gap_0,_ax_0,_bw_0,_bx_0)));
-  const _sep_above_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ay_0, _ah_0, _by_0), run_clo($ui_layout_boxes_disjoint_gap_c5(_by_0,_ah_0,_gap_0,_ay_0)));
-  const _sep_below_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_by_0, _bh_0, _ay_0), run_clo($ui_layout_boxes_disjoint_gap_c6(_by_0,_gap_0,_ay_0,_bh_0)));
-  return $util_bool_or_lazy(_any_empty_0, run_clo($ui_layout_boxes_disjoint_gap_c7(_sep_left_0,_sep_above_0,_sep_right_0,_sep_below_0)));
+  const _sep_left_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ax_0, _aw_0, _bx_0), run_clo($ui_layout_boxes_disjoint_gap_c3(_gap_0,_bx_0,_aw_0,_ax_0)));
+  const _sep_right_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_bx_0, _bw_0, _ax_0), run_clo($ui_layout_boxes_disjoint_gap_c4(_gap_0,_bx_0,_bw_0,_ax_0)));
+  const _sep_above_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ay_0, _ah_0, _by_0), run_clo($ui_layout_boxes_disjoint_gap_c5(_ay_0,_by_0,_gap_0,_ah_0)));
+  const _sep_below_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_by_0, _bh_0, _ay_0), run_clo($ui_layout_boxes_disjoint_gap_c6(_bh_0,_ay_0,_by_0,_gap_0)));
+  return $util_bool_or_lazy(_any_empty_0, run_clo($ui_layout_boxes_disjoint_gap_c7(_sep_above_0,_sep_left_0,_sep_below_0,_sep_right_0)));
 }
 
 function $ui_layout_boxes_disjoint_gap_c0(_ah_0) {
@@ -6681,32 +6717,32 @@ function $ui_layout_boxes_disjoint_gap_c2(_b_empty_0) {
     return _b_empty_0;
   }
 }
-function $ui_layout_boxes_disjoint_gap_c3(_gap_0,_ax_0,_aw_0,_bx_0) {
+function $ui_layout_boxes_disjoint_gap_c3(_gap_0,_bx_0,_aw_0,_ax_0) {
   return (_x_3) => {
     return $ui_layout_u32_add_le(((_ax_0 + _aw_0) >>> 0), _gap_0, _bx_0);
   }
 }
-function $ui_layout_boxes_disjoint_gap_c4(_gap_0,_ax_0,_bw_0,_bx_0) {
+function $ui_layout_boxes_disjoint_gap_c4(_gap_0,_bx_0,_bw_0,_ax_0) {
   return (_x_4) => {
     return $ui_layout_u32_add_le(((_bx_0 + _bw_0) >>> 0), _gap_0, _ax_0);
   }
 }
-function $ui_layout_boxes_disjoint_gap_c5(_by_0,_ah_0,_gap_0,_ay_0) {
+function $ui_layout_boxes_disjoint_gap_c5(_ay_0,_by_0,_gap_0,_ah_0) {
   return (_x_5) => {
     return $ui_layout_u32_add_le(((_ay_0 + _ah_0) >>> 0), _gap_0, _by_0);
   }
 }
-function $ui_layout_boxes_disjoint_gap_c6(_by_0,_gap_0,_ay_0,_bh_0) {
+function $ui_layout_boxes_disjoint_gap_c6(_bh_0,_ay_0,_by_0,_gap_0) {
   return (_x_6) => {
     return $ui_layout_u32_add_le(((_by_0 + _bh_0) >>> 0), _gap_0, _ay_0);
   }
 }
-function $ui_layout_boxes_disjoint_gap_c7(_sep_left_0,_sep_above_0,_sep_right_0,_sep_below_0) {
+function $ui_layout_boxes_disjoint_gap_c7(_sep_above_0,_sep_left_0,_sep_below_0,_sep_right_0) {
   return (_x_7) => {
-    return $util_bool_or_lazy(_sep_left_0, run_clo($ui_layout_boxes_disjoint_gap_c8(_sep_above_0,_sep_right_0,_sep_below_0)));
+    return $util_bool_or_lazy(_sep_left_0, run_clo($ui_layout_boxes_disjoint_gap_c8(_sep_above_0,_sep_below_0,_sep_right_0)));
   }
 }
-function $ui_layout_boxes_disjoint_gap_c8(_sep_above_0,_sep_right_0,_sep_below_0) {
+function $ui_layout_boxes_disjoint_gap_c8(_sep_above_0,_sep_below_0,_sep_right_0) {
   return (_x_8) => {
     return $util_bool_or_lazy(_sep_right_0, run_clo($ui_layout_boxes_disjoint_gap_c9(_sep_above_0,_sep_below_0)));
   }
@@ -6722,7 +6758,7 @@ function $ui_layout_boxes_disjoint_gap_c10(_sep_below_0) {
   }
 }
 function $ui_layout_pick_sep_h_coord(_ax_0, _aw_0, _bx_0, _bw_0, _vw_0, _gap_0) {
-  const _can_right_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ax_0, _aw_0, _vw_0), run_clo($ui_layout_pick_sep_h_coord_c0(_aw_0,_gap_0,_bw_0,_vw_0,_ax_0)));
+  const _can_right_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ax_0, _aw_0, _vw_0), run_clo($ui_layout_pick_sep_h_coord_c0(_bw_0,_aw_0,_gap_0,_ax_0,_vw_0)));
   const _x_3 = ((_ax_0 + _aw_0) >>> 0);
   const _rx_0 = ((_x_3 + _gap_0) >>> 0);
   const _need_l_0 = ((_bw_0 + _gap_0) >>> 0);
@@ -6733,15 +6769,15 @@ function $ui_layout_pick_sep_h_coord(_ax_0, _aw_0, _bx_0, _bw_0, _vw_0, _gap_0) 
   const _x_6 = (Math.imul(_bx_0, 2) >>> 0);
   const _bc2_0 = ((_x_6 + _bw_0) >>> 0);
   const _prefer_left_0 = (_bc2_0 < _ac2_0);
-  return $util_if_lazy($$ui_layout_bool_and_lazy(_can_left_0, run_clo($ui_layout_pick_sep_h_coord_c3(_can_right_0))), run_clo($ui_layout_pick_sep_h_coord_c4(_prefer_left_0,_rx_0,_lx_0)), run_clo($ui_layout_pick_sep_h_coord_c5(_can_left_0,_bw_0,_rx_0,_bx_0,_lx_0,_can_right_0,_vw_0)));
+  return $util_if_lazy($$ui_layout_bool_and_lazy(_can_left_0, run_clo($ui_layout_pick_sep_h_coord_c3(_can_right_0))), run_clo($ui_layout_pick_sep_h_coord_c4(_rx_0,_prefer_left_0,_lx_0)), run_clo($ui_layout_pick_sep_h_coord_c5(_rx_0,_bw_0,_can_left_0,_vw_0,_lx_0,_bx_0,_can_right_0)));
 }
 
-function $ui_layout_pick_sep_h_coord_c0(_aw_0,_gap_0,_bw_0,_vw_0,_ax_0) {
+function $ui_layout_pick_sep_h_coord_c0(_bw_0,_aw_0,_gap_0,_ax_0,_vw_0) {
   return (_x_0) => {
-    return $ui_layout_bool_and_lazy($$ui_layout_u32_add_le(((_ax_0 + _aw_0) >>> 0), _gap_0, _vw_0), run_clo($ui_layout_pick_sep_h_coord_c1(_aw_0,_gap_0,_bw_0,_vw_0,_ax_0)));
+    return $ui_layout_bool_and_lazy($$ui_layout_u32_add_le(((_ax_0 + _aw_0) >>> 0), _gap_0, _vw_0), run_clo($ui_layout_pick_sep_h_coord_c1(_bw_0,_aw_0,_gap_0,_ax_0,_vw_0)));
   }
 }
-function $ui_layout_pick_sep_h_coord_c1(_aw_0,_gap_0,_bw_0,_vw_0,_ax_0) {
+function $ui_layout_pick_sep_h_coord_c1(_bw_0,_aw_0,_gap_0,_ax_0,_vw_0) {
   return (_x_1) => {
     const _x_2 = ((_ax_0 + _aw_0) >>> 0);
     return $ui_layout_u32_add_le(((_x_2 + _gap_0) >>> 0), _bw_0, _vw_0);
@@ -6757,14 +6793,14 @@ function $ui_layout_pick_sep_h_coord_c3(_can_right_0) {
     return _can_right_0;
   }
 }
-function $ui_layout_pick_sep_h_coord_c4(_prefer_left_0,_rx_0,_lx_0) {
+function $ui_layout_pick_sep_h_coord_c4(_rx_0,_prefer_left_0,_lx_0) {
   return (_x_8) => {
     return $util_pick_u32(_prefer_left_0, _lx_0, _rx_0);
   }
 }
-function $ui_layout_pick_sep_h_coord_c5(_can_left_0,_bw_0,_rx_0,_bx_0,_lx_0,_can_right_0,_vw_0) {
+function $ui_layout_pick_sep_h_coord_c5(_rx_0,_bw_0,_can_left_0,_vw_0,_lx_0,_bx_0,_can_right_0) {
   return (_x_9) => {
-    return $util_if_lazy(_can_right_0, run_clo($ui_layout_pick_sep_h_coord_c6(_rx_0)), run_clo($ui_layout_pick_sep_h_coord_c7(_can_left_0,_bw_0,_bx_0,_lx_0,_vw_0)));
+    return $util_if_lazy(_can_right_0, run_clo($ui_layout_pick_sep_h_coord_c6(_rx_0)), run_clo($ui_layout_pick_sep_h_coord_c7(_bw_0,_can_left_0,_vw_0,_lx_0,_bx_0)));
   }
 }
 function $ui_layout_pick_sep_h_coord_c6(_rx_0) {
@@ -6772,9 +6808,9 @@ function $ui_layout_pick_sep_h_coord_c6(_rx_0) {
     return _rx_0;
   }
 }
-function $ui_layout_pick_sep_h_coord_c7(_can_left_0,_bw_0,_bx_0,_lx_0,_vw_0) {
+function $ui_layout_pick_sep_h_coord_c7(_bw_0,_can_left_0,_vw_0,_lx_0,_bx_0) {
   return (_x_11) => {
-    return $util_if_lazy(_can_left_0, run_clo($ui_layout_pick_sep_h_coord_c8(_lx_0)), run_clo($ui_layout_pick_sep_h_coord_c9(_bw_0,_bx_0,_vw_0)));
+    return $util_if_lazy(_can_left_0, run_clo($ui_layout_pick_sep_h_coord_c8(_lx_0)), run_clo($ui_layout_pick_sep_h_coord_c9(_bw_0,_vw_0,_bx_0)));
   }
 }
 function $ui_layout_pick_sep_h_coord_c8(_lx_0) {
@@ -6782,7 +6818,7 @@ function $ui_layout_pick_sep_h_coord_c8(_lx_0) {
     return _lx_0;
   }
 }
-function $ui_layout_pick_sep_h_coord_c9(_bw_0,_bx_0,_vw_0) {
+function $ui_layout_pick_sep_h_coord_c9(_bw_0,_vw_0,_bx_0) {
   return (_x_13) => {
     return $util_u32_min(_bx_0, $$util_u32_sub_sat(_vw_0, _bw_0));
   }
@@ -6800,53 +6836,53 @@ function $ui_layout_separate_pair_h(_a_0, _b_0, _vw_0, _vh_0, _gap_0) {
   const _bw_0 = _b_0["w"];
   const _bh_0 = _b_0["h"];
   const _bp_0 = _b_0["pinned"];
-  const _skip_0 = $$util_bool_or_lazy(_bp_0, run_clo($ui_layout_separate_pair_h_c0(_bw_0,_ax_0,_ap_0,_bp_0,_aw_0,_bx_0,_bh_0,_ay_0,_gap_0,_bid_0,_ah_0,_aid_0,_by_0)));
-  return $util_if_lazy(_skip_0, run_clo($ui_layout_separate_pair_h_c1(_bw_0,_bp_0,_bx_0,_bh_0,_bid_0,_by_0)), run_clo($ui_layout_separate_pair_h_c2(_bw_0,_ax_0,_vh_0,_bp_0,_aw_0,_bx_0,_bh_0,_gap_0,_bid_0,_vw_0,_by_0)));
+  const _skip_0 = $$util_bool_or_lazy(_bp_0, run_clo($ui_layout_separate_pair_h_c0(_bx_0,_aw_0,_bp_0,_ax_0,_bw_0,_ap_0,_aid_0,_by_0,_ah_0,_ay_0,_bh_0,_bid_0,_gap_0)));
+  return $util_if_lazy(_skip_0, run_clo($ui_layout_separate_pair_h_c1(_bx_0,_bp_0,_bw_0,_by_0,_bh_0,_bid_0)), run_clo($ui_layout_separate_pair_h_c2(_bx_0,_aw_0,_bp_0,_ax_0,_bw_0,_vh_0,_by_0,_vw_0,_bh_0,_bid_0,_gap_0)));
 }
 
-function $ui_layout_separate_pair_h_c0(_bw_0,_ax_0,_ap_0,_bp_0,_aw_0,_bx_0,_bh_0,_ay_0,_gap_0,_bid_0,_ah_0,_aid_0,_by_0) {
+function $ui_layout_separate_pair_h_c0(_bx_0,_aw_0,_bp_0,_ax_0,_bw_0,_ap_0,_aid_0,_by_0,_ah_0,_ay_0,_bh_0,_bid_0,_gap_0) {
   return (_x_0) => {
     return $ui_layout_boxes_disjoint_gap({$: "BoxRec", "id": _aid_0, "x": _ax_0, "y": _ay_0, "w": _aw_0, "h": _ah_0, "pinned": _ap_0}, {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0}, _gap_0);
   }
 }
-function $ui_layout_separate_pair_h_c1(_bw_0,_bp_0,_bx_0,_bh_0,_bid_0,_by_0) {
+function $ui_layout_separate_pair_h_c1(_bx_0,_bp_0,_bw_0,_by_0,_bh_0,_bid_0) {
   return (_x_1) => {
     return {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0};
   }
 }
-function $ui_layout_separate_pair_h_c2(_bw_0,_ax_0,_vh_0,_bp_0,_aw_0,_bx_0,_bh_0,_gap_0,_bid_0,_vw_0,_by_0) {
+function $ui_layout_separate_pair_h_c2(_bx_0,_aw_0,_bp_0,_ax_0,_bw_0,_vh_0,_by_0,_vw_0,_bh_0,_bid_0,_gap_0) {
   return (_x_2) => {
     const _nx_0 = $$ui_layout_pick_sep_h_coord(_ax_0, _aw_0, _bx_0, _bw_0, _vw_0, _gap_0);
     return $ui_layout_clamp_box_to_vp({$: "BoxRec", "id": _bid_0, "x": _nx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0}, _vw_0, _vh_0);
   }
 }
 function $ui_layout_pick_sep_v_coord(_ay_0, _ah_0, _by_0, _bh_0, _vh_0, _gap_0) {
-  const _can_down_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ay_0, _ah_0, _vh_0), run_clo($ui_layout_pick_sep_v_coord_c0(_gap_0,_ah_0,_bh_0,_ay_0,_vh_0)));
+  const _can_down_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ay_0, _ah_0, _vh_0), run_clo($ui_layout_pick_sep_v_coord_c0(_bh_0,_gap_0,_ah_0,_vh_0,_ay_0)));
   const _x_3 = ((_ay_0 + _ah_0) >>> 0);
   const _dy_0 = ((_x_3 + _gap_0) >>> 0);
   const _need_u_0 = ((_bh_0 + _gap_0) >>> 0);
-  const _can_up_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_bh_0, _gap_0, _ay_0), run_clo($ui_layout_pick_sep_v_coord_c2(_need_u_0,_ay_0)));
+  const _can_up_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_bh_0, _gap_0, _ay_0), run_clo($ui_layout_pick_sep_v_coord_c2(_ay_0,_need_u_0)));
   const _uy_0 = $$util_u32_sub_sat(_ay_0, _need_u_0);
   const _x_5 = (Math.imul(_ay_0, 2) >>> 0);
   const _ac2_0 = ((_x_5 + _ah_0) >>> 0);
   const _x_6 = (Math.imul(_by_0, 2) >>> 0);
   const _bc2_0 = ((_x_6 + _bh_0) >>> 0);
   const _prefer_up_0 = (_bc2_0 <= _ac2_0);
-  return $util_if_lazy($$ui_layout_bool_and_lazy(_can_up_0, run_clo($ui_layout_pick_sep_v_coord_c3(_can_down_0))), run_clo($ui_layout_pick_sep_v_coord_c4(_prefer_up_0,_dy_0,_uy_0)), run_clo($ui_layout_pick_sep_v_coord_c5(_can_up_0,_dy_0,_bh_0,_can_down_0,_uy_0,_by_0,_vh_0)));
+  return $util_if_lazy($$ui_layout_bool_and_lazy(_can_up_0, run_clo($ui_layout_pick_sep_v_coord_c3(_can_down_0))), run_clo($ui_layout_pick_sep_v_coord_c4(_dy_0,_prefer_up_0,_uy_0)), run_clo($ui_layout_pick_sep_v_coord_c5(_bh_0,_dy_0,_can_up_0,_vh_0,_can_down_0,_by_0,_uy_0)));
 }
 
-function $ui_layout_pick_sep_v_coord_c0(_gap_0,_ah_0,_bh_0,_ay_0,_vh_0) {
+function $ui_layout_pick_sep_v_coord_c0(_bh_0,_gap_0,_ah_0,_vh_0,_ay_0) {
   return (_x_0) => {
-    return $ui_layout_bool_and_lazy($$ui_layout_u32_add_le(((_ay_0 + _ah_0) >>> 0), _gap_0, _vh_0), run_clo($ui_layout_pick_sep_v_coord_c1(_gap_0,_ah_0,_bh_0,_ay_0,_vh_0)));
+    return $ui_layout_bool_and_lazy($$ui_layout_u32_add_le(((_ay_0 + _ah_0) >>> 0), _gap_0, _vh_0), run_clo($ui_layout_pick_sep_v_coord_c1(_bh_0,_gap_0,_ah_0,_vh_0,_ay_0)));
   }
 }
-function $ui_layout_pick_sep_v_coord_c1(_gap_0,_ah_0,_bh_0,_ay_0,_vh_0) {
+function $ui_layout_pick_sep_v_coord_c1(_bh_0,_gap_0,_ah_0,_vh_0,_ay_0) {
   return (_x_1) => {
     const _x_2 = ((_ay_0 + _ah_0) >>> 0);
     return $ui_layout_u32_add_le(((_x_2 + _gap_0) >>> 0), _bh_0, _vh_0);
   }
 }
-function $ui_layout_pick_sep_v_coord_c2(_need_u_0,_ay_0) {
+function $ui_layout_pick_sep_v_coord_c2(_ay_0,_need_u_0) {
   return (_x_4) => {
     return (_ay_0 >= _need_u_0);
   }
@@ -6856,14 +6892,14 @@ function $ui_layout_pick_sep_v_coord_c3(_can_down_0) {
     return _can_down_0;
   }
 }
-function $ui_layout_pick_sep_v_coord_c4(_prefer_up_0,_dy_0,_uy_0) {
+function $ui_layout_pick_sep_v_coord_c4(_dy_0,_prefer_up_0,_uy_0) {
   return (_x_8) => {
     return $util_pick_u32(_prefer_up_0, _uy_0, _dy_0);
   }
 }
-function $ui_layout_pick_sep_v_coord_c5(_can_up_0,_dy_0,_bh_0,_can_down_0,_uy_0,_by_0,_vh_0) {
+function $ui_layout_pick_sep_v_coord_c5(_bh_0,_dy_0,_can_up_0,_vh_0,_can_down_0,_by_0,_uy_0) {
   return (_x_9) => {
-    return $util_if_lazy(_can_up_0, run_clo($ui_layout_pick_sep_v_coord_c6(_uy_0)), run_clo($ui_layout_pick_sep_v_coord_c7(_dy_0,_bh_0,_can_down_0,_by_0,_vh_0)));
+    return $util_if_lazy(_can_up_0, run_clo($ui_layout_pick_sep_v_coord_c6(_uy_0)), run_clo($ui_layout_pick_sep_v_coord_c7(_bh_0,_dy_0,_vh_0,_can_down_0,_by_0)));
   }
 }
 function $ui_layout_pick_sep_v_coord_c6(_uy_0) {
@@ -6871,9 +6907,9 @@ function $ui_layout_pick_sep_v_coord_c6(_uy_0) {
     return _uy_0;
   }
 }
-function $ui_layout_pick_sep_v_coord_c7(_dy_0,_bh_0,_can_down_0,_by_0,_vh_0) {
+function $ui_layout_pick_sep_v_coord_c7(_bh_0,_dy_0,_vh_0,_can_down_0,_by_0) {
   return (_x_11) => {
-    return $util_if_lazy(_can_down_0, run_clo($ui_layout_pick_sep_v_coord_c8(_dy_0)), run_clo($ui_layout_pick_sep_v_coord_c9(_bh_0,_by_0,_vh_0)));
+    return $util_if_lazy(_can_down_0, run_clo($ui_layout_pick_sep_v_coord_c8(_dy_0)), run_clo($ui_layout_pick_sep_v_coord_c9(_bh_0,_vh_0,_by_0)));
   }
 }
 function $ui_layout_pick_sep_v_coord_c8(_dy_0) {
@@ -6881,7 +6917,7 @@ function $ui_layout_pick_sep_v_coord_c8(_dy_0) {
     return _dy_0;
   }
 }
-function $ui_layout_pick_sep_v_coord_c9(_bh_0,_by_0,_vh_0) {
+function $ui_layout_pick_sep_v_coord_c9(_bh_0,_vh_0,_by_0) {
   return (_x_13) => {
     return $util_u32_min(_by_0, $$util_u32_sub_sat(_vh_0, _bh_0));
   }
@@ -6899,21 +6935,21 @@ function $ui_layout_separate_pair_v(_a_0, _b_0, _vw_0, _vh_0, _gap_0) {
   const _bw_0 = _b_0["w"];
   const _bh_0 = _b_0["h"];
   const _bp_0 = _b_0["pinned"];
-  const _skip_0 = $$util_bool_or_lazy(_bp_0, run_clo($ui_layout_separate_pair_v_c0(_ap_0,_ax_0,_bw_0,_bx_0,_aw_0,_bp_0,_gap_0,_bid_0,_ay_0,_bh_0,_aid_0,_by_0,_ah_0)));
-  return $util_if_lazy(_skip_0, run_clo($ui_layout_separate_pair_v_c1(_bw_0,_bx_0,_bp_0,_bid_0,_bh_0,_by_0)), run_clo($ui_layout_separate_pair_v_c2(_vh_0,_bw_0,_bx_0,_bp_0,_gap_0,_bid_0,_ay_0,_bh_0,_by_0,_ah_0,_vw_0)));
+  const _skip_0 = $$util_bool_or_lazy(_bp_0, run_clo($ui_layout_separate_pair_v_c0(_aw_0,_bp_0,_bx_0,_ap_0,_bw_0,_ax_0,_ah_0,_by_0,_aid_0,_bid_0,_gap_0,_bh_0,_ay_0)));
+  return $util_if_lazy(_skip_0, run_clo($ui_layout_separate_pair_v_c1(_bp_0,_bx_0,_bw_0,_by_0,_bid_0,_bh_0)), run_clo($ui_layout_separate_pair_v_c2(_bp_0,_bx_0,_vh_0,_bw_0,_ah_0,_vw_0,_by_0,_bid_0,_gap_0,_bh_0,_ay_0)));
 }
 
-function $ui_layout_separate_pair_v_c0(_ap_0,_ax_0,_bw_0,_bx_0,_aw_0,_bp_0,_gap_0,_bid_0,_ay_0,_bh_0,_aid_0,_by_0,_ah_0) {
+function $ui_layout_separate_pair_v_c0(_aw_0,_bp_0,_bx_0,_ap_0,_bw_0,_ax_0,_ah_0,_by_0,_aid_0,_bid_0,_gap_0,_bh_0,_ay_0) {
   return (_x_0) => {
     return $ui_layout_boxes_disjoint_gap({$: "BoxRec", "id": _aid_0, "x": _ax_0, "y": _ay_0, "w": _aw_0, "h": _ah_0, "pinned": _ap_0}, {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0}, _gap_0);
   }
 }
-function $ui_layout_separate_pair_v_c1(_bw_0,_bx_0,_bp_0,_bid_0,_bh_0,_by_0) {
+function $ui_layout_separate_pair_v_c1(_bp_0,_bx_0,_bw_0,_by_0,_bid_0,_bh_0) {
   return (_x_1) => {
     return {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0};
   }
 }
-function $ui_layout_separate_pair_v_c2(_vh_0,_bw_0,_bx_0,_bp_0,_gap_0,_bid_0,_ay_0,_bh_0,_by_0,_ah_0,_vw_0) {
+function $ui_layout_separate_pair_v_c2(_bp_0,_bx_0,_vh_0,_bw_0,_ah_0,_vw_0,_by_0,_bid_0,_gap_0,_bh_0,_ay_0) {
   return (_x_2) => {
     const _ny_0 = $$ui_layout_pick_sep_v_coord(_ay_0, _ah_0, _by_0, _bh_0, _vh_0, _gap_0);
     return $ui_layout_clamp_box_to_vp({$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _ny_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0}, _vw_0, _vh_0);
@@ -6928,7 +6964,7 @@ function $ui_layout_pen_depth(_ap_0, _asize_0, _bp_0, _bsize_0, _gap_0) {
 }
 
 function $ui_layout_try_2d_fallback(_a_0, _b_0, _first_0, _vw_0, _vh_0, _gap_0, _try_h_first_0) {
-  return $util_if_lazy($$ui_layout_boxes_disjoint_gap(_a_0, _first_0, _gap_0), run_clo($ui_layout_try_2d_fallback_c0(_first_0)), run_clo($ui_layout_try_2d_fallback_c1(_first_0,_try_h_first_0,_vh_0,_a_0,_vw_0,_gap_0,_b_0)));
+  return $util_if_lazy($$ui_layout_boxes_disjoint_gap(_a_0, _first_0, _gap_0), run_clo($ui_layout_try_2d_fallback_c0(_first_0)), run_clo($ui_layout_try_2d_fallback_c1(_a_0,_vh_0,_first_0,_try_h_first_0,_b_0,_gap_0,_vw_0)));
 }
 
 function $ui_layout_try_2d_fallback_c0(_first_0) {
@@ -6936,18 +6972,18 @@ function $ui_layout_try_2d_fallback_c0(_first_0) {
     return _first_0;
   }
 }
-function $ui_layout_try_2d_fallback_c1(_first_0,_try_h_first_0,_vh_0,_a_0,_vw_0,_gap_0,_b_0) {
+function $ui_layout_try_2d_fallback_c1(_a_0,_vh_0,_first_0,_try_h_first_0,_b_0,_gap_0,_vw_0) {
   return (_x_1) => {
-    const _second_0 = $$util_if_lazy(_try_h_first_0, run_clo($ui_layout_try_2d_fallback_c2(_vh_0,_a_0,_vw_0,_gap_0,_b_0)), run_clo($ui_layout_try_2d_fallback_c3(_vh_0,_a_0,_vw_0,_gap_0,_b_0)));
+    const _second_0 = $$util_if_lazy(_try_h_first_0, run_clo($ui_layout_try_2d_fallback_c2(_a_0,_vh_0,_b_0,_gap_0,_vw_0)), run_clo($ui_layout_try_2d_fallback_c3(_a_0,_vh_0,_b_0,_gap_0,_vw_0)));
     return $util_if_lazy($$ui_layout_boxes_disjoint_gap(_a_0, _second_0, _gap_0), run_clo($ui_layout_try_2d_fallback_c4(_second_0)), run_clo($ui_layout_try_2d_fallback_c5(_first_0)));
   }
 }
-function $ui_layout_try_2d_fallback_c2(_vh_0,_a_0,_vw_0,_gap_0,_b_0) {
+function $ui_layout_try_2d_fallback_c2(_a_0,_vh_0,_b_0,_gap_0,_vw_0) {
   return (_x_2) => {
     return $ui_layout_separate_pair_v(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
   }
 }
-function $ui_layout_try_2d_fallback_c3(_vh_0,_a_0,_vw_0,_gap_0,_b_0) {
+function $ui_layout_try_2d_fallback_c3(_a_0,_vh_0,_b_0,_gap_0,_vw_0) {
   return (_x_3) => {
     return $ui_layout_separate_pair_h(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
   }
@@ -6977,11 +7013,11 @@ function $ui_layout_separate_pair_2d(_a_0, _b_0, _vw_0, _vh_0, _gap_0) {
   const _bp_0 = _b_0["pinned"];
   const _aa_0 = {$: "BoxRec", "id": _aid_0, "x": _ax_0, "y": _ay_0, "w": _aw_0, "h": _ah_0, "pinned": _ap_0};
   const _bb_0 = {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0};
-  const _skip_0 = $$util_bool_or_lazy(_bp_0, run_clo($ui_layout_separate_pair_2d_c0(_bb_0,_gap_0,_aa_0)));
-  return $util_if_lazy(_skip_0, run_clo($ui_layout_separate_pair_2d_c1(_bb_0)), run_clo($ui_layout_separate_pair_2d_c2(_ah_0,_vw_0,_by_0,_bb_0,_gap_0,_bh_0,_ay_0,_vh_0,_bw_0,_ax_0,_bx_0,_aa_0,_aw_0)));
+  const _skip_0 = $$util_bool_or_lazy(_bp_0, run_clo($ui_layout_separate_pair_2d_c0(_gap_0,_bb_0,_aa_0)));
+  return $util_if_lazy(_skip_0, run_clo($ui_layout_separate_pair_2d_c1(_bb_0)), run_clo($ui_layout_separate_pair_2d_c2(_bh_0,_ay_0,_gap_0,_vw_0,_ah_0,_bb_0,_by_0,_aw_0,_aa_0,_bx_0,_vh_0,_ax_0,_bw_0)));
 }
 
-function $ui_layout_separate_pair_2d_c0(_bb_0,_gap_0,_aa_0) {
+function $ui_layout_separate_pair_2d_c0(_gap_0,_bb_0,_aa_0) {
   return (_x_0) => {
     return $ui_layout_boxes_disjoint_gap(_aa_0, _bb_0, _gap_0);
   }
@@ -6991,45 +7027,45 @@ function $ui_layout_separate_pair_2d_c1(_bb_0) {
     return _bb_0;
   }
 }
-function $ui_layout_separate_pair_2d_c2(_ah_0,_vw_0,_by_0,_bb_0,_gap_0,_bh_0,_ay_0,_vh_0,_bw_0,_ax_0,_bx_0,_aa_0,_aw_0) {
+function $ui_layout_separate_pair_2d_c2(_bh_0,_ay_0,_gap_0,_vw_0,_ah_0,_bb_0,_by_0,_aw_0,_aa_0,_bx_0,_vh_0,_ax_0,_bw_0) {
   return (_x_2) => {
     const _ox_0 = $$ui_layout_pen_depth(_ax_0, _aw_0, _bx_0, _bw_0, _gap_0);
     const _oy_0 = $$ui_layout_pen_depth(_ay_0, _ah_0, _by_0, _bh_0, _gap_0);
     const _try_h_0 = (_ox_0 <= _oy_0);
-    const _first_0 = $$util_if_lazy(_try_h_0, run_clo($ui_layout_separate_pair_2d_c3(_vw_0,_bb_0,_gap_0,_vh_0,_aa_0)), run_clo($ui_layout_separate_pair_2d_c4(_vw_0,_bb_0,_gap_0,_vh_0,_aa_0)));
+    const _first_0 = $$util_if_lazy(_try_h_0, run_clo($ui_layout_separate_pair_2d_c3(_gap_0,_vw_0,_bb_0,_aa_0,_vh_0)), run_clo($ui_layout_separate_pair_2d_c4(_gap_0,_vw_0,_bb_0,_aa_0,_vh_0)));
     return $ui_layout_try_2d_fallback(_aa_0, _bb_0, _first_0, _vw_0, _vh_0, _gap_0, _try_h_0);
   }
 }
-function $ui_layout_separate_pair_2d_c3(_vw_0,_bb_0,_gap_0,_vh_0,_aa_0) {
+function $ui_layout_separate_pair_2d_c3(_gap_0,_vw_0,_bb_0,_aa_0,_vh_0) {
   return (_x_3) => {
     return $ui_layout_separate_pair_h(_aa_0, _bb_0, _vw_0, _vh_0, _gap_0);
   }
 }
-function $ui_layout_separate_pair_2d_c4(_vw_0,_bb_0,_gap_0,_vh_0,_aa_0) {
+function $ui_layout_separate_pair_2d_c4(_gap_0,_vw_0,_bb_0,_aa_0,_vh_0) {
   return (_x_4) => {
     return $ui_layout_separate_pair_v(_aa_0, _bb_0, _vw_0, _vh_0, _gap_0);
   }
 }
 function $ui_layout_separate_pair_mode(_a_0, _b_0, _vw_0, _vh_0, _gap_0, _mode_0) {
-  return $util_if_lazy((_mode_0 === 1), run_clo($ui_layout_separate_pair_mode_c0(_b_0,_vh_0,_vw_0,_gap_0,_a_0)), run_clo($ui_layout_separate_pair_mode_c1(_b_0,_mode_0,_vh_0,_vw_0,_gap_0,_a_0)));
+  return $util_if_lazy((_mode_0 === 1), run_clo($ui_layout_separate_pair_mode_c0(_vh_0,_b_0,_a_0,_gap_0,_vw_0)), run_clo($ui_layout_separate_pair_mode_c1(_vh_0,_b_0,_mode_0,_a_0,_gap_0,_vw_0)));
 }
 
-function $ui_layout_separate_pair_mode_c0(_b_0,_vh_0,_vw_0,_gap_0,_a_0) {
+function $ui_layout_separate_pair_mode_c0(_vh_0,_b_0,_a_0,_gap_0,_vw_0) {
   return (_x_0) => {
     return $ui_layout_separate_pair_h(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
   }
 }
-function $ui_layout_separate_pair_mode_c1(_b_0,_mode_0,_vh_0,_vw_0,_gap_0,_a_0) {
+function $ui_layout_separate_pair_mode_c1(_vh_0,_b_0,_mode_0,_a_0,_gap_0,_vw_0) {
   return (_x_1) => {
-    return $util_if_lazy((_mode_0 === 2), run_clo($ui_layout_separate_pair_mode_c2(_b_0,_vh_0,_vw_0,_gap_0,_a_0)), run_clo($ui_layout_separate_pair_mode_c3(_b_0,_vh_0,_vw_0,_gap_0,_a_0)));
+    return $util_if_lazy((_mode_0 === 2), run_clo($ui_layout_separate_pair_mode_c2(_vh_0,_b_0,_a_0,_gap_0,_vw_0)), run_clo($ui_layout_separate_pair_mode_c3(_vh_0,_b_0,_a_0,_gap_0,_vw_0)));
   }
 }
-function $ui_layout_separate_pair_mode_c2(_b_0,_vh_0,_vw_0,_gap_0,_a_0) {
+function $ui_layout_separate_pair_mode_c2(_vh_0,_b_0,_a_0,_gap_0,_vw_0) {
   return (_x_2) => {
     return $ui_layout_separate_pair_v(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
   }
 }
-function $ui_layout_separate_pair_mode_c3(_b_0,_vh_0,_vw_0,_gap_0,_a_0) {
+function $ui_layout_separate_pair_mode_c3(_vh_0,_b_0,_a_0,_gap_0,_vw_0) {
   return (_x_3) => {
     return $ui_layout_separate_pair_2d(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
   }
@@ -7062,7 +7098,7 @@ function $ui_layout_clamp_all_boxes(_xs_0, _vw_0, _vh_0) {
   } else {
     const _h_0 = _xs_0["head"];
     const _t_0 = _xs_0["tail"];
-    const _nb_0 = $$util_if_lazy($$ui_layout_box_is_pinned(_h_0), run_clo($ui_layout_clamp_all_boxes_c0(_h_0)), run_clo($ui_layout_clamp_all_boxes_c1(_h_0,_vw_0,_vh_0)));
+    const _nb_0 = $$util_if_lazy($$ui_layout_box_is_pinned(_h_0), run_clo($ui_layout_clamp_all_boxes_c0(_h_0)), run_clo($ui_layout_clamp_all_boxes_c1(_vw_0,_h_0,_vh_0)));
     return {$: "Con", "head": _nb_0, "tail": $$ui_layout_clamp_all_boxes(_t_0, _vw_0, _vh_0)};
   }
 }
@@ -7072,7 +7108,7 @@ function $ui_layout_clamp_all_boxes_c0(_h_0) {
     return _h_0;
   }
 }
-function $ui_layout_clamp_all_boxes_c1(_h_0,_vw_0,_vh_0) {
+function $ui_layout_clamp_all_boxes_c1(_vw_0,_h_0,_vh_0) {
   return (_x_1) => {
     return $ui_layout_clamp_box_to_vp(_h_0, _vw_0, _vh_0);
   }
@@ -7117,7 +7153,7 @@ function $ui_layout_resolve_pass($0, $1, $2, $3, $4, $5) {
       } else {
         const _b_0 = _rem_0["head"];
         const _t_0 = _rem_0["tail"];
-        const _nb_0 = $$util_if_lazy($$ui_layout_box_is_pinned(_b_0), run_clo($ui_layout_resolve_pass_c0(_b_0)), run_clo($ui_layout_resolve_pass_c1(_b_0,_vh_0,_placed_0,_mode_0,_gap_0,_vw_0)));
+        const _nb_0 = $$util_if_lazy($$ui_layout_box_is_pinned(_b_0), run_clo($ui_layout_resolve_pass_c0(_b_0)), run_clo($ui_layout_resolve_pass_c1(_mode_0,_placed_0,_b_0,_vh_0,_vw_0,_gap_0)));
         $0 = _t_0;
         $1 = {$: "Con", "head": _nb_0, "tail": _placed_0};
         $2 = _vw_0;
@@ -7135,7 +7171,7 @@ function $ui_layout_resolve_pass_c0(_b_0) {
     return _b_0;
   }
 }
-function $ui_layout_resolve_pass_c1(_b_0,_vh_0,_placed_0,_mode_0,_gap_0,_vw_0) {
+function $ui_layout_resolve_pass_c1(_mode_0,_placed_0,_b_0,_vh_0,_vw_0,_gap_0) {
   return (_x_1) => {
     return $ui_layout_resolve_against_prefix(_placed_0, $$ui_layout_clamp_box_to_vp(_b_0, _vw_0, _vh_0), _vw_0, _vh_0, _gap_0, _mode_0);
   }
@@ -7182,7 +7218,7 @@ function $ui_layout_count_overlaps_against($0, $1, $2, $3) {
         const _b_0 = _rest_0["head"];
         const _t_0 = _rest_0["tail"];
         const _both_pinned_0 = $$ui_layout_bool_and_lazy($$ui_layout_box_is_pinned(_a_0), run_clo($ui_layout_count_overlaps_against_c0(_b_0)));
-        const _ov_0 = $$ui_layout_bool_and_lazy($$Bool_not(_both_pinned_0), run_clo($ui_layout_count_overlaps_against_c1(_a_0,_b_0,_gap_0)));
+        const _ov_0 = $$ui_layout_bool_and_lazy($$Bool_not(_both_pinned_0), run_clo($ui_layout_count_overlaps_against_c1(_a_0,_gap_0,_b_0)));
         $0 = _a_0;
         $1 = _t_0;
         $2 = _gap_0;
@@ -7198,7 +7234,7 @@ function $ui_layout_count_overlaps_against_c0(_b_0) {
     return $ui_layout_box_is_pinned(_b_0);
   }
 }
-function $ui_layout_count_overlaps_against_c1(_a_0,_b_0,_gap_0) {
+function $ui_layout_count_overlaps_against_c1(_a_0,_gap_0,_b_0) {
   return (_x_1) => {
     return $Bool_not($$ui_layout_boxes_disjoint_gap(_a_0, _b_0, _gap_0));
   }
@@ -7267,8 +7303,8 @@ function $ui_layout_build_shifts_go($0, $1, $2) {
           const _oy_0 = $$ui_layout_box_y(_o_0);
           const _nx_0 = $$ui_layout_box_x(_n_0);
           const _ny_0 = $$ui_layout_box_y(_n_0);
-          const _changed_0 = $$util_bool_or_lazy($$Bool_not((_ox_0 === _nx_0)), run_clo($ui_layout_build_shifts_go_c0(_oy_0,_ny_0)));
-          const _nacc_0 = $$util_if_lazy(_changed_0, run_clo($ui_layout_build_shifts_go_c1(_n_0,_oy_0,_acc_0,_ny_0,_nx_0,_ox_0)), run_clo($ui_layout_build_shifts_go_c2(_acc_0)));
+          const _changed_0 = $$util_bool_or_lazy($$Bool_not((_ox_0 === _nx_0)), run_clo($ui_layout_build_shifts_go_c0(_ny_0,_oy_0)));
+          const _nacc_0 = $$util_if_lazy(_changed_0, run_clo($ui_layout_build_shifts_go_c1(_ny_0,_acc_0,_n_0,_oy_0,_ox_0,_nx_0)), run_clo($ui_layout_build_shifts_go_c2(_acc_0)));
           $0 = _ot_0;
           $1 = _nt_0;
           $2 = _nacc_0;
@@ -7279,12 +7315,12 @@ function $ui_layout_build_shifts_go($0, $1, $2) {
   }
 }
 
-function $ui_layout_build_shifts_go_c0(_oy_0,_ny_0) {
+function $ui_layout_build_shifts_go_c0(_ny_0,_oy_0) {
   return (_x_0) => {
     return $Bool_not((_oy_0 === _ny_0));
   }
 }
-function $ui_layout_build_shifts_go_c1(_n_0,_oy_0,_acc_0,_ny_0,_nx_0,_ox_0) {
+function $ui_layout_build_shifts_go_c1(_ny_0,_acc_0,_n_0,_oy_0,_ox_0,_nx_0) {
   return (_x_1) => {
     const _item_0 = $$json_obj({$: "Con", "head": $$json_field_u32("id", $$ui_layout_box_id(_n_0)), "tail": {$: "Con", "head": $$json_field("dx", $$ui_layout_signed_diff_str(_ox_0, _nx_0)), "tail": {$: "Con", "head": $$json_field("dy", $$ui_layout_signed_diff_str(_oy_0, _ny_0)), "tail": {$: "Nil"}}}});
     return {$: "Con", "head": _item_0, "tail": _acc_0};
@@ -7370,11 +7406,11 @@ function $ui_scene3d_pedestal_disjoint_all(_p_0, _ps_0) {
   } else {
     const _h_0 = _ps_0["head"];
     const _t_0 = _ps_0["tail"];
-    return $ui_scene3d_bool_and_lazy($$ui_scene3d_pedestal_pair_disjoint(_p_0, _h_0), run_clo($ui_scene3d_pedestal_disjoint_all_c0(_p_0,_t_0)));
+    return $ui_scene3d_bool_and_lazy($$ui_scene3d_pedestal_pair_disjoint(_p_0, _h_0), run_clo($ui_scene3d_pedestal_disjoint_all_c0(_t_0,_p_0)));
   }
 }
 
-function $ui_scene3d_pedestal_disjoint_all_c0(_p_0,_t_0) {
+function $ui_scene3d_pedestal_disjoint_all_c0(_t_0,_p_0) {
   return (_x_0) => {
     return $ui_scene3d_pedestal_disjoint_all(_p_0, _t_0);
   }
@@ -7621,7 +7657,7 @@ function $ui_scene3d_players_to_peds_json(_players_0, _idx_0, _total_0, _is_podi
     const _h_0 = _players_0["head"];
     const _t_0 = _players_0["tail"];
     const _is_over_0 = (_idx_0 >= 8);
-    return $util_if_lazy(_is_over_0, run_clo($ui_scene3d_players_to_peds_json_c0()), run_clo($ui_scene3d_players_to_peds_json_c1(_total_0,_t_0,_max_sc_0,_h_0,_is_podium_0,_idx_0)));
+    return $util_if_lazy(_is_over_0, run_clo($ui_scene3d_players_to_peds_json_c0()), run_clo($ui_scene3d_players_to_peds_json_c1(_max_sc_0,_t_0,_total_0,_idx_0,_h_0,_is_podium_0)));
   }
 }
 
@@ -7630,7 +7666,7 @@ function $ui_scene3d_players_to_peds_json_c0() {
     return {$: "Nil"};
   }
 }
-function $ui_scene3d_players_to_peds_json_c1(_total_0,_t_0,_max_sc_0,_h_0,_is_podium_0,_idx_0) {
+function $ui_scene3d_players_to_peds_json_c1(_max_sc_0,_t_0,_total_0,_idx_0,_h_0,_is_podium_0) {
   return (_x_1) => {
     return {$: "Con", "head": $$ui_scene3d_build_player_ped_json(_idx_0, _total_0, _is_podium_0, _max_sc_0, _h_0), "tail": $$ui_scene3d_players_to_peds_json(_t_0, ((_idx_0 + 1) >>> 0), _total_0, _is_podium_0, _max_sc_0)};
   }
@@ -8266,7 +8302,7 @@ function $ui_audio_push_cue_if(_cond_0, _cue_0, _rest_0) {
 
 function $ui_audio_reveal_cue_for(_gid_0, _next_v_0) {
   const _outcome_0 = $$json_get_str(_next_v_0, "outcome", "");
-  return $util_if_lazy($$String_eq(_gid_0, "quip_clash"), run_clo($ui_audio_reveal_cue_for_c0(_next_v_0)), run_clo($ui_audio_reveal_cue_for_c1(_outcome_0,_gid_0,_next_v_0)));
+  return $util_if_lazy($$String_eq(_gid_0, "quip_clash"), run_clo($ui_audio_reveal_cue_for_c0(_next_v_0)), run_clo($ui_audio_reveal_cue_for_c1(_gid_0,_outcome_0,_next_v_0)));
 }
 
 function $ui_audio_reveal_cue_for_c0(_next_v_0) {
@@ -8274,9 +8310,9 @@ function $ui_audio_reveal_cue_for_c0(_next_v_0) {
     return $util_pick_str($$json_get_bool(_next_v_0, "is_sweep", false), "quiplash_fanfare", "quip_slam");
   }
 }
-function $ui_audio_reveal_cue_for_c1(_outcome_0,_gid_0,_next_v_0) {
+function $ui_audio_reveal_cue_for_c1(_gid_0,_outcome_0,_next_v_0) {
   return (_x_1) => {
-    return $util_if_lazy($$String_eq(_gid_0, "bluffalo"), run_clo($ui_audio_reveal_cue_for_c2()), run_clo($ui_audio_reveal_cue_for_c3(_outcome_0,_gid_0,_next_v_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "bluffalo"), run_clo($ui_audio_reveal_cue_for_c2()), run_clo($ui_audio_reveal_cue_for_c3(_gid_0,_outcome_0,_next_v_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c2() {
@@ -8284,9 +8320,9 @@ function $ui_audio_reveal_cue_for_c2() {
     return "truth_choir";
   }
 }
-function $ui_audio_reveal_cue_for_c3(_outcome_0,_gid_0,_next_v_0) {
+function $ui_audio_reveal_cue_for_c3(_gid_0,_outcome_0,_next_v_0) {
   return (_x_3) => {
-    return $util_if_lazy($$String_eq(_gid_0, "doodle_duel"), run_clo($ui_audio_reveal_cue_for_c4(_next_v_0)), run_clo($ui_audio_reveal_cue_for_c5(_outcome_0,_gid_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "doodle_duel"), run_clo($ui_audio_reveal_cue_for_c4(_next_v_0)), run_clo($ui_audio_reveal_cue_for_c5(_gid_0,_outcome_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c4(_next_v_0) {
@@ -8294,9 +8330,9 @@ function $ui_audio_reveal_cue_for_c4(_next_v_0) {
     return $util_pick_str($$json_get_bool(_next_v_0, "underdog_win", false), "tag_in_roar", "wrestling_bell");
   }
 }
-function $ui_audio_reveal_cue_for_c5(_outcome_0,_gid_0) {
+function $ui_audio_reveal_cue_for_c5(_gid_0,_outcome_0) {
   return (_x_5) => {
-    return $util_if_lazy($$String_eq(_gid_0, "vibe_scale"), run_clo($ui_audio_reveal_cue_for_c6()), run_clo($ui_audio_reveal_cue_for_c7(_outcome_0,_gid_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "vibe_scale"), run_clo($ui_audio_reveal_cue_for_c6()), run_clo($ui_audio_reveal_cue_for_c7(_gid_0,_outcome_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c6() {
@@ -8304,9 +8340,9 @@ function $ui_audio_reveal_cue_for_c6() {
     return "dial_sweep";
   }
 }
-function $ui_audio_reveal_cue_for_c7(_outcome_0,_gid_0) {
+function $ui_audio_reveal_cue_for_c7(_gid_0,_outcome_0) {
   return (_x_7) => {
-    return $util_if_lazy($$String_eq(_gid_0, "slide_sabotage"), run_clo($ui_audio_reveal_cue_for_c8()), run_clo($ui_audio_reveal_cue_for_c9(_outcome_0,_gid_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "slide_sabotage"), run_clo($ui_audio_reveal_cue_for_c8()), run_clo($ui_audio_reveal_cue_for_c9(_gid_0,_outcome_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c8() {
@@ -8314,9 +8350,9 @@ function $ui_audio_reveal_cue_for_c8() {
     return "projector_click";
   }
 }
-function $ui_audio_reveal_cue_for_c9(_outcome_0,_gid_0) {
+function $ui_audio_reveal_cue_for_c9(_gid_0,_outcome_0) {
   return (_x_9) => {
-    return $util_if_lazy($$String_eq(_gid_0, "clue_babble"), run_clo($ui_audio_reveal_cue_for_c10()), run_clo($ui_audio_reveal_cue_for_c11(_outcome_0,_gid_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "clue_babble"), run_clo($ui_audio_reveal_cue_for_c10()), run_clo($ui_audio_reveal_cue_for_c11(_gid_0,_outcome_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c10() {
@@ -8324,9 +8360,9 @@ function $ui_audio_reveal_cue_for_c10() {
     return "clue_chime";
   }
 }
-function $ui_audio_reveal_cue_for_c11(_outcome_0,_gid_0) {
+function $ui_audio_reveal_cue_for_c11(_gid_0,_outcome_0) {
   return (_x_11) => {
-    return $util_if_lazy($$String_eq(_gid_0, "flea_market"), run_clo($ui_audio_reveal_cue_for_c12()), run_clo($ui_audio_reveal_cue_for_c13(_outcome_0,_gid_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "flea_market"), run_clo($ui_audio_reveal_cue_for_c12()), run_clo($ui_audio_reveal_cue_for_c13(_gid_0,_outcome_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c12() {
@@ -8334,9 +8370,9 @@ function $ui_audio_reveal_cue_for_c12() {
     return "gavel_bang";
   }
 }
-function $ui_audio_reveal_cue_for_c13(_outcome_0,_gid_0) {
+function $ui_audio_reveal_cue_for_c13(_gid_0,_outcome_0) {
   return (_x_13) => {
-    return $util_if_lazy($$String_eq(_gid_0, "housemate_chaos"), run_clo($ui_audio_reveal_cue_for_c14()), run_clo($ui_audio_reveal_cue_for_c15(_outcome_0,_gid_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "housemate_chaos"), run_clo($ui_audio_reveal_cue_for_c14()), run_clo($ui_audio_reveal_cue_for_c15(_gid_0,_outcome_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c14() {
@@ -8344,9 +8380,9 @@ function $ui_audio_reveal_cue_for_c14() {
     return "boomerang_whoosh";
   }
 }
-function $ui_audio_reveal_cue_for_c15(_outcome_0,_gid_0) {
+function $ui_audio_reveal_cue_for_c15(_gid_0,_outcome_0) {
   return (_x_15) => {
-    return $util_if_lazy($$String_eq(_gid_0, "sort_sprint"), run_clo($ui_audio_reveal_cue_for_c16()), run_clo($ui_audio_reveal_cue_for_c17(_outcome_0,_gid_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "sort_sprint"), run_clo($ui_audio_reveal_cue_for_c16()), run_clo($ui_audio_reveal_cue_for_c17(_gid_0,_outcome_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c16() {
@@ -8354,9 +8390,9 @@ function $ui_audio_reveal_cue_for_c16() {
     return "sort_streak";
   }
 }
-function $ui_audio_reveal_cue_for_c17(_outcome_0,_gid_0) {
+function $ui_audio_reveal_cue_for_c17(_gid_0,_outcome_0) {
   return (_x_17) => {
-    return $util_if_lazy($$String_eq(_gid_0, "chores_from_hell"), run_clo($ui_audio_reveal_cue_for_c18()), run_clo($ui_audio_reveal_cue_for_c19(_outcome_0,_gid_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "chores_from_hell"), run_clo($ui_audio_reveal_cue_for_c18()), run_clo($ui_audio_reveal_cue_for_c19(_gid_0,_outcome_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c18() {
@@ -8364,9 +8400,9 @@ function $ui_audio_reveal_cue_for_c18() {
     return "chore_ding";
   }
 }
-function $ui_audio_reveal_cue_for_c19(_outcome_0,_gid_0) {
+function $ui_audio_reveal_cue_for_c19(_gid_0,_outcome_0) {
   return (_x_19) => {
-    return $util_if_lazy($$String_eq(_gid_0, "dream_deck"), run_clo($ui_audio_reveal_cue_for_c20()), run_clo($ui_audio_reveal_cue_for_c21(_outcome_0,_gid_0)));
+    return $util_if_lazy($$String_eq(_gid_0, "dream_deck"), run_clo($ui_audio_reveal_cue_for_c20()), run_clo($ui_audio_reveal_cue_for_c21(_gid_0,_outcome_0)));
   }
 }
 function $ui_audio_reveal_cue_for_c20() {
@@ -8374,7 +8410,7 @@ function $ui_audio_reveal_cue_for_c20() {
     return "dream_harp";
   }
 }
-function $ui_audio_reveal_cue_for_c21(_outcome_0,_gid_0) {
+function $ui_audio_reveal_cue_for_c21(_gid_0,_outcome_0) {
   return (_x_21) => {
     return $util_if_lazy($$String_eq(_gid_0, "maraton"), run_clo($ui_audio_reveal_cue_for_c22(_outcome_0)), run_clo($ui_audio_reveal_cue_for_c23()));
   }
@@ -8391,7 +8427,7 @@ function $ui_audio_reveal_cue_for_c23() {
 }
 function $ui_audio_phase_cue_for(_prev_gid_0, _gid_0, _prev_ph_0, _ph_0, _next_v_0) {
   const _started_0 = $$Bool_and($$String_eq(_prev_gid_0, "lobby"), $$util_bool_not($$String_eq(_gid_0, "lobby")));
-  return $util_if_lazy(_started_0, run_clo($ui_audio_phase_cue_for_c0()), run_clo($ui_audio_phase_cue_for_c1(_ph_0,_gid_0,_next_v_0)));
+  return $util_if_lazy(_started_0, run_clo($ui_audio_phase_cue_for_c0()), run_clo($ui_audio_phase_cue_for_c1(_gid_0,_ph_0,_next_v_0)));
 }
 
 function $ui_audio_phase_cue_for_c0() {
@@ -8399,9 +8435,9 @@ function $ui_audio_phase_cue_for_c0() {
     return "game_start_sting";
   }
 }
-function $ui_audio_phase_cue_for_c1(_ph_0,_gid_0,_next_v_0) {
+function $ui_audio_phase_cue_for_c1(_gid_0,_ph_0,_next_v_0) {
   return (_x_1) => {
-    return $util_if_lazy($$String_eq(_ph_0, "gameover"), run_clo($ui_audio_phase_cue_for_c2()), run_clo($ui_audio_phase_cue_for_c3(_ph_0,_gid_0,_next_v_0)));
+    return $util_if_lazy($$String_eq(_ph_0, "gameover"), run_clo($ui_audio_phase_cue_for_c2()), run_clo($ui_audio_phase_cue_for_c3(_gid_0,_ph_0,_next_v_0)));
   }
 }
 function $ui_audio_phase_cue_for_c2() {
@@ -8409,9 +8445,9 @@ function $ui_audio_phase_cue_for_c2() {
     return "podium_fanfare";
   }
 }
-function $ui_audio_phase_cue_for_c3(_ph_0,_gid_0,_next_v_0) {
+function $ui_audio_phase_cue_for_c3(_gid_0,_ph_0,_next_v_0) {
   return (_x_3) => {
-    return $util_if_lazy($$String_eq(_ph_0, "scoreboard"), run_clo($ui_audio_phase_cue_for_c4()), run_clo($ui_audio_phase_cue_for_c5(_ph_0,_gid_0,_next_v_0)));
+    return $util_if_lazy($$String_eq(_ph_0, "scoreboard"), run_clo($ui_audio_phase_cue_for_c4()), run_clo($ui_audio_phase_cue_for_c5(_gid_0,_ph_0,_next_v_0)));
   }
 }
 function $ui_audio_phase_cue_for_c4() {
@@ -8419,9 +8455,9 @@ function $ui_audio_phase_cue_for_c4() {
     return "quiplash_fanfare";
   }
 }
-function $ui_audio_phase_cue_for_c5(_ph_0,_gid_0,_next_v_0) {
+function $ui_audio_phase_cue_for_c5(_gid_0,_ph_0,_next_v_0) {
   return (_x_5) => {
-    return $util_if_lazy($$String_eq(_ph_0, "steal"), run_clo($ui_audio_phase_cue_for_c6()), run_clo($ui_audio_phase_cue_for_c7(_ph_0,_gid_0,_next_v_0)));
+    return $util_if_lazy($$String_eq(_ph_0, "steal"), run_clo($ui_audio_phase_cue_for_c6()), run_clo($ui_audio_phase_cue_for_c7(_gid_0,_ph_0,_next_v_0)));
   }
 }
 function $ui_audio_phase_cue_for_c6() {
@@ -8429,13 +8465,13 @@ function $ui_audio_phase_cue_for_c6() {
     return "steal_siren";
   }
 }
-function $ui_audio_phase_cue_for_c7(_ph_0,_gid_0,_next_v_0) {
+function $ui_audio_phase_cue_for_c7(_gid_0,_ph_0,_next_v_0) {
   return (_x_7) => {
     const _x_8 = $$String_eq(_ph_0, "boomerang");
     const _x_9 = $$String_eq(_ph_0, "day_summary");
     const _x_10 = $$String_eq(_ph_0, "reveal");
     const _x_11 = (_x_8 || _x_9);
-    return $util_if_lazy((_x_10 || _x_11), run_clo($ui_audio_phase_cue_for_c8(_gid_0,_next_v_0)), run_clo($ui_audio_phase_cue_for_c9(_ph_0,_gid_0)));
+    return $util_if_lazy((_x_10 || _x_11), run_clo($ui_audio_phase_cue_for_c8(_gid_0,_next_v_0)), run_clo($ui_audio_phase_cue_for_c9(_gid_0,_ph_0)));
   }
 }
 function $ui_audio_phase_cue_for_c8(_gid_0,_next_v_0) {
@@ -8443,13 +8479,13 @@ function $ui_audio_phase_cue_for_c8(_gid_0,_next_v_0) {
     return $ui_audio_reveal_cue_for(_gid_0, _next_v_0);
   }
 }
-function $ui_audio_phase_cue_for_c9(_ph_0,_gid_0) {
+function $ui_audio_phase_cue_for_c9(_gid_0,_ph_0) {
   return (_x_13) => {
     const _x_14 = $$String_eq(_ph_0, "guess");
     const _x_15 = $$String_eq(_ph_0, "awards");
     const _x_16 = $$String_eq(_ph_0, "vote");
     const _x_17 = (_x_14 || _x_15);
-    return $util_if_lazy((_x_16 || _x_17), run_clo($ui_audio_phase_cue_for_c10()), run_clo($ui_audio_phase_cue_for_c11(_ph_0,_gid_0)));
+    return $util_if_lazy((_x_16 || _x_17), run_clo($ui_audio_phase_cue_for_c10()), run_clo($ui_audio_phase_cue_for_c11(_gid_0,_ph_0)));
   }
 }
 function $ui_audio_phase_cue_for_c10() {
@@ -8457,7 +8493,7 @@ function $ui_audio_phase_cue_for_c10() {
     return "vote_pop";
   }
 }
-function $ui_audio_phase_cue_for_c11(_ph_0,_gid_0) {
+function $ui_audio_phase_cue_for_c11(_gid_0,_ph_0) {
   return (_x_19) => {
     return $util_if_lazy($$Bool_and($$String_eq(_gid_0, "slide_sabotage"), $$String_eq(_ph_0, "present")), run_clo($ui_audio_phase_cue_for_c12()), run_clo($ui_audio_phase_cue_for_c13(_ph_0)));
   }
@@ -8703,7 +8739,7 @@ function $ui_custom_validate_custom_pack_json(_raw_0) {
   const _t_en_0 = $$String_trim($$json_get_str(_j_0, "title_en", ""));
   const _t_es_0 = $$String_trim($$json_get_str(_j_0, "title_es", ""));
   const _icnt_0 = $$ui_custom_count_valid_custom_items($$json_get_arr(_j_0, "items"), 0);
-  return $util_if_lazy($$util_bool_not($$json_is_ok(_j_0)), run_clo($ui_custom_validate_custom_pack_json_c0()), run_clo($ui_custom_validate_custom_pack_json_c1(_gid_0,_t_es_0,_t_en_0,_icnt_0)));
+  return $util_if_lazy($$util_bool_not($$json_is_ok(_j_0)), run_clo($ui_custom_validate_custom_pack_json_c0()), run_clo($ui_custom_validate_custom_pack_json_c1(_t_es_0,_gid_0,_icnt_0,_t_en_0)));
 }
 
 function $ui_custom_validate_custom_pack_json_c0() {
@@ -8711,9 +8747,9 @@ function $ui_custom_validate_custom_pack_json_c0() {
     return $json_obj({$: "Con", "head": $$json_field_bool("ok", false), "tail": {$: "Con", "head": $$json_field_str("error", "bad_json"), "tail": {$: "Con", "head": $$json_field_u32("item_count", 0), "tail": {$: "Nil"}}}});
   }
 }
-function $ui_custom_validate_custom_pack_json_c1(_gid_0,_t_es_0,_t_en_0,_icnt_0) {
+function $ui_custom_validate_custom_pack_json_c1(_t_es_0,_gid_0,_icnt_0,_t_en_0) {
   return (_x_1) => {
-    return $util_if_lazy($$util_bool_not($$ui_custom_is_valid_custom_game(_gid_0)), run_clo($ui_custom_validate_custom_pack_json_c2()), run_clo($ui_custom_validate_custom_pack_json_c3(_t_es_0,_t_en_0,_icnt_0)));
+    return $util_if_lazy($$util_bool_not($$ui_custom_is_valid_custom_game(_gid_0)), run_clo($ui_custom_validate_custom_pack_json_c2()), run_clo($ui_custom_validate_custom_pack_json_c3(_t_es_0,_icnt_0,_t_en_0)));
   }
 }
 function $ui_custom_validate_custom_pack_json_c2() {
@@ -8721,7 +8757,7 @@ function $ui_custom_validate_custom_pack_json_c2() {
     return $json_obj({$: "Con", "head": $$json_field_bool("ok", false), "tail": {$: "Con", "head": $$json_field_str("error", "bad_game"), "tail": {$: "Con", "head": $$json_field_u32("item_count", 0), "tail": {$: "Nil"}}}});
   }
 }
-function $ui_custom_validate_custom_pack_json_c3(_t_es_0,_t_en_0,_icnt_0) {
+function $ui_custom_validate_custom_pack_json_c3(_t_es_0,_icnt_0,_t_en_0) {
   return (_x_3) => {
     return $util_if_lazy($$Bool_and($$String_is_empty(_t_en_0), $$String_is_empty(_t_es_0)), run_clo($ui_custom_validate_custom_pack_json_c4()), run_clo($ui_custom_validate_custom_pack_json_c5(_icnt_0)));
   }
@@ -9207,20 +9243,20 @@ function $ui_palette_pal_wcag_aa(_p_0) {
   const _c5_0 = (_x_4 >= 450);
   const _x_5 = $$ui_palette_contrast_rgb(_d_bg_0, _d_ink_0);
   const _c6_0 = (_x_5 >= 450);
-  return $ui_palette_bool_and_lazy(_c1_0, run_clo($ui_palette_pal_wcag_aa_c0(_c3_0,_c5_0,_c4_0,_c2_0,_c6_0)));
+  return $ui_palette_bool_and_lazy(_c1_0, run_clo($ui_palette_pal_wcag_aa_c0(_c5_0,_c3_0,_c6_0,_c2_0,_c4_0)));
 }
 
-function $ui_palette_pal_wcag_aa_c0(_c3_0,_c5_0,_c4_0,_c2_0,_c6_0) {
+function $ui_palette_pal_wcag_aa_c0(_c5_0,_c3_0,_c6_0,_c2_0,_c4_0) {
   return (_x_6) => {
-    return $ui_palette_bool_and_lazy(_c2_0, run_clo($ui_palette_pal_wcag_aa_c1(_c3_0,_c5_0,_c4_0,_c6_0)));
+    return $ui_palette_bool_and_lazy(_c2_0, run_clo($ui_palette_pal_wcag_aa_c1(_c5_0,_c3_0,_c6_0,_c4_0)));
   }
 }
-function $ui_palette_pal_wcag_aa_c1(_c3_0,_c5_0,_c4_0,_c6_0) {
+function $ui_palette_pal_wcag_aa_c1(_c5_0,_c3_0,_c6_0,_c4_0) {
   return (_x_7) => {
-    return $ui_palette_bool_and_lazy(_c3_0, run_clo($ui_palette_pal_wcag_aa_c2(_c5_0,_c4_0,_c6_0)));
+    return $ui_palette_bool_and_lazy(_c3_0, run_clo($ui_palette_pal_wcag_aa_c2(_c5_0,_c6_0,_c4_0)));
   }
 }
-function $ui_palette_pal_wcag_aa_c2(_c5_0,_c4_0,_c6_0) {
+function $ui_palette_pal_wcag_aa_c2(_c5_0,_c6_0,_c4_0) {
   return (_x_8) => {
     return $ui_palette_bool_and_lazy(_c4_0, run_clo($ui_palette_pal_wcag_aa_c3(_c5_0,_c6_0)));
   }
@@ -9467,7 +9503,7 @@ function $ui_scaling_team_size_in_bounds(_player_count_0, _tc_0, _team_idx_0) {
 
 function $ui_scaling_team_size(_player_count_0, _team_count_0, _team_idx_0) {
   const _tc_0 = $$ui_scaling_clamp_team_count(_team_count_0);
-  return $util_if_lazy((_team_idx_0 >= _tc_0), run_clo($ui_scaling_team_size_c0()), run_clo($ui_scaling_team_size_c1(_team_idx_0,_player_count_0,_tc_0)));
+  return $util_if_lazy((_team_idx_0 >= _tc_0), run_clo($ui_scaling_team_size_c0()), run_clo($ui_scaling_team_size_c1(_player_count_0,_team_idx_0,_tc_0)));
 }
 
 function $ui_scaling_team_size_c0() {
@@ -9475,7 +9511,7 @@ function $ui_scaling_team_size_c0() {
     return 0;
   }
 }
-function $ui_scaling_team_size_c1(_team_idx_0,_player_count_0,_tc_0) {
+function $ui_scaling_team_size_c1(_player_count_0,_team_idx_0,_tc_0) {
   return (_x_1) => {
     return $ui_scaling_team_size_in_bounds(_player_count_0, _tc_0, _team_idx_0);
   }
@@ -11438,6 +11474,9 @@ const TAB_6 = [0, 50, 144, 296, 513, 782, 1169, 1620, 2159, 2789, 3515, 4342, 52
   "util:u32_abs_diff": run_lib((a0,a1) => run_loop($util_u32_abs_diff(a0,a1)), 2),
   "util:u32_sub_sat": run_lib((a0,a1) => run_loop($util_u32_sub_sat(a0,a1)), 2),
   "util:u32_clamp": run_lib((a0,a1,a2) => run_loop($util_u32_clamp(a0,a1,a2)), 3),
+  "util:nat_to_u32_cap": run_lib((a0,a1,a2) => run_loop($util_nat_to_u32_cap(nat_in(a0),nat_in(a1),a2)), 3),
+  "util:clamp_tick_dt": run_lib((a0) => run_loop($util_clamp_tick_dt(a0)), 1),
+  "util:elapsed_ms_clamped": run_lib((a0,a1) => run_loop($util_elapsed_ms_clamped(nat_in(a0),nat_in(a1))), 2),
   "util:char_utf8_len": run_lib((a0) => run_loop($util_char_utf8_len(a0)), 1),
   "util:utf8_byte_len_go": run_lib((a0,a1) => run_loop($util_utf8_byte_len_go(str_in(a0),a1)), 2),
   "util:utf8_byte_len": run_lib((a0) => run_loop($util_utf8_byte_len(str_in(a0))), 1),

@@ -77,10 +77,10 @@ def has_bought(+kv: List<&2, T.KV>, +pid: String) -> Bool:
 def fallback_curiosity(+i: U32) -> T.PromptItem:
   +m = U32.mod(i, 3)
   U.pick_a(T.PromptItem, U32.is_eq(m, 0),
-    T.PItem{"fm_fb1", "A heavy ceramic owl that glows at 3 AM", "Un búho de cerámica que brilla a las 3 AM", "🦉", "🦉", "180|Who carved it?|Why does it glow?", "180|¿Quién lo talló?|¿Por qué brilla?", "curiosity"},
+    T.PItem{"fm_fb1", "A heavy ceramic owl that glows at 3 AM", "Un búho de cerámica que brilla a las 3 AM", "owl", "owl", "180|Who carved it?|Why does it glow?", "180|¿Quién lo talló?|¿Por qué brilla?", "curiosity"},
     U.pick_a(T.PromptItem, U32.is_eq(m, 1),
-      T.PItem{"fm_fb2", "A tiny brass teapot named Captain Noodle", "Una tetera de latón llamada Capitán Fideo", "🫖", "🫖", "150|What tea did it hold?|Where was it found?", "150|¿Qué té guardaba?|¿Dónde apareció?", "curiosity"},
-      T.PItem{"fm_fb3", "A golden compass pointing to tacos", "Una brújula dorada que apunta a los tacos", "🧭", "🧭", "250|Who enchanted it?|Which taco stand?", "250|¿Quién la encantó?|¿A qué taquería?", "curiosity"}))
+      T.PItem{"fm_fb2", "A tiny brass teapot named Captain Noodle", "Una tetera de latón llamada Capitán Fideo", "teapot", "teapot", "150|What tea did it hold?|Where was it found?", "150|¿Qué té guardaba?|¿Dónde apareció?", "curiosity"},
+      T.PItem{"fm_fb3", "A golden compass pointing to tacos", "Una brújula dorada que apunta a los tacos", "compass", "compass", "250|Who enchanted it?|Which taco stand?", "250|¿Quién la encantó?|¿A qué taquería?", "curiosity"}))
 
 def pick_from_deck(+deck: List<&2, T.PromptItem>, +idx: U32, +fb: T.PromptItem) -> T.PromptItem:
   +n = U.list_len_u32(T.PromptItem, deck)
@@ -212,7 +212,7 @@ def player_items(prompts: List<&2, T.PromptRef>, +pid: String) -> List<&2, T.Pro
 def unwrap_pref(mp: Maybe<&2, T.PromptRef>) -> T.PromptRef:
   match mp:
     case Some{p}: p
-    case None{}: T.PRef{0, "", "", "Mystery Curiosity", "Curiosidad Misteriosa", "🎁", "🎁", "200|Who made it?|What does it do?", "200|¿Quién lo hizo?|¿Qué hace?", "item"}
+    case None{}: T.PRef{0, "", "", "Mystery Curiosity", "Curiosidad Misteriosa", "gift", "gift", "200|Who made it?|What does it do?", "200|¿Quién lo hizo?|¿Qué hace?", "item"}
 
 def bought_item_of(+prompts: List<&2, T.PromptRef>, +kv: List<&2, T.KV>, +pid: String) -> T.PromptRef:
   +idx = U.kv_get_u32(kv, k_bought(pid), 0)
@@ -463,7 +463,7 @@ def house_item_desc(+id: String, +lang: T.Lang) -> String:
     U.lang_text(lang, "A chrome toaster with a wooden owl clock", "Un tostador cromado con reloj de búho"))
 
 def house_item_emoji(+id: String) -> String:
-  U.pick_str(String.eq(id, "house_a"), "🧙", "🍞")
+  U.pick_str(String.eq(id, "house_a"), "wizard", "toast")
 
 def house_item_fact2(+id: String, +lang: T.Lang) -> String:
   U.pick_str(String.eq(id, "house_a"),
@@ -500,7 +500,7 @@ def render_reveal_items(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, 
       +p = bought_item_of(prompts, kv, owner)
       +desc = U.if_lazy(String, is_house, _ => house_item_desc(id, lang), _ => U.prompt_text(p, lang))
       +emo = U.if_lazy(String, is_house, _ => house_item_emoji(id), _ => U.prompt_sub(p, lang))
-      +oname = U.if_lazy(String, is_house, _ => U.lang_text(lang, "🏺 House Antique", "🏺 Antigüedad de la Casa"), _ => U.player_name(players, owner))
+      +oname = U.if_lazy(String, is_house, _ => U.lang_text(lang, "House Antique", "Antigüedad de la Casa"), _ => U.player_name(players, owner))
       +img = U.if_lazy(String, is_house, _ => "", _ => item_image_of(p, lang))
       +vc = U.count_votes_choice(votes, 1, id, 0)
       +tw = twist_tag_for(id, tseed)
