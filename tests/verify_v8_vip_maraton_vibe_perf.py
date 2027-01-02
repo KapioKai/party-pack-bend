@@ -342,9 +342,8 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             vs_ctx.close()
             tv_vs_ctx.close()
 
-            # 4. Maraton De-Boxed Comic Track + Perspective Map + Reveal Hop + DISK AUTOSAVE & SERVER RESTART RESUME!
+            # 4. Maraton De-Boxed Comic Track + 42-Tile Perspective Map + Reveal Hop + DISK AUTOSAVE & SERVER RESTART RESUME!
             r_mr, p_mr = make_room(base, 4, "en")
-            act(base, r_mr, p_mr[0]["id"], p_mr[0]["token"], "set_room_config", {"maraton_goal": 10})
             act(base, r_mr, p_mr[0]["id"], p_mr[0]["token"], "select_game", {"game": "maraton"})
             act(base, r_mr, p_mr[0]["id"], p_mr[0]["token"], "start_game", {"game": "maraton"})
             st_m0 = get_state(base, r_mr)
@@ -364,19 +363,108 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             st_mr = get_state(base, r_mr)
             v_mr = st_mr["view"]
             assert st_mr["phase"] == "reveal" and v_mr.get("steps_moved", 0) == 2 and v_mr.get("new_km", 0) == 2, f"Expected steps_moved=2 on solo_hit: {v_mr}"
+            assert v_mr.get("goal", 0) == 42, f"Expected default maraton goal=42, got {v_mr.get('goal')}"
 
             mr_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
             tv_mr = mr_ctx.new_page()
             tv_mr.goto(f"{base}/tv?room={r_mr}", wait_until="domcontentloaded")
             tv_mr.wait_for_selector("#maraton-map-overlay", timeout=8000)
+            tv_mr.wait_for_selector(".maraton-map-burst-wrap", timeout=5000)
+            tv_mr.wait_for_timeout(150)
             deboxed = tv_mr.evaluate("""() => {
               const svg = document.querySelector('.maraton-track-svg');
               const wrap = document.querySelector('.maraton-track-wrap');
+              const mapSvg = document.querySelector('.maraton-perspective-map-svg');
               const bigRects = svg ? [...svg.querySelectorAll('rect')].filter(r => Number(r.getAttribute('width')) > 400).length : -1;
-              return { bigRects, wrapBg: wrap && getComputedStyle(wrap).backgroundColor, hasMapSvg: !!document.querySelector('.maraton-perspective-map-svg') };
+              const scenery = mapSvg ? mapSvg.querySelector('.maraton-map-scenery') : null;
+              const sceneryShapes = scenery ? scenery.querySelectorAll('path, polygon').length : 0;
+              const spaceNodes = mapSvg ? [...mapSvg.querySelectorAll('.maraton-map-space')] : [];
+              const spaceMap = new Map();
+              for (const g of spaceNodes) {
+                const km = Number(g.getAttribute('data-km'));
+                const circles = [...g.querySelectorAll('circle')];
+                // Main top face circle is the 2nd circle (index 1, after base extrusion rim)
+                const c = circles[1] || circles[0];
+                if (c) {
+                  spaceMap.set(km, { cx: Number(c.getAttribute('cx')), cy: Number(c.getAttribute('cy')), r: Number(c.getAttribute('r')) });
+                }
+              }
+              let overlapCount = 0;
+              for (let km = 0; km < spaceMap.size - 1; km++) {
+                const a = spaceMap.get(km);
+                const b = spaceMap.get(km + 1);
+                if (a && b) {
+                  const dist = Math.hypot(b.cx - a.cx, b.cy - a.cy);
+                  if (dist < (a.r + b.r - 0.1)) overlapCount++;
+                }
+              }
+              const closeBtn = document.querySelector('#maraton-map-close-btn');
+              const closeBorder = closeBtn ? getComputedStyle(closeBtn).borderTopWidth : null;
+              const burstWrap = mapSvg ? mapSvg.querySelector('.maraton-map-burst-wrap') : null;
+              const burstTf = burstWrap ? (burstWrap.getAttribute('transform') || '') : '';
+              const burstRect = burstWrap ? burstWrap.getBoundingClientRect() : null;
+              const mapRect = mapSvg ? mapSvg.getBoundingClientRect() : null;
+              const burstRelX = (burstRect && mapRect) ? (burstRect.left - mapRect.left) : -1;
+              const burstRelY = (burstRect && mapRect) ? (burstRect.top - mapRect.top) : -1;
+              return {
+                bigRects,
+                wrapBg: wrap && getComputedStyle(wrap).backgroundColor,
+                hasMapSvg: !!mapSvg,
+                spaceCount: spaceNodes.length,
+                overlapCount,
+                hasScenery: !!scenery,
+                sceneryShapes,
+                closeBorder,
+                hasBurstWrap: !!burstWrap,
+                burstTf,
+                burstRelX,
+                burstRelY,
+              };
             }""")
             assert deboxed["bigRects"] == 0 and deboxed["hasMapSvg"], f"Maraton map/debox fail: {deboxed}"
-            print("PASS: Maraton de-boxed comic track (0 enclosing boxes) + perspective map overlay + steps_moved=2")
+            assert deboxed["spaceCount"] == 43, f"Expected 43 spaces (0..42), got {deboxed}"
+            assert deboxed["overlapCount"] == 0, f"Expected 0 overlapping consecutive spaces, got {deboxed}"
+            assert deboxed["hasScenery"] and deboxed["sceneryShapes"] >= 45, f"Missing reworked scenery diorama: {deboxed}"
+            assert deboxed["closeBorder"] == "0px", f"Expected borderless map close button, got {deboxed}"
+            assert deboxed["hasBurstWrap"] and "translate(" in deboxed["burstTf"] and deboxed["burstRelX"] > 40 and deboxed["burstRelY"] > 40, f"Burst badge mispositioned: {deboxed}"
+
+            tv_mr.click("#maraton-map-close-btn")
+            tv_mr.wait_for_timeout(300)
+            reveal_check = tv_mr.evaluate("""() => {
+              const banner = document.querySelector('.maraton-outcome-banner');
+              const body = document.querySelector('.maraton-reveal-body');
+              const ans = document.querySelector('.maraton-answer-card');
+              const cit = document.querySelector('.maraton-citation-plaque');
+              const bannerRect = banner ? banner.getBoundingClientRect() : null;
+              const bodyRect = body ? body.getBoundingClientRect() : null;
+              const ansRect = ans ? ans.getBoundingClientRect() : null;
+              const citRect = cit ? cit.getBoundingClientRect() : null;
+              const bannerBorder = banner ? getComputedStyle(banner).borderTopWidth : null;
+              const mapBtn = document.querySelector('.maraton-map-btn');
+              const mapBtnBorder = mapBtn ? getComputedStyle(mapBtn).borderTopWidth : null;
+              const topBtns = [...document.querySelectorAll('.topbar-controls button')].map(b => getComputedStyle(b).borderTopWidth);
+              return {
+                hasOverlay: !!document.querySelector('#maraton-map-overlay'),
+                hasBanner: !!banner,
+                bannerW: bannerRect ? bannerRect.width : -1,
+                bannerBottom: bannerRect ? bannerRect.bottom : -1,
+                bodyTop: bodyRect ? bodyRect.top : -1,
+                ansBottom: ansRect ? ansRect.bottom : -1,
+                hasCit: !!citRect,
+                citTop: citRect ? citRect.top : -1,
+                bannerBorder,
+                mapBtnBorder,
+                topBtns,
+              };
+            }""")
+            assert not reveal_check["hasOverlay"], f"Map overlay did not close: {reveal_check}"
+            assert reveal_check["hasBanner"] and reveal_check["bannerW"] < 520 and reveal_check["bannerBorder"] == "0px", f"Outcome pill not compact/borderless: {reveal_check}"
+            assert reveal_check["bannerBottom"] <= reveal_check["bodyTop"] + 2, f"Outcome pill overlaps reveal body: {reveal_check}"
+            if reveal_check["hasCit"]:
+                assert reveal_check["ansBottom"] <= reveal_check["citTop"] + 1, f"Answer card overlaps citation plaque: {reveal_check}"
+            assert reveal_check["mapBtnBorder"] == "0px", f"Expected borderless .maraton-map-btn: {reveal_check}"
+            assert all(bw == "0px" for bw in reveal_check["topBtns"]), f"Expected borderless topbar buttons: {reveal_check}"
+            print(f"PASS: Maraton de-boxed comic track + 42-tile perspective map (43 spaces, 0 overlaps, {deboxed['sceneryShapes']} scenery shapes, burst@({deboxed['burstRelX']:.0f},{deboxed['burstRelY']:.0f})) + compact pill ({reveal_check['bannerW']:.0f}px) + zero reveal overlap + borderless buttons")
             mr_ctx.close()
 
             # Verify autosave file exists on disk!

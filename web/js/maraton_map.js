@@ -30,7 +30,7 @@ function persp(u) {
   return 1.0 - 0.56 * Math.pow(c, 0.85);
 }
 
-function computeCurvePoint(u, safeGoal) {
+function rawCurvePoint(u) {
   const c = Math.max(0, Math.min(1, u));
   const scale = persp(c);
   const yBottom = 472;
@@ -39,10 +39,47 @@ function computeCurvePoint(u, safeGoal) {
   // 4.5 half-waves: starts bottom-left (-cos(0) = -1), ends top-center (-cos(4.5*pi) = 0)
   const amp = 382 * scale;
   const x = VANISH_X + (-Math.cos(c * Math.PI * 4.5)) * amp;
-  // Smooth tapering circle radii from ~23px at start to ~10px at horizon
-  const densityFactor = safeGoal > 30 ? 0.94 : safeGoal > 16 ? 1.0 : 1.08;
-  const r = Math.max(9.5, 23 * scale * densityFactor);
-  return { x, y, scale, r, u: c };
+  return { x, y, scale, u: c };
+}
+
+const CURVE_LUT_N = 512;
+const CURVE_CUM_W = new Array(CURVE_LUT_N + 1);
+CURVE_CUM_W[0] = 0;
+for (let i = 1; i <= CURVE_LUT_N; i++) {
+  const a = rawCurvePoint((i - 1) / CURVE_LUT_N);
+  const b = rawCurvePoint(i / CURVE_LUT_N);
+  const ds = Math.hypot(b.x - a.x, b.y - a.y);
+  // Weight by inverse local scale so foreground tiles space wider and horizon tiles tighten proportionally
+  CURVE_CUM_W[i] = CURVE_CUM_W[i - 1] + ds / ((a.scale + b.scale) * 0.5);
+}
+const CURVE_TOTAL_W = CURVE_CUM_W[CURVE_LUT_N];
+
+function sampleCurveU(frac) {
+  const f = Math.max(0, Math.min(1, frac));
+  if (f === 0) return 0;
+  if (f === 1) return 1;
+  const target = f * CURVE_TOTAL_W;
+  let lo = 0;
+  let hi = CURVE_LUT_N;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (CURVE_CUM_W[mid] < target) lo = mid + 1;
+    else hi = mid;
+  }
+  const idx = Math.max(1, lo);
+  const w0 = CURVE_CUM_W[idx - 1];
+  const w1 = CURVE_CUM_W[idx];
+  const t = w1 > w0 ? (target - w0) / (w1 - w0) : 0;
+  return ((idx - 1) + t) / CURVE_LUT_N;
+}
+
+function computeCurvePoint(frac, safeGoal) {
+  const u = sampleCurveU(frac);
+  const pt = rawCurvePoint(u);
+  // Smooth tapering circle radii with zero hairpin overlap even at full 42 km
+  const densityFactor = safeGoal > 30 ? 0.68 : safeGoal > 16 ? 0.84 : 1.04;
+  const r = Math.max(6.8, 22 * pt.scale * densityFactor);
+  return { x: pt.x, y: pt.y, scale: pt.scale, r, u };
 }
 
 function computeFanOffset(index, total, scale) {
@@ -53,149 +90,347 @@ function computeFanOffset(index, total, scale) {
   return { dx, dy };
 }
 
+function makeStar4(cx, cy, r, fill, opacity = 0.85) {
+  const ir = r * 0.28;
+  const pts = [
+    [cx, cy - r], [cx + ir, cy - ir], [cx + r, cy], [cx + ir, cy + ir],
+    [cx, cy + r], [cx - ir, cy + ir], [cx - r, cy], [cx - ir, cy - ir]
+  ].map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  return svgEl('polygon', { points: pts, fill, opacity });
+}
+
+function makeSaguaro(x, y, s, fill = '#0b3d30', hi = '#1f7a5c') {
+  return svgEl('g', { transform: `translate(${x} ${y}) scale(${s.toFixed(2)})` },
+    svgEl('ellipse', { cx: 0, cy: 2, rx: 14, ry: 4.5, fill: 'rgba(6, 20, 16, 0.42)' }),
+    svgEl('path', { d: 'M-18,-22 V-10 Q-18,-4 -12,-4 H-6 V-11 H-11 Q-12,-11 -12,-13 V-22 Q-12,-26 -15,-26 Q-18,-26 -18,-22 Z', fill, stroke: INK, 'stroke-width': 1.4 }),
+    svgEl('path', { d: 'M18,-28 V-14 Q18,-8 12,-8 H6 V-15 H11 Q12,-15 12,-17 V-28 Q12,-32 15,-32 Q18,-32 18,-28 Z', fill, stroke: INK, 'stroke-width': 1.4 }),
+    svgEl('rect', { x: -6.5, y: -48, width: 13, height: 50, rx: 6.5, fill, stroke: INK, 'stroke-width': 1.6 }),
+    svgEl('line', { x1: -2.5, y1: -42, x2: -2.5, y2: -3, stroke: hi, 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: 0.75 }),
+    svgEl('line', { x1: 2.2, y1: -40, x2: 2.2, y2: -6, stroke: '#06261d', 'stroke-width': 1.4, 'stroke-linecap': 'round', opacity: 0.5 }),
+    svgEl('circle', { cx: 0, cy: -47, r: 2.4, fill: '#f97316' })
+  );
+}
+
+function makeAgave(x, y, s, fill = '#135e4f', hi = '#34d399') {
+  const blades = [-62, -40, -19, 0, 20, 41, 63];
+  return svgEl('g', { transform: `translate(${x} ${y}) scale(${s.toFixed(2)})` },
+    svgEl('ellipse', { cx: 0, cy: 1.5, rx: 16, ry: 4.5, fill: 'rgba(6, 20, 16, 0.38)' }),
+    ...blades.map((ang, i) => {
+      const len = i === 3 ? 28 : (Math.abs(ang) < 25 ? 24 : 19);
+      return svgEl('path', {
+        d: `M-4,0 Q-2,${(-len * 0.55).toFixed(1)} 0,${-len} Q3,${(-len * 0.5).toFixed(1)} 4,0 Z`,
+        transform: `rotate(${ang})`,
+        fill: i % 2 === 0 ? fill : '#0d473c',
+        stroke: INK,
+        'stroke-width': 1.1
+      });
+    }),
+    svgEl('path', { d: 'M-1,-1 L0,-25 L1.5,-1 Z', fill: hi, opacity: 0.45 })
+  );
+}
+
+function makeMarigoldCluster(x, y, s) {
+  const blooms = [[-9, -2, 4.6, '#f97316'], [-1, -5, 5.4, '#f59e0b'], [8, -1, 4.2, '#fb923c'], [3, 3, 3.8, '#fde047']];
+  return svgEl('g', { transform: `translate(${x} ${y}) scale(${s.toFixed(2)})` },
+    svgEl('ellipse', { cx: 0, cy: 4, rx: 14, ry: 4.5, fill: '#0b4a36' }),
+    ...blooms.map(([bx, by, br, col]) => svgEl('circle', { cx: bx, cy: by, r: br, fill: col, stroke: '#7c2d12', 'stroke-width': 0.9 })),
+    ...blooms.map(([bx, by, br]) => svgEl('circle', { cx: bx - br * 0.25, cy: by - br * 0.25, r: br * 0.35, fill: '#fef08a', opacity: 0.75 }))
+  );
+}
+
 function buildBackdropNodes(uid, safeGoal, lang) {
+  void safeGoal;
+  void lang;
   const defs = svgEl('defs', {},
     svgEl('linearGradient', { id: `${uid}-sky`, x1: '0', y1: '0', x2: '0', y2: '1' },
-      svgEl('stop', { offset: '0%', 'stop-color': '#140c36' }),
-      svgEl('stop', { offset: '30%', 'stop-color': '#2b1354' }),
-      svgEl('stop', { offset: '55%', 'stop-color': '#0b4f3f' }),
-      svgEl('stop', { offset: '100%', 'stop-color': '#05261e' })
+      svgEl('stop', { offset: '0%', 'stop-color': '#12082b' }),
+      svgEl('stop', { offset: '22%', 'stop-color': '#2b1354' }),
+      svgEl('stop', { offset: '36%', 'stop-color': '#6e244c' }),
+      svgEl('stop', { offset: '46%', 'stop-color': '#c95d32' }),
+      svgEl('stop', { offset: '55%', 'stop-color': '#f59e0b' }),
+      svgEl('stop', { offset: '62%', 'stop-color': '#0b4f3f' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#05241c' })
     ),
-    svgEl('radialGradient', { id: `${uid}-glow`, cx: '50%', cy: '20%', r: '48%' },
-      svgEl('stop', { offset: '0%', 'stop-color': '#fde047', 'stop-opacity': '0.52' }),
-      svgEl('stop', { offset: '42%', 'stop-color': '#f97316', 'stop-opacity': '0.24' }),
-      svgEl('stop', { offset: '100%', 'stop-color': '#140c36', 'stop-opacity': '0' })
+    svgEl('radialGradient', { id: `${uid}-glow`, cx: '50%', cy: '23%', r: '46%' },
+      svgEl('stop', { offset: '0%', 'stop-color': '#fef08a', 'stop-opacity': '0.58' }),
+      svgEl('stop', { offset: '34%', 'stop-color': '#f97316', 'stop-opacity': '0.28' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#12082b', 'stop-opacity': '0' })
     ),
-    svgEl('linearGradient', { id: `${uid}-hill1`, x1: '0', y1: '0', x2: '0', y2: '1' },
-      svgEl('stop', { offset: '0%', 'stop-color': '#115e4b' }),
-      svgEl('stop', { offset: '100%', 'stop-color': '#062c23' })
+    svgEl('linearGradient', { id: `${uid}-hill-far`, x1: '0', y1: '0', x2: '0', y2: '1' },
+      svgEl('stop', { offset: '0%', 'stop-color': '#185e53' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#0b3c34' })
+    ),
+    svgEl('linearGradient', { id: `${uid}-hill-mid`, x1: '0', y1: '0', x2: '0', y2: '1' },
+      svgEl('stop', { offset: '0%', 'stop-color': '#0f513f' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#072e24' })
+    ),
+    svgEl('linearGradient', { id: `${uid}-hill-near`, x1: '0', y1: '0', x2: '0', y2: '1' },
+      svgEl('stop', { offset: '0%', 'stop-color': '#0a4635' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#041f18' })
     ),
     svgEl('linearGradient', { id: `${uid}-gold`, x1: '0', y1: '0', x2: '0', y2: '1' },
       svgEl('stop', { offset: '0%', 'stop-color': '#fef08a' }),
       svgEl('stop', { offset: '55%', 'stop-color': '#f59e0b' }),
       svgEl('stop', { offset: '100%', 'stop-color': '#b45309' })
+    ),
+    svgEl('linearGradient', { id: `${uid}-pyramid`, x1: '0', y1: '0', x2: '1', y2: '0' },
+      svgEl('stop', { offset: '0%', 'stop-color': '#2b204d' }),
+      svgEl('stop', { offset: '58%', 'stop-color': '#42275a' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#6e374e' })
+    ),
+    svgEl('linearGradient', { id: `${uid}-pueblo`, x1: '0', y1: '0', x2: '0', y2: '1' },
+      svgEl('stop', { offset: '0%', 'stop-color': '#4a264a' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#221536' })
     )
   );
 
-  // Perspective sunbeams radiating from horizon vanishing point
+  // Perspective sunbeams radiating gently from vanishing horizon
   const rays = [];
-  for (let i = 0; i < 10; i++) {
-    const angle = (-Math.PI * 0.92) + (i / 9) * (Math.PI * 0.84);
-    const x1 = VANISH_X + Math.cos(angle - 0.055) * 660;
-    const y1 = 108 + Math.sin(angle - 0.055) * 420;
-    const x2 = VANISH_X + Math.cos(angle + 0.055) * 660;
-    const y2 = 108 + Math.sin(angle + 0.055) * 420;
+  for (let i = 0; i < 12; i++) {
+    const angle = (-Math.PI * 0.94) + (i / 11) * (Math.PI * 0.88);
+    const x1 = VANISH_X + Math.cos(angle - 0.045) * 680;
+    const y1 = 112 + Math.sin(angle - 0.045) * 440;
+    const x2 = VANISH_X + Math.cos(angle + 0.045) * 680;
+    const y2 = 112 + Math.sin(angle + 0.045) * 440;
     rays.push(svgEl('polygon', {
-      points: `${VANISH_X},108 ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`,
+      points: `${VANISH_X},112 ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`,
       fill: '#fde047',
-      opacity: i % 2 === 0 ? '0.075' : '0.04'
+      opacity: i % 2 === 0 ? '0.075' : '0.035'
     }));
   }
 
-  // Festive triangular papel-picado corner garlands
+  // Crescent moon, twilight stars & warm cloud ribbons
+  const skyDetails = svgEl('g', { class: 'maraton-map-sky-details' },
+    // Crescent moon upper-left
+    svgEl('circle', { cx: 146, cy: 62, r: 21, fill: 'rgba(253, 224, 71, 0.16)' }),
+    svgEl('path', { d: 'M152,44 A19,19 0 1,0 162,74 A15,15 0 1,1 152,44 Z', fill: '#fef08a', stroke: '#fde047', 'stroke-width': 0.6 }),
+    // Stars
+    makeStar4(64, 48, 4.5, '#fef9c3', 0.82),
+    makeStar4(236, 36, 5.2, '#fde047', 0.78),
+    makeStar4(334, 58, 3.8, '#fff8d6', 0.72),
+    makeStar4(408, 28, 4.2, '#fef08a', 0.75),
+    makeStar4(564, 30, 4.6, '#fff8d6', 0.78),
+    makeStar4(640, 56, 3.6, '#fde047', 0.68),
+    makeStar4(734, 38, 5.0, '#fef9c3', 0.82),
+    makeStar4(860, 50, 4.0, '#fde047', 0.72),
+    svgEl('circle', { cx: 194, cy: 84, r: 1.6, fill: '#fff8d6', opacity: 0.75 }),
+    svgEl('circle', { cx: 296, cy: 32, r: 1.4, fill: '#fef08a', opacity: 0.68 }),
+    svgEl('circle', { cx: 688, cy: 76, r: 1.7, fill: '#fff8d6', opacity: 0.72 }),
+    svgEl('circle', { cx: 794, cy: 66, r: 1.4, fill: '#fef08a', opacity: 0.72 }),
+    // Warm sunset-lit cloud ribbons
+    svgEl('path', { d: 'M186,106 Q230,90 282,99 Q314,88 352,104 Z', fill: '#a23b55', opacity: 0.48 }),
+    svgEl('path', { d: 'M598,98 Q640,82 694,94 Q728,84 762,101 Z', fill: '#a23b55', opacity: 0.46 }),
+    svgEl('path', { d: 'M336,120 Q382,109 428,120 Z', fill: '#f97316', opacity: 0.25 }),
+    svgEl('path', { d: 'M532,120 Q578,108 628,120 Z', fill: '#f97316', opacity: 0.25 })
+  );
+
+  // Far volcanic peaks & sierra ridge (Popocatépetl / Iztaccíhuatl inspired)
+  const sierraPeaks = svgEl('g', { opacity: '0.94' },
+    // Left volcano cone
+    svgEl('polygon', { points: '170,170 284,84 398,170', fill: '#2a194a' }),
+    svgEl('polygon', { points: '284,84 398,170 318,170', fill: '#4f2854', opacity: 0.72 }),
+    svgEl('polygon', { points: '264,100 284,84 307,101 294,109 286,101 275,110', fill: '#ffe8d6', opacity: 0.72 }),
+    // Right sleeping sierra ridge
+    svgEl('polygon', { points: '542,172 628,112 686,98 748,126 822,172', fill: '#261745' }),
+    svgEl('polygon', { points: '686,98 748,126 704,132 678,118', fill: '#f59e0b', opacity: 0.22 }),
+    svgEl('polygon', { points: '668,106 686,98 706,108 692,116', fill: '#ffe8d6', opacity: 0.52 })
+  );
+
+  // Left mid-ground: authentic 4-tier stepped Mesoamerican pyramid with grand staircase
+  const pyramidLeft = svgEl('g', { transform: 'translate(22 104)' },
+    // Base tier 1 to top tier 4
+    svgEl('polygon', { points: '0,68 14,50 166,50 180,68', fill: `url(#${uid}-pyramid)`, stroke: INK, 'stroke-width': 1.8 }),
+    svgEl('polygon', { points: '18,50 31,34 149,34 162,50', fill: `url(#${uid}-pyramid)`, stroke: INK, 'stroke-width': 1.7 }),
+    svgEl('polygon', { points: '36,34 48,20 132,20 144,34', fill: `url(#${uid}-pyramid)`, stroke: INK, 'stroke-width': 1.6 }),
+    svgEl('polygon', { points: '54,20 63,9 117,9 126,20', fill: `url(#${uid}-pyramid)`, stroke: INK, 'stroke-width': 1.5 }),
+    // Sunlit bevel caps on each tier
+    svgEl('line', { x1: 14, y1: 50, x2: 166, y2: 50, stroke: '#f59e0b', 'stroke-width': 1.4, opacity: 0.6 }),
+    svgEl('line', { x1: 31, y1: 34, x2: 149, y2: 34, stroke: '#f59e0b', 'stroke-width': 1.3, opacity: 0.6 }),
+    svgEl('line', { x1: 48, y1: 20, x2: 132, y2: 20, stroke: '#f59e0b', 'stroke-width': 1.2, opacity: 0.6 }),
+    // Grand central staircase + balustrades
+    svgEl('polygon', { points: '68,68 80,10 100,10 112,68', fill: '#5b3656', stroke: INK, 'stroke-width': 1.6 }),
+    svgEl('line', { x1: 73, y1: 68, x2: 83, y2: 10, stroke: '#fde68a', 'stroke-width': 1.6, opacity: 0.5 }),
+    svgEl('line', { x1: 107, y1: 68, x2: 97, y2: 10, stroke: '#fde68a', 'stroke-width': 1.6, opacity: 0.5 }),
+    ...[20, 30, 40, 50, 59].map((sy, idx) => svgEl('line', {
+      x1: (80 - idx * 2.1).toFixed(1), y1: sy, x2: (100 + idx * 2.1).toFixed(1), y2: sy,
+      stroke: INK, 'stroke-width': 1.2, opacity: 0.7
+    })),
+    // Crown temple & warm doorway glow
+    svgEl('rect', { x: 74, y: -3, width: 32, height: 13, rx: 1.5, fill: '#352252', stroke: INK, 'stroke-width': 1.6 }),
+    svgEl('rect', { x: 71, y: -6, width: 38, height: 4, rx: 1, fill: '#6e374e', stroke: INK, 'stroke-width': 1.4 }),
+    svgEl('rect', { x: 86, y: 2, width: 8, height: 8, fill: '#fbbf24', opacity: 0.9 })
+  );
+
+  // Right mid-ground: Mexican hilltop pueblo with domed church & glowing windows
+  const puebloRight = svgEl('g', { transform: 'translate(736 96)' },
+    // Bell tower + arched belfry
+    svgEl('rect', { x: 64, y: 2, width: 22, height: 68, fill: `url(#${uid}-pueblo)`, stroke: INK, 'stroke-width': 1.6 }),
+    svgEl('path', { d: 'M62,2 L75,-12 L88,2 Z', fill: '#9a3412', stroke: INK, 'stroke-width': 1.5 }),
+    svgEl('line', { x1: 75, y1: -20, x2: 75, y2: -10, stroke: GOLD, 'stroke-width': 2 }),
+    svgEl('line', { x1: 71, y1: -16, x2: 79, y2: -16, stroke: GOLD, 'stroke-width': 2 }),
+    svgEl('rect', { x: 71, y: 12, width: 8, height: 12, rx: 4, fill: '#fde047', opacity: 0.8 }),
+    // Colonial church dome
+    svgEl('path', { d: 'M86,44 Q112,6 138,44 Z', fill: '#7c2d12', stroke: INK, 'stroke-width': 1.6 }),
+    svgEl('circle', { cx: 112, cy: 19, r: 4.5, fill: '#f59e0b', stroke: INK, 'stroke-width': 1.2 }),
+    svgEl('rect', { x: 84, y: 42, width: 56, height: 30, fill: `url(#${uid}-pueblo)`, stroke: INK, 'stroke-width': 1.6 }),
+    // Flanking pueblo houses & terracotta roofs
+    svgEl('rect', { x: 22, y: 48, width: 42, height: 24, fill: '#3f2144', stroke: INK, 'stroke-width': 1.4 }),
+    svgEl('polygon', { points: '18,48 43,38 68,48', fill: '#9a3412', stroke: INK, 'stroke-width': 1.3 }),
+    svgEl('rect', { x: 140, y: 46, width: 44, height: 26, fill: '#3f2144', stroke: INK, 'stroke-width': 1.4 }),
+    svgEl('polygon', { points: '136,46 162,36 188,46', fill: '#b45309', stroke: INK, 'stroke-width': 1.3 }),
+    svgEl('rect', { x: 184, y: 52, width: 26, height: 22, fill: '#311a38', stroke: INK, 'stroke-width': 1.3 }),
+    // Warm golden lit windows
+    ...[[31, 55], [48, 55], [96, 52], [111, 52], [126, 52], [150, 54], [168, 54], [193, 59]].map(([wx, wy]) =>
+      svgEl('rect', { x: wx, y: wy, width: 5.5, height: 7.5, rx: 1, fill: '#fde047', opacity: 0.85 })
+    )
+  );
+
+  // Layered rolling valley hills (3 depth planes + warm rim lights + contour lines)
+  const hillsLayer = svgEl('g', { opacity: '0.96' },
+    svgEl('path', { d: 'M0,174 Q165,134 345,164 T645,158 Q815,128 960,170 L960,540 L0,540 Z', fill: `url(#${uid}-hill-far)` }),
+    svgEl('path', { d: 'M0,174 Q165,134 345,164 T645,158 Q815,128 960,170', fill: 'none', stroke: 'rgba(253, 224, 71, 0.34)', 'stroke-width': 2.2 }),
+    svgEl('path', { d: 'M0,268 Q220,218 480,256 T960,242 L960,540 L0,540 Z', fill: `url(#${uid}-hill-mid)` }),
+    svgEl('path', { d: 'M0,268 Q220,218 480,256 T960,242', fill: 'none', stroke: 'rgba(167, 243, 208, 0.14)', 'stroke-width': 1.8 }),
+    svgEl('path', { d: 'M0,396 Q240,350 490,388 T960,364 L960,540 L0,540 Z', fill: `url(#${uid}-hill-near)` }),
+    // Subtle topographic contour sweeps
+    svgEl('path', { d: 'M14,322 Q180,296 320,318', fill: 'none', stroke: 'rgba(52, 211, 153, 0.1)', 'stroke-width': 1.6 }),
+    svgEl('path', { d: 'M660,308 Q800,286 946,312', fill: 'none', stroke: 'rgba(52, 211, 153, 0.1)', 'stroke-width': 1.6 }),
+    svgEl('path', { d: 'M620,456 Q780,432 952,452', fill: 'none', stroke: 'rgba(253, 224, 71, 0.1)', 'stroke-width': 1.8 })
+  );
+
+  // Roadside flora positioned cleanly outside the winding curve pockets
+  const floraLayer = svgEl('g', { class: 'maraton-map-flora' },
+    // Far small horizon silhouettes
+    makeSaguaro(236, 178, 0.42, '#0b362b', '#1a6b54'),
+    makeSaguaro(716, 182, 0.44, '#0b362b', '#1a6b54'),
+    makeAgave(304, 198, 0.48),
+    makeAgave(666, 202, 0.5),
+    // Midground side pockets
+    makeSaguaro(52, 252, 0.68),
+    makeAgave(104, 266, 0.62),
+    makeMarigoldCluster(78, 286, 0.72),
+    makeSaguaro(908, 254, 0.72),
+    makeAgave(862, 272, 0.66),
+    makeMarigoldCluster(892, 294, 0.74),
+    // Lower pocket accents flanking foreground bends
+    makeSaguaro(44, 384, 0.88),
+    makeAgave(82, 412, 0.78),
+    makeSaguaro(918, 416, 0.94),
+    makeAgave(874, 444, 0.86),
+    makeMarigoldCluster(822, 466, 0.95),
+    makeMarigoldCluster(902, 492, 1.08),
+    makeMarigoldCluster(224, 514, 0.96),
+    makeMarigoldCluster(620, 510, 0.88),
+    makeAgave(310, 520, 0.9),
+    makeAgave(720, 518, 0.95)
+  );
+
+  // Authentic perforated scalloped papel-picado bunting with corner festival poles
   const garlands = [];
   const makeGarland = (x0, y0, x1, y1, sag, count) => {
-    const d = `M${x0},${y0} Q${((x0 + x1) / 2).toFixed(1)},${((y0 + y1) / 2 + sag).toFixed(1)} ${x1},${y1}`;
-    garlands.push(svgEl('path', { d, fill: 'none', stroke: '#fef3c7', 'stroke-width': 2, opacity: 0.75 }));
-    for (let i = 1; i < count; i++) {
-      const t = i / count;
-      const mx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * ((x0 + x1) / 2) + t * t * x1;
-      const my = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * ((y0 + y1) / 2 + sag) + t * t * y1;
-      const nextT = (i + 0.82) / count;
-      const nx = (1 - nextT) * (1 - nextT) * x0 + 2 * (1 - nextT) * nextT * ((x0 + x1) / 2) + nextT * nextT * x1;
-      const ny = (1 - nextT) * (1 - nextT) * y0 + 2 * (1 - nextT) * nextT * ((y0 + y1) / 2 + sag) + nextT * nextT * y1;
-      const bx = (mx + nx) / 2;
-      const by = (my + ny) / 2 + 22;
+    const cx = (x0 + x1) / 2;
+    const cy = (y0 + y1) / 2 + sag;
+    garlands.push(svgEl('path', { d: `M${x0},${y0} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x1},${y1}`, fill: 'none', stroke: '#fef3c7', 'stroke-width': 2.2, opacity: 0.86 }));
+    for (let i = 0; i < count; i++) {
+      const t0 = (i + 0.14) / count;
+      const t1 = (i + 0.88) / count;
+      const ptAt = (t) => [
+        (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1,
+        (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1
+      ];
+      const [lx, ly] = ptAt(t0);
+      const [rx, ry] = ptAt(t1);
+      const h = 25;
+      const mx = (lx + rx) / 2;
+      const my = (ly + ry) / 2;
+      const col = FIESTA_PALETTE[i % FIESTA_PALETTE.length];
+      garlands.push(svgEl('path', {
+        d: `M${lx.toFixed(1)},${ly.toFixed(1)} L${rx.toFixed(1)},${ry.toFixed(1)} L${rx.toFixed(1)},${(ry + h - 4).toFixed(1)} Q${((mx + rx) / 2).toFixed(1)},${(my + h + 4).toFixed(1)} ${mx.toFixed(1)},${(my + h - 3).toFixed(1)} Q${((lx + mx) / 2).toFixed(1)},${(my + h + 4).toFixed(1)} ${lx.toFixed(1)},${(ly + h - 4).toFixed(1)} Z`,
+        fill: col, stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round'
+      }));
+      // Paper cut-out diamond inside each banner
       garlands.push(svgEl('polygon', {
-        points: `${mx.toFixed(1)},${my.toFixed(1)} ${nx.toFixed(1)},${ny.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`,
-        fill: FIESTA_PALETTE[(i - 1) % FIESTA_PALETTE.length],
-        stroke: INK,
-        'stroke-width': 1.5,
-        'stroke-linejoin': 'round'
+        points: `${mx.toFixed(1)},${(my + 5).toFixed(1)} ${(mx + 4.5).toFixed(1)},${(my + 11).toFixed(1)} ${mx.toFixed(1)},${(my + 17).toFixed(1)} ${(mx - 4.5).toFixed(1)},${(my + 11).toFixed(1)}`,
+        fill: 'rgba(20, 8, 43, 0.42)'
       }));
     }
   };
-  makeGarland(-8, 18, 305, 8, 38, 7);
-  makeGarland(655, 8, 968, 18, 38, 7);
+  makeGarland(14, 24, 318, 12, 34, 7);
+  makeGarland(642, 12, 946, 24, 34, 7);
+  const poles = svgEl('g', {},
+    svgEl('rect', { x: 8, y: 12, width: 7, height: 180, rx: 2, fill: '#7c2d12', stroke: INK, 'stroke-width': 1.5 }),
+    svgEl('circle', { cx: 11.5, cy: 11, r: 5, fill: GOLD, stroke: INK, 'stroke-width': 1.4 }),
+    svgEl('rect', { x: 945, y: 12, width: 7, height: 180, rx: 2, fill: '#7c2d12', stroke: INK, 'stroke-width': 1.5 }),
+    svgEl('circle', { cx: 948.5, cy: 11, r: 5, fill: GOLD, stroke: INK, 'stroke-width': 1.4 })
+  );
 
-  // Stylized distant pyramid/mesa silhouettes along horizon
-  const horizonDecor = svgEl('g', { opacity: '0.88' },
-    svgEl('path', {
-      d: 'M0,178 Q170,132 340,164 T640,158 Q810,126 960,174 L960,540 L0,540 Z',
-      fill: `url(#${uid}-hill1)`
-    }),
-    // Left stepped silhouette
-    svgEl('polygon', {
-      points: '76,158 106,120 156,120 186,158',
-      fill: '#1e1b4b',
-      stroke: INK,
-      'stroke-width': 2
-    }),
-    svgEl('rect', { x: 118, y: 108, width: 26, height: 12, fill: '#312e81', stroke: INK, 'stroke-width': 1.6 }),
-    // Right stepped silhouette
-    svgEl('polygon', {
-      points: '788,154 816,118 864,118 892,154',
-      fill: '#1e1b4b',
-      stroke: INK,
-      'stroke-width': 2
-    }),
-    svgEl('rect', { x: 827, y: 106, width: 26, height: 12, fill: '#312e81', stroke: INK, 'stroke-width': 1.6 }),
-    // Subtle horizon line
-    svgEl('path', {
-      d: 'M0,178 Q240,146 480,154 Q720,146 960,178',
-      fill: 'none',
-      stroke: 'rgba(253, 230, 138, 0.25)',
-      'stroke-width': 2
-    })
+  const sceneryGroup = svgEl('g', { class: 'maraton-map-scenery' },
+    ...rays,
+    skyDetails,
+    sierraPeaks,
+    pyramidLeft,
+    puebloRight,
+    hillsLayer,
+    floraLayer,
+    poles,
+    ...garlands
   );
 
   return [
     defs,
-    svgEl('rect', { x: 0, y: 0, width: MAP_W, height: MAP_H, rx: 22, fill: `url(#${uid}-sky)` }),
-    ...rays,
-    svgEl('rect', { x: 0, y: 0, width: MAP_W, height: MAP_H, rx: 22, fill: `url(#${uid}-glow)` }),
-    horizonDecor,
-    ...garlands
+    svgEl('rect', { x: 0, y: 0, width: MAP_W, height: MAP_H, rx: 20, fill: `url(#${uid}-sky)` }),
+    svgEl('rect', { x: 0, y: 0, width: MAP_W, height: MAP_H, rx: 20, fill: `url(#${uid}-glow)` }),
+    sceneryGroup
   ];
 }
 
 function buildFinishArchAndTrophy(goalPt, uid, safeGoal) {
   const { x, y } = goalPt;
   const checkers = [];
-  const cols = 10;
-  const cellW = 104 / cols;
+  const cols = 12;
+  const cellW = 112 / cols;
   for (let row = 0; row < 2; row++) {
     for (let col = 0; col < cols; col++) {
       checkers.push(svgEl('rect', {
-        x: (x - 52 + col * cellW).toFixed(1),
-        y: (y - 54 + row * 9).toFixed(1),
-        width: (cellW + 0.4).toFixed(1),
-        height: 9,
-        fill: (row + col) % 2 === 0 ? '#ffffff' : INK
+        x: (x - 56 + col * cellW).toFixed(1),
+        y: (y - 54 + row * 8.5).toFixed(1),
+        width: (cellW + 0.35).toFixed(1),
+        height: 8.5,
+        fill: (row + col) % 2 === 0 ? '#fffaf0' : INK
       }));
     }
   }
   return svgEl('g', { class: 'maraton-map-finish-arch' },
-    // Arch pillars
-    svgEl('rect', { x: x - 56, y: y - 56, width: 10, height: 60, rx: 3, fill: '#f59e0b', stroke: INK, 'stroke-width': 2.5 }),
-    svgEl('rect', { x: x + 46, y: y - 56, width: 10, height: 60, rx: 3, fill: '#f59e0b', stroke: INK, 'stroke-width': 2.5 }),
+    // Fluttering side pennants
+    svgEl('polygon', { points: `${x - 62},${y - 56} ${x - 86},${y - 49} ${x - 62},${y - 42}`, fill: '#ec4899', stroke: INK, 'stroke-width': 1.5 }),
+    svgEl('polygon', { points: `${x + 62},${y - 56} ${x + 86},${y - 49} ${x + 62},${y - 42}`, fill: '#0ea5e9', stroke: INK, 'stroke-width': 1.5 }),
+    // Fluted terracotta-gold columns with bases & capitals
+    svgEl('rect', { x: x - 64, y: y - 4, width: 18, height: 9, rx: 2, fill: '#b45309', stroke: INK, 'stroke-width': 1.8 }),
+    svgEl('rect', { x: x - 61, y: y - 58, width: 12, height: 55, rx: 3, fill: '#f59e0b', stroke: INK, 'stroke-width': 2 }),
+    svgEl('line', { x1: x - 57, y1: y - 54, x2: x - 57, y2: y - 6, stroke: '#fef08a', 'stroke-width': 1.5, opacity: 0.7 }),
+    svgEl('rect', { x: x + 46, y: y - 4, width: 18, height: 9, rx: 2, fill: '#b45309', stroke: INK, 'stroke-width': 1.8 }),
+    svgEl('rect', { x: x + 49, y: y - 58, width: 12, height: 55, rx: 3, fill: '#f59e0b', stroke: INK, 'stroke-width': 2 }),
+    svgEl('line', { x1: x + 53, y1: y - 54, x2: x + 53, y2: y - 6, stroke: '#fef08a', 'stroke-width': 1.5, opacity: 0.7 }),
+    // Talavera diamond accents on pillars
+    svgEl('polygon', { points: `${x - 55},${y - 34} ${x - 51},${y - 29} ${x - 55},${y - 24} ${x - 59},${y - 29}`, fill: '#0284c7', stroke: '#fffaf0', 'stroke-width': 0.9 }),
+    svgEl('polygon', { points: `${x + 55},${y - 34} ${x + 59},${y - 29} ${x + 55},${y - 24} ${x + 51},${y - 29}`, fill: '#0284c7', stroke: '#fffaf0', 'stroke-width': 0.9 }),
     // Top checkered banner
-    svgEl('rect', { x: x - 55, y: y - 57, width: 110, height: 24, rx: 5, fill: INK, stroke: GOLD, 'stroke-width': 2 }),
+    svgEl('rect', { x: x - 62, y: y - 60, width: 124, height: 27, rx: 6, fill: '#1e133b', stroke: GOLD, 'stroke-width': 2 }),
     ...checkers,
-    // Crisp golden trophy SVG centered above arch
-    svgEl('g', { transform: `translate(${x} ${y - 72})` },
-      svgEl('circle', { cx: 0, cy: 0, r: 21, fill: 'rgba(253, 224, 71, 0.25)', stroke: GOLD, 'stroke-width': 2, 'stroke-dasharray': '4 3' }),
-      svgEl('path', { d: 'M-11,-11 H11 V-3 C11,4 6,9 0,9 C-6,9 -11,4 -11,-3 Z', fill: `url(#${uid}-gold)`, stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }),
-      svgEl('path', { d: 'M-11,-8 H-16 C-16,-2 -14,2 -10,3 M11,-8 H16 C16,-2 14,2 10,3', fill: 'none', stroke: '#facc15', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
-      svgEl('rect', { x: -3.2, y: 8.5, width: 6.4, height: 6.5, fill: '#d97706', stroke: INK, 'stroke-width': 1.8 }),
-      svgEl('rect', { x: -9, y: 14, width: 18, height: 4.5, rx: 2, fill: '#f59e0b', stroke: INK, 'stroke-width': 1.8 }),
-      svgEl('path', { d: 'M-6,-7 Q-5,-1 -2,2', fill: 'none', stroke: '#fffbeb', 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: 0.9 })
+    // Sculpted golden trophy cup centered above arch
+    svgEl('g', { transform: `translate(${x} ${y - 77})` },
+      svgEl('circle', { cx: 0, cy: 0, r: 24, fill: 'rgba(253, 224, 71, 0.28)' }),
+      svgEl('path', { d: 'M-12,-12 H12 V-3 C12,5 6.5,10 0,10 C-6.5,10 -12,5 -12,-3 Z', fill: `url(#${uid}-gold)`, stroke: INK, 'stroke-width': 2.1, 'stroke-linejoin': 'round' }),
+      svgEl('path', { d: 'M-12,-9 H-18 C-18,-2 -15,3 -10.5,4 M12,-9 H18 C18,-2 15,3 10.5,4', fill: 'none', stroke: '#facc15', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
+      svgEl('rect', { x: -3.5, y: 9, width: 7, height: 6.5, fill: '#d97706', stroke: INK, 'stroke-width': 1.7 }),
+      svgEl('rect', { x: -10, y: 15, width: 20, height: 5, rx: 2.2, fill: '#f59e0b', stroke: INK, 'stroke-width': 1.7 }),
+      svgEl('path', { d: 'M-6.5,-7.5 Q-5.5,-1 -2,2.5', fill: 'none', stroke: '#fffbeb', 'stroke-width': 1.9, 'stroke-linecap': 'round', opacity: 0.92 })
     ),
-    // Goal badge label
-    svgEl('rect', { x: x - 34, y: y - 34, width: 68, height: 17, rx: 8.5, fill: INK, stroke: GOLD, 'stroke-width': 1.8 }),
+    // Goal medallion label
+    svgEl('rect', { x: x - 36, y: y - 36, width: 72, height: 18, rx: 9, fill: INK }),
     svgEl('text', {
       x,
-      y: y - 22,
+      y: y - 23.5,
       fill: GOLD,
       'font-size': 10.5,
       'font-weight': 900,
@@ -291,36 +526,38 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
   // Sample smooth path points from bottom-left (0) to top-center (safeGoal)
   const samples = 96;
   const segCount = 48;
+  const trackShoulderSegs = [];
   const trackOutlineSegs = [];
   const trackFillSegs = [];
+  const trackSheenSegs = [];
   const dashPts = [];
   for (let i = 0; i <= samples; i++) {
-    const pt = computeCurvePoint(i / samples, safeGoal);
+    const pt = rawCurvePoint(i / samples);
     dashPts.push(`${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`);
   }
   for (let i = 0; i < segCount; i++) {
     const u0 = i / segCount;
     const u1 = (i + 1) / segCount;
     const um = (u0 + u1) / 2;
-    const p0 = computeCurvePoint(u0, safeGoal);
-    const p1 = computeCurvePoint(u1, safeGoal);
-    const pm = computeCurvePoint(um, safeGoal);
-    const wOut = Math.max(11, 42 * pm.scale);
-    const wFill = Math.max(7, 30 * pm.scale);
+    const p0 = rawCurvePoint(u0);
+    const p1 = rawCurvePoint(u1);
+    const pm = rawCurvePoint(um);
+    const wShoulder = Math.max(15, 50 * pm.scale);
+    const wOut = Math.max(12, 42 * pm.scale);
+    const wFill = Math.max(8, 30 * pm.scale);
+    const wSheen = Math.max(3, 10 * pm.scale);
     const dSeg = `M${p0.x.toFixed(1)},${p0.y.toFixed(1)} L${p1.x.toFixed(1)},${p1.y.toFixed(1)}`;
+    trackShoulderSegs.push(svgEl('path', {
+      d: dSeg, fill: 'none', stroke: '#9a5520', 'stroke-width': wShoulder.toFixed(1), 'stroke-linecap': 'round', opacity: 0.72
+    }));
     trackOutlineSegs.push(svgEl('path', {
-      d: dSeg,
-      fill: 'none',
-      stroke: INK,
-      'stroke-width': wOut.toFixed(1),
-      'stroke-linecap': 'round'
+      d: dSeg, fill: 'none', stroke: INK, 'stroke-width': wOut.toFixed(1), 'stroke-linecap': 'round'
     }));
     trackFillSegs.push(svgEl('path', {
-      d: dSeg,
-      fill: 'none',
-      stroke: '#332458',
-      'stroke-width': wFill.toFixed(1),
-      'stroke-linecap': 'round'
+      d: dSeg, fill: 'none', stroke: '#251b42', 'stroke-width': wFill.toFixed(1), 'stroke-linecap': 'round'
+    }));
+    trackSheenSegs.push(svgEl('path', {
+      d: dSeg, fill: 'none', stroke: '#37295e', 'stroke-width': wSheen.toFixed(1), 'stroke-linecap': 'round', opacity: 0.85
     }));
   }
 
@@ -329,13 +566,13 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
     d: dashPts.join(' '),
     fill: 'none',
     stroke: CREAM,
-    'stroke-width': 2.6,
+    'stroke-width': 2.4,
     'stroke-dasharray': '9 8',
     'stroke-linecap': 'round',
-    opacity: 0.88
+    opacity: 0.9
   });
 
-  // Circular board spaces drawn from horizon (safeGoal) down to foreground (0) for true z-order overlap
+  // Circular 3D extruded medallion spaces drawn horizon -> foreground
   const milestoneStep = safeGoal <= 12 ? 2 : 5;
   const spaces = [];
   for (let km = safeGoal; km >= 0; km--) {
@@ -344,49 +581,56 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
     const isStart = km === 0;
     const isGoal = km === safeGoal;
     const isMilestone = isStart || isGoal || (km % milestoneStep === 0);
-    const strokeW = Math.max(1.8, 3.2 * pt.scale);
+    const strokeW = Math.max(1.5, 2.6 * pt.scale);
 
     const nodeChildren = [
       svgEl('ellipse', {
         cx: pt.x.toFixed(1),
-        cy: (pt.y + 4 * pt.scale).toFixed(1),
-        rx: (pt.r * 1.02).toFixed(1),
+        cy: (pt.y + 5.6 * pt.scale).toFixed(1),
+        rx: (pt.r * 1.06).toFixed(1),
         ry: (pt.r * 0.72).toFixed(1),
-        fill: 'rgba(12, 6, 26, 0.55)'
+        fill: 'rgba(8, 4, 20, 0.56)'
+      }),
+      // 3D extruded coin base rim
+      svgEl('circle', {
+        cx: pt.x.toFixed(1),
+        cy: (pt.y + 3.6 * pt.scale).toFixed(1),
+        r: pt.r.toFixed(1),
+        fill: INK
       }),
       svgEl('circle', {
         cx: pt.x.toFixed(1),
         cy: pt.y.toFixed(1),
         r: pt.r.toFixed(1),
         fill: isGoal ? GOLD : isStart ? '#fef08a' : fillCol,
-        stroke: isMilestone ? '#ffffff' : INK,
-        'stroke-width': (isMilestone ? strokeW * 1.05 : strokeW).toFixed(1)
+        stroke: isMilestone ? '#fffaf0' : INK,
+        'stroke-width': (isMilestone ? strokeW * 1.08 : strokeW * 0.92).toFixed(1)
       }),
       svgEl('circle', {
         cx: pt.x.toFixed(1),
         cy: pt.y.toFixed(1),
-        r: Math.max(4, pt.r - strokeW * 0.9).toFixed(1),
+        r: Math.max(3.8, pt.r - strokeW * 1.0).toFixed(1),
         fill: 'none',
-        stroke: INK,
-        'stroke-width': Math.max(1.1, 1.8 * pt.scale).toFixed(1),
-        opacity: isMilestone ? 0.8 : 0.35
+        stroke: '#fffaf0',
+        'stroke-width': Math.max(0.9, 1.4 * pt.scale).toFixed(1),
+        opacity: isMilestone ? 0.58 : 0.25
       }),
       svgEl('ellipse', {
-        cx: (pt.x - pt.r * 0.24).toFixed(1),
-        cy: (pt.y - pt.r * 0.32).toFixed(1),
-        rx: (pt.r * 0.36).toFixed(1),
+        cx: (pt.x - pt.r * 0.22).toFixed(1),
+        cy: (pt.y - pt.r * 0.34).toFixed(1),
+        rx: (pt.r * 0.38).toFixed(1),
         ry: (pt.r * 0.16).toFixed(1),
         fill: '#ffffff',
-        opacity: 0.34
+        opacity: 0.38
       })
     ];
 
     if (isMilestone) {
       nodeChildren.push(svgEl('text', {
         x: pt.x.toFixed(1),
-        y: (pt.y + Math.max(3, pt.r * 0.32)).toFixed(1),
+        y: (pt.y + Math.max(2.3, pt.r * 0.30)).toFixed(1),
         fill: INK,
-        'font-size': Math.max(8, pt.r * 0.76).toFixed(1),
+        'font-size': Math.max(6.8, pt.r * 0.86).toFixed(1),
         'font-weight': 900,
         'text-anchor': 'middle',
         'font-family': 'Space Mono, monospace'
@@ -395,15 +639,15 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
     spaces.push(svgEl('g', { class: `maraton-map-space ${isMilestone ? 'is-milestone' : ''}`.trim(), 'data-km': String(km) }, ...nodeChildren));
   }
 
-  // Start flag ribbon anchored cleanly below the fanned start tokens
+  // Start checkered mat & borderless ribbon anchored below fanned start tokens
   const startPt = getPoint(0);
   const startRibbon = svgEl('g', { transform: `translate(${(startPt.x - 4).toFixed(1)} ${Math.min(MAP_H - 18, startPt.y + 45).toFixed(1)})` },
-    svgEl('rect', { x: -44, y: -12, width: 88, height: 22, rx: 11, fill: '#fef08a', stroke: INK, 'stroke-width': 2.6 }),
+    svgEl('rect', { x: -46, y: -11, width: 92, height: 22, rx: 11, fill: '#fef08a' }),
     svgEl('text', {
       x: 0,
       y: 3.5,
       fill: INK,
-      'font-size': 11,
+      'font-size': 10.5,
       'font-weight': 900,
       'text-anchor': 'middle',
       'font-family': 'Space Mono, monospace'
@@ -526,31 +770,30 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
     const bx = Math.max(120, Math.min(MAP_W - 120, pt.x));
     const by = Math.max(66, pt.y - 46 * Math.max(0.75, pt.scale));
     const width = Math.max(96, text.length * 10.5 + 32);
-    const badge = svgEl('g', {
-      class: 'maraton-map-burst',
-      transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)})`
-    },
+    const badgeInner = svgEl('g', { class: 'maraton-map-burst' },
       svgEl('rect', {
         x: (-width / 2).toFixed(1),
-        y: -18,
+        y: -16,
         width: width.toFixed(1),
-        height: 36,
-        rx: 18,
-        fill: accentColor,
-        stroke: INK,
-        'stroke-width': 3.5
+        height: 32,
+        rx: 16,
+        fill: accentColor
       }),
       svgEl('text', {
         x: 0,
-        y: 6,
+        y: 5.5,
         fill: accentColor === '#7e22ce' ? '#ffffff' : INK,
-        'font-size': 15.5,
+        'font-size': 15,
         'font-weight': 900,
         'text-anchor': 'middle',
         'font-family': 'Righteous, Fredoka, sans-serif',
         'letter-spacing': '0.5'
       }, text)
     );
+    const badge = svgEl('g', {
+      class: 'maraton-map-burst-wrap',
+      transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)})`
+    }, badgeInner);
     fxLayer.appendChild(badge);
     return badge;
   };
@@ -564,8 +807,10 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
       : `Maratón ${safeGoal} km perspective board map, La Ignorancia at ${igKm} km`
   },
     ...buildBackdropNodes(uid, safeGoal, lang),
+    ...trackShoulderSegs,
     ...trackOutlineSegs,
     ...trackFillSegs,
+    ...trackSheenSegs,
     cuttingLine,
     ...spaces,
     startRibbon,
@@ -597,7 +842,8 @@ function buildMiniStandingsStrip(players, ignorancia, safeGoal, moverId, lang) {
       borderRadius: '999px',
       background: moverId && p.id === moverId ? '#fef08a' : 'rgba(255,255,255,0.1)',
       color: moverId && p.id === moverId ? INK : CREAM,
-      border: `2px solid ${moverId && p.id === moverId ? INK : 'rgba(253,230,138,0.28)'}`,
+      border: '0',
+      boxShadow: moverId && p.id === moverId ? '0 3px 12px rgba(253, 224, 71, 0.45)' : '0 2px 8px rgba(0,0,0,0.3)',
       fontSize: '0.82rem',
       fontWeight: 800,
       whiteSpace: 'nowrap'
@@ -610,7 +856,7 @@ function buildMiniStandingsStrip(players, ignorancia, safeGoal, moverId, lang) {
         blockSize: '10px',
         borderRadius: '999px',
         background: p.color,
-        border: `1.5px solid ${INK}`
+        border: '0'
       }
     }),
     el('span', { text: `${p.name} ${p.km} km` })
@@ -627,7 +873,8 @@ function buildMiniStandingsStrip(players, ignorancia, safeGoal, moverId, lang) {
       borderRadius: '999px',
       background: '#581c87',
       color: '#fef08a',
-      border: `2px solid ${moverId === 'ignorancia' ? GOLD : '#c084fc'}`,
+      border: '0',
+      boxShadow: moverId === 'ignorancia' ? '0 0 14px rgba(192, 132, 252, 0.6)' : '0 2px 8px rgba(0,0,0,0.35)',
       fontSize: '0.82rem',
       fontWeight: 800,
       whiteSpace: 'nowrap'
@@ -780,9 +1027,10 @@ export function showMaratonAdvanceOverlay(st, ctx = {}, opts = {}) {
       gap: '0.35rem',
       padding: '0.45rem 0.9rem',
       borderRadius: '999px',
-      border: `2.5px solid ${GOLD}`,
-      background: '#1e133b',
+      border: '0',
+      background: 'rgba(255, 250, 240, 0.14)',
       color: CREAM,
+      boxShadow: 'none',
       fontWeight: 800
     }
   }, iconLabel('close', mapTr(t, lang, 'maratonCloseMap', 'Close Map', 'Cerrar mapa')));
@@ -820,10 +1068,10 @@ export function showMaratonAdvanceOverlay(st, ctx = {}, opts = {}) {
     style: {
       inlineSize: '100%',
       maxInlineSize: '960px',
-      borderRadius: '22px',
+      borderRadius: '20px',
       overflow: 'hidden',
-      border: `3.5px solid ${GOLD}`,
-      boxShadow: `0 10px 0 ${INK}, 0 22px 48px rgba(0,0,0,0.58)`
+      border: '0',
+      boxShadow: '0 18px 46px rgba(0,0,0,0.62)'
     }
   }, mapApi.svg);
 
@@ -842,10 +1090,10 @@ export function showMaratonAdvanceOverlay(st, ctx = {}, opts = {}) {
       inlineSize: 'min(96vw, 1020px)',
       maxBlockSize: '94vh',
       padding: '0.85rem 1rem',
-      borderRadius: '26px',
-      background: 'linear-gradient(180deg, rgba(20, 12, 54, 0.96) 0%, rgba(7, 36, 28, 0.98) 100%)',
-      border: `3px solid ${GOLD}`,
-      boxShadow: `0 14px 50px rgba(0,0,0,0.72)`,
+      borderRadius: '24px',
+      background: 'linear-gradient(180deg, rgba(18, 8, 43, 0.97) 0%, rgba(5, 36, 28, 0.98) 100%)',
+      border: '0',
+      boxShadow: '0 24px 64px rgba(0,0,0,0.78)',
       overflowY: 'auto'
     }
   }, header, stageWrap, standingsContainer);
@@ -865,8 +1113,7 @@ export function showMaratonAdvanceOverlay(st, ctx = {}, opts = {}) {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '1rem',
-      background: 'radial-gradient(circle at 50% 25%, rgba(88, 28, 135, 0.72) 0%, rgba(9, 6, 22, 0.9) 100%)',
-      backdropFilter: 'blur(6px)',
+      background: 'radial-gradient(circle at 50% 25%, rgba(88, 28, 135, 0.72) 0%, rgba(9, 6, 22, 0.92) 100%)',
       opacity: '0',
       transform: 'scale(1.015)',
       transition: 'opacity 240ms ease, transform 240ms ease'

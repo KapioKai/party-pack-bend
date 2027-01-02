@@ -2437,6 +2437,8 @@
   }
 
   .maraton-map-burst {
+    transform-box: fill-box;
+    transform-origin: center;
     animation: v8-map-burst-pop 340ms var(--ease-bounce-comic, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
   }
 }
