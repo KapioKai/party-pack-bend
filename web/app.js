@@ -1747,7 +1747,6 @@ void createDrawingWidget;
         const isLeader = Boolean(lc.vote_open && lc.leader_game === id && voteCount > 0);
         const title = gameTitle(id, g);
         const badgeText = id === 'maraton' ? t('newBadge') : genreTag(id);
-        const num = String(i + 1).padStart(2, '0');
         const cardUrl = getGameCardArtUrl(id);
         const minP = minPlayersForGame(id);
         const descText = compactPhone ? `${app.lang === 'es' ? meta.desc_es : meta.desc_en} · ${minP}–${asNum(meta.max, 32)}` : '';
@@ -1773,7 +1772,6 @@ void createDrawingWidget;
           },
             el('div', { class: 'game-card-media' },
               artImg,
-              el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: num }),
               el('span', { class: `game-card-badge ${id === 'maraton' ? 'is-new' : ''}`.trim(), text: badgeText }),
               voteBadge
             ),
@@ -1793,7 +1791,6 @@ void createDrawingWidget;
           el('div', { class: 'game-card-head' },
             el('span', { class: 'game-card-icon-box', 'aria-hidden': 'true' }, gameIconSvg(id)),
             el('span', { class: `game-card-badge ${id === 'maraton' ? 'is-new' : ''}`.trim(), text: badgeText }),
-            el('span', { class: 'game-index-tag', dataset: { num }, text: num }),
             voteBadge
           ),
           el('div', { class: 'game-card-body' },
@@ -3104,6 +3101,7 @@ void createDrawingWidget;
         }
         if (isVip) {
           patchPhoneRemoteDeck(st, selGid);
+          patchVipChannelSlider(st, selGid);
         } else {
           const waitCard = document.querySelector('.phone-wait-card');
           if (waitCard && (waitCard.dataset.game !== selGid || waitCard.dataset.lang !== app.lang)) {
@@ -3128,14 +3126,20 @@ void createDrawingWidget;
       if (pCount) pCount.textContent = `${t('playersJoined')} (${players.length} / 32)`;
       const gGrid = document.getElementById('live-games-grid');
       if (gGrid) {
+        let selectedBtn = null;
         gGrid.querySelectorAll('.game-card').forEach((btn) => {
           const isSel = btn.dataset.gameId === selGid;
           btn.classList.toggle('is-selected', isSel);
           btn.classList.toggle('selected', isSel);
           btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
-          const idxTag = btn.querySelector('.game-index-tag');
-          if (idxTag && idxTag.dataset.num) idxTag.textContent = idxTag.dataset.num;
+          if (isSel) selectedBtn = btn;
         });
+        if (ROLE === 'tv' && selGid !== app.lastTvSyncedGame) {
+          app.lastTvSyncedGame = selGid;
+          if (selectedBtn && gGrid.classList.contains('shelf-rail') && typeof selectedBtn.scrollIntoView === 'function') {
+            selectedBtn.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+          }
+        }
       }
       const waitVip = document.getElementById('live-wait-vip');
       if (waitVip) {
@@ -4148,6 +4152,221 @@ void createDrawingWidget;
     return dialog;
   }
 
+  function stepLobbyChannel(delta, st) {
+    const list = normalizeLobbyGames(st && st.view && st.view.games);
+    if (!list.length) return '';
+    const curId = asStr((app.state && app.state.selected_game) || (st && st.selected_game) || 'quip_clash');
+    const idx = Math.max(0, list.findIndex((g) => asStr(g.id) === curId));
+    const next = list[(idx + delta + list.length) % list.length];
+    const nextId = asStr(next && next.id);
+    if (!nextId) return '';
+    sendAction('select_game', { game: nextId });
+    const latestLc = getLobbyCtrl(app.state || st);
+    if (latestLc.preview_game) {
+      app.lastLobbyCtrlSynced.preview_game = nextId;
+      sendAction('lobby_remote', { preview_game: nextId }, { silent: true });
+    }
+    return nextId;
+  }
+
+  function buildVipChannelSlider(games, selGid, st) {
+    const list = normalizeLobbyGames(games);
+    const lc = getLobbyCtrl(st);
+    const curIdx = Math.max(0, list.findIndex((g) => asStr(g.id) === selGid));
+    let programmaticUntil = 0;
+    let isPointerDown = false;
+    let scrollTimer = null;
+
+    const strip = el('div', {
+      id: 'vip-channel-strip',
+      class: 'vip-channel-strip',
+      role: 'region',
+      'aria-roledescription': 'carousel',
+      'aria-label': t('vipSwipeChannels'),
+      dataset: { activeIdx: String(curIdx), activeGame: selGid }
+    });
+
+    const dotsWrap = el('div', { class: 'vip-channel-dots', role: 'tablist', 'aria-label': t('chooseGame') });
+
+    const setActiveVisual = (idx) => {
+      const clamped = Math.max(0, Math.min(list.length - 1, idx));
+      const g = list[clamped];
+      const gid = asStr(g && g.id);
+      strip.dataset.activeIdx = String(clamped);
+      strip.dataset.activeGame = gid;
+      dotsWrap.querySelectorAll('.vip-channel-dot').forEach((d, di) => {
+        const active = di === clamped;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      strip.querySelectorAll('.vip-channel-slide').forEach((sl, si) => {
+        sl.classList.toggle('is-active', si === clamped);
+      });
+      return gid;
+    };
+
+    const selectSlideId = (gid) => {
+      if (!gid) return;
+      const latestSel = asStr((app.state && app.state.selected_game) || '');
+      if (gid === latestSel) return;
+      sendAction('select_game', { game: gid });
+      const latestLc = getLobbyCtrl(app.state || st);
+      if (latestLc.preview_game) {
+        sendAction('lobby_remote', { preview_game: gid }, { silent: true });
+      }
+    };
+
+    const goToSlide = (targetIdx, instant = false, broadcast = true) => {
+      if (!list.length) return;
+      const clamped = ((targetIdx % list.length) + list.length) % list.length;
+      const targetLeft = clamped * Math.max(1, strip.clientWidth || 1);
+      programmaticUntil = Date.now() + 450;
+      const gid = setActiveVisual(clamped);
+      if (typeof strip.scrollTo === 'function') {
+        strip.scrollTo({ left: targetLeft, behavior: (instant || prefersReducedMotion()) ? 'auto' : 'smooth' });
+      } else {
+        strip.scrollLeft = targetLeft;
+      }
+      if (broadcast) selectSlideId(gid);
+    };
+
+    strip._vipGoToGame = (gid, instant = false) => {
+      if (isPointerDown || Date.now() < programmaticUntil) return;
+      const idx = list.findIndex((g) => asStr(g.id) === gid);
+      if (idx < 0) return;
+      const activeIdx = asNum(strip.dataset.activeIdx, -1);
+      if (idx === activeIdx) return;
+      goToSlide(idx, instant, false);
+    };
+
+    const commitSettledScroll = () => {
+      if (Date.now() <= programmaticUntil || isPointerDown) return;
+      const w = Math.max(1, strip.clientWidth || 1);
+      const idx = Math.max(0, Math.min(list.length - 1, Math.round(strip.scrollLeft / w)));
+      const gid = setActiveVisual(idx);
+      selectSlideId(gid);
+    };
+
+    strip.addEventListener('pointerdown', () => { isPointerDown = true; }, { passive: true });
+    strip.addEventListener('touchstart', () => { isPointerDown = true; }, { passive: true });
+    const releasePointer = () => {
+      isPointerDown = false;
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(commitSettledScroll, 120);
+    };
+    strip.addEventListener('pointerup', releasePointer, { passive: true });
+    strip.addEventListener('pointercancel', releasePointer, { passive: true });
+    strip.addEventListener('touchend', releasePointer, { passive: true });
+    strip.addEventListener('scroll', () => {
+      if (Date.now() <= programmaticUntil) return;
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(commitSettledScroll, 120);
+    }, { passive: true });
+    strip.addEventListener('scrollend', commitSettledScroll, { passive: true });
+
+    list.forEach((g, i) => {
+      const id = asStr(g.id);
+      const styleKey = GAME_STYLE_MAP[id] || 'cartoon';
+      const title = gameTitle(id, g);
+      const artUrl = getGameCardArtUrl(id);
+      const voteCount = lc.vote_open ? asNum(lc.counts && lc.counts[id], 0) : 0;
+      const isLeader = Boolean(lc.vote_open && lc.leader_game === id && voteCount > 0);
+      const artImg = artUrl ? el('img', { class: 'vip-channel-art', src: artUrl, alt: '', decoding: 'sync', loading: 'eager' }) : null;
+      if (artImg && (id === 'dream_deck' || id === 'maraton')) {
+        const localFallback = assetUrl(id === 'maraton' ? '/maraton_art/lobby_card.svg' : '/dream_cards/lobby_card.svg');
+        artImg.addEventListener('error', () => {
+          if (!artImg.dataset.fellBackLocal) { artImg.dataset.fellBackLocal = '1'; artImg.setAttribute('src', localFallback); }
+        }, { once: true });
+      }
+      strip.appendChild(
+        el('div', {
+          class: `vip-channel-slide ${i === curIdx ? 'is-active' : ''} ${isLeader ? 'is-vote-leader' : ''}`.trim(),
+          dataset: { gameId: id, style: styleKey }
+        },
+          artImg,
+          el('div', { class: 'vip-channel-scrim', 'aria-hidden': 'true' }),
+          el('span', { class: 'tile-vote-badge vip-channel-vote-badge', hidden: voteCount <= 0, text: voteCount > 0 ? String(voteCount) : '' }),
+          el('div', { class: 'vip-channel-overlay' },
+            buildLobbyTitleLogo(id, title, 'is-vip-slide'),
+            el('div', { class: 'vip-channel-meta' },
+              el('span', { class: 'pill pill-teal vip-channel-genre', text: genreTag(id) }),
+              el('span', { class: 'vip-channel-hook', text: gameHook(id) })
+            )
+          )
+        )
+      );
+      dotsWrap.appendChild(
+        el('button', {
+          type: 'button',
+          class: `vip-channel-dot ${i === curIdx ? 'is-active' : ''}`.trim(),
+          role: 'tab',
+          'aria-selected': i === curIdx ? 'true' : 'false',
+          'aria-label': title,
+          dataset: { gameId: id },
+          onClick: () => goToSlide(i, false, true)
+        })
+      );
+    });
+
+    const prevBtn = el('button', {
+      type: 'button',
+      id: 'vip-chan-prev',
+      class: 'vip-chan-nav is-prev as-press',
+      'aria-label': t('prevChannel'),
+      onClick: () => goToSlide(asNum(strip.dataset.activeIdx, curIdx) - 1, false, true)
+    }, buildChevronSvg('left', 18));
+
+    const nextBtn = el('button', {
+      type: 'button',
+      id: 'vip-chan-next',
+      class: 'vip-chan-nav is-next as-press',
+      'aria-label': t('nextChannel'),
+      onClick: () => goToSlide(asNum(strip.dataset.activeIdx, curIdx) + 1, false, true)
+    }, buildChevronSvg('right', 18));
+
+    const root = el('div', { class: 'vip-channel-slider' },
+      el('div', { class: 'vip-channel-head' },
+        el('span', { class: 'vip-channel-label', text: t('vipSwipeChannels') }),
+        dotsWrap
+      ),
+      el('div', { class: 'vip-channel-stage' },
+        prevBtn,
+        strip,
+        nextBtn
+      )
+    );
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        if (strip.clientWidth > 0 && curIdx > 0) {
+          programmaticUntil = Date.now() + 260;
+          strip.scrollLeft = curIdx * strip.clientWidth;
+        }
+      });
+    }
+    return root;
+  }
+
+  function patchVipChannelSlider(st, selGid) {
+    const strip = document.getElementById('vip-channel-strip');
+    if (!strip) return;
+    const lc = getLobbyCtrl(st);
+    strip.querySelectorAll('.vip-channel-slide').forEach((sl) => {
+      const gid = asStr(sl.dataset.gameId);
+      const count = lc.vote_open ? asNum(lc.counts && lc.counts[gid], 0) : 0;
+      const isLeader = Boolean(lc.vote_open && lc.leader_game === gid && count > 0);
+      sl.classList.toggle('is-vote-leader', isLeader);
+      const badge = sl.querySelector('.tile-vote-badge');
+      if (badge) {
+        badge.hidden = count <= 0;
+        badge.textContent = count > 0 ? String(count) : '';
+      }
+    });
+    if (typeof strip._vipGoToGame === 'function') {
+      strip._vipGoToGame(selGid, false);
+    }
+  }
+
   function openWiiChannelModal(id, st, fromRemote = false) {
     const gid = GAME_META[id] ? id : 'quip_clash';
     app.wiiModalGame = gid;
@@ -4177,6 +4396,26 @@ void createDrawingWidget;
       el('div', { class: 'wii-modal-card' },
         artImg,
         el('div', { class: 'wii-modal-scrim', 'aria-hidden': 'true' }),
+        el('button', {
+          type: 'button',
+          id: 'wii-modal-prev-btn',
+          class: 'wii-modal-nav is-prev as-press',
+          'aria-label': t('prevChannel'),
+          onClick: () => {
+            const nextId = stepLobbyChannel(-1, app.state || st);
+            if (nextId) openWiiChannelModal(nextId, app.state || st, true);
+          }
+        }, buildChevronSvg('left', 22)),
+        el('button', {
+          type: 'button',
+          id: 'wii-modal-next-btn',
+          class: 'wii-modal-nav is-next as-press',
+          'aria-label': t('nextChannel'),
+          onClick: () => {
+            const nextId = stepLobbyChannel(1, app.state || st);
+            if (nextId) openWiiChannelModal(nextId, app.state || st, true);
+          }
+        }, buildChevronSvg('right', 22)),
         el('div', { class: 'wii-modal-content' },
           el('div', { class: 'wii-modal-badges' },
             gid === 'maraton' ? el('span', { class: 'pill pill-amber', text: t('newBadge') }) : null,
@@ -4220,7 +4459,6 @@ void createDrawingWidget;
     const voteCount = lc.vote_open ? asNum(lc.counts && lc.counts[id], 0) : 0;
     const isLeader = Boolean(lc.vote_open && lc.leader_game === id && voteCount > 0);
     const title = gameTitle(id, g);
-    const num = String(i + 1).padStart(2, '0');
     const cardUrl = getGameCardArtUrl(id);
     const artImg = cardUrl ? el('img', { class: 'game-card-art', src: cardUrl, alt: '', decoding: 'sync', loading: 'eager' }) : null;
     if (artImg && (id === 'dream_deck' || id === 'maraton')) {
@@ -4239,7 +4477,6 @@ void createDrawingWidget;
     },
       artImg,
       el('div', { class: 'wii-channel-top' },
-        el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: num }),
         el('span', { class: 'tile-vote-badge', hidden: voteCount <= 0, text: voteCount > 0 ? String(voteCount) : '' }),
         id === 'maraton' ? el('span', { class: 'game-card-badge is-new', text: t('newBadge') }) : null
       ),
@@ -4493,8 +4730,7 @@ void createDrawingWidget;
           el('div', { class: 'hub-header' },
             el('div', { class: 'hub-brand-cluster' },
               el('div', { class: 'hub-pack-crest' }, buildPackCrestSvg(app.lang)),
-              el('span', { class: 'on-air-badge' }, el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }), t('onAir')),
-              el('p', { class: 'hub-tagline', text: t('lobbyTag') })
+              el('span', { class: 'on-air-badge' }, el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }), t('onAir'))
             ),
             el('div', { class: 'tv-lobby-actions' }, viewBtn, studioBtn, langBtn, audioBtn, musicBtn, voiceBtn)
           ),
@@ -4768,6 +5004,7 @@ void createDrawingWidget;
               el('span', { class: 'pill pill-amber' }, iconLabel('crown', t('youAreVip'), { size: 14 })),
               el('button', { type: 'button', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }))
             ),
+            buildVipChannelSlider(st.view && st.view.games, selGid, st),
             remoteDeck,
             resumeBanner,
             CustomStudio.buildLobbyControls(st, selGid, true, false),

@@ -210,7 +210,9 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
                 assert eng_title.lower() in txt_es.lower(), f"Missing English game title '{eng_title}' in ES mode: {txt_es}"
             assert "Duelo de Ingenio" not in txt_es and "Sabotaje de Diapositivas" not in txt_es, f"Translated game title leaked: {txt_es}"
             assert "EN VIVO" in tv.locator("body").inner_text(), "Spanish UI chrome missing"
-            print("PASS: All 12 new matte cards loaded + English game names preserved in ES-MX mode")
+            clean_counts = tv.evaluate("() => ({ idx: document.querySelectorAll('.game-index-tag').length, tag: document.querySelectorAll('.hub-tagline').length })")
+            assert clean_counts == {"idx": 0, "tag": 0}, f"Expected zero card numbers and zero hub tagline: {clean_counts}"
+            print("PASS: All 12 new matte cards loaded + English game names preserved in ES-MX mode + zero card numbers/tagline")
 
             # VIP remote controls TV lobby
             act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"view": "shelf"})
@@ -235,12 +237,25 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             assert lc["vote_open"] is True and lc["leader_game"] == "doodle_duel" and lc["leader_votes"] == 2 and lc["total_votes"] == 3, f"Bad lobby_ctrl: {lc}"
             tv.wait_for_selector(".lobby-vote-banner", timeout=6000)
             tv.wait_for_selector(".game-card.is-vote-leader[data-game-id='doodle_duel']", timeout=6000)
-            # Phone VIP & Guest UI checks
+            # Phone VIP & Guest UI checks + live slidable channel carousel sync
             ph_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             ph_vip = ph_ctx.new_page()
             ph_vip.add_init_script(f"sessionStorage.setItem('partyPackBend.session', {json.dumps(json.dumps({'room':r_lob,'player_id':ps[0]['id'],'token':ps[0]['token'],'name':ps[0]['name']}))});")
             ph_vip.goto(f"{base}/", wait_until="domcontentloaded")
             ph_vip.wait_for_selector(".phone-tv-remote", timeout=8000)
+            ph_vip.wait_for_selector("#vip-channel-strip", timeout=8000)
+            slide_cnt = ph_vip.locator("#vip-channel-strip .vip-channel-slide").count()
+            assert slide_cnt == 12, f"Expected 12 VIP channel slides, got {slide_cnt}"
+            ph_vip.click("#vip-chan-next")
+            tv.wait_for_selector(".game-card.is-selected[data-game-id='vibe_scale']", timeout=6000)
+            ph_vip.wait_for_timeout(520)
+            ph_vip.evaluate("""() => {
+              const s = document.getElementById('vip-channel-strip');
+              s.scrollTo({ left: s.clientWidth * 4, behavior: 'instant' });
+              s.dispatchEvent(new Event('scrollend'));
+            }""")
+            tv.wait_for_selector(".game-card.is-selected[data-game-id='slide_sabotage']", timeout=6000)
+            print("PASS: VIP Phone slidable channel carousel (12 slides, #vip-chan-next + swipe scrollend -> TV live sync)")
             ph_guest = ph_ctx.new_page()
             ph_guest.add_init_script(f"sessionStorage.setItem('partyPackBend.session', {json.dumps(json.dumps({'room':r_lob,'player_id':ps[1]['id'],'token':ps[1]['token'],'name':ps[1]['name']}))});")
             ph_guest.goto(f"{base}/", wait_until="domcontentloaded")

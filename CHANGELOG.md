@@ -2,6 +2,12 @@
 
 All notable changes to **Party Pack Bend** from `v1.0.0` through `v8.0.0`. Entries reflect actual repository history (`git log`).
 
+## [8.0.2] - 2027-01-02
+
+- **Cleaner Lobby Cards & Header:** Removed numeric index badges (`01`–`12`) from all TV and Phone lobby cards and removed the redundant lobby tagline (`"12 original offline party games..."` / `"12 juegos originales..."`) from the TV header. Right-aligned top-corner badges (`NUEVO` / vote counts).
+- **Slidable VIP Phone Channel Carousel & Live TV Sync:** Added a native scroll-snap horizontal carousel (`#vip-channel-strip`) inside the VIP phone card with touch swipe, prev/next arrows, 12-dot indicators, and live sync to the TV (Wii Channels selection highlight, Stage Shelf auto-scroll, and live zoomed preview switching). Added prev/next channel buttons to the zoomed TV channel modal (`#wii-modal-prev-btn` / `#wii-modal-next-btn`).
+- **Cache Bust & Verification:** Added `vipSwipeChannels`/`prevChannel`/`nextChannel` (`553/553` EN/ES parity), bumped `style.css`/`app.js` queries to `?v=10`, and extended `tests/verify_v8_vip_maraton_vibe_perf.py` to verify zero card numbers/tagline and live swipe + arrow sync.
+
 ## [8.0.1] - 2027-01-02
 
 - **Stylized SVG Lobby Titles:** Replaced plain-text game titles on all four lobby surfaces — TV Wii Channels 4×3 grid, TV Stage Shelf carousel rail, Phone VIP game picker, and Phone Guest game-vote grid — with each game's custom stylized SVG wordmark (`buildGameLogoSvg`) while preserving screen-reader labels via `.visually-hidden`.
