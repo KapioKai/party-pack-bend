@@ -2179,6 +2179,40 @@ def verify_music(base_url: str) -> None:
     log(f"Studio music security OK ({len(bad_paths)} invalid/traversal routes returned 404)")
 
 
+def verify_lyria_music(base_url: str) -> None:
+    loops = (
+        "lobby", "quip_clash", "bluffalo", "doodle_duel", "vibe_scale",
+        "slide_sabotage", "clue_babble", "flea_market", "housemate_chaos",
+        "sort_sprint", "chores_from_hell", "dream_deck", "maraton", "podium",
+    )
+    stings = (
+        "quip_slam", "truth_choir", "ko_bell", "podium_fanfare",
+        "ignorancia_trombone", "tv_signal_lock", "gavel_sold", "boomerang_twist",
+    )
+    rel_paths = [f"{name}.mp3" for name in loops] + [f"stings/{name}.mp3" for name in stings]
+    total_bytes = 0
+    for rel in rel_paths:
+        disk_path = ROOT_DIR / "web" / "assets" / "music_lyria" / rel
+        if not disk_path.is_file():
+            raise VerificationError(f"Missing Lyria music file: {disk_path}")
+        expected = disk_path.read_bytes()
+        magic_ok = expected[:3] == b"ID3" or (len(expected) >= 2 and expected[0] == 0xFF and (expected[1] & 0xE0) == 0xE0)
+        if not magic_ok:
+            raise VerificationError(f"Invalid MP3 header in {disk_path}: {expected[:4]!r}")
+
+        url_path = f"/assets/music_lyria/{rel}"
+        status, headers, body = _fetch_http_raw(base_url, url_path)
+        if status != 200:
+            raise VerificationError(f"{url_path} returned HTTP {status}")
+        ct = str(headers.get("Content-Type", ""))
+        if "audio/mpeg" not in ct.lower():
+            raise VerificationError(f"{url_path} unexpected Content-Type {ct!r}")
+        if len(body) != len(expected) or body != expected:
+            raise VerificationError(f"{url_path} byte mismatch ({len(body)} != {len(expected)})")
+        total_bytes += len(body)
+    log(f"Lyria music OK ({len(loops)} loops + {len(stings)} stings, {total_bytes // 1024} KB total, audio/mpeg)")
+
+
 def verify_32_player_scaling(api: ApiClient) -> str:
     log("Testing 32-player room scaling (join 32, reject 33rd, start maraton/dream_deck/quip_clash)...")
     room = api.create_room("es")
@@ -2821,6 +2855,7 @@ def main() -> int:
         verify_maraton_art(base_url)
         verify_models(base_url)
         verify_music(base_url)
+        verify_lyria_music(base_url)
 
         for game_id in games:
             run_game_match(api, game_id, decks)

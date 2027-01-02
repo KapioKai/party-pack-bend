@@ -4,6 +4,7 @@ import { iconSvg } from './icons.js';
 
 export const MAX_DRAWING_BYTES = 9800;
 export const DRAW_LOGICAL_SIZE = 320;
+export const ERASER_COLOR_IDX = 99;
 export const INK_COLORS = [
   '#181330',
   '#ff3e6c',
@@ -69,15 +70,19 @@ export function parseDrawingJson(jsonStr) {
   }
 }
 
-function paintLayer(ctx, strokes, isContour, sx, sy, sw, getBendUI) {
+function paintLayer(ctx, strokes, isContour, sx, sy, sw, getBendUI, transparent = false) {
   if (!Array.isArray(strokes) || !strokes.length) return;
   for (let k = 0; k < strokes.length; k++) {
     const stroke = strokes[k];
     if (!Array.isArray(stroke) || stroke.length < 4) continue;
-    const colorIdx = Math.max(0, Math.min(INK_COLORS.length - 1, stroke[0] | 0));
+    const rawIdx = stroke[0] | 0;
+    const isEraser = rawIdx === ERASER_COLOR_IDX || rawIdx === -1;
+    const colorIdx = isEraser ? 0 : Math.max(0, Math.min(INK_COLORS.length - 1, rawIdx));
     const widthIdx = Math.max(0, Math.min(2, stroke[1] | 0));
-    const color = INK_COLORS[colorIdx];
-    const lw = getBrushWidth(isContour, widthIdx, getBendUI) * sw;
+    const color = isEraser ? '#ffffff' : INK_COLORS[colorIdx];
+    const lw = getBrushWidth(isContour, widthIdx, getBendUI) * sw * (isEraser ? 1.35 : 1);
+    ctx.save();
+    if (isEraser && transparent) ctx.globalCompositeOperation = 'destination-out';
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
     ctx.lineWidth = lw;
@@ -93,6 +98,7 @@ function paintLayer(ctx, strokes, isContour, sx, sy, sw, getBendUI) {
       }
       ctx.stroke();
     }
+    ctx.restore();
   }
 }
 
@@ -128,8 +134,8 @@ export function paintDrawing(canvas, parsed, getBendUI, opts = {}) {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   // Always paint Fill (bg under-layer) first, then Contour (s top-layer)
-  paintLayer(ctx, bg, false, s, s, s, getBendUI);
-  paintLayer(ctx, fg, true, s, s, s, getBendUI);
+  paintLayer(ctx, bg, false, s, s, s, getBendUI, transparent);
+  paintLayer(ctx, fg, true, s, s, s, getBendUI, transparent);
   ctx.restore();
 }
 
@@ -217,6 +223,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
   let widthIdx = existing && Number.isFinite(existing.widthIdx)
     ? Math.max(0, Math.min(2, existing.widthIdx | 0))
     : 1;
+  let eraserMode = false;
   let activeStroke = null;
   let lastX = 0;
   let lastY = 0;
@@ -285,9 +292,9 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       const sz = previewDotFor(isContour, i);
       widthDots[i].style.inlineSize = `${sz}px`;
       widthDots[i].style.blockSize = `${sz}px`;
-      widthDots[i].style.backgroundColor = INK_COLORS[colorIdx];
-      widthDots[i].style.border = '0';
-      widthDots[i].style.boxShadow = colorIdx === INK_COLORS.length - 1 ? '0 0 0 1.5px rgba(24, 19, 48, 0.4)' : 'none';
+      widthDots[i].style.backgroundColor = eraserMode ? '#cbd5e1' : INK_COLORS[colorIdx];
+      widthDots[i].style.border = eraserMode ? '1.5px dashed #334155' : '0';
+      widthDots[i].style.boxShadow = !eraserMode && colorIdx === INK_COLORS.length - 1 ? '0 0 0 1.5px rgba(24, 19, 48, 0.4)' : 'none';
     }
     colorsDot.style.backgroundColor = INK_COLORS[colorIdx];
     colorsDot.style.border = '0';
@@ -320,6 +327,10 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       ? translate('inkFull')
       : translate('canvasBudget', { used: usedKb, max: maxKb });
     budgetText.className = inkFull ? 'field-error draw-budget-text' : 'small-note draw-budget-text';
+    if (fullscreen) {
+      budgetText.hidden = !inkFull && pct < 70;
+      budgetBar.hidden = !inkFull && pct < 70;
+    }
     flipBtn.disabled = isEmpty();
     undoBtn.disabled = history.length === 0;
     clearLayerBtn.disabled = (activeLayer === 'bg' ? bgStrokes.length : fgStrokes.length) === 0;
@@ -421,7 +432,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
     }
     try { canvas.setPointerCapture(ev.pointerId); } catch {}
     const [x, y] = getLogicalPt(ev);
-    activeStroke = [colorIdx, widthIdx, x, y];
+    activeStroke = [eraserMode ? ERASER_COLOR_IDX : colorIdx, widthIdx, x, y];
     const targetArr = activeLayer === 'bg' ? bgStrokes : fgStrokes;
     targetArr.push(activeStroke);
     history.push(activeLayer);
@@ -471,6 +482,21 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
   canvas.addEventListener('pointerup', endStroke);
   canvas.addEventListener('pointercancel', endStroke);
 
+  const eraserBtn = el('button', {
+    type: 'button',
+    class: `btn btn-secondary btn-chip draw-eraser-btn${fullscreen ? ' is-fs-btn' : ''}`,
+    'aria-label': translate('canvasEraser') || 'Eraser',
+    'aria-pressed': 'false',
+    onClick: () => {
+      eraserMode = !eraserMode;
+      eraserBtn.setAttribute('aria-pressed', eraserMode ? 'true' : 'false');
+      eraserBtn.classList.toggle('is-active', eraserMode);
+      swatchBtns.forEach((sb, bi) => sb.setAttribute('aria-pressed', !eraserMode && bi === colorIdx ? 'true' : 'false'));
+      updateWidthDots();
+      playSfx('brush_pop');
+    }
+  }, buildIconBtnChildren('eraser', translate('canvasEraser') || 'Erase', 15, fullscreen));
+
   const swatchBtns = INK_COLORS.map((hex, i) => {
     const isWhite = hex.toLowerCase() === '#ffffff';
     return el('button', {
@@ -484,6 +510,9 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       },
       onClick: () => {
         colorIdx = i;
+        eraserMode = false;
+        eraserBtn.setAttribute('aria-pressed', 'false');
+        eraserBtn.classList.remove('is-active');
         swatchBtns.forEach((sb, bi) => sb.setAttribute('aria-pressed', bi === colorIdx ? 'true' : 'false'));
         updateWidthDots();
         saveDraft();
@@ -592,6 +621,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
 
   const widthRow = el('div', { class: 'width-row', role: 'group', 'aria-label': translate('canvasBrushSize') },
     widthBtns,
+    fullscreen ? null : eraserBtn,
     fullscreen ? null : flipBtn,
     fullscreen ? null : undoBtn,
     fullscreen ? null : clearLayerBtn,
@@ -660,6 +690,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       layerRow,
       fillBtn,
       contourBtn,
+      eraserBtn,
       swatchRow,
       paletteRow,
       colorsBtn,

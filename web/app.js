@@ -764,10 +764,15 @@ void createDrawingWidget;
           if (opts.onError) opts.onError(res.data, msg);
           else showToast(msg, 'error');
         }
-        if (res.data.error === 'TRUTH_REJECTED' && opts.shakeTarget) {
-          opts.shakeTarget.classList.remove('is-shaking');
-          void opts.shakeTarget.offsetWidth;
-          opts.shakeTarget.classList.add('is-shaking');
+        if (res.data.error === 'TRUTH_REJECTED') {
+          if (typeof AudioEngine !== 'undefined' && typeof AudioEngine.playSfx === 'function') {
+            AudioEngine.playSfx('clue_chime');
+          }
+          if (opts.shakeTarget) {
+            opts.shakeTarget.classList.remove('is-shaking');
+            void opts.shakeTarget.offsetWidth;
+            opts.shakeTarget.classList.add('is-shaking');
+          }
         } else if (!opts.silent && kind !== 'leave_room') {
           app.version = 0;
           schedulePoll(30);
@@ -2831,7 +2836,7 @@ void createDrawingWidget;
         : (info.votes > 0 && info.need > 1
           ? tf('votePauseCount', 'Vote Pause ({n}/{need})', 'Votar Pausa ({n}/{need})', { n: info.votes, need: info.need })
           : tf('pauseBtn', 'Pause', 'Pausa'));
-      replaceChildrenSafe(tvBtn, info.paused ? buildPlayIconSvg(14) : buildPauseIconSvg(14), el('span', { text: lbl }));
+      replaceChildrenSafe(tvBtn, el('span', { class: 'ui-icon-label' }, info.paused ? buildPlayIconSvg(14) : buildPauseIconSvg(14), el('span', { text: lbl })));
       tvBtn.setAttribute('aria-pressed', info.paused ? 'true' : 'false');
       tvBtn.setAttribute('aria-label', lbl);
       tvBtn.classList.toggle('is-paused', info.paused);
@@ -2850,7 +2855,7 @@ void createDrawingWidget;
       } else {
         lbl = tf('pauseBtn', 'Pause', 'Pausa');
       }
-      replaceChildrenSafe(phoneBtn, info.paused ? buildPlayIconSvg(13) : buildPauseIconSvg(13), el('span', { text: lbl }));
+      replaceChildrenSafe(phoneBtn, el('span', { class: 'ui-icon-label' }, info.paused ? buildPlayIconSvg(13) : buildPauseIconSvg(13), el('span', { text: lbl })));
       phoneBtn.setAttribute('aria-pressed', info.paused ? 'true' : 'false');
       phoneBtn.setAttribute('aria-label', lbl);
       phoneBtn.classList.toggle('is-paused', info.paused);
@@ -3365,9 +3370,30 @@ void createDrawingWidget;
           node.classList.add(cls);
           setTimeout(() => { node.classList.remove(cls); }, 650);
         };
+        if (lc > prevVotes.c || lr > prevVotes.r) {
+          if (typeof AudioEngine !== 'undefined' && typeof AudioEngine.playSfx === 'function') {
+            AudioEngine.playSfx('quip_slam');
+          }
+          const ringEl = bar.closest('.dd-ring');
+          if (ringEl && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            ringEl.classList.remove('is-impact-shake');
+            void ringEl.offsetWidth;
+            ringEl.classList.add('is-impact-shake');
+            setTimeout(() => ringEl.classList.remove('is-impact-shake'), 320);
+          }
+        }
         if (lc > prevVotes.c) { popClass('dd-sprite-champ', 'is-flexing'); popClass('dd-sprite-chall', 'is-rattled'); }
         else if (lr > prevVotes.r) { popClass('dd-sprite-chall', 'is-flexing'); popClass('dd-sprite-champ', 'is-rattled'); }
         app.ddLastVotes = { c: lc, r: lr };
+      }
+    }
+
+    if (gid === 'vibe_scale' && ph === 'guess') {
+      const gcEl = document.getElementById('vs-author-guess-count');
+      if (gcEl) {
+        const gc = asNum(v.guess_count, 0);
+        const ev = asNum(v.eligible_voters, Math.max(0, asArr(st.players).length - 1));
+        gcEl.textContent = `${gc} / ${ev}`;
       }
     }
 
@@ -3581,6 +3607,15 @@ void createDrawingWidget;
       fsAudioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
       fsAudioBtn.setAttribute('aria-label', muted ? t('audioOff') : t('audioOn'));
     }
+    if (ROLE === 'player' && st && typeof app.activeDrawAutoSubmit === 'function') {
+      const me = getMe(st);
+      const ms = asNum(st.timer_ms);
+      if (!(me && me.submitted) && ms > 0 && ms <= 700) {
+        const fn = app.activeDrawAutoSubmit;
+        app.activeDrawAutoSubmit = null;
+        try { fn(); } catch {}
+      }
+    }
   }
 
   function updateAudioControlButtons() {
@@ -3616,11 +3651,13 @@ void createDrawingWidget;
     if (musicPackBtn) {
       musicPackBtn.textContent = packLabel;
       musicPackBtn.setAttribute('aria-label', packTitle);
+      musicPackBtn.dataset.muted = musicMuted ? '1' : '0';
     }
     const lobbyMusicPackBtn = document.getElementById('tv-lobby-music-pack-btn');
     if (lobbyMusicPackBtn) {
       lobbyMusicPackBtn.textContent = packLabel;
       lobbyMusicPackBtn.setAttribute('aria-label', packTitle);
+      lobbyMusicPackBtn.dataset.muted = musicMuted ? '1' : '0';
     }
     const phoneAudioBtn = document.getElementById('phone-audio-btn');
     if (phoneAudioBtn) {
@@ -3824,8 +3861,8 @@ void createDrawingWidget;
             svgEl('stop', { offset: '100%', 'stop-color': '#38bdf8', 'stop-opacity': '0' })
           ),
           svgEl('radialGradient', { id: 'dd-pool-r-grad', cx: '50%', cy: '50%', r: '50%' },
-            svgEl('stop', { offset: '0%', 'stop-color': '#fda4af', 'stop-opacity': '0.58' }),
-            svgEl('stop', { offset: '52%', 'stop-color': '#fb7185', 'stop-opacity': '0.26' }),
+            svgEl('stop', { offset: '0%', 'stop-color': '#fda4af', 'stop-opacity': '0.38' }),
+            svgEl('stop', { offset: '52%', 'stop-color': '#fb7185', 'stop-opacity': '0.16' }),
             svgEl('stop', { offset: '100%', 'stop-color': '#fb7185', 'stop-opacity': '0' })
           )
         ),
@@ -3834,22 +3871,22 @@ void createDrawingWidget;
         svgEl('g', { class: 'scenery-spot-l', style: 'transform-origin: 110px 0px;' },
           svgEl('polygon', { points: '52,-20 168,-20 710,740 270,740', fill: 'url(#dd-beam-l-grad)' }),
           svgEl('polygon', { points: '86,-20 134,-20 575,740 405,740', fill: '#bae6fd', opacity: 0.2 }),
-          svgEl('line', { x1: 52, y1: -20, x2: 270, y2: 740, stroke: '#e0f2fe', 'stroke-width': 2.2, opacity: 0.34 }),
-          svgEl('line', { x1: 168, y1: -20, x2: 710, y2: 740, stroke: '#e0f2fe', 'stroke-width': 2.2, opacity: 0.34 })
+          svgEl('line', { x1: 52, y1: -20, x2: 270, y2: 740, stroke: '#e0f2fe', 'stroke-width': 2.2, opacity: 0.3 }),
+          svgEl('line', { x1: 168, y1: -20, x2: 710, y2: 740, stroke: '#e0f2fe', 'stroke-width': 2.2, opacity: 0.3 })
         ),
         svgEl('g', { class: 'scenery-spot-r', style: 'transform-origin: 1170px 0px;' },
-          svgEl('polygon', { points: '1112,-20 1228,-20 1010,740 570,740', fill: 'url(#dd-beam-r-grad)' }),
-          svgEl('polygon', { points: '1146,-20 1194,-20 875,740 705,740', fill: '#fecdd3', opacity: 0.2 }),
-          svgEl('line', { x1: 1112, y1: -20, x2: 570, y2: 740, stroke: '#ffe4e6', 'stroke-width': 2.2, opacity: 0.34 }),
-          svgEl('line', { x1: 1228, y1: -20, x2: 1010, y2: 740, stroke: '#ffe4e6', 'stroke-width': 2.2, opacity: 0.34 })
+          svgEl('polygon', { points: '1112,-20 1228,-20 1010,740 570,740', fill: 'url(#dd-beam-r-grad)', opacity: 0.72 }),
+          svgEl('polygon', { points: '1146,-20 1194,-20 875,740 705,740', fill: '#fecdd3', opacity: 0.14 }),
+          svgEl('line', { x1: 1112, y1: -20, x2: 570, y2: 740, stroke: '#ffe4e6', 'stroke-width': 2, opacity: 0.22 }),
+          svgEl('line', { x1: 1228, y1: -20, x2: 1010, y2: 740, stroke: '#ffe4e6', 'stroke-width': 2, opacity: 0.22 })
         ),
         // Soft glowing animated arena floor spotlight pools
         svgEl('ellipse', { class: 'scenery-spot-pool-l', cx: 390, cy: 616, rx: 220, ry: 52, fill: 'url(#dd-pool-l-grad)' }),
         svgEl('ellipse', { class: 'scenery-spot-pool-r', cx: 890, cy: 616, rx: 220, ry: 52, fill: 'url(#dd-pool-r-grad)' }),
-        // Wrestling ring turnbuckle ropes along left & right edges
-        svgEl('line', { x1: 0, y1: 180, x2: 1280, y2: 180, stroke: '#ffffff', 'stroke-width': 3, opacity: 0.16 }),
-        svgEl('line', { x1: 0, y1: 310, x2: 1280, y2: 310, stroke: '#ff2d6f', 'stroke-width': 3, opacity: 0.18 }),
-        svgEl('line', { x1: 0, y1: 440, x2: 1280, y2: 440, stroke: '#38bdf8', 'stroke-width': 3, opacity: 0.18 }),
+        // Wrestling ring turnbuckle ropes placed below the title band
+        svgEl('line', { x1: 0, y1: 240, x2: 1280, y2: 240, stroke: '#ffffff', 'stroke-width': 2.5, opacity: 0.10 }),
+        svgEl('line', { x1: 0, y1: 370, x2: 1280, y2: 370, stroke: '#ff2d6f', 'stroke-width': 2.5, opacity: 0.10 }),
+        svgEl('line', { x1: 0, y1: 500, x2: 1280, y2: 500, stroke: '#38bdf8', 'stroke-width': 2.5, opacity: 0.10 }),
         // Roaring wrestling crowd silhouettes along bottom edge
         svgEl('path', {
           d: 'M0,720 L0,645 Q28,622 46,648 Q70,618 98,645 L108,595 L122,595 L126,648 Q158,615 186,646 Q216,620 246,650 Q278,618 310,648 L314,610 L328,610 L336,652 Q382,626 420,656 Q466,628 504,658 Q554,624 598,658 Q640,626 688,658 Q736,624 780,658 Q830,628 874,656 Q914,624 958,650 L968,604 L982,604 L992,650 Q1034,620 1072,648 Q1112,618 1148,648 L1162,586 L1188,586 L1192,642 Q1226,618 1256,645 L1280,636 L1280,720 Z',
@@ -5066,7 +5103,7 @@ void createDrawingWidget;
       const bb = document.getElementById('tv-brand-badge');
       if (bb && bb.dataset.gameId !== gid) {
         bb.dataset.gameId = gid;
-        replaceChildrenSafe(bb, gameIconSvg(gid), el('span', { class: 'brand-pack-tag', text: PACK_TAGS[gid] || 'PARTY' }));
+        replaceChildrenSafe(bb, gameIconSvg(gid));
       }
       const gt = document.getElementById('tv-game-title');
       if (gt && (gt.dataset.logoGame !== gid || gt.dataset.logoLang !== app.lang)) {
@@ -5363,9 +5400,16 @@ void createDrawingWidget;
     updatePhoneTopbar(st);
     syncPauseOverlay(st);
 
+    const likedScope = `${app.room}|${isLobby ? 'lobby' : gid}|${asNum(st.round)}`;
+    if (app.likedScopeKey !== likedScope) {
+      app.likedIds = Object.create(null);
+      app.likedScopeKey = likedScope;
+    }
+
     const key = computeScreenKey(st);
     if (key === app.lastScreenKey) { patchLiveAreas(st); syncDrawFsTopControls(st); return; }
     app.lastScreenKey = key;
+    app.activeDrawAutoSubmit = null;
     try { window.scrollTo(0, 0); } catch {}
 
     if (isLobby) {

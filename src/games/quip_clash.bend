@@ -109,8 +109,9 @@ def init_finish(+players: List<&2, T.Player>, +norm_deck: List<&2, T.PromptItem>
   +pair_cnt = U.u32_min(n, 8)
   +off2 = U.pick_u32(U32.is_ge(n, 3), 2, 1)
   +off1 = U.pick_u32(U32.is_ge(n, 2), 1, 0)
-  +base_p2 = U.pick_u32(U32.is_gt(n, 8), U32.div(n, 2), 0)
-  r1 = build_round_pairs(U32.to_nat(pair_cnt), players, n, 0, 0, off1, 0, "r1", norm_deck, 0)
+  +base_p1 = {0 : U32}
+  +base_p2 = U.pick_u32(U32.is_gt(n, 8), U32.mod(8, n), 0)
+  r1 = build_round_pairs(U32.to_nat(pair_cnt), players, n, base_p1, 0, off1, 0, "r1", norm_deck, 0)
   r2 = build_round_pairs(U32.to_nat(pair_cnt), players, n, base_p2, 0, off2, 100, "r2", norm_deck, pair_cnt)
   r3 = build_r3_prompts(players, n, pair_cnt, fin_deck, fmode)
   +all_prefs = list_concat(T.PromptRef, r1, list_concat(T.PromptRef, r2, r3))
@@ -348,15 +349,31 @@ def bot_line_go(+m: U32, lang: T.Lang) -> String:
       U.pick_str(U32.is_eq(m, 0), "Wi-Fi that only works when you crouch",
         U.pick_str(U32.is_eq(m, 1), "Socks soaked in iced horchata",
           U.pick_str(U32.is_eq(m, 2), "A motivational poster taped to a toaster",
-            U.pick_str(U32.is_eq(m, 3), "Karaoke sung strictly in whispers", "An unlicensed parrot financial advisor"))))
+            U.pick_str(U32.is_eq(m, 3), "Karaoke sung strictly in whispers",
+              U.pick_str(U32.is_eq(m, 4), "An unlicensed parrot financial advisor",
+                U.pick_str(U32.is_eq(m, 5), "A dentist who only accepts high-fives",
+                  U.pick_str(U32.is_eq(m, 6), "Tax forms printed on tortilla chips",
+                    U.pick_str(U32.is_eq(m, 7), "A roomba running for city council",
+                      U.pick_str(U32.is_eq(m, 8), "Smooth jazz played on squeaky chairs",
+                        U.pick_str(U32.is_eq(m, 9), "A trampoline park for tired accountants",
+                          U.pick_str(U32.is_eq(m, 10), "Soup served in an old bicycle helmet",
+                            "A haunted microwave that judges your leftovers")))))))))))
     case T.LangES{}:
       U.pick_str(U32.is_eq(m, 0), "Un Wi-Fi que solo sirve agachado",
         U.pick_str(U32.is_eq(m, 1), "Calcetines remojados en horchata fría",
           U.pick_str(U32.is_eq(m, 2), "Un póster motivacional en un tostador",
-            U.pick_str(U32.is_eq(m, 3), "Karaoke cantado puro en susurros", "Un loro sin licencia dando finanzas"))))
+            U.pick_str(U32.is_eq(m, 3), "Karaoke cantado puro en susurros",
+              U.pick_str(U32.is_eq(m, 4), "Un loro sin licencia dando finanzas",
+                U.pick_str(U32.is_eq(m, 5), "Un dentista que solo cobra con choques de mano",
+                  U.pick_str(U32.is_eq(m, 6), "Declaraciones impresas en totopos",
+                    U.pick_str(U32.is_eq(m, 7), "Una aspiradora lanzándose a diputada",
+                      U.pick_str(U32.is_eq(m, 8), "Jazz suave tocado en sillas que rechinan",
+                        U.pick_str(U32.is_eq(m, 9), "Brincolines para contadores desvelados",
+                          U.pick_str(U32.is_eq(m, 10), "Sopa servida en un casco de bici",
+                            "Un microondas embrujado que juzga tus sobras")))))))))))
 
 def bot_line(+idx: U32, lang: T.Lang) -> String:
-  bot_line_go(U32.mod(idx, 5), lang)
+  bot_line_go(U32.mod(idx, 12), lang)
 
 def maybe_inject_bot(+entries: List<&2, T.Entry>, +players: List<&2, T.Player>, +slot: U32, +round: U32, +seed: U32, +lang: T.Lang) -> List<&2, T.Entry>:
   +is_duet = U32.is_eq(U.players_count(players), 2)
@@ -628,7 +645,7 @@ def render_vote_opts_json(es: List<&2, T.Entry>) -> List<&2, String>:
 def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +players: List<&2, T.Player>, +slot: U32, +total_votes: U32, +mult: U32, +is_ll: Bool, +is_jinx: Bool, +lang: T.Lang) -> List<&2, String>:
   match es:
     case Nil{}: Nil{}
-    case Con{T.EntryRec{+id, owner, _, txt, txt2, _, +is_safety}, t}:
+    case Con{T.EntryRec{+id, +owner, _, txt, txt2, _, +is_safety}, t}:
       +vc = U.count_votes_choice(votes, slot, id, 0)
       +gv = count_rank_votes(votes, slot, id, 3, 0)
       +sv = count_rank_votes(votes, slot, id, 2, 0)
@@ -638,6 +655,7 @@ def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, 
         J.field_str("id", id),
         J.field_str("text", txt),
         J.field_str("text2", txt2),
+        J.field_str("owner_id", owner),
         J.field_str("owner_name", qc_owner_label(players, owner, lang)),
         J.field_u32("votes", vc),
         J.field_u32("gold_votes", gv),
@@ -654,6 +672,14 @@ def any_sweep(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +slot: U32, +t
     case Con{T.EntryRec{id, _, _, _, _, _, _}, t}:
       +vc = U.count_votes_choice(votes, slot, id, 0)
       U.bool_or_lazy(is_sweep_entry(vc, total_votes), _ => any_sweep(t, votes, slot, total_votes))
+
+def find_my_entry_id(es: List<&2, T.Entry>, +pid: String) -> String:
+  match es:
+    case Nil{}: ""
+    case Con{T.EntryRec{id, ow, _, _, _, _, _}, t}:
+      U.if_lazy(String, String.eq(ow, pid),
+        _ => id,
+        _ => find_my_entry_id(t, pid))
 
 def unwrap_shuffled_entries(res: U32 & List<&2, T.Entry>) -> List<&2, T.Entry>:
   (_s, xs) = res
@@ -687,7 +713,8 @@ def render_vote_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entr
   +can_v = U.if_lazy(Bool, is_tv, _ => False{}, _ => Bool.and(is_voter_eligible(players, p, raw_es, viewer_id), U.bool_not(U.has_voted_slot(votes, viewer_id, slot))))
   +is_ll = Bool.and(String.eq(fmode, "last_lash"), U32.is_eq(round, 3))
   +is_jinx = Bool.and(U.bool_not(is_ll), is_jinx_duel(raw_es))
-  J.obj([
+  +my_eid = U.if_lazy(String, Bool.and(is_ll, U.bool_not(is_tv)), _ => find_my_entry_id(raw_es, viewer_id), _ => "")
+  +base_fields = {[
     J.field_u32("round_mult", round_mult(round)),
     J.field_str("finale_mode", fmode),
     J.field_bool("is_duet", is_duet),
@@ -698,7 +725,10 @@ def render_vote_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entr
     J.field_str("prompt", U.prompt_text(p, lang)),
     J.field_bool("can_vote", can_v),
     J.field("options", J.arr(render_vote_opts_json(shuffled)))
-  ])
+  ] : List<&2, String>}
+  J.obj(U.if_lazy(List<&2, String>, String.is_empty(my_eid),
+    _ => base_fields,
+    _ => Con{J.field_str("my_entry_id", my_eid), base_fields}))
 
 def render_reveal_view(+rprompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +cursor: U32, +fmode: String, +is_duet: Bool, +lang: T.Lang) -> String:
   +p = U.list_get_u32(T.PromptRef, rprompts, cursor, T.PRef{0, "", "", "", "", "", "", "", "", ""})

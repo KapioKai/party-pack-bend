@@ -1507,3 +1507,54 @@ law music_route_safe_mp3_only:
       )
     )
   ) == True{} : Bool}
+
+# --- 23. v9.3 Classic Pack Overhaul Laws ---
+
+def law_player_score(ps: List<&2, T.Player>, +pid: String) -> U32:
+  match ps:
+    case Nil{}: 0
+    case Con{T.PlayerRec{id, _, _, _, _, sc, _}, t}:
+      U.if_lazy(U32, String.eq(id, pid), _ => sc, _ => law_player_score(t, pid))
+
+def doodle_duet_tie_check(st: T.GameStep) -> Bool:
+  match st:
+    case T.GStep{_, _, _, _, gs, +ps, _, _, _, _, _, _, _}:
+      +rv = GD.render_view(gs, ps, "reveal", 1, 2, T.LangEN{}, True{}, "")
+      +no_uw = String.contains(rv, "\"underdog_won\":false")
+      +p1_ok = U32.is_eq(law_player_score(ps, "p1"), 750)
+      +p2_ok = U32.is_eq(law_player_score(ps, "p2"), 750)
+      Bool.and(no_uw, Bool.and(p1_ok, p2_ok))
+
+def doodle_duet_tie_ok() -> Bool:
+  +ps = sample_players_2()
+  +pr = {T.PRef{0, "p1", "p2", "Test Title", "Titulo", "", "", "", "", "title"} : T.PromptRef}
+  +es = {[
+    T.EntryRec{"c_0", "p1", 0, "Champ", "{}", 1, False{}},
+    T.EntryRec{"x_0", "p2", 0, "Chall", "{}", 2, False{}}
+  ] : List<&2, T.Entry>}
+  +vs = {[
+    T.VoteItem{"p1", 0, "champ", 0},
+    T.VoteItem{"p2", 0, "challenger", 0}
+  ] : List<&2, T.VoteRec>}
+  doodle_duet_tie_check(GD.score_and_enter_reveal([pr], es, vs, 0, Nil{}, ps, 1, 2, 7, T.LangEN{}))
+
+law doodle_duel_duet_tie_not_underdog:
+  {doodle_duet_tie_ok() == True{} : Bool}
+
+law audio_doodle_underdog_won_cue:
+  {Bool.and(
+    String.contains(C.audio_transition_cues("{\"game_id\":\"doodle_duel\",\"phase\":\"vote\",\"view\":{}}", "{\"game_id\":\"doodle_duel\",\"phase\":\"reveal\",\"view\":{\"underdog_won\":true}}"), "tag_in_roar"),
+    Bool.and(
+      String.contains(C.audio_transition_cues("{\"game_id\":\"doodle_duel\",\"phase\":\"draw_challenger\",\"view\":{}}", "{\"game_id\":\"doodle_duel\",\"phase\":\"vote\",\"view\":{}}"), "wrestling_bell"),
+      Bool.and(
+        String.contains(C.audio_transition_cues("{\"game_id\":\"quip_clash\",\"phase\":\"vote\",\"view\":{}}", "{\"game_id\":\"quip_clash\",\"phase\":\"reveal\",\"view\":{\"is_jinx\":true}}"), "ignorancia_trombone"),
+        Bool.and(
+          String.contains(C.audio_transition_cues("{\"game_id\":\"bluffalo\",\"phase\":\"vote\",\"view\":{}}", "{\"game_id\":\"bluffalo\",\"phase\":\"reveal\",\"view\":{\"all_fooled\":true}}"), "bluff_boing"),
+          Bool.and(
+            String.contains(C.audio_transition_cues("{\"game_id\":\"vibe_scale\",\"phase\":\"guess\",\"view\":{}}", "{\"game_id\":\"vibe_scale\",\"phase\":\"reveal\",\"view\":{\"bullseye_hit\":true}}"), "medal_gold"),
+            String.eq(C.audio_action_cue("like", True{}), "clue_chime")
+          )
+        )
+      )
+    )
+  ) == True{} : Bool}

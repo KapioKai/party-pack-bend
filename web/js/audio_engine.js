@@ -2159,7 +2159,11 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
       view: {
         outcome: asStr(v.outcome),
         is_sweep: Boolean(v.is_sweep),
-        underdog_win: Boolean(v.underdog_win),
+        is_jinx: Boolean(v.is_jinx),
+        upset_bonus: Boolean(v.upset_bonus),
+        all_fooled: Boolean(v.all_fooled),
+        bullseye_hit: Boolean(v.bullseye_hit),
+        underdog_won: Boolean(v.underdog_won),
         cheers: asNum(v.cheers, 0),
         groans: asNum(v.groans, 0),
         selfish_count: asNum(v.selfish_count, 0),

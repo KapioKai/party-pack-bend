@@ -81,6 +81,7 @@ def cons_matchup(head: T.PromptRef, rest: U32 & List<&2, T.PromptRef>) -> U32 & 
 def deal_matchups_go(
   fuel: Nat,
   +i: U32,
+  +start: U32,
   +n: U32,
   +offset: U32,
   +ids: List<&2, String>,
@@ -92,10 +93,11 @@ def deal_matchups_go(
     case 0n:
       (deck_pos, Nil{})
     case 1n+p:
-      p1 = U.list_get_u32(String, ids, i, "")
-      p2 = U.list_get_u32(String, ids, safe_mod(U32.add(i, offset), n), "")
+      +pi = safe_mod(U32.add(start, i), n)
+      p1 = U.list_get_u32(String, ids, pi, "")
+      p2 = U.list_get_u32(String, ids, safe_mod(U32.add(pi, offset), n), "")
       head = get_deck_prompt(deck, deck_pos, deck_len, i, p1, p2)
-      tail_pair = deal_matchups_go(p, U32.add(i, 1), n, offset, ids, deck, U32.add(deck_pos, 1), deck_len)
+      tail_pair = deal_matchups_go(p, U32.add(i, 1), start, n, offset, ids, deck, U32.add(deck_pos, 1), deck_len)
       cons_matchup(head, tail_pair)
 
 def keep_prompt_if(keep: Bool, pr: T.PromptRef, rest: List<&2, T.PromptRef>) -> List<&2, T.PromptRef>:
@@ -120,13 +122,15 @@ def finish_round_deal(
   deck: List<&2, T.PromptRef>,
   kv: List<&2, T.KV>,
   n: U32,
+  mc: U32,
   seed: U32
 ) -> T.GameInit:
   (next_pos, matchups) = res
   all_prompts = append_prompts(matchups, deck)
   kv1 = U.kv_set_u32(kv, "deck_pos", next_pos)
   kv2 = U.kv_set_u32(kv1, "n", n)
-  T.GInit{T.GS_DoodleDuel{all_prompts, Nil{}, Nil{}, 0, kv2}, "draw_champ", 1, total_rounds_val(), timer_draw_ms(), timer_draw_ms(), seed}
+  kv3 = U.kv_set_u32(kv2, "matchup_cnt", mc)
+  T.GInit{T.GS_DoodleDuel{all_prompts, Nil{}, Nil{}, 0, kv3}, "draw_champ", 1, total_rounds_val(), timer_draw_ms(), timer_draw_ms(), seed}
 
 def init_go(shuffled: U32 & List<&2, T.PromptItem>, players: List<&2, T.Player>) -> T.GameInit:
   (s2, ps) = shuffled
@@ -134,9 +138,10 @@ def init_go(shuffled: U32 & List<&2, T.PromptItem>, players: List<&2, T.Player>)
   +deck_len = U.u32_max(U.list_len_u32(T.PromptRef, deck), 1)
   +ids = U.player_ids(players)
   +n = U.list_len_u32(String, ids)
+  +mc = U.u32_min(n, 8)
   kv0 = U.kv_set_u32(Nil{}, "deck_len", deck_len)
-  res = deal_matchups_go(U32.to_nat(n), 0, n, chall_offset(1, n), ids, deck, 0, deck_len)
-  finish_round_deal(res, deck, kv0, n, s2)
+  res = deal_matchups_go(U32.to_nat(mc), 0, 0, n, chall_offset(1, n), ids, deck, 0, deck_len)
+  finish_round_deal(res, deck, kv0, n, mc, s2)
 
 # --- Required export 1: init ---
 def init(players: List<&2, T.Player>, prompts: List<&2, T.PromptItem>, seed: U32) -> T.GameInit:
@@ -309,11 +314,11 @@ def score_and_enter_reveal(
   +cv = U.count_votes_choice(votes, cursor, "champ", 0)
   +xv = U.count_votes_choice(votes, cursor, "challenger", 0)
   +mult = U32.mul(500, round)
-  +cp = U32.mul(cv, mult)
   +chall_won = U32.is_gt(xv, cv)
   +duet_tie = Bool.and(is_duet, U32.is_eq(cv, xv))
+  +cp = U32.add(U32.mul(cv, mult), U.pick_u32(duet_tie, 250, 0))
   +bonus = U.pick_u32(chall_won, 300, U.pick_u32(duet_tie, 250, 0))
-  +uw_flag = Bool.or(chall_won, duet_tie)
+  +uw_flag = chall_won
   +xp = U32.add(U32.mul(xv, mult), bonus)
   ps1 = U.add_score(players, p1, cp)
   ps2 = U.add_score(ps1, p2, xp)
@@ -326,12 +331,16 @@ def score_and_enter_reveal(
   +ec = find_entry_slot_num(entries, cursor, 1)
   +ex = find_entry_slot_num(entries, cursor, 2)
   +wpid = U.pick_str(chall_won, p2, p1)
+  +wv = U.pick_u32(chall_won, xv, cv)
   +w_name = U.pick_str(chall_won, entry_name(ex, ""), entry_name(ec, ""))
   +w_draw = U.pick_str(chall_won, entry_drawing(ex), entry_drawing(ec))
   +w_title = slot_title(mp, lang)
-  +save_r1 = Bool.and(U32.is_eq(round, 1), U.bool_not(String.is_empty(w_draw)))
+  +prev_wdraw = U.kv_get(kv5, "prev_win_draw_" ++ wpid, "")
+  +prev_wvotes = U.kv_get_u32(kv5, "prev_win_votes_" ++ wpid, 0)
+  +is_better_win = U.bool_or_lazy(String.is_empty(prev_wdraw), _ => U32.is_ge(wv, prev_wvotes))
+  +save_r1 = Bool.and(U32.is_eq(round, 1), Bool.and(U.bool_not(String.is_empty(w_draw)), is_better_win))
   kv6 = U.if_lazy(List<&2, T.KV>, save_r1,
-    _ => U.kv_set(U.kv_set(U.kv_set(kv5, "prev_win_name_" ++ wpid, w_name), "prev_win_draw_" ++ wpid, w_draw), "prev_win_title_" ++ wpid, w_title),
+    _ => U.kv_set_u32(U.kv_set(U.kv_set(U.kv_set(kv5, "prev_win_name_" ++ wpid, w_name), "prev_win_draw_" ++ wpid, w_draw), "prev_win_title_" ++ wpid, w_title), "prev_win_votes_" ++ wpid, wv),
     _ => kv5)
   U.ok_step(T.GS_DoodleDuel{prompts, entries, votes, cursor, kv6}, ps2, "reveal", round, total_rounds, timer_reveal_ms(), timer_reveal_ms(), seed)
 
@@ -343,13 +352,15 @@ def finish_next_round_deal(
   next_round: U32,
   total_rounds: U32,
   n: U32,
+  mc: U32,
   seed: U32
 ) -> T.GameStep:
   (next_pos, matchups) = res
   all_prompts = append_prompts(matchups, deck)
   kv1 = U.kv_set_u32(kv, "deck_pos", next_pos)
   kv2 = U.kv_set_u32(kv1, "n", n)
-  U.ok_step(T.GS_DoodleDuel{all_prompts, Nil{}, Nil{}, 0, kv2}, players, "draw_champ", next_round, total_rounds, timer_draw_ms(), timer_draw_ms(), seed)
+  kv3 = U.kv_set_u32(kv2, "matchup_cnt", mc)
+  U.ok_step(T.GS_DoodleDuel{all_prompts, Nil{}, Nil{}, 0, kv3}, players, "draw_champ", next_round, total_rounds, timer_draw_ms(), timer_draw_ms(), seed)
 
 def start_next_round(
   prompts: List<&2, T.PromptRef>,
@@ -364,8 +375,10 @@ def start_next_round(
   +deck_pos = U.kv_get_u32(kv, "deck_pos", 0)
   +ids = U.player_ids(players)
   +n = U.list_len_u32(String, ids)
-  res = deal_matchups_go(U32.to_nat(n), 0, n, chall_offset(next_round, n), ids, deck, deck_pos, deck_len)
-  finish_next_round_deal(res, deck, kv, players, next_round, total_rounds, n, seed)
+  +mc = U.u32_min(n, 8)
+  +start = safe_mod(U32.mul(U.u32_sub_sat(next_round, 1), 8), U.u32_max(n, 1))
+  res = deal_matchups_go(U32.to_nat(mc), 0, start, n, chall_offset(next_round, n), ids, deck, deck_pos, deck_len)
+  finish_next_round_deal(res, deck, kv, players, next_round, total_rounds, n, mc, seed)
 
 def advance_from_reveal(
   +prompts: List<&2, T.PromptRef>,
@@ -378,11 +391,11 @@ def advance_from_reveal(
   +total_rounds: U32,
   +seed: U32
 ) -> T.GameStep:
-  n = U.u32_max(U.players_count(players), 1)
+  mc = U.u32_max(U.kv_get_u32(kv, "matchup_cnt", U.players_count(players)), 1)
   +next_c = U32.add(cursor, 1)
   U.if_lazy(
     T.GameStep,
-    U32.is_lt(next_c, n),
+    U32.is_lt(next_c, mc),
     _ => U.ok_step(T.GS_DoodleDuel{prompts, entries, votes, next_c, kv}, players, "vote", round, total_rounds, timer_vote_ms(), timer_vote_ms(), seed),
     _ => U.ok_step(T.GS_DoodleDuel{prompts, entries, votes, 0, kv}, players, "scoreboard", round, total_rounds, timer_board_ms(), timer_board_ms(), seed)
   )
@@ -487,7 +500,7 @@ def handle_champ_submit_save(
   new_e = {T.EntryRec{eid, pid, slot, nm, drawing, 1, False{}} : T.Entry}
   +next_entries = replace_entry_by_id(entries, eid, new_e)
   done = count_entries_num(next_entries, 1, 0)
-  need = U.players_count(players)
+  need = U.kv_get_u32(kv, "matchup_cnt", U.players_count(players))
   U.if_lazy(
     T.GameStep,
     U32.is_ge(done, need),
@@ -567,7 +580,7 @@ def handle_tag_in_save(
   new_e = {T.EntryRec{eid, pid, slot, nm, prev_draw, 1, True{}} : T.Entry}
   +next_entries = replace_entry_by_id(entries, eid, new_e)
   done = count_entries_num(next_entries, 1, 0)
-  need = U.players_count(players)
+  need = U.kv_get_u32(kv, "matchup_cnt", U.players_count(players))
   U.if_lazy(
     T.GameStep,
     U32.is_ge(done, need),
@@ -700,7 +713,7 @@ def handle_chall_submit_save(
   new_e = {T.EntryRec{eid, pid, slot, nm, drawing, 2, sw} : T.Entry}
   +next_entries = replace_entry_by_id(entries, eid, new_e)
   done = count_entries_num(next_entries, 2, 0)
-  need = U.players_count(players)
+  need = U.kv_get_u32(kv, "matchup_cnt", U.players_count(players))
   U.if_lazy(
     T.GameStep,
     U32.is_ge(done, need),
@@ -956,6 +969,11 @@ def on_tick(
     )
   )
 
+def has_prompt_slot(mp: Maybe<&2, T.PromptRef>) -> Bool:
+  match mp:
+    case None{}: False{}
+    case Some{_}: True{}
+
 # --- View Renderers ---
 def render_draw_champ_go(
   prompts: List<&2, T.PromptRef>,
@@ -974,15 +992,17 @@ def render_draw_champ_go(
         J.field_str("stage", "champ"),
         J.field_bool("is_duet", is_duet),
         J.field_u32("done_count", count_entries_num(entries, 1, 0)),
-        J.field_u32("total_count", U.players_count(players))
+        J.field_u32("total_count", U.kv_get_u32(kv, "matchup_cnt", U.players_count(players)))
       ])
     case False{}:
       +mp = find_champ_slot(prompts, viewer_id)
+      +assigned = has_prompt_slot(mp)
       +prev_draw = U.kv_get(kv, "prev_win_draw_" ++ viewer_id, "")
       +prev_name = U.kv_get(kv, "prev_win_name_" ++ viewer_id, "")
-      +can_tag = Bool.and(U32.is_eq(round, 2), U.bool_not(String.is_empty(prev_draw)))
+      +can_tag = Bool.and(assigned, Bool.and(U32.is_eq(round, 2), U.bool_not(String.is_empty(prev_draw))))
       +base_fs = {[
         J.field_str("role", "champ"),
+        J.field_bool("assigned", assigned),
         J.field_bool("is_duet", is_duet),
         J.field_str("title", slot_title(mp, lang)),
         J.field_str("subtitle", slot_sub(mp, lang)),
@@ -1009,6 +1029,7 @@ def render_draw_chall_phone(mp: Maybe<&2, T.PromptRef>, kv: List<&2, T.KV>, roun
     case None{}:
       J.obj([
         J.field_str("role", "challenger"),
+        J.field_bool("assigned", False{}),
         J.field_bool("is_duet", is_duet),
         J.field_str("title", U.lang_text(lang, "Challenger", "Retador")),
         J.field_str("subtitle", ""),
@@ -1020,6 +1041,7 @@ def render_draw_chall_phone(mp: Maybe<&2, T.PromptRef>, kv: List<&2, T.KV>, roun
       +sw = is_swapped_slot(kv, round, slot)
       J.obj([
         J.field_str("role", "challenger"),
+        J.field_bool("assigned", True{}),
         J.field_bool("is_duet", is_duet),
         J.field_str("title", U.prompt_text(pr, lang)),
         J.field_str("subtitle", U.prompt_sub(pr, lang)),
@@ -1045,7 +1067,7 @@ def render_draw_chall_go(
         J.field_str("stage", "challenger"),
         J.field_bool("is_duet", is_duet),
         J.field_u32("done_count", count_entries_num(entries, 2, 0)),
-        J.field_u32("total_count", U.players_count(players))
+        J.field_u32("total_count", U.kv_get_u32(kv, "matchup_cnt", U.players_count(players)))
       ])
     case False{}:
       render_draw_chall_phone(find_chall_slot(prompts, viewer_id), kv, round, is_duet, lang)
@@ -1120,8 +1142,8 @@ def render_reveal(
   +lang: T.Lang
 ) -> String:
   +mp = U.find_prompt_idx(prompts, cursor)
-  p1 = slot_p1(mp)
-  p2 = slot_p2(mp)
+  +p1 = slot_p1(mp)
+  +p2 = slot_p2(mp)
   +is_duet = U32.is_eq(U.players_count(players), 2)
   +ec = find_entry_slot_num(entries, cursor, 1)
   +ex = find_entry_slot_num(entries, cursor, 2)
@@ -1133,6 +1155,7 @@ def render_reveal(
   uw = String.eq(U.kv_get(kv, "rv_uw_" ++ c_str, "0"), "1")
   champ_obj = J.obj([
     J.field_str("name", entry_name(ec, U.lang_text(lang, "Mystery Champ", "Campeón Misterioso"))),
+    J.field_str("artist_id", p1),
     J.field_str("artist", U.player_name(players, p1)),
     J.field_str("drawing", entry_drawing(ec)),
     J.field_u32("votes", cv),
@@ -1140,6 +1163,7 @@ def render_reveal(
   ])
   chall_obj = J.obj([
     J.field_str("name", entry_name(ex, U.lang_text(lang, "Mystery Challenger", "Retador Misterioso"))),
+    J.field_str("artist_id", p2),
     J.field_str("artist", U.player_name(players, p2)),
     J.field_str("drawing", entry_drawing(ex)),
     J.field_u32("votes", xv),
@@ -1231,9 +1255,13 @@ def render_view(
 # --- Required export 5: has_submitted ---
 def has_submitted(state: T.GameState, +phase: String, +pid: String) -> Bool:
   match state:
-    case T.GS_DoodleDuel{_, +entries, votes, cursor, _}:
+    case T.GS_DoodleDuel{+prompts, +entries, votes, cursor, _}:
       h2 = U.if_lazy(Bool, String.eq(phase, "vote"), _ => U.has_voted_slot(votes, pid, cursor), _ => False{})
-      h1 = U.if_lazy(Bool, String.eq(phase, "draw_challenger"), _ => has_entry_owner_num(entries, pid, 2), _ => h2)
-      U.if_lazy(Bool, String.eq(phase, "draw_champ"), _ => has_entry_owner_num(entries, pid, 1), _ => h1)
+      h1 = U.if_lazy(Bool, String.eq(phase, "draw_challenger"),
+        _ => U.bool_or_lazy(U.bool_not(has_prompt_slot(find_chall_slot(prompts, pid))), _ => has_entry_owner_num(entries, pid, 2)),
+        _ => h2)
+      U.if_lazy(Bool, String.eq(phase, "draw_champ"),
+        _ => U.bool_or_lazy(U.bool_not(has_prompt_slot(find_champ_slot(prompts, pid))), _ => has_entry_owner_num(entries, pid, 1)),
+        _ => h1)
     case _:
       False{}
