@@ -8124,5 +8124,605 @@ body.role-player .games-grid-phone .game-card.is-vote-leader {
   box-shadow: 0 0 0 2px #fffaf0, 0 0 0 5px #d4ff3f, 0 0 22px rgba(212, 255, 63, 0.55);
 }
 
+/* ================================================================== */
+/* v8.3.0: TV Slop — Full-Screen Hero, Shadow Dividers, Stitched Reel */
+/*         Borderless Minimalistic Controls & Vote-Only Wii Board     */
+/* ================================================================== */
 
+/* 1. Full-screen Carousel canvas (no outer frame or padding) */
+body.role-tv[data-game="lobby"][data-hub-view="shelf"] main#stage-main.tv-main {
+  inline-size: 100%;
+  max-inline-size: none;
+  padding: 0;
+  gap: 0;
+  overflow: clip;
+}
 
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  gap: 0;
+  overflow: clip;
+}
+
+body.role-tv[data-game="lobby"] .hub-view-shelf .shelf-shell,
+body.role-tv[data-game="lobby"] .hub-view-shelf .shelf-hero,
+body.role-tv[data-game="lobby"] .hub-view-shelf #hub-spotlight {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.role-tv[data-game="lobby"] .hub-view-shelf #hub-spotlight .hub-spot-art {
+  object-fit: cover;
+  object-position: center;
+  object-view-box: inset(4.8% 2.8%);
+}
+
+body.role-tv[data-game="lobby"] .hub-view-shelf #hub-spotlight .hub-spot-scrim {
+  background:
+    radial-gradient(96% 84% at 0% 82%, rgba(8, 7, 10, 0.86) 0%, rgba(8, 7, 10, 0.48) 38%, transparent 66%),
+    linear-gradient(180deg, rgba(8, 7, 10, 0.44) 0%, transparent 24%, transparent 62%, rgba(8, 7, 10, 0.72) 100%);
+}
+
+body.role-tv[data-game="lobby"] .hub-view-shelf .hub-spot-content {
+  position: relative;
+  z-index: 6;
+  padding: 0 38px 124px 38px;
+  max-inline-size: min(92%, 640px);
+}
+
+body.role-tv[data-game="lobby"] .hub-view-shelf .hub-spot-cta,
+body.role-tv[data-game="lobby"] .wii-modal-cta {
+  border: 0;
+  background: rgba(10, 9, 12, 0.56);
+  color: #fffaf0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+  border-radius: 999px;
+}
+
+body.role-tv[data-game="lobby"] .hub-view-shelf .hub-spot-cta.is-ready,
+body.role-tv[data-game="lobby"] .wii-modal-cta.is-ready {
+  background: rgba(10, 9, 12, 0.62);
+  color: #d4ff3f;
+}
+
+/* 2. Top header divided ONLY by shadow gradient + borderless controls */
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf > .hub-header {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(8, 7, 10, 0.88) 0%, rgba(8, 7, 10, 0.52) 56%, rgba(8, 7, 10, 0) 100%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 304px 28px 24px;
+}
+
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-wii > .hub-header {
+  background: linear-gradient(180deg, rgba(8, 7, 10, 0.86) 0%, rgba(8, 7, 10, 0.42) 72%, rgba(8, 7, 10, 0) 100%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 304px 10px 8px;
+}
+
+body.role-tv[data-game="lobby"] .hub-pack-crest svg {
+  block-size: 40px;
+  max-inline-size: 210px;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.85));
+}
+
+body.role-tv[data-game="lobby"] .hub-brand-cluster .on-air-badge {
+  border: 0;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+  border-radius: 6px;
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions {
+  gap: 0.25rem;
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn.btn-chip,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .mode-chip-studio,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  color: rgba(255, 250, 240, 0.88);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.94);
+  font-weight: 700;
+  min-block-size: 34px;
+  padding-inline: 0.58rem;
+  padding-block: 0.3rem;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn:hover,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions button:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fffaf0;
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn:focus-visible,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions button:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  outline: 2px solid #d4ff3f;
+  outline-offset: 2px;
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .mode-chip-studio {
+  color: #fde047;
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn[aria-pressed="true"] {
+  color: #d4ff3f;
+  background: rgba(212, 255, 63, 0.1);
+}
+
+/* Borderless floating room pill & drawer */
+body.role-tv[data-game="lobby"] .room-drawer-pill {
+  border: 0;
+  background: rgba(10, 9, 12, 0.58);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+body.role-tv[data-game="lobby"] #tv-room-drawer-btn {
+  border: 0;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fffaf0;
+  border-radius: 999px;
+  padding-inline: 0.65rem;
+}
+
+body.role-tv[data-game="lobby"] #tv-room-drawer-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+body.role-tv[data-game="lobby"] .room-drawer-panel {
+  border: 0;
+  background: rgba(18, 16, 15, 0.96);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+}
+
+/* 3. Stitched infinite-loop bottom reel divided ONLY by shadow */
+body.role-tv[data-game="lobby"] .hub-view-shelf .shelf-rail-wrap {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 24;
+  display: block;
+  margin: 0;
+  padding: 28px 0 0 0;
+  background: linear-gradient(0deg, rgba(8, 7, 10, 0.96) 0%, rgba(8, 7, 10, 0.76) 58%, rgba(8, 7, 10, 0) 100%);
+}
+
+body.role-tv[data-game="lobby"] .hub-view-shelf .game-grid.shelf-rail {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: clip;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+  scroll-snap-type: none;
+}
+
+body.role-tv[data-game="lobby"] .hub-view-shelf .game-grid.shelf-rail::-webkit-scrollbar {
+  display: none;
+}
+
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail .game-card.shelf-tile {
+  flex: 0 0 214px;
+  inline-size: 214px;
+  block-size: 104px;
+  min-block-size: 104px;
+  max-block-size: 104px;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  transform: none;
+  background: #12100f;
+  filter: brightness(0.6) saturate(0.84);
+  box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.7);
+  transition: filter 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail .game-card.shelf-tile::before,
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail .game-card.shelf-tile::after {
+  content: none;
+}
+
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail .game-card.shelf-tile:hover,
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail .game-card.shelf-tile:focus-visible {
+  filter: brightness(0.92) saturate(1.04);
+  transform: none;
+  z-index: 4;
+}
+
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail .game-card.shelf-tile.is-selected,
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail .game-card.shelf-tile.selected {
+  filter: brightness(1.06) saturate(1.08);
+  transform: none;
+  border: 0;
+  box-shadow:
+    inset 0 3px 0 var(--hub-accent, #d4ff3f),
+    0 -10px 26px rgba(0, 0, 0, 0.72);
+  z-index: 6;
+}
+
+body.role-tv[data-game="lobby"] .shelf-tile .wii-channel-plaque {
+  padding: 0.5rem 0.35rem 0.28rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 7, 10, 0.52) 48%, rgba(8, 7, 10, 0.88) 100%);
+}
+
+body.role-tv[data-game="lobby"] .shelf-nav-btn {
+  position: absolute;
+  inset-block: 28px 0;
+  inline-size: 56px;
+  block-size: auto;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: rgba(255, 250, 240, 0.86);
+  cursor: pointer;
+  z-index: 28;
+  transition: color 140ms var(--ease-out), opacity 140ms var(--ease-out);
+}
+
+body.role-tv[data-game="lobby"] .shelf-nav-btn.is-prev {
+  inset-inline-start: 0;
+  background: linear-gradient(90deg, rgba(8, 7, 10, 0.88) 0%, rgba(8, 7, 10, 0) 100%);
+}
+
+body.role-tv[data-game="lobby"] .shelf-nav-btn.is-next {
+  inset-inline-end: 0;
+  background: linear-gradient(270deg, rgba(8, 7, 10, 0.88) 0%, rgba(8, 7, 10, 0) 100%);
+}
+
+body.role-tv[data-game="lobby"] .shelf-nav-btn:hover,
+body.role-tv[data-game="lobby"] .shelf-nav-btn:focus-visible {
+  color: #fffaf0;
+  outline: none;
+}
+
+/* 4. Borderless Wii Channels Vote Board (vote-only mode) */
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid {
+  gap: 8px;
+  padding: 0 2px 4px;
+}
+
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile {
+  border: 0;
+  border-radius: 6px;
+  outline: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.44);
+  transition: transform 150ms var(--ease-out), box-shadow 180ms var(--ease-out), filter 160ms var(--ease-out);
+}
+
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile::before,
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile::after {
+  content: none;
+}
+
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile:hover,
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile:focus-visible {
+  transform: scale(1.018);
+  border: 0;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.62);
+}
+
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile.is-selected,
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile.selected {
+  border: 0;
+  transform: scale(1.015);
+  box-shadow: 0 0 22px rgba(255, 250, 240, 0.34), 0 10px 24px rgba(0, 0, 0, 0.6);
+  z-index: 5;
+}
+
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile.has-votes:not(.is-vote-leader) {
+  border: 0;
+  box-shadow: 0 0 22px rgba(212, 255, 63, 0.44), 0 10px 22px rgba(0, 0, 0, 0.56);
+  z-index: 4;
+}
+
+body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-channel-tile.is-vote-leader {
+  border: 0;
+  transform: scale(1.028);
+  box-shadow: 0 0 38px 6px rgba(212, 255, 63, 0.68), 0 12px 28px rgba(0, 0, 0, 0.68);
+  z-index: 7;
+}
+
+body.role-tv[data-game="lobby"] .lobby-vote-banner {
+  border: 0;
+  background: rgba(14, 13, 12, 0.88);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.46);
+  border-radius: 10px;
+}
+
+body.role-tv[data-game="lobby"] .vote-banner-chip.is-live {
+  border: 0;
+}
+
+body.role-tv[data-game="lobby"] .tile-vote-badge,
+body.role-tv[data-game="lobby"] .game-card-badge.is-new,
+.game-card-badge.is-new {
+  border: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.wii-modal-card {
+  border: 0;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.78);
+}
+
+/* VIP Phone 3-button borderless remote row */
+body.role-player .phone-remote-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.role-player .phone-remote-btn {
+  border: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* 5. TV Slop subtle OSD + transition overlays (static hidden base state) */
+.tv-channel-osd {
+  position: absolute;
+  inset-block-start: 66px;
+  inset-inline-start: 28px;
+  z-index: 26;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.96);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.tv-channel-osd.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tv-channel-osd-num {
+  font-family: var(--font-clock, monospace);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #d4ff3f;
+}
+
+.tv-channel-osd-name {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255, 250, 240, 0.92);
+}
+
+.tv-boot-overlay,
+.tv-channel-wipe,
+.tv-guide-wipe {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 90;
+}
+
+.tv-channel-wipe {
+  position: absolute;
+  z-index: 8;
+}
+
+.tv-boot-overlay {
+  display: grid;
+  place-items: center;
+  background: #070606;
+  overflow: clip;
+}
+
+.tv-boot-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 250, 240, 0.04) 0px,
+    rgba(255, 250, 240, 0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.55;
+}
+
+.tv-boot-beam {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: 4px;
+  transform: translateY(-50%) scaleX(0);
+  background: linear-gradient(90deg, transparent 0%, #fffaf0 22%, #fde047 50%, #fffaf0 78%, transparent 100%);
+  box-shadow: 0 0 28px rgba(253, 224, 71, 0.72);
+}
+
+.tv-boot-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  opacity: 0;
+}
+
+.tv-boot-brand .pack-crest-svg {
+  inline-size: min(56vw, 340px);
+  block-size: auto;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.85));
+}
+
+.tv-boot-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-clock, monospace);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.tv-boot-ch {
+  color: #d4ff3f;
+}
+
+.tv-boot-live {
+  color: #fffaf0;
+  background: #dc2626;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+}
+
+.tv-guide-wipe {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #0d0c0b 0%, #171412 50%, #0d0c0b 100%);
+}
+
+.tv-guide-wipe-label {
+  font-family: var(--font-clock, monospace);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: #d4ff3f;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes v81-leader-breathe {
+    0%, 100% {
+      box-shadow: 0 0 28px 4px rgba(212, 255, 63, 0.54), 0 12px 26px rgba(0, 0, 0, 0.64);
+    }
+    50% {
+      box-shadow: 0 0 46px 10px rgba(212, 255, 63, 0.78), 0 14px 30px rgba(0, 0, 0, 0.72);
+    }
+  }
+
+  @keyframes tv-slop-boot {
+    0% { opacity: 1; visibility: visible; background: #070606; }
+    68% { opacity: 1; visibility: visible; background: rgba(7, 6, 6, 0.94); }
+    100% { opacity: 0; visibility: hidden; background: rgba(7, 6, 6, 0); }
+  }
+
+  @keyframes tv-slop-beam {
+    0% { transform: translateY(-50%) scaleX(0.06) scaleY(1); opacity: 0.95; }
+    24% { transform: translateY(-50%) scaleX(1) scaleY(1.2); opacity: 1; }
+    48% { transform: translateY(-50%) scaleX(1) scaleY(42); opacity: 0.22; }
+    100% { transform: translateY(-50%) scaleX(1) scaleY(120); opacity: 0; }
+  }
+
+  @keyframes tv-slop-brand-in {
+    0% { opacity: 0; transform: scale(0.92); }
+    28% { opacity: 0; transform: scale(0.94); }
+    48% { opacity: 1; transform: scale(1.02); }
+    72% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.06); }
+  }
+
+  @keyframes tv-slop-ch-next {
+    0% { opacity: 0.72; transform: translateX(34px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes tv-slop-ch-prev {
+    0% { opacity: 0.72; transform: translateX(-34px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes tv-slop-wipe-next {
+    0% { opacity: 0.85; visibility: visible; transform: translateX(100%); }
+    45% { opacity: 0.65; visibility: visible; transform: translateX(0%); }
+    100% { opacity: 0; visibility: hidden; transform: translateX(-100%); }
+  }
+
+  @keyframes tv-slop-wipe-prev {
+    0% { opacity: 0.85; visibility: visible; transform: translateX(-100%); }
+    45% { opacity: 0.65; visibility: visible; transform: translateX(0%); }
+    100% { opacity: 0; visibility: hidden; transform: translateX(100%); }
+  }
+
+  @keyframes tv-slop-guide-wipe {
+    0% { opacity: 0; visibility: visible; transform: scaleY(0.04); }
+    35% { opacity: 0.94; visibility: visible; transform: scaleY(1); }
+    72% { opacity: 0.9; visibility: visible; transform: scaleY(1); }
+    100% { opacity: 0; visibility: hidden; transform: scaleY(0.04); }
+  }
+
+  .tv-boot-overlay {
+    animation: tv-slop-boot 960ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .tv-boot-beam {
+    animation: tv-slop-beam 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .tv-boot-brand {
+    animation: tv-slop-brand-in 940ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  body.role-tv[data-game="lobby"] #hub-spotlight.is-ch-next {
+    animation: tv-slop-ch-next 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  body.role-tv[data-game="lobby"] #hub-spotlight.is-ch-prev {
+    animation: tv-slop-ch-prev 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .tv-channel-wipe {
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 250, 240, 0.16) 44%, rgba(212, 255, 63, 0.22) 52%, transparent 100%);
+  }
+
+  .tv-channel-wipe.is-ch-next {
+    animation: tv-slop-wipe-next 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .tv-channel-wipe.is-ch-prev {
+    animation: tv-slop-wipe-prev 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .tv-guide-wipe {
+    animation: tv-slop-guide-wipe 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}

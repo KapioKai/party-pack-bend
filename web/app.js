@@ -148,6 +148,9 @@ void createDrawingWidget;
     transitionActive: false,
     transitionResetTimer: null,
     stingerTimer: null,
+    tvBootPlayed: false,
+    lastChannelGid: '',
+    channelOsdTimer: null,
     lastCounts: { players: 0, submitted: 0, cheers: 0, groans: 0, selfish: 0 },
     lastUrgentSec: -1,
     wasTimerUrgent: false,
@@ -2886,11 +2889,16 @@ void createDrawingWidget;
     const prev = app.lastLobbyCtrlSynced || { view: '', drawer: '', preview_game: '' };
     let needLobbyRebuild = false;
 
-    if (lc.view && lc.view !== prev.view) {
-      prev.view = lc.view;
-      if (lc.view !== app.hubViewMode) {
-        app.hubViewMode = saveHubViewMode(lc.view);
+    const targetView = lc.vote_open ? 'wii' : 'shelf';
+    if (targetView !== prev.view || targetView !== app.hubViewMode) {
+      const hadPrevView = Boolean(prev.view && prev.view !== targetView);
+      prev.view = targetView;
+      if (targetView !== app.hubViewMode) {
+        app.hubViewMode = saveHubViewMode(targetView);
         needLobbyRebuild = true;
+        if (hadPrevView && typeof playGuideWipeTransition === 'function') {
+          playGuideWipeTransition(targetView === 'wii');
+        }
       }
     }
 
@@ -3011,21 +3019,11 @@ void createDrawingWidget;
 
   function patchPhoneRemoteDeck(st, selGid) {
     const lc = getLobbyCtrl(st);
-    const curView = lc.view || app.hubViewMode || 'shelf';
     const curDrawer = lc.drawer || 'auto';
     const isDrawerShown = curDrawer === 'open' || (curDrawer === 'auto' && asArr(st.players).length === 0);
     const isPreviewOpen = Boolean(lc.preview_game);
     const isVoteOpen = Boolean(lc.vote_open);
 
-    const viewBtn = document.getElementById('remote-view-btn');
-    if (viewBtn) {
-      viewBtn.setAttribute('aria-pressed', curView === 'shelf' ? 'true' : 'false');
-      viewBtn.dataset.nextView = curView === 'shelf' ? 'wii' : 'shelf';
-      replaceChildrenSafe(viewBtn,
-        curView === 'shelf' ? buildGridIconSvg(16) : buildShelfIconSvg(16),
-        el('span', { text: curView === 'shelf' ? t('remoteViewChannels') : t('remoteViewShelf') })
-      );
-    }
     const drawerBtn = document.getElementById('remote-drawer-btn');
     if (drawerBtn) {
       drawerBtn.setAttribute('aria-pressed', isDrawerShown ? 'true' : 'false');
@@ -3145,8 +3143,13 @@ void createDrawingWidget;
         }
         const spot = document.getElementById('hub-spotlight');
         if (spot) {
+          const prevSpotGame = asStr(spot.dataset.game || app.lastChannelGid);
           if (spot.dataset.game !== selGid || (spot.dataset.lang || app.lang) !== app.lang) {
-            spot.replaceWith(buildHubSpotlight(selGid, st));
+            const nextSpot = buildHubSpotlight(selGid, st);
+            spot.replaceWith(nextSpot);
+            if (prevSpotGame && prevSpotGame !== selGid) {
+              playChannelChangeTransition(selGid, prevSpotGame, nextSpot);
+            }
           } else {
             const cta = document.getElementById('hub-spot-cta');
             if (cta) { cta.classList.toggle('is-ready', canStart); cta.textContent = canStart ? t('hubStartCue') : t('hubNeedPlayers', { n: minNeeded }); }
@@ -3200,11 +3203,20 @@ void createDrawingWidget;
           btn.classList.toggle('is-selected', isSel);
           btn.classList.toggle('selected', isSel);
           btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
-          if (isSel) selectedBtn = btn;
+          if (isSel) {
+            btn.setAttribute('aria-current', 'true');
+            selectedBtn = btn;
+          } else {
+            btn.removeAttribute('aria-current');
+          }
         });
         if (ROLE === 'tv' && selGid !== app.lastTvSyncedGame) {
+          const prevCh = app.lastTvSyncedGame || app.lastChannelGid || selGid;
           app.lastTvSyncedGame = selGid;
-          if (selectedBtn && gGrid.classList.contains('shelf-rail') && typeof selectedBtn.scrollIntoView === 'function') {
+          app.lastChannelGid = selGid;
+          if (gGrid.classList.contains('shelf-rail')) {
+            syncInfiniteReel(gGrid, selGid, prevCh);
+          } else if (selectedBtn && typeof selectedBtn.scrollIntoView === 'function') {
             selectedBtn.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
           }
         }
@@ -4578,42 +4590,249 @@ void createDrawingWidget;
     );
   }
 
+  function computeChannelDelta(fromGid, toGid) {
+    const n = GAME_ORDER.length;
+    const fromIdx = GAME_ORDER.indexOf(fromGid);
+    const toIdx = GAME_ORDER.indexOf(toGid);
+    if (fromIdx < 0 || toIdx < 0 || fromIdx === toIdx) return 0;
+    let delta = toIdx - fromIdx;
+    if (delta > n / 2) delta -= n;
+    if (delta < -n / 2) delta += n;
+    return delta;
+  }
+
+  function channelNumberStr(gid) {
+    const idx = GAME_ORDER.indexOf(gid);
+    const num = idx >= 0 ? idx + 1 : 1;
+    return String(num).padStart(2, '0');
+  }
+
+  function playTvBootTransition() {
+    if (ROLE !== 'tv' || app.tvBootPlayed) return;
+    app.tvBootPlayed = true;
+    document.body.dataset.tvBooted = '1';
+    if (prefersReducedMotion()) return;
+    const existing = document.getElementById('tv-boot-overlay');
+    if (existing) existing.remove();
+    const overlay = el('div', { id: 'tv-boot-overlay', class: 'tv-boot-overlay', 'aria-hidden': 'true' },
+      el('div', { class: 'tv-boot-scanlines' }),
+      el('div', { class: 'tv-boot-beam' }),
+      el('div', { class: 'tv-boot-brand' },
+        buildPackCrestSvg(app.lang),
+        el('div', { class: 'tv-boot-meta' },
+          el('span', { class: 'tv-boot-ch', text: `${t('channelPrefix')} ${channelNumberStr(asStr(app.state && app.state.selected_game, 'quip_clash'))}` }),
+          el('span', { class: 'tv-boot-live', text: t('onAir') })
+        )
+      )
+    );
+    document.body.appendChild(overlay);
+    AudioEngine.playSfx('tv_power_on');
+    let removed = false;
+    const cleanup = () => {
+      if (removed) return;
+      removed = true;
+      overlay.remove();
+    };
+    overlay.addEventListener('animationend', (ev) => {
+      if (ev.target === overlay) cleanup();
+    });
+    window.setTimeout(cleanup, 1080);
+  }
+
+  function playGuideWipeTransition(toVoteBoard) {
+    if (ROLE !== 'tv') return;
+    AudioEngine.playSfx('tv_channel_zap');
+    if (prefersReducedMotion()) return;
+    const old = document.querySelector('.tv-guide-wipe');
+    if (old) old.remove();
+    const wipe = el('div', { class: `tv-guide-wipe ${toVoteBoard ? 'is-to-vote' : 'is-to-shelf'}`, 'aria-hidden': 'true' },
+      el('span', { class: 'tv-guide-wipe-label', text: toVoteBoard ? t('voteGuideTag') : `${t('channelPrefix')} ${channelNumberStr(asStr(app.state && app.state.selected_game, 'quip_clash'))}` })
+    );
+    document.body.appendChild(wipe);
+    let removed = false;
+    const cleanup = () => { if (!removed) { removed = true; wipe.remove(); } };
+    wipe.addEventListener('animationend', cleanup);
+    window.setTimeout(cleanup, 380);
+  }
+
+  function playChannelChangeTransition(selGid, prevGid, spotEl) {
+    if (ROLE !== 'tv' || !selGid || selGid === prevGid) return;
+    const delta = computeChannelDelta(prevGid, selGid);
+    const dirCls = delta < 0 ? 'is-ch-prev' : 'is-ch-next';
+    AudioEngine.playSfx('tv_channel_zap');
+    if (spotEl && !prefersReducedMotion()) {
+      spotEl.classList.remove('is-ch-next', 'is-ch-prev');
+      spotEl.classList.add(dirCls);
+      const wipe = el('div', { class: `tv-channel-wipe ${dirCls}`, 'aria-hidden': 'true' });
+      spotEl.appendChild(wipe);
+      window.setTimeout(() => {
+        spotEl.classList.remove('is-ch-next', 'is-ch-prev');
+        wipe.remove();
+      }, 320);
+    }
+    const shell = document.querySelector('body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf');
+    if (shell) {
+      let osd = shell.querySelector('.tv-channel-osd');
+      if (!osd) {
+        osd = el('div', { class: 'tv-channel-osd', 'aria-hidden': 'true' });
+        shell.appendChild(osd);
+      }
+      replaceChildrenSafe(osd,
+        el('span', { class: 'tv-channel-osd-num', text: `${t('channelPrefix')} ${channelNumberStr(selGid)}` }),
+        el('span', { class: 'tv-channel-osd-name', text: gameTitle(selGid) })
+      );
+      osd.classList.add('is-visible');
+      if (app.channelOsdTimer) clearTimeout(app.channelOsdTimer);
+      app.channelOsdTimer = window.setTimeout(() => {
+        osd.classList.remove('is-visible');
+        app.channelOsdTimer = null;
+      }, 1250);
+    }
+    const status = document.getElementById('shelf-live-status');
+    if (status) {
+      const idx = Math.max(0, GAME_ORDER.indexOf(selGid)) + 1;
+      status.textContent = `${t('channelPrefix')} ${channelNumberStr(selGid)}: ${gameTitle(selGid)} (${idx} / ${GAME_ORDER.length})`;
+    }
+  }
+
+  function syncInfiniteReel(rail, selGid, prevGid = '') {
+    if (!rail) return;
+    const tiles = Array.from(rail.querySelectorAll('.game-card.shelf-tile'));
+    const n = tiles.length;
+    if (!n) return;
+    let curIdx = GAME_ORDER.indexOf(selGid);
+    if (curIdx < 0) {
+      curIdx = tiles.findIndex((tNode) => tNode.dataset.gameId === selGid);
+    }
+    if (curIdx < 0) curIdx = 0;
+    const centerSlot = Math.floor(n / 2);
+    let activeTile = null;
+    tiles.forEach((tile, i) => {
+      const gid = asStr(tile.dataset.gameId);
+      const canonIdx = GAME_ORDER.indexOf(gid);
+      const idx = canonIdx >= 0 ? canonIdx : i;
+      const visSlot = (idx - curIdx + centerSlot + n) % n;
+      tile.style.order = String(visSlot);
+      const isSel = gid === selGid;
+      tile.classList.toggle('is-selected', isSel);
+      tile.classList.toggle('selected', isSel);
+      tile.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+      if (isSel) {
+        tile.setAttribute('aria-current', 'true');
+        activeTile = tile;
+      } else {
+        tile.removeAttribute('aria-current');
+      }
+    });
+    const centerScroll = () => {
+      if (!activeTile) return;
+      const targetLeft = activeTile.offsetLeft + activeTile.offsetWidth / 2 - rail.clientWidth / 2;
+      rail.scrollLeft = Math.max(0, targetLeft);
+    };
+    centerScroll();
+    if (!prevGid || prevGid === selGid) {
+      requestAnimationFrame(centerScroll);
+      return;
+    }
+    if (!prefersReducedMotion() && typeof rail.animate === 'function') {
+      const delta = computeChannelDelta(prevGid, selGid);
+      if (delta !== 0) {
+        const tileW = (activeTile && activeTile.offsetWidth) || 214;
+        const shiftPx = Math.max(-428, Math.min(428, delta * tileW));
+        rail.animate(
+          [
+            { transform: `translateX(${shiftPx}px)` },
+            { transform: 'translateX(0px)' }
+          ],
+          { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      }
+    }
+  }
+
+  function stepShelfChannel(delta) {
+    const st = app.state;
+    if (!st) return;
+    const isLobby = asStr(st.phase) === 'lobby' || asStr(st.game_id) === 'lobby';
+    if (!isLobby || getLobbyCtrl(st).vote_open) return;
+    const list = normalizeLobbyGames(st.view && st.view.games);
+    if (!list.length) return;
+    const curId = asStr(st.selected_game || 'quip_clash');
+    const idx = Math.max(0, list.findIndex((g) => asStr(g.id) === curId));
+    const next = list[(idx + delta + list.length) % list.length];
+    if (!next) return;
+    const nextId = asStr(next.id);
+    const prevId = curId;
+    st.selected_game = nextId;
+    app.lastTvSyncedGame = nextId;
+    app.lastChannelGid = nextId;
+    document.body.dataset.hubFocus = nextId;
+    const spot = document.getElementById('hub-spotlight');
+    if (spot) {
+      const nextSpot = buildHubSpotlight(nextId, st);
+      spot.replaceWith(nextSpot);
+      playChannelChangeTransition(nextId, prevId, nextSpot);
+    }
+    const rail = document.getElementById('live-games-grid');
+    if (rail && rail.classList.contains('shelf-rail')) {
+      syncInfiniteReel(rail, nextId, prevId);
+    }
+    sendAction('select_game', { game: nextId }, { silent: true });
+  }
+
   function buildShelfView(games, selGid, st) {
     const list = normalizeLobbyGames(games);
     const lc = getLobbyCtrl(st);
-    const stepGame = (delta) => {
-      const curId = asStr((app.state && app.state.selected_game) || selGid);
-      const idx = Math.max(0, list.findIndex((g) => asStr(g.id) === curId));
-      const next = list[(idx + delta + list.length) % list.length];
-      if (!next) return;
-      const nextId = asStr(next.id);
-      sendAction('select_game', { game: nextId });
-      const tile = document.querySelector(`#live-games-grid .game-card[data-game-id="${nextId}"]`);
-      if (tile && typeof tile.scrollIntoView === 'function') {
-        tile.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-      }
-    };
+    const rail = el('div', {
+      class: 'game-grid shelf-rail',
+      id: 'live-games-grid',
+      role: 'group',
+      'aria-label': t('chooseGame')
+    },
+      list.map((g, i) => {
+        const gid = asStr(g.id);
+        const tile = buildLobbyTile(g, i, selGid, 'shelf', (id) => {
+          const curId = asStr((app.state && app.state.selected_game) || selGid);
+          if (id === curId) return;
+          const delta = computeChannelDelta(curId, id);
+          if (delta !== 0) {
+            stepShelfChannel(delta);
+          } else {
+            sendAction('select_game', { game: id });
+          }
+        }, lc);
+        tile.setAttribute('role', 'group');
+        tile.setAttribute('aria-roledescription', 'slide');
+        tile.setAttribute('aria-label', `${gameTitle(gid, g)} (${i + 1} / ${list.length})`);
+        return tile;
+      })
+    );
+    const wrap = el('section', {
+      class: 'shelf-rail-wrap',
+      'aria-roledescription': 'carousel',
+      'aria-label': t('appTitle')
+    },
+      el('button', {
+        type: 'button',
+        id: 'shelf-prev-btn',
+        class: 'shelf-nav-btn is-prev',
+        'aria-label': t('prevChannel'),
+        onClick: () => stepShelfChannel(-1)
+      }, buildChevronSvg('left', 24)),
+      rail,
+      el('button', {
+        type: 'button',
+        id: 'shelf-next-btn',
+        class: 'shelf-nav-btn is-next',
+        'aria-label': t('nextChannel'),
+        onClick: () => stepShelfChannel(1)
+      }, buildChevronSvg('right', 24)),
+      el('p', { id: 'shelf-live-status', class: 'visually-hidden', role: 'status', 'aria-live': 'polite' })
+    );
+    syncInfiniteReel(rail, selGid, '');
     return el('div', { class: 'shelf-shell' },
       el('div', { class: 'shelf-hero' }, buildHubSpotlight(selGid, st)),
-      el('div', { class: 'shelf-rail-wrap' },
-        el('button', {
-          type: 'button',
-          id: 'shelf-prev-btn',
-          class: 'btn btn-secondary shelf-nav-btn is-prev',
-          'aria-label': tf('prevGameBtn', 'Previous game', 'Juego anterior'),
-          onClick: () => stepGame(-1)
-        }, buildChevronSvg('left', 22)),
-        el('div', { class: 'game-grid shelf-rail', id: 'live-games-grid' },
-          list.map((g, i) => buildLobbyTile(g, i, selGid, 'shelf', (id) => sendAction('select_game', { game: id }), lc))
-        ),
-        el('button', {
-          type: 'button',
-          id: 'shelf-next-btn',
-          class: 'btn btn-secondary shelf-nav-btn is-next',
-          'aria-label': tf('nextGameBtn', 'Next game', 'Siguiente juego'),
-          onClick: () => stepGame(1)
-        }, buildChevronSvg('right', 22))
-      )
+      wrap
     );
   }
 
@@ -4689,10 +4908,9 @@ void createDrawingWidget;
     applyBendWorldPalette(isLobby ? 'hub' : gid);
     if (isLobby) {
       const lc = getLobbyCtrl(st);
-      if (lc.view && lc.view !== app.lastLobbyCtrlSynced.view) {
-        app.lastLobbyCtrlSynced.view = lc.view;
-        app.hubViewMode = saveHubViewMode(lc.view);
-      }
+      const targetView = lc.vote_open ? 'wii' : 'shelf';
+      app.lastLobbyCtrlSynced.view = targetView;
+      app.hubViewMode = saveHubViewMode(targetView);
       document.body.dataset.hubFocus = selGid;
       document.body.dataset.hubView = app.hubViewMode;
     } else {
@@ -4770,27 +4988,6 @@ void createDrawingWidget;
         const muted = AudioEngine.isMuted();
         const musicMuted = AudioEngine.isMusicMuted();
         const isShelf = app.hubViewMode === 'shelf';
-        const viewBtn = el('button', {
-          type: 'button',
-          id: 'tv-hub-view-btn',
-          class: 'btn btn-chip btn-secondary hub-view-toggle',
-          'aria-pressed': isShelf ? 'true' : 'false',
-          onClick: () => {
-            const nextView = app.hubViewMode === 'shelf' ? 'wii' : 'shelf';
-            app.hubViewMode = saveHubViewMode(nextView);
-            app.lastLobbyCtrlSynced.view = nextView;
-            const m = document.getElementById('wii-channel-modal');
-            if (m && m.open) {
-              app.suppressModalRemoteClose = true;
-              m.close();
-            }
-            sendAction('lobby_remote', { view: nextView, preview_game: '' }, { silent: true });
-            if (app.state) {
-              app.lastScreenKey = '';
-              renderTV(app.state);
-            }
-          }
-        }, isShelf ? buildGridIconSvg(15) : buildShelfIconSvg(15), el('span', { text: isShelf ? tf('viewChannelsBtn', 'Channels', 'Canales') : tf('viewShelfBtn', 'Shelf', 'Carrusel') }));
         const langBtn = el('button', { type: 'button', id: 'tv-lobby-lang-btn', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
         const audioBtn = el('button', { type: 'button', id: 'tv-lobby-audio-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': muted ? 'false' : 'true', onClick: toggleAudioMute }, iconLabel(muted ? 'sound_off' : 'sound_on', muted ? t('audioOff') : t('audioOn'), { size: 16 }));
         const musicBtn = el('button', { type: 'button', id: 'tv-lobby-music-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': musicMuted ? 'false' : 'true', 'aria-label': musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'), onClick: toggleMusicMute }, iconSvg(musicMuted ? 'music_off' : 'music_on', { size: 18 }));
@@ -4815,13 +5012,20 @@ void createDrawingWidget;
               el('div', { class: 'hub-pack-crest' }, buildPackCrestSvg(app.lang)),
               el('span', { class: 'on-air-badge' }, el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }), t('onAir'))
             ),
-            el('div', { class: 'tv-lobby-actions' }, viewBtn, studioBtn, langBtn, audioBtn, musicBtn, voiceBtn)
+            el('div', { class: 'tv-lobby-actions' }, studioBtn, langBtn, audioBtn, musicBtn, voiceBtn)
           ),
           voteBanner,
           mainHubView,
           drawer
         ));
+        app.lastChannelGid = selGid;
+        app.lastTvSyncedGame = selGid;
+        if (isShelf) {
+          const rail = document.getElementById('live-games-grid');
+          if (rail) syncInfiniteReel(rail, selGid, '');
+        }
         syncTvLobbyFromCtrl(st);
+        playTvBootTransition();
         return;
       }
 
@@ -5033,24 +5237,12 @@ void createDrawingWidget;
       const dockBadges = [partyModeBadge(st), buildScalingModePill(st)].filter(Boolean);
 
       if (isVip) {
-        const curView = lc.view || app.hubViewMode || 'shelf';
         const isDrawerShown = lc.drawer === 'open' || (lc.drawer === 'auto' && pCount === 0);
         const isPreviewOpen = Boolean(lc.preview_game);
         const isVoteOpen = Boolean(lc.vote_open);
         const liveVoteCard = buildVipLiveVoteCard(st, lc);
         const remoteDeck = el('div', { class: 'phone-tv-remote', role: 'group', 'aria-label': t('vipRemoteTitle') },
           el('div', { class: 'phone-remote-grid' },
-            el('button', {
-              type: 'button',
-              id: 'remote-view-btn',
-              class: 'phone-remote-btn as-press',
-              'aria-pressed': curView === 'shelf' ? 'true' : 'false',
-              dataset: { nextView: curView === 'shelf' ? 'wii' : 'shelf' },
-              onClick: (e) => {
-                const nextView = e.currentTarget.dataset.nextView || (curView === 'shelf' ? 'wii' : 'shelf');
-                sendAction('lobby_remote', { view: nextView }, { btn: e.currentTarget });
-              }
-            }, curView === 'shelf' ? buildGridIconSvg(16) : buildShelfIconSvg(16), el('span', { text: curView === 'shelf' ? t('remoteViewChannels') : t('remoteViewShelf') })),
             el('button', {
               type: 'button',
               id: 'remote-drawer-btn',
@@ -5270,6 +5462,16 @@ void createDrawingWidget;
     const pauseBtn = document.getElementById('tv-pause-btn'); if (pauseBtn) pauseBtn.addEventListener('click', () => sendAction('toggle_pause', {}));
     const skipBtn = document.getElementById('tv-skip-btn'); if (skipBtn) skipBtn.addEventListener('click', () => sendAction('skip_timer', {}));
     const lobbyBtn = document.getElementById('tv-lobby-btn'); if (lobbyBtn) lobbyBtn.addEventListener('click', () => sendAction('back_to_lobby', {}));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (document.querySelector('dialog[open]')) return;
+      if (document.body.dataset.game !== 'lobby' || document.body.dataset.hubView !== 'shelf') return;
+      e.preventDefault();
+      stepShelfChannel(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    void buildShelfIconSvg;
     updateTvTopbarControls();
     CustomStudio.refreshPacks();
 

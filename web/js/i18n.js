@@ -134,7 +134,7 @@ const GAME_HOOKS = {
 
 export const I18N = {
   en: {
-    appTitle: 'Party Pack Bend',
+    appTitle: 'TV Slop',
     lobbyTag: '12 original offline party games for your living room',
     roomCode: 'Room Code',
     scanToJoin: 'Scan with your phone or visit:',
@@ -718,10 +718,12 @@ export const I18N = {
     vipVoteLiveChip: 'Live Vote',
     maratonClearSaveBtn: 'Discard Save',
     maratonStepBurst: '+{n} KM',
-    maratonIgnoBurst: 'La Ignorancia +{n} KM'
+    maratonIgnoBurst: 'La Ignorancia +{n} KM',
+    channelPrefix: 'CH',
+    voteGuideTag: 'VOTE GUIDE'
   },
   es: {
-    appTitle: 'Party Pack Bend',
+    appTitle: 'TV Slop',
     lobbyTag: '12 juegos originales de fiesta sin internet para tu sala',
     roomCode: 'Código de Sala',
     scanToJoin: 'Escanea con tu cel o entra a:',
@@ -1305,7 +1307,9 @@ export const I18N = {
     vipAllGamesBtn: 'Ver los 12 juegos',
     vipOnTvLabel: 'En la TV',
     vipVoteWinSub: 'Ganó la votación · {n} votos',
-    vipVoteLiveChip: 'Votación abierta'
+    vipVoteLiveChip: 'Votación abierta',
+    channelPrefix: 'CANAL',
+    voteGuideTag: 'GUÍA DE VOTO'
   }
 };
 

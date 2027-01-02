@@ -277,38 +277,37 @@ def main() -> int:
                 r1, ps1 = make_room(base, 4, "es")
                 b1, ctx1, pg1 = open_vid_browser()
                 t0 = time.monotonic()
-                cues1: list[tuple[float, str, float]] = [(0.2, "sfx/player_join.mp3", 0.55)]
+                cues1: list[tuple[float, str, float]] = [(0.15, "sfx/player_join.mp3", 0.55)]
                 pg1.goto(f"{base}/tv?room={r1}", wait_until="domcontentloaded")
                 pg1.wait_for_selector(".shelf-rail", timeout=10000)
                 pg1.wait_for_function("() => { const imgs = [...document.querySelectorAll('img.game-card-art')]; return imgs.length === 12 && imgs.every(i => i.complete && i.naturalWidth > 0); }", timeout=10000)
-                pg1.wait_for_timeout(1200)
+                pg1.wait_for_timeout(1500)
                 pg1.screenshot(path=str(ART / "v8_still_lobby_shelf_logos.png"))
 
-                # VIP remote switches to Wii Channels + opens QR drawer + previews Vibe Scale
-                cues1.append((time.monotonic() - t0, "sfx/button_pop.mp3", 0.6))
-                act(base, r1, ps1[0]["id"], ps1[0]["token"], "lobby_remote", {"view": "wii"})
-                pg1.wait_for_selector(".wii-channels-grid", timeout=6000)
-                pg1.wait_for_timeout(1000)
-                pg1.screenshot(path=str(ART / "v8_still_lobby_new_matte_cards.png"))
-
+                # Infinite-loop channel surfing: wrap left to Maratón, then right twice
                 cues1.append((time.monotonic() - t0, "sfx/button_pop.mp3", 0.55))
+                pg1.click("#shelf-prev-btn")
+                pg1.wait_for_timeout(850)
+                cues1.append((time.monotonic() - t0, "sfx/button_pop.mp3", 0.55))
+                pg1.click("#shelf-next-btn")
+                pg1.wait_for_timeout(750)
+                cues1.append((time.monotonic() - t0, "sfx/button_pop.mp3", 0.55))
+                pg1.click("#shelf-next-btn")
+                pg1.wait_for_timeout(850)
+
+                # Borderless QR drawer open/close
                 act(base, r1, ps1[0]["id"], ps1[0]["token"], "lobby_remote", {"drawer": "open"})
                 pg1.wait_for_timeout(850)
-                cues1.append((time.monotonic() - t0, "sfx/button_pop.mp3", 0.6))
-                act(base, r1, ps1[0]["id"], ps1[0]["token"], "lobby_remote", {"preview_game": "vibe_scale"})
-                pg1.wait_for_selector("#wii-channel-modal[open]", timeout=6000)
-                pg1.wait_for_timeout(900)
-                # Return to Carousel with drawer closed before opening voting
-                act(base, r1, ps1[0]["id"], ps1[0]["token"], "lobby_remote", {"view": "shelf", "preview_game": "", "drawer": "closed"})
-                pg1.wait_for_selector(".shelf-rail", timeout=6000)
-                pg1.wait_for_timeout(900)
+                act(base, r1, ps1[0]["id"], ps1[0]["token"], "lobby_remote", {"drawer": "closed"})
+                pg1.wait_for_timeout(600)
 
-                # VIP opens Game Vote -> TV auto-switches to 4x3 Channels Vote Board -> guests vote!
+                # VIP opens Game Vote -> TV switches to borderless 4x3 Channels Vote Board -> guests vote!
                 cues1.append((time.monotonic() - t0, "sfx/round_start.mp3", 0.55))
                 act(base, r1, ps1[0]["id"], ps1[0]["token"], "toggle_game_vote", {"open": True})
                 pg1.wait_for_selector(".wii-channels-grid", timeout=6000)
                 pg1.wait_for_selector(".lobby-vote-banner", timeout=6000)
-                pg1.wait_for_timeout(600)
+                pg1.wait_for_timeout(750)
+                pg1.screenshot(path=str(ART / "v8_still_lobby_new_matte_cards.png"))
                 cues1.append((time.monotonic() - t0, "cue:vote_pop", 0.6))
                 act(base, r1, ps1[1]["id"], ps1[1]["token"], "vote_game", {"game": "doodle_duel"})
                 pg1.wait_for_timeout(550)

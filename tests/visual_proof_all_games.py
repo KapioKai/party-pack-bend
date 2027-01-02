@@ -368,7 +368,7 @@ def main() -> int:
             api.action(room1, ana, "set_lang", {"lang": "es"})
             api.action(room1, ana, "select_game", {"game": "maraton"})
             tv1.wait_for_function(
-                "() => document.body.dataset.hubFocus === 'maraton' && document.body.innerText.includes('NUEVO') && document.body.innerText.includes('FIESTA PACK')",
+                "() => document.body.dataset.hubFocus === 'maraton' && document.body.innerText.includes('NUEVO') && document.body.innerText.includes('EN VIVO') && (document.querySelector('.hub-pack-crest svg')?.getAttribute('aria-label') || '') === 'TV SLOP'",
                 timeout=8000,
             )
             tv1.wait_for_timeout(450)
@@ -936,10 +936,10 @@ def main() -> int:
             browser.close()
 
         # Compose 4 crisp contact sheets
-        make_sheet(classic_tiles, ART / "ui_sheet_1_tv_classic.png", "PARTY PACK BEND v3 — TV WORLDS: GAMES 1–5 (CLASSIC PACK)", cols=3, tile_w=540, tile_h=304)
-        make_sheet(orig_tiles, ART / "ui_sheet_2_tv_original.png", "PARTY PACK BEND v3 — TV WORLDS: GAMES 6–12 (ORIGINAL + MARATÓN)", cols=3, tile_w=540, tile_h=304)
-        make_sheet(phone_tiles, ART / "ui_sheet_3_phones_all12.png", "PARTY PACK BEND v3 — PHONE CONTROLLERS: ALL 12 GAMES (390×844)", cols=4, tile_w=270, tile_h=584)
-        make_sheet(hub_tiles, ART / "ui_sheet_4_hub_and_32p.png", "PARTY PACK BEND v3 — REWORKED HUB, 32-PLAYER CROWD & MARATÓN STEAL/CITATIONS", cols=3, tile_w=540, tile_h=304)
+        make_sheet(classic_tiles, ART / "ui_sheet_1_tv_classic.png", "TV SLOP v8.3 — TV WORLDS: GAMES 1–5 (CLASSIC PACK)", cols=3, tile_w=540, tile_h=304)
+        make_sheet(orig_tiles, ART / "ui_sheet_2_tv_original.png", "TV SLOP v8.3 — TV WORLDS: GAMES 6–12 (ORIGINAL + MARATÓN)", cols=3, tile_w=540, tile_h=304)
+        make_sheet(phone_tiles, ART / "ui_sheet_3_phones_all12.png", "TV SLOP v8.3 — PHONE CONTROLLERS: ALL 12 GAMES (390×844)", cols=4, tile_w=270, tile_h=584)
+        make_sheet(hub_tiles, ART / "ui_sheet_4_hub_and_32p.png", "TV SLOP v8.3 — FULL-SCREEN HUB, 32-PLAYER CROWD & MARATÓN STEAL/CITATIONS", cols=3, tile_w=540, tile_h=304)
 
         ov = [m for m in metrics if m["h_overflow"] or m["v_overflow"]]
         report = {"screens": metrics, "overflows": ov, "errors": errs}

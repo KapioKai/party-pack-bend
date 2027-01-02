@@ -1,6 +1,14 @@
 # Changelog
 
-All notable changes to **Party Pack Bend** from `v1.0.0` through `v8.2.0`. Entries reflect actual repository history (`git log`).
+All notable changes to **TV Slop** (formerly **Party Pack Bend**) from `v1.0.0` through `v8.3.0`. Entries reflect actual repository history (`git log`).
+
+## [8.3.0] - 2027-01-02
+
+- **Rebranded to TV Slop:** Updated `appTitle` (EN & ES) in `web/js/i18n.js`, `<title>`/`<meta>`/`#tv-brand-badge` in `web/tv.html` & `web/phone.html`, transition fallback in `web/js/transitions.js`, and redesigned `buildPackCrestSvg` in `web/js/svg_art.js` into a borderless warm comic **`TV SLOP`** crest with a compact rabbit-ears TV mark. Added `channelPrefix` (`CH` / `CANAL`) and `voteGuideTag` (`VOTE GUIDE` / `GUÍA DE VOTO`) (`560 EN / 560 ES` parity, `0` anti-slop violations).
+- **Boot & Channel-Change Transitions + TV SFX:** Added `tv_power_on` and `tv_channel_zap` SFX in `web/js/audio_engine.js`. Added initial CRT power-on boot transition (`playTvBootTransition` with horizontal phosphor beam, subtle scanlines, `TV SLOP` lockup, and guaranteed auto-cleanup), directional hero channel-change wipe + borderless `CH XX` OSD (`playChannelChangeTransition`), Carousel↔Vote Board wipe (`playGuideWipeTransition`), and `ArrowLeft`/`ArrowRight` keyboard channel surfing on TV.
+- **Full-Screen Carousel, Stitched Infinite-Loop Reel & Borderless UI:** Made the selected game fill the full 1280×720 TV viewport behind shadow-divided top and bottom bars (`web/style.css`). Stitched all 12 canonical tiles edge-to-edge in an endless CSS-`order` loop (`syncInfiniteReel`, zero DOM clones, compositor `translateX` slide) centered on the active game with borderless edge chevrons and bright/top-bar selection emphasis. Made TV lobby header buttons, room pill, drawer toggle, and all 12 Vote Board tiles borderless (`border: 0`, ambient glow only), with `304px` right header clearance so Spanish `Voz No` never touches the room pill.
+- **Vote-Only Wii Channels View:** Enforced `tv_hub_view` strictly from `game_vote_open` inside `src/engine.bend` (`apply_lobby_remote`) and `web/app.js`, removing manual `#tv-hub-view-btn` and `#remote-view-btn` toggles so the VIP phone remote now shows a clean 3-button borderless row (`Mostrar QR` / `Ver en TV` / `Abrir votación`).
+- **Verification & Installer:** Updated `verify_v8`, `verify_v7`, `visual_proof_all_games`, and `record_v8_videos.py`. Passed `113/113` Bend proofs, native `party-server` build, all 7 automated suites (`visual_proof_all_games` `38/38` `overflows=0 errors=0`), re-recorded Opus-muxed Video 1 (`20.8s`, 8 audio cues), visually verified all refreshed stills (and fixed ES header right spacing), and rebuilt `releases/party-pack-bend-linux-x64-installer.sh` (`26M`).
 
 ## [8.2.0] - 2027-01-02
 

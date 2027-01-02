@@ -1368,6 +1368,15 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
       case 'ui_tap':
         playTone(out, 620, now, 0.04, 'sine', 0.14, { attack: 0.002, release: 0.035, slideTo: 420 });
         break;
+      case 'tv_power_on':
+        playNoiseBurst(out, now, 0.055, 0.12, { pink: true, filterType: 'bandpass', freq: 620, freqEnd: 1850, q: 1.6 });
+        playTone(out, 196, now + 0.015, 0.24, 'triangle', 0.14, { attack: 0.018, release: 0.22, slideTo: 392, slideDur: 0.18 });
+        playTone(out, 587.33, now + 0.09, 0.18, 'sine', 0.1, { attack: 0.012, release: 0.16, slideTo: 783.99, slideDur: 0.1 });
+        break;
+      case 'tv_channel_zap':
+        playWoodblock(out, now, 92, 0.26);
+        playNoiseBurst(out, now + 0.008, 0.06, 0.09, { pink: true, filterType: 'bandpass', freq: 1800, freqEnd: 920, q: 1.2, attack: 0.004 });
+        break;
       case 'tick':
         playWoodblock(out, now, 88, 0.42);
         break;
