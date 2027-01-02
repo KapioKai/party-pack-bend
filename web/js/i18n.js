@@ -708,6 +708,9 @@ export const I18N = {
     maratonResumeBtn: 'Resume Maratón',
     maratonResumeSummary: 'Saved match: Turn {turn} · {goal} km · Ignorancia {igno} km',
     maratonNewGameBtn: 'New Match',
+    vipSwipeChannels: 'Swipe channels',
+    prevChannel: 'Previous game',
+    nextChannel: 'Next game',
     maratonClearSaveBtn: 'Discard Save',
     maratonStepBurst: '+{n} KM',
     maratonIgnoBurst: 'La Ignorancia +{n} KM'
@@ -1289,7 +1292,10 @@ export const I18N = {
     maratonNewGameBtn: 'Nueva partida',
     maratonClearSaveBtn: 'Borrar partida',
     maratonStepBurst: '+{n} KM',
-    maratonIgnoBurst: 'La Ignorancia +{n} KM'
+    maratonIgnoBurst: 'La Ignorancia +{n} KM',
+    vipSwipeChannels: 'Desliza canales',
+    prevChannel: 'Juego anterior',
+    nextChannel: 'Siguiente juego'
   }
 };
 
