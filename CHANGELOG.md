@@ -2,6 +2,11 @@
 
 All notable changes to **Party Pack Bend** from `v1.0.0` through `v8.0.0`. Entries reflect actual repository history (`git log`).
 
+## [8.0.1] - 2027-01-02
+
+- **Stylized SVG Lobby Titles:** Replaced plain-text game titles on all four lobby surfaces — TV Wii Channels 4×3 grid, TV Stage Shelf carousel rail, Phone VIP game picker, and Phone Guest game-vote grid — with each game's custom stylized SVG wordmark (`buildGameLogoSvg`) while preserving screen-reader labels via `.visually-hidden`.
+- **Lobby Wordmark Polish:** Removed the hard top divider on `.wii-channel-plaque` so logos float over the bottom matte artwork scrim, centered Guest Vote tile wordmarks with outer-corner vote count badges (zero text overlap), and bumped `style.css`/`app.js` cache-bust queries to `?v=9`.
+
 ## [8.0.0] - 2027-01-02
 
 - **Matte Game Cards (`c6ab9b0`):** Shipped 12 approved zero-gloss matte game cards across the lobby and preview surfaces.
