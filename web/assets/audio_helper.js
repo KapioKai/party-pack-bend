@@ -10,14 +10,18 @@ window.PartyAssets = (() => {
   let musicMuted = false;
 
   async function init(basePath = "/assets") {
-    const res = await fetch(`${basePath}/assets_manifest.json`);
+    const res = await fetch(`${basePath}/assets_manifest.json?v=w3`, { cache: "no-cache" });
     manifest = await res.json();
     manifest._base = basePath;
     return manifest;
   }
 
   function url(rel) {
-    return manifest && rel ? `${manifest._base}/${rel}` : "";
+    if (!manifest || !rel) return "";
+    const full = `${manifest._base}/${rel}`;
+    const v = manifest.asset_version;
+    if (v && !rel.includes("?")) return `${full}?v=${encodeURIComponent(v)}`;
+    return full;
   }
 
   function applyMusicVol(ducked = false) {

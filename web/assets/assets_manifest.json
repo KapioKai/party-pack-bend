@@ -18,15 +18,15 @@
     "stages": 10,
     "splashes": 5
   },
-  "lobby_banner": "images/lobby_banner.jpg",
+  "lobby_banner": "images/lobby_banner.jpg?v=w3",
   "games": [
     {
       "id": "quip_clash",
       "name_es": "Duelo de Ocurrencias",
       "name_en": "Quip Clash",
       "wave": 1,
-      "card_image": "images/games/quip_clash.jpg",
-      "stage_image": "images/stages/stage_quip_clash.jpg",
+      "card_image": "images/games/quip_clash.jpg?v=w3",
+      "stage_image": "images/stages/stage_quip_clash.jpg?v=w3",
       "voices": [
         "quip_clash_finale",
         "quip_clash_intro",
@@ -40,8 +40,8 @@
       "name_es": "Búfalo Mentiroso",
       "name_en": "Bluffalo",
       "wave": 1,
-      "card_image": "images/games/bluffalo.jpg",
-      "stage_image": "images/stages/stage_bluffalo.jpg",
+      "card_image": "images/games/bluffalo.jpg?v=w3",
+      "stage_image": "images/stages/stage_bluffalo.jpg?v=w3",
       "voices": [
         "bluffalo_guess",
         "bluffalo_intro",
@@ -55,8 +55,8 @@
       "name_es": "Duelo de Garabatos",
       "name_en": "Doodle Duel",
       "wave": 1,
-      "card_image": "images/games/doodle_duel.jpg",
-      "stage_image": "images/stages/stage_doodle_duel.jpg",
+      "card_image": "images/games/doodle_duel.jpg?v=w3",
+      "stage_image": "images/stages/stage_doodle_duel.jpg?v=w3",
       "voices": [
         "doodle_duel_draw",
         "doodle_duel_intro",
@@ -70,8 +70,8 @@
       "name_es": "Escala Loca",
       "name_en": "Vibe Scale",
       "wave": 1,
-      "card_image": "images/games/vibe_scale.jpg",
-      "stage_image": "images/stages/stage_vibe_scale.jpg",
+      "card_image": "images/games/vibe_scale.jpg?v=w3",
+      "stage_image": "images/stages/stage_vibe_scale.jpg?v=w3",
       "voices": [
         "tut_vibe_scale",
         "vibe_scale_clue",
@@ -85,8 +85,8 @@
       "name_es": "Diapositivas Saboteadas",
       "name_en": "Slide Sabotage",
       "wave": 2,
-      "card_image": "images/games/slide_sabotage.jpg",
-      "stage_image": "images/stages/stage_slide_sabotage.jpg",
+      "card_image": "images/games/slide_sabotage.jpg?v=w3",
+      "stage_image": "images/stages/stage_slide_sabotage.jpg?v=w3",
       "voices": [
         "slide_sabotage_done",
         "slide_sabotage_intro",
@@ -100,8 +100,8 @@
       "name_es": "Pistas Enredadas",
       "name_en": "Clue Babble",
       "wave": 2,
-      "card_image": "images/games/clue_babble.jpg",
-      "stage_image": "images/stages/stage_clue_babble.jpg",
+      "card_image": "images/games/clue_babble.jpg?v=w3",
+      "stage_image": "images/stages/stage_clue_babble.jpg?v=w3",
       "voices": [
         "clue_babble_go",
         "clue_babble_intro",
@@ -115,8 +115,8 @@
       "name_es": "Tianguis Loco",
       "name_en": "Flea Market",
       "wave": 2,
-      "card_image": "images/games/flea_market.jpg",
-      "stage_image": "images/stages/stage_flea_market.jpg",
+      "card_image": "images/games/flea_market.jpg?v=w3",
+      "stage_image": "images/stages/stage_flea_market.jpg?v=w3",
       "voices": [
         "flea_market_intro",
         "flea_market_pitch",
@@ -130,8 +130,8 @@
       "name_es": "La Casa del Drama",
       "name_en": "Housemate Chaos",
       "wave": 2,
-      "card_image": "images/games/housemate_chaos.jpg",
-      "stage_image": "images/stages/stage_housemate_chaos.jpg",
+      "card_image": "images/games/housemate_chaos.jpg?v=w3",
+      "stage_image": "images/stages/stage_housemate_chaos.jpg?v=w3",
       "voices": [
         "housemate_chaos_elim",
         "housemate_chaos_intro",
@@ -145,8 +145,8 @@
       "name_es": "Orden Relámpago",
       "name_en": "Sort Sprint",
       "wave": 2,
-      "card_image": "images/games/sort_sprint.jpg",
-      "stage_image": "images/stages/stage_sort_sprint.jpg",
+      "card_image": "images/games/sort_sprint.jpg?v=w3",
+      "stage_image": "images/stages/stage_sort_sprint.jpg?v=w3",
       "voices": [
         "sort_sprint_go",
         "sort_sprint_intro",
@@ -160,8 +160,8 @@
       "name_es": "Quehaceres del Infierno",
       "name_en": "Chores From Hell",
       "wave": 2,
-      "card_image": "images/games/chores_from_hell.jpg",
-      "stage_image": "images/stages/stage_chores_from_hell.jpg",
+      "card_image": "images/games/chores_from_hell.jpg?v=w3",
+      "stage_image": "images/stages/stage_chores_from_hell.jpg?v=w3",
       "voices": [
         "chores_from_hell_day",
         "chores_from_hell_end",
@@ -175,7 +175,7 @@
       "name_es": "Baraja de Sueños",
       "name_en": "Dream Deck",
       "wave": 2,
-      "card_image": "images/games/dream_deck.jpg",
+      "card_image": "images/games/dream_deck.jpg?v=w3",
       "stage_image": "",
       "voices": [
         "dream_deck_clue",
@@ -190,7 +190,7 @@
       "name_es": "Maratón",
       "name_en": "Maratón",
       "wave": 2,
-      "card_image": "images/games/maraton.jpg",
+      "card_image": "images/games/maraton.jpg?v=w3",
       "stage_image": "",
       "voices": [
         "maraton_ignorancia",
@@ -204,462 +204,462 @@
   "slide_cards": [
     {
       "id": "slide_01_cat_ceo",
-      "image": "images/slides/slide_01_cat_ceo.jpg",
+      "image": "images/slides/slide_01_cat_ceo.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Nuestro director exige resultados ya",
       "caption_en": "Our CEO demands immediate results"
     },
     {
       "id": "slide_02_rocket_taco",
-      "image": "images/slides/slide_02_rocket_taco.jpg",
+      "image": "images/slides/slide_02_rocket_taco.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Proyección financiera fuera de órbita",
       "caption_en": "Q4 projections off the charts"
     },
     {
       "id": "slide_03_abuela_dj",
-      "image": "images/slides/slide_03_abuela_dj.jpg",
+      "image": "images/slides/slide_03_abuela_dj.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Estrategia de cultura organizacional",
       "caption_en": "Our bold new company culture"
     },
     {
       "id": "slide_04_pigeon_heist",
-      "image": "images/slides/slide_04_pigeon_heist.jpg",
+      "image": "images/slides/slide_04_pigeon_heist.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "El verdadero motivo del presupuesto",
       "caption_en": "Where the missing budget actually went"
     },
     {
       "id": "slide_05_shark_office",
-      "image": "images/slides/slide_05_shark_office.jpg",
+      "image": "images/slides/slide_05_shark_office.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Conozcan al nuevo jefe de recursos humanos",
       "caption_en": "Meet our new head of HR"
     },
     {
       "id": "slide_06_alien_bbq",
-      "image": "images/slides/slide_06_alien_bbq.jpg",
+      "image": "images/slides/slide_06_alien_bbq.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Expansión a mercados intergalácticos",
       "caption_en": "Expanding into untapped markets"
     },
     {
       "id": "slide_07_llama_zoom",
-      "image": "images/slides/slide_07_llama_zoom.jpg",
+      "image": "images/slides/slide_07_llama_zoom.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "El equipo remoto más productivo",
       "caption_en": "Our most productive remote team"
     },
     {
       "id": "slide_08_coffee_volcano",
-      "image": "images/slides/slide_08_coffee_volcano.jpg",
+      "image": "images/slides/slide_08_coffee_volcano.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Combustible oficial del lunes",
       "caption_en": "Official Monday morning fuel"
     },
     {
       "id": "slide_09_raccoon_accountant",
-      "image": "images/slides/slide_09_raccoon_accountant.jpg",
+      "image": "images/slides/slide_09_raccoon_accountant.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Auditoría fiscal 100 por ciento legal",
       "caption_en": "A totally legitimate tax audit"
     },
     {
       "id": "slide_10_chair_race",
-      "image": "images/slides/slide_10_chair_race.jpg",
+      "image": "images/slides/slide_10_chair_race.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Innovación en transporte interno",
       "caption_en": "Next-generation office transit"
     },
     {
       "id": "slide_11_printer_rebellion",
-      "image": "images/slides/slide_11_printer_rebellion.jpg",
+      "image": "images/slides/slide_11_printer_rebellion.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Pequeño contratiempo tecnológico",
       "caption_en": "Minor technical difficulties"
     },
     {
       "id": "slide_12_dog_interview",
-      "image": "images/slides/slide_12_dog_interview.jpg",
+      "image": "images/slides/slide_12_dog_interview.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Proceso riguroso de contratación",
       "caption_en": "Our rigorous hiring process"
     },
     {
       "id": "slide_13_hamster_server",
-      "image": "images/slides/slide_13_hamster_server.jpg",
+      "image": "images/slides/slide_13_hamster_server.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Infraestructura en la nube de punta",
       "caption_en": "Cutting-edge cloud infrastructure"
     },
     {
       "id": "slide_14_cactus_boss",
-      "image": "images/slides/slide_14_cactus_boss.jpg",
+      "image": "images/slides/slide_14_cactus_boss.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Política de puertas abiertas",
       "caption_en": "Our open-door management policy"
     },
     {
       "id": "slide_15_sticky_note_fort",
-      "image": "images/slides/slide_15_sticky_note_fort.jpg",
+      "image": "images/slides/slide_15_sticky_note_fort.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Sistema avanzado de organización",
       "caption_en": "Our advanced project tracking system"
     },
     {
       "id": "slide_16_elevator_orchestra",
-      "image": "images/slides/slide_16_elevator_orchestra.jpg",
+      "image": "images/slides/slide_16_elevator_orchestra.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Experiencia premium para clientes",
       "caption_en": "An unforgettable client experience"
     },
     {
       "id": "slide_17_pie_chart_actual_pie",
-      "image": "images/slides/slide_17_pie_chart_actual_pie.jpg",
+      "image": "images/slides/slide_17_pie_chart_actual_pie.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Análisis profundo del mercado",
       "caption_en": "Deep market share analysis"
     },
     {
       "id": "slide_18_venn_chaos",
-      "image": "images/slides/slide_18_venn_chaos.jpg",
+      "image": "images/slides/slide_18_venn_chaos.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Sinergia total entre departamentos",
       "caption_en": "Total cross-team synergy"
     },
     {
       "id": "slide_19_time_machine_toaster",
-      "image": "images/slides/slide_19_time_machine_toaster.jpg",
+      "image": "images/slides/slide_19_time_machine_toaster.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Nuestro producto estrella del futuro",
       "caption_en": "Our flagship product of tomorrow"
     },
     {
       "id": "slide_20_pyramid_cats",
-      "image": "images/slides/slide_20_pyramid_cats.jpg",
+      "image": "images/slides/slide_20_pyramid_cats.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Estructura jerárquica comprobada",
       "caption_en": "A proven organizational hierarchy"
     },
     {
       "id": "slide_21_robot_spaghetti",
-      "image": "images/slides/slide_21_robot_spaghetti.jpg",
+      "image": "images/slides/slide_21_robot_spaghetti.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Inteligencia artificial aplicada",
       "caption_en": "State-of-the-art AI automation"
     },
     {
       "id": "slide_22_gravity_fail",
-      "image": "images/slides/slide_22_gravity_fail.jpg",
+      "image": "images/slides/slide_22_gravity_fail.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Resultados inesperados del experimento",
       "caption_en": "Unexpected laboratory findings"
     },
     {
       "id": "slide_23_magnifying_cookie",
-      "image": "images/slides/slide_23_magnifying_cookie.jpg",
+      "image": "images/slides/slide_23_magnifying_cookie.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Control de calidad obsesivo",
       "caption_en": "Obsessive quality assurance"
     },
     {
       "id": "slide_24_blueprint_duck",
-      "image": "images/slides/slide_24_blueprint_duck.jpg",
+      "image": "images/slides/slide_24_blueprint_duck.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Ingeniería de precisión aerodinámica",
       "caption_en": "Aerodynamic precision engineering"
     },
     {
       "id": "slide_25_battery_sloth",
-      "image": "images/slides/slide_25_battery_sloth.jpg",
+      "image": "images/slides/slide_25_battery_sloth.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Eficiencia energética garantizada",
       "caption_en": "Guaranteed peak energy efficiency"
     },
     {
       "id": "slide_26_brain_confetti",
-      "image": "images/slides/slide_26_brain_confetti.jpg",
+      "image": "images/slides/slide_26_brain_confetti.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Lluvia de ideas de alto nivel",
       "caption_en": "High-level executive brainstorming"
     },
     {
       "id": "slide_27_octopus_barista",
-      "image": "images/slides/slide_27_octopus_barista.jpg",
+      "image": "images/slides/slide_27_octopus_barista.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Servicio al cliente multitarea",
       "caption_en": "Multitasking customer service"
     },
     {
       "id": "slide_28_penguin_judge",
-      "image": "images/slides/slide_28_penguin_judge.jpg",
+      "image": "images/slides/slide_28_penguin_judge.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Decisión final e inapelable",
       "caption_en": "A completely impartial verdict"
     },
     {
       "id": "slide_29_capybara_therapist",
-      "image": "images/slides/slide_29_capybara_therapist.jpg",
+      "image": "images/slides/slide_29_capybara_therapist.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Programa de bienestar emocional",
       "caption_en": "Our employee wellness program"
     },
     {
       "id": "slide_30_frog_wizard_lawyer",
-      "image": "images/slides/slide_30_frog_wizard_lawyer.jpg",
+      "image": "images/slides/slide_30_frog_wizard_lawyer.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Respaldo legal indiscutible",
       "caption_en": "Rock-solid legal representation"
     },
     {
       "id": "slide_31_bear_dentist",
-      "image": "images/slides/slide_31_bear_dentist.jpg",
+      "image": "images/slides/slide_31_bear_dentist.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Atención médica de confianza",
       "caption_en": "Gentle healthcare you can trust"
     },
     {
       "id": "slide_32_flamingo_pilot",
-      "image": "images/slides/slide_32_flamingo_pilot.jpg",
+      "image": "images/slides/slide_32_flamingo_pilot.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Logística aérea de clase mundial",
       "caption_en": "World-class air logistics"
     },
     {
       "id": "slide_33_chihuahua_bouncer",
-      "image": "images/slides/slide_33_chihuahua_bouncer.jpg",
+      "image": "images/slides/slide_33_chihuahua_bouncer.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Seguridad de máxima prioridad",
       "caption_en": "Maximum security protocols"
     },
     {
       "id": "slide_34_axolotl_chef",
-      "image": "images/slides/slide_34_axolotl_chef.jpg",
+      "image": "images/slides/slide_34_axolotl_chef.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Alta cocina de vanguardia",
       "caption_en": "Avant-garde fine dining"
     },
     {
       "id": "slide_35_owl_librarian",
-      "image": "images/slides/slide_35_owl_librarian.jpg",
+      "image": "images/slides/slide_35_owl_librarian.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Gestión del conocimiento interno",
       "caption_en": "Enterprise knowledge management"
     },
     {
       "id": "slide_36_pug_astronaut",
-      "image": "images/slides/slide_36_pug_astronaut.jpg",
+      "image": "images/slides/slide_36_pug_astronaut.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Misión espacial sin precedentes",
       "caption_en": "An unprecedented space mission"
     },
     {
       "id": "slide_37_giant_avocado",
-      "image": "images/slides/slide_37_giant_avocado.jpg",
+      "image": "images/slides/slide_37_giant_avocado.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "El activo más valioso del año",
       "caption_en": "This year's most valuable asset"
     },
     {
       "id": "slide_38_pizza_court",
-      "image": "images/slides/slide_38_pizza_court.jpg",
+      "image": "images/slides/slide_38_pizza_court.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "El debate más serio del siglo",
       "caption_en": "The fiercest debate of the century"
     },
     {
       "id": "slide_39_microwave_nebula",
-      "image": "images/slides/slide_39_microwave_nebula.jpg",
+      "image": "images/slides/slide_39_microwave_nebula.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Cocina rápida de nueva generación",
       "caption_en": "Next-gen rapid meal prep"
     },
     {
       "id": "slide_40_guacamole_fountain",
-      "image": "images/slides/slide_40_guacamole_fountain.jpg",
+      "image": "images/slides/slide_40_guacamole_fountain.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Amenidades exclusivas de lujo",
       "caption_en": "Exclusive five-star amenities"
     },
     {
       "id": "slide_41_burnt_toast_trophy",
-      "image": "images/slides/slide_41_burnt_toast_trophy.jpg",
+      "image": "images/slides/slide_41_burnt_toast_trophy.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Aprendizajes clave del trimestre",
       "caption_en": "Key learnings from last quarter"
     },
     {
       "id": "slide_42_taco_submarine",
-      "image": "images/slides/slide_42_taco_submarine.jpg",
+      "image": "images/slides/slide_42_taco_submarine.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Entregas en cualquier terreno",
       "caption_en": "All-terrain delivery network"
     },
     {
       "id": "slide_43_donut_blackhole",
-      "image": "images/slides/slide_43_donut_blackhole.jpg",
+      "image": "images/slides/slide_43_donut_blackhole.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Fuga misteriosa de inventario",
       "caption_en": "Mysterious inventory shrinkage"
     },
     {
       "id": "slide_44_chili_firefighter",
-      "image": "images/slides/slide_44_chili_firefighter.jpg",
+      "image": "images/slides/slide_44_chili_firefighter.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Manejando situaciones picantes",
       "caption_en": "Handling high-heat situations"
     },
     {
       "id": "slide_45_sushi_train",
-      "image": "images/slides/slide_45_sushi_train.jpg",
+      "image": "images/slides/slide_45_sushi_train.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Cadena de suministro ultra veloz",
       "caption_en": "High-speed supply chain"
     },
     {
       "id": "slide_46_cake_jenga",
-      "image": "images/slides/slide_46_cake_jenga.jpg",
+      "image": "images/slides/slide_46_cake_jenga.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Estabilidad financiera a largo plazo",
       "caption_en": "Long-term structural stability"
     },
     {
       "id": "slide_47_dino_smartphone",
-      "image": "images/slides/slide_47_dino_smartphone.jpg",
+      "image": "images/slides/slide_47_dino_smartphone.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Lecciones clave de la historia",
       "caption_en": "Crucial lessons from history"
     },
     {
       "id": "slide_48_knight_scooter",
-      "image": "images/slides/slide_48_knight_scooter.jpg",
+      "image": "images/slides/slide_48_knight_scooter.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Caballería moderna de alto impacto",
       "caption_en": "Modern high-impact cavalry"
     },
     {
       "id": "slide_49_pharaoh_cat",
-      "image": "images/slides/slide_49_pharaoh_cat.jpg",
+      "image": "images/slides/slide_49_pharaoh_cat.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Tradición milenaria indiscutible",
       "caption_en": "Timeless ancient leadership"
     },
     {
       "id": "slide_50_pirate_rubber_duck",
-      "image": "images/slides/slide_50_pirate_rubber_duck.jpg",
+      "image": "images/slides/slide_50_pirate_rubber_duck.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Navegando aguas turbulentas",
       "caption_en": "Navigating turbulent waters"
     },
     {
       "id": "slide_51_viking_knitting",
-      "image": "images/slides/slide_51_viking_knitting.jpg",
+      "image": "images/slides/slide_51_viking_knitting.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Estrategia de paz y colaboración",
       "caption_en": "A softer leadership approach"
     },
     {
       "id": "slide_52_roman_pizza_delivery",
-      "image": "images/slides/slide_52_roman_pizza_delivery.jpg",
+      "image": "images/slides/slide_52_roman_pizza_delivery.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Logística que cambió imperios",
       "caption_en": "Logistics that built empires"
     },
     {
       "id": "slide_53_dragon_hoard_socks",
-      "image": "images/slides/slide_53_dragon_hoard_socks.jpg",
+      "image": "images/slides/slide_53_dragon_hoard_socks.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Acumulación estratégica de capital",
       "caption_en": "Strategic asset accumulation"
     },
     {
       "id": "slide_54_unicorn_traffic",
-      "image": "images/slides/slide_54_unicorn_traffic.jpg",
+      "image": "images/slides/slide_54_unicorn_traffic.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Realidades del mundo mágico",
       "caption_en": "Harsh realities of magic"
     },
     {
       "id": "slide_56_ghost_disco",
-      "image": "images/slides/slide_56_ghost_disco.jpg",
+      "image": "images/slides/slide_56_ghost_disco.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Espíritu de equipo inmortal",
       "caption_en": "Unstoppable team spirit"
     },
     {
       "id": "slide_57_ufo_cow_party",
-      "image": "images/slides/slide_57_ufo_cow_party.jpg",
+      "image": "images/slides/slide_57_ufo_cow_party.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Alianzas estratégicas inesperadas",
       "caption_en": "Unexpected strategic partnerships"
     },
     {
       "id": "slide_58_cyborg_grandpa",
-      "image": "images/slides/slide_58_cyborg_grandpa.jpg",
+      "image": "images/slides/slide_58_cyborg_grandpa.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Actualización generacional exitosa",
       "caption_en": "Seamless generational upgrade"
     },
     {
       "id": "slide_59_mars_taqueria",
-      "image": "images/slides/slide_59_mars_taqueria.jpg",
+      "image": "images/slides/slide_59_mars_taqueria.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Primera sucursal fuera del planeta",
       "caption_en": "Our first off-world branch"
     },
     {
       "id": "slide_60_portal_laundry",
-      "image": "images/slides/slide_60_portal_laundry.jpg",
+      "image": "images/slides/slide_60_portal_laundry.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Descubrimiento científico accidental",
       "caption_en": "An accidental scientific breakthrough"
     },
     {
       "id": "slide_61_robot_dog_walk",
-      "image": "images/slides/slide_61_robot_dog_walk.jpg",
+      "image": "images/slides/slide_61_robot_dog_walk.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Convivencia armoniosa con la tecnología",
       "caption_en": "Living in harmony with tech"
     },
     {
       "id": "slide_62_moon_cheese_mine",
-      "image": "images/slides/slide_62_moon_cheese_mine.jpg",
+      "image": "images/slides/slide_62_moon_cheese_mine.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Recursos naturales inexplorados",
       "caption_en": "Untapped natural resources"
     },
     {
       "id": "slide_63_time_travel_traffic",
-      "image": "images/slides/slide_63_time_travel_traffic.jpg",
+      "image": "images/slides/slide_63_time_travel_traffic.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Consecuencias de los viajes en el tiempo",
       "caption_en": "Minor time-travel side effects"
     },
     {
       "id": "slide_64_laser_cat_band",
-      "image": "images/slides/slide_64_laser_cat_band.jpg",
+      "image": "images/slides/slide_64_laser_cat_band.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Entretenimiento corporativo de élite",
       "caption_en": "Elite corporate entertainment"
     },
     {
       "id": "slide_65_clone_confusion",
-      "image": "images/slides/slide_65_clone_confusion.jpg",
+      "image": "images/slides/slide_65_clone_confusion.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Escalando nuestro mejor talento",
       "caption_en": "Scaling our top performer"
     },
     {
       "id": "slide_66_jetpack_mail",
-      "image": "images/slides/slide_66_jetpack_mail.jpg",
+      "image": "images/slides/slide_66_jetpack_mail.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Velocidad de entrega revolucionaria",
       "caption_en": "Revolutionary delivery speed"
     },
     {
       "id": "slide_72_grandma_gaming",
-      "image": "images/slides/slide_72_grandma_gaming.jpg",
+      "image": "images/slides/slide_72_grandma_gaming.jpg?v=w3",
       "source": "nano_banana",
       "caption_es": "Competitividad sin límites de edad",
       "caption_en": "Age-defying competitive spirit"
@@ -668,42 +668,42 @@
   "flea_items": [
     {
       "id": "flea_01_jeweled_toaster",
-      "image": "images/flea/flea_01_jeweled_toaster.jpg",
+      "image": "images/flea/flea_01_jeweled_toaster.jpg?v=w3",
       "source": "nano_banana",
       "hint_es": "Tostador real con alas de dragón",
       "hint_en": "Jeweled Dragon Toaster"
     },
     {
       "id": "flea_02_monocle_duck",
-      "image": "images/flea/flea_02_monocle_duck.jpg",
+      "image": "images/flea/flea_02_monocle_duck.jpg?v=w3",
       "source": "nano_banana",
       "hint_es": "Patito aristócrata con monóculo",
       "hint_en": "Victorian Monocle Duck"
     },
     {
       "id": "flea_03_cactus_guitar",
-      "image": "images/flea/flea_03_cactus_guitar.jpg",
+      "image": "images/flea/flea_03_cactus_guitar.jpg?v=w3",
       "source": "nano_banana",
       "hint_es": "Cactus disco en bota rockera",
       "hint_en": "Disco Boot Cactus Guitar"
     },
     {
       "id": "flea_04_taco_trophy",
-      "image": "images/flea/flea_04_taco_trophy.jpg",
+      "image": "images/flea/flea_04_taco_trophy.jpg?v=w3",
       "source": "nano_banana",
       "hint_es": "Cáliz olímpico del taco sagrado",
       "hint_en": "Sacred Crystal Taco Chalice"
     },
     {
       "id": "flea_05_haunted_teacup",
-      "image": "images/flea/flea_05_haunted_teacup.jpg",
+      "image": "images/flea/flea_05_haunted_teacup.jpg?v=w3",
       "source": "nano_banana",
       "hint_es": "Taza embrujada con patas mecánicas",
       "hint_en": "Clockwork Crab Teacup"
     },
     {
       "id": "flea_06_retro_helmet",
-      "image": "images/flea/flea_06_retro_helmet.jpg",
+      "image": "images/flea/flea_06_retro_helmet.jpg?v=w3",
       "source": "nano_banana",
       "hint_es": "Casco espacial pecera real",
       "hint_en": "Royal Goldfish Space Helmet"
@@ -1251,5 +1251,6 @@
     "thinking_groove": "music/thinking_groove.mp3",
     "victory_party": "music/victory_party.mp3",
     "voting_tension": "music/voting_tension.mp3"
-  }
+  },
+  "asset_version": "w3"
 }
