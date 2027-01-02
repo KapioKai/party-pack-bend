@@ -1324,3 +1324,90 @@ def maraton_save_upsert_cap_ok() -> Bool:
 
 law maraton_save_upsert_and_cap:
   {maraton_save_upsert_cap_ok() == True{} : Bool}
+
+# --- 19. v8.6 Runtime Anti-Overlap Solver Proofs ---
+
+def runtime_clamp_ok() -> Bool:
+  +b1 = {L.BoxRec{1, 1200, 680, 200, 100, False{}} : L.BoxItem}
+  +c1 = L.clamp_box_to_vp(b1, 1280, 720)
+  +b2 = {L.BoxRec{2, 500, 900, 80, 40, False{}} : L.BoxItem}
+  +c2 = L.clamp_box_to_vp(b2, 390, 844)
+  L.bool_and_lazy(L.box_inside_vp(c1, 1280, 720), _ =>
+  L.bool_and_lazy(L.box_inside_vp(c2, 390, 844), _ =>
+  L.bool_and_lazy(U32.is_eq(L.box_x(c1), 1080), _ =>
+  U32.is_eq(L.box_y(c1), 620))))
+
+law runtime_overlap_clamp_inside_vp:
+  {runtime_clamp_ok() == True{} : Bool}
+
+def box_same_pos(+a: L.BoxItem, +b: L.BoxItem) -> Bool:
+  L.bool_and_lazy(U32.is_eq(L.box_x(a), L.box_x(b)), _ =>
+    U32.is_eq(L.box_y(a), L.box_y(b)))
+
+def runtime_pinned_ok() -> Bool:
+  +p1 = {L.BoxRec{1, 100, 100, 200, 120, True{}} : L.BoxItem}
+  +p2 = {L.BoxRec{2, 150, 130, 180, 100, True{}} : L.BoxItem}
+  +m1 = {L.BoxRec{3, 120, 110, 90, 40, False{}} : L.BoxItem}
+  +sep_h = L.separate_pair_mode(m1, p1, 1280, 720, 6, 1)
+  +sep_v = L.separate_pair_mode(m1, p1, 1280, 720, 6, 2)
+  +sep_2d = L.separate_pair_mode(m1, p1, 1280, 720, 6, 0)
+  +res = L.resolve_box_list([p1, p2, m1], 1280, 720, 6, 0)
+  +rp1 = U.list_get_u32(L.BoxItem, res, 0, m1)
+  +rp2 = U.list_get_u32(L.BoxItem, res, 1, m1)
+  L.bool_and_lazy(box_same_pos(p1, sep_h), _ =>
+  L.bool_and_lazy(box_same_pos(p1, sep_v), _ =>
+  L.bool_and_lazy(box_same_pos(p1, sep_2d), _ =>
+  L.bool_and_lazy(box_same_pos(p1, rp1), _ =>
+  box_same_pos(p2, rp2)))))
+
+law runtime_overlap_pinned_invariant:
+  {runtime_pinned_ok() == True{} : Bool}
+
+def all_boxes_inside(xs: List<&2, L.BoxItem>, +vw: U32, +vh: U32) -> Bool:
+  match xs:
+    case Nil{}: True{}
+    case Con{h, t}:
+      L.bool_and_lazy(L.box_inside_vp(h, vw, vh), _ => all_boxes_inside(t, vw, vh))
+
+def runtime_sep_h_ok() -> Bool:
+  +xs = {([
+    L.BoxRec{1, 400, 300, 80, 32, False{}},
+    L.BoxRec{2, 400, 300, 80, 32, False{}},
+    L.BoxRec{3, 400, 300, 80, 32, False{}}
+  ]) : List<&2, L.BoxItem>}
+  +res = L.resolve_box_list(xs, 1280, 720, 6, 1)
+  L.bool_and_lazy(U32.is_zero(L.count_box_overlaps(res, 6)), _ =>
+    all_boxes_inside(res, 1280, 720))
+
+law runtime_overlap_separates_h:
+  {runtime_sep_h_ok() == True{} : Bool}
+
+def runtime_sep_v_ok() -> Bool:
+  +card = {L.BoxRec{1, 300, 220, 300, 180, True{}} : L.BoxItem}
+  +banner = {L.BoxRec{2, 340, 210, 220, 44, False{}} : L.BoxItem}
+  +res = L.resolve_box_list([card, banner], 1280, 720, 6, 2)
+  +rc = U.list_get_u32(L.BoxItem, res, 0, banner)
+  L.bool_and_lazy(U32.is_zero(L.count_box_overlaps(res, 6)), _ =>
+  L.bool_and_lazy(box_same_pos(card, rc), _ =>
+    all_boxes_inside(res, 1280, 720)))
+
+law runtime_overlap_separates_v:
+  {runtime_sep_v_ok() == True{} : Bool}
+
+def runtime_2d_multi_ok() -> Bool:
+  +c1 = {L.BoxRec{1, 500, 240, 220, 140, True{}} : L.BoxItem}
+  +c2 = {L.BoxRec{2, 800, 240, 220, 140, True{}} : L.BoxItem}
+  +b1 = {L.BoxRec{3, 560, 260, 120, 40, False{}} : L.BoxItem}
+  +b2 = {L.BoxRec{4, 570, 265, 120, 40, False{}} : L.BoxItem}
+  +res = L.resolve_box_list([c1, c2, b1, b2], 1280, 720, 6, 0)
+  +rc1 = U.list_get_u32(L.BoxItem, res, 0, b1)
+  +rc2 = U.list_get_u32(L.BoxItem, res, 1, b1)
+  +js = L.resolve_overlaps_json("{\"vw\":1280,\"vh\":720,\"gap\":6,\"mode\":0,\"rects\":[{\"id\":1,\"x\":500,\"y\":240,\"w\":220,\"h\":140,\"pinned\":true},{\"id\":2,\"x\":800,\"y\":240,\"w\":220,\"h\":140,\"pinned\":true},{\"id\":3,\"x\":560,\"y\":260,\"w\":120,\"h\":40,\"pinned\":false},{\"id\":4,\"x\":570,\"y\":265,\"w\":120,\"h\":40,\"pinned\":false}]}")
+  L.bool_and_lazy(U32.is_zero(L.count_box_overlaps(res, 6)), _ =>
+  L.bool_and_lazy(box_same_pos(c1, rc1), _ =>
+  L.bool_and_lazy(box_same_pos(c2, rc2), _ =>
+  L.bool_and_lazy(all_boxes_inside(res, 1280, 720), _ =>
+    U.str_contains_norm(js, "remaining")))))
+
+law runtime_overlap_2d_multi_pass_zero_remaining:
+  {runtime_2d_multi_ok() == True{} : Bool}

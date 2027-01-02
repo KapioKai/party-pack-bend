@@ -21,6 +21,9 @@ def world_palette_css_vars(game_id: String) -> String:
 def tv_grid_layout(vw: U32, vh: U32, item_count: U32) -> String:
   L.tv_grid_layout(vw, vh, item_count)
 
+def resolve_overlaps(raw: String) -> String:
+  L.resolve_overlaps_json(raw)
+
 def scene3d_state(state_json: String, vw: U32, vh: U32) -> String:
   S3.scene3d_json(state_json, vw, vh)
 

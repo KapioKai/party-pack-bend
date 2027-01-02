@@ -6605,6 +6605,740 @@ function $ui_layout_tv_grid_layout(_vw_0, _vh_0, _item_count_0) {
   return $ui_layout_tv_grid_layout_json($$ui_layout_compute_tv_grid(_vw_0, _vh_0, _item_count_0));
 }
 
+function $ui_layout_box_is_pinned(_b_0) {
+  const _p_0 = _b_0["pinned"];
+  return _p_0;
+}
+
+function $ui_layout_box_x(_b_0) {
+  const _x_0 = _b_0["x"];
+  return _x_0;
+}
+
+function $ui_layout_box_y(_b_0) {
+  const _y_0 = _b_0["y"];
+  return _y_0;
+}
+
+function $ui_layout_box_id(_b_0) {
+  const _id_0 = _b_0["id"];
+  return _id_0;
+}
+
+function $ui_layout_box_inside_vp(_b_0, _vw_0, _vh_0) {
+  const _x_0 = _b_0["x"];
+  const _y_0 = _b_0["y"];
+  const _w_0 = _b_0["w"];
+  const _h_0 = _b_0["h"];
+  return $ui_layout_rect_inside_go(0, 0, _vw_0, _vh_0, _x_0, _y_0, _w_0, _h_0);
+}
+
+function $ui_layout_clamp_box_to_vp(_b_0, _vw_0, _vh_0) {
+  const _id_0 = _b_0["id"];
+  const _x_0 = _b_0["x"];
+  const _y_0 = _b_0["y"];
+  const _w_0 = _b_0["w"];
+  const _h_0 = _b_0["h"];
+  const _p_0 = _b_0["pinned"];
+  const _max_x_0 = $$util_u32_sub_sat(_vw_0, _w_0);
+  const _max_y_0 = $$util_u32_sub_sat(_vh_0, _h_0);
+  const _nx_0 = $$util_u32_min(_x_0, _max_x_0);
+  const _ny_0 = $$util_u32_min(_y_0, _max_y_0);
+  return {$: "BoxRec", "id": _id_0, "x": _nx_0, "y": _ny_0, "w": _w_0, "h": _h_0, "pinned": _p_0};
+}
+
+function $ui_layout_boxes_disjoint_gap(_a_0, _b_0, _gap_0) {
+  const _ax_0 = _a_0["x"];
+  const _ay_0 = _a_0["y"];
+  const _aw_0 = _a_0["w"];
+  const _ah_0 = _a_0["h"];
+  const _bx_0 = _b_0["x"];
+  const _by_0 = _b_0["y"];
+  const _bw_0 = _b_0["w"];
+  const _bh_0 = _b_0["h"];
+  const _a_empty_0 = $$util_bool_or_lazy((_aw_0 === 0), run_clo($ui_layout_boxes_disjoint_gap_c0(_ah_0)));
+  const _b_empty_0 = $$util_bool_or_lazy((_bw_0 === 0), run_clo($ui_layout_boxes_disjoint_gap_c1(_bh_0)));
+  const _any_empty_0 = $$util_bool_or_lazy(_a_empty_0, run_clo($ui_layout_boxes_disjoint_gap_c2(_b_empty_0)));
+  const _sep_left_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ax_0, _aw_0, _bx_0), run_clo($ui_layout_boxes_disjoint_gap_c3(_gap_0,_ax_0,_aw_0,_bx_0)));
+  const _sep_right_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_bx_0, _bw_0, _ax_0), run_clo($ui_layout_boxes_disjoint_gap_c4(_gap_0,_ax_0,_bw_0,_bx_0)));
+  const _sep_above_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ay_0, _ah_0, _by_0), run_clo($ui_layout_boxes_disjoint_gap_c5(_by_0,_ah_0,_gap_0,_ay_0)));
+  const _sep_below_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_by_0, _bh_0, _ay_0), run_clo($ui_layout_boxes_disjoint_gap_c6(_by_0,_gap_0,_ay_0,_bh_0)));
+  return $util_bool_or_lazy(_any_empty_0, run_clo($ui_layout_boxes_disjoint_gap_c7(_sep_left_0,_sep_above_0,_sep_right_0,_sep_below_0)));
+}
+
+function $ui_layout_boxes_disjoint_gap_c0(_ah_0) {
+  return (_x_0) => {
+    return (_ah_0 === 0);
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c1(_bh_0) {
+  return (_x_1) => {
+    return (_bh_0 === 0);
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c2(_b_empty_0) {
+  return (_x_2) => {
+    return _b_empty_0;
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c3(_gap_0,_ax_0,_aw_0,_bx_0) {
+  return (_x_3) => {
+    return $ui_layout_u32_add_le(((_ax_0 + _aw_0) >>> 0), _gap_0, _bx_0);
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c4(_gap_0,_ax_0,_bw_0,_bx_0) {
+  return (_x_4) => {
+    return $ui_layout_u32_add_le(((_bx_0 + _bw_0) >>> 0), _gap_0, _ax_0);
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c5(_by_0,_ah_0,_gap_0,_ay_0) {
+  return (_x_5) => {
+    return $ui_layout_u32_add_le(((_ay_0 + _ah_0) >>> 0), _gap_0, _by_0);
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c6(_by_0,_gap_0,_ay_0,_bh_0) {
+  return (_x_6) => {
+    return $ui_layout_u32_add_le(((_by_0 + _bh_0) >>> 0), _gap_0, _ay_0);
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c7(_sep_left_0,_sep_above_0,_sep_right_0,_sep_below_0) {
+  return (_x_7) => {
+    return $util_bool_or_lazy(_sep_left_0, run_clo($ui_layout_boxes_disjoint_gap_c8(_sep_above_0,_sep_right_0,_sep_below_0)));
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c8(_sep_above_0,_sep_right_0,_sep_below_0) {
+  return (_x_8) => {
+    return $util_bool_or_lazy(_sep_right_0, run_clo($ui_layout_boxes_disjoint_gap_c9(_sep_above_0,_sep_below_0)));
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c9(_sep_above_0,_sep_below_0) {
+  return (_x_9) => {
+    return $util_bool_or_lazy(_sep_above_0, run_clo($ui_layout_boxes_disjoint_gap_c10(_sep_below_0)));
+  }
+}
+function $ui_layout_boxes_disjoint_gap_c10(_sep_below_0) {
+  return (_x_10) => {
+    return _sep_below_0;
+  }
+}
+function $ui_layout_pick_sep_h_coord(_ax_0, _aw_0, _bx_0, _bw_0, _vw_0, _gap_0) {
+  const _can_right_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ax_0, _aw_0, _vw_0), run_clo($ui_layout_pick_sep_h_coord_c0(_aw_0,_gap_0,_bw_0,_vw_0,_ax_0)));
+  const _x_3 = ((_ax_0 + _aw_0) >>> 0);
+  const _rx_0 = ((_x_3 + _gap_0) >>> 0);
+  const _need_l_0 = ((_bw_0 + _gap_0) >>> 0);
+  const _can_left_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_bw_0, _gap_0, _ax_0), run_clo($ui_layout_pick_sep_h_coord_c2(_need_l_0,_ax_0)));
+  const _lx_0 = $$util_u32_sub_sat(_ax_0, _need_l_0);
+  const _x_5 = (Math.imul(_ax_0, 2) >>> 0);
+  const _ac2_0 = ((_x_5 + _aw_0) >>> 0);
+  const _x_6 = (Math.imul(_bx_0, 2) >>> 0);
+  const _bc2_0 = ((_x_6 + _bw_0) >>> 0);
+  const _prefer_left_0 = (_bc2_0 < _ac2_0);
+  return $util_if_lazy($$ui_layout_bool_and_lazy(_can_left_0, run_clo($ui_layout_pick_sep_h_coord_c3(_can_right_0))), run_clo($ui_layout_pick_sep_h_coord_c4(_prefer_left_0,_rx_0,_lx_0)), run_clo($ui_layout_pick_sep_h_coord_c5(_can_left_0,_bw_0,_rx_0,_bx_0,_lx_0,_can_right_0,_vw_0)));
+}
+
+function $ui_layout_pick_sep_h_coord_c0(_aw_0,_gap_0,_bw_0,_vw_0,_ax_0) {
+  return (_x_0) => {
+    return $ui_layout_bool_and_lazy($$ui_layout_u32_add_le(((_ax_0 + _aw_0) >>> 0), _gap_0, _vw_0), run_clo($ui_layout_pick_sep_h_coord_c1(_aw_0,_gap_0,_bw_0,_vw_0,_ax_0)));
+  }
+}
+function $ui_layout_pick_sep_h_coord_c1(_aw_0,_gap_0,_bw_0,_vw_0,_ax_0) {
+  return (_x_1) => {
+    const _x_2 = ((_ax_0 + _aw_0) >>> 0);
+    return $ui_layout_u32_add_le(((_x_2 + _gap_0) >>> 0), _bw_0, _vw_0);
+  }
+}
+function $ui_layout_pick_sep_h_coord_c2(_need_l_0,_ax_0) {
+  return (_x_4) => {
+    return (_ax_0 >= _need_l_0);
+  }
+}
+function $ui_layout_pick_sep_h_coord_c3(_can_right_0) {
+  return (_x_7) => {
+    return _can_right_0;
+  }
+}
+function $ui_layout_pick_sep_h_coord_c4(_prefer_left_0,_rx_0,_lx_0) {
+  return (_x_8) => {
+    return $util_pick_u32(_prefer_left_0, _lx_0, _rx_0);
+  }
+}
+function $ui_layout_pick_sep_h_coord_c5(_can_left_0,_bw_0,_rx_0,_bx_0,_lx_0,_can_right_0,_vw_0) {
+  return (_x_9) => {
+    return $util_if_lazy(_can_right_0, run_clo($ui_layout_pick_sep_h_coord_c6(_rx_0)), run_clo($ui_layout_pick_sep_h_coord_c7(_can_left_0,_bw_0,_bx_0,_lx_0,_vw_0)));
+  }
+}
+function $ui_layout_pick_sep_h_coord_c6(_rx_0) {
+  return (_x_10) => {
+    return _rx_0;
+  }
+}
+function $ui_layout_pick_sep_h_coord_c7(_can_left_0,_bw_0,_bx_0,_lx_0,_vw_0) {
+  return (_x_11) => {
+    return $util_if_lazy(_can_left_0, run_clo($ui_layout_pick_sep_h_coord_c8(_lx_0)), run_clo($ui_layout_pick_sep_h_coord_c9(_bw_0,_bx_0,_vw_0)));
+  }
+}
+function $ui_layout_pick_sep_h_coord_c8(_lx_0) {
+  return (_x_12) => {
+    return _lx_0;
+  }
+}
+function $ui_layout_pick_sep_h_coord_c9(_bw_0,_bx_0,_vw_0) {
+  return (_x_13) => {
+    return $util_u32_min(_bx_0, $$util_u32_sub_sat(_vw_0, _bw_0));
+  }
+}
+function $ui_layout_separate_pair_h(_a_0, _b_0, _vw_0, _vh_0, _gap_0) {
+  const _aid_0 = _a_0["id"];
+  const _ax_0 = _a_0["x"];
+  const _ay_0 = _a_0["y"];
+  const _aw_0 = _a_0["w"];
+  const _ah_0 = _a_0["h"];
+  const _ap_0 = _a_0["pinned"];
+  const _bid_0 = _b_0["id"];
+  const _bx_0 = _b_0["x"];
+  const _by_0 = _b_0["y"];
+  const _bw_0 = _b_0["w"];
+  const _bh_0 = _b_0["h"];
+  const _bp_0 = _b_0["pinned"];
+  const _skip_0 = $$util_bool_or_lazy(_bp_0, run_clo($ui_layout_separate_pair_h_c0(_bw_0,_ax_0,_ap_0,_bp_0,_aw_0,_bx_0,_bh_0,_ay_0,_gap_0,_bid_0,_ah_0,_aid_0,_by_0)));
+  return $util_if_lazy(_skip_0, run_clo($ui_layout_separate_pair_h_c1(_bw_0,_bp_0,_bx_0,_bh_0,_bid_0,_by_0)), run_clo($ui_layout_separate_pair_h_c2(_bw_0,_ax_0,_vh_0,_bp_0,_aw_0,_bx_0,_bh_0,_gap_0,_bid_0,_vw_0,_by_0)));
+}
+
+function $ui_layout_separate_pair_h_c0(_bw_0,_ax_0,_ap_0,_bp_0,_aw_0,_bx_0,_bh_0,_ay_0,_gap_0,_bid_0,_ah_0,_aid_0,_by_0) {
+  return (_x_0) => {
+    return $ui_layout_boxes_disjoint_gap({$: "BoxRec", "id": _aid_0, "x": _ax_0, "y": _ay_0, "w": _aw_0, "h": _ah_0, "pinned": _ap_0}, {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0}, _gap_0);
+  }
+}
+function $ui_layout_separate_pair_h_c1(_bw_0,_bp_0,_bx_0,_bh_0,_bid_0,_by_0) {
+  return (_x_1) => {
+    return {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0};
+  }
+}
+function $ui_layout_separate_pair_h_c2(_bw_0,_ax_0,_vh_0,_bp_0,_aw_0,_bx_0,_bh_0,_gap_0,_bid_0,_vw_0,_by_0) {
+  return (_x_2) => {
+    const _nx_0 = $$ui_layout_pick_sep_h_coord(_ax_0, _aw_0, _bx_0, _bw_0, _vw_0, _gap_0);
+    return $ui_layout_clamp_box_to_vp({$: "BoxRec", "id": _bid_0, "x": _nx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0}, _vw_0, _vh_0);
+  }
+}
+function $ui_layout_pick_sep_v_coord(_ay_0, _ah_0, _by_0, _bh_0, _vh_0, _gap_0) {
+  const _can_down_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_ay_0, _ah_0, _vh_0), run_clo($ui_layout_pick_sep_v_coord_c0(_gap_0,_ah_0,_bh_0,_ay_0,_vh_0)));
+  const _x_3 = ((_ay_0 + _ah_0) >>> 0);
+  const _dy_0 = ((_x_3 + _gap_0) >>> 0);
+  const _need_u_0 = ((_bh_0 + _gap_0) >>> 0);
+  const _can_up_0 = $$ui_layout_bool_and_lazy($$ui_layout_u32_add_le(_bh_0, _gap_0, _ay_0), run_clo($ui_layout_pick_sep_v_coord_c2(_need_u_0,_ay_0)));
+  const _uy_0 = $$util_u32_sub_sat(_ay_0, _need_u_0);
+  const _x_5 = (Math.imul(_ay_0, 2) >>> 0);
+  const _ac2_0 = ((_x_5 + _ah_0) >>> 0);
+  const _x_6 = (Math.imul(_by_0, 2) >>> 0);
+  const _bc2_0 = ((_x_6 + _bh_0) >>> 0);
+  const _prefer_up_0 = (_bc2_0 <= _ac2_0);
+  return $util_if_lazy($$ui_layout_bool_and_lazy(_can_up_0, run_clo($ui_layout_pick_sep_v_coord_c3(_can_down_0))), run_clo($ui_layout_pick_sep_v_coord_c4(_prefer_up_0,_dy_0,_uy_0)), run_clo($ui_layout_pick_sep_v_coord_c5(_can_up_0,_dy_0,_bh_0,_can_down_0,_uy_0,_by_0,_vh_0)));
+}
+
+function $ui_layout_pick_sep_v_coord_c0(_gap_0,_ah_0,_bh_0,_ay_0,_vh_0) {
+  return (_x_0) => {
+    return $ui_layout_bool_and_lazy($$ui_layout_u32_add_le(((_ay_0 + _ah_0) >>> 0), _gap_0, _vh_0), run_clo($ui_layout_pick_sep_v_coord_c1(_gap_0,_ah_0,_bh_0,_ay_0,_vh_0)));
+  }
+}
+function $ui_layout_pick_sep_v_coord_c1(_gap_0,_ah_0,_bh_0,_ay_0,_vh_0) {
+  return (_x_1) => {
+    const _x_2 = ((_ay_0 + _ah_0) >>> 0);
+    return $ui_layout_u32_add_le(((_x_2 + _gap_0) >>> 0), _bh_0, _vh_0);
+  }
+}
+function $ui_layout_pick_sep_v_coord_c2(_need_u_0,_ay_0) {
+  return (_x_4) => {
+    return (_ay_0 >= _need_u_0);
+  }
+}
+function $ui_layout_pick_sep_v_coord_c3(_can_down_0) {
+  return (_x_7) => {
+    return _can_down_0;
+  }
+}
+function $ui_layout_pick_sep_v_coord_c4(_prefer_up_0,_dy_0,_uy_0) {
+  return (_x_8) => {
+    return $util_pick_u32(_prefer_up_0, _uy_0, _dy_0);
+  }
+}
+function $ui_layout_pick_sep_v_coord_c5(_can_up_0,_dy_0,_bh_0,_can_down_0,_uy_0,_by_0,_vh_0) {
+  return (_x_9) => {
+    return $util_if_lazy(_can_up_0, run_clo($ui_layout_pick_sep_v_coord_c6(_uy_0)), run_clo($ui_layout_pick_sep_v_coord_c7(_dy_0,_bh_0,_can_down_0,_by_0,_vh_0)));
+  }
+}
+function $ui_layout_pick_sep_v_coord_c6(_uy_0) {
+  return (_x_10) => {
+    return _uy_0;
+  }
+}
+function $ui_layout_pick_sep_v_coord_c7(_dy_0,_bh_0,_can_down_0,_by_0,_vh_0) {
+  return (_x_11) => {
+    return $util_if_lazy(_can_down_0, run_clo($ui_layout_pick_sep_v_coord_c8(_dy_0)), run_clo($ui_layout_pick_sep_v_coord_c9(_bh_0,_by_0,_vh_0)));
+  }
+}
+function $ui_layout_pick_sep_v_coord_c8(_dy_0) {
+  return (_x_12) => {
+    return _dy_0;
+  }
+}
+function $ui_layout_pick_sep_v_coord_c9(_bh_0,_by_0,_vh_0) {
+  return (_x_13) => {
+    return $util_u32_min(_by_0, $$util_u32_sub_sat(_vh_0, _bh_0));
+  }
+}
+function $ui_layout_separate_pair_v(_a_0, _b_0, _vw_0, _vh_0, _gap_0) {
+  const _aid_0 = _a_0["id"];
+  const _ax_0 = _a_0["x"];
+  const _ay_0 = _a_0["y"];
+  const _aw_0 = _a_0["w"];
+  const _ah_0 = _a_0["h"];
+  const _ap_0 = _a_0["pinned"];
+  const _bid_0 = _b_0["id"];
+  const _bx_0 = _b_0["x"];
+  const _by_0 = _b_0["y"];
+  const _bw_0 = _b_0["w"];
+  const _bh_0 = _b_0["h"];
+  const _bp_0 = _b_0["pinned"];
+  const _skip_0 = $$util_bool_or_lazy(_bp_0, run_clo($ui_layout_separate_pair_v_c0(_ap_0,_ax_0,_bw_0,_bx_0,_aw_0,_bp_0,_gap_0,_bid_0,_ay_0,_bh_0,_aid_0,_by_0,_ah_0)));
+  return $util_if_lazy(_skip_0, run_clo($ui_layout_separate_pair_v_c1(_bw_0,_bx_0,_bp_0,_bid_0,_bh_0,_by_0)), run_clo($ui_layout_separate_pair_v_c2(_vh_0,_bw_0,_bx_0,_bp_0,_gap_0,_bid_0,_ay_0,_bh_0,_by_0,_ah_0,_vw_0)));
+}
+
+function $ui_layout_separate_pair_v_c0(_ap_0,_ax_0,_bw_0,_bx_0,_aw_0,_bp_0,_gap_0,_bid_0,_ay_0,_bh_0,_aid_0,_by_0,_ah_0) {
+  return (_x_0) => {
+    return $ui_layout_boxes_disjoint_gap({$: "BoxRec", "id": _aid_0, "x": _ax_0, "y": _ay_0, "w": _aw_0, "h": _ah_0, "pinned": _ap_0}, {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0}, _gap_0);
+  }
+}
+function $ui_layout_separate_pair_v_c1(_bw_0,_bx_0,_bp_0,_bid_0,_bh_0,_by_0) {
+  return (_x_1) => {
+    return {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0};
+  }
+}
+function $ui_layout_separate_pair_v_c2(_vh_0,_bw_0,_bx_0,_bp_0,_gap_0,_bid_0,_ay_0,_bh_0,_by_0,_ah_0,_vw_0) {
+  return (_x_2) => {
+    const _ny_0 = $$ui_layout_pick_sep_v_coord(_ay_0, _ah_0, _by_0, _bh_0, _vh_0, _gap_0);
+    return $ui_layout_clamp_box_to_vp({$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _ny_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0}, _vw_0, _vh_0);
+  }
+}
+function $ui_layout_pen_depth(_ap_0, _asize_0, _bp_0, _bsize_0, _gap_0) {
+  const _x_0 = ((_ap_0 + _asize_0) >>> 0);
+  const _p_right_0 = $$util_u32_sub_sat(((_x_0 + _gap_0) >>> 0), _bp_0);
+  const _x_1 = ((_bp_0 + _bsize_0) >>> 0);
+  const _p_left_0 = $$util_u32_sub_sat(((_x_1 + _gap_0) >>> 0), _ap_0);
+  return $util_u32_min(_p_right_0, _p_left_0);
+}
+
+function $ui_layout_try_2d_fallback(_a_0, _b_0, _first_0, _vw_0, _vh_0, _gap_0, _try_h_first_0) {
+  return $util_if_lazy($$ui_layout_boxes_disjoint_gap(_a_0, _first_0, _gap_0), run_clo($ui_layout_try_2d_fallback_c0(_first_0)), run_clo($ui_layout_try_2d_fallback_c1(_first_0,_try_h_first_0,_vh_0,_a_0,_vw_0,_gap_0,_b_0)));
+}
+
+function $ui_layout_try_2d_fallback_c0(_first_0) {
+  return (_x_0) => {
+    return _first_0;
+  }
+}
+function $ui_layout_try_2d_fallback_c1(_first_0,_try_h_first_0,_vh_0,_a_0,_vw_0,_gap_0,_b_0) {
+  return (_x_1) => {
+    const _second_0 = $$util_if_lazy(_try_h_first_0, run_clo($ui_layout_try_2d_fallback_c2(_vh_0,_a_0,_vw_0,_gap_0,_b_0)), run_clo($ui_layout_try_2d_fallback_c3(_vh_0,_a_0,_vw_0,_gap_0,_b_0)));
+    return $util_if_lazy($$ui_layout_boxes_disjoint_gap(_a_0, _second_0, _gap_0), run_clo($ui_layout_try_2d_fallback_c4(_second_0)), run_clo($ui_layout_try_2d_fallback_c5(_first_0)));
+  }
+}
+function $ui_layout_try_2d_fallback_c2(_vh_0,_a_0,_vw_0,_gap_0,_b_0) {
+  return (_x_2) => {
+    return $ui_layout_separate_pair_v(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
+  }
+}
+function $ui_layout_try_2d_fallback_c3(_vh_0,_a_0,_vw_0,_gap_0,_b_0) {
+  return (_x_3) => {
+    return $ui_layout_separate_pair_h(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
+  }
+}
+function $ui_layout_try_2d_fallback_c4(_second_0) {
+  return (_x_4) => {
+    return _second_0;
+  }
+}
+function $ui_layout_try_2d_fallback_c5(_first_0) {
+  return (_x_5) => {
+    return _first_0;
+  }
+}
+function $ui_layout_separate_pair_2d(_a_0, _b_0, _vw_0, _vh_0, _gap_0) {
+  const _aid_0 = _a_0["id"];
+  const _ax_0 = _a_0["x"];
+  const _ay_0 = _a_0["y"];
+  const _aw_0 = _a_0["w"];
+  const _ah_0 = _a_0["h"];
+  const _ap_0 = _a_0["pinned"];
+  const _bid_0 = _b_0["id"];
+  const _bx_0 = _b_0["x"];
+  const _by_0 = _b_0["y"];
+  const _bw_0 = _b_0["w"];
+  const _bh_0 = _b_0["h"];
+  const _bp_0 = _b_0["pinned"];
+  const _aa_0 = {$: "BoxRec", "id": _aid_0, "x": _ax_0, "y": _ay_0, "w": _aw_0, "h": _ah_0, "pinned": _ap_0};
+  const _bb_0 = {$: "BoxRec", "id": _bid_0, "x": _bx_0, "y": _by_0, "w": _bw_0, "h": _bh_0, "pinned": _bp_0};
+  const _skip_0 = $$util_bool_or_lazy(_bp_0, run_clo($ui_layout_separate_pair_2d_c0(_bb_0,_gap_0,_aa_0)));
+  return $util_if_lazy(_skip_0, run_clo($ui_layout_separate_pair_2d_c1(_bb_0)), run_clo($ui_layout_separate_pair_2d_c2(_ah_0,_vw_0,_by_0,_bb_0,_gap_0,_bh_0,_ay_0,_vh_0,_bw_0,_ax_0,_bx_0,_aa_0,_aw_0)));
+}
+
+function $ui_layout_separate_pair_2d_c0(_bb_0,_gap_0,_aa_0) {
+  return (_x_0) => {
+    return $ui_layout_boxes_disjoint_gap(_aa_0, _bb_0, _gap_0);
+  }
+}
+function $ui_layout_separate_pair_2d_c1(_bb_0) {
+  return (_x_1) => {
+    return _bb_0;
+  }
+}
+function $ui_layout_separate_pair_2d_c2(_ah_0,_vw_0,_by_0,_bb_0,_gap_0,_bh_0,_ay_0,_vh_0,_bw_0,_ax_0,_bx_0,_aa_0,_aw_0) {
+  return (_x_2) => {
+    const _ox_0 = $$ui_layout_pen_depth(_ax_0, _aw_0, _bx_0, _bw_0, _gap_0);
+    const _oy_0 = $$ui_layout_pen_depth(_ay_0, _ah_0, _by_0, _bh_0, _gap_0);
+    const _try_h_0 = (_ox_0 <= _oy_0);
+    const _first_0 = $$util_if_lazy(_try_h_0, run_clo($ui_layout_separate_pair_2d_c3(_vw_0,_bb_0,_gap_0,_vh_0,_aa_0)), run_clo($ui_layout_separate_pair_2d_c4(_vw_0,_bb_0,_gap_0,_vh_0,_aa_0)));
+    return $ui_layout_try_2d_fallback(_aa_0, _bb_0, _first_0, _vw_0, _vh_0, _gap_0, _try_h_0);
+  }
+}
+function $ui_layout_separate_pair_2d_c3(_vw_0,_bb_0,_gap_0,_vh_0,_aa_0) {
+  return (_x_3) => {
+    return $ui_layout_separate_pair_h(_aa_0, _bb_0, _vw_0, _vh_0, _gap_0);
+  }
+}
+function $ui_layout_separate_pair_2d_c4(_vw_0,_bb_0,_gap_0,_vh_0,_aa_0) {
+  return (_x_4) => {
+    return $ui_layout_separate_pair_v(_aa_0, _bb_0, _vw_0, _vh_0, _gap_0);
+  }
+}
+function $ui_layout_separate_pair_mode(_a_0, _b_0, _vw_0, _vh_0, _gap_0, _mode_0) {
+  return $util_if_lazy((_mode_0 === 1), run_clo($ui_layout_separate_pair_mode_c0(_b_0,_vh_0,_vw_0,_gap_0,_a_0)), run_clo($ui_layout_separate_pair_mode_c1(_b_0,_mode_0,_vh_0,_vw_0,_gap_0,_a_0)));
+}
+
+function $ui_layout_separate_pair_mode_c0(_b_0,_vh_0,_vw_0,_gap_0,_a_0) {
+  return (_x_0) => {
+    return $ui_layout_separate_pair_h(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
+  }
+}
+function $ui_layout_separate_pair_mode_c1(_b_0,_mode_0,_vh_0,_vw_0,_gap_0,_a_0) {
+  return (_x_1) => {
+    return $util_if_lazy((_mode_0 === 2), run_clo($ui_layout_separate_pair_mode_c2(_b_0,_vh_0,_vw_0,_gap_0,_a_0)), run_clo($ui_layout_separate_pair_mode_c3(_b_0,_vh_0,_vw_0,_gap_0,_a_0)));
+  }
+}
+function $ui_layout_separate_pair_mode_c2(_b_0,_vh_0,_vw_0,_gap_0,_a_0) {
+  return (_x_2) => {
+    return $ui_layout_separate_pair_v(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
+  }
+}
+function $ui_layout_separate_pair_mode_c3(_b_0,_vh_0,_vw_0,_gap_0,_a_0) {
+  return (_x_3) => {
+    return $ui_layout_separate_pair_2d(_a_0, _b_0, _vw_0, _vh_0, _gap_0);
+  }
+}
+function $ui_layout_rev_boxes_go($0, $1) {
+  for (;;) {
+    {
+      const _xs_0 = $0;
+      const _acc_0 = $1;
+      if (_xs_0.$ === "Nil") {
+        return _acc_0;
+      } else {
+        const _h_0 = _xs_0["head"];
+        const _t_0 = _xs_0["tail"];
+        $0 = _t_0;
+        $1 = {$: "Con", "head": _h_0, "tail": _acc_0};
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_layout_rev_boxes(_xs_0) {
+  return $ui_layout_rev_boxes_go(_xs_0, {$: "Nil"});
+}
+
+function $ui_layout_clamp_all_boxes(_xs_0, _vw_0, _vh_0) {
+  if (_xs_0.$ === "Nil") {
+    return {$: "Nil"};
+  } else {
+    const _h_0 = _xs_0["head"];
+    const _t_0 = _xs_0["tail"];
+    const _nb_0 = $$util_if_lazy($$ui_layout_box_is_pinned(_h_0), run_clo($ui_layout_clamp_all_boxes_c0(_h_0)), run_clo($ui_layout_clamp_all_boxes_c1(_h_0,_vw_0,_vh_0)));
+    return {$: "Con", "head": _nb_0, "tail": $$ui_layout_clamp_all_boxes(_t_0, _vw_0, _vh_0)};
+  }
+}
+
+function $ui_layout_clamp_all_boxes_c0(_h_0) {
+  return (_x_0) => {
+    return _h_0;
+  }
+}
+function $ui_layout_clamp_all_boxes_c1(_h_0,_vw_0,_vh_0) {
+  return (_x_1) => {
+    return $ui_layout_clamp_box_to_vp(_h_0, _vw_0, _vh_0);
+  }
+}
+function $ui_layout_resolve_against_prefix($0, $1, $2, $3, $4, $5) {
+  for (;;) {
+    {
+      const _prefix_0 = $0;
+      const _b_0 = $1;
+      const _vw_0 = $2;
+      const _vh_0 = $3;
+      const _gap_0 = $4;
+      const _mode_0 = $5;
+      if (_prefix_0.$ === "Nil") {
+        return _b_0;
+      } else {
+        const _a_0 = _prefix_0["head"];
+        const _t_0 = _prefix_0["tail"];
+        $0 = _t_0;
+        $1 = $$ui_layout_separate_pair_mode(_a_0, _b_0, _vw_0, _vh_0, _gap_0, _mode_0);
+        $2 = _vw_0;
+        $3 = _vh_0;
+        $4 = _gap_0;
+        $5 = _mode_0;
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_layout_resolve_pass($0, $1, $2, $3, $4, $5) {
+  for (;;) {
+    {
+      const _rem_0 = $0;
+      const _placed_0 = $1;
+      const _vw_0 = $2;
+      const _vh_0 = $3;
+      const _gap_0 = $4;
+      const _mode_0 = $5;
+      if (_rem_0.$ === "Nil") {
+        return $ui_layout_rev_boxes(_placed_0);
+      } else {
+        const _b_0 = _rem_0["head"];
+        const _t_0 = _rem_0["tail"];
+        const _nb_0 = $$util_if_lazy($$ui_layout_box_is_pinned(_b_0), run_clo($ui_layout_resolve_pass_c0(_b_0)), run_clo($ui_layout_resolve_pass_c1(_b_0,_vh_0,_placed_0,_mode_0,_gap_0,_vw_0)));
+        $0 = _t_0;
+        $1 = {$: "Con", "head": _nb_0, "tail": _placed_0};
+        $2 = _vw_0;
+        $3 = _vh_0;
+        $4 = _gap_0;
+        $5 = _mode_0;
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_layout_resolve_pass_c0(_b_0) {
+  return (_x_0) => {
+    return _b_0;
+  }
+}
+function $ui_layout_resolve_pass_c1(_b_0,_vh_0,_placed_0,_mode_0,_gap_0,_vw_0) {
+  return (_x_1) => {
+    return $ui_layout_resolve_against_prefix(_placed_0, $$ui_layout_clamp_box_to_vp(_b_0, _vw_0, _vh_0), _vw_0, _vh_0, _gap_0, _mode_0);
+  }
+}
+function $ui_layout_resolve_passes($0, $1, $2, $3, $4, $5) {
+  for (;;) {
+    {
+      const _fuel_0 = $0;
+      const _boxes_0 = $1;
+      const _vw_0 = $2;
+      const _vh_0 = $3;
+      const _gap_0 = $4;
+      const _mode_0 = $5;
+      if (_fuel_0 == 0) {
+        return _boxes_0;
+      } else {
+        const _p_0 = (_fuel_0 - 1);
+        $0 = _p_0;
+        $1 = $$ui_layout_resolve_pass(_boxes_0, {$: "Nil"}, _vw_0, _vh_0, _gap_0, _mode_0);
+        $2 = _vw_0;
+        $3 = _vh_0;
+        $4 = _gap_0;
+        $5 = _mode_0;
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_layout_resolve_box_list(_boxes_0, _vw_0, _vh_0, _gap_0, _mode_0) {
+  return $ui_layout_resolve_passes(4, $$ui_layout_clamp_all_boxes(_boxes_0, _vw_0, _vh_0), _vw_0, _vh_0, _gap_0, _mode_0);
+}
+
+function $ui_layout_count_overlaps_against($0, $1, $2, $3) {
+  for (;;) {
+    {
+      const _a_0 = $0;
+      const _rest_0 = $1;
+      const _gap_0 = $2;
+      const _acc_0 = $3;
+      if (_rest_0.$ === "Nil") {
+        return _acc_0;
+      } else {
+        const _b_0 = _rest_0["head"];
+        const _t_0 = _rest_0["tail"];
+        const _both_pinned_0 = $$ui_layout_bool_and_lazy($$ui_layout_box_is_pinned(_a_0), run_clo($ui_layout_count_overlaps_against_c0(_b_0)));
+        const _ov_0 = $$ui_layout_bool_and_lazy($$Bool_not(_both_pinned_0), run_clo($ui_layout_count_overlaps_against_c1(_a_0,_b_0,_gap_0)));
+        $0 = _a_0;
+        $1 = _t_0;
+        $2 = _gap_0;
+        $3 = $$util_pick_u32(_ov_0, ((_acc_0 + 1) >>> 0), _acc_0);
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_layout_count_overlaps_against_c0(_b_0) {
+  return (_x_0) => {
+    return $ui_layout_box_is_pinned(_b_0);
+  }
+}
+function $ui_layout_count_overlaps_against_c1(_a_0,_b_0,_gap_0) {
+  return (_x_1) => {
+    return $Bool_not($$ui_layout_boxes_disjoint_gap(_a_0, _b_0, _gap_0));
+  }
+}
+function $ui_layout_count_box_overlaps_go($0, $1, $2) {
+  for (;;) {
+    {
+      const _boxes_0 = $0;
+      const _gap_0 = $1;
+      const _acc_0 = $2;
+      if (_boxes_0.$ === "Nil") {
+        return _acc_0;
+      } else {
+        const _h_0 = _boxes_0["head"];
+        const _t_0 = _boxes_0["tail"];
+        const _nacc_0 = $$ui_layout_count_overlaps_against(_h_0, _t_0, _gap_0, _acc_0);
+        $0 = _t_0;
+        $1 = _gap_0;
+        $2 = _nacc_0;
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_layout_count_box_overlaps(_boxes_0, _gap_0) {
+  return $ui_layout_count_box_overlaps_go(_boxes_0, _gap_0, 0);
+}
+
+function $ui_layout_signed_diff_str(_orig_0, _cur_0) {
+  return $util_if_lazy((_cur_0 >= _orig_0), run_clo($ui_layout_signed_diff_str_c0(_orig_0,_cur_0)), run_clo($ui_layout_signed_diff_str_c1(_orig_0,_cur_0)));
+}
+
+function $ui_layout_signed_diff_str_c0(_orig_0,_cur_0) {
+  return (_x_0) => {
+    return $U32_show(((_cur_0 - _orig_0) >>> 0));
+  }
+}
+function $ui_layout_signed_diff_str_c1(_orig_0,_cur_0) {
+  return (_x_1) => {
+    const _x_2 = $$U32_show(((_orig_0 - _cur_0) >>> 0));
+    return ("-" + _x_2);
+  }
+}
+function $ui_layout_build_shifts_go($0, $1, $2) {
+  for (;;) {
+    {
+      const _origs_0 = $0;
+      const _news_0 = $1;
+      const _acc_0 = $2;
+      if (_origs_0.$ === "Nil") {
+        if (_news_0.$ === "Nil") {
+          return _acc_0;
+        } else {
+          return _acc_0;
+        }
+      } else {
+        const _o_0 = _origs_0["head"];
+        const _ot_0 = _origs_0["tail"];
+        if (_news_0.$ === "Nil") {
+          return _acc_0;
+        } else {
+          const _n_0 = _news_0["head"];
+          const _nt_0 = _news_0["tail"];
+          const _ox_0 = $$ui_layout_box_x(_o_0);
+          const _oy_0 = $$ui_layout_box_y(_o_0);
+          const _nx_0 = $$ui_layout_box_x(_n_0);
+          const _ny_0 = $$ui_layout_box_y(_n_0);
+          const _changed_0 = $$util_bool_or_lazy($$Bool_not((_ox_0 === _nx_0)), run_clo($ui_layout_build_shifts_go_c0(_oy_0,_ny_0)));
+          const _nacc_0 = $$util_if_lazy(_changed_0, run_clo($ui_layout_build_shifts_go_c1(_n_0,_oy_0,_acc_0,_ny_0,_nx_0,_ox_0)), run_clo($ui_layout_build_shifts_go_c2(_acc_0)));
+          $0 = _ot_0;
+          $1 = _nt_0;
+          $2 = _nacc_0;
+          continue;
+        }
+      }
+    }
+  }
+}
+
+function $ui_layout_build_shifts_go_c0(_oy_0,_ny_0) {
+  return (_x_0) => {
+    return $Bool_not((_oy_0 === _ny_0));
+  }
+}
+function $ui_layout_build_shifts_go_c1(_n_0,_oy_0,_acc_0,_ny_0,_nx_0,_ox_0) {
+  return (_x_1) => {
+    const _item_0 = $$json_obj({$: "Con", "head": $$json_field_u32("id", $$ui_layout_box_id(_n_0)), "tail": {$: "Con", "head": $$json_field("dx", $$ui_layout_signed_diff_str(_ox_0, _nx_0)), "tail": {$: "Con", "head": $$json_field("dy", $$ui_layout_signed_diff_str(_oy_0, _ny_0)), "tail": {$: "Nil"}}}});
+    return {$: "Con", "head": _item_0, "tail": _acc_0};
+  }
+}
+function $ui_layout_build_shifts_go_c2(_acc_0) {
+  return (_x_2) => {
+    return _acc_0;
+  }
+}
+function $ui_layout_parse_box_list(_items_0) {
+  if (_items_0.$ === "Nil") {
+    return {$: "Nil"};
+  } else {
+    const _jv_0 = _items_0["head"];
+    const _t_0 = _items_0["tail"];
+    const _b_0 = {$: "BoxRec", "id": $$json_get_u32(_jv_0, "id", 0), "x": $$json_get_u32(_jv_0, "x", 0), "y": $$json_get_u32(_jv_0, "y", 0), "w": $$json_get_u32(_jv_0, "w", 0), "h": $$json_get_u32(_jv_0, "h", 0), "pinned": $$json_get_bool(_jv_0, "pinned", false)};
+    return {$: "Con", "head": _b_0, "tail": $$ui_layout_parse_box_list(_t_0)};
+  }
+}
+
+function $ui_layout_rev_strs_go($0, $1) {
+  for (;;) {
+    {
+      const _xs_0 = $0;
+      const _acc_0 = $1;
+      if (_xs_0.$ === "Nil") {
+        return _acc_0;
+      } else {
+        const _h_0 = _xs_0["head"];
+        const _t_0 = _xs_0["tail"];
+        $0 = _t_0;
+        $1 = {$: "Con", "head": _h_0, "tail": _acc_0};
+        continue;
+      }
+    }
+  }
+}
+
+function $ui_layout_resolve_overlaps_json(_raw_0) {
+  const _root_0 = $$json_parse(_raw_0);
+  const _vw_0 = $$util_u32_max($$json_get_u32(_root_0, "vw", 1280), 1);
+  const _vh_0 = $$util_u32_max($$json_get_u32(_root_0, "vh", 720), 1);
+  const _gap_0 = $$util_u32_clamp($$json_get_u32(_root_0, "gap", 6), 0, 64);
+  const _mode_0 = $$json_get_u32(_root_0, "mode", 0);
+  const _origs_0 = $$ui_layout_parse_box_list($$json_get_arr(_root_0, "rects"));
+  const _resolved_0 = $$ui_layout_resolve_box_list(_origs_0, _vw_0, _vh_0, _gap_0, _mode_0);
+  const _shifts_rev_0 = $$ui_layout_build_shifts_go(_origs_0, _resolved_0, {$: "Nil"});
+  const _shifts_0 = $$ui_layout_rev_strs_go(_shifts_rev_0, {$: "Nil"});
+  const _moved_0 = $$util_list_len_u32(_shifts_0);
+  const _remaining_0 = $$ui_layout_count_box_overlaps(_resolved_0, _gap_0);
+  return $json_obj({$: "Con", "head": $$json_field_u32("moved", _moved_0), "tail": {$: "Con", "head": $$json_field_u32("remaining", _remaining_0), "tail": {$: "Con", "head": $$json_field("shifts", $$json_arr(_shifts_0)), "tail": {$: "Nil"}}}});
+}
+
 function $ui_scene3d_bool_and_lazy(_b_0, _rest_0) {
   if (_b_0) {
     return run_tail(_rest_0, {$: "Unit"});
@@ -6887,7 +7621,7 @@ function $ui_scene3d_players_to_peds_json(_players_0, _idx_0, _total_0, _is_podi
     const _h_0 = _players_0["head"];
     const _t_0 = _players_0["tail"];
     const _is_over_0 = (_idx_0 >= 8);
-    return $util_if_lazy(_is_over_0, run_clo($ui_scene3d_players_to_peds_json_c0()), run_clo($ui_scene3d_players_to_peds_json_c1(_total_0,_max_sc_0,_t_0,_is_podium_0,_h_0,_idx_0)));
+    return $util_if_lazy(_is_over_0, run_clo($ui_scene3d_players_to_peds_json_c0()), run_clo($ui_scene3d_players_to_peds_json_c1(_total_0,_t_0,_max_sc_0,_h_0,_is_podium_0,_idx_0)));
   }
 }
 
@@ -6896,7 +7630,7 @@ function $ui_scene3d_players_to_peds_json_c0() {
     return {$: "Nil"};
   }
 }
-function $ui_scene3d_players_to_peds_json_c1(_total_0,_max_sc_0,_t_0,_is_podium_0,_h_0,_idx_0) {
+function $ui_scene3d_players_to_peds_json_c1(_total_0,_t_0,_max_sc_0,_h_0,_is_podium_0,_idx_0) {
   return (_x_1) => {
     return {$: "Con", "head": $$ui_scene3d_build_player_ped_json(_idx_0, _total_0, _is_podium_0, _max_sc_0, _h_0), "tail": $$ui_scene3d_players_to_peds_json(_t_0, ((_idx_0 + 1) >>> 0), _total_0, _is_podium_0, _max_sc_0)};
   }
@@ -8473,10 +9207,10 @@ function $ui_palette_pal_wcag_aa(_p_0) {
   const _c5_0 = (_x_4 >= 450);
   const _x_5 = $$ui_palette_contrast_rgb(_d_bg_0, _d_ink_0);
   const _c6_0 = (_x_5 >= 450);
-  return $ui_palette_bool_and_lazy(_c1_0, run_clo($ui_palette_pal_wcag_aa_c0(_c3_0,_c5_0,_c4_0,_c6_0,_c2_0)));
+  return $ui_palette_bool_and_lazy(_c1_0, run_clo($ui_palette_pal_wcag_aa_c0(_c3_0,_c5_0,_c4_0,_c2_0,_c6_0)));
 }
 
-function $ui_palette_pal_wcag_aa_c0(_c3_0,_c5_0,_c4_0,_c6_0,_c2_0) {
+function $ui_palette_pal_wcag_aa_c0(_c3_0,_c5_0,_c4_0,_c2_0,_c6_0) {
   return (_x_6) => {
     return $ui_palette_bool_and_lazy(_c2_0, run_clo($ui_palette_pal_wcag_aa_c1(_c3_0,_c5_0,_c4_0,_c6_0)));
   }
@@ -8785,6 +9519,10 @@ function $tv_grid_layout(_vw_0, _vh_0, _item_count_0) {
   return $ui_layout_tv_grid_layout(_vw_0, _vh_0, _item_count_0);
 }
 
+function $resolve_overlaps(_raw_0) {
+  return $ui_layout_resolve_overlaps_json(_raw_0);
+}
+
 function $scene3d_state(_state_json_0, _vw_0, _vh_0) {
   return $ui_scene3d_scene3d_json(_state_json_0, _vw_0, _vh_0);
 }
@@ -9002,11 +9740,11 @@ function $find_my_submitted(_players_0, _my_pid_0) {
     const _t_0 = _players_0["tail"];
     const _id_0 = $$json_get_str(_p_0, "id", "");
     const _sub_0 = $$json_get_bool(_p_0, "submitted", false);
-    return $find_my_submitted_if(_sub_0, run_clo($find_my_submitted_c0(_my_pid_0,_t_0)), $$String_eq(_id_0, _my_pid_0));
+    return $find_my_submitted_if(_sub_0, run_clo($find_my_submitted_c0(_t_0,_my_pid_0)), $$String_eq(_id_0, _my_pid_0));
   }
 }
 
-function $find_my_submitted_c0(_my_pid_0,_t_0) {
+function $find_my_submitted_c0(_t_0,_my_pid_0) {
   return (_x_0) => {
     return $find_my_submitted(_t_0, _my_pid_0);
   }
@@ -9094,10 +9832,10 @@ function $lobby_cursor_extra(_root_0, _gid_0, _phase_0, _base_0) {
   const _x_0 = $$String_eq(_gid_0, "lobby");
   const _x_1 = $$String_eq(_phase_0, "lobby");
   const _is_lob_0 = (_x_0 || _x_1);
-  return $util_if_lazy(_is_lob_0, run_clo($lobby_cursor_extra_c0(_root_0,_base_0)), run_clo($lobby_cursor_extra_c1(_base_0)));
+  return $util_if_lazy(_is_lob_0, run_clo($lobby_cursor_extra_c0(_base_0,_root_0)), run_clo($lobby_cursor_extra_c1(_base_0)));
 }
 
-function $lobby_cursor_extra_c0(_root_0,_base_0) {
+function $lobby_cursor_extra_c0(_base_0,_root_0) {
   return (_x_2) => {
     const _sel_0 = $$json_get_str(_root_0, "selected_game", "");
     const _cfg_0 = $$json_get_obj(_root_0, "room_config");
@@ -10206,6 +10944,31 @@ const $$ui_layout_compute_tv_layout = $ui_layout_compute_tv_layout;
 const $$ui_layout_layout_main_h = $ui_layout_layout_main_h;
 const $$ui_layout_grid_cols_for_vp = $ui_layout_grid_cols_for_vp;
 const $$ui_layout_compute_tv_grid = $ui_layout_compute_tv_grid;
+const $$ui_layout_pick_sep_h_coord = (a0,a1,a2,a3,a4,a5) => run_loop($ui_layout_pick_sep_h_coord(a0,a1,a2,a3,a4,a5));
+const $$ui_layout_pick_sep_v_coord = (a0,a1,a2,a3,a4,a5) => run_loop($ui_layout_pick_sep_v_coord(a0,a1,a2,a3,a4,a5));
+const $$ui_layout_boxes_disjoint_gap = (a0,a1,a2) => run_loop($ui_layout_boxes_disjoint_gap(a0,a1,a2));
+const $$util_if_lazy = (a0,a1,a2) => run_loop($util_if_lazy(a0,a1,a2));
+const $$ui_layout_pen_depth = $ui_layout_pen_depth;
+const $$ui_layout_box_is_pinned = $ui_layout_box_is_pinned;
+const $$ui_layout_clamp_all_boxes = $ui_layout_clamp_all_boxes;
+const $$ui_layout_separate_pair_mode = (a0,a1,a2,a3,a4,a5) => run_loop($ui_layout_separate_pair_mode(a0,a1,a2,a3,a4,a5));
+const $$ui_layout_clamp_box_to_vp = $ui_layout_clamp_box_to_vp;
+const $$ui_layout_resolve_pass = $ui_layout_resolve_pass;
+const $$ui_layout_count_overlaps_against = $ui_layout_count_overlaps_against;
+const $$ui_layout_box_x = $ui_layout_box_x;
+const $$ui_layout_box_y = $ui_layout_box_y;
+const $$ui_layout_box_id = $ui_layout_box_id;
+const $$ui_layout_signed_diff_str = (a0,a1) => run_loop($ui_layout_signed_diff_str(a0,a1));
+const $$json_get_u32 = $json_get_u32;
+const $$json_get_bool = $json_get_bool;
+const $$ui_layout_parse_box_list = $ui_layout_parse_box_list;
+const $$json_parse = $json_parse;
+const $$json_get_arr = $json_get_arr;
+const $$ui_layout_resolve_box_list = $ui_layout_resolve_box_list;
+const $$ui_layout_build_shifts_go = $ui_layout_build_shifts_go;
+const $$ui_layout_rev_strs_go = $ui_layout_rev_strs_go;
+const $$util_list_len_u32 = $util_list_len_u32;
+const $$ui_layout_count_box_overlaps = $ui_layout_count_box_overlaps;
 const $$ui_scene3d_pedestal_pair_disjoint = $ui_scene3d_pedestal_pair_disjoint;
 const $$ui_scene3d_pedestal_disjoint_all = (a0,a1) => run_loop($ui_scene3d_pedestal_disjoint_all(a0,a1));
 const $$ui_scene3d_arc_slot = $ui_scene3d_arc_slot;
@@ -10216,10 +10979,8 @@ const $$ui_scene3d_pedestals_for_count_go = $ui_scene3d_pedestals_for_count_go;
 const $$ui_scene3d_fmt_two_digits = $ui_scene3d_fmt_two_digits;
 const $$ui_scene3d_fmt_pos_cm = $ui_scene3d_fmt_pos_cm;
 const $$util_pick_a = $util_pick_a;
-const $$json_get_u32 = $json_get_u32;
 const $$ui_scene3d_fmt_shifted_cm = $ui_scene3d_fmt_shifted_cm;
 const $$json_get_str = $json_get_str;
-const $$json_get_bool = $json_get_bool;
 const $$ui_scene3d_pedestal_height_cm = $ui_scene3d_pedestal_height_cm;
 const $$ui_scene3d_build_player_ped_json = $ui_scene3d_build_player_ped_json;
 const $$ui_scene3d_players_to_peds_json = (a0,a1,a2,a3,a4) => run_loop($ui_scene3d_players_to_peds_json(a0,a1,a2,a3,a4));
@@ -10227,13 +10988,10 @@ const $$ui_scene3d_is_confetti_phase = (a0) => run_loop($ui_scene3d_is_confetti_
 const $$ui_scene3d_is_podium_phase = (a0) => run_loop($ui_scene3d_is_podium_phase(a0));
 const $$ui_scene3d_bool_and_lazy = (a0,a1) => run_loop($ui_scene3d_bool_and_lazy(a0,a1));
 const $$util_pick_str = $util_pick_str;
-const $$util_list_len_u32 = $util_list_len_u32;
 const $$ui_scene3d_max_score_go = $ui_scene3d_max_score_go;
 const $$ui_scene3d_camera_y_cm = $ui_scene3d_camera_y_cm;
 const $$ui_scene3d_camera_z_cm = $ui_scene3d_camera_z_cm;
 const $$ui_scene3d_spotlight_intensity = $ui_scene3d_spotlight_intensity;
-const $$json_parse = $json_parse;
-const $$json_get_arr = $json_get_arr;
 const $$ui_scene3d_palette_for_game = $ui_scene3d_palette_for_game;
 const $$util_utf8_byte_len = $util_utf8_byte_len;
 const $$ui_canvas_canvas_max_bytes = $ui_canvas_canvas_max_bytes;
@@ -10830,6 +11588,36 @@ const TAB_6 = [0, 50, 144, 296, 513, 782, 1169, 1620, 2159, 2789, 3515, 4342, 52
   "ui_layout:tv_adaptive_text_ok": run_lib((a0,a1) => run_loop($ui_layout_tv_adaptive_text_ok(a0,a1)), 2),
   "ui_layout:tv_grid_layout_json": run_lib((a0) => str_out(run_loop($ui_layout_tv_grid_layout_json(a0))), 1),
   "ui_layout:tv_grid_layout": run_lib((a0,a1,a2) => str_out(run_loop($ui_layout_tv_grid_layout(a0,a1,a2))), 3),
+  "ui_layout:box_is_pinned": run_lib((a0) => run_loop($ui_layout_box_is_pinned(a0)), 1),
+  "ui_layout:box_x": run_lib((a0) => run_loop($ui_layout_box_x(a0)), 1),
+  "ui_layout:box_y": run_lib((a0) => run_loop($ui_layout_box_y(a0)), 1),
+  "ui_layout:box_id": run_lib((a0) => run_loop($ui_layout_box_id(a0)), 1),
+  "ui_layout:box_inside_vp": run_lib((a0,a1,a2) => run_loop($ui_layout_box_inside_vp(a0,a1,a2)), 3),
+  "ui_layout:clamp_box_to_vp": run_lib((a0,a1,a2) => run_loop($ui_layout_clamp_box_to_vp(a0,a1,a2)), 3),
+  "ui_layout:boxes_disjoint_gap": run_lib((a0,a1,a2) => run_loop($ui_layout_boxes_disjoint_gap(a0,a1,a2)), 3),
+  "ui_layout:pick_sep_h_coord": run_lib((a0,a1,a2,a3,a4,a5) => run_loop($ui_layout_pick_sep_h_coord(a0,a1,a2,a3,a4,a5)), 6),
+  "ui_layout:separate_pair_h": run_lib((a0,a1,a2,a3,a4) => run_loop($ui_layout_separate_pair_h(a0,a1,a2,a3,a4)), 5),
+  "ui_layout:pick_sep_v_coord": run_lib((a0,a1,a2,a3,a4,a5) => run_loop($ui_layout_pick_sep_v_coord(a0,a1,a2,a3,a4,a5)), 6),
+  "ui_layout:separate_pair_v": run_lib((a0,a1,a2,a3,a4) => run_loop($ui_layout_separate_pair_v(a0,a1,a2,a3,a4)), 5),
+  "ui_layout:pen_depth": run_lib((a0,a1,a2,a3,a4) => run_loop($ui_layout_pen_depth(a0,a1,a2,a3,a4)), 5),
+  "ui_layout:try_2d_fallback": run_lib((a0,a1,a2,a3,a4,a5,a6) => run_loop($ui_layout_try_2d_fallback(a0,a1,a2,a3,a4,a5,a6)), 7),
+  "ui_layout:separate_pair_2d": run_lib((a0,a1,a2,a3,a4) => run_loop($ui_layout_separate_pair_2d(a0,a1,a2,a3,a4)), 5),
+  "ui_layout:separate_pair_mode": run_lib((a0,a1,a2,a3,a4,a5) => run_loop($ui_layout_separate_pair_mode(a0,a1,a2,a3,a4,a5)), 6),
+  "ui_layout:rev_boxes_go": run_lib((a0,a1) => run_loop($ui_layout_rev_boxes_go(a0,a1)), 2),
+  "ui_layout:rev_boxes": run_lib((a0) => run_loop($ui_layout_rev_boxes(a0)), 1),
+  "ui_layout:clamp_all_boxes": run_lib((a0,a1,a2) => run_loop($ui_layout_clamp_all_boxes(a0,a1,a2)), 3),
+  "ui_layout:resolve_against_prefix": run_lib((a0,a1,a2,a3,a4,a5) => run_loop($ui_layout_resolve_against_prefix(a0,a1,a2,a3,a4,a5)), 6),
+  "ui_layout:resolve_pass": run_lib((a0,a1,a2,a3,a4,a5) => run_loop($ui_layout_resolve_pass(a0,a1,a2,a3,a4,a5)), 6),
+  "ui_layout:resolve_passes": run_lib((a0,a1,a2,a3,a4,a5) => run_loop($ui_layout_resolve_passes(nat_in(a0),a1,a2,a3,a4,a5)), 6),
+  "ui_layout:resolve_box_list": run_lib((a0,a1,a2,a3,a4) => run_loop($ui_layout_resolve_box_list(a0,a1,a2,a3,a4)), 5),
+  "ui_layout:count_overlaps_against": run_lib((a0,a1,a2,a3) => run_loop($ui_layout_count_overlaps_against(a0,a1,a2,a3)), 4),
+  "ui_layout:count_box_overlaps_go": run_lib((a0,a1,a2) => run_loop($ui_layout_count_box_overlaps_go(a0,a1,a2)), 3),
+  "ui_layout:count_box_overlaps": run_lib((a0,a1) => run_loop($ui_layout_count_box_overlaps(a0,a1)), 2),
+  "ui_layout:signed_diff_str": run_lib((a0,a1) => str_out(run_loop($ui_layout_signed_diff_str(a0,a1))), 2),
+  "ui_layout:build_shifts_go": run_lib((a0,a1,a2) => run_loop($ui_layout_build_shifts_go(a0,a1,a2)), 3),
+  "ui_layout:parse_box_list": run_lib((a0) => run_loop($ui_layout_parse_box_list(a0)), 1),
+  "ui_layout:rev_strs_go": run_lib((a0,a1) => run_loop($ui_layout_rev_strs_go(a0,a1)), 2),
+  "ui_layout:resolve_overlaps_json": run_lib((a0) => str_out(run_loop($ui_layout_resolve_overlaps_json(str_in(a0)))), 1),
   "ui_scene3d:bool_and_lazy": run_lib((a0,a1) => run_loop($ui_scene3d_bool_and_lazy(a0,a1)), 2),
   "ui_scene3d:pedestal_pair_disjoint": run_lib((a0,a1) => run_loop($ui_scene3d_pedestal_pair_disjoint(a0,a1)), 2),
   "ui_scene3d:pedestal_disjoint_all": run_lib((a0,a1) => run_loop($ui_scene3d_pedestal_disjoint_all(a0,a1)), 2),
@@ -10943,6 +11731,7 @@ const TAB_6 = [0, 50, 144, 296, 513, 782, 1169, 1620, 2159, 2789, 3515, 4342, 52
   "layout_css_vars": run_lib((a0,a1,a2) => str_out(run_loop($layout_css_vars(a0,a1,a2))), 3),
   "world_palette_css_vars": run_lib((a0) => str_out(run_loop($world_palette_css_vars(str_in(a0)))), 1),
   "tv_grid_layout": run_lib((a0,a1,a2) => str_out(run_loop($tv_grid_layout(a0,a1,a2))), 3),
+  "resolve_overlaps": run_lib((a0) => str_out(run_loop($resolve_overlaps(str_in(a0)))), 1),
   "scene3d_state": run_lib((a0,a1,a2) => str_out(run_loop($scene3d_state(str_in(a0),a1,a2))), 3),
   "ui_scaling_mode_id": run_lib((a0) => run_loop($ui_scaling_mode_id(str_in(a0))), 1),
   "ui_scaling_mode_from_id": run_lib((a0) => str_out(run_loop($ui_scaling_mode_from_id(a0))), 1),
