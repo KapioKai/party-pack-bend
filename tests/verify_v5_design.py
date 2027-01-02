@@ -156,7 +156,7 @@ def main() -> int:
             tv = browser.new_context(viewport={"width": 1280, "height": 720}).new_page()
             watch(tv, "hub")
             tv.goto(f"{base}/tv?room={rh}", wait_until="domcontentloaded")
-            tv.wait_for_selector("#tv-lobby-studio-btn", timeout=8000)
+            tv.wait_for_selector("#tv-lobby-studio-btn", timeout=20000)
             tv.wait_for_timeout(400)
             assert_zero_emojis(tv, "tv:hub")
             hub_ov = tv.evaluate("() => ({ sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight })")

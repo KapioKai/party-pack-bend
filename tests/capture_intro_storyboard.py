@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Captures a 12-keyframe contact sheet + 6 hero close-up stills for the
-TV Slop v9.0.0 Blender 4.0 + Three.js 3D Toon Intro (?intro=1&intro_scrub=1).
+TV Slop v9.1.0 Blender 4.0 + Three.js 3D Toon Intro (?intro=1&intro_scrub=1).
 """
 
 from __future__ import annotations
@@ -41,12 +41,12 @@ SHOTS = [
 ]
 
 HERO_STILLS = [
-    (500, "v90_wide_establish.png"),
-    (2160, "v90_cu_face.png"),
-    (2590, "v90_cu_remote.png"),
-    (4180, "v90_cu_tv_titles.png"),
-    (5860, "v90_wide_reaction.png"),
-    (6720, "v90_ots_crest.png"),
+    (500, "v91_wide_establish.png"),
+    (2160, "v91_cu_face.png"),
+    (2590, "v91_cu_remote.png"),
+    (4180, "v91_cu_tv_titles.png"),
+    (5860, "v91_wide_reaction.png"),
+    (6720, "v91_ots_crest.png"),
 ]
 
 
@@ -87,7 +87,7 @@ def main() -> int:
     )
     errors: list[str] = []
     tmp_tiles: list[tuple[str, pathlib.Path]] = []
-    tmp_dir = ART / "scratch" / "v90_tiles"
+    tmp_dir = ART / "scratch" / "v91_tiles"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
     try:
@@ -126,7 +126,7 @@ def main() -> int:
             page_es.goto(f"{base}/tv?intro=1&intro_scrub=1&lang=es", wait_until="domcontentloaded")
             wait_for_intro_ready(page_es)
             scrub_to(page_es, 2590)
-            page_es.screenshot(path=str(ART / "v90_es_check.png"))
+            page_es.screenshot(path=str(ART / "v91_es_check.png"))
             ctx_es.close()
             ctx.close()
             browser.close()
@@ -145,7 +145,7 @@ def main() -> int:
         except Exception:
             font_h = ImageFont.load_default()
             font_l = ImageFont.load_default()
-        draw.text((pad, 13), "TV SLOP v9.0.0 — Blender 4.0 + Three.js 3D Toon Intro Storyboard (12 Keyframes)", fill=(212, 255, 63), font=font_h)
+        draw.text((pad, 13), "TV SLOP v9.1.0 — Blender 4.0 + Three.js 3D Toon Intro Storyboard (12 Keyframes)", fill=(212, 255, 63), font=font_h)
         for i, (label, tp) in enumerate(tmp_tiles):
             r, c = divmod(i, cols)
             x = pad + c * (tw + gap)
@@ -154,7 +154,7 @@ def main() -> int:
             sheet.paste(im, (x, y))
             draw.rectangle([x, y, x + tw, y + th], outline=(58, 62, 92), width=1)
             draw.text((x + 4, y + th + 5), label, fill=(241, 245, 249), font=font_l)
-        out_sheet = ART / "v90_intro_storyboard.png"
+        out_sheet = ART / "v91_intro_storyboard.png"
         sheet.save(out_sheet)
         print(f"STORYBOARD_OK sheet={out_sheet} errors={len(errors)}")
         for e in errors:

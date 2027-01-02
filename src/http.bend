@@ -693,7 +693,8 @@ def core_js_files() -> List<&2, String>:
     "tutorial_stage.js",
     "tv_intro.js",
     "reveal_chomp.js",
-    "glb_loader.js"
+    "glb_loader.js",
+    "comic_textures.js"
   ]
 
 def preload_extra_assets(acc: List<&2, T.KV>) -> IO(List<&2, T.KV>):

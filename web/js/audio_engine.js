@@ -526,6 +526,15 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
       sfxBus = ctx.createGain();
       sfxBus.gain.value = 0.85;
 
+      // Shared warm studio slapback send (85ms, LPF 2400Hz, wet 0.11)
+      const slapDelay = ctx.createDelay(0.2);
+      slapDelay.delayTime.value = 0.085;
+      const slapLp = ctx.createBiquadFilter();
+      slapLp.type = 'lowpass';
+      slapLp.frequency.value = 2400;
+      const slapWet = ctx.createGain();
+      slapWet.gain.value = 0.11;
+
       compressor = ctx.createDynamicsCompressor();
       compressor.threshold.value = -14;
       compressor.knee.value = 18;
@@ -553,6 +562,10 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
       duckGain.connect(compressor);
 
       sfxBus.connect(compressor);
+      sfxBus.connect(slapDelay);
+      slapDelay.connect(slapLp);
+      slapLp.connect(slapWet);
+      slapWet.connect(compressor);
 
       compressor.connect(lowShelf);
       lowShelf.connect(presenceEq);
@@ -1118,11 +1131,30 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
   /* ---------------------------------------------------------------- */
   /* 35+ Layered Broadcast Studio SFX + Legacy Aliases                */
   /* ---------------------------------------------------------------- */
-  function playSfx(rawName) {
+  let joinFoleyIdx = 0;
+  let introZapIdx = 0;
+  let tuningBlipIdx = 0;
+
+  function stingDuck(holdMs = 140) {
+    if (!ctx || !duckGain) return;
+    try {
+      const now = ctx.currentTime;
+      duckGain.gain.cancelScheduledValues(now);
+      duckGain.gain.setTargetAtTime(0.02, now, 0.015);
+      duckGain.gain.setTargetAtTime(1.0, now + holdMs / 1000, 0.14);
+    } catch {}
+  }
+
+  function playSfx(rawName, opts = null) {
     if (muted) return;
     const c = ensureContext();
     if (!c) return;
-    if (c.state === 'suspended') c.resume().catch(() => {});
+    if (c.state === 'suspended') {
+      c.resume().then(() => {
+        if (!muted && c.state === 'running') playSfx(rawName, opts);
+      }).catch(() => {});
+      return;
+    }
     if (c.state !== 'running') return;
     const now = c.currentTime;
     const out = sfxBus;
@@ -1144,6 +1176,7 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
 
     switch (name) {
       case 'game_start_sting':
+        stingDuck(150);
         playKick(out, now, 0.9, 'rock');
         playChord(out, now, [48, 55, 60, 64], 0.24, 0.6, 'brass');
         playChord(out, now + 0.14, [55, 62, 67, 71], 0.24, 0.65, 'brass');
@@ -1151,12 +1184,43 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
         playSnare(out, now + 0.28, 0.55, 'clap');
         playLead(out, now + 0.3, 84, 0.5, 0.45, 'celesta');
         break;
-      case 'player_join':
-        playLead(out, now, 67, 0.16, 0.48, 'marimba');
-        playLead(out, now + 0.075, 72, 0.18, 0.52, 'marimba');
-        playLead(out, now + 0.15, 76, 0.28, 0.54, 'celesta');
+      case 'player_join': {
+        const slot = (opts && Number.isFinite(opts.slot) ? Math.abs(opts.slot | 0) : (joinFoleyIdx++)) % 8;
+        if (slot === 0) {
+          // Spring boing
+          playTone(out, 210, now, 0.22, 'sine', 0.28, { attack: 0.004, release: 0.2, slideTo: 520, slideDur: 0.14 });
+          playLead(out, now + 0.08, 76, 0.14, 0.32, 'celesta');
+        } else if (slot === 1) {
+          // Rubber duck quack
+          playTone(out, 420, now, 0.09, 'sawtooth', 0.15, { attack: 0.005, release: 0.07, slideTo: 300, filterHz: 1100, filterEnd: 620, filterQ: 3.5 });
+          playTone(out, 455, now + 0.09, 0.11, 'sawtooth', 0.15, { attack: 0.005, release: 0.09, slideTo: 270, filterHz: 1200, filterEnd: 580, filterQ: 3.5 });
+        } else if (slot === 2) {
+          // Slide whistle up
+          playTone(out, 520, now, 0.2, 'sine', 0.2, { attack: 0.006, release: 0.14, slideTo: 1320, slideDur: 0.17 });
+        } else if (slot === 3) {
+          // Kazoo chirp buzz
+          playTone(out, 310, now, 0.16, 'square', 0.11, { attack: 0.005, release: 0.12, slideTo: 480, filterHz: 1450, filterQ: 2.2 });
+        } else if (slot === 4) {
+          // Cartoon gulp pop
+          playTone(out, 240, now, 0.08, 'sine', 0.24, { attack: 0.003, release: 0.06, slideTo: 690, slideDur: 0.05 });
+          playTone(out, 610, now + 0.07, 0.09, 'triangle', 0.16, { attack: 0.003, release: 0.08, slideTo: 340 });
+        } else if (slot === 5) {
+          // Party horn toot
+          playChord(out, now, [64, 67, 72], 0.18, 0.36, 'brass');
+        } else if (slot === 6) {
+          // Classic marimba triad
+          playLead(out, now, 67, 0.16, 0.48, 'marimba');
+          playLead(out, now + 0.075, 72, 0.18, 0.52, 'marimba');
+          playLead(out, now + 0.15, 76, 0.28, 0.54, 'celesta');
+        } else {
+          // Muted trumpet pop
+          playTone(out, 392, now, 0.08, 'sawtooth', 0.13, { attack: 0.004, release: 0.06, filterHz: 950, filterQ: 2.4 });
+          playTone(out, 523, now + 0.08, 0.16, 'sawtooth', 0.14, { attack: 0.004, release: 0.12, filterHz: 1200, filterQ: 2.4 });
+        }
         break;
+      }
       case 'quiplash_fanfare':
+        stingDuck(160);
         playChord(out, now, [60, 64, 67], 0.16, 0.58, 'brass');
         playChord(out, now + 0.12, [64, 67, 72], 0.16, 0.6, 'brass');
         playChord(out, now + 0.24, [67, 72, 76], 0.48, 0.72, 'brass');
@@ -1164,11 +1228,13 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
         playLead(out, now + 0.26, 84, 0.52, 0.4, 'celesta');
         break;
       case 'quip_slam':
+        stingDuck(130);
         playKick(out, now, 1.0, 'rock');
         playSnare(out, now + 0.015, 0.72, 'tight');
         playChord(out, now, [55, 59, 62, 65], 0.28, 0.62, 'brass');
         break;
       case 'truth_choir':
+        stingDuck(150);
         playChord(out, now, [60, 64, 67, 71, 74], 0.85, 0.68, 'pad');
         playLead(out, now + 0.06, 76, 0.5, 0.38, 'celesta');
         playLead(out, now + 0.14, 79, 0.55, 0.4, 'celesta');
@@ -1322,6 +1388,7 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
         });
         break;
       case 'ignorancia_trombone':
+        stingDuck(160);
         // Classic wah-wah-wah-waaaah muted trombone
         playTone(out, 293.66, now, 0.18, 'sawtooth', 0.2, { attack: 0.02, release: 0.15, filterHz: 950, filterQ: 3 });
         playTone(out, 277.18, now + 0.2, 0.18, 'sawtooth', 0.2, { attack: 0.02, release: 0.15, filterHz: 900, filterQ: 3 });
@@ -1337,6 +1404,7 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
         });
         break;
       case 'podium_fanfare':
+        stingDuck(180);
         playKick(out, now, 0.9, 'rock');
         playChord(out, now, [60, 64, 67], 0.18, 0.58, 'brass');
         playChord(out, now + 0.16, [65, 69, 72], 0.18, 0.62, 'brass');
@@ -1373,10 +1441,6 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
         playTone(out, 196, now + 0.015, 0.24, 'triangle', 0.14, { attack: 0.018, release: 0.22, slideTo: 392, slideDur: 0.18 });
         playTone(out, 587.33, now + 0.09, 0.18, 'sine', 0.1, { attack: 0.012, release: 0.16, slideTo: 783.99, slideDur: 0.1 });
         break;
-      case 'tv_channel_zap':
-        playWoodblock(out, now, 92, 0.26);
-        playNoiseBurst(out, now + 0.008, 0.06, 0.09, { pink: true, filterType: 'bandpass', freq: 1800, freqEnd: 920, q: 1.2, attack: 0.004 });
-        break;
       case 'remote_click':
         playWoodblock(out, now, 96, 0.28);
         playTone(out, 1180, now, 0.045, 'square', 0.08, { attack: 0.002, release: 0.04, slideTo: 620, slideDur: 0.035 });
@@ -1386,6 +1450,7 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
         playTone(out, 220, now + 0.05, 0.34, 'triangle', 0.07, { attack: 0.04, release: 0.22, slideTo: 520, slideDur: 0.3 });
         break;
       case 'tv_signal_lock':
+        stingDuck(150);
         playTone(out, 523.25, now, 0.14, 'triangle', 0.15, { attack: 0.008, release: 0.12 });
         playTone(out, 659.25, now + 0.08, 0.14, 'triangle', 0.15, { attack: 0.008, release: 0.12 });
         playTone(out, 783.99, now + 0.16, 0.24, 'sine', 0.16, { attack: 0.01, release: 0.22 });
@@ -1448,13 +1513,18 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
           filterQ: 2.1
         });
         break;
-      case 'tick':
-        playWoodblock(out, now, 88, 0.42);
+      case 'tick': {
+        const sec = opts && Number.isFinite(opts.sec) ? Math.max(1, Math.min(10, opts.sec | 0)) : 8;
+        playWoodblock(out, now, 80 + (10 - sec), 0.42);
         break;
-      case 'urgent':
-        playWoodblock(out, now, 91, 0.5);
-        playWoodblock(out, now + 0.075, 95, 0.48);
+      }
+      case 'urgent': {
+        const sec = opts && Number.isFinite(opts.sec) ? Math.max(1, Math.min(5, opts.sec | 0)) : 3;
+        playWoodblock(out, now, 86 + (5 - sec), 0.5);
+        playWoodblock(out, now + 0.075, 90 + (5 - sec), 0.48);
+        if (sec <= 3) playLead(out, now + 0.02, 84 + (3 - sec) * 2, 0.08, 0.24, 'celesta');
         break;
+      }
       case 'brush_pop':
         playTone(out, 420, now, 0.055, 'sine', 0.15, { attack: 0.002, release: 0.05, slideTo: 690, slideDur: 0.04 });
         break;
@@ -1567,6 +1637,34 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
         break;
       case 'medal_bronze':
         [64, 68, 71].forEach((m, i) => playLead(out, now + i * 0.06, m, 0.3, 0.34, 'marimba'));
+        break;
+      case 'intro_sigh':
+        playNoiseBurst(out, now, 0.42, 0.14, { pink: true, filterType: 'bandpass', freq: 1100, freqEnd: 460, q: 1.4, attack: 0.04 });
+        playTone(out, 270, now + 0.02, 0.38, 'sine', 0.09, { attack: 0.04, release: 0.3, slideTo: 180, slideDur: 0.34 });
+        break;
+      case 'crt_degauss':
+        playTone(out, 62, now, 0.36, 'triangle', 0.24, { attack: 0.01, release: 0.3, slideTo: 124, slideDur: 0.18 });
+        playTone(out, 1180, now + 0.03, 0.22, 'sine', 0.06, { attack: 0.01, release: 0.2, slideTo: 820 });
+        break;
+      case 'tuning_blip': {
+        const ti = (opts && Number.isFinite(opts.step) ? opts.step : tuningBlipIdx++) % 5;
+        playLead(out, now, 72 + ti * 2, 0.085, 0.3, 'celesta');
+        break;
+      }
+      case 'tv_channel_zap': {
+        const zi = (opts && Number.isFinite(opts.step) ? opts.step : introZapIdx++) % 6;
+        playNoiseBurst(out, now, 0.065, 0.22, { pink: true, filterType: 'bandpass', freq: 1100 + zi * 220, freqEnd: 2400 + zi * 280, q: 1.9, attack: 0.002 });
+        playTone(out, 880 + zi * 95, now, 0.06, 'triangle', 0.16, { attack: 0.002, release: 0.055, slideTo: 1320 + zi * 130, slideDur: 0.05 });
+        break;
+      }
+      case 'hero_leap_boing':
+        playTone(out, 190, now, 0.28, 'sine', 0.26, { attack: 0.004, release: 0.24, slideTo: 540, slideDur: 0.15 });
+        playLead(out, now + 0.11, 79, 0.18, 0.36, 'celesta');
+        break;
+      case 'tv_zoom_whoosh':
+        stingDuck(110);
+        playNoiseBurst(out, now, 0.65, 0.22, { pink: true, filterType: 'bandpass', freq: 340, freqEnd: 3200, q: 1.4, attack: 0.08 });
+        playChord(out, now + 0.12, [60, 64, 67, 71, 74], 0.72, 0.32, 'pad');
         break;
       default:
         break;
@@ -1688,7 +1786,7 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
     const sec = Math.ceil(ms / 1000);
     if (sec !== lastTickSecond && sec >= 1 && sec <= 10) {
       lastTickSecond = sec;
-      playSfx(sec <= 5 ? 'urgent' : 'tick');
+      playSfx(sec <= 5 ? 'urgent' : 'tick', { sec });
     }
   }
 
