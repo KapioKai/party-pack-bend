@@ -13438,6 +13438,7 @@ body.role-tv #tv-pause-btn,
 body.role-tv #tv-lang-btn,
 body.role-tv #tv-audio-btn,
 body.role-tv #tv-music-btn,
+body.role-tv #tv-music-pack-btn,
 body.role-tv #tv-voice-btn {
   background: transparent;
   background-color: transparent;

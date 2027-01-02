@@ -4,6 +4,9 @@ import { asArr, asNum, asStr } from './dom.js';
 const MUTE_KEY = 'ppb_audio_muted';
 const MUSIC_MUTE_KEY = 'ppb_music_muted';
 
+const MUSIC_PACK_KEY = 'ppb_music_pack';
+const MUSIC_PACKS = ['studio', 'lyria', 'synth'];
+
 const midiHz = (midi, shift = 0) => 440 * Math.pow(2, (midi + shift - 69) / 12);
 
 const readFlag = (key, fallback) => {
@@ -19,6 +22,18 @@ const writeFlag = (key, flag) => {
   try { localStorage.setItem(key, flag ? '1' : '0'); } catch {}
 };
 
+const readMusicPack = () => {
+  try {
+    const v = localStorage.getItem(MUSIC_PACK_KEY);
+    if (MUSIC_PACKS.includes(v)) return v;
+  } catch {}
+  return 'studio';
+};
+
+const writeMusicPack = (pack) => {
+  try { localStorage.setItem(MUSIC_PACK_KEY, pack); } catch {}
+};
+
 const SECTION_FILTER_HZ = {
   groove: 3600,
   think: 2350,
@@ -26,6 +41,57 @@ const SECTION_FILTER_HZ = {
   showdown: 4900,
   hurry: 5800,
   fanfare: 6500
+};
+
+const STUDIO_FILTER_HZ = {
+  groove: 15000,
+  think: 2800,
+  tension: 6400,
+  showdown: 15000,
+  hurry: 16000,
+  fanfare: 15000
+};
+
+const STUDIO_TRACKS = [
+  'lobby',
+  'quip_clash',
+  'bluffalo',
+  'doodle_duel',
+  'vibe_scale',
+  'slide_sabotage',
+  'clue_babble',
+  'flea_market',
+  'housemate_chaos',
+  'sort_sprint',
+  'chores_from_hell',
+  'dream_deck',
+  'maraton',
+  'podium'
+];
+
+const STUDIO_STINGS = [
+  'quip_slam',
+  'truth_choir',
+  'ko_bell',
+  'podium_fanfare',
+  'ignorancia_trombone',
+  'tv_signal_lock',
+  'gavel_sold',
+  'boomerang_twist'
+];
+
+const STUDIO_TRACK_SET = new Set(STUDIO_TRACKS);
+
+const SFX_TO_STING = {
+  quip_slam: 'quip_slam',
+  truth_choir: 'truth_choir',
+  wrestling_bell: 'ko_bell',
+  podium_fanfare: 'podium_fanfare',
+  quiplash_fanfare: 'podium_fanfare',
+  ignorancia_trombone: 'ignorancia_trombone',
+  tv_signal_lock: 'tv_signal_lock',
+  gavel_bang: 'gavel_sold',
+  boomerang_whoosh: 'boomerang_twist'
 };
 
 /* ------------------------------------------------------------------ */
@@ -421,12 +487,29 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
   let pinkBuffer = null;
   let voiceDucked = false;
 
-  // Lookahead sequencer state
+  // Lookahead sequencer state (fallback while studio MP3s decode)
   let seqTimer = null;
   let seqPlaying = false;
   let nextNoteTime = 0;
   let stepIdx = 0;
   let barIdx = 0;
+
+  // Studio-sampled & Lyria Web Audio playback state
+  let musicPack = readMusicPack();
+  const musicBuffers = new Map();
+  const musicLoading = new Map();
+  const stingBuffers = new Map();
+  const stingLoading = new Map();
+  const lyriaUrls = new Map();
+  const lyriaStingUrls = new Map();
+  const lyriaBuffers = new Map();
+  const lyriaLoading = new Map();
+  const lyriaStingBuffers = new Map();
+  const lyriaStingLoading = new Map();
+  let currentStudioTrack = '';
+  let currentStudioSource = null;
+  let musicMode = 'synth';
+  let preloadingStarted = false;
 
   let activeSpec = {
     theme: 'lobby',
@@ -490,19 +573,44 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
     pinkBuffer = pink;
   }
 
+  function pickStudioTrack(spec) {
+    if (!spec) return 'lobby';
+    if (spec.section === 'fanfare') return 'podium';
+    if (STUDIO_TRACK_SET.has(spec.theme)) return spec.theme;
+    return 'lobby';
+  }
+
+  function targetPlaybackRate(spec, round) {
+    if (spec && spec.section === 'hurry') return 1.08;
+    if (round >= 3) return 1.07;
+    return 1.0;
+  }
+
   function applyBusGains() {
     if (!ctx) return;
     const now = ctx.currentTime;
+    const isSampledMode = musicMode === 'studio' || musicMode === 'lyria';
     const mTarget = muted ? 0 : 0.9;
-    const baseMusic = isTv ? 0.38 : 0.24;
+    const baseMusic = isSampledMode ? (isTv ? 0.44 : 0.24) : (isTv ? 0.38 : 0.24);
     const musTarget = muted || musicMuted ? 0 : baseMusic;
     const dTarget = voiceDucked ? 0.22 : 1.0;
     masterGain.gain.setTargetAtTime(mTarget, now, 0.025);
     musicGain.gain.setTargetAtTime(musTarget, now, 0.05);
     duckGain.gain.setTargetAtTime(dTarget, now, 0.075);
-    const fTarget = SECTION_FILTER_HZ[activeSpec.section] || 3600;
+    const filterMap = isSampledMode ? STUDIO_FILTER_HZ : SECTION_FILTER_HZ;
+    const fTarget = filterMap[activeSpec.section] || (isSampledMode ? 15000 : 3600);
     musicFilter.frequency.setTargetAtTime(fTarget, now, 0.18);
-    musicFilter.Q.setTargetAtTime(activeSpec.section === 'tension' ? 2.2 : 0.7, now, 0.15);
+    musicFilter.Q.setTargetAtTime(
+      isSampledMode ? 0.7 : (activeSpec.section === 'tension' ? 2.2 : 0.7),
+      now,
+      0.15
+    );
+    if (currentStudioSource && currentStudioSource.src) {
+      try {
+        const rate = targetPlaybackRate(activeSpec, lastRound);
+        currentStudioSource.src.playbackRate.setTargetAtTime(rate, now, 0.25);
+      } catch {}
+    }
   }
 
   function ensureContext() {
@@ -1129,6 +1237,302 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
   }
 
   /* ---------------------------------------------------------------- */
+  /* Studio-Sampled & Lyria MP3 Loop Crossfader & Stinger Player      */
+  /* ---------------------------------------------------------------- */
+  function buildManifestAssetUrl(rel, version, base) {
+    if (!rel) return '';
+    const cleanBase = String(base || '/assets').replace(/\/+$/, '');
+    const cleanRel = String(rel).replace(/^\/+/, '');
+    const full = `${cleanBase}/${cleanRel}`;
+    if (version && !cleanRel.includes('?')) {
+      return `${full}?v=${encodeURIComponent(version)}`;
+    }
+    return full;
+  }
+
+  function setAssetManifest(manifest, assetsBase = '/assets') {
+    lyriaUrls.clear();
+    lyriaStingUrls.clear();
+    if (manifest && typeof manifest === 'object') {
+      const ver = manifest.asset_version || '';
+      const ml = manifest.music_lyria;
+      if (ml && typeof ml === 'object') {
+        STUDIO_TRACKS.forEach((track) => {
+          if (typeof ml[track] === 'string' && ml[track].trim()) {
+            lyriaUrls.set(track, buildManifestAssetUrl(ml[track].trim(), ver, assetsBase));
+          }
+        });
+      }
+      const mls = manifest.music_lyria_stings;
+      if (mls && typeof mls === 'object') {
+        STUDIO_STINGS.forEach((cue) => {
+          if (typeof mls[cue] === 'string' && mls[cue].trim()) {
+            lyriaStingUrls.set(cue, buildManifestAssetUrl(mls[cue].trim(), ver, assetsBase));
+          }
+        });
+      }
+    }
+    if (!muted && !musicMuted && ctx && ctx.state === 'running' && musicPack === 'lyria') {
+      const track = pickStudioTrack(activeSpec);
+      if (lyriaUrls.has(track)) loadLyriaBuffer(track);
+      if (isTv) lyriaStingUrls.forEach((_, cue) => loadLyriaStingBuffer(cue));
+      startOrCrossfadeStudioTrack(track);
+    }
+  }
+
+  function loadMusicBuffer(track) {
+    if (!track || !STUDIO_TRACK_SET.has(track)) return Promise.resolve(null);
+    if (musicBuffers.has(track)) return Promise.resolve(musicBuffers.get(track));
+    if (musicLoading.has(track)) return musicLoading.get(track);
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    const p = fetch(`./music/${track}.mp3`)
+      .then((res) => (res && res.ok ? res.arrayBuffer() : null))
+      .then((ab) => {
+        if (!ab) return null;
+        const c = ensureContext();
+        if (!c) return null;
+        return c.decodeAudioData(ab.slice(0));
+      })
+      .then((buf) => {
+        musicLoading.delete(track);
+        if (!buf) return null;
+        musicBuffers.set(track, buf);
+        if (!muted && !musicMuted && ctx && ctx.state === 'running' && musicPack !== 'synth') {
+          if (pickStudioTrack(activeSpec) === track) {
+            if (!currentStudioSource || (musicPack === 'studio' && currentStudioSource.pack !== 'studio') || currentStudioTrack !== track) {
+              startOrCrossfadeStudioTrack(track);
+            }
+          }
+        }
+        return buf;
+      })
+      .catch(() => {
+        musicLoading.delete(track);
+        return null;
+      });
+    musicLoading.set(track, p);
+    return p;
+  }
+
+  function loadLyriaBuffer(track) {
+    // Zero-404 rule: never fetch any Lyria URL unless explicitly registered in manifest.music_lyria
+    if (!track || !lyriaUrls.has(track)) return Promise.resolve(null);
+    if (lyriaBuffers.has(track)) return Promise.resolve(lyriaBuffers.get(track));
+    if (lyriaLoading.has(track)) return lyriaLoading.get(track);
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    const url = lyriaUrls.get(track);
+    const p = fetch(url)
+      .then((res) => (res && res.ok ? res.arrayBuffer() : null))
+      .then((ab) => {
+        if (!ab) return null;
+        const c = ensureContext();
+        if (!c) return null;
+        return c.decodeAudioData(ab.slice(0));
+      })
+      .then((buf) => {
+        lyriaLoading.delete(track);
+        if (!buf) return null;
+        lyriaBuffers.set(track, buf);
+        if (!muted && !musicMuted && ctx && ctx.state === 'running' && musicPack === 'lyria') {
+          if (pickStudioTrack(activeSpec) === track) {
+            if (!currentStudioSource || currentStudioSource.pack !== 'lyria' || currentStudioTrack !== track) {
+              startOrCrossfadeStudioTrack(track);
+            }
+          }
+        }
+        return buf;
+      })
+      .catch(() => {
+        lyriaLoading.delete(track);
+        return null;
+      });
+    lyriaLoading.set(track, p);
+    return p;
+  }
+
+  function loadStingBuffer(cue) {
+    if (!cue) return Promise.resolve(null);
+    if (stingBuffers.has(cue)) return Promise.resolve(stingBuffers.get(cue));
+    if (stingLoading.has(cue)) return stingLoading.get(cue);
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    const p = fetch(`./music/stings/${cue}.mp3`)
+      .then((res) => (res && res.ok ? res.arrayBuffer() : null))
+      .then((ab) => {
+        if (!ab) return null;
+        const c = ensureContext();
+        if (!c) return null;
+        return c.decodeAudioData(ab.slice(0));
+      })
+      .then((buf) => {
+        stingLoading.delete(cue);
+        if (!buf) return null;
+        stingBuffers.set(cue, buf);
+        return buf;
+      })
+      .catch(() => {
+        stingLoading.delete(cue);
+        return null;
+      });
+    stingLoading.set(cue, p);
+    return p;
+  }
+
+  function loadLyriaStingBuffer(cue) {
+    if (!cue || !lyriaStingUrls.has(cue)) return Promise.resolve(null);
+    if (lyriaStingBuffers.has(cue)) return Promise.resolve(lyriaStingBuffers.get(cue));
+    if (lyriaStingLoading.has(cue)) return lyriaStingLoading.get(cue);
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    const p = fetch(lyriaStingUrls.get(cue))
+      .then((res) => (res && res.ok ? res.arrayBuffer() : null))
+      .then((ab) => {
+        if (!ab) return null;
+        const c = ensureContext();
+        if (!c) return null;
+        return c.decodeAudioData(ab.slice(0));
+      })
+      .then((buf) => {
+        lyriaStingLoading.delete(cue);
+        if (!buf) return null;
+        lyriaStingBuffers.set(cue, buf);
+        return buf;
+      })
+      .catch(() => {
+        lyriaStingLoading.delete(cue);
+        return null;
+      });
+    lyriaStingLoading.set(cue, p);
+    return p;
+  }
+
+  function preloadCoreAudio() {
+    if (preloadingStarted) return;
+    preloadingStarted = true;
+    const initialTrack = pickStudioTrack(activeSpec);
+    loadMusicBuffer(initialTrack);
+    if (initialTrack !== 'lobby') loadMusicBuffer('lobby');
+    if (lyriaUrls.has(initialTrack)) loadLyriaBuffer(initialTrack);
+    if (isTv) {
+      STUDIO_STINGS.forEach((cue) => loadStingBuffer(cue));
+      lyriaStingUrls.forEach((_, cue) => loadLyriaStingBuffer(cue));
+      // Warm remaining OST loops gently after core boot
+      setTimeout(() => {
+        if (!ctx) return;
+        loadMusicBuffer('podium');
+        STUDIO_TRACKS.forEach((tr) => {
+          if (!musicBuffers.has(tr) && !musicLoading.has(tr)) loadMusicBuffer(tr);
+        });
+      }, 1500);
+    }
+  }
+
+  function stopStudioTrack(fadeSec = 0.08) {
+    const prev = currentStudioSource;
+    currentStudioSource = null;
+    currentStudioTrack = '';
+    musicMode = 'synth';
+    if (prev && prev.src && prev.gain && ctx) {
+      try {
+        const now = ctx.currentTime;
+        prev.gain.gain.cancelScheduledValues(now);
+        prev.gain.gain.setValueAtTime(Math.max(0.0001, prev.gain.gain.value), now);
+        prev.gain.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+        prev.src.stop(now + fadeSec + 0.04);
+      } catch {}
+    }
+  }
+
+  function startOrCrossfadeStudioTrack(track) {
+    if (!ctx || !musicBus || muted || musicMuted) return false;
+    if (ctx.state !== 'running') return false;
+    if (musicPack === 'synth') {
+      stopStudioTrack(0.18);
+      musicMode = 'synth';
+      applyBusGains();
+      return false;
+    }
+
+    const target = STUDIO_TRACK_SET.has(track) ? track : 'lobby';
+    let targetPack = 'studio';
+    let buf = null;
+
+    if (musicPack === 'lyria' && lyriaUrls.has(target)) {
+      const lb = lyriaBuffers.get(target);
+      if (lb) {
+        targetPack = 'lyria';
+        buf = lb;
+      } else {
+        loadLyriaBuffer(target);
+        // Seamless per-track fallback to FluidSynth studio while Lyria decodes
+        buf = musicBuffers.get(target) || null;
+        if (!buf) loadMusicBuffer(target);
+      }
+    } else {
+      buf = musicBuffers.get(target) || null;
+      if (!buf) loadMusicBuffer(target);
+    }
+
+    if (!buf) return false;
+
+    if (currentStudioSource && currentStudioSource.pack === targetPack && currentStudioTrack === target) {
+      musicMode = targetPack;
+      stopSequencer();
+      applyBusGains();
+      return true;
+    }
+
+    const now = ctx.currentTime;
+    const hadPrev = Boolean(currentStudioSource && currentStudioSource.src);
+    const fadeDur = hadPrev ? 0.55 : 0.16;
+
+    if (hadPrev) {
+      const old = currentStudioSource;
+      try {
+        old.gain.gain.cancelScheduledValues(now);
+        old.gain.gain.setValueAtTime(Math.max(0.0001, old.gain.gain.value), now);
+        old.gain.gain.linearRampToValueAtTime(0.0001, now + fadeDur);
+        old.src.stop(now + fadeDur + 0.08);
+      } catch {}
+    }
+
+    stopSequencer();
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    src.playbackRate.setValueAtTime(targetPlaybackRate(activeSpec, lastRound), now);
+
+    const srcGain = ctx.createGain();
+    srcGain.gain.setValueAtTime(0.0001, now);
+    srcGain.gain.linearRampToValueAtTime(1.0, now + fadeDur);
+
+    src.connect(srcGain);
+    srcGain.connect(musicBus);
+    src.start(now);
+
+    currentStudioSource = { pack: targetPack, track: target, src, gain: srcGain };
+    currentStudioTrack = target;
+    musicMode = targetPack;
+    applyBusGains();
+    return true;
+  }
+
+  function startMusic() {
+    if (muted || musicMuted) return;
+    if (!ctx || ctx.state !== 'running') return;
+    if (musicPack === 'synth') {
+      stopStudioTrack(0.18);
+      musicMode = 'synth';
+      applyBusGains();
+      startSequencer();
+      return;
+    }
+    preloadCoreAudio();
+    const track = pickStudioTrack(activeSpec);
+    if (!startOrCrossfadeStudioTrack(track)) {
+      startSequencer();
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
   /* 35+ Layered Broadcast Studio SFX + Legacy Aliases                */
   /* ---------------------------------------------------------------- */
   let joinFoleyIdx = 0;
@@ -1143,6 +1547,32 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
       duckGain.gain.setTargetAtTime(0.02, now, 0.015);
       duckGain.gain.setTargetAtTime(1.0, now + holdMs / 1000, 0.14);
     } catch {}
+  }
+
+  function playStudioSting(stingKey, out, now) {
+    if (musicPack === 'synth') return false;
+    let buf = null;
+    if (musicPack === 'lyria' && lyriaStingUrls.has(stingKey)) {
+      buf = lyriaStingBuffers.get(stingKey) || null;
+      if (!buf) loadLyriaStingBuffer(stingKey);
+    }
+    if (!buf) {
+      buf = stingBuffers.get(stingKey) || null;
+      if (!buf) {
+        loadStingBuffer(stingKey);
+        return false;
+      }
+    }
+    const hold = stingKey === 'podium_fanfare' ? 320 : stingKey === 'truth_choir' ? 240 : 180;
+    stingDuck(hold);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(stingKey === 'podium_fanfare' ? 1.0 : 0.92, now);
+    src.connect(g);
+    g.connect(out);
+    src.start(now);
+    return true;
   }
 
   function playSfx(rawName, opts = null) {
@@ -1173,6 +1603,11 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
       chime_hit: 'clue_chime'
     };
     const name = ALIASES[rawName] || rawName;
+
+    const stingKey = SFX_TO_STING[name];
+    if (stingKey && playStudioSting(stingKey, out, now)) {
+      return;
+    }
 
     switch (name) {
       case 'game_start_sting':
@@ -1743,10 +2178,22 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
     if (st.timer_total_ms !== undefined) lastTimerTotalMs = Math.max(0, asNum(st.timer_total_ms, 0) | 0);
 
     const prevTheme = activeSpec.theme;
+    const prevStudioTrack = pickStudioTrack(activeSpec);
     activeSpec = queryMusicSpec(lastGameId, lastPhase, lastRound, lastTimerMs, lastTimerTotalMs);
+    const nextStudioTrack = pickStudioTrack(activeSpec);
     if (activeSpec.theme !== prevTheme) {
       stepIdx = 0;
       barIdx = 0;
+    }
+    if (!muted && !musicMuted && ctx && ctx.state === 'running') {
+      if (musicPack === 'synth') {
+        if (currentStudioSource) stopStudioTrack(0.18);
+        if (!seqPlaying) startSequencer();
+      } else if (nextStudioTrack !== prevStudioTrack || currentStudioTrack !== nextStudioTrack) {
+        if (!startOrCrossfadeStudioTrack(nextStudioTrack) && musicMode !== 'studio' && musicMode !== 'lyria') {
+          startSequencer();
+        }
+      }
     }
     applyBusGains();
 
@@ -1797,11 +2244,11 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
     if (c.state === 'suspended') {
       c.resume().then(() => {
         applyBusGains();
-        if (!muted && !musicMuted) startSequencer();
+        if (!muted && !musicMuted) startMusic();
       }).catch(() => {});
     } else if (c.state === 'running') {
       applyBusGains();
-      if (!muted && !musicMuted) startSequencer();
+      if (!muted && !musicMuted) startMusic();
     }
   }
 
@@ -1812,8 +2259,12 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
     if (pa && typeof pa.setMuted === 'function') {
       try { pa.setMuted(muted); } catch {}
     }
-    if (muted) stopSequencer();
-    else if (!musicMuted && ctx && ctx.state === 'running') startSequencer();
+    if (muted) {
+      stopSequencer();
+      stopStudioTrack();
+    } else if (!musicMuted && ctx && ctx.state === 'running') {
+      startMusic();
+    }
     applyBusGains();
   }
 
@@ -1821,9 +2272,42 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
     musicMuted = Boolean(flag);
     writeFlag(MUSIC_MUTE_KEY, musicMuted);
     silenceLegacyMusic();
-    if (musicMuted) stopSequencer();
-    else if (!muted && ctx && ctx.state === 'running') startSequencer();
+    if (musicMuted) {
+      stopSequencer();
+      stopStudioTrack();
+    } else if (!muted && ctx && ctx.state === 'running') {
+      startMusic();
+    }
     applyBusGains();
+  }
+
+  function setMusicPack(pack) {
+    const next = MUSIC_PACKS.includes(pack) ? pack : 'studio';
+    musicPack = next;
+    writeMusicPack(next);
+    if (ctx && ctx.state === 'running' && !muted && !musicMuted) {
+      if (next === 'synth') {
+        stopStudioTrack(0.18);
+        musicMode = 'synth';
+        startSequencer();
+      } else {
+        preloadCoreAudio();
+        const track = pickStudioTrack(activeSpec);
+        if (!startOrCrossfadeStudioTrack(track)) {
+          startSequencer();
+        }
+      }
+    } else {
+      musicMode = next === 'synth' ? 'synth' : next;
+    }
+    applyBusGains();
+    return next;
+  }
+
+  function cycleMusicPack() {
+    const idx = MUSIC_PACKS.indexOf(musicPack);
+    const next = MUSIC_PACKS[(idx + 1) % MUSIC_PACKS.length];
+    return setMusicPack(next);
   }
 
   function setVoiceDucking(flag) {
@@ -1833,9 +2317,22 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
 
   function stopAll() {
     stopSequencer();
+    stopStudioTrack();
     voiceDucked = false;
     lastTickSecond = -1;
     applyBusGains();
+  }
+
+  function getMusicStatus() {
+    return {
+      pack: musicPack,
+      mode: musicMode,
+      activeTrack: currentStudioTrack || pickStudioTrack(activeSpec),
+      loadedTracks: Array.from(musicBuffers.keys()),
+      loadedLyriaTracks: Array.from(lyriaBuffers.keys()),
+      lyriaAvailableCount: lyriaUrls.size,
+      loadedStings: Array.from(stingBuffers.keys())
+    };
   }
 
   // Expose lang helper usage softly without unused-param warnings
@@ -1845,8 +2342,12 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
     unlock,
     isMuted: () => muted,
     isMusicMuted: () => musicMuted,
+    getMusicPack: () => musicPack,
     setMuted,
     setMusicMuted,
+    setMusicPack,
+    cycleMusicPack,
+    setAssetManifest,
     toggleMuted: () => { setMuted(!muted); return muted; },
     toggleMusicMuted: () => { setMusicMuted(!musicMuted); return musicMuted; },
     playSfx,
@@ -1854,6 +2355,7 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
     syncState,
     updateTimer,
     setVoiceDucking,
-    stopAll
+    stopAll,
+    getMusicStatus
   };
 }
