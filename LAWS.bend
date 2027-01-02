@@ -1617,3 +1617,57 @@ def housemate_bravo_single_ok() -> Bool:
 law housemate_bravo_single_per_episode:
   {housemate_bravo_single_ok() == True{} : Bool}
 
+# --- 25. v9.5 Arcade Pack Overhaul Laws ---
+
+def step_is_ok(st: T.GameStep) -> Bool:
+  match st:
+    case T.GStep{ok, _, _, _, _, _, _, _, _, _, _, _, _}:
+      ok
+
+def chores_tap_seq_ok() -> Bool:
+  +e = {T.EntryRec{"t1", "p1", 0, "tap_seq", "1,3,2,4", 0, False{}} : T.Entry}
+  +ps = sample_players_2()
+  +bad = GCF.handle_complete_check(Some{e}, Nil{}, Nil{}, Nil{}, Nil{}, ps, 1, 3, 20000, 45000, 7, T.LangEN{}, "p1", "1,2,3,4")
+  +empty = GCF.handle_complete_check(Some{e}, Nil{}, Nil{}, Nil{}, Nil{}, ps, 1, 3, 20000, 45000, 7, T.LangEN{}, "p1", "")
+  +good = GCF.handle_complete_check(Some{e}, Nil{}, Nil{}, Nil{}, Nil{}, ps, 1, 3, 20000, 45000, 7, T.LangEN{}, "p1", "1,3,2,4")
+  L.bool_and_lazy(step_err_code_eq(bad, "WRONG_CODE"), _ =>
+  L.bool_and_lazy(step_err_code_eq(empty, "WRONG_CODE"), _ =>
+  step_is_ok(good)))
+
+law chores_tap_seq_rejects_wrong_code:
+  {chores_tap_seq_ok() == True{} : Bool}
+
+def sort_sprint_next_team_ok() -> Bool:
+  +ps = sample_players_2()
+  +r1 = GSS.render_board_view(ps, 1, 4, T.LangEN{}, False{})
+  +r2 = GSS.render_board_view(ps, 2, 4, T.LangEN{}, False{})
+  L.bool_and_lazy(String.contains(r1, "Team B"), _ =>
+  String.contains(r2, "Team A"))
+
+law sort_sprint_next_team_alternates:
+  {sort_sprint_next_team_ok() == True{} : Bool}
+
+def sample_players_9() -> List<&2, T.Player>:
+  [
+    T.PlayerRec{"p1", "A", "t1", "owl", "#111111", 0, True{}},
+    T.PlayerRec{"p2", "B", "t2", "fox", "#222222", 0, False{}},
+    T.PlayerRec{"p3", "C", "t3", "cat", "#333333", 0, False{}},
+    T.PlayerRec{"p4", "D", "t4", "dog", "#444444", 0, False{}},
+    T.PlayerRec{"p5", "E", "t5", "bee", "#555555", 0, False{}},
+    T.PlayerRec{"p6", "F", "t6", "elk", "#666666", 0, False{}},
+    T.PlayerRec{"p7", "G", "t7", "yak", "#777777", 0, False{}},
+    T.PlayerRec{"p8", "H", "t8", "koi", "#888888", 0, False{}},
+    T.PlayerRec{"p9", "I", "t9", "jay", "#999999", 0, False{}}
+  ]
+
+def dream_deck_spectator_ok() -> Bool:
+  +ps9 = sample_players_9()
+  +kv = {[T.KVPair{"storyteller_id", "p1"}, T.KVPair{"clue", "Mist"}] : List<&2, T.KV>}
+  +spec = GDD.render_decoy_view(Nil{}, Nil{}, kv, ps9, 1, T.LangEN{}, False{}, "p9")
+  +decoy = GDD.render_decoy_view(Nil{}, Nil{}, kv, ps9, 1, T.LangEN{}, False{}, "p2")
+  L.bool_and_lazy(Bool.not(String.contains(spec, "\"hand\"")), _ =>
+  L.bool_and_lazy(String.contains(spec, "\"storyteller_queue_note\""), _ =>
+  String.contains(decoy, "\"hand\"")))
+
+law dream_deck_spectator_omits_hand:
+  {dream_deck_spectator_ok() == True{} : Bool}

@@ -1384,12 +1384,14 @@ def drive_chores_from_hell(api: ApiClient, room: str, players: list[SimPlayer]) 
                             {"code": str(my_task.get("code", ""))},
                         )
                     else:
+                        raw_seq = my_task.get("seq", "")
+                        seq_code = ",".join(str(x) for x in raw_seq) if isinstance(raw_seq, list) else str(raw_seq)
                         api.action_raw(
                             room,
                             p.player_id,
                             p.token,
                             "complete_task",
-                            {"code": str(my_task.get("code", my_task.get("seq", "")))},
+                            {"code": seq_code or str(my_task.get("code", ""))},
                         )
                     tv_mid, _ = api.get_state(room, role="tv")
                     if int(tv_mid.get("view", {}).get("family_score", 0)) > before_coop:

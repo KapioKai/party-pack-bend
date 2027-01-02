@@ -459,13 +459,23 @@ function buildPlayerTokenGroup(p, isActive, scale) {
       })
     );
   }
+  const hex = col.replace('#', '');
+  const rVal = hex.length === 6 ? parseInt(hex.slice(0, 2), 16) : 34;
+  const gVal = hex.length === 6 ? parseInt(hex.slice(2, 4), 16) : 211;
+  const bVal = hex.length === 6 ? parseInt(hex.slice(4, 6), 16) : 238;
+  const lum = (0.299 * rVal + 0.587 * gVal + 0.114 * bVal) / 255;
+  const inkCol = lum > 0.58 ? '#11100f' : '#ffffff';
+  const strokeCol = lum > 0.58 ? 'rgba(255,255,255,0.45)' : 'rgba(17,16,15,0.72)';
   items.push(
     svgEl('circle', { cx: 0, cy: 0, r: r.toFixed(1), fill: col, stroke: INK, 'stroke-width': 3.2 }),
     ...(isActive ? [] : [svgEl('circle', { cx: 0, cy: 0, r: Math.max(5.5, r - 2.3).toFixed(1), fill: col, stroke: '#ffffff', 'stroke-width': 1.8 })]),
     svgEl('text', {
       x: 0,
       y: (r * 0.34).toFixed(1),
-      fill: '#11100f',
+      fill: inkCol,
+      stroke: strokeCol,
+      'stroke-width': '1.6',
+      'paint-order': 'stroke',
       'font-size': Math.max(8, r * 0.88).toFixed(1),
       'font-weight': 900,
       'text-anchor': 'middle',
@@ -679,7 +689,7 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
   const placeTokenNode = (node, km, fanIdx, fanTotal, lift = 0, scaleX = 1, scaleY = 1) => {
     const pt = getPoint(km);
     const { dx, dy } = computeFanOffset(fanIdx, fanTotal, pt.scale);
-    const x = pt.x + dx;
+    const x = Math.max(46, Math.min(MAP_W - 46, pt.x + dx));
     const y = pt.y - 8 * pt.scale + dy - lift;
     node.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scaleX.toFixed(3)} ${scaleY.toFixed(3)})`);
   };
@@ -689,14 +699,38 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
   sortedKms.forEach((km) => {
     const entries = buckets.get(km);
     const pt = getPoint(km);
-    entries.forEach((entry, idx) => {
+    let shown = entries;
+    let extra = 0;
+    if (entries.length > 6) {
+      const priority = entries.filter((e) => e.kind === 'ignorancia' || (activePid && e.id === activePid));
+      const rest = entries.filter((e) => !(e.kind === 'ignorancia' || (activePid && e.id === activePid)));
+      shown = [...priority, ...rest].slice(0, 6);
+      extra = entries.length - shown.length;
+    }
+    shown.forEach((entry, idx) => {
       const node = entry.kind === 'ignorancia'
         ? buildIgnoranciaTokenGroup(pt.scale)
         : buildPlayerTokenGroup(entry.player, Boolean(activePid && entry.id === activePid), pt.scale);
-      placeTokenNode(node, km, idx, entries.length);
+      placeTokenNode(node, km, idx, shown.length);
       tokenLayer.appendChild(node);
       tokenMap.set(entry.id, { node, km });
     });
+    entries.forEach((entry) => {
+      if (!tokenMap.has(entry.id)) {
+        const hiddenNode = buildPlayerTokenGroup(entry.player, Boolean(activePid && entry.id === activePid), pt.scale);
+        hiddenNode.setAttribute('opacity', '0');
+        placeTokenNode(hiddenNode, km, 0, 1);
+        tokenMap.set(entry.id, { node: hiddenNode, km });
+      }
+    });
+    if (extra > 0) {
+      const bx = Math.max(46, Math.min(MAP_W - 46, pt.x + 88 * Math.max(0.65, pt.scale)));
+      const by = Math.max(40, pt.y - 16 * pt.scale);
+      tokenLayer.appendChild(svgEl('g', { class: 'maraton-map-crowd-pill', transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)})` },
+        svgEl('rect', { x: -20, y: -11, width: 40, height: 22, rx: 11, fill: '#0f172a', stroke: GOLD, 'stroke-width': 2 }),
+        svgEl('text', { x: 0, y: 4.5, fill: '#fef08a', 'font-size': 11.5, 'font-weight': 900, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, `+${extra}`)
+      ));
+    }
   });
 
   const moveToken = (moverId, km, moveOpts = {}) => {
@@ -708,12 +742,13 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
     const sx = asNum(moveOpts.scaleX, 1);
     const sy = asNum(moveOpts.scaleY, 1);
     const pt = getPoint(clampedKm);
-    const x = pt.x + asNum(moveOpts.dx, 0);
+    const x = Math.max(46, Math.min(MAP_W - 46, pt.x + asNum(moveOpts.dx, 0)));
     const y = pt.y - 8 * pt.scale + asNum(moveOpts.dy, 0) - lift;
+    rec.node.removeAttribute('opacity');
     rec.node.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`);
     rec.km = clampedKm;
-    // Bring moving token to top layer so it hops cleanly over other tokens
-    if (rec.node.parentNode === tokenLayer && moveOpts.bringToFront !== false) {
+    // Attach hidden crowded tokens and bring moving token to top layer so it hops cleanly
+    if (rec.node.parentNode !== tokenLayer || moveOpts.bringToFront !== false) {
       tokenLayer.appendChild(rec.node);
     }
   };
@@ -768,7 +803,7 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
   const spawnBurstBadge = (km, text, accentColor = GOLD) => {
     const pt = getPoint(km);
     const bx = Math.max(120, Math.min(MAP_W - 120, pt.x));
-    const by = Math.max(66, pt.y - 46 * Math.max(0.75, pt.scale));
+    const by = Math.max(58, pt.y - 62 * Math.max(0.8, pt.scale));
     const width = Math.max(96, text.length * 10.5 + 32);
     const badgeInner = svgEl('g', { class: 'maraton-map-burst' },
       svgEl('rect', {
@@ -863,6 +898,23 @@ function buildMiniStandingsStrip(players, ignorancia, safeGoal, moverId, lang) {
   ));
 
   const igKm = Math.max(0, Math.min(safeGoal, Math.round(asNum(ignorancia, 0))));
+  if (sorted.length > 8) {
+    items.push(el('span', {
+      class: 'maraton-map-standing-pill is-more',
+      style: {
+        display: 'inline-flex',
+        alignItems: 'center',
+        padding: '0.26rem 0.62rem',
+        borderRadius: '999px',
+        background: 'rgba(255,255,255,0.16)',
+        color: '#fef08a',
+        fontSize: '0.82rem',
+        fontWeight: 900,
+        whiteSpace: 'nowrap'
+      },
+      text: `+${sorted.length - 8}`
+    }));
+  }
   items.push(el('span', {
     class: `maraton-map-standing-pill is-igno ${moverId === 'ignorancia' ? 'is-mover' : ''}`.trim(),
     style: {
@@ -1079,6 +1131,15 @@ export function showMaratonAdvanceOverlay(st, ctx = {}, opts = {}) {
     buildMiniStandingsStrip(realPlayers, finalIgno, safeGoal, shouldAnimateMove ? moverId : '', lang)
   );
 
+  const ansText = lang === 'es' ? asStr(v.answer_es || v.answer_en).trim() : asStr(v.answer_en || v.answer_es).trim();
+  const citText = lang === 'es' ? asStr(v.citation_es || v.citation_en).trim() : asStr(v.citation_en || v.citation_es).trim();
+  const ansFooter = (ansText || citText)
+    ? el('div', { class: 'maraton-map-answer-footer' },
+      ansText ? el('strong', { class: 'maraton-map-ans', text: ansText }) : null,
+      citText ? el('span', { class: 'maraton-map-cit', text: citText }) : null
+    )
+    : null;
+
   const card = el('div', {
     class: 'maraton-map-card',
     onClick: (e) => e.stopPropagation(),
@@ -1096,7 +1157,7 @@ export function showMaratonAdvanceOverlay(st, ctx = {}, opts = {}) {
       boxShadow: '0 24px 64px rgba(0,0,0,0.78)',
       overflowY: 'auto'
     }
-  }, header, stageWrap, standingsContainer);
+  }, header, stageWrap, standingsContainer, ansFooter);
 
   const overlay = el('div', {
     id: OVERLAY_ID,

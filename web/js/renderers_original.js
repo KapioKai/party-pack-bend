@@ -178,10 +178,22 @@ function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
     svgEl('path', { d: igPts.join(' '), fill: 'none', stroke: '#a855f7', 'stroke-width': 3, 'stroke-dasharray': '7 7', 'stroke-linecap': 'round', opacity: 0.9 }),
     ...stones,
     metaPennant,
-    svgEl('text', { x: sx, y: Math.max(14, sy - 18), fill: '#fef3c7', stroke: ink, 'stroke-width': 3, 'paint-order': 'stroke', 'font-size': 11.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, '0'),
+    svgEl('text', { x: sx, y: Math.max(12, sy - 24), fill: '#fef3c7', stroke: ink, 'stroke-width': 3, 'paint-order': 'stroke', 'font-size': 11.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, '0'),
     svgEl('text', { x: mx, y: Math.max(14, my - 16), fill: '#fef3c7', stroke: ink, 'stroke-width': 3, 'paint-order': 'stroke', 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, `${Math.round(safeGoal / 2)} km`),
     svgEl('text', { x: (fx - 6).toFixed(1), y: Math.max(14, fy - 24).toFixed(1), fill: '#fde047', stroke: ink, 'stroke-width': 3.2, 'paint-order': 'stroke', 'font-size': 12, 'font-weight': 900, 'text-anchor': 'end', 'font-family': 'Space Mono, monospace' }, `${safeGoal} km`)
   ];
+
+  const initialInkForHex = (hexRaw) => {
+    const clean = asStr(hexRaw, '#22d3ee').replace('#', '');
+    if (clean.length !== 6) return { fill: '#11100f', stroke: 'rgba(255,255,255,0.45)' };
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return lum > 0.58
+      ? { fill: '#11100f', stroke: 'rgba(255,255,255,0.45)' }
+      : { fill: '#ffffff', stroke: 'rgba(17,16,15,0.72)' };
+  };
 
   const pList = asArr(players);
   const isCrowd = pList.length > 8;
@@ -198,14 +210,15 @@ function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
     const [bx, by] = trackPoint(km / safeGoal);
     if (isCrowd && entries.length >= 3) {
       const hasActive = entries.some(({ p }) => activePid && asStr(p.id) === activePid);
-      children.push(svgEl('g', { transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)})` },
+      const clusterX = hasActive ? bx + 26 : bx;
+      children.push(svgEl('g', { transform: `translate(${clusterX.toFixed(1)} ${by.toFixed(1)})` },
         svgEl('circle', { cx: 0, cy: 0, r: 12.5, fill: hasActive ? '#f59e0b' : '#06b6d4', stroke: ink, 'stroke-width': 2.5 }),
         svgEl('circle', { cx: 0, cy: 0, r: 10.2, fill: hasActive ? '#f59e0b' : '#06b6d4', stroke: '#ffffff', 'stroke-width': 1.5 }),
         svgEl('text', { x: 0, y: 4, fill: '#11100f', 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, String(entries.length))
       ));
       entries.forEach(({ p }) => {
         if (activePid && asStr(p.id) === activePid) {
-          highlightPins.push({ x: bx, y: by - 14, p });
+          highlightPins.push({ x: bx, y: by - 2, p });
         }
       });
     } else {
@@ -218,11 +231,12 @@ function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
           highlightPins.push({ x: bx + offset, y: by - 4 + yStagger, p });
         } else {
           const col = asStr(p.color, '#22d3ee');
+          const tInk = initialInkForHex(col);
           const initial = asStr(p.name, '?').trim().charAt(0).toUpperCase();
           children.push(svgEl('g', { transform: `translate(${(bx + offset).toFixed(1)} ${(by + yStagger).toFixed(1)})` },
             svgEl('circle', { cx: 0, cy: 0, r: isLeader ? 10 : 8.5, fill: col, stroke: ink, 'stroke-width': 2.4 }),
             svgEl('circle', { cx: 0, cy: 0, r: isLeader ? 8 : 6.7, fill: col, stroke: isLeader ? '#fde047' : '#ffffff', 'stroke-width': 1.4 }),
-            svgEl('text', { x: 0, y: 3.3, fill: '#11100f', 'font-size': 9, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial)
+            svgEl('text', { x: 0, y: 3.3, fill: tInk.fill, stroke: tInk.stroke, 'stroke-width': 1.2, 'paint-order': 'stroke', 'font-size': 9, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial)
           ));
         }
       });
@@ -231,11 +245,12 @@ function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
 
   highlightPins.forEach(({ x, y, p }) => {
     const col = asStr(p.color, '#f59e0b');
+    const tInk = initialInkForHex(col);
     const initial = asStr(p.name, '?').trim().charAt(0).toUpperCase();
     children.push(svgEl('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: 'maraton-active-pin' },
       svgEl('circle', { cx: 0, cy: 0, r: 14, fill: 'none', stroke: '#fde047', 'stroke-width': 2.4, opacity: 0.9 }),
       svgEl('circle', { cx: 0, cy: 0, r: 10.5, fill: col, stroke: ink, 'stroke-width': 2.5 }),
-      svgEl('text', { x: 0, y: 3.6, fill: '#11100f', 'font-size': 10, 'font-weight': 900, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial),
+      svgEl('text', { x: 0, y: 3.6, fill: tInk.fill, stroke: tInk.stroke, 'stroke-width': 1.3, 'paint-order': 'stroke', 'font-size': 10, 'font-weight': 900, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial),
       svgEl('polygon', { points: '-5,-15 5,-15 0,-22', fill: '#fde047', stroke: ink, 'stroke-width': 1.4 })
     ));
   });
@@ -300,7 +315,8 @@ function makeChompRow(opts, ctx) {
     isWinner: opts.isWinner,
     isJinx: opts.isJinx,
     lang: opts.lang,
-    avatarEl
+    avatarEl,
+    theme: opts.theme || 'default'
   });
   if (row && opts.delaySec > 0 && row.style) {
     row.style.setProperty('--chomp-delay', `${opts.delaySec.toFixed(2)}s`);
@@ -415,17 +431,54 @@ export function renderOriginalGame(ctx) {
           el('button', { type: 'button', class: `btn btn-amber btn-chip${v.temp_cue === 'close' ? ' is-active' : ''}`, text: t('cbClose'), onClick: (e) => { origSfx('clue_chime'); sendAction('temp_cue', { temp: 'close' }, { btn: e.currentTarget }); } }),
           el('button', { type: 'button', class: `btn btn-teal btn-chip${v.temp_cue === 'cold' ? ' is-active' : ''}`, text: t('cbCold'), onClick: (e) => { origSfx('bluff_boing'); sendAction('temp_cue', { temp: 'cold' }, { btn: e.currentTarget }); } })
         );
-        return el('section', { class: 'form-stack cb-board' },
+        const activeTab = app.cbPhoneTab || 'words';
+        const tabPanels = {};
+        const tabBtns = {};
+        const switchTab = (key) => {
+          app.cbPhoneTab = key;
+          Object.keys(tabPanels).forEach((k) => { tabPanels[k].hidden = k !== key; });
+          Object.keys(tabBtns).forEach((k) => {
+            tabBtns[k].classList.toggle('is-active', k === key);
+            tabBtns[k].setAttribute('aria-selected', k === key ? 'true' : 'false');
+          });
+        };
+        tabPanels.clue = el('div', { class: 'card cb-tab-panel', hidden: activeTab !== 'clue' },
+          el('span', { class: 'field-label', text: t('cbTemplates') }),
+          el('div', { class: 'pill-picker' }, asArr(v.templates).map((tp) => el('button', { type: 'button', class: 'word-pill is-template', text: asStr(tp), onClick: () => { insertPiece(asStr(tp), true); } })))
+        );
+        tabPanels.words = el('div', { class: 'card cb-tab-panel', hidden: activeTab !== 'words' },
+          el('div', { class: 'cb-words-head' },
+            el('span', { class: 'field-label', text: t('cbWordBank') }),
+            refreshBtn
+          ),
+          el('div', { class: 'pill-picker cb-phone-magnets', id: 'cb-word-bank' }, asArr(v.word_bank).map((wb) => el('button', { type: 'button', class: 'word-pill', text: asStr(wb), onClick: () => insertPiece(asStr(wb), false) })))
+        );
+        tabPanels.live = el('div', { class: 'card cb-tab-panel', hidden: activeTab !== 'live' },
+          el('h2', { class: 'section-title', text: t('cbCluesTitle') }), cluesList,
+          el('h2', { class: 'section-title', text: t('cbGuessesTitle') }), guessesList
+        );
+        const mkTab = (k, label) => {
+          const b = el('button', {
+            type: 'button', role: 'tab',
+            class: `cb-tab-btn${activeTab === k ? ' is-active' : ''}`,
+            'aria-selected': activeTab === k ? 'true' : 'false',
+            text: label,
+            onClick: () => { origSfx('ui_tick'); switchTab(k); }
+          });
+          tabBtns[k] = b;
+          return b;
+        };
+        return el('section', { class: 'form-stack cb-board cb-phone-compact' },
           el('div', { class: 'card card-amber center-stage cb-secret-card' },
-            el('span', { class: 'pill pill-amber', text: t('cbSecretWord') }),
-            el('h1', { class: 'stage-title', text: asStr(v.secret_word) }),
-            el('p', { class: 'small-note', text: t('cbPresenterNote') }),
+            el('div', { class: 'cb-secret-top' },
+              el('span', { class: 'pill pill-amber', text: t('cbSecretWord') }),
+              el('strong', { class: 'cb-secret-word', text: asStr(v.secret_word) })
+            ),
             tempBar
           ),
-          el('div', { class: 'card' },
-            el('span', { class: 'field-label', text: t('cbPreview') }),
+          el('div', { class: 'card cb-draft-card' },
             preview,
-            el('div', { class: 'btn-row' },
+            el('div', { class: 'btn-row cb-draft-actions' },
               el('button', {
                 type: 'button',
                 class: 'btn btn-teal',
@@ -436,16 +489,17 @@ export function renderOriginalGame(ctx) {
                   sendAction('add_clue', { text: app.cbDraft }, { btn: e.currentTarget, onSuccess: () => updateDraft('') });
                 }
               }),
-              el('button', { type: 'button', class: 'btn btn-ghost', text: t('cbClearDraft'), onClick: () => { origSfx('ui_tick'); updateDraft(''); } }),
-              refreshBtn
-            ),
-            el('span', { class: 'field-label', text: t('cbTemplates') }),
-            el('div', { class: 'pill-picker' }, asArr(v.templates).map((tp) => el('button', { type: 'button', class: 'word-pill is-template', text: asStr(tp), onClick: () => insertPiece(asStr(tp), true) }))),
-            el('span', { class: 'field-label', text: t('cbWordBank') }),
-            el('div', { class: 'pill-picker cb-phone-magnets', id: 'cb-word-bank' }, asArr(v.word_bank).map((wb) => el('button', { type: 'button', class: 'word-pill', text: asStr(wb), onClick: () => insertPiece(asStr(wb), false) })))
+              el('button', { type: 'button', class: 'btn btn-ghost', text: t('cbClearDraft'), onClick: () => { origSfx('ui_tick'); updateDraft(''); } })
+            )
           ),
-          el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbCluesTitle') }), cluesList),
-          el('div', { class: 'card' }, el('h2', { class: 'section-title', text: t('cbGuessesTitle') }), guessesList)
+          el('div', { class: 'cb-tab-bar', role: 'tablist' },
+            mkTab('clue', t('cbTabClue')),
+            mkTab('words', t('cbTabWords')),
+            mkTab('live', t('cbTabLive'))
+          ),
+          tabPanels.clue,
+          tabPanels.words,
+          tabPanels.live
         );
       }
       const dk = `cbg_${st.round}`;
@@ -519,7 +573,7 @@ export function renderOriginalGame(ctx) {
         );
       }
       if (me && me.submitted) return buildPhoneSubmittedCard();
-      return el('section', { class: 'form-stack fm-auction' },
+      return el('section', { class: 'form-stack fm-auction fm-shop-phone' },
         el('div', { class: 'badge-row' },
           el('span', { class: 'pill pill-amber', text: t('fmCash', { n: asNum(v.cash) }) }),
           v.haggled ? el('span', { class: 'pill pill-lime', text: t('fmHaggled') }) : null,
@@ -527,15 +581,19 @@ export function renderOriginalGame(ctx) {
             iconLabel('shop', tr('fmDuetHouseNote', 'Duet vs House', 'Dúo vs Casa'))
           ) : null
         ),
-        el('div', { class: 'market-grid' },
-          asArr(v.items).map((it, i) => el('div', { class: 'market-card fm-lot-card' },
-            el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
-            renderFleaArtWithCustom(it, '', i),
-            el('p', { class: 'phone-prompt', text: asStr(it.desc) }),
-            el('span', { class: `price-tag fm-tag ${v.haggled ? 'is-haggled' : ''}`, text: `$${asNum(it.price)}` }),
-            el('div', { class: 'btn-row' },
-              !v.haggled ? el('button', { type: 'button', class: 'btn btn-amber', text: t('fmHaggle'), onClick: (e) => { origSfx('ui_tap'); sendAction('haggle', { idx: it.idx }, { btn: e.currentTarget }); } }) : null,
-              el('button', { type: 'button', class: 'btn btn-teal', text: t('fmBuy'), onClick: (e) => { origSfx('ui_tap'); sendAction('buy', { idx: it.idx }, { btn: e.currentTarget }); } })
+        el('div', { class: 'market-grid fm-shop-grid' },
+          asArr(v.items).map((it, i) => el('div', { class: 'market-card fm-lot-card fm-shop-item' },
+            el('div', { class: 'fm-shop-art' },
+              el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
+              renderFleaArtWithCustom(it, 'market-art-sm', i)
+            ),
+            el('div', { class: 'fm-shop-body' },
+              el('p', { class: 'phone-prompt', text: asStr(it.desc) }),
+              el('span', { class: `price-tag fm-tag ${v.haggled ? 'is-haggled' : ''}`, text: `$${asNum(it.price)}` }),
+              el('div', { class: 'btn-row fm-shop-btns' },
+                !v.haggled ? el('button', { type: 'button', class: 'btn btn-amber', text: t('fmHaggle'), onClick: (e) => { origSfx('ui_tap'); sendAction('haggle', { idx: it.idx }, { btn: e.currentTarget }); } }) : null,
+                el('button', { type: 'button', class: 'btn btn-teal', text: t('fmBuy'), onClick: (e) => { origSfx('ui_tap'); sendAction('buy', { idx: it.idx }, { btn: e.currentTarget }); } })
+              )
             )
           ))
         )
@@ -863,6 +921,20 @@ export function renderOriginalGame(ctx) {
     if (ph === 'place') {
       const placed = asArr(v.placed);
       const canPlace = !isTv && Boolean(v.is_my_turn);
+      const teamANames = asArr(v.team_a_names);
+      const teamBNames = asArr(v.team_b_names);
+      const renderRosterChip = (label, names, isActive) => {
+        if (!names.length) return null;
+        const shown = names.slice(0, 6).map(asStr).join(', ');
+        const more = names.length > 6 ? ` +${names.length - 6}` : '';
+        return el('span', { class: `sp-roster-chip${isActive ? ' is-active' : ''}`, text: `${label}: ${shown}${more}` });
+      };
+      const teamRosters = isTv && (teamANames.length || teamBNames.length)
+        ? el('div', { class: 'sp-team-rosters' },
+          renderRosterChip(lang === 'es' ? 'Equipo A' : 'Team A', teamANames, asStr(v.active_team) === '0'),
+          renderRosterChip(lang === 'es' ? 'Equipo B' : 'Team B', teamBNames, asStr(v.active_team) === '1')
+        )
+        : null;
       const trackChildren = [];
       for (let i = 0; i <= placed.length; i++) {
         if (canPlace) {
@@ -870,12 +942,13 @@ export function renderOriginalGame(ctx) {
             type: 'button',
             class: 'sort-insert-btn sp-drop-btn',
             text: t('ssPlaceHere'),
-            onClick: (e) => sendAction('place', { pos: i }, { btn: e.currentTarget })
+            onClick: (e) => { origSfx('sort_streak'); sendAction('place', { pos: i }, { btn: e.currentTarget }); }
           }));
         }
         if (i < placed.length) {
           trackChildren.push(el('div', {
             class: 'sort-item sp-crate so-conveyor-rail as-enter-placard',
+            dataset: { text: asStr(placed[i].text) },
             style: { '--sibling-index': String(i) }
           }, el('span', { text: `${i + 1}. ${asStr(placed[i].text)}` })));
         }
@@ -885,18 +958,19 @@ export function renderOriginalGame(ctx) {
       return el('section', { class: 'card card-teal sp-factory' },
         buildHazardBar(),
         el('div', { class: 'badge-row as-enter-banner' },
-          el('span', { class: 'pill pill-teal', text: t('ssActiveTeam', { team: asStr(v.active_team_name, '?') }) }),
-          el('span', { class: 'pill pill-ghost', text: t('ssRemaining', { n: asNum(v.remaining_count) }) }),
-          liveStreak >= 3 ? el('span', { class: 'pill pill-coral sp-streak-badge sp-streak-fire as-enter-stamp' }, iconLabel('fire', t('ssStreakFire', { n: liveStreak }))) : null
+          el('span', { id: isTv ? 'sp-active-team' : undefined, class: 'pill pill-teal', text: t('ssActiveTeam', { team: asStr(v.active_team_name, '?') }) }),
+          el('span', { id: isTv ? 'sp-remaining-pill' : undefined, class: 'pill pill-ghost', text: t('ssRemaining', { n: asNum(v.remaining_count) }) }),
+          liveStreak >= 3 ? el('span', { id: isTv ? 'sp-streak-slot' : undefined, class: 'pill pill-coral sp-streak-badge sp-streak-fire as-enter-stamp' }, iconLabel('fire', t('ssStreakFire', { n: liveStreak }))) : null
         ),
+        teamRosters,
         el('h1', { class: 'prompt-headline as-enter-banner', text: asStr(v.category) }),
         el('div', { class: 'card card-amber center-stage sp-crane-card as-enter-stamp', style: { paddingBlock: '0.9rem' } },
           el('span', { class: 'pill pill-amber', text: t('ssCurrentItem') }),
-          el('p', { class: 'phone-prompt', text: asStr(v.current_item) })
+          el('p', { id: isTv ? 'sp-crane-item' : undefined, class: 'phone-prompt', text: asStr(v.current_item) })
         ),
         !isTv ? el('p', { class: 'subtitle', style: { textAlign: 'center' }, text: canPlace ? t('ssYourTurn') : t('ssWatchTeam', { team: asStr(v.active_team_name, '?') }) }) : null,
         el('div', { class: 'muted sp-dir-label' }, buildDirectionTriSvg('up'), ' ', asStr(v.low_label)),
-        el('div', { class: 'sort-track sp-belt so-conveyor-rail' }, trackChildren),
+        el('div', { id: isTv ? 'sp-belt-list' : undefined, class: 'sort-track sp-belt so-conveyor-rail' }, trackChildren),
         el('div', { class: 'muted sp-dir-label' }, buildDirectionTriSvg('down'), ' ', asStr(v.high_label)),
         soPlaceQuip
       );
@@ -948,6 +1022,7 @@ export function renderOriginalGame(ctx) {
       el('div', { class: 'progress-bar-lg', style: { maxInlineSize: '100%' } },
         el('div', { id: 'ch-family-fill', class: `progress-bar-fill ${pct >= 100 ? 'is-success' : 'is-warn'}`, style: { inlineSize: `${pct}%` } })
       ),
+      el('div', { id: 'ch-selfish-warn', class: 'ch-selfish-warn', role: 'status', hidden: asNum(v.selfish_count) !== 1, text: t('cfSelfishWarnOne') }),
       el('div', { id: 'ch-selfish-banner', class: 'selfish-banner', role: 'alert', hidden: !alarmActive },
         buildSirenImpSvg(true),
         ` ${t('cfSelfishAlert')}`
@@ -960,6 +1035,11 @@ export function renderOriginalGame(ctx) {
         const choreTvArt = buildChoreArt(String(asNum(v.day_num, 1)), 'chore-art-tv');
         const chQuip = buildHostQuipBubble(gid, ph, v.day_num ?? st.round);
         if (chQuip && chQuip.classList) chQuip.classList.add('as-enter-quip');
+        const stationStrip = el('div', { class: 'ch-station-strip' },
+          el('div', { class: 'ch-station-tile is-oven' }, iconSvg('fire', { size: 18 }), el('span', { text: t('cfStationOven') }), el('strong', { text: alarmActive ? '!' : t('cfStationHot') })),
+          el('div', { class: 'ch-station-tile is-sink' }, iconSvg('sparkle', { size: 18 }), el('span', { text: t('cfStationSink') }), el('strong', { text: `${Math.round(pct)}%` })),
+          el('div', { class: 'ch-station-tile is-counter' }, iconSvg('bolt', { size: 18 }), el('span', { text: t('cfStationCounter') }), el('strong', { text: `${feedItems.length}` }))
+        );
         return el('section', { class: 'card card-accent ch-fridge' },
           buildCheckerBar(),
           el('div', { class: 'chore-day-header as-enter-banner' },
@@ -976,6 +1056,7 @@ export function renderOriginalGame(ctx) {
               ? feedItems.map((it, idx) => el('li', { class: 'feed-item feed-item-warn as-enter-placard', style: { '--sibling-index': String(idx) }, text: typeof it === 'string' ? it : asStr(it && (it.text || `${asStr(it.name)} ${asStr(it.kind)}`)) }))
               : el('li', { class: 'muted', text: t('cfNoFeed') })
           ),
+          stationStrip,
           chQuip
         );
       }
@@ -1016,10 +1097,13 @@ export function renderOriginalGame(ctx) {
                   prog.step++;
                   b.classList.add('is-hit');
                   statusLine.textContent = t('cfSeqHint', { done: prog.step, total: expected.length });
+                  origSfx('ui_tick');
                   if (prog.step >= expected.length) {
-                    sendAction('complete_task', { task_id: task.id, code: '' }, { onSuccess: () => delete app.choreSeqProgress[task.id] });
+                    origSfx('chore_ding');
+                    sendAction('complete_task', { task_id: task.id, code: expected.join(',') }, { onSuccess: () => delete app.choreSeqProgress[task.id] });
                   }
                 } else {
+                  origSfx('bluff_boing');
                   prog.step = 0;
                   btns.forEach((x) => x.classList.remove('is-hit'));
                   statusLine.textContent = t('cfWrongStep');
@@ -1045,7 +1129,7 @@ export function renderOriginalGame(ctx) {
             onInput: (e) => { app.drafts[dk] = e.target.value; }
           });
           const btn = el('button', { type: 'submit', class: 'btn btn-teal btn-xl btn-block', text: t('cfComplete') });
-          const submit = () => sendAction('complete_task', { task_id: task.id, code: codeIn.value.trim() }, { btn, onSuccess: () => { delete app.drafts[dk]; } });
+          const submit = () => { origSfx('chore_ding'); sendAction('complete_task', { task_id: task.id, code: codeIn.value.trim() }, { btn, onSuccess: () => { delete app.drafts[dk]; } }); };
           bindImeEnter(codeIn, submit);
           taskWidget = el('form', { class: 'form-stack', onSubmit: (e) => { e.preventDefault(); submit(); } },
             task.kind === 'partner_handoff' && task.target_name ? el('div', { class: 'feed-item feed-item-warn' }, el('strong', { text: t('cfRelayHint', { name: asStr(task.target_name) }) })) : null,
@@ -1060,19 +1144,25 @@ export function renderOriginalGame(ctx) {
       const clueBox = el('div', { id: 'ch-partner-clue-box', class: 'feed-item', hidden: !(pclue && pclue.code) },
         el('strong', { id: 'ch-partner-clue-text', text: pclue && pclue.code ? `${t('cfPartnerClue', { name: asStr(pclue.from_name, '?') })} ${asStr(pclue.code)}` : '' })
       );
-      return el('section', { class: 'form-stack ch-fridge' },
-        el('div', { class: 'card' }, buildCheckerBar(), el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) }), meterBlock),
+      return el('section', { class: 'form-stack ch-fridge ch-phone-compact' },
+        el('div', { class: 'card ch-meter-slim' }, buildCheckerBar(), el('span', { class: 'pill pill-amber', text: t('cfDay', { d: asNum(v.day_num, 1) }) }), meterBlock),
         el('div', { class: 'card card-teal ch-sticky-chore' },
-          el('span', { class: 'pill pill-teal', text: t('cfYourChore') }),
-          buildChoreArt(asStr(task.id || task.title || asNum(v.day_num, 1)), 'chore-art-phone'),
-          el('h1', { class: 'phone-prompt', text: asStr(task.title, t('waitingOthers')) }),
+          el('div', { class: 'ch-chore-head' },
+            buildChoreArt(asStr(task.id || task.title || asNum(v.day_num, 1)), 'chore-art-phone'),
+            el('div', { class: 'ch-chore-head-meta' },
+              el('span', { class: 'pill pill-teal', text: t('cfYourChore') }),
+              el('h1', { class: 'phone-prompt', text: asStr(task.title, t('waitingOthers')) })
+            )
+          ),
           clueBox,
           taskWidget
         ),
         stask && stask.id ? el('div', { class: 'card card-coral ch-devil-slip' },
-          el('span', { class: 'pill pill-coral ch-siren-badge-wrap' }, buildSirenImpSvg(true), ` ${t('cfSelfishOffer')}`),
-          el('p', { class: 'subtitle', text: asStr(stask.title) }),
-          el('button', { type: 'button', class: 'btn btn-coral btn-xl btn-block', text: t('cfDoSelfish', { n: asNum(stask.reward, 300) }), onClick: (e) => sendAction('do_selfish', { task_id: stask.id }, { btn: e.currentTarget }) })
+          el('div', { class: 'ch-devil-row' },
+            el('span', { class: 'pill pill-coral ch-siren-badge-wrap' }, buildSirenImpSvg(true), ` ${t('cfSelfishOffer')}`),
+            el('button', { type: 'button', class: 'btn btn-coral btn-block', text: t('cfDoSelfish', { n: asNum(stask.reward, 300) }), onClick: (e) => { origSfx('selfish_siren'); sendAction('do_selfish', { task_id: stask.id }, { btn: e.currentTarget }); } })
+          ),
+          el('p', { class: 'small-note', text: asStr(stask.title) })
         ) : null
       );
     }
@@ -1253,11 +1343,14 @@ export function renderOriginalGame(ctx) {
     if (ph === 'decoy') {
       const subCount = asNum(v.submitted_count);
       const needCount = asNum(v.needed_count);
+      const queueNote = asStr(v.storyteller_queue_note).trim();
+      const queuePill = queueNote ? el('span', { class: 'pill pill-peri drm-queue-note', text: queueNote }) : null;
       if (isTv) {
         const drmDecoyQuip = buildHostQuipBubble(gid, ph, roundNum);
         if (drmDecoyQuip && drmDecoyQuip.classList) drmDecoyQuip.classList.add('as-enter-quip');
         return el('section', { class: 'card card-accent dream-stage-card drm-velvet-stage ddk-constellation center-stage' },
           el('div', { class: 'as-enter-banner' }, buildClueBanner(v.clue, v.storyteller_name)),
+          queuePill,
           el('h1', { class: 'section-title as-enter-banner', text: t('drmWaitDecoys') }),
           buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false),
           drmDecoyQuip,
@@ -1269,6 +1362,7 @@ export function renderOriginalGame(ctx) {
         return el('section', { class: 'card card-accent center-stage form-stack drm-velvet-stage' },
           el('div', { class: 'big-emoji' }, iconSvg('moon', { size: 52, className: 'big-svg-icon' })),
           buildClueBanner(v.clue, v.storyteller_name),
+          queuePill,
           el('h1', { class: 'phone-prompt', text: t('drmCircleWait') }),
           buildProgressInline(subCount, needCount, 'drmProgressSubmitted', false)
         );
@@ -1285,10 +1379,11 @@ export function renderOriginalGame(ctx) {
         onClick: () => {
           if (selectedIdx === null) { errBox.hidden = false; errBox.textContent = t('drmNeedCard'); return; }
           errBox.hidden = true;
+          origSfx('ui_tap');
           sendAction('submit_decoy', { card_idx: Number(selectedIdx) }, { btn: playBtn, onSuccess: () => { delete app.drafts[decoyDraftKey]; } });
         }
       });
-      const handGrid = buildHandGrid(hand, true, selectedIdx, (idx, card) => { selectedIdx = idx; app.drafts[decoyDraftKey] = idx; errBox.hidden = true; syncHandSelection(handGrid, idx, previewEl, card); });
+      const handGrid = buildHandGrid(hand, true, selectedIdx, (idx, card) => { origSfx('ui_tick'); selectedIdx = idx; app.drafts[decoyDraftKey] = idx; errBox.hidden = true; syncHandSelection(handGrid, idx, previewEl, card); });
       return el('section', { class: 'form-stack dream-phone-shell drm-velvet-stage' },
         buildClueBanner(v.clue, v.storyteller_name, buildProgressInline(subCount, needCount, 'drmProgressSubmitted', true)),
         el('h1', { class: 'phone-prompt', text: t('drmPickDecoy') }),
@@ -1317,14 +1412,14 @@ export function renderOriginalGame(ctx) {
               buildDreamCardImg(card.image, t('drmCardNum', { n: num }), 'dream-card-img'),
               el('span', { class: 'dream-num-stamp', text: `#${num}` }),
               isMine ? el('span', { class: 'dream-mine-stamp', text: t('drmYourCard') }) : null,
-              buildDreamZoomBtn(cardInfo)
+              !isTv ? buildDreamZoomBtn(cardInfo) : null
             ),
             canVote ? el('button', {
               type: 'button',
               class: isMine ? 'btn btn-ghost btn-block dream-vote-btn' : 'btn btn-peri btn-block dream-vote-btn',
               disabled: isMine,
               text: isMine ? t('drmYourCard') : t('drmVoteBtn', { n: num }),
-              onClick: (e) => sendAction('vote', { choice: card.id }, { btn: e.currentTarget })
+              onClick: (e) => { origSfx('vote_pop'); sendAction('vote', { choice: card.id }, { btn: e.currentTarget }); }
             }) : null
           );
         }),
@@ -1381,7 +1476,7 @@ export function renderOriginalGame(ctx) {
               el('span', { class: 'dream-num-stamp', text: `#${num}` }),
               isSt ? el('span', { class: 'dream-crown-badge', title: t('drmStoryteller') }, buildDreamCrownSvg()) : null,
               isPh ? el('span', { class: 'dream-phantom-stamp' }, iconLabel('ghost', t('drmPhantom'))) : null,
-              buildDreamZoomBtn({ image: asStr(card.image), num, whisper: '', ownerLabel: ownerText, isStoryteller: isSt, isPhantom: isPh, voteSummary: voteText })
+              !isTv ? buildDreamZoomBtn({ image: asStr(card.image), num, whisper: '', ownerLabel: ownerText, isStoryteller: isSt, isPhantom: isPh, voteSummary: voteText }) : null
             ),
             el('div', { class: 'dream-reveal-meta' },
               isSt
@@ -1403,8 +1498,10 @@ export function renderOriginalGame(ctx) {
       );
       const deltasCap = capCrowdGrid(deltas, isTv, 12);
       const useDreamChomp = isTv && deltasCap.visible.length > 0 && deltasCap.visible.length <= 6 && typeof buildRevealChompWidget === 'function';
-      if (isTv && typeof playRevealChompOnce === 'function') {
-        playRevealChompOnce(`ddk:${st.round}:${asStr(v.clue).slice(0, 20)}`, deltas.some((d) => asNum(d.delta) > 0) ? 'happy' : 'sad', 260);
+      const ddRevKey = `ddk:${st.round}:${asStr(v.clue).slice(0, 20)}`;
+      if (isTv && app.ddRevealSfxKey !== ddRevKey) {
+        app.ddRevealSfxKey = ddRevKey;
+        setTimeout(() => origSfx('clue_chime'), 220);
       }
       const deltasRow = deltas.length
         ? el('div', { class: `dream-deltas-row ${useDreamChomp ? 'dream-chomp-grid' : ''} ${deltasCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: deltasCap.isCrowd ? 'true' : undefined }, 'aria-label': t('drmRoundPts') },
@@ -1418,7 +1515,8 @@ export function renderOriginalGame(ctx) {
                 isWinner: dv >= 3,
                 isJinx: false,
                 lang,
-                delaySec: idx * 0.14
+                delaySec: idx * 0.14,
+                theme: 'dream'
               }, ctx);
             }
             const valNode = el('strong', { class: 'dream-delta-val', text: dv > 0 ? `+${dv}` : String(dv) });
@@ -1658,7 +1756,14 @@ export function renderOriginalGame(ctx) {
           el('div', { class: 'maraton-steal-banner mr-steal-flash as-enter-stamp' },
             el('span', { class: 'maraton-steal-text', text: t('maratonStealOpen') }),
             el('div', { class: 'badge-row' },
-              el('span', { id: 'maraton-thieves-count', class: 'pill pill-amber', text: t('maratonThievesCount', { n: thievesTried.length }) }),
+              el('span', { id: 'maraton-thieves-count', class: 'pill pill-amber', text: t('mrStealAttempts', { n: thievesTried.length, max: Math.max(1, asArr(st.players).length - 1) }) }),
+              el('span', { id: 'maraton-thieves-avatars', class: 'mr-thieves-avatars', hidden: thievesTried.length === 0 },
+                thievesTried.slice(0, 6).map((tid) => {
+                  const tp = findPlayerMatch(st.players, asStr(tid), '');
+                  return buildAvatarDot(tp || { id: asStr(tid), name: '?' }, 'mr-thief-dot');
+                }),
+                thievesTried.length > 6 ? el('span', { class: 'crowd-more-pill is-mini', text: `+${thievesTried.length - 6}` }) : null
+              ),
               autosavePill,
               mapBtn
             )

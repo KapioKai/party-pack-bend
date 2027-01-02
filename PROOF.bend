@@ -625,3 +625,13 @@ def Laws.flea_market_reveal_emits_owner_and_formula():
 def Laws.housemate_bravo_single_per_episode():
   {==}
 
+# --- 25. v9.5 Arcade Pack Overhaul Proofs ---
+
+def Laws.chores_tap_seq_rejects_wrong_code():
+  {==}
+
+def Laws.sort_sprint_next_team_alternates():
+  {==}
+
+def Laws.dream_deck_spectator_omits_hand():
+  {==}

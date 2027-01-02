@@ -682,7 +682,8 @@ def main() -> int:
                         api.action(room2, pl, "place", {"pos": len(pv.get("placed", []))})
                         break
                 tv2.wait_for_timeout(450)
-            tv2.wait_for_timeout(1100)
+            tv2.wait_for_function("() => !document.getElementById('tv-stage-transition')?.children.length && document.querySelector('#stage-main > *') && getComputedStyle(document.querySelector('#stage-main > *')).opacity === '1'", timeout=8000)
+            tv2.wait_for_timeout(500)
             h9 = ART / "ui_hero_sort.png"
             tv2.screenshot(path=str(h9))
             orig_tiles.append(("09 Sort Sprint — Belt", h9))
@@ -851,8 +852,9 @@ def main() -> int:
             tv32 = ctx_32.new_page()
             tv32.on("console", on_err("tv32"))
             tv32.on("pageerror", on_pgerr("tv32"))
-            tv32.goto(f"{base}/tv?room={room32}", wait_until="domcontentloaded")
+            tv32.goto(f"{base}/tv?room={room32}&skip_intro=1", wait_until="domcontentloaded")
             tv32.wait_for_function("() => document.querySelectorAll('.hub-player-chip').length === 32", timeout=10000)
+            tv32.wait_for_function("() => !document.getElementById('tv-stage-transition')?.children.length", timeout=8000)
             tv32.wait_for_timeout(700)
             h_hub_32 = ART / "ui_hero_hub_32p.png"
             tv32.screenshot(path=str(h_hub_32))
@@ -862,7 +864,8 @@ def main() -> int:
             api.action(room32, p32_list[0], "select_game", {"game": "maraton"})
             api.action(room32, p32_list[0], "start_game", {})
             wait_phase(tv32, "maraton", "pick_cat")
-            tv32.wait_for_timeout(700)
+            tv32.wait_for_function("() => !document.getElementById('tv-stage-transition')?.children.length && document.querySelector('#stage-main > *') && getComputedStyle(document.querySelector('#stage-main > *')).opacity === '1'", timeout=8000)
+            tv32.wait_for_timeout(500)
             t32_m = ART / "ui_hero_maraton_32p.png"
             tv32.screenshot(path=str(t32_m))
             hub_tiles.append(("Maratón — 32 Players Track", t32_m))

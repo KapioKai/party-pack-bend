@@ -13709,6 +13709,12 @@ body.role-tv #tv-cast-bar[data-density="crowd"] .cast-plate .cast-score {
   align-items: center;
 }
 
+.dream-chomp-grid:has(> :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-inline-size: 1120px;
+  gap: 6px 10px;
+}
+
 .vs-chomp-grid .reveal-chomp-row,
 .dream-chomp-grid .reveal-chomp-row {
   height: 48px;
@@ -14536,4 +14542,513 @@ body.role-tv[data-game="housemate_chaos"] .hc-cam .option-card {
   color: #fef3c7;
   font-size: 0.82rem;
 }
+
+/* =====================================================================
+   v9.5.0: Arcade Pack (Games 9-12), 4 Phone Controllers <=820px & Hub 32p
+   ===================================================================== */
+
+/* 9. Sort Sprint — unclipped crane card, live crate pop & team rosters */
+body.role-tv[data-game="sort_sprint"] .sp-crane-card {
+  --stamp-rot: 0deg;
+  transform: none;
+}
+
+.sp-team-rosters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.sp-roster-chip {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.sp-roster-chip.is-active {
+  background: #0d9488;
+  color: #fefce8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-live-pop {
+    animation: sp-live-pop-in 260ms var(--ease-spring-taste);
+  }
+}
+
+@keyframes sp-live-pop-in {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 10. Chores from Hell — valance topbar scrim, 1-more warning & kitchen station strip */
+body.role-tv[data-game="chores_from_hell"] .ch-checker-bar {
+  box-shadow: 0 3px 10px rgba(7, 6, 6, 0.45);
+}
+
+.ch-selfish-warn {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #11100f;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.ch-selfish-warn[hidden] {
+  display: none;
+}
+
+.ch-station-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-block-start: auto;
+  padding-block-start: 0.35rem;
+}
+
+.ch-station-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.76);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.ch-station-tile.is-oven {
+  background: rgba(154, 52, 18, 0.78);
+  color: #fef3c7;
+}
+
+.ch-station-tile.is-sink {
+  background: rgba(17, 94, 89, 0.78);
+  color: #ccfbf1;
+}
+
+.ch-station-tile.is-counter {
+  background: rgba(30, 58, 138, 0.76);
+  color: #dbeafe;
+}
+
+/* 11. Dream Deck — level winner stamp, gold-on-plum banner, calm starlight score badge */
+body.role-tv[data-game="dream_deck"] .dream-card-frame.is-storyteller-win {
+  --stamp-rot: 0deg;
+  transform: none;
+}
+
+body[data-game="dream_deck"] .dream-outcome-banner,
+body[data-game="dream_deck"] .dream-outcome-banner.is-sweet,
+body[data-game="dream_deck"] .dream-outcome-banner.is-miss {
+  background: linear-gradient(135deg, #3b1764 0%, #220d3d 100%);
+  color: #fde68a;
+  border: 2px solid #facc15;
+}
+
+.drm-queue-note {
+  align-self: center;
+  max-inline-size: 640px;
+  text-align: center;
+}
+
+.reveal-chomp-row[data-theme="dream"] .chomp-dream-delta {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4c1d95 0%, #312e81 100%);
+  color: #fde68a;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.reveal-chomp-row[data-theme="dream"] .chomp-dream-spark {
+  fill: #fde68a;
+  stroke: #3b0764;
+  stroke-width: 0.7;
+}
+
+.reveal-chomp-row[data-theme="dream"] .chomp-nameplate {
+  transform: none;
+  background: rgba(24, 15, 48, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+}
+
+/* 12. Maratón — bunting below topbar, high-contrast live dot, steal avatars, map answer footer */
+body.role-tv[data-game="maraton"] .tv-topbar {
+  background: linear-gradient(180deg, rgba(6, 22, 17, 0.84) 0%, rgba(6, 22, 17, 0.56) 100%);
+}
+
+body.role-tv[data-game="maraton"] .tv-world-scenery::before {
+  inset-block-start: var(--topbar-h, 58px);
+}
+
+body[data-game="maraton"] .maraton-status-pill .as-live-dot {
+  border-radius: 50%;
+  margin-inline-end: 0.48rem;
+  background: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.25);
+}
+
+.maraton-map-answer-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.16rem;
+  inline-size: 100%;
+  padding: 0.45rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(255, 251, 235, 0.1);
+  color: #fef3c7;
+  text-align: center;
+}
+
+.maraton-map-ans {
+  font-size: 0.95rem;
+  color: #fde047;
+}
+
+.maraton-map-cit {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+.mr-thieves-avatars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.mr-thief-dot {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+/* Hub QR Ticket URL wrapping & Carousel edge fade masks */
+.hub-join-ticket .join-url-hint {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.25;
+}
+
+body.role-tv .shelf-rail-wrap {
+  position: relative;
+}
+
+body.role-tv .shelf-rail {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+/* 4 Compact Phone Controllers (<= 820px total height on 390x844) */
+
+/* P1: Flea Market shop */
+body.role-player .fm-shop-phone {
+  gap: 0.45rem;
+}
+
+body.role-player .fm-shop-phone .fm-shop-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+body.role-player .fm-shop-phone .fm-shop-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.6rem;
+}
+
+body.role-player .fm-shop-phone .fm-shop-art {
+  flex: 0 0 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+body.role-player .fm-shop-phone .market-art-frame.market-art-sm {
+  inline-size: 58px;
+  max-inline-size: 58px;
+}
+
+body.role-player .fm-shop-phone .fm-lot-badge {
+  font-size: 0.56rem;
+  padding: 0.1rem 0.32rem;
+}
+
+body.role-player .fm-shop-phone .fm-shop-body {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+body.role-player .fm-shop-phone .fm-shop-body .phone-prompt {
+  font-size: 0.84rem;
+  line-height: 1.2;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.role-player .fm-shop-phone .fm-shop-body .price-tag {
+  font-size: 0.78rem;
+  padding: 0.14rem 0.48rem 0.14rem 1.28rem;
+  align-self: flex-start;
+}
+
+body.role-player .fm-shop-phone .fm-shop-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+body.role-player .fm-shop-phone .fm-shop-btns .btn {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.78rem;
+  min-block-size: 36px;
+}
+
+/* P2: Clue Babble presenter tabbed drawer */
+body.role-player .cb-phone-compact {
+  gap: 0.45rem;
+}
+
+body.role-player .cb-phone-compact .cb-secret-card,
+body.role-player .cb-phone-compact .cb-draft-card,
+body.role-player .cb-phone-compact .cb-tab-panel {
+  padding: 0.55rem 0.65rem;
+  gap: 0.35rem;
+}
+
+body.role-player .cb-phone-compact .cb-tab-panel[hidden] {
+  display: none;
+}
+
+body.role-player .cb-phone-compact .cb-secret-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+body.role-player .cb-phone-compact .cb-secret-word {
+  font-size: 1.2rem;
+  color: #181330;
+}
+
+body.role-player .cb-phone-compact .cb-temp-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+body.role-player .cb-phone-compact .cb-temp-controls .btn {
+  min-block-size: 34px;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.78rem;
+}
+
+body.role-player .cb-phone-compact .secret-code-box {
+  font-size: 0.96rem;
+  padding: 0.4rem 0.55rem;
+  margin: 0;
+}
+
+body.role-player .cb-phone-compact .cb-draft-actions {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 0.35rem;
+}
+
+body.role-player .cb-phone-compact .cb-draft-actions .btn {
+  min-block-size: 38px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.84rem;
+}
+
+body.role-player .cb-tab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+body.role-player .cb-tab-btn {
+  min-block-size: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+body.role-player .cb-tab-btn.is-active {
+  background: #facc15;
+  color: #11100f;
+}
+
+body.role-player .cb-words-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+body.role-player .cb-phone-compact .word-pill {
+  padding: 0.28rem 0.52rem;
+  font-size: 0.76rem;
+}
+
+/* P3: Dream Deck phone 3x2 hand + sticky compact Send Clue */
+body.role-player .dream-phone-shell {
+  gap: 0.4rem;
+}
+
+body.role-player .dream-phone-shell .phone-prompt {
+  font-size: 0.98rem;
+  margin: 0;
+}
+
+body.role-player .dream-phone-shell .dream-hand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.38rem;
+}
+
+body.role-player .dream-phone-shell .dream-card-art-wrap {
+  aspect-ratio: 3 / 4;
+}
+
+body.role-player .dream-phone-shell .dream-card-whisper {
+  font-size: 0.62rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.role-player .dream-phone-shell .dream-zoom-btn {
+  inline-size: 26px;
+  block-size: 26px;
+}
+
+body.role-player .dream-phone-shell .dream-clue-form,
+body.role-player .dream-phone-shell .dream-action-bar {
+  padding: 0.5rem 0.65rem;
+  gap: 0.35rem;
+}
+
+body.role-player .dream-phone-shell .dream-clue-form .field {
+  gap: 0.2rem;
+}
+
+body.role-player .dream-phone-shell .dream-clue-form input {
+  min-block-size: 38px;
+  padding: 0.35rem 0.55rem;
+}
+
+body.role-player .dream-phone-shell .dream-clue-form .btn-xl,
+body.role-player .dream-phone-shell .dream-action-bar .btn-xl {
+  min-block-size: 42px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.92rem;
+}
+
+/* P4: Chores from Hell compact phone day */
+body.role-player .ch-phone-compact {
+  gap: 0.4rem;
+}
+
+body.role-player .ch-phone-compact .ch-meter-slim {
+  padding: 0.4rem 0.6rem;
+  gap: 0.25rem;
+}
+
+body.role-player .ch-phone-compact .chore-meter-wrap {
+  padding: 0.25rem 0;
+  gap: 0.25rem;
+}
+
+body.role-player .ch-phone-compact .progress-bar-lg {
+  block-size: 14px;
+}
+
+body.role-player .ch-phone-compact .ch-sticky-chore {
+  padding: 0.55rem 0.65rem;
+  gap: 0.35rem;
+}
+
+body.role-player .ch-phone-compact .ch-chore-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+body.role-player .ch-phone-compact .chore-art-phone {
+  flex: 0 0 62px;
+  inline-size: 62px;
+  block-size: 62px;
+  margin: 0;
+}
+
+body.role-player .ch-phone-compact .ch-chore-head-meta {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+body.role-player .ch-phone-compact .ch-chore-head-meta .phone-prompt {
+  font-size: 0.94rem;
+  margin: 0.15rem 0 0;
+  line-height: 1.2;
+}
+
+body.role-player .ch-phone-compact .secret-code-box {
+  font-size: 1.15rem;
+  padding: 0.35rem 0.55rem;
+}
+
+body.role-player .ch-phone-compact .btn-xl {
+  min-block-size: 40px;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.9rem;
+}
+
+body.role-player .ch-phone-compact .ch-devil-slip {
+  padding: 0.45rem 0.6rem;
+  gap: 0.25rem;
+}
+
+body.role-player[data-game="chores_from_hell"] .ch-phone-compact .ch-devil-slip::after {
+  content: none;
+}
+
+body.role-player .ch-phone-compact .ch-devil-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+body.role-player .ch-phone-compact .ch-devil-row .btn {
+  flex: 0 0 auto;
+  inline-size: auto;
+  min-block-size: 36px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+}
+
 
