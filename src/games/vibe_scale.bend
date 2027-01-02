@@ -182,6 +182,8 @@ def deal_round_seed_kv(
 def deal_refs_go(
   fuel: Nat,
   +i: U32,
+  +start: U32,
+  +n: U32,
   +round: U32,
   +base: U32,
   +blen: U32,
@@ -192,10 +194,11 @@ def deal_refs_go(
     case 0n:
       Nil{}
     case 1n+p:
-      pid = U.list_get_u32(String, ids, i, "")
-      idx = U32.add(base, safe_mod(i, blen))
+      +pi = safe_mod(U32.add(start, i), U.u32_max(n, 1))
+      pid = U.list_get_u32(String, ids, pi, "")
+      idx = U32.add(base, safe_mod(U32.add(start, i), blen))
       head_ref = unwrap_ref_or_default(U.find_prompt_idx(reserve, idx), round, i, pid)
-      Con{head_ref, deal_refs_go(p, U32.add(i, 1), round, base, blen, ids, reserve)}
+      Con{head_ref, deal_refs_go(p, U32.add(i, 1), start, n, round, base, blen, ids, reserve)}
 
 def deal_round_seed_pair(sk: U32 & List<&2, T.KV>, +round: U32, i: U32) -> U32 & List<&2, T.KV>:
   (seed, kv) = sk
@@ -215,10 +218,11 @@ def deal_targets_go(
 
 def deal_round_finish(
   active: List<&2, T.PromptRef>,
-  tk: U32 & List<&2, T.KV>
+  tk: U32 & List<&2, T.KV>,
+  tc: U32
 ) -> U32 & List<&2, T.PromptRef> & List<&2, T.KV>:
   (sf, kvf) = tk
-  (sf, active, kvf)
+  (sf, active, U.kv_set_u32(kvf, "turn_cnt", tc))
 
 def deal_round_go(
   +n: U32,
@@ -230,9 +234,11 @@ def deal_round_go(
   kv: List<&2, T.KV>,
   seed: U32
 ) -> U32 & List<&2, T.PromptRef> & List<&2, T.KV>:
-  +fuel = U32.to_nat(n)
-  active = deal_refs_go(fuel, 0, round, base, blen, ids, reserve)
-  deal_round_finish(active, deal_targets_go(fuel, (seed, kv), 0, round))
+  +tc = U.u32_min(n, 6)
+  +start = safe_mod(U32.mul(U.u32_sub_sat(round, 1), 6), U.u32_max(n, 1))
+  +fuel = U32.to_nat(tc)
+  active = deal_refs_go(fuel, 0, start, n, round, base, blen, ids, reserve)
+  deal_round_finish(active, deal_targets_go(fuel, (seed, kv), 0, round), tc)
 
 def init_finish(res: U32 & List<&2, T.PromptRef> & List<&2, T.KV>, reserve: List<&2, T.PromptRef>) -> T.GameInit:
   (sf, active, kvf) = res
@@ -473,11 +479,11 @@ def advance_from_reveal(
   +total_rounds: U32,
   +seed: U32
 ) -> T.GameStep:
-  n = U.u32_max(U.players_count(players), 1)
+  tc = U.u32_max(U.kv_get_u32(kv, "turn_cnt", U.players_count(players)), 1)
   +next_c = U32.add(cursor, 1)
   U.if_lazy(
     T.GameStep,
-    U32.is_lt(next_c, n),
+    U32.is_lt(next_c, tc),
     _ => U.ok_step(T.GS_VibeScale{prompts, entries, votes, next_c, kv}, players, "guess", round, total_rounds, timer_guess_ms(), timer_guess_ms(), seed),
     _ => U.ok_step(T.GS_VibeScale{prompts, entries, votes, 0, kv}, players, "scoreboard", round, total_rounds, timer_board_ms(), timer_board_ms(), seed)
   )
@@ -579,7 +585,7 @@ def handle_create_save(
   new_e = {T.EntryRec{eid, pid, slot, clue, drawing, tgt, True{}} : T.Entry}
   +next_entries = U.replace_entry_by_owner_slot(entries, pid, slot, new_e)
   done = count_all_entries(next_entries)
-  need = U.players_count(players)
+  need = U.kv_get_u32(kv, "turn_cnt", U.players_count(players))
   ok_res = U.if_lazy(
     T.GameStep,
     U32.is_ge(done, need),
@@ -806,6 +812,7 @@ def render_create_phone_labels(
   def_tgt = U.pick_u32(U32.is_eq(ms, 100), 50, 5)
   tgt = U.kv_get_u32(kv, target_kv_key(round, slot), def_tgt)
   J.obj([
+    J.field_bool("assigned", True{}),
     J.field_str("mode", prompt_mode_for_round(round, tag)),
     J.field_u32("max_scale", ms),
     J.field_str("prompt", U.prompt_text(pr, lang)),
@@ -823,6 +830,7 @@ def render_create_phone_slot(
   match mp:
     case None{}:
       J.obj([
+        J.field_bool("assigned", False{}),
         J.field_str("mode", U.pick_str(U32.is_eq(round, 2), "draw", "write")),
         J.field_u32("max_scale", round_max_scale(round)),
         J.field_str("prompt", U.lang_text(lang, "Waiting for round...", "Esperando la ronda...")),
@@ -851,7 +859,7 @@ def render_create(
         J.field_str("mode", U.pick_str(U32.is_eq(round, 2), "draw", U.pick_str(U32.is_ge(round, 3), "mix", "write"))),
         J.field_u32("max_scale", round_max_scale(round)),
         J.field_u32("done_count", count_all_entries(entries)),
-        J.field_u32("total_count", U.players_count(players))
+        J.field_u32("total_count", U.kv_get_u32(kv, "turn_cnt", U.players_count(players)))
       ])
     case False{}:
       render_create_phone_slot(find_owner_prompt(prompts, viewer_id), kv, round, lang)
@@ -865,7 +873,9 @@ def render_guess_labels(
   is_author: Bool,
   prompt_str: String,
   clue_text: String,
-  clue_drawing: String
+  clue_drawing: String,
+  guess_cnt: U32,
+  elig_cnt: U32
 ) -> String:
   (lo, hi) = labels
   # STRICT PRIVACY: NO target anywhere in guess JSON!
@@ -879,14 +889,17 @@ def render_guess_labels(
     J.field_str("low_label", lo),
     J.field_str("high_label", hi),
     J.field_str("clue_text", clue_text),
-    J.field_str("clue_drawing", clue_drawing)
+    J.field_str("clue_drawing", clue_drawing),
+    J.field_u32("guess_count", guess_cnt),
+    J.field_u32("eligible_voters", elig_cnt)
   ])
 
 def render_guess(
   prompts: List<&2, T.PromptRef>,
   entries: List<&2, T.Entry>,
+  votes: List<&2, T.VoteRec>,
   +cursor: U32,
-  players: List<&2, T.Player>,
+  +players: List<&2, T.Player>,
   +round: U32,
   +lang: T.Lang,
   is_tv: Bool,
@@ -897,6 +910,8 @@ def render_guess(
   is_author = Bool.and(U.bool_not(is_tv), String.eq(author_id, viewer_id))
   +me = find_entry_slot(entries, cursor)
   pr = unwrap_ref_or_default(mp, round, cursor, author_id)
+  +gc = U.count_votes_slot(votes, cursor, 0)
+  +ev = U.u32_sub_sat(U.players_count(players), 1)
   render_guess_labels(
     split_labels(pr, lang),
     cursor,
@@ -906,7 +921,9 @@ def render_guess(
     is_author,
     slot_text_val(mp, lang),
     entry_clue_text(me, U.lang_text(lang, "(no clue)", "(sin pista)")),
-    entry_clue_drawing(me)
+    entry_clue_drawing(me),
+    gc,
+    ev
   )
 
 def keep_guess_json_if(keep: Bool, item: String, rest: List<&2, String>) -> List<&2, String>:
@@ -918,13 +935,21 @@ def guess_items_json(votes: List<&2, T.VoteRec>, +cursor: U32, +players: List<&2
   match votes:
     case Nil{}:
       Nil{}
-    case Con{T.VoteItem{voter, slot, pts_s, val}, t}:
+    case Con{T.VoteItem{+voter, slot, pts_s, val}, t}:
       item = J.obj([
+        J.field_str("player_id", voter),
         J.field_str("player_name", U.player_name(players, voter)),
         J.field_u32("value", val),
         J.field_u32("points", unwrap_u32(U32.read(pts_s), 0))
       ])
       keep_guess_json_if(U32.is_eq(slot, cursor), item, guess_items_json(t, cursor, players))
+
+def any_bullseye_hit(votes: List<&2, T.VoteRec>, +cursor: U32, +target: U32, +ms: U32) -> Bool:
+  match votes:
+    case Nil{}: False{}
+    case Con{T.VoteItem{_, slot, _, val}, t}:
+      +hit = Bool.and(U32.is_eq(slot, cursor), U32.is_eq(points_for_diff(U.u32_abs_diff(val, target), ms), 1000))
+      U.bool_or_lazy(hit, _ => any_bullseye_hit(t, cursor, target, ms))
 
 def render_reveal_labels(
   labels: String & String,
@@ -937,7 +962,8 @@ def render_reveal_labels(
   clue_drawing: String,
   target: U32,
   guesses_json: String,
-  author_bonus: U32
+  author_bonus: U32,
+  bullseye_hit: Bool
 ) -> String:
   (lo, hi) = labels
   J.obj([
@@ -951,6 +977,7 @@ def render_reveal_labels(
     J.field_str("clue_text", clue_text),
     J.field_str("clue_drawing", clue_drawing),
     J.field_u32("target", target),
+    J.field_bool("bullseye_hit", bullseye_hit),
     J.field("guesses", guesses_json),
     J.field_u32("author_bonus", author_bonus)
   ])
@@ -958,7 +985,7 @@ def render_reveal_labels(
 def render_reveal(
   prompts: List<&2, T.PromptRef>,
   entries: List<&2, T.Entry>,
-  votes: List<&2, T.VoteRec>,
+  +votes: List<&2, T.VoteRec>,
   +cursor: U32,
   +kv: List<&2, T.KV>,
   +players: List<&2, T.Player>,
@@ -969,10 +996,11 @@ def render_reveal(
   +author_id = slot_author_id(mp)
   +ms = round_max_scale(round)
   def_tgt = U.pick_u32(U32.is_eq(ms, 100), 50, 5)
-  target = U.kv_get_u32(kv, target_kv_key(round, cursor), def_tgt)
+  +target = U.kv_get_u32(kv, target_kv_key(round, cursor), def_tgt)
   bonus = U.kv_get_u32(kv, bonus_kv_key(round, cursor), 0)
   +me = find_entry_slot(entries, cursor)
   pr = unwrap_ref_or_default(mp, round, cursor, author_id)
+  +bh = any_bullseye_hit(votes, cursor, target, ms)
   render_reveal_labels(
     split_labels(pr, lang),
     cursor,
@@ -984,7 +1012,8 @@ def render_reveal(
     entry_clue_drawing(me),
     target,
     J.arr(guess_items_json(votes, cursor, players)),
-    bonus
+    bonus,
+    bh
   )
 
 def render_board_view(players: List<&2, T.Player>, +round: U32, total_rounds: U32, +lang: T.Lang, +is_final: Bool) -> String:
@@ -1031,7 +1060,7 @@ def render_view_go(
   v1 = U.if_lazy(
     String,
     String.eq(phase, "guess"),
-    _ => render_guess(prompts, entries, cursor, players, round, lang, is_tv, viewer_id),
+    _ => render_guess(prompts, entries, votes, cursor, players, round, lang, is_tv, viewer_id),
     _ => v2
   )
   U.if_lazy(
@@ -1058,11 +1087,18 @@ def render_view(
     case _:
       render_board_view(players, round, total_rounds, lang, True{})
 
+def has_vs_slot(mp: Maybe<&2, T.PromptRef>) -> Bool:
+  match mp:
+    case None{}: False{}
+    case Some{_}: True{}
+
 # --- Required export 5: has_submitted ---
 def has_submitted(state: T.GameState, +phase: String, +pid: String) -> Bool:
   match state:
-    case T.GS_VibeScale{_, entries, votes, cursor, _}:
+    case T.GS_VibeScale{prompts, entries, votes, cursor, _}:
       h1 = U.if_lazy(Bool, String.eq(phase, "guess"), _ => U.has_voted_slot(votes, pid, cursor), _ => False{})
-      U.if_lazy(Bool, String.eq(phase, "create"), _ => has_entry_owner(entries, pid), _ => h1)
+      U.if_lazy(Bool, String.eq(phase, "create"),
+        _ => U.bool_or_lazy(U.bool_not(has_vs_slot(find_owner_prompt(prompts, pid))), _ => has_entry_owner(entries, pid)),
+        _ => h1)
     case _:
       False{}

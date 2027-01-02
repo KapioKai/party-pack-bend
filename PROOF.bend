@@ -602,3 +602,11 @@ def Laws.model_route_safe_glb_only():
 
 def Laws.music_route_safe_mp3_only():
   {==}
+
+# --- 23. v9.3 Classic Pack Overhaul Proofs ---
+
+def Laws.doodle_duel_duet_tie_not_underdog():
+  {==}
+
+def Laws.audio_doodle_underdog_won_cue():
+  {==}

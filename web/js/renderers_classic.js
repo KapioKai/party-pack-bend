@@ -495,10 +495,12 @@ export function renderClassicGame(ctx) {
               }
               err.hidden = true;
               [in1, in2, in3].forEach((n) => n.removeAttribute('aria-invalid'));
-              launchQuipLetterOverlay(ctx, me, lang);
               sendAction('submit', { slot: p.slot, text: v1, text2: v2, text3: v3 }, {
                 btn,
-                onSuccess: () => { delete app.drafts[dk1]; delete app.drafts[dk2]; delete app.drafts[dk3]; }
+                onSuccess: () => {
+                  launchQuipLetterOverlay(ctx, me, lang);
+                  delete app.drafts[dk1]; delete app.drafts[dk2]; delete app.drafts[dk3];
+                }
               });
             };
             bindImeEnter(in1, () => in2.focus());
@@ -527,30 +529,45 @@ export function renderClassicGame(ctx) {
           }
 
           const dk = `qc_${st.round}_${p.slot}`;
+          const initTxt = app.drafts[dk] || '';
+          const charCount = el('span', {
+            class: 'small-note qc-char-count',
+            hidden: initTxt.length < 85,
+            text: `${initTxt.length}/120`
+          });
           const input = el('input', {
             type: 'text',
             id: `qc-in-${p.slot}`,
             maxlength: 120,
             autocomplete: 'off',
-            value: app.drafts[dk] || '',
+            value: initTxt,
             placeholder: t('qcWriteHint'),
-            onInput: (e) => { app.drafts[dk] = e.target.value; playQuill(); }
+            onInput: (e) => {
+              const valStr = e.target.value;
+              app.drafts[dk] = valStr;
+              charCount.hidden = valStr.length < 85;
+              charCount.textContent = `${valStr.length}/120`;
+              playQuill();
+            }
           });
           const submit = () => {
             const val = input.value.trim();
             if (!val) { err.hidden = false; err.textContent = t('qcWriteHint'); input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
             err.hidden = true;
             input.removeAttribute('aria-invalid');
-            launchQuipLetterOverlay(ctx, me, lang);
             sendAction('submit', { slot: p.slot, text: val }, {
               btn,
-              onSuccess: () => { delete app.drafts[dk]; }
+              onSuccess: () => {
+                launchQuipLetterOverlay(ctx, me, lang);
+                delete app.drafts[dk];
+              }
             });
           };
           bindImeEnter(input, submit);
           return el('form', { class: 'card form-stack qc-phone-bubble', onSubmit: (e) => { e.preventDefault(); submit(); } },
             el('label', { for: `qc-in-${p.slot}`, class: 'phone-prompt', text: asStr(p.text) }),
             input,
+            charCount,
             err,
             el('div', { class: 'btn-row qc-write-actions' }, safetyBtn, btn)
           );
@@ -610,7 +627,8 @@ export function renderClassicGame(ctx) {
 
       // Last Lash Gold / Silver / Bronze Ranked Ballot!
       if (isLastLash && opts.length >= 2) {
-        const maxMedals = Math.min(3, opts.length);
+        const myEntryId = asStr(v.my_entry_id);
+        const maxMedals = Math.min(3, opts.filter((o) => !myEntryId || o.id !== myEntryId).length);
         const picks = { gold: '', silver: '', bronze: '' };
         const submitBtn = el('button', {
           type: 'button',
@@ -665,6 +683,7 @@ export function renderClassicGame(ctx) {
         };
 
         const togglePick = (oid) => {
+          if (myEntryId && oid === myEntryId) return;
           if (picks.gold === oid) { picks.gold = ''; syncBallot(); return; }
           if (picks.silver === oid) { picks.silver = ''; syncBallot(); return; }
           if (picks.bronze === oid) { picks.bronze = ''; syncBallot(); return; }
@@ -692,15 +711,20 @@ export function renderClassicGame(ctx) {
           statusLine,
           el('div', { class: 'options-stack ll-ballot-list' },
             opts.map((o) => {
+              const oid = asStr(o.id);
+              const isMine = Boolean(myEntryId && oid === myEntryId);
               const b = el('button', {
                 type: 'button',
-                class: 'btn btn-peri btn-block ll-medal-btn',
-                onClick: () => togglePick(asStr(o.id))
+                class: `btn btn-peri btn-block ll-medal-btn${isMine ? ' is-mine' : ''}`,
+                disabled: isMine,
+                onClick: () => togglePick(oid)
               },
-                el('span', { class: 'll-rank-badge', hidden: true }),
+                isMine
+                  ? el('span', { class: 'pill pill-ghost ll-self-tag', text: tr('qcYours', 'YOURS', 'TUYA') })
+                  : el('span', { class: 'll-rank-badge', hidden: true }),
                 renderQuipTextBlock(o, 'll-opt-text')
               );
-              cardBtns.set(asStr(o.id), b);
+              if (!isMine) cardBtns.set(oid, b);
               return b;
             })
           ),
@@ -727,9 +751,7 @@ export function renderClassicGame(ctx) {
       const maxVotes = Math.max(0, ...opts.map((o) => asNum(o.votes)));
       const totalVotes = Math.max(1, opts.reduce((acc, o) => acc + asNum(o.votes), 0));
       const isTie = !v.is_sweep && isQuipClashTie(v);
-      const qcSplash = isTv
-        ? (v.is_sweep ? buildSplashBanner('splash_01_unanimous') : (isTie ? buildSplashBanner('splash_02_tie_breaker') : null))
-        : null;
+      const qcSplash = isTv && isTie ? buildSplashBanner('splash_02_tie_breaker') : null;
       const qcRevCap = capCrowdGrid(opts, isTv, 12, (o) => asNum(o.votes) === maxVotes && maxVotes > 0);
       const showMedals = isLastLash || opts.some((o) => asNum(o.gold_votes) + asNum(o.silver_votes) + asNum(o.bronze_votes) > 0);
 
@@ -799,8 +821,7 @@ export function renderClassicGame(ctx) {
           isLastLash
             ? el('span', { class: 'pill pill-coral qc-thriplash-ribbon' }, iconLabel('medal_gold', 'LAST LASH'))
             : el('span', { class: `pill ${mult >= 3 ? 'pill-coral qc-thriplash-ribbon' : 'pill-amber'}`, text: mult >= 3 ? t('qcThriplash') : t('qcMultBadge', { m: mult }) }),
-          v.is_sweep ? buildComicBurstSvg(lang === 'es' ? '¡ARRASA!' : 'SWEEP!', 'sweep') : null,
-          v.is_sweep ? el('span', { class: 'pill pill-accent as-enter-stamp' }, iconLabel('fire', t('qcSweep'))) : null
+          v.is_sweep ? buildComicBurstSvg(lang === 'es' ? '¡ARRASA!' : 'SWEEP!', 'sweep') : null
         ),
         el('h1', { class: 'prompt-headline qc-prompt-banner as-enter-banner', text: asStr(v.prompt) }),
         v.is_jinx ? el('div', { class: 'qc-jinx-stamp as-enter-stamp', role: 'status' },
@@ -894,7 +915,7 @@ export function renderClassicGame(ctx) {
           onSuccess: () => { delete app.drafts[dk1]; delete app.drafts[dk2]; }
         });
       };
-      bindImeEnter(in1, submit);
+      bindImeEnter(in1, in2 ? () => in2.focus() : submit);
       if (in2) bindImeEnter(in2, submit);
       form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
       return form;
@@ -928,13 +949,14 @@ export function renderClassicGame(ctx) {
         );
       }
       if (me && me.submitted) return buildPhoneSubmittedCard();
+      const serverLiked = asArr(v.my_liked_ids);
       return el('section', { class: 'card bf-phone-card' },
         photoFrame,
         el('h1', { class: 'phone-prompt' }, ...formatBluffaloPromptNodes(asStr(v.prompt, t('bfVotePrompt')))),
         el('div', { class: 'options-stack' },
           opts.map((o, idx) => {
             const isMine = v.my_entry_id && o.id === v.my_entry_id;
-            const liked = Boolean(app.likedIds[o.id]);
+            const liked = Boolean(app.likedIds[o.id] || serverLiked.includes(o.id));
             const letter = String.fromCharCode(65 + (idx % 26));
             return el('div', { class: 'option-vote-row' },
               el('button', {
@@ -981,9 +1003,11 @@ export function renderClassicGame(ctx) {
         el('div', { class: 'bf-monitor as-enter-banner' },
           el('h1', { class: 'prompt-headline' }, ...formatBluffaloPromptNodes(asStr(v.prompt)))
         ),
-        el('div', { class: 'badge-row as-enter-banner' },
-          el('span', { class: 'pill pill-lime bf-truth-ribbon as-enter-stamp', text: `${t('bfTruthBadge')}: ${asStr(v.truth_text)}${v.truth_text2 ? ' / ' + asStr(v.truth_text2) : ''}` })
-        ),
+        v.all_fooled
+          ? el('div', { class: 'badge-row as-enter-banner' },
+            el('span', { class: 'pill pill-coral bf-all-fooled-pill as-enter-stamp', text: lang === 'es' ? '¡TODOS CAYERON!' : 'EVERYONE WAS FOOLED!' })
+          )
+          : null,
         el('div', { class: `${balancedCls} bf-tiles-grid gs-stagger ${bfRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: bfRevCap.isCrowd ? 'true' : undefined } },
           bfRevCap.visible.map((o, idx) => {
             const fooledCount = asArr(o.fooled_names).length;
@@ -1006,7 +1030,7 @@ export function renderClassicGame(ctx) {
               style: { '--sibling-index': String(idx) }
             },
               el('span', { class: 'bf-tile-letter', 'aria-hidden': 'true', text: String.fromCharCode(65 + (idx % 26)) }),
-              !o.is_truth && fooledCount > 0 ? el('span', { class: 'bf-fooled-stamp as-enter-stamp', text: lang === 'es' ? '¡ENGAÑÓ!' : 'FOOLED!' }) : null,
+              !o.is_truth && fooledCount > 0 ? el('span', { class: 'bf-fooled-stamp as-enter-stamp', text: lang === 'es' ? `¡ENGAÑÓ ×${fooledCount}!` : `FOOLED ×${fooledCount}!` }) : null,
               el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') }),
               bfChomp
                 ? el('div', { class: 'bf-chomp-block' },
@@ -1086,6 +1110,12 @@ export function renderClassicGame(ctx) {
         );
       }
       if (me && me.submitted) return buildPhoneSubmittedCard();
+      if (v.assigned === false) {
+        return el('section', { class: 'card center-stage dd-ring' },
+          el('div', { class: 'big-emoji' }, iconSvg('eye', { size: 52, className: 'big-svg-icon' })),
+          el('h2', { class: 'phone-prompt', text: tr('ddSitOut', 'Sitting out this bracket — get ready to vote!', 'Descansas en este duelo — ¡prepárate para votar!') })
+        );
+      }
       const isCh = ph === 'draw_challenger' || v.role === 'challenger';
       const dk = `dd_${st.round}_${ph}_${v.swapped ? 1 : 0}`;
       const draw = safeCreateDrawing(dk, ctx, { transparent: true, fullscreen: true });
@@ -1195,7 +1225,21 @@ export function renderClassicGame(ctx) {
 
       const hudCtrl = createFsHudController(tr, promptUi);
 
+      const warnBlank = () => {
+        blankErr.textContent = tr('ddBlankWarn', 'Sketch your fighter first!', '¡Dibuja a tu luchador primero!');
+        blankErr.hidden = false;
+        setTimeout(() => { blankErr.hidden = true; }, 2600);
+        if (typeof ctx.playSfx === 'function') ctx.playSfx('error_bonk');
+      };
+
+      const blankErr = el('p', { id: 'dd-blank-err', class: 'pill pill-coral draw-fs-blank-err', role: 'alert', hidden: true });
+
       const openNameSheet = () => {
+        if (draw.isEmpty()) {
+          warnBlank();
+          return;
+        }
+        blankErr.hidden = true;
         promptUi.setOpen(false);
         draw.paintPreview(previewCanvas);
         nameSheet.hidden = false;
@@ -1256,6 +1300,7 @@ export function renderClassicGame(ctx) {
 
       const stageEl = el('div', { class: 'draw-fs-stage' },
         draw.canvasWrap,
+        blankErr,
         el('div', { class: 'draw-fs-budget-pin' }, draw.controls.budgetBar, stage1BudgetText)
       );
 
@@ -1265,6 +1310,7 @@ export function renderClassicGame(ctx) {
           draw.controls.layerRow,
           el('div', { class: 'draw-fs-widths', role: 'group', 'aria-label': t('canvasBrushSize') }, draw.controls.widthBtns),
           draw.controls.undoBtn,
+          draw.controls.eraserBtn,
           draw.controls.flipBtn
         ),
         el('div', { class: 'draw-fs-cta-row' }, nextNameBtn)
@@ -1284,6 +1330,11 @@ export function renderClassicGame(ctx) {
       );
 
       const submit = () => {
+        if (draw.isEmpty()) {
+          closeNameSheet();
+          warnBlank();
+          return;
+        }
         const fighterName = nameIn.value.trim();
         if (!fighterName) {
           nameErr.textContent = tr('ddNameRequired', 'Give your fighter a bold name first!', '¡Ponle un buen nombre a tu luchador primero!');
@@ -1297,6 +1348,14 @@ export function renderClassicGame(ctx) {
         }
         sendAction('submit', { name: fighterName, drawing: draw.getValue() }, {
           btn: lockBtn,
+          onSuccess: () => { delete app.drafts[nameKey]; delete app.drawingDrafts[dk]; }
+        });
+      };
+      app.activeDrawAutoSubmit = () => {
+        if (draw.isEmpty()) return;
+        const fallbackName = nameIn.value.trim() || (isCh ? (lang === 'es' ? 'Retador' : 'Challenger') : (lang === 'es' ? 'Campeón' : 'Champion'));
+        sendAction('submit', { name: fallbackName, drawing: draw.getValue() }, {
+          silent: true,
           onSuccess: () => { delete app.drafts[nameKey]; delete app.drawingDrafts[dk]; }
         });
       };
@@ -1434,30 +1493,31 @@ export function renderClassicGame(ctx) {
           v.champ_tagged_in ? el('span', { class: 'pill pill-lime dd-belt-badge' },
             iconLabel('trophy', tr('ddBeltDefend', 'DEFENDING BELT', 'CINTURÓN'))
           ) : null,
-          v.underdog_won ? el('span', { class: 'pill pill-coral dd-underdog-stamp as-enter-stamp', text: lang === 'es' ? '¡NUEVO CAMPEÓN!' : 'NEW CHAMP!' }) : null,
-          v.underdog_won ? el('span', { class: 'pill pill-amber as-enter-stamp' }, iconLabel('fire', t('ddUnderdog'))) : null
+          v.underdog_won ? el('span', { class: 'pill pill-coral dd-underdog-stamp as-enter-stamp' },
+            iconLabel('fire', lang === 'es' ? '¡BATACAZO +300!' : 'UNDERDOG UPSET +300!')
+          ) : null
         ),
         el('h1', { class: 'prompt-headline dd-title-banner as-enter-banner', text: asStr(v.title) }),
         el('div', { class: 'duel-grid dd-matchup' },
-          el('div', { class: `option-card dd-corner-champ as-enter-fighter-l ${cWin ? 'is-winner' : ''}` },
+          el('div', { class: `option-card dd-corner-champ as-enter-fighter-l ${cWin && !isTie ? 'is-winner' : ''}` },
             cWin && !isTie ? buildComicBurstSvg(lang === 'es' ? '¡PUM!' : 'POW!', 'pow', 'dd-card-burst') : null,
             cPts,
             buildFighterStage(ch.drawing, asStr(ch.name), 'champ', cOutcome, !cWin && !isTie),
             el('h2', { class: 'section-title dd-fighter-nameplate', text: asStr(ch.name) }),
             el('div', { class: 'gs-meter-bar dd-vote-bar', 'aria-label': `${cPct}%` },
-              el('div', { class: `gs-meter-fill dd-vote-fill ${cWin ? 'is-win' : ''}`, style: { inlineSize: `${cPct}%`, '--meter-pct': `${cPct}%` } }),
+              el('div', { class: `gs-meter-fill dd-vote-fill ${cWin && !isTie ? 'is-win' : ''}`, style: { inlineSize: `${cPct}%`, '--meter-pct': `${cPct}%` } }),
               el('span', { class: 'gs-meter-label qc-vote-pct', text: `${cPct}%` })
             ),
             chChomp || el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(ch.artist, '?') })} · ${cVotes === 1 ? t('voteSingle') : t('votesCount', { n: cVotes })}` })
           ),
           makeVsBolt('VS'),
-          el('div', { class: `option-card dd-corner-challenger as-enter-fighter-r ${!cWin ? 'is-winner' : ''}` },
+          el('div', { class: `option-card dd-corner-challenger as-enter-fighter-r ${!cWin && !isTie ? 'is-winner' : ''}` },
             !cWin && !isTie ? buildComicBurstSvg(lang === 'es' ? '¡KO!' : 'KO!', 'ko', 'dd-card-burst') : null,
             crPts,
             buildFighterStage(cr.drawing, asStr(cr.name), 'chall', rOutcome, cWin && !isTie),
             el('h2', { class: 'section-title dd-fighter-nameplate', text: asStr(cr.name) }),
             el('div', { class: 'gs-meter-bar dd-vote-bar', 'aria-label': `${crPct}%` },
-              el('div', { class: `gs-meter-fill dd-vote-fill ${!cWin ? 'is-win' : ''}`, style: { inlineSize: `${crPct}%`, '--meter-pct': `${crPct}%` } }),
+              el('div', { class: `gs-meter-fill dd-vote-fill ${!cWin && !isTie ? 'is-win' : ''}`, style: { inlineSize: `${crPct}%`, '--meter-pct': `${crPct}%` } }),
               el('span', { class: 'gs-meter-label qc-vote-pct', text: `${crPct}%` })
             ),
             crChomp || el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(cr.artist, '?') })} · ${crVotes === 1 ? t('voteSingle') : t('votesCount', { n: crVotes })}` })
@@ -1479,6 +1539,12 @@ export function renderClassicGame(ctx) {
         );
       }
       if (me && me.submitted) return buildPhoneSubmittedCard();
+      if (v.assigned === false) {
+        return el('section', { class: 'card center-stage vs-lab vs-clipboard' },
+          el('div', { class: 'big-emoji' }, iconSvg('eye', { size: 52, className: 'big-svg-icon' })),
+          el('h2', { class: 'phone-prompt', text: tr('vsSitOut', 'Sitting out clue creation — get ready to guess!', 'Descansas esta ronda — ¡prepárate para adivinar!') })
+        );
+      }
       const isDraw = v.mode === 'draw';
       const dk = `vs_${st.round}`;
       const targetVal = asNum(v.target);
@@ -1487,6 +1553,7 @@ export function renderClassicGame(ctx) {
       if (isDraw) {
         const draw = safeCreateDrawing(dk, ctx, { transparent: false, fullscreen: true });
         draw.controls.budgetText.classList.add('visually-hidden');
+        const blankErr = el('p', { id: 'vs-blank-err', class: 'pill pill-coral draw-fs-blank-err', role: 'alert', hidden: true });
         const submitBtn = el('button', {
           type: 'submit',
           class: 'btn btn-primary vs-fs-submit-btn'
@@ -1509,6 +1576,11 @@ export function renderClassicGame(ctx) {
         );
         const topControls = buildFsTopbarControls(st, ctx, tr);
         const hudCtrl = createFsHudController(tr, promptUi);
+        const scaleRibbon = el('div', { class: 'vs-fs-scale-ribbon', 'aria-label': `${asStr(v.low_label)} to ${asStr(v.high_label)}` },
+          el('span', { class: 'vs-ribbon-end', text: `${minS}: ${asStr(v.low_label)}` }),
+          el('span', { class: 'vs-ribbon-target', text: targetLabel }),
+          el('span', { class: 'vs-ribbon-end', text: `${maxS}: ${asStr(v.high_label)}` })
+        );
         const topbarEl = el('header', { class: 'draw-fs-top draw-fs-topbar' },
           el('div', { class: 'draw-fs-top-left' },
             el('span', { class: 'pill pill-amber draw-fs-role-pill vs-target-pill' },
@@ -1524,10 +1596,12 @@ export function renderClassicGame(ctx) {
             topControls.audioBtn,
             topControls.leaveBtn
           ),
-          promptUi.popover
+          promptUi.popover,
+          scaleRibbon
         );
         const stageEl = el('div', { class: 'draw-fs-stage' },
           draw.canvasWrap,
+          blankErr,
           el('div', { class: 'draw-fs-budget-pin' }, draw.controls.budgetBar, draw.controls.budgetText)
         );
         const dockEl = el('footer', { class: 'draw-fs-dock' },
@@ -1536,6 +1610,7 @@ export function renderClassicGame(ctx) {
             draw.controls.layerRow,
             el('div', { class: 'draw-fs-widths', role: 'group', 'aria-label': t('canvasBrushSize') }, draw.controls.widthBtns),
             draw.controls.undoBtn,
+            draw.controls.eraserBtn,
             draw.controls.flipBtn
           ),
           el('div', { class: 'draw-fs-cta-row' }, submitBtn)
@@ -1547,8 +1622,22 @@ export function renderClassicGame(ctx) {
           hudCtrl.restorePill
         );
         hudCtrl.attach(form, topbarEl, dockEl);
+        app.activeDrawAutoSubmit = () => {
+          if (draw.isEmpty()) return;
+          sendAction('submit', { text: '', drawing: draw.getValue() }, {
+            silent: true,
+            onSuccess: () => { delete app.drafts[dk]; delete app.drawingDrafts[dk]; }
+          });
+        };
         form.addEventListener('submit', (e) => {
           e.preventDefault();
+          if (draw.isEmpty()) {
+            blankErr.textContent = tr('vsBlankWarn', 'Draw a clue first!', '¡Dibuja una pista primero!');
+            blankErr.hidden = false;
+            setTimeout(() => { blankErr.hidden = true; }, 2600);
+            if (typeof ctx.playSfx === 'function') ctx.playSfx('error_bonk');
+            return;
+          }
           sendAction('submit', { text: '', drawing: draw.getValue() }, {
             btn: submitBtn,
             onSuccess: () => { delete app.drafts[dk]; delete app.drawingDrafts[dk]; }
@@ -1617,9 +1706,12 @@ export function renderClassicGame(ctx) {
       }
       if (me && me.submitted) return buildPhoneSubmittedCard();
       if (v.is_author) {
+        const gc = asNum(v.guess_count, 0);
+        const ev = asNum(v.eligible_voters, Math.max(0, asArr(st.players).length - 1));
         return el('section', { class: 'card center-stage vs-lab vs-clipboard' },
           el('div', { class: 'big-emoji' }, iconSvg('quiet', { size: 52, className: 'big-svg-icon' })),
           el('h2', { class: 'phone-prompt', text: t('vsAuthorWait') }),
+          el('span', { id: 'vs-author-guess-count', class: 'pill pill-amber', text: `${gc} / ${ev}` }),
           clueNode
         );
       }
@@ -1628,12 +1720,21 @@ export function renderClassicGame(ctx) {
       const initVal = Number.isFinite(rawInit) ? Math.max(minS, Math.min(maxS, Math.round(rawInit))) : mid;
       const readout = el('div', { class: 'vibe-slider-readout', text: `${initVal}${maxS === 100 ? '%' : ''}` });
       const dialSvg = buildVibeDialSvg(initVal, minS, maxS);
+      let lastTickAt = 0;
+      let lastTickVal = initVal;
       const syncSlider = (raw) => {
-        const val = Number(raw);
+        const val = Math.max(minS, Math.min(maxS, Math.round(Number(raw))));
         app.drafts[sk] = String(val);
+        slider.value = String(val);
         readout.textContent = `${val}${maxS === 100 ? '%' : ''}`;
         if (typeof updateVibeDialNeedle === 'function') {
           updateVibeDialNeedle(dialSvg, val, minS, maxS);
+        }
+        const now = Date.now();
+        if (val !== lastTickVal && now - lastTickAt >= 80) {
+          lastTickVal = val;
+          lastTickAt = now;
+          if (typeof ctx.playSfx === 'function') ctx.playSfx('ui_tick');
         }
       };
       const slider = el('input', {
@@ -1656,12 +1757,27 @@ export function renderClassicGame(ctx) {
       if (typeof updateVibeDialNeedle === 'function') {
         updateVibeDialNeedle(dialSvg, clampedInit, minS, maxS);
       }
+      const stepAmt = maxS === 100 ? 5 : 1;
+      const minusBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-secondary vs-step-btn',
+        'aria-label': tr('vsDecrease', 'Decrease guess', 'Bajar número'),
+        text: '−',
+        onClick: () => syncSlider(Number(slider.value) - stepAmt)
+      });
+      const plusBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-secondary vs-step-btn',
+        'aria-label': tr('vsIncrease', 'Increase guess', 'Subir número'),
+        text: '+',
+        onClick: () => syncSlider(Number(slider.value) + stepAmt)
+      });
       return el('section', { class: 'card form-stack vs-lab vs-clipboard' },
         el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
         clueNode,
         el('label', { for: 'vs-slider', class: 'field-label', text: t('vsGuessTitle') }),
         el('div', { class: 'vs-dial-wrap' }, dialSvg, readout),
-        slider,
+        el('div', { class: 'vs-slider-row' }, minusBtn, slider, plusBtn),
         el('div', { class: 'vibe-ends' }, el('span', { text: `${minS}: ${asStr(v.low_label)}` }), el('span', { text: `${maxS}: ${asStr(v.high_label)}` })),
         el('button', {
           type: 'button',
@@ -1727,9 +1843,9 @@ export function renderClassicGame(ctx) {
         el('div', { class: `vibe-ends${isTv ? ' as-enter-ends' : ''}` }, el('span', { text: asStr(v.low_label) }), el('span', { text: asStr(v.high_label) })),
         useVsChomp
           ? el('div', { class: 'vs-chomp-grid' },
-            vsCap.visible.slice(0, 4).map((g, idx) => makeChompRow({
+            vsCap.visible.map((g, idx) => makeChompRow({
               player: findPlayerMatch(st.players, g.player_id, g.player_name),
-              name: `${asStr(g.player_name)} · ${asNum(g.value)}`,
+              name: asStr(g.player_name),
               points: asNum(g.points),
               isWinner: idx === 0 && asNum(g.points) > 0,
               isJinx: false,

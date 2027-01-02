@@ -253,9 +253,45 @@ def has_truth_entry(es: List<&2, T.Entry>) -> Bool:
     case Con{T.EntryRec{_, ow, _, _, _, _, _}, t}:
       U.bool_or_lazy(String.eq(ow, "__TRUTH__"), _ => has_truth_entry(t))
 
+def find_truth_entry_opt(es: List<&2, T.Entry>) -> Maybe<&2, T.Entry>:
+  match es:
+    case Nil{}: None{}
+    case Con{T.EntryRec{id, +ow, s, t1, t2, num, fl}, t}:
+      U.if_lazy(Maybe<&2, T.Entry>, String.eq(ow, "__TRUTH__"),
+        _ => Some{T.EntryRec{id, ow, s, t1, t2, num, fl}},
+        _ => find_truth_entry_opt(t))
+
+def take_non_truth_n(es: List<&2, T.Entry>, +left: U32) -> List<&2, T.Entry>:
+  match es:
+    case Nil{}: Nil{}
+    case Con{T.EntryRec{id, +ow, s, t1, t2, num, fl}, +t}:
+      U.if_lazy(List<&2, T.Entry>, U32.is_zero(left),
+        _ => Nil{},
+        _ => U.if_lazy(List<&2, T.Entry>, String.eq(ow, "__TRUTH__"),
+          _ => take_non_truth_n(t, left),
+          _ => Con{T.EntryRec{id, ow, s, t1, t2, num, fl}, take_non_truth_n(t, U32.sub(left, 1))}))
+
+def prepend_maybe_entry(mt: Maybe<&2, T.Entry>, lies: List<&2, T.Entry>) -> List<&2, T.Entry>:
+  match mt:
+    case None{}: lies
+    case Some{te}: Con{te, lies}
+
+def cap_vote_keep_truth(+shuf_round: List<&2, T.Entry>, +max_opts: U32, +seed: U32) -> U32 & List<&2, T.Entry>:
+  +cnt = U.list_len_u32(T.Entry, shuf_round)
+  U.if_lazy(U32 & List<&2, T.Entry>, U32.is_le(cnt, max_opts),
+    _ => (seed, shuf_round),
+    _ =>
+      +lies = take_non_truth_n(shuf_round, U.u32_sub_sat(max_opts, 1))
+      +with_t = prepend_maybe_entry(find_truth_entry_opt(shuf_round), lies)
+      U.shuffle_entries(with_t, U32.add(seed, 31)))
+
 def prepare_vote_finish(+others: List<&2, T.Entry>, shuf: U32 & List<&2, T.Entry>) -> U32 & List<&2, T.Entry>:
   (s2, shuffled_round) = shuf
   (s2, list_concat(T.Entry, shuffled_round, others))
+
+def prepare_vote_capped(+others: List<&2, T.Entry>, shuf: U32 & List<&2, T.Entry>) -> U32 & List<&2, T.Entry>:
+  (s1, shuffled_round) = shuf
+  prepare_vote_finish(others, cap_vote_keep_truth(shuffled_round, 10, s1))
 
 def prepare_vote_entries(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +round: U32, +lang: T.Lang, +seed: U32) -> U32 & List<&2, T.Entry>:
   +p = current_prompt(prompts, round)
@@ -272,7 +308,7 @@ def prepare_vote_entries(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.E
   +t2 = U.if_lazy(String, is_dbl, _ => truth_second(sub), _ => "")
   +truth_e = {T.EntryRec{truth_id(round), "__TRUTH__", round, t1, t2, round, False{}} : T.Entry}
   +full = U.if_lazy(List<&2, T.Entry>, has_truth_entry(with_decoys), _ => with_decoys, _ => Con{truth_e, with_decoys})
-  prepare_vote_finish(others, U.shuffle_entries(full, seed))
+  prepare_vote_capped(others, U.shuffle_entries(full, seed))
 
 # --- Scoring on vote -> reveal transition ---
 def unwrap_is_truth(me: Maybe<&2, T.Entry>) -> Bool:
@@ -363,6 +399,21 @@ def after_submit(+prompts: List<&2, T.PromptRef>, +new_entries: List<&2, T.Entry
     _ => enter_vote(prompts, new_entries, votes, kv2, players, round, total_rounds, seed, lang),
     _ => U.ok_step(T.GS_Bluffalo{prompts, new_entries, votes, 0, kv2}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed))
 
+def entry_matches_pair_other(e: T.Entry, +pid: String, +t1: String, +t2: String, +is_dbl: Bool) -> Bool:
+  match e:
+    case T.EntryRec{_, ow, _, +et1, +et2, _, _}:
+      +other = U.bool_not(String.eq(ow, pid))
+      +same = U.if_lazy(Bool, is_dbl,
+        _ => Bool.or(Bool.and(eq_stripped(et1, t1), eq_stripped(et2, t2)), Bool.and(eq_stripped(et1, t2), eq_stripped(et2, t1))),
+        _ => eq_stripped(et1, t1))
+      Bool.and(other, same)
+
+def entries_have_pair_other(es: List<&2, T.Entry>, +pid: String, +t1: String, +t2: String, +is_dbl: Bool) -> Bool:
+  match es:
+    case Nil{}: False{}
+    case Con{h, t}:
+      U.bool_or_lazy(entry_matches_pair_other(h, pid, t1, t2, is_dbl), _ => entries_have_pair_other(t, pid, t1, t2, is_dbl))
+
 def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +payload: J.JVal) -> T.GameStep:
   +st = {T.GS_Bluffalo{prompts, entries, votes, cursor, kv} : T.GameState}
   +p = current_prompt(prompts, round)
@@ -371,11 +422,15 @@ def handle_submit(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, 
   +t2 = cap_str(String.trim(J.get_str(payload, "text2", "")), 80)
   +missing = Bool.or(String.is_empty(t1), Bool.and(is_dbl, String.is_empty(t2)))
   +is_truth = is_truth_guess(p, is_dbl, t1, t2)
+  +round_es = U.entries_for_slot(entries, round)
+  +is_dup = entries_have_pair_other(round_es, pid, t1, t2, is_dbl)
   U.if_lazy(T.GameStep, missing,
     _ => U.err_step("EMPTY_ANSWER", "Write a sneaky lie first!", "¡Escribe una mentira ingeniosa primero!", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
     _ => U.if_lazy(T.GameStep, is_truth,
       _ => U.err_step("TRUTH_REJECTED", "You found the truth! Write a sneaky lie instead.", "¡Encontraste la verdad! Escribe una mentira.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
-      _ => after_submit(prompts, U.replace_entry_by_owner_slot(entries, pid, round, T.EntryRec{"lie_" ++ U32.show(round) ++ "_" ++ pid, pid, round, t1, U.pick_str(is_dbl, t2, ""), round, False{}}), votes, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang)))
+      _ => U.if_lazy(T.GameStep, is_dup,
+        _ => U.err_step("DUPLICATE_LIE", "Another player already wrote that lie! Try a sneakier one.", "¡Otro jugador ya escribió esa mentira! Intenta otra.", st, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed),
+        _ => after_submit(prompts, U.replace_entry_by_owner_slot(entries, pid, round, T.EntryRec{"lie_" ++ U32.show(round) ++ "_" ++ pid, pid, round, t1, U.pick_str(is_dbl, t2, ""), round, False{}}), votes, kv, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed, lang))))
 
 def safe_fallback_decoys(+is_dbl: Bool, +lang: T.Lang) -> List<&2, String>:
   match lang:
@@ -583,6 +638,7 @@ def render_reveal_opts_json(es: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, 
         J.field_str("text2", txt2),
         J.field_bool("is_truth", is_truth),
         J.field_bool("is_house_assist", is_house_assist),
+        J.field_str("owner_id", owner),
         J.field_str("owner_name", owner_label(owner, is_truth, players, lang)),
         J.field("fooled_names", J.str_list(names)),
         J.field_u32("likes", lc),
@@ -604,14 +660,31 @@ def render_write_view(+p: T.PromptRef, +round: U32, +lang: T.Lang) -> String:
     J.field_str("rejected_hint", "")
   ]))
 
+def liked_ids_for_player(votes: List<&2, T.VoteRec>, +pid: String, +lslot: U32) -> List<&2, String>:
+  match votes:
+    case Nil{}: Nil{}
+    case Con{T.VoteItem{voter, s, ch, _}, t}:
+      hit = Bool.and(U32.is_eq(s, lslot), String.eq(voter, pid))
+      voter_names_if(ch, _ => liked_ids_for_player(t, pid, lslot), hit)
+
+def truth_id_of_list(es: List<&2, T.Entry>) -> String:
+  match es:
+    case Nil{}: ""
+    case Con{T.EntryRec{id, ow, _, _, _, _, _}, t}:
+      U.if_lazy(String, String.eq(ow, "__TRUTH__"),
+        _ => id,
+        _ => truth_id_of_list(t))
+
 def render_vote_view(+p: T.PromptRef, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +round_es = U.entries_for_slot(entries, round)
   +my_eid = U.if_lazy(String, is_tv, _ => "", _ => my_entry_id_of(U.find_entry_owner_slot(round_es, viewer_id, round)))
   +can_v = U.if_lazy(Bool, is_tv, _ => False{}, _ => U.bool_not(U.has_voted_slot(votes, viewer_id, round)))
+  +liked = U.if_lazy(List<&2, String>, is_tv, _ => Nil{}, _ => liked_ids_for_player(votes, viewer_id, like_slot(round)))
   J.obj(with_image_field(p, [
     J.field_bool("is_double", is_double_round(round)),
     J.field_str("prompt", U.prompt_text(p, lang)),
     J.field_str("my_entry_id", my_eid),
+    J.field("my_liked_ids", J.str_list(liked)),
     J.field_bool("can_vote", can_v),
     J.field("options", J.arr(render_vote_opts_json(round_es)))
   ]))
@@ -622,11 +695,16 @@ def render_reveal_view(+p: T.PromptRef, +entries: List<&2, T.Entry>, +votes: Lis
   +t1 = U.if_lazy(String, is_dbl, _ => truth_first(sub), _ => sub)
   +t2 = U.if_lazy(String, is_dbl, _ => truth_second(sub), _ => "")
   +round_es = U.entries_for_slot(entries, round)
+  +tid = truth_id_of_list(round_es)
+  +total_votes = U.count_votes_slot(votes, round, 0)
+  +truth_votes = U.if_lazy(U32, String.is_empty(tid), _ => 0, _ => U.count_votes_choice(votes, round, tid, 0))
+  +all_fooled = Bool.and(U32.is_gt(total_votes, 0), U32.is_zero(truth_votes))
   J.obj(with_image_field(p, [
     J.field_bool("is_double", is_dbl),
     J.field_str("prompt", U.prompt_text(p, lang)),
     J.field_str("truth_text", t1),
     J.field_str("truth_text2", t2),
+    J.field_bool("all_fooled", all_fooled),
     J.field("options", J.arr(render_reveal_opts_json(round_es, votes, players, round, lang)))
   ]))
 

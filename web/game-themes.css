@@ -12271,7 +12271,7 @@ body.role-tv[data-game="vibe_scale"] .vs-dial-svg {
 }
 
 body.role-tv[data-game="vibe_scale"] .spectrum-wrap {
-  padding-block-end: 2.3rem !important;
+  padding-block-end: 2.3rem;
 }
 
 body.role-tv[data-game="vibe_scale"] .standings-list {
@@ -13816,4 +13816,306 @@ body.role-tv[data-game="doodle_duel"] .dd-corner-challenger .reveal-chomp-row {
 
 .maraton-stars .ui-icon-star.is-filled polygon {
   fill: currentColor;
+}
+
+/* ================================================================== */
+/* v9.3.0: Classic Pack Overhaul & Global Stage Fix                   */
+/* (Clean cascade overrides, crisp opaque/alpha fills only)           */
+/* ================================================================== */
+
+/* 1. Un-occlude .stage-bg stage JPGs & repeating SVG textures across all games */
+body[data-game] {
+  background: transparent;
+  background-color: transparent;
+}
+
+/* 2. Restore dark pill backing on fullscreen canvas clear buttons & eraser state */
+body.role-player #app .draw-fs-top .draw-clear-layer-btn,
+body.role-player #app .draw-fs-top .draw-clear-all-btn {
+  background: rgba(15, 19, 32, 0.88);
+  color: #f6f1e7;
+  border: 1.5px solid rgba(246, 241, 231, 0.28);
+  border-radius: 999px;
+  min-block-size: 38px;
+  min-inline-size: 38px;
+  padding-inline: 0.55rem;
+}
+
+body.role-player #app .draw-fs-top .draw-clear-layer-btn:disabled,
+body.role-player #app .draw-fs-top .draw-clear-all-btn:disabled {
+  background: rgba(15, 19, 32, 0.52);
+  color: rgba(246, 241, 231, 0.58);
+}
+
+body.role-player #app .draw-eraser-btn.is-active {
+  background: #facc15;
+  color: #11100f;
+  border-color: #11100f;
+}
+
+.draw-fs-tools {
+  gap: 0.22rem;
+  padding-inline: 0.25rem;
+  flex-wrap: nowrap;
+}
+
+.draw-fs-tools .draw-layer-btn.is-fs-btn {
+  padding-inline: 0.42rem;
+  font-size: 0.72rem;
+}
+
+.draw-fs-tools .draw-eraser-btn.is-fs-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-inline-size: 38px;
+  min-block-size: 38px;
+  padding: 0.22rem 0.32rem;
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.draw-fs-tools .draw-eraser-btn.is-fs-btn .draw-btn-label-fs {
+  font-size: 0.58rem;
+  line-height: 1;
+}
+
+.draw-fs-tools .draw-undo-btn.is-fs-btn,
+.draw-fs-tools .draw-flip-btn.is-fs-btn {
+  min-inline-size: 38px;
+  padding: 0.22rem 0.28rem;
+}
+
+.draw-fs-blank-err {
+  position: absolute;
+  inset-block-end: 1.1rem;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.vs-fs-scale-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.26rem 0.72rem;
+  margin: 0 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 19, 32, 0.88);
+  color: #f6f1e7;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 1.5px solid rgba(250, 204, 21, 0.45);
+  z-index: 26;
+}
+
+.vs-fs-scale-ribbon .vs-ribbon-target {
+  color: #facc15;
+  white-space: nowrap;
+}
+
+.vs-fs-scale-ribbon .vs-ribbon-end {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-inline-size: 36%;
+}
+
+/* 3. Dim OST pack selector when music is muted */
+#tv-music-pack-btn[data-muted="1"],
+#tv-lobby-music-pack-btn[data-muted="1"] {
+  opacity: 0.55;
+}
+
+/* 4. Host quip bubble spacing & remove orphaned speech tail */
+.host-quip-bubble {
+  margin-block-end: 10px;
+}
+
+.host-quip-bubble::before {
+  content: none;
+  display: none;
+}
+
+/* 5. Quip Clash — clay cards, calm tilt, equalized heights, Last Lash self-pick */
+body.role-tv[data-game="quip_clash"] .qc-arena .qc-placard {
+  border-radius: 20px;
+}
+
+body.role-tv[data-game="quip_clash"] .qc-placard::before,
+body.role-tv[data-game="quip_clash"] .qc-placard::after {
+  content: none;
+  display: none;
+}
+
+body.role-tv[data-game="quip_clash"] .qc-duel-row {
+  align-items: stretch;
+}
+
+body.role-tv[data-game="quip_clash"] .qc-duel-row > .qc-placard:first-child {
+  transform: rotate(-1.2deg);
+}
+
+body.role-tv[data-game="quip_clash"] .qc-duel-row > .qc-placard:last-child {
+  transform: rotate(1.2deg);
+}
+
+body.role-tv[data-game="quip_clash"] .qc-duel-row > .qc-placard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.qc-char-count {
+  align-self: flex-end;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.ll-medal-btn.is-mine {
+  opacity: 0.58;
+  border-style: dashed;
+}
+
+/* 6. Bluffalo — centered fooled banner & compact unclipped 3-col reveal tiles */
+body.role-tv[data-game="bluffalo"] .bf-studio {
+  gap: 0.28rem;
+  padding-block-end: 68px;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-studio > .badge-row {
+  justify-content: center;
+  margin-block: 0 6px;
+  position: relative;
+  z-index: 4;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tiles-grid {
+  row-gap: 10px;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile {
+  min-block-size: 76px;
+  max-block-size: none;
+  gap: 0.14rem;
+  padding: 0.36rem 0.62rem;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .option-text {
+  font-size: clamp(0.98rem, 1.65vw, 1.24rem);
+  margin: 0;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .bf-meta-note {
+  font-size: 0.72rem;
+  line-height: 1.15;
+  margin-block-start: 1px;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .reveal-chomp-row {
+  height: 38px;
+  max-height: 40px;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-studio .host-quip-bubble {
+  position: relative;
+  z-index: 6;
+  margin-block: 4px 10px;
+}
+
+/* 7. Doodle Duel — clean corner cards, matching sprite heights, burst, vote fills, shake */
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger,
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ.is-winner,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger.is-winner {
+  box-shadow: none;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ .dd-fighter-stage,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger .dd-fighter-stage {
+  min-block-size: 185px;
+  max-block-size: 212px;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-ring .dd-matchup .option-card .dd-card-burst {
+  inset-block-start: -24px;
+  inset-inline-end: 8px;
+  inset-inline-start: auto;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger .dd-vote-fill.is-win {
+  background: linear-gradient(90deg, #ff3e6c, #facc15);
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ .dd-vote-fill.is-win {
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+}
+
+.dd-ko-label {
+  inset-block-start: -4%;
+  inset-inline-start: 72%;
+}
+
+@keyframes ddImpactShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-0.4deg); }
+  45% { transform: translateX(5px) rotate(0.4deg); }
+  70% { transform: translateX(-3px); }
+}
+
+.dd-ring.is-impact-shake {
+  animation: ddImpactShake 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-ring.is-impact-shake {
+    animation: none;
+  }
+}
+
+/* 8. Vibe Scale — roomy auto-fit chomp grid, dial height, cast-bar clearance, +/- slider row */
+body.role-tv[data-game="vibe_scale"] .vs-lab,
+body.role-tv[data-game="vibe_scale"] .vs-lab.vs-clipboard {
+  padding-block-end: 78px;
+}
+
+body.role-tv[data-game="vibe_scale"] .vs-dial-svg {
+  max-block-size: 132px;
+}
+
+body.role-tv[data-game="vibe_scale"] .vs-chomp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  inline-size: 100%;
+  max-inline-size: 980px;
+  margin-inline: auto;
+  gap: 0.6rem;
+}
+
+body.role-tv[data-game="vibe_scale"] .vs-chomp-grid .chomp-nameplate {
+  padding: 4px 10px;
+  gap: 6px;
+}
+
+.vs-slider-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vs-step-btn {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1;
+  border-radius: 999px;
 }
