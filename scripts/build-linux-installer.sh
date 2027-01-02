@@ -68,7 +68,7 @@ mkdir -p "$PKG_DIR"
 cp -a "$BIN" "$PKG_DIR/party-server"
 cp -a "$ROOT_DIR/src" "$PKG_DIR/src"
 cp -a "$ROOT_DIR/web" "$PKG_DIR/web"
-mkdir -p "$PKG_DIR/custom_packs/media"
+mkdir -p "$PKG_DIR/custom_packs/media" "$PKG_DIR/data"
 touch "$PKG_DIR/custom_packs/media/.gitkeep"
 if [ -f "$ROOT_DIR/custom_packs/packs.json" ]; then
   cp -a "$ROOT_DIR/custom_packs/packs.json" "$PKG_DIR/custom_packs/packs.json"
@@ -151,7 +151,7 @@ echo "Extracting Party Pack Bend into ${TARGET_PARENT}/party-pack-bend ..."
 tail -n +"$ARCHIVE_LINE" "$0" | tar -xzf - -C "$TARGET_PARENT"
 
 DEST="${TARGET_PARENT}/party-pack-bend"
-mkdir -p "$DEST/custom_packs/media"
+mkdir -p "$DEST/custom_packs/media" "$DEST/data"
 chmod +x "$DEST/party-server" "$DEST/run.sh" "$DEST/install-linux.sh" "$DEST/install-ubuntu.sh"
 
 if command -v ldd >/dev/null 2>&1; then

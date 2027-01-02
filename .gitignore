@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 .bend-cache/
 .DS_Store
+data/maraton_autosave.json

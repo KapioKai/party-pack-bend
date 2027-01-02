@@ -591,14 +591,14 @@ def render_view_fm(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>,
         _ => render_vote_view(prompts, entries, votes, kv, players, lang, is_tv, viewer_id),
         _ => U.if_lazy(String, String.eq(phase, "reveal"),
           _ => render_reveal_view(prompts, entries, votes, kv, players, lang),
-          _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Final Appraisal", "Valuación Final"), U.lang_text(lang, "Market Standings", "Posiciones del Mercado")), U.lang_text(lang, "Flea Market", "Mercado de Curiosidades"))))))
+          _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Final Appraisal", "Valuación Final"), U.lang_text(lang, "Market Standings", "Posiciones del Mercado")), U.lang_text(lang, "Flea Market", "Flea Market"))))))
 
 def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, _round: U32, _total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String) -> String:
   match state:
     case T.GS_FleaMarket{prompts, entries, votes, _, kv}:
       render_view_fm(prompts, entries, votes, kv, players, phase, lang, is_tv, viewer_id)
     case _:
-      U.render_scoreboard(players, U.lang_text(lang, "Flea Market", "Mercado de Curiosidades"), "")
+      U.render_scoreboard(players, U.lang_text(lang, "Flea Market", "Flea Market"), "")
 
 # --- Submission badge ---
 def has_submitted_fm(+entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +phase: String, +pid: String) -> Bool:

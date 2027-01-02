@@ -2403,3 +2403,47 @@
     animation: v7-bubble-float 1100ms var(--ease-out, ease-out) both;
   }
 }
+
+/* ================================================================== */
+/* v8.0: Lobby Vote Glow, Live Dot & Maratón Perspective Map Motion   */
+/* ================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes v8-vote-dot-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.72; }
+  }
+
+  @keyframes v8-leader-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+
+  @keyframes v8-map-card-in {
+    0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes v8-map-burst-pop {
+    0% { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+    65% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .lobby-vote-dot {
+    animation: v8-vote-dot-pulse 1.4s ease-in-out infinite;
+  }
+
+  .game-card.is-vote-leader {
+    animation: v8-leader-bob 1.8s ease-in-out infinite;
+  }
+
+  .maraton-map-overlay[open] .maraton-map-card,
+  .maraton-map-overlay.is-open .maraton-map-card {
+    animation: v8-map-card-in 240ms var(--ease-spring-taste, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+
+  .maraton-map-burst {
+    animation: v8-map-burst-pop 340ms var(--ease-bounce-comic, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+  }
+}
+

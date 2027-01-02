@@ -547,3 +547,20 @@ def Laws.slide_column_clamp_140():
 
 def Laws.slide_sabotage_off_the_charts_telemetry():
   {==}
+
+# --- 18. v8 VIP Remote, Lobby Voting & Maratón Autosave Proofs ---
+
+def Laws.maraton_save_hub_view_norm():
+  {==}
+
+def Laws.maraton_save_drawer_mode_norm():
+  {==}
+
+def Laws.maraton_save_goal_clamp():
+  {==}
+
+def Laws.lobby_game_votes_count_and_lead():
+  {==}
+
+def Laws.maraton_save_upsert_and_cap():
+  {==}

@@ -332,7 +332,7 @@ def render_view_go(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>,
     _ => render_describe(prompts, entries, cursor, kv, players, round, lang, is_tv, viewer_id),
     _ => U.if_lazy(String, String.eq(phase, "reveal"),
       _ => render_reveal(prompts, entries, cursor, kv, players, round, lang),
-      _ => U.render_scoreboard(players, U.lang_text(lang, "Clue Babble", "Charla de Pistas"), U.kv_get(kv, "last_note", ""))
+      _ => U.render_scoreboard(players, U.lang_text(lang, "Clue Babble", "Clue Babble"), U.kv_get(kv, "last_note", ""))
     )
   )
 
@@ -341,7 +341,7 @@ def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, 
     case T.GS_ClueBabble{prompts, entries, _, cursor, kv}:
       render_view_go(prompts, entries, cursor, kv, players, phase, round, lang, is_tv, viewer_id)
     case _:
-      U.render_scoreboard(players, U.lang_text(lang, "Clue Babble", "Charla de Pistas"), "")
+      U.render_scoreboard(players, U.lang_text(lang, "Clue Babble", "Clue Babble"), "")
 
 def has_submitted(state: T.GameState, phase: String, pid: String) -> Bool:
   False{}

@@ -16,6 +16,7 @@ import ./src/games/dream_deck.bend as GDD
 import ./src/games/maraton.bend as GM
 import ./src/games/quip_clash.bend as GQC
 import ./src/custom_packs.bend as CP
+import ./src/maraton_save.bend as MS
 import ./src/ui_audio.bend as AU
 import ./src/engine.bend as Eng
 import ./src/asset_path.bend as AP
@@ -1254,3 +1255,68 @@ def slide_sab_otc_ok() -> Bool:
 
 law slide_sabotage_off_the_charts_telemetry:
   {slide_sab_otc_ok() == True{} : Bool}
+
+# --- 18. v8 VIP Remote, Lobby Voting & Maratón Autosave Laws ---
+
+law maraton_save_hub_view_norm:
+  {L.bool_and_lazy(String.eq(MS.normalize_hub_view("shelf"), "shelf"), _ =>
+   L.bool_and_lazy(String.eq(MS.normalize_hub_view("  SHELF  "), "shelf"), _ =>
+   L.bool_and_lazy(String.eq(MS.normalize_hub_view("wii"), "wii"), _ =>
+   String.eq(MS.normalize_hub_view("carousel"), "wii")))) == True{} : Bool}
+
+law maraton_save_drawer_mode_norm:
+  {L.bool_and_lazy(String.eq(MS.normalize_drawer_mode("open"), "open"), _ =>
+   L.bool_and_lazy(String.eq(MS.normalize_drawer_mode(" CLOSED "), "closed"), _ =>
+   L.bool_and_lazy(String.eq(MS.normalize_drawer_mode("auto"), "auto"), _ =>
+   String.eq(MS.normalize_drawer_mode("invalid"), "auto")))) == True{} : Bool}
+
+law maraton_save_goal_clamp:
+  {L.bool_and_lazy(U32.is_eq(MS.clamp_save_goal(10), 10), _ =>
+   L.bool_and_lazy(U32.is_eq(MS.clamp_save_goal(21), 21), _ =>
+   L.bool_and_lazy(U32.is_eq(MS.clamp_save_goal(42), 42), _ =>
+   L.bool_and_lazy(U32.is_eq(MS.clamp_save_goal(0), 42), _ =>
+   U32.is_eq(MS.clamp_save_goal(99), 42))))) == True{} : Bool}
+
+def sample_game_votes() -> List<&2, T.VoteRec>:
+  [
+    T.VoteItem{"p1", 0, "maraton", 1},
+    T.VoteItem{"p2", 0, "quip_clash", 1},
+    T.VoteItem{"p3", 0, "maraton", 1}
+  ]
+
+def lobby_game_votes_ok() -> Bool:
+  +vs = sample_game_votes()
+  +vs_tie = {([T.VoteItem{"p1", 0, "bluffalo", 1}, T.VoteItem{"p2", 0, "maraton", 1}]) : List<&2, T.VoteRec>}
+  +vs_upd = Eng.upsert_game_vote(vs, "p1", "quip_clash")
+  L.bool_and_lazy(U32.is_eq(Eng.count_game_votes(vs, "maraton"), 2), _ =>
+  L.bool_and_lazy(U32.is_eq(Eng.count_game_votes(vs, "quip_clash"), 1), _ =>
+  L.bool_and_lazy(U32.is_eq(Eng.count_game_votes(vs, "dream_deck"), 0), _ =>
+  L.bool_and_lazy(String.eq(Eng.leading_game(vs, "quip_clash"), "maraton"), _ =>
+  L.bool_and_lazy(String.eq(Eng.leading_game(vs_tie, "maraton"), "maraton"), _ =>
+  L.bool_and_lazy(String.eq(Eng.leading_game(Nil{}, "vibe_scale"), "vibe_scale"), _ =>
+  String.eq(Eng.leading_game(vs_upd, "maraton"), "quip_clash")))))))
+
+law lobby_game_votes_count_and_lead:
+  {lobby_game_votes_ok() == True{} : Bool}
+
+def mk_msave(id: String, rc: String, turn: U32) -> T.MaratonSave:
+  T.MSave{id, rc, 42, turn, 0, "", "en", Nil{}}
+
+def maraton_save_upsert_cap_ok() -> Bool:
+  +s0 = {([
+    mk_msave("a", "AAAA", 1),
+    mk_msave("b", "BBBB", 2),
+    mk_msave("c", "CCCC", 3),
+    mk_msave("d", "DDDD", 4),
+    mk_msave("e", "EEEE", 5)
+  ]) : List<&2, T.MaratonSave>}
+  +s1 = MS.upsert_save(s0, mk_msave("f", "FFFF", 6))
+  +s2 = MS.upsert_save(s1, mk_msave("c2", "CCCC", 9))
+  +s_del = MS.delete_save(s2, "*")
+  L.bool_and_lazy(U32.is_eq(U.list_len_u32(T.MaratonSave, s1), MS.max_saves()), _ =>
+  L.bool_and_lazy(U32.is_eq(U.list_len_u32(T.MaratonSave, s2), MS.max_saves()), _ =>
+  L.bool_and_lazy(String.eq(MS.save_id_of(U.list_get_u32(T.MaratonSave, s2, 0, mk_msave("x", "XXXX", 0))), "c2"), _ =>
+  U32.is_eq(U.list_len_u32(T.MaratonSave, s_del), 0))))
+
+law maraton_save_upsert_and_cap:
+  {maraton_save_upsert_cap_ok() == True{} : Bool}

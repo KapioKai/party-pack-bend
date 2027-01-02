@@ -17,18 +17,18 @@ export const GAME_ORDER = [
 ];
 
 export const GAME_META = {
-  quip_clash:       { icon: 'megaphone',   title_en: 'Quip Clash',       title_es: 'Duelo de Ingenio',        pack: 'Classic', style: 'cartoon',   min: 2, max: 32, desc_en: 'Head-to-head punchlines',       desc_es: 'Chistes frente a frente' },
-  bluffalo:         { icon: 'eye',         title_en: 'Bluffalo',         title_es: 'Búfalo de Mentiras',      pack: 'Classic', style: 'retro70',   min: 2, max: 32, desc_en: 'Bluff weird true trivia',       desc_es: 'Inventa mentiras creíbles' },
-  doodle_duel:      { icon: 'pen_contour', title_en: 'Doodle Duel',      title_es: 'Duelo de Garabatos',      pack: 'Draw',    style: 'comic',     min: 2, max: 32, desc_en: 'Sketch & battle champions',     desc_es: 'Dibuja luchadores locos' },
-  vibe_scale:       { icon: 'palette',     title_en: 'Vibe Scale',       title_es: 'Escala de Vibra',         pack: 'Brain',   style: 'bouncy',    min: 2, max: 32, desc_en: 'Guess the secret spectrum',     desc_es: 'Adivina el número secreto' },
-  slide_sabotage:   { icon: 'slide_deck',  title_en: 'Slide Sabotage',   title_es: 'Sabotaje de Diapositivas',pack: 'Stage',   style: 'broadcast', min: 2, max: 32, desc_en: 'Improv talk with wild slides',  desc_es: 'Expón con diapos sorpresa' },
-  clue_babble:      { icon: 'book',        title_en: 'Clue Babble',      title_es: 'Charla de Pistas',        pack: 'Word',    style: 'hand',      min: 2, max: 32, desc_en: 'Describe with word tiles',      desc_es: 'Da pistas con fichas' },
-  flea_market:      { icon: 'curio',       title_en: 'Flea Market',      title_es: 'Mercado de Curiosidades', pack: 'Pitch',   style: 'circus',    min: 2, max: 32, desc_en: 'Haggle & hype junk items',      desc_es: 'Regatea y vende chácharas' },
-  housemate_chaos:  { icon: 'mask',        title_en: 'Housemate Chaos',  title_es: 'Caos de Roomies',         pack: 'Drama',   style: 'neon',      min: 2, max: 32, desc_en: 'Reality-TV secret traits',      desc_es: 'Drama con rasgos secretos' },
-  sort_sprint:      { icon: 'bolt',        title_en: 'Sort Sprint',      title_es: 'Carrera de Orden',        pack: 'Team',    style: 'arcade',    min: 2, max: 32, desc_en: 'Team timeline ranking',         desc_es: 'Ordena en equipo' },
-  chores_from_hell: { icon: 'fire',        title_en: 'Chores from Hell', title_es: 'Tareas del Caos',         pack: 'Co-op',   style: 'sitcom',    min: 2, max: 32, desc_en: 'Co-op tasks vs. greed',         desc_es: 'Tareas vs. tentación' },
-  dream_deck:       { icon: 'moon',        title_en: 'Dream Deck',       title_es: 'Baraja de Sueños',        pack: 'Story',   style: 'ornate',    min: 2, max: 32, desc_en: 'Poetic clues & dream cards',    desc_es: 'Pistas poéticas y cartas' },
-  maraton:          { icon: 'runner',      title_en: 'Maratón',          title_es: 'Maratón',                 pack: 'Fiesta',  style: 'fiesta',    min: 1, max: 32, desc_en: '42 km trivia race vs Ignorancia', desc_es: 'Carrera trivia 42 km' }
+  quip_clash:       { icon: 'megaphone',   title_en: 'Quip Clash',       title_es: 'Quip Clash',       pack: 'Classic', style: 'cartoon',   min: 2, max: 32, desc_en: 'Head-to-head punchlines',       desc_es: 'Chistes frente a frente' },
+  bluffalo:         { icon: 'eye',         title_en: 'Bluffalo',         title_es: 'Bluffalo',         pack: 'Classic', style: 'retro70',   min: 2, max: 32, desc_en: 'Bluff weird true trivia',       desc_es: 'Inventa mentiras creíbles' },
+  doodle_duel:      { icon: 'pen_contour', title_en: 'Doodle Duel',      title_es: 'Doodle Duel',      pack: 'Draw',    style: 'comic',     min: 2, max: 32, desc_en: 'Sketch & battle champions',     desc_es: 'Dibuja luchadores locos' },
+  vibe_scale:       { icon: 'palette',     title_en: 'Vibe Scale',       title_es: 'Vibe Scale',       pack: 'Brain',   style: 'bouncy',    min: 2, max: 32, desc_en: 'Guess the secret spectrum',     desc_es: 'Adivina el número secreto' },
+  slide_sabotage:   { icon: 'slide_deck',  title_en: 'Slide Sabotage',   title_es: 'Slide Sabotage',   pack: 'Stage',   style: 'broadcast', min: 2, max: 32, desc_en: 'Improv talk with wild slides',  desc_es: 'Expón con diapos sorpresa' },
+  clue_babble:      { icon: 'book',        title_en: 'Clue Babble',      title_es: 'Clue Babble',      pack: 'Word',    style: 'hand',      min: 2, max: 32, desc_en: 'Describe with word tiles',      desc_es: 'Da pistas con fichas' },
+  flea_market:      { icon: 'curio',       title_en: 'Flea Market',      title_es: 'Flea Market',      pack: 'Pitch',   style: 'circus',    min: 2, max: 32, desc_en: 'Haggle & hype junk items',      desc_es: 'Regatea y vende chácharas' },
+  housemate_chaos:  { icon: 'mask',        title_en: 'Housemate Chaos',  title_es: 'Housemate Chaos',  pack: 'Drama',   style: 'neon',      min: 2, max: 32, desc_en: 'Reality-TV secret traits',      desc_es: 'Drama con rasgos secretos' },
+  sort_sprint:      { icon: 'bolt',        title_en: 'Sort Sprint',      title_es: 'Sort Sprint',      pack: 'Team',    style: 'arcade',    min: 2, max: 32, desc_en: 'Team timeline ranking',         desc_es: 'Ordena en equipo' },
+  chores_from_hell: { icon: 'fire',        title_en: 'Chores from Hell', title_es: 'Chores from Hell', pack: 'Co-op',   style: 'sitcom',    min: 2, max: 32, desc_en: 'Co-op tasks vs. greed',         desc_es: 'Tareas vs. tentación' },
+  dream_deck:       { icon: 'moon',        title_en: 'Dream Deck',       title_es: 'Dream Deck',       pack: 'Story',   style: 'ornate',    min: 2, max: 32, desc_en: 'Poetic clues & dream cards',    desc_es: 'Pistas poéticas y cartas' },
+  maraton:          { icon: 'runner',      title_en: 'Maratón',          title_es: 'Maratón',          pack: 'Fiesta',  style: 'fiesta',    min: 1, max: 32, desc_en: '42 km trivia race vs Ignorancia', desc_es: 'Carrera trivia 42 km' }
 };
 
 export const GAME_STYLE_MAP = {
@@ -683,7 +683,34 @@ export const I18N = {
     ssTopCritic: 'Toughest Critic',
     ssSlideMoments: 'Slide Moments',
     ssVoterBreakdown: 'Audience Votes',
-    ssPointsAwarded: 'Points Awarded'
+    ssPointsAwarded: 'Points Awarded',
+    // v8.0.0 — VIP Phone TV Remote, Game Vote & Maratón Map/Autosave
+    vipRemoteTitle: 'TV Remote',
+    remoteViewChannels: 'Channels',
+    remoteViewShelf: 'Shelf',
+    remoteShowQr: 'Show QR',
+    remoteHideQr: 'Hide QR',
+    remotePreviewTv: 'Preview on TV',
+    remoteClosePreview: 'Close Preview',
+    vipOpenVote: 'Open Game Vote',
+    vipCloseVote: 'Close Vote',
+    vipLaunchWinner: 'Start {game}',
+    gameVoteOpenBanner: 'Vote for the next game on your phone',
+    gameVoteCast: 'Vote',
+    gameVoteLeading: 'Leading',
+    gameVoteYourPick: 'Your pick',
+    gameVoteWaiting: 'Votes in: {n}',
+    gameVoteCount: '{n} votes',
+    gameVoteClosedHint: 'Waiting for VIP to pick or open voting',
+    maratonViewMap: 'Map',
+    maratonCloseMap: 'Close Map',
+    maratonAutosaved: 'Saved',
+    maratonResumeBtn: 'Resume Maratón',
+    maratonResumeSummary: 'Saved match: Turn {turn} · {goal} km · Ignorancia {igno} km',
+    maratonNewGameBtn: 'New Match',
+    maratonClearSaveBtn: 'Discard Save',
+    maratonStepBurst: '+{n} KM',
+    maratonIgnoBurst: 'La Ignorancia +{n} KM'
   },
   es: {
     appTitle: 'Party Pack Bend',
@@ -1072,7 +1099,7 @@ export const I18N = {
     studioTimerNormal: 'Normal',
     studioTimerTurbo: 'Turbo',
     studioMixBuiltin: 'Mezclar con mazo oficial',
-    studioQuipFinale: 'Final Ronda 3 de Ingenio',
+    studioQuipFinale: 'Final Ronda 3 de Quip Clash',
     studioMaratonGoal: 'Meta Maratón (km)',
     studioItems: 'Elementos',
     studioAddItem: 'Agregar Elemento',
@@ -1235,7 +1262,34 @@ export const I18N = {
     ssTopCritic: 'Crítico Duro',
     ssSlideMoments: 'Momentos',
     ssVoterBreakdown: 'Votos del Público',
-    ssPointsAwarded: 'Puntos Entregados'
+    ssPointsAwarded: 'Puntos Entregados',
+    // v8.0.0 — Control de TV VIP, Votación y Mapa/Autoguardado de Maratón
+    vipRemoteTitle: 'Control de TV',
+    remoteViewChannels: 'Canales',
+    remoteViewShelf: 'Carrusel',
+    remoteShowQr: 'Mostrar QR',
+    remoteHideQr: 'Ocultar QR',
+    remotePreviewTv: 'Ver en TV',
+    remoteClosePreview: 'Cerrar vista',
+    vipOpenVote: 'Abrir votación',
+    vipCloseVote: 'Cerrar votación',
+    vipLaunchWinner: 'Iniciar {game}',
+    gameVoteOpenBanner: 'Voten por el siguiente juego en su celular',
+    gameVoteCast: 'Votar',
+    gameVoteLeading: 'Va ganando',
+    gameVoteYourPick: 'Tu voto',
+    gameVoteWaiting: 'Votos: {n}',
+    gameVoteCount: '{n} votos',
+    gameVoteClosedHint: 'Esperando a que el VIP elija o abra votación',
+    maratonViewMap: 'Mapa',
+    maratonCloseMap: 'Cerrar mapa',
+    maratonAutosaved: 'Guardado',
+    maratonResumeBtn: 'Retomar Maratón',
+    maratonResumeSummary: 'Partida guardada: Turno {turn} · {goal} km · Ignorancia {igno} km',
+    maratonNewGameBtn: 'Nueva partida',
+    maratonClearSaveBtn: 'Borrar partida',
+    maratonStepBurst: '+{n} KM',
+    maratonIgnoBurst: 'La Ignorancia +{n} KM'
   }
 };
 
@@ -1256,11 +1310,7 @@ export function createTranslator(getLang) {
 
   function gameTitle(id, serverGame) {
     const meta = GAME_META[id];
-    const lang = resolveLang();
-    if (lang === 'es') {
-      return asStr(meta?.title_es || serverGame?.title_es || serverGame?.title_en || meta?.title_en, id);
-    }
-    return asStr(serverGame?.title_en || meta?.title_en, id);
+    return asStr(meta?.title_en || serverGame?.title_en || id);
   }
 
   function minPlayersForGame(id) {

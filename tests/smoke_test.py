@@ -1954,7 +1954,7 @@ def verify_party_assets(base_url: str) -> None:
     if not isinstance(manifest, dict):
         raise VerificationError("/assets/assets_manifest.json root must be a JSON object")
 
-    for key, expected_count in (("games", 10), ("slide_cards", 66), ("avatars", 24)):
+    for key, expected_count in (("games", 12), ("slide_cards", 66), ("avatars", 24)):
         val = manifest.get(key)
         if not isinstance(val, list) or len(val) != expected_count:
             actual = len(val) if isinstance(val, list) else type(val).__name__

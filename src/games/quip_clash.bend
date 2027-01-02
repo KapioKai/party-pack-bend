@@ -737,14 +737,14 @@ def render_view_qc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>,
       _ => render_vote_view(rprompts, entries, votes, players, round, cursor, fmode, is_duet, lang, is_tv, viewer_id),
       _ => U.if_lazy(String, String.eq(phase, "reveal"),
         _ => render_reveal_view(rprompts, entries, votes, kv, players, round, cursor, fmode, is_duet, lang),
-        _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Final Standings", "Posiciones Finales"), U.lang_text(lang, "Round " ++ U32.show(round) ++ " Standings", "Posiciones Ronda " ++ U32.show(round))), U.lang_text(lang, "Quip Clash", "Duelo de Ingenio")))))
+        _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Final Standings", "Posiciones Finales"), U.lang_text(lang, "Round " ++ U32.show(round) ++ " Standings", "Posiciones Ronda " ++ U32.show(round))), U.lang_text(lang, "Quip Clash", "Quip Clash")))))
 
 def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, _total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String) -> String:
   match state:
     case T.GS_QuipClash{prompts, entries, votes, cursor, kv}:
       render_view_qc(prompts, entries, votes, cursor, kv, players, phase, round, lang, is_tv, viewer_id)
     case _:
-      U.render_scoreboard(players, U.lang_text(lang, "Quip Clash", "Duelo de Ingenio"), "")
+      U.render_scoreboard(players, U.lang_text(lang, "Quip Clash", "Quip Clash"), "")
 
 # --- Submission badge check (uses kv "round" and "slot" saved on transitions) ---
 def has_submitted_write(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +round: U32, +pid: String) -> Bool:

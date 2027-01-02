@@ -53,6 +53,7 @@ import { updateClueSpiralWheel } from './js/clue_wheel.js';
 import { playStageTransition, cancelActiveTransition } from './js/transitions.js';
 import { updateRomanColumnWidget } from './js/roman_column.js';
 import { renderTutorialStage, updateTutorialBeat } from './js/tutorial_stage.js';
+import { showMaratonAdvanceOverlay, openMaratonMapManual } from './js/maraton_map.js';
 
 void appendChildSafe;
 void MARATON_CATS;
@@ -93,6 +94,8 @@ void createDrawingWidget;
   const POLL_MS_PAUSED = 1100;
   let tvStage3D = null;
   let resizeRaf = 0;
+  const paletteVarsCache = new Map();
+  const layoutVarsCache = new Map();
 
   function loadHubViewMode() {
     try {
@@ -133,9 +136,13 @@ void createDrawingWidget;
     lastCastKey: '',
     lastRosterSig: '',
     lastPauseSig: '',
+    lastStage3dKey: '',
+    lastMaratonMapKey: '',
+    lastLobbyCtrlSynced: { view: '', drawer: '', preview_game: '' },
     hubViewMode: loadHubViewMode(),
     wiiModalGame: '',
     roomDrawerOpen: null,
+    suppressModalRemoteClose: false,
     prevTvGame: '',
     prevTvPhase: '',
     transitionActive: false,
@@ -741,11 +748,72 @@ void createDrawingWidget;
     playSfx: (name) => AudioEngine.playSfx(name)
   });
 
+  function buildMiniBendState(st) {
+    if (!st || typeof st !== 'object') return '{}';
+    const v = st.view && typeof st.view === 'object' ? st.view : {};
+    const cfg = st.room_config && typeof st.room_config === 'object' ? st.room_config : {};
+    const miniPlayers = asArr(st.players).slice(0, 32).map((p) => ({
+      id: asStr(p && p.id),
+      name: asStr(p && p.name),
+      submitted: Boolean(p && p.submitted)
+    }));
+    const miniView = {
+      prompt: asStr(v.prompt),
+      title: asStr(v.title),
+      clue: asStr(v.clue),
+      secret_word: asStr(v.secret_word),
+      winner_name: asStr(v.winner_name),
+      outcome: asStr(v.outcome),
+      cursor: v.cursor !== undefined ? v.cursor : '',
+      slot: v.slot !== undefined ? v.slot : '',
+      role: v.role !== undefined ? v.role : '',
+      stage: v.stage !== undefined ? v.stage : '',
+      slide_num: v.slide_num !== undefined ? v.slide_num : '',
+      swapped: v.swapped !== undefined ? Boolean(v.swapped) : false,
+      haggled: v.haggled !== undefined ? Boolean(v.haggled) : false,
+      is_presenter: v.is_presenter !== undefined ? Boolean(v.is_presenter) : false,
+      is_assistant: v.is_assistant !== undefined ? Boolean(v.is_assistant) : false,
+      is_storyteller: v.is_storyteller !== undefined ? Boolean(v.is_storyteller) : false,
+      turn: asNum(v.turn, 0),
+      options_shown: Boolean(v.options_shown),
+      elim_idx: asNum(v.elim_idx, -1),
+      can_steal: Boolean(v.can_steal),
+      goal: asNum(v.goal, 42),
+      finale_mode: asStr(v.finale_mode),
+      is_active: Boolean(v.is_active)
+    };
+    if (v.my_task && v.my_task.id !== undefined) {
+      miniView.my_task = { id: v.my_task.id };
+    }
+    const mini = {
+      game_id: asStr(st.game_id, 'lobby'),
+      phase: asStr(st.phase, 'lobby'),
+      round: asNum(st.round, 0),
+      lang: asStr(st.lang, 'en'),
+      timer_ms: asNum(st.timer_ms, 0),
+      timer_total_ms: asNum(st.timer_total_ms, 0),
+      paused: Boolean(st.paused),
+      selected_game: asStr(st.selected_game),
+      room_config: {
+        custom_pack_id: asStr(cfg.custom_pack_id),
+        timer_mode: asStr(cfg.timer_mode),
+        quip_finale_mode: asStr(cfg.quip_finale_mode)
+      },
+      players: miniPlayers,
+      view: miniView
+    };
+    try { return JSON.stringify(mini); } catch { return '{}'; }
+  }
+
   function applyBendWorldPalette(gid) {
     if (!BendUI || typeof BendUI.world_palette_css_vars !== 'function') return;
     try {
       const worldKey = (!gid || gid === 'lobby') ? 'hub' : String(gid);
-      const vars = JSON.parse(BendUI.world_palette_css_vars(worldKey));
+      let vars = paletteVarsCache.get(worldKey);
+      if (!vars) {
+        vars = JSON.parse(BendUI.world_palette_css_vars(worldKey));
+        paletteVarsCache.set(worldKey, vars);
+      }
       const root = document.documentElement.style;
       for (const [k, v] of Object.entries(vars)) root.setProperty(k, String(v));
     } catch {}
@@ -782,7 +850,15 @@ void createDrawingWidget;
 
   function applyBendLayout() {
     try {
-      const vars = JSON.parse(BendUI.layout_css_vars(ROLE === 'tv', window.innerWidth, window.innerHeight));
+      const isTv = ROLE === 'tv';
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cacheKey = `${isTv ? 'tv' : 'p'}|${w}x${h}`;
+      let vars = layoutVarsCache.get(cacheKey);
+      if (!vars) {
+        vars = JSON.parse(BendUI.layout_css_vars(isTv, w, h));
+        layoutVarsCache.set(cacheKey, vars);
+      }
       const root = document.documentElement.style;
       for (const [k, v] of Object.entries(vars)) root.setProperty(k, String(v));
     } catch {}
@@ -793,8 +869,27 @@ void createDrawingWidget;
     }
   }
 
+  function shouldSkipStage3D() {
+    if (prefersReducedMotion()) return true;
+    const cores = typeof navigator !== 'undefined' ? Number(navigator.hardwareConcurrency || 0) : 0;
+    return Boolean(cores > 0 && cores <= 2);
+  }
+
+  function syncStage3DState(st) {
+    if (!tvStage3D || !st) return;
+    const gid = asStr(st.game_id, 'lobby');
+    const ph = asStr(st.phase, 'lobby');
+    const key = `${gid}|${ph}|${asNum(st.round, 0)}|${st.paused ? 1 : 0}|${window.innerWidth}x${window.innerHeight}`;
+    if (key === app.lastStage3dKey) return;
+    app.lastStage3dKey = key;
+    try {
+      tvStage3D.update(BendUI.scene3d_state(buildMiniBendState(st), window.innerWidth, window.innerHeight));
+    } catch {}
+  }
+
   async function bootStage3D() {
     if (ROLE !== 'tv') return;
+    if (shouldSkipStage3D()) return;
     const canvas = document.getElementById('tv-3d-stage');
     if (!canvas) return;
     try {
@@ -802,9 +897,8 @@ void createDrawingWidget;
       if (mod && typeof mod.initStage3D === 'function') {
         tvStage3D = mod.initStage3D(canvas);
         tvStage3D.resize(window.innerWidth, window.innerHeight);
-        if (app.rawStateJson) {
-          tvStage3D.update(BendUI.scene3d_state(app.rawStateJson, window.innerWidth, window.innerHeight));
-        }
+        app.lastStage3dKey = '';
+        if (app.state) syncStage3DState(app.state);
       }
     } catch {
       tvStage3D = null;
@@ -949,9 +1043,7 @@ void createDrawingWidget;
       nextDelay = getAdaptivePollDelay(data);
       updateTimerInPlace(data);
       if (ROLE === 'tv') {
-        if (tvStage3D) {
-          try { tvStage3D.update(BendUI.scene3d_state(rawText, window.innerWidth, window.innerHeight)); } catch {}
-        }
+        syncStage3DState(data);
         handleTvSfxAndVoice(prevState, data);
         renderTV(data);
       } else {
@@ -1184,9 +1276,7 @@ void createDrawingWidget;
     if (phaseKey !== app.lastPhaseEventKey) {
       app.lastPhaseEventKey = phaseKey;
       let speech = '';
-      if (app.rawStateJson) {
-        try { speech = asStr(BendUI.host_speech(app.rawStateJson)); } catch {}
-      }
+      try { speech = asStr(BendUI.host_speech(buildMiniBendState(st))); } catch {}
       const voiceKey = resolveVoiceKey(prev, st, true);
       const dedupToken = `${app.room}|${phaseKey}|${voiceKey}|${app.lang}`;
 
@@ -1221,6 +1311,125 @@ void createDrawingWidget;
   }
 
   /* ------------------------------------------------------------------ */
+  /* 6b. v8 Lobby Remote, Game Vote & Maraton Save Helpers              */
+  /* ------------------------------------------------------------------ */
+  function getLobbyCtrl(st) {
+    const raw = (st && st.lobby_ctrl && typeof st.lobby_ctrl === 'object') ? st.lobby_ctrl : {};
+    const countsRaw = (raw.counts && typeof raw.counts === 'object') ? raw.counts : {};
+    const counts = Object.create(null);
+    for (const [k, val] of Object.entries(countsRaw)) {
+      const n = asNum(val, 0);
+      if (n > 0) counts[asStr(k)] = n;
+    }
+    const view = raw.view === 'shelf' ? 'shelf' : (raw.view === 'wii' ? 'wii' : '');
+    const drawer = (raw.drawer === 'open' || raw.drawer === 'closed' || raw.drawer === 'auto') ? raw.drawer : 'auto';
+    const previewGame = asStr(raw.preview_game);
+    const leaderGame = asStr(raw.leader_game);
+    return {
+      view,
+      preview_game: GAME_META[previewGame] ? previewGame : '',
+      drawer,
+      vote_open: Boolean(raw.vote_open),
+      total_votes: asNum(raw.total_votes, 0),
+      leader_game: GAME_META[leaderGame] ? leaderGame : '',
+      leader_votes: asNum(raw.leader_votes, 0),
+      counts,
+      my_vote: GAME_META[asStr(raw.my_vote)] ? asStr(raw.my_vote) : ''
+    };
+  }
+
+  function getLobbyCtrlSig(st) {
+    const lc = getLobbyCtrl(st);
+    return `${lc.view}|${lc.preview_game}|${lc.drawer}|${lc.vote_open ? 1 : 0}|${lc.leader_game}|${lc.total_votes}`;
+  }
+
+  function getMaratonSave(st) {
+    const raw = (st && st.maraton_save && typeof st.maraton_save === 'object') ? st.maraton_save : null;
+    if (!raw || !raw.has_save) return null;
+    return {
+      has_save: true,
+      save_id: asStr(raw.save_id),
+      turn: asNum(raw.turn, 0),
+      goal: asNum(raw.goal, 42),
+      ignorancia: asNum(raw.ignorancia, asNum(raw.ignorancia_pos, asNum(raw.ignorancia_km, 0))),
+      player_count: asNum(raw.player_count, 0),
+      leader_name: asStr(raw.leader_name),
+      leader_km: asNum(raw.leader_km, 0)
+    };
+  }
+
+  function buildMaratonResumeBanner(st, isVipPhone = false) {
+    const save = getMaratonSave(st);
+    if (!save) return null;
+    const baseSummary = t('maratonResumeSummary', { turn: save.turn + 1, goal: save.goal, igno: save.ignorancia });
+    const leaderPart = save.leader_name ? ` · ${save.leader_name}: ${save.leader_km} km` : '';
+    const summary = `${baseSummary}${leaderPart}`;
+    return el('div', { class: 'maraton-resume-banner', dataset: { saveId: save.save_id || 'latest' } },
+      el('div', { class: 'maraton-resume-info' },
+        el('span', { class: 'maraton-autosave-pill' }, iconLabel('clock', t('maratonAutosaved'), { size: 12 })),
+        el('span', { class: 'maraton-resume-summary', text: summary })
+      ),
+      el('div', { class: 'maraton-resume-actions' },
+        el('button', {
+          type: 'button',
+          class: 'btn btn-primary btn-sm maraton-resume-btn',
+          onClick: (e) => {
+            e.stopPropagation();
+            const m = document.getElementById('wii-channel-modal');
+            if (m && m.open) {
+              app.suppressModalRemoteClose = true;
+              m.close();
+            }
+            sendAction('resume_maraton', { save_id: save.save_id }, { btn: e.currentTarget });
+          }
+        }, iconLabel('next', t('maratonResumeBtn'), { size: 14 })),
+        isVipPhone ? el('button', {
+          type: 'button',
+          class: 'btn btn-ghost btn-sm maraton-discard-btn',
+          onClick: (e) => {
+            e.stopPropagation();
+            sendAction('clear_maraton_save', { save_id: save.save_id }, { btn: e.currentTarget });
+          }
+        }, t('maratonClearSaveBtn')) : null
+      )
+    );
+  }
+
+  function resolveLobbyStartTarget(st, selGid) {
+    const lc = getLobbyCtrl(st);
+    if (lc.vote_open && lc.leader_game && lc.leader_votes > 0) return lc.leader_game;
+    return selGid;
+  }
+
+  function buildTvVoteBanner(st) {
+    const lc = getLobbyCtrl(st);
+    if (!lc.vote_open) return null;
+    const leaderName = lc.leader_game ? gameTitle(lc.leader_game) : '';
+    const msg = lc.total_votes > 0 && leaderName
+      ? `${t('gameVoteOpenBanner')} · ${t('gameVoteWaiting', { n: lc.total_votes })} · ${t('gameVoteLeading')}: ${leaderName}`
+      : `${t('gameVoteOpenBanner')} · ${t('gameVoteWaiting', { n: lc.total_votes })}`;
+    return el('div', { id: 'tv-lobby-vote-banner', class: 'lobby-vote-banner', role: 'status', 'aria-live': 'polite' },
+      el('span', { class: 'lobby-vote-dot', 'aria-hidden': 'true' }),
+      el('span', { class: 'lobby-vote-text', text: msg })
+    );
+  }
+
+  function maybeTriggerMaratonMapOverlay(st) {
+    if (ROLE !== 'tv' || !st) return;
+    const gid = asStr(st.game_id);
+    const ph = asStr(st.phase);
+    const v = st.view || {};
+    if (gid !== 'maraton' || ph !== 'reveal') return;
+    if (asNum(v.steps_moved, 0) <= 0) return;
+    const mapKey = `${app.room}|${asNum(v.turn, 0)}|${asStr(v.outcome)}|${asStr(v.mover_id)}`;
+    if (mapKey === app.lastMaratonMapKey) return;
+    app.lastMaratonMapKey = mapKey;
+    try {
+      showMaratonAdvanceOverlay(st, buildRendererCtx(st, true));
+    } catch {}
+  }
+
+  /* ------------------------------------------------------------------ */
   /* 7. Screen Key Computation (BendUI Anti-Reset Guarantee)            */
   /* ------------------------------------------------------------------ */
   function computeScreenKey(st) {
@@ -1237,14 +1446,29 @@ void createDrawingWidget;
 
     if (ph === 'lobby' || gid === 'lobby') {
       const cfg = st.room_config || {};
+      const lc = getLobbyCtrl(st);
+      const hasSave = getMaratonSave(st) ? 'sv1' : 'sv0';
+      const ctrlSig = `${lc.view}|${lc.preview_game}|${lc.drawer}|${lc.vote_open ? 1 : 0}|${lc.leader_game}|${lc.total_votes}`;
       const cfgSig = `${asStr(cfg.custom_pack_id)}:${asStr(cfg.timer_mode)}:${asStr(cfg.quip_finale_mode)}:${cfg.mix_builtin ? 1 : 0}:${asNum(cfg.maraton_goal, 42)}:${asStr(cfg.group_scaling, 'brackets')}:${asNum(cfg.team_count, 2)}:${asArr(st.players).length >= 9 ? 'lg' : 'sm'}`;
-      if (ROLE === 'tv') return `${app.lang}|tv|lobby|${app.hubViewMode}|${asStr(cfg.group_scaling, 'brackets')}|${asNum(cfg.team_count, 2)}|${asArr(st.players).length >= 9 ? 'lg' : 'sm'}`;
-      return `${app.lang}|player|lobby|${me ? (me.is_vip ? 'vip|' + cfgSig : (me.is_audience ? 'aud|' + cfgSig : 'mem|' + asStr(cfg.group_scaling, 'brackets'))) : 'unjoined'}`;
+      if (ROLE === 'tv') {
+        return `${app.lang}|tv|lobby|${app.hubViewMode}|${hasSave}|${asStr(cfg.group_scaling, 'brackets')}|${asNum(cfg.team_count, 2)}|${asArr(st.players).length >= 9 ? 'lg' : 'sm'}`;
+      }
+      if (me && me.is_vip) {
+        return `${app.lang}|player|lobby|vip|${cfgSig}|${hasSave}`;
+      }
+      const memberVoteSig = lc.vote_open ? 'vo1' : 'vo0';
+      if (me && me.is_audience) {
+        return `${app.lang}|player|lobby|aud|${cfgSig}|${memberVoteSig}`;
+      }
+      if (me) {
+        return `${app.lang}|player|lobby|mem|${asStr(cfg.group_scaling, 'brackets')}|${memberVoteSig}`;
+      }
+      return `${app.lang}|player|lobby|unjoined|${ctrlSig}`;
     }
 
     let baseKey = '';
-    if (ROLE === 'player' && app.rawStateJson) {
-      try { baseKey = asStr(BendUI.screen_key(app.rawStateJson, myPid)); } catch {}
+    if (ROLE === 'player' && st) {
+      try { baseKey = asStr(BendUI.screen_key(buildMiniBendState(st), myPid)); } catch {}
     }
     const parts = baseKey ? [baseKey, ROLE, tutFlag] : [app.lang, ROLE, tutFlag, gid, ph, st.round ?? 0];
     if (ROLE === 'player') {
@@ -1491,7 +1715,7 @@ void createDrawingWidget;
     );
   }
 
-  function buildGameCards(games, selectedGame, onSelect, compactPhone = false) {
+  function buildGameCards(games, selectedGame, onSelect, compactPhone = false, lobbyCtrl = null) {
     const serverList = asArr(games);
     const seen = new Set(serverList.map((g) => asStr(g.id)));
     const list = serverList.length ? [...serverList] : [];
@@ -1501,6 +1725,7 @@ void createDrawingWidget;
         list.push({ id, title_en: m.title_en, title_es: m.title_es, pack: m.pack, min_players: m.min });
       }
     });
+    const lc = lobbyCtrl || { vote_open: false, counts: {}, leader_game: '' };
     const gridCls = compactPhone ? 'games-grid games-grid-phone' : 'game-grid';
     return el('div', { class: gridCls, id: 'live-games-grid' },
       list.slice(0, 12).map((g, i) => {
@@ -1508,6 +1733,8 @@ void createDrawingWidget;
         const meta = GAME_META[id] || { icon: '', desc_en: '', desc_es: '', pack: 'Party', min: 2 };
         const styleKey = GAME_STYLE_MAP[id] || 'cartoon';
         const isSel = id === selectedGame;
+        const voteCount = lc.vote_open ? asNum(lc.counts && lc.counts[id], 0) : 0;
+        const isLeader = Boolean(lc.vote_open && lc.leader_game === id && voteCount > 0);
         const title = gameTitle(id, g);
         const badgeText = id === 'maraton' ? t('newBadge') : genreTag(id);
         const num = String(i + 1).padStart(2, '0');
@@ -1521,10 +1748,15 @@ void createDrawingWidget;
             if (!artImg.dataset.fellBackLocal) { artImg.dataset.fellBackLocal = '1'; artImg.setAttribute('src', localFallback); }
           }, { once: true });
         }
+        const voteBadge = el('span', {
+          class: 'tile-vote-badge',
+          hidden: voteCount <= 0,
+          text: voteCount > 0 ? String(voteCount) : ''
+        });
         if (cardUrl) {
           return el('button', {
             type: 'button',
-            class: `game-card as-press has-art ${isSel ? 'selected is-selected' : ''}`.trim(),
+            class: `game-card as-press has-art ${isSel ? 'selected is-selected' : ''} ${isLeader ? 'is-vote-leader' : ''}`.trim(),
             dataset: { gameId: id, game: id, style: styleKey },
             'aria-pressed': isSel ? 'true' : 'false',
             onClick: () => onSelect(id)
@@ -1532,7 +1764,8 @@ void createDrawingWidget;
             el('div', { class: 'game-card-media' },
               artImg,
               el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: num }),
-              el('span', { class: `game-card-badge ${id === 'maraton' ? 'is-new' : ''}`.trim(), text: badgeText })
+              el('span', { class: `game-card-badge ${id === 'maraton' ? 'is-new' : ''}`.trim(), text: badgeText }),
+              voteBadge
             ),
             el('div', { class: 'game-card-body' },
               el('div', { class: 'game-card-title', text: title }),
@@ -1542,7 +1775,7 @@ void createDrawingWidget;
         }
         return el('button', {
           type: 'button',
-          class: `game-card as-press ${isSel ? 'selected is-selected' : ''}`.trim(),
+          class: `game-card as-press ${isSel ? 'selected is-selected' : ''} ${isLeader ? 'is-vote-leader' : ''}`.trim(),
           dataset: { gameId: id, game: id, style: styleKey },
           'aria-pressed': isSel ? 'true' : 'false',
           onClick: () => onSelect(id)
@@ -1550,7 +1783,8 @@ void createDrawingWidget;
           el('div', { class: 'game-card-head' },
             el('span', { class: 'game-card-icon-box', 'aria-hidden': 'true' }, gameIconSvg(id)),
             el('span', { class: `game-card-badge ${id === 'maraton' ? 'is-new' : ''}`.trim(), text: badgeText }),
-            el('span', { class: 'game-index-tag', dataset: { num }, text: num })
+            el('span', { class: 'game-index-tag', dataset: { num }, text: num }),
+            voteBadge
           ),
           el('div', { class: 'game-card-body' },
             el('div', { class: 'game-card-title', text: title }),
@@ -2051,8 +2285,9 @@ void createDrawingWidget;
     const angle = vibeAngle(value, minS, maxS);
     const needle = svgNode.querySelector('.vs-dial-needle');
     if (needle) {
-      needle.setAttribute('transform', `rotate(${angle.toFixed(1)} 160 152)`);
-      needle.dataset.angle = angle.toFixed(1);
+      needle.setAttribute('transform', `rotate(${angle.toFixed(2)})`);
+      needle.dataset.angle = angle.toFixed(2);
+      needle.dataset.value = String(value);
       if (opts && typeof opts.trembling === 'boolean') {
         needle.classList.toggle('is-trembling', opts.trembling);
       }
@@ -2082,14 +2317,16 @@ void createDrawingWidget;
     const brassGradId = 'vs-brass-pin-grad';
 
     // Crisp major/minor ticks along the chalk arc
-    const majorCount = maxS === 100 ? 4 : Math.min(9, Math.max(2, maxS - minS));
-    const totalTicks = maxS === 100 ? 20 : majorCount;
+    const span = Math.max(1, maxS - minS);
+    const isHundredScale = maxS === 100 && minS === 0;
+    const majorCount = isHundredScale ? 4 : Math.min(9, Math.max(2, span));
+    const totalTicks = isHundredScale ? 20 : majorCount;
     const ticks = [];
     const labels = [];
     for (let i = 0; i <= totalTicks; i++) {
       const frac = i / totalTicks;
       const deg = -86 + frac * 172;
-      const isMajor = maxS === 100 ? (i % 5 === 0) : (i === 0 || i === totalTicks || i === Math.floor(totalTicks / 2) || totalTicks <= 10);
+      const isMajor = isHundredScale ? (i % 5 === 0) : true;
       const rIn = isMajor ? r - 20 : r - 13;
       const rOut = r - 6;
       const [x1, y1] = polar(deg, rIn);
@@ -2101,15 +2338,16 @@ void createDrawingWidget;
         'stroke-width': isMajor ? 2.8 : 1.5,
         'stroke-linecap': 'round'
       }));
-      if (isMajor && (maxS === 100 || i === 0 || i === totalTicks || i === Math.floor(totalTicks / 2) || i % 3 === 0)) {
-        const valLabel = Math.round(minS + frac * (maxS - minS));
+      const shouldLabel = isHundredScale ? (i % 5 === 0) : (span <= 10 || i === 0 || i === totalTicks || i === Math.floor(totalTicks / 2));
+      if (isMajor && shouldLabel) {
+        const valLabel = Math.round(minS + frac * span);
         const [lx, ly] = polar(deg, r - 35);
         labels.push(svgEl('text', {
           x: lx.toFixed(1), y: (ly + 4).toFixed(1),
           'text-anchor': 'middle',
-          fill: 'rgba(244,247,242,0.88)',
+          fill: 'rgba(244,247,242,0.9)',
           'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
-          'font-size': 12,
+          'font-size': span <= 10 && !isHundredScale ? 11.5 : 12,
           'font-weight': 800
         }, String(valLabel)));
       }
@@ -2184,6 +2422,36 @@ void createDrawingWidget;
       ...labels
     );
 
+    if (opts && Array.isArray(opts.guesses) && opts.guesses.length > 0) {
+      const dotPalette = ['#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#fb923c', '#facc15', '#22d3ee', '#fb7185'];
+      const usedDegs = new Map();
+      opts.guesses.forEach((g, idx) => {
+        const gv = (g && typeof g === 'object') ? (g.value ?? g.guess ?? g.num) : g;
+        if (gv === null || gv === undefined || Number.isNaN(Number(gv))) return;
+        const gDeg = vibeAngle(gv, minS, maxS);
+        const bucket = Math.round(gDeg / 3);
+        const stack = usedDegs.get(bucket) || 0;
+        usedDegs.set(bucket, stack + 1);
+        const dotR = (r + 4) + stack * 7;
+        const [gx, gy] = polar(gDeg, dotR);
+        const fill = (g && typeof g === 'object' && g.color) ? asStr(g.color) : dotPalette[idx % dotPalette.length];
+        const titleText = (g && typeof g === 'object' && (g.player_name || g.name))
+          ? `${asStr(g.player_name || g.name)}: ${gv}`
+          : String(gv);
+        dialChildren.push(
+          svgEl('circle', {
+            class: 'vs-dial-guess-dot',
+            cx: gx.toFixed(1),
+            cy: gy.toFixed(1),
+            r: 5.2,
+            fill,
+            stroke: '#070606',
+            'stroke-width': 2
+          }, svgEl('title', {}, titleText))
+        );
+      });
+    }
+
     if (hasTarget) {
       const [tx, ty] = polar(centerDeg, r + 15);
       dialChildren.push(svgEl('circle', {
@@ -2192,27 +2460,30 @@ void createDrawingWidget;
       }));
     }
 
-    // Needle pivoted directly at (160, 152) to match CSS transform-origin: 160px 152px
+    // Exact nested (0,0) pivot group so NO browser can drift the rotation center
     dialChildren.push(
-      svgEl('g', {
-        class: `vs-dial-needle${isTrembling ? ' is-trembling' : ''}`,
-        transform: `rotate(${angle.toFixed(1)} ${cx} ${cy})`,
-        'data-angle': angle.toFixed(1)
-      },
-        svgEl('g', { class: 'vs-dial-needle-body' },
-          svgEl('polygon', {
-            points: `${cx - 5},${cy} ${cx},${cy - 116} ${cx + 5},${cy}`,
-            fill: '#ff5e4d',
-            stroke: '#070606',
-            'stroke-width': 2.2,
-            'stroke-linejoin': 'round'
-          }),
-          svgEl('line', {
-            x1: cx, y1: cy - 16, x2: cx, y2: cy - 104,
-            stroke: '#fff8ea',
-            'stroke-width': 1.4,
-            opacity: 0.78
-          })
+      svgEl('g', { class: 'vs-dial-pivot', transform: `translate(${cx} ${cy})` },
+        svgEl('g', {
+          class: `vs-dial-needle${isTrembling ? ' is-trembling' : ''}`,
+          transform: `rotate(${angle.toFixed(2)})`,
+          'data-angle': angle.toFixed(2),
+          'data-value': String(value)
+        },
+          svgEl('g', { class: 'vs-dial-needle-body' },
+            svgEl('polygon', {
+              points: '-5,0 0,-116 5,0',
+              fill: '#ff5e4d',
+              stroke: '#070606',
+              'stroke-width': 2.2,
+              'stroke-linejoin': 'round'
+            }),
+            svgEl('line', {
+              x1: 0, y1: -16, x2: 0, y2: -104,
+              stroke: '#fff8ea',
+              'stroke-width': 1.4,
+              opacity: 0.78
+            })
+          )
         )
       ),
       // Brass pivot pin at (160, 152)
@@ -2578,6 +2849,173 @@ void createDrawingWidget;
     }
   }
 
+  function syncTvLobbyFromCtrl(st) {
+    if (ROLE !== 'tv' || !st) return false;
+    const lc = getLobbyCtrl(st);
+    const prev = app.lastLobbyCtrlSynced || { view: '', drawer: '', preview_game: '' };
+    let needLobbyRebuild = false;
+
+    if (lc.view && lc.view !== prev.view) {
+      prev.view = lc.view;
+      if (lc.view !== app.hubViewMode) {
+        app.hubViewMode = saveHubViewMode(lc.view);
+        needLobbyRebuild = true;
+      }
+    }
+
+    if (lc.drawer && lc.drawer !== prev.drawer) {
+      prev.drawer = lc.drawer;
+      const openVal = lc.drawer === 'open' ? true : (lc.drawer === 'closed' ? false : null);
+      app.roomDrawerOpen = openVal;
+      const drawerEl = document.getElementById('tv-room-drawer');
+      if (drawerEl) {
+        applyRoomDrawerState(drawerEl, isRoomDrawerOpen(asArr(st.players).length));
+      }
+    }
+
+    if (lc.preview_game !== prev.preview_game) {
+      prev.preview_game = lc.preview_game;
+      const modal = document.getElementById('wii-channel-modal');
+      if (!lc.preview_game) {
+        if (modal && modal.open) {
+          app.suppressModalRemoteClose = true;
+          modal.close();
+        }
+      } else if (GAME_META[lc.preview_game]) {
+        if (!modal || !modal.open || app.wiiModalGame !== lc.preview_game) {
+          openWiiChannelModal(lc.preview_game, st, true);
+        }
+      }
+    }
+
+    app.lastLobbyCtrlSynced = prev;
+    return needLobbyRebuild;
+  }
+
+  function patchLobbyTileVotes(st) {
+    const lc = getLobbyCtrl(st);
+    const gGrid = document.getElementById('live-games-grid');
+    if (gGrid) {
+      gGrid.querySelectorAll('.game-card').forEach((btn) => {
+        const gid = asStr(btn.dataset.gameId || btn.dataset.game);
+        const count = lc.vote_open ? asNum(lc.counts && lc.counts[gid], 0) : 0;
+        const isLeader = Boolean(lc.vote_open && lc.leader_game === gid && count > 0);
+        btn.classList.toggle('is-vote-leader', isLeader);
+        let badge = btn.querySelector('.tile-vote-badge');
+        if (!badge) {
+          const anchor = btn.querySelector('.game-card-media') || btn.querySelector('.wii-channel-top') || btn.querySelector('.game-card-head') || btn;
+          badge = el('span', { class: 'tile-vote-badge', hidden: true });
+          anchor.appendChild(badge);
+        }
+        badge.hidden = count <= 0;
+        badge.textContent = count > 0 ? String(count) : '';
+      });
+    }
+
+    if (ROLE === 'tv') {
+      const existingBanner = document.getElementById('tv-lobby-vote-banner');
+      const nextBanner = buildTvVoteBanner(st);
+      if (existingBanner && nextBanner) {
+        existingBanner.replaceWith(nextBanner);
+      } else if (existingBanner && !nextBanner) {
+        existingBanner.remove();
+      } else if (!existingBanner && nextBanner) {
+        const shell = document.querySelector('.hub-shell');
+        const header = shell && shell.querySelector('.hub-header');
+        if (header && header.parentNode) {
+          header.insertAdjacentElement('afterend', nextBanner);
+        }
+      }
+    }
+  }
+
+  function patchPhoneRemoteDeck(st, selGid) {
+    const lc = getLobbyCtrl(st);
+    const curView = lc.view || app.hubViewMode || 'wii';
+    const curDrawer = lc.drawer || 'auto';
+    const isDrawerShown = curDrawer === 'open' || (curDrawer === 'auto' && asArr(st.players).length === 0);
+    const isPreviewOpen = Boolean(lc.preview_game);
+    const isVoteOpen = Boolean(lc.vote_open);
+
+    const viewBtn = document.getElementById('remote-view-btn');
+    if (viewBtn) {
+      viewBtn.setAttribute('aria-pressed', curView === 'shelf' ? 'true' : 'false');
+      viewBtn.dataset.nextView = curView === 'shelf' ? 'wii' : 'shelf';
+      replaceChildrenSafe(viewBtn,
+        curView === 'shelf' ? buildGridIconSvg(16) : buildShelfIconSvg(16),
+        el('span', { text: curView === 'shelf' ? t('remoteViewChannels') : t('remoteViewShelf') })
+      );
+    }
+    const drawerBtn = document.getElementById('remote-drawer-btn');
+    if (drawerBtn) {
+      drawerBtn.setAttribute('aria-pressed', isDrawerShown ? 'true' : 'false');
+      drawerBtn.dataset.nextDrawer = isDrawerShown ? 'closed' : 'open';
+      replaceChildrenSafe(drawerBtn,
+        iconSvg(isDrawerShown ? 'close' : 'layers', { size: 16 }),
+        el('span', { text: isDrawerShown ? t('remoteHideQr') : t('remoteShowQr') })
+      );
+    }
+    const previewBtn = document.getElementById('remote-preview-btn');
+    if (previewBtn) {
+      previewBtn.setAttribute('aria-pressed', isPreviewOpen ? 'true' : 'false');
+      previewBtn.dataset.nextPreview = isPreviewOpen ? '' : selGid;
+      replaceChildrenSafe(previewBtn,
+        iconSvg(isPreviewOpen ? 'close' : 'slide_deck', { size: 16 }),
+        el('span', { text: isPreviewOpen ? t('remoteClosePreview') : t('remotePreviewTv') })
+      );
+    }
+    const voteBtn = document.getElementById('remote-vote-btn');
+    if (voteBtn) {
+      voteBtn.classList.toggle('is-active', isVoteOpen);
+      voteBtn.setAttribute('aria-pressed', isVoteOpen ? 'true' : 'false');
+      voteBtn.dataset.nextOpen = isVoteOpen ? '0' : '1';
+      replaceChildrenSafe(voteBtn,
+        iconSvg('star', { size: 16 }),
+        el('span', { text: isVoteOpen ? t('vipCloseVote') : t('vipOpenVote') })
+      );
+    }
+  }
+
+  function patchPhoneVoteGrid(st) {
+    const grid = document.getElementById('phone-vote-games-grid');
+    if (!grid) return;
+    const lc = getLobbyCtrl(st);
+    const totalEl = document.getElementById('phone-vote-total');
+    if (totalEl) {
+      totalEl.textContent = t('gameVoteCount', { n: lc.total_votes });
+    }
+    grid.querySelectorAll('.phone-vote-tile').forEach((btn) => {
+      const gid = asStr(btn.dataset.gameId);
+      const count = asNum(lc.counts && lc.counts[gid], 0);
+      const isMine = lc.my_vote === gid;
+      const isLeader = Boolean(lc.leader_game === gid && count > 0);
+      btn.classList.toggle('is-my-vote', isMine);
+      btn.classList.toggle('is-vote-leader', isLeader);
+      btn.setAttribute('aria-pressed', isMine ? 'true' : 'false');
+      const countBadge = btn.querySelector('.tile-vote-badge');
+      if (countBadge) {
+        countBadge.hidden = count <= 0;
+        countBadge.textContent = count > 0 ? String(count) : '';
+      }
+      const tagEl = btn.querySelector('.phone-vote-status');
+      if (tagEl) {
+        if (isMine && isLeader) {
+          tagEl.textContent = `${t('gameVoteYourPick')} · ${t('gameVoteLeading')}`;
+          tagEl.hidden = false;
+        } else if (isMine) {
+          tagEl.textContent = t('gameVoteYourPick');
+          tagEl.hidden = false;
+        } else if (isLeader) {
+          tagEl.textContent = t('gameVoteLeading');
+          tagEl.hidden = false;
+        } else {
+          tagEl.textContent = '';
+          tagEl.hidden = true;
+        }
+      }
+    });
+  }
+
   function patchLiveAreas(st) {
     const v = st.view || {};
     const gid = asStr(st.game_id);
@@ -2600,14 +3038,22 @@ void createDrawingWidget;
       const players = asArr(st.players);
       const density = playerDensity(players.length);
       const selGid = GAME_META[st.selected_game] ? st.selected_game : 'quip_clash';
-      const minNeeded = minPlayersForGame(selGid);
+      const launchGid = resolveLobbyStartTarget(st, selGid);
+      const minNeeded = minPlayersForGame(launchGid);
       const canStart = players.length >= minNeeded;
+      const lc = getLobbyCtrl(st);
       const me = getMe(st);
       const isVip = Boolean(me && me.is_vip);
       const rosterSig = computeRosterSig(st);
 
       if (ROLE === 'tv') {
         document.body.dataset.hubFocus = selGid;
+        const needRebuild = syncTvLobbyFromCtrl(st);
+        if (needRebuild) {
+          app.lastScreenKey = '';
+          renderTV(st);
+          return;
+        }
         syncRoomDrawerPill(st);
         const dock = document.getElementById('live-players-dock');
         if (dock) dock.dataset.density = density;
@@ -2646,7 +3092,9 @@ void createDrawingWidget;
           pGrid.replaceWith(nextGrid);
           app.lastRosterSig = rosterSig;
         }
-        if (!isVip) {
+        if (isVip) {
+          patchPhoneRemoteDeck(st, selGid);
+        } else {
           const waitCard = document.querySelector('.phone-wait-card');
           if (waitCard && (waitCard.dataset.game !== selGid || waitCard.dataset.lang !== app.lang)) {
             waitCard.dataset.game = selGid;
@@ -2659,10 +3107,12 @@ void createDrawingWidget;
             const pillNode = waitCard.querySelector('.pill-teal');
             if (pillNode) pillNode.textContent = genreTag(selGid);
           }
+          patchPhoneVoteGrid(st);
         }
       }
 
       syncPartyModeBadgeInPlace(st);
+      patchLobbyTileVotes(st);
 
       const pCount = document.getElementById('live-player-count');
       if (pCount) pCount.textContent = `${t('playersJoined')} (${players.length} / 32)`;
@@ -2684,8 +3134,13 @@ void createDrawingWidget;
       }
       const startBtn = document.getElementById('phone-start-btn');
       if (startBtn) {
+        const isVoteLaunch = Boolean(lc.vote_open && lc.leader_game && lc.leader_votes > 0);
         startBtn.disabled = !canStart;
-        startBtn.textContent = canStart ? `${t('startGame')} · ${gameTitle(selGid)}` : t('needMinPlayers', { n: minNeeded });
+        startBtn.classList.toggle('is-vote-leader', isVoteLaunch && canStart);
+        startBtn.dataset.launchGame = launchGid;
+        startBtn.textContent = canStart
+          ? (isVoteLaunch ? `${t('vipLaunchWinner', { game: gameTitle(launchGid) })} (${lc.leader_votes})` : `${t('startGame')} · ${gameTitle(launchGid)}`)
+          : t('needMinPlayers', { n: minNeeded });
       }
       return;
     }
@@ -2856,6 +3311,7 @@ void createDrawingWidget;
         btn.setAttribute('aria-pressed', match ? 'true' : 'false');
       });
       const tc = document.getElementById('maraton-thieves-count'); if (tc) tc.textContent = t('maratonThievesCount', { n: asArr(v.thieves_tried).length });
+      if (ROLE === 'tv' && ph === 'reveal') maybeTriggerMaratonMapOverlay(st);
     }
     if (ROLE === 'tv') updateTvCastBar(st);
   }
@@ -2870,6 +3326,11 @@ void createDrawingWidget;
     const me = getMe(st);
     return {
       st, isTv, gid, ph, v, me, app, t, gameTitle, assetUrl, sendAction,
+      audio: AudioEngine,
+      openMaratonMap: (stateObj) => {
+        const target = stateObj || app.state;
+        try { openMaratonMapManual(target, buildRendererCtx(target, ROLE === 'tv')); } catch {}
+      },
       getBendUI: () => BendUI,
       playSfx: (name) => AudioEngine.playSfx(name),
       isAudioMuted: () => AudioEngine.isMuted(),
@@ -3020,7 +3481,7 @@ void createDrawingWidget;
       } else {
         const voiceKey = resolveVoiceKey(null, st, false);
         let speech = '';
-        if (app.rawStateJson) { try { speech = asStr(BendUI.host_speech(app.rawStateJson)); } catch {} }
+        try { speech = asStr(BendUI.host_speech(buildMiniBendState(st))); } catch {}
         VOICE.playClip(voiceKey, `toggle|${app.lastPhaseEventKey}|${app.lang}|${Date.now()}`, speech, app.lang);
       }
     }
@@ -3602,6 +4063,7 @@ void createDrawingWidget;
     const artUrl = getGameCardArtUrl(selGid);
     const minP = minPlayersForGame(selGid);
     const canStart = asArr(st && st.players).length >= minP;
+    const resumeBanner = selGid === 'maraton' ? buildMaratonResumeBanner(st, false) : null;
     const spotImg = artUrl ? el('img', { id: 'hub-spot-art', class: 'hub-spot-art', src: artUrl, alt: '', decoding: 'sync', loading: 'eager' }) : null;
     if (spotImg && selGid === 'maraton') {
       spotImg.addEventListener('error', () => {
@@ -3618,6 +4080,7 @@ void createDrawingWidget;
           el('span', { class: 'pill pill-teal', text: genreTag(selGid) })
         ),
         el('p', { class: 'hub-spot-desc', id: 'hub-spot-desc', text: gameHook(selGid) }),
+        resumeBanner,
         el('div', { class: `hub-spot-cta ${canStart ? 'is-ready' : ''}`.trim(), id: 'hub-spot-cta', text: canStart ? t('hubStartCue') : t('hubNeedPlayers', { n: minP }) })
       )
     );
@@ -3662,22 +4125,35 @@ void createDrawingWidget;
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
+      const suppressed = app.suppressModalRemoteClose;
+      app.suppressModalRemoteClose = false;
+      const hadGame = Boolean(app.wiiModalGame);
       app.wiiModalGame = '';
+      if (!suppressed && hadGame && ROLE === 'tv' && app.state && (app.state.phase === 'lobby' || app.state.game_id === 'lobby')) {
+        app.lastLobbyCtrlSynced.preview_game = '';
+        sendAction('lobby_remote', { preview_game: '' }, { silent: true });
+      }
     });
     (document.getElementById('app') || document.body).appendChild(dialog);
     return dialog;
   }
 
-  function openWiiChannelModal(id, st) {
+  function openWiiChannelModal(id, st, fromRemote = false) {
     const gid = GAME_META[id] ? id : 'quip_clash';
     app.wiiModalGame = gid;
     const styleKey = GAME_STYLE_MAP[gid] || 'cartoon';
     const artUrl = getGameCardArtUrl(gid);
     const minNeeded = minPlayersForGame(gid);
     const canStart = asArr(st && st.players).length >= minNeeded;
+    const resumeBanner = gid === 'maraton' ? buildMaratonResumeBanner(st, false) : null;
     const dialog = ensureWiiChannelModal();
     dialog.dataset.game = gid;
     dialog.dataset.style = styleKey;
+
+    if (!fromRemote && ROLE === 'tv') {
+      app.lastLobbyCtrlSynced.preview_game = gid;
+      sendAction('lobby_remote', { preview_game: gid }, { silent: true });
+    }
 
     const artImg = artUrl ? el('img', { class: 'wii-modal-art', src: artUrl, alt: '', decoding: 'async' }) : null;
     if (artImg && (gid === 'dream_deck' || gid === 'maraton')) {
@@ -3698,6 +4174,7 @@ void createDrawingWidget;
           ),
           el('div', { class: 'wii-modal-logo', id: 'wii-modal-title' }, buildGameLogoSvg(gid, app.lang)),
           el('p', { class: 'wii-modal-pitch', text: gameHook(gid) }),
+          resumeBanner,
           el('div', { class: `hub-spot-cta wii-modal-cta ${canStart ? 'is-ready' : ''}`.trim(), id: 'wii-modal-cta', text: canStart ? t('hubStartCue') : t('hubNeedPlayers', { n: minNeeded }) }),
           el('div', { class: 'wii-modal-actions' },
             el('button', {
@@ -3725,10 +4202,13 @@ void createDrawingWidget;
     if (backBtn) backBtn.focus();
   }
 
-  function buildLobbyTile(g, i, selGid, variant, onSelect) {
+  function buildLobbyTile(g, i, selGid, variant, onSelect, lobbyCtrl = null) {
     const id = asStr(g.id);
     const styleKey = GAME_STYLE_MAP[id] || 'cartoon';
     const isSel = id === selGid;
+    const lc = lobbyCtrl || { vote_open: false, counts: {}, leader_game: '' };
+    const voteCount = lc.vote_open ? asNum(lc.counts && lc.counts[id], 0) : 0;
+    const isLeader = Boolean(lc.vote_open && lc.leader_game === id && voteCount > 0);
     const title = gameTitle(id, g);
     const num = String(i + 1).padStart(2, '0');
     const cardUrl = getGameCardArtUrl(id);
@@ -3739,7 +4219,7 @@ void createDrawingWidget;
         if (!artImg.dataset.fellBackLocal) { artImg.dataset.fellBackLocal = '1'; artImg.setAttribute('src', localFallback); }
       }, { once: true });
     }
-    const cls = `game-card as-press has-art ${variant === 'wii' ? 'wii-channel-tile' : 'shelf-tile'} ${isSel ? 'selected is-selected' : ''}`.trim();
+    const cls = `game-card as-press has-art ${variant === 'wii' ? 'wii-channel-tile' : 'shelf-tile'} ${isSel ? 'selected is-selected' : ''} ${isLeader ? 'is-vote-leader' : ''}`.trim();
     return el('button', {
       type: 'button',
       class: cls,
@@ -3750,6 +4230,7 @@ void createDrawingWidget;
       artImg,
       el('div', { class: 'wii-channel-top' },
         el('span', { class: 'game-index-tag game-index-overlay', dataset: { num }, text: num }),
+        el('span', { class: 'tile-vote-badge', hidden: voteCount <= 0, text: voteCount > 0 ? String(voteCount) : '' }),
         id === 'maraton' ? el('span', { class: 'game-card-badge is-new', text: t('newBadge') }) : null
       ),
       el('div', { class: 'game-card-body wii-channel-plaque' },
@@ -3760,16 +4241,18 @@ void createDrawingWidget;
 
   function buildWiiChannelsGrid(games, selGid, st) {
     const list = normalizeLobbyGames(games);
+    const lc = getLobbyCtrl(st);
     return el('div', { class: 'game-grid wii-channels-grid', id: 'live-games-grid' },
       list.map((g, i) => buildLobbyTile(g, i, selGid, 'wii', (id) => {
         sendAction('select_game', { game: id });
-        openWiiChannelModal(id, app.state || st);
-      }))
+        openWiiChannelModal(id, app.state || st, false);
+      }, lc))
     );
   }
 
   function buildShelfView(games, selGid, st) {
     const list = normalizeLobbyGames(games);
+    const lc = getLobbyCtrl(st);
     const stepGame = (delta) => {
       const curId = asStr((app.state && app.state.selected_game) || selGid);
       const idx = Math.max(0, list.findIndex((g) => asStr(g.id) === curId));
@@ -3793,7 +4276,7 @@ void createDrawingWidget;
           onClick: () => stepGame(-1)
         }, buildChevronSvg('left', 22)),
         el('div', { class: 'game-grid shelf-rail', id: 'live-games-grid' },
-          list.map((g, i) => buildLobbyTile(g, i, selGid, 'shelf', (id) => sendAction('select_game', { game: id })))
+          list.map((g, i) => buildLobbyTile(g, i, selGid, 'shelf', (id) => sendAction('select_game', { game: id }), lc))
         ),
         el('button', {
           type: 'button',
@@ -3833,6 +4316,9 @@ void createDrawingWidget;
             const nextOpen = !isRoomDrawerOpen(asArr(app.state && app.state.players).length);
             app.roomDrawerOpen = nextOpen;
             applyRoomDrawerState(drawer, nextOpen);
+            const drawerState = nextOpen ? 'open' : 'closed';
+            app.lastLobbyCtrlSynced.drawer = drawerState;
+            sendAction('lobby_remote', { drawer: drawerState }, { silent: true });
           }
         })
       ),
@@ -3874,13 +4360,21 @@ void createDrawingWidget;
     document.body.dataset.phase = curPhase;
     applyBendWorldPalette(isLobby ? 'hub' : gid);
     if (isLobby) {
+      const lc = getLobbyCtrl(st);
+      if (lc.view && lc.view !== app.lastLobbyCtrlSynced.view) {
+        app.lastLobbyCtrlSynced.view = lc.view;
+        app.hubViewMode = saveHubViewMode(lc.view);
+      }
       document.body.dataset.hubFocus = selGid;
       document.body.dataset.hubView = app.hubViewMode;
     } else {
       delete document.body.dataset.hubFocus;
       delete document.body.dataset.hubView;
       const openModal = document.getElementById('wii-channel-modal');
-      if (openModal && openModal.open) openModal.close();
+      if (openModal && openModal.open) {
+        app.suppressModalRemoteClose = true;
+        openModal.close();
+      }
     }
     updateTvWorldScenery(curGame, curPhase);
     updateTvCastBar(st);
@@ -3912,6 +4406,7 @@ void createDrawingWidget;
     if (key === app.lastScreenKey) {
       if (!app.transitionActive) triggerStageStinger(gid, ph, st);
       patchLiveAreas(st);
+      if (!isLobby && gid === 'maraton' && ph === 'reveal') maybeTriggerMaratonMapOverlay(st);
       return;
     }
     const prevGame = app.prevTvGame;
@@ -3951,9 +4446,15 @@ void createDrawingWidget;
           class: 'btn btn-chip btn-secondary hub-view-toggle',
           'aria-pressed': isShelf ? 'true' : 'false',
           onClick: () => {
-            app.hubViewMode = saveHubViewMode(app.hubViewMode === 'shelf' ? 'wii' : 'shelf');
+            const nextView = app.hubViewMode === 'shelf' ? 'wii' : 'shelf';
+            app.hubViewMode = saveHubViewMode(nextView);
+            app.lastLobbyCtrlSynced.view = nextView;
             const m = document.getElementById('wii-channel-modal');
-            if (m && m.open) m.close();
+            if (m && m.open) {
+              app.suppressModalRemoteClose = true;
+              m.close();
+            }
+            sendAction('lobby_remote', { view: nextView, preview_game: '' }, { silent: true });
             if (app.state) {
               app.lastScreenKey = '';
               renderTV(app.state);
@@ -3973,6 +4474,7 @@ void createDrawingWidget;
           : null;
         const dockBadges = [partyModeBadge(st), buildScalingModePill(st)].filter(Boolean);
         const drawer = buildRoomFloatDrawer(st, qr, joinUrlDisplay, players, density, lgBanner, dockBadges);
+        const voteBanner = buildTvVoteBanner(st);
         const mainHubView = isShelf
           ? buildShelfView(st.view && st.view.games, selGid, st)
           : buildWiiChannelsGrid(st.view && st.view.games, selGid, st);
@@ -3986,9 +4488,11 @@ void createDrawingWidget;
             ),
             el('div', { class: 'tv-lobby-actions' }, viewBtn, studioBtn, langBtn, audioBtn, musicBtn, voiceBtn)
           ),
+          voteBanner,
           mainHubView,
           drawer
         ));
+        syncTvLobbyFromCtrl(st);
         return;
       }
 
@@ -3998,6 +4502,7 @@ void createDrawingWidget;
       }
       replaceChildrenSafe(main, stageNode);
       syncActiveTvGrids();
+      if (gid === 'maraton' && ph === 'reveal') maybeTriggerMaratonMapOverlay(st);
     };
 
     let playedTransition = false;
@@ -4173,7 +4678,10 @@ void createDrawingWidget;
       const vip = getVip(st);
       const isVip = Boolean(me && me.is_vip);
       const selGid = GAME_META[st.selected_game] ? st.selected_game : 'quip_clash';
-      const minNeeded = minPlayersForGame(selGid);
+      const lc = getLobbyCtrl(st);
+      const launchGid = resolveLobbyStartTarget(st, selGid);
+      const isVoteLaunch = Boolean(lc.vote_open && lc.leader_game && lc.leader_votes > 0);
+      const minNeeded = minPlayersForGame(launchGid);
       const players = asArr(st.players);
       const pCount = players.length;
       const canStart = pCount >= minNeeded;
@@ -4183,16 +4691,91 @@ void createDrawingWidget;
         ? renderLargeGroupBanner(st, { isTv: false, isVip: true, sendAction, t, iconSvg })
         : null;
       const dockBadges = [partyModeBadge(st), buildScalingModePill(st)].filter(Boolean);
+
       if (isVip) {
+        const curView = lc.view || app.hubViewMode || 'wii';
+        const isDrawerShown = lc.drawer === 'open' || (lc.drawer === 'auto' && pCount === 0);
+        const isPreviewOpen = Boolean(lc.preview_game);
+        const isVoteOpen = Boolean(lc.vote_open);
+        const remoteDeck = el('div', { class: 'phone-tv-remote', role: 'group', 'aria-label': t('vipRemoteTitle') },
+          el('div', { class: 'phone-remote-head' },
+            iconSvg('slide_deck', { size: 15 }),
+            el('span', { class: 'phone-remote-title', text: t('vipRemoteTitle') })
+          ),
+          el('div', { class: 'phone-remote-grid' },
+            el('button', {
+              type: 'button',
+              id: 'remote-view-btn',
+              class: 'btn btn-secondary btn-sm phone-remote-btn',
+              'aria-pressed': curView === 'shelf' ? 'true' : 'false',
+              dataset: { nextView: curView === 'shelf' ? 'wii' : 'shelf' },
+              onClick: (e) => {
+                const nextView = e.currentTarget.dataset.nextView || (curView === 'shelf' ? 'wii' : 'shelf');
+                sendAction('lobby_remote', { view: nextView }, { btn: e.currentTarget });
+              }
+            }, curView === 'shelf' ? buildGridIconSvg(16) : buildShelfIconSvg(16), el('span', { text: curView === 'shelf' ? t('remoteViewChannels') : t('remoteViewShelf') })),
+            el('button', {
+              type: 'button',
+              id: 'remote-drawer-btn',
+              class: 'btn btn-secondary btn-sm phone-remote-btn',
+              'aria-pressed': isDrawerShown ? 'true' : 'false',
+              dataset: { nextDrawer: isDrawerShown ? 'closed' : 'open' },
+              onClick: (e) => {
+                const nextDrawer = e.currentTarget.dataset.nextDrawer || (isDrawerShown ? 'closed' : 'open');
+                sendAction('lobby_remote', { drawer: nextDrawer }, { btn: e.currentTarget });
+              }
+            }, iconSvg(isDrawerShown ? 'close' : 'layers', { size: 16 }), el('span', { text: isDrawerShown ? t('remoteHideQr') : t('remoteShowQr') })),
+            el('button', {
+              type: 'button',
+              id: 'remote-preview-btn',
+              class: 'btn btn-secondary btn-sm phone-remote-btn',
+              'aria-pressed': isPreviewOpen ? 'true' : 'false',
+              dataset: { nextPreview: isPreviewOpen ? '' : selGid },
+              onClick: (e) => {
+                const latestLc = getLobbyCtrl(app.state || st);
+                const latestSel = GAME_META[(app.state && app.state.selected_game) || selGid] ? ((app.state && app.state.selected_game) || selGid) : 'quip_clash';
+                const nextPreview = latestLc.preview_game ? '' : latestSel;
+                sendAction('lobby_remote', { preview_game: nextPreview }, { btn: e.currentTarget });
+              }
+            }, iconSvg(isPreviewOpen ? 'close' : 'slide_deck', { size: 16 }), el('span', { text: isPreviewOpen ? t('remoteClosePreview') : t('remotePreviewTv') })),
+            el('button', {
+              type: 'button',
+              id: 'remote-vote-btn',
+              class: `btn btn-secondary btn-sm phone-remote-btn phone-remote-vote-btn ${isVoteOpen ? 'is-active' : ''}`.trim(),
+              'aria-pressed': isVoteOpen ? 'true' : 'false',
+              dataset: { nextOpen: isVoteOpen ? '0' : '1' },
+              onClick: (e) => {
+                const latestLc = getLobbyCtrl(app.state || st);
+                sendAction('toggle_game_vote', { open: !latestLc.vote_open }, { btn: e.currentTarget });
+              }
+            }, iconSvg('star', { size: 16 }), el('span', { text: isVoteOpen ? t('vipCloseVote') : t('vipOpenVote') }))
+          )
+        );
+        const resumeBanner = buildMaratonResumeBanner(st, true);
         replaceChildrenSafe(main,
           el('section', { class: 'card card-amber phone-vip-card' },
             el('div', { class: 'badge-row', style: { justifyContent: 'space-between' } },
               el('span', { class: 'pill pill-amber' }, iconLabel('crown', t('youAreVip'), { size: 14 })),
               el('button', { type: 'button', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }))
             ),
+            remoteDeck,
+            resumeBanner,
             CustomStudio.buildLobbyControls(st, selGid, true, false),
             lgBanner,
-            el('button', { type: 'button', id: 'phone-start-btn', class: 'btn btn-primary btn-xl btn-block', disabled: !canStart, text: canStart ? `${t('startGame')} · ${gameTitle(selGid)}` : t('needMinPlayers', { n: minNeeded }), onClick: (e) => sendAction('start_game', { game: selGid }, { btn: e.currentTarget }) })
+            el('button', {
+              type: 'button',
+              id: 'phone-start-btn',
+              class: `btn btn-primary btn-xl btn-block ${isVoteLaunch && canStart ? 'is-vote-leader' : ''}`.trim(),
+              disabled: !canStart,
+              dataset: { launchGame: launchGid },
+              text: canStart
+                ? (isVoteLaunch ? `${t('vipLaunchWinner', { game: gameTitle(launchGid) })} (${lc.leader_votes})` : `${t('startGame')} · ${gameTitle(launchGid)}`)
+                : t('needMinPlayers', { n: minNeeded }),
+              onClick: (e) => {
+                const target = e.currentTarget.dataset.launchGame || resolveLobbyStartTarget(app.state || st, selGid);
+                sendAction('start_game', { game: target }, { btn: e.currentTarget });
+              }
+            })
           ),
           el('section', { class: 'card hub-player-dock', dataset: { density } },
             el('div', { class: 'hub-dock-head' },
@@ -4203,18 +4786,56 @@ void createDrawingWidget;
           ),
           el('section', { class: 'card' },
             el('h2', { class: 'section-title', text: t('chooseGame') }),
-            buildGameCards(st.view && st.view.games, selGid, (id) => sendAction('select_game', { game: id }), true)
+            buildGameCards(st.view && st.view.games, selGid, (id) => {
+              sendAction('select_game', { game: id });
+              const latestLc = getLobbyCtrl(app.state || st);
+              if (latestLc.preview_game) {
+                sendAction('lobby_remote', { preview_game: id }, { silent: true });
+              }
+            }, true, lc)
           )
         );
       } else {
+        const voteSection = lc.vote_open ? el('section', { class: 'card phone-vote-card' },
+          el('div', { class: 'phone-vote-head' },
+            el('h2', { class: 'section-title', text: t('gameVoteOpenBanner') }),
+            el('span', { id: 'phone-vote-total', class: 'pill pill-teal', text: t('gameVoteCount', { n: lc.total_votes }) })
+          ),
+          el('div', { class: 'phone-vote-games-grid', id: 'phone-vote-games-grid' },
+            normalizeLobbyGames(st.view && st.view.games).map((g) => {
+              const id = asStr(g.id);
+              const count = asNum(lc.counts && lc.counts[id], 0);
+              const isMine = lc.my_vote === id;
+              const isLeader = Boolean(lc.leader_game === id && count > 0);
+              const statusTxt = (isMine && isLeader)
+                ? `${t('gameVoteYourPick')} · ${t('gameVoteLeading')}`
+                : (isMine ? t('gameVoteYourPick') : (isLeader ? t('gameVoteLeading') : ''));
+              return el('button', {
+                type: 'button',
+                class: `phone-vote-tile as-press ${isMine ? 'is-my-vote' : ''} ${isLeader ? 'is-vote-leader' : ''}`.trim(),
+                dataset: { gameId: id, style: GAME_STYLE_MAP[id] || 'cartoon' },
+                'aria-pressed': isMine ? 'true' : 'false',
+                onClick: (e) => sendAction('vote_game', { game: id }, { btn: e.currentTarget })
+              },
+                el('span', { class: 'phone-vote-icon', 'aria-hidden': 'true' }, gameIconSvg(id)),
+                el('span', { class: 'phone-vote-label', text: gameTitle(id, g) }),
+                el('span', { class: 'tile-vote-badge', hidden: count <= 0, text: count > 0 ? String(count) : '' }),
+                el('span', { class: 'phone-vote-status', hidden: !statusTxt, text: statusTxt })
+              );
+            })
+          )
+        ) : null;
+
         replaceChildrenSafe(main,
           el('section', { class: 'card card-accent center-stage phone-wait-card', dataset: { game: selGid, lang: app.lang, style: GAME_STYLE_MAP[selGid] || 'cartoon' } },
             me && me.is_audience ? buildAudienceBlocChip() : null,
             el('div', { class: 'big-emoji' }, gameIconSvg(selGid)),
             el('div', { class: 'phone-wait-logo' }, buildGameLogoSvg(selGid, app.lang)),
             el('span', { class: 'pill pill-teal', text: genreTag(selGid) }),
-            el('p', { class: 'subtitle', id: 'live-wait-vip', text: t('waitForVip', { vip: vip ? vip.name : 'VIP', game: gameTitle(selGid) }) })
+            el('p', { class: 'subtitle', id: 'live-wait-vip', text: t('waitForVip', { vip: vip ? vip.name : 'VIP', game: gameTitle(selGid) }) }),
+            !lc.vote_open ? el('p', { class: 'small-note phone-vote-closed-hint', text: t('gameVoteClosedHint') }) : null
           ),
+          voteSection,
           el('section', { class: 'card hub-player-dock', dataset: { density } },
             el('div', { class: 'hub-dock-head' },
               el('h2', { class: 'section-title', id: 'live-player-count', text: `${t('playersJoined')} (${pCount} / 32)` }),
@@ -4250,7 +4871,14 @@ void createDrawingWidget;
       if (ROLE === 'tv') {
         try { window.PartyAssets.setMuted(AudioEngine.isMuted()); } catch {}
         updateTvBackdrop(app.state);
-        if (app.state) { app.lastScreenKey = ''; renderTV(app.state); }
+        if (app.state) {
+          const isLobbyState = app.state.phase === 'lobby' || app.state.game_id === 'lobby';
+          const alreadyHasTwelveTiles = isLobbyState && document.querySelectorAll('#live-games-grid .game-card').length === 12;
+          if (!alreadyHasTwelveTiles) {
+            app.lastScreenKey = '';
+            renderTV(app.state);
+          }
+        }
       } else {
         if (app.state) {
           updatePhoneTopbar(app.state);

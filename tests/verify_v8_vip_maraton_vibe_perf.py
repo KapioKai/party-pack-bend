@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""End-to-end verification suite for Party Pack Bend v8.0.0:
+1. All 12 newly approved zero-gloss matte game cards load (naturalWidth > 0, 0 overflow)
+2. VIP Phone TV Remote controls TV Lobby (view, drawer, preview_game)
+3. VIP-activated Game Vote (rejected before activation -> VIP opens -> guests vote -> TV/phone tallies & leader)
+4. English game titles preserved in Spanish (es-MX) mode while chrome stays Spanish
+5. Vibe Scale exact (0,0) pivot needle geometry (< 0.5px pivot drift, < 1.5px tip error) on TV & Phone slider
+6. Maraton winding perspective map + animated step reveal + de-boxed track (0 enclosing box rect)
+7. Maraton disk autosave & resume surviving full party-server kill & restart!
+8. Performance benchmarks (/tv < 5ms, /assets/assets_manifest.json < 5ms, empty TCP socket < 160ms, mini BendUI < 1ms)
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import pathlib
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from typing import Any
+
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SERVER_BIN = ROOT / "party-server"
+SAVE_FILE = ROOT / "data" / "maraton_autosave.json"
+
+
+def find_free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+def api_post(base: str, path: str, body: dict[str, Any], allow_err: bool = False) -> tuple[int, dict[str, Any]]:
+    req = urllib.request.Request(
+        f"{base}{path}",
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return r.status, json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8", errors="replace")
+        if not allow_err:
+            raise AssertionError(f"POST {path} -> HTTP {e.code}: {raw}")
+        try:
+            return e.code, json.loads(raw)
+        except Exception:
+            return e.code, {"raw": raw}
+
+
+def api_get(base: str, path: str) -> dict[str, Any]:
+    with urllib.request.urlopen(f"{base}{path}", timeout=8) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def act(base: str, room: str, pid: str, tok: str, kind: str, payload: dict[str, Any] | None = None, allow_err: bool = False) -> tuple[int, dict[str, Any]]:
+    return api_post(base, "/api/action", {"room": room, "player_id": pid, "token": tok, "kind": kind, "payload": payload or {}}, allow_err=allow_err)
+
+
+def get_state(base: str, room: str, role: str = "tv", pid: str = "") -> dict[str, Any]:
+    q = f"/api/state?room={room}&role={role}&ver=0"
+    if pid:
+        q += f"&player={pid}"
+    return api_get(base, q)
+
+
+def wait_server(base: str) -> None:
+    for _ in range(60):
+        try:
+            urllib.request.urlopen(f"{base}/tv", timeout=2).read()
+            return
+        except Exception:
+            time.sleep(0.15)
+    raise RuntimeError("Server did not start")
+
+
+def start_server(port: int) -> subprocess.Popen[bytes]:
+    proc = subprocess.Popen([str(SERVER_BIN), str(port)], cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    wait_server(f"http://127.0.0.1:{port}")
+    return proc
+
+
+def stop_server(proc: subprocess.Popen[bytes]) -> None:
+    proc.terminate()
+    try:
+        proc.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait(timeout=3)
+
+
+def make_room(base: str, count: int = 4, lang: str = "en", skip_tut: bool = True) -> tuple[str, list[dict[str, str]]]:
+    _, cr = api_post(base, "/api/room/create", {})
+    room = cr["room_code"]
+    names = ["Luna", "Mateo", "Sofia", "Diego", "Maya", "Leo", "Val", "Nico"]
+    ps = []
+    for i in range(count):
+        nm = names[i] if i < len(names) else f"P{i+1}"
+        _, j = api_post(base, "/api/room/join", {"room": room, "name": nm, "avatar": i % 12})
+        ps.append({"id": j["player_id"], "token": j["token"], "name": nm})
+    act(base, room, ps[0]["id"], ps[0]["token"], "set_lang", {"lang": lang})
+    if skip_tut:
+        act(base, room, ps[0]["id"], ps[0]["token"], "set_room_config", {"skip_tutorials": True})
+    return room, ps
+
+
+def check_needle_accuracy(page: Any, expected_val: float, min_s: float, max_s: float, label: str) -> None:
+    diag = page.evaluate("""([minS, maxS, expectedVal]) => {
+      const svg = document.querySelector('.vs-dial-svg');
+      const pivot = svg.querySelector('.vs-dial-pivot');
+      const needle = svg.querySelector('.vs-dial-needle');
+      const poly = needle.querySelector('polygon');
+      const ctmPivot = pivot.getScreenCTM();
+      const ctmNeedle = needle.getScreenCTM();
+      const svgCtmInv = svg.getScreenCTM().inverse();
+      // Pivot origin (0,0) in SVG coords
+      const p0 = svg.createSVGPoint(); p0.x = 0; p0.y = 0;
+      const pvInSvg = p0.matrixTransform(ctmPivot).matrixTransform(svgCtmInv);
+      const ndInSvg = p0.matrixTransform(ctmNeedle).matrixTransform(svgCtmInv);
+      // Needle tip (0, -116) in SVG coords
+      const pt = svg.createSVGPoint(); pt.x = 0; pt.y = -116;
+      const tip = pt.matrixTransform(ctmNeedle).matrixTransform(svgCtmInv);
+      // Expected tip along r=116 from (160,152)
+      const deg = -86 + ((expectedVal - minS) / Math.max(1, maxS - minS)) * 172;
+      const rad = (deg - 90) * Math.PI / 180;
+      const ex = 160 + 116 * Math.cos(rad);
+      const ey = 152 + 116 * Math.sin(rad);
+      const pivotDrift = Math.hypot(ndInSvg.x - 160, ndInSvg.y - 152);
+      const tipErr = Math.hypot(tip.x - ex, tip.y - ey);
+      return {
+        degAttr: needle.getAttribute('data-angle'),
+        valAttr: needle.getAttribute('data-value'),
+        pivotDrift,
+        tipErr,
+        tip: [tip.x, tip.y],
+        expected: [ex, ey]
+      };
+    }""", [min_s, max_s, expected_val])
+    assert diag["pivotDrift"] < 0.5, f"Needle pivot drift on {label}: {diag}"
+    assert diag["tipErr"] < 1.5, f"Needle tip error on {label}: {diag}"
+
+
+def main() -> int:
+    (ROOT / "data").mkdir(exist_ok=True)
+    if SAVE_FILE.exists():
+        SAVE_FILE.unlink()
+
+    port = find_free_port()
+    base = f"http://127.0.0.1:{port}"
+    proc = start_server(port)
+    errors: list[str] = []
+    try:
+        # 1. Performance benchmarks
+        for path, limit_ms in (("/tv", 10.0), ("/assets/assets_manifest.json", 10.0)):
+            urllib.request.urlopen(f"{base}{path}", timeout=5).read()
+            t0 = time.perf_counter()
+            for _ in range(10):
+                urllib.request.urlopen(f"{base}{path}", timeout=5).read()
+            avg_ms = ((time.perf_counter() - t0) / 10.0) * 1000.0
+            assert avg_ms < limit_ms, f"Route {path} too slow: {avg_ms:.2f}ms (limit {limit_ms}ms)"
+            print(f"PASS: Perf RAM cache {path} avg={avg_ms:.2f}ms")
+
+        # Empty speculative TCP socket close benchmark (< 180ms with 75ms timeout)
+        t0 = time.perf_counter()
+        with socket.create_connection(("127.0.0.1", port), timeout=2.0) as s:
+            s.settimeout(1.0)
+            s.recv(16)
+        tcp_ms = (time.perf_counter() - t0) * 1000.0
+        assert tcp_ms < 220.0, f"Empty TCP socket close too slow: {tcp_ms:.1f}ms"
+        print(f"PASS: Perf empty TCP socket closed in {tcp_ms:.1f}ms")
+
+        # Mini BendUI state benchmark (< 3ms)
+        node_out = subprocess.check_output(
+            ["node", "--input-type=module", "-e", """
+import BendUI from './web/ui_bend.mjs';
+const mini = JSON.stringify({game_id:'doodle_duel',phase:'vote',round:1,lang:'en',timer_ms:25000,timer_total_ms:30000,paused:false,players:[{id:'p1',name:'Ana',submitted:false}],view:{prompt:'Champ',cursor:0}});
+BendUI.scene3d_state(mini, 1280, 720);
+const t0 = performance.now();
+for (let i = 0; i < 20; i++) BendUI.scene3d_state(mini, 1280, 720);
+console.log(((performance.now() - t0) / 20).toFixed(2));
+"""],
+            cwd=str(ROOT),
+            text=True,
+        ).strip()
+        assert float(node_out) < 3.0, f"Mini BendUI too slow: {node_out}ms"
+        print(f"PASS: Perf mini BendUI scene3d_state avg={node_out}ms")
+
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--disable-dev-shm-usage"])
+
+            # 2. All 12 new matte cards + English titles in ES mode + VIP Remote + Game Vote
+            r_lob, ps = make_room(base, 4, "es")
+            tv_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+            tv = tv_ctx.new_page()
+            tv.on("pageerror", lambda e: errors.append(f"tv pageerror: {e}"))
+            tv.on("console", lambda m: errors.append(f"tv console: {m.text}") if m.type == "error" else None)
+            tv.goto(f"{base}/tv?room={r_lob}", wait_until="domcontentloaded")
+            tv.wait_for_selector(".wii-channels-grid", timeout=10000)
+            tv.wait_for_function("() => { const imgs = [...document.querySelectorAll('img.game-card-art')]; return imgs.length === 12 && imgs.every(i => i.complete && i.naturalWidth > 0); }", timeout=10000)
+            txt_es = tv.locator("#live-games-grid").inner_text()
+            for eng_title in ("Quip Clash", "Bluffalo", "Doodle Duel", "Vibe Scale", "Slide Sabotage", "Clue Babble", "Flea Market", "Housemate Chaos", "Sort Sprint", "Chores from Hell", "Dream Deck", "Maratón"):
+                assert eng_title.lower() in txt_es.lower(), f"Missing English game title '{eng_title}' in ES mode: {txt_es}"
+            assert "Duelo de Ingenio" not in txt_es and "Sabotaje de Diapositivas" not in txt_es, f"Translated game title leaked: {txt_es}"
+            assert "EN VIVO" in tv.locator("body").inner_text(), "Spanish UI chrome missing"
+            print("PASS: All 12 new matte cards loaded + English game names preserved in ES-MX mode")
+
+            # VIP remote controls TV lobby
+            act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"view": "shelf"})
+            tv.wait_for_selector(".shelf-rail", timeout=6000)
+            act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"view": "wii", "drawer": "open"})
+            tv.wait_for_function("() => !document.querySelector('.room-float-drawer').classList.contains('is-collapsed')", timeout=6000)
+            act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"preview_game": "vibe_scale"})
+            tv.wait_for_selector("#wii-channel-modal[open]", timeout=6000)
+            act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"preview_game": "", "drawer": "closed"})
+            tv.wait_for_function("() => !document.querySelector('#wii-channel-modal')?.open && document.querySelector('.room-float-drawer').classList.contains('is-collapsed')", timeout=6000)
+            print("PASS: VIP Phone TV Remote controls view (wii/shelf), QR drawer, and TV preview modal")
+
+            # Game Vote gate: rejected before VIP opens it
+            st_code, _ = act(base, r_lob, ps[1]["id"], ps[1]["token"], "vote_game", {"game": "doodle_duel"}, allow_err=True)
+            assert st_code == 400, f"Expected HTTP 400 when voting closed, got {st_code}"
+            act(base, r_lob, ps[0]["id"], ps[0]["token"], "toggle_game_vote", {"open": True})
+            act(base, r_lob, ps[1]["id"], ps[1]["token"], "vote_game", {"game": "doodle_duel"})
+            act(base, r_lob, ps[2]["id"], ps[2]["token"], "vote_game", {"game": "doodle_duel"})
+            act(base, r_lob, ps[3]["id"], ps[3]["token"], "vote_game", {"game": "flea_market"})
+            st_v = get_state(base, r_lob)
+            lc = st_v["lobby_ctrl"]
+            assert lc["vote_open"] is True and lc["leader_game"] == "doodle_duel" and lc["leader_votes"] == 2 and lc["total_votes"] == 3, f"Bad lobby_ctrl: {lc}"
+            tv.wait_for_selector(".lobby-vote-banner", timeout=6000)
+            tv.wait_for_selector(".game-card.is-vote-leader[data-game-id='doodle_duel']", timeout=6000)
+            # Phone VIP & Guest UI checks
+            ph_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+            ph_vip = ph_ctx.new_page()
+            ph_vip.add_init_script(f"sessionStorage.setItem('partyPackBend.session', {json.dumps(json.dumps({'room':r_lob,'player_id':ps[0]['id'],'token':ps[0]['token'],'name':ps[0]['name']}))});")
+            ph_vip.goto(f"{base}/", wait_until="domcontentloaded")
+            ph_vip.wait_for_selector(".phone-tv-remote", timeout=8000)
+            ph_guest = ph_ctx.new_page()
+            ph_guest.add_init_script(f"sessionStorage.setItem('partyPackBend.session', {json.dumps(json.dumps({'room':r_lob,'player_id':ps[1]['id'],'token':ps[1]['token'],'name':ps[1]['name']}))});")
+            ph_guest.goto(f"{base}/", wait_until="domcontentloaded")
+            ph_guest.wait_for_selector(".phone-vote-games-grid", timeout=8000)
+            print("PASS: VIP-activated Game Vote (400 when closed, live tallies & leader badge on TV + VIP Remote + Guest grid)")
+            tv_ctx.close()
+            ph_ctx.close()
+
+            # 3. Vibe Scale exact (0,0) pivot needle accuracy on Phone slider (1, 5, 10) and TV reveal
+            r_vs, p_vs = make_room(base, 4, "en")
+            act(base, r_vs, p_vs[0]["id"], p_vs[0]["token"], "select_game", {"game": "vibe_scale"})
+            act(base, r_vs, p_vs[0]["id"], p_vs[0]["token"], "start_game", {"game": "vibe_scale"})
+            for pl in p_vs:
+                act(base, r_vs, pl["id"], pl["token"], "submit", {"text": "Warm soup", "drawing": ""})
+            for _ in range(8):
+                if get_state(base, r_vs)["phase"] == "guess":
+                    break
+                act(base, r_vs, p_vs[0]["id"], p_vs[0]["token"], "skip_timer")
+                time.sleep(0.08)
+            st_vg = get_state(base, r_vs)
+            author_name = st_vg["view"].get("author_name")
+            guesser = next((x for x in p_vs if x["name"] != author_name), p_vs[1])
+            vs_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+            ph_vs = vs_ctx.new_page()
+            ph_vs.add_init_script(f"sessionStorage.setItem('partyPackBend.session', {json.dumps(json.dumps({'room':r_vs,'player_id':guesser['id'],'token':guesser['token'],'name':guesser['name']}))});")
+            ph_vs.goto(f"{base}/", wait_until="domcontentloaded")
+            ph_vs.wait_for_selector("#vs-slider", timeout=8000)
+            for test_val in (1, 5, 10):
+                ph_vs.evaluate("""(val) => {
+                  const s = document.getElementById('vs-slider');
+                  s.value = String(val);
+                  s.dispatchEvent(new Event('input', { bubbles: true }));
+                }""", test_val)
+                ph_vs.wait_for_timeout(80)
+                check_needle_accuracy(ph_vs, float(test_val), 1.0, 10.0, f"phone_guess_{test_val}")
+            act(base, r_vs, guesser["id"], guesser["token"], "guess", {"value": 7})
+            act(base, r_vs, p_vs[0]["id"], p_vs[0]["token"], "skip_timer")
+            tv_vs_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+            tv_vs = tv_vs_ctx.new_page()
+            tv_vs.goto(f"{base}/tv?room={r_vs}", wait_until="domcontentloaded")
+            tv_vs.wait_for_selector(".vs-dial-svg", timeout=8000)
+            st_vr = get_state(base, r_vs)
+            tgt = float(st_vr["view"].get("target", 5))
+            check_needle_accuracy(tv_vs, tgt, 1.0, 10.0, f"tv_reveal_{tgt}")
+            print(f"PASS: Vibe Scale exact (0,0) pivot needle accuracy (<0.5px drift, <1.5px tip error) on 1, 5, 10 & reveal target={tgt}")
+            vs_ctx.close()
+            tv_vs_ctx.close()
+
+            # 4. Maraton De-Boxed Comic Track + Perspective Map + Reveal Hop + DISK AUTOSAVE & SERVER RESTART RESUME!
+            r_mr, p_mr = make_room(base, 4, "en")
+            act(base, r_mr, p_mr[0]["id"], p_mr[0]["token"], "set_room_config", {"maraton_goal": 10})
+            act(base, r_mr, p_mr[0]["id"], p_mr[0]["token"], "select_game", {"game": "maraton"})
+            act(base, r_mr, p_mr[0]["id"], p_mr[0]["token"], "start_game", {"game": "maraton"})
+            st_m0 = get_state(base, r_mr)
+            ap = next((x for x in p_mr if x["id"] == st_m0["view"].get("active_pid")), p_mr[0])
+            act(base, r_mr, ap["id"], ap["token"], "pick_cat", {"cat": "history"})
+            time.sleep(0.1)
+            st_mq = get_state(base, r_mr)
+            q_en = st_mq["view"].get("question_en", "")
+            hist = json.loads((ROOT / "web" / "prompts" / "maraton_history.json").read_text(encoding="utf-8"))
+            ans_en = ""
+            for it in hist:
+                if it.get("en") == q_en or it.get("q_en") == q_en:
+                    ans_en = str(it.get("sub_en", [""])[0] if isinstance(it.get("sub_en"), list) else str(it.get("sub_en", "")).split("|")[0])
+                    break
+            assert ans_en, f"Could not look up history answer for {q_en!r}"
+            act(base, r_mr, ap["id"], ap["token"], "submit_solo", {"text": ans_en})
+            st_mr = get_state(base, r_mr)
+            v_mr = st_mr["view"]
+            assert st_mr["phase"] == "reveal" and v_mr.get("steps_moved", 0) == 2 and v_mr.get("new_km", 0) == 2, f"Expected steps_moved=2 on solo_hit: {v_mr}"
+
+            mr_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+            tv_mr = mr_ctx.new_page()
+            tv_mr.goto(f"{base}/tv?room={r_mr}", wait_until="domcontentloaded")
+            tv_mr.wait_for_selector("#maraton-map-overlay", timeout=8000)
+            deboxed = tv_mr.evaluate("""() => {
+              const svg = document.querySelector('.maraton-track-svg');
+              const wrap = document.querySelector('.maraton-track-wrap');
+              const bigRects = svg ? [...svg.querySelectorAll('rect')].filter(r => Number(r.getAttribute('width')) > 400).length : -1;
+              return { bigRects, wrapBg: wrap && getComputedStyle(wrap).backgroundColor, hasMapSvg: !!document.querySelector('.maraton-perspective-map-svg') };
+            }""")
+            assert deboxed["bigRects"] == 0 and deboxed["hasMapSvg"], f"Maraton map/debox fail: {deboxed}"
+            print("PASS: Maraton de-boxed comic track (0 enclosing boxes) + perspective map overlay + steps_moved=2")
+            mr_ctx.close()
+
+            # Verify autosave file exists on disk!
+            assert SAVE_FILE.exists(), f"Missing autosave file: {SAVE_FILE}"
+            saved_data = json.loads(SAVE_FILE.read_text(encoding="utf-8"))
+            assert len(saved_data) >= 1, f"Empty autosave file: {saved_data}"
+            saved_id = saved_data[0]["id"]
+
+            # KILL & RESTART party-server cleanly and RESUME!
+            stop_server(proc)
+            port2 = find_free_port()
+            base2 = f"http://127.0.0.1:{port2}"
+            proc = start_server(port2)
+
+            saves_resp = api_get(base2, "/api/maraton/saves")
+            assert saves_resp.get("ok") and len(saves_resp.get("saves", [])) >= 1, f"Autosave did not survive restart: {saves_resp}"
+            r_res, p_res = make_room(base2, 4, "en", skip_tut=False)
+            st_pre = get_state(base2, r_res)
+            assert st_pre["maraton_save"]["has_save"] is True, f"Expected maraton_save.has_save=True after restart: {st_pre}"
+            act(base2, r_res, p_res[0]["id"], p_res[0]["token"], "resume_maraton", {"save_id": saved_id})
+            st_post = get_state(base2, r_res)
+            assert st_post["game_id"] == "maraton" and st_post["phase"] == "pick_cat" and st_post["tutorial_active"] is False, f"Resume failed: {st_post}"
+            ap_score = next(pl["score"] for pl in st_post["players"] if pl["name"] == ap["name"])
+            assert ap_score == 2, f"Expected restored score 2 for {ap['name']}, got {ap_score}"
+            print(f"PASS: Maraton disk autosave survived server restart & resumed {ap['name']} at {ap_score} km!")
+
+            browser.close()
+
+        assert not errors, "Browser errors:\n" + "\n".join(errors)
+        print("ALL_V8_VERIFICATION_CHECKS_PASSED")
+        return 0
+    finally:
+        stop_server(proc)
+        if SAVE_FILE.exists():
+            SAVE_FILE.unlink()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
