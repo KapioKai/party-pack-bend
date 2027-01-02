@@ -340,7 +340,6 @@ def main() -> int:
             # =================================================================
             if 2 in only:
                 r2, p2 = make_room(base, 4, "es")
-                act(base, r2, p2[0]["id"], p2[0]["token"], "set_room_config", {"maraton_goal": 10})
                 act(base, r2, p2[0]["id"], p2[0]["token"], "select_game", {"game": "maraton"})
                 act(base, r2, p2[0]["id"], p2[0]["token"], "start_game", {"game": "maraton"})
                 st_m0 = get_state(base, r2)
@@ -364,15 +363,21 @@ def main() -> int:
                 pg2.wait_for_timeout(1600)
                 pg2.screenshot(path=str(ART / "v8_still_maraton_deboxed_track.png"))
 
-                # Submit correct solo answer -> auto-opens winding perspective map & hops 2 steps!
+                # Submit correct solo answer -> auto-opens 42-tile perspective map & hops 2 steps!
                 cues2.append((time.monotonic() - t0, "sfx/reveal_sting.mp3", 0.6))
                 act(base, r2, ap["id"], ap["token"], "submit_solo", {"text": ans_en})
                 pg2.wait_for_selector("#maraton-map-overlay", timeout=8000)
                 cues2.append((time.monotonic() - t0 + 0.35, "cue:hop", 0.65))
                 cues2.append((time.monotonic() - t0 + 0.72, "cue:hop", 0.65))
-                pg2.wait_for_timeout(950)
+                pg2.wait_for_selector(".maraton-map-burst-wrap", timeout=5000)
+                pg2.wait_for_timeout(220)
                 pg2.screenshot(path=str(ART / "v8_still_maraton_perspective_map.png"))
-                pg2.wait_for_timeout(2400)
+                pg2.wait_for_timeout(1500)
+                if pg2.locator("#maraton-map-close-btn").count() > 0:
+                    pg2.click("#maraton-map-close-btn")
+                pg2.wait_for_timeout(450)
+                pg2.screenshot(path=str(ART / "v8_still_maraton_reveal_compact.png"))
+                pg2.wait_for_timeout(900)
                 finalize_video(pg2, ctx2, b2, "v8_video_02_maraton_perspective_map_autosave.webm", "music/thinking_groove.mp3", cues2, tmp_dir)
 
             # =================================================================
