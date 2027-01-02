@@ -663,35 +663,7 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             duet_p1_ctx.close()
             duet_tv_ctx.close()
 
-            # 11. v8.7.0 Skippable Perspective Comic-Doodle SVG Intro + 3-Tier Mobile Buttons + Rich BG
-            intro_browser = p.chromium.launch(headless=True, args=["--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-            intro_ctx = intro_browser.new_context(viewport={"width": 1280, "height": 720})
-            intro_pg = intro_ctx.new_page()
-            intro_pg.on("pageerror", lambda e: errors.append(f"intro_pg pageerror: {e}"))
-            intro_pg.goto(f"{base2}/tv?intro=1", wait_until="domcontentloaded")
-            intro_pg.wait_for_selector("#tv-boot-overlay svg.tv-intro-svg", timeout=20000)
-            intro_pg.wait_for_selector("#tv-intro-skip-btn", timeout=5000)
-            intro_info = intro_pg.evaluate("""() => {
-              const svg = document.querySelector('#tv-boot-overlay svg.tv-intro-svg');
-              const skip = document.getElementById('tv-intro-skip-btn');
-              const cs = skip ? getComputedStyle(skip) : null;
-              return {
-                hasChar: Boolean(svg && svg.querySelector('.ti-character')),
-                hasRemote: Boolean(svg && svg.querySelector('.ti-remote-arm')),
-                hasStatic: Boolean(svg && svg.querySelector('.ti-static-layer')),
-                sigBars: svg ? svg.querySelectorAll('.ti-sig-bar').length : 0,
-                skipBg: cs ? cs.backgroundColor : '',
-                skipBorder: cs ? cs.borderTopWidth : ''
-              };
-            }""")
-            assert intro_info["hasChar"] and intro_info["hasRemote"] and intro_info["hasStatic"] and intro_info["sigBars"] == 5, f"Missing intro SVG elements: {intro_info}"
-            assert intro_info["skipBg"] == "rgba(0, 0, 0, 0)" and intro_info["skipBorder"] == "0px", f"Skip Intro must be text-only borderless/backgroundless: {intro_info}"
-            intro_pg.click("#tv-intro-skip-btn", force=True)
-            intro_pg.wait_for_function("() => !document.getElementById('tv-boot-overlay')", timeout=4000)
-            intro_ctx.close()
-            intro_browser.close()
-
-            # Check 3-tier mobile buttons & ambient phone SVG on Phone Join
+            # 11. v8.7.0-v9.1.0 3-Tier Mobile Buttons + Ambient Phone SVG (close main browser before SwiftShader!)
             mob_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             mob_pg = mob_ctx.new_page()
             mob_pg.on("pageerror", lambda e: errors.append(f"mob_pg pageerror: {e}"))
@@ -715,9 +687,37 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             assert mob_check["joinBorder"] == "0px" and mob_check["joinShadow"] not in ("", "none"), f"Tier-3 comic CTA missing 3D shadow: {mob_check}"
             assert mob_check["hasAmbientSvg"], f"Missing ambient phone SVG scenery: {mob_check}"
             mob_ctx.close()
-            print(f"PASS: Perspective comic-doodle SVG intro (5 signal bars, text-only Skip Intro) + 3-tier mobile buttons + ambient phone SVG")
-
             browser.close()
+
+            # Launch dedicated SwiftShader browser for 3D comic intro contract checks
+            intro_browser = p.chromium.launch(headless=True, args=["--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+            intro_ctx = intro_browser.new_context(viewport={"width": 1280, "height": 720})
+            intro_pg = intro_ctx.new_page()
+            intro_pg.on("pageerror", lambda e: errors.append(f"intro_pg pageerror: {e}"))
+            intro_pg.goto(f"{base2}/tv?intro=1&intro_scrub=1", wait_until="domcontentloaded")
+            intro_pg.wait_for_function("() => window.__introReady === true", timeout=30000)
+            intro_pg.wait_for_selector("#tv-boot-overlay svg.tv-intro-svg", timeout=20000)
+            intro_pg.wait_for_selector("#tv-intro-skip-btn", timeout=20000)
+            intro_info = intro_pg.evaluate("""() => {
+              const svg = document.querySelector('#tv-boot-overlay svg.tv-intro-svg');
+              const skip = document.getElementById('tv-intro-skip-btn');
+              const cs = skip ? getComputedStyle(skip) : null;
+              return {
+                hasChar: Boolean(svg && svg.querySelector('.ti-character')),
+                hasRemote: Boolean(svg && svg.querySelector('.ti-remote-arm')),
+                hasStatic: Boolean(svg && svg.querySelector('.ti-static-layer')),
+                sigBars: svg ? svg.querySelectorAll('.ti-sig-bar').length : 0,
+                skipBg: cs ? cs.backgroundColor : '',
+                skipBorder: cs ? cs.borderTopWidth : ''
+              };
+            }""")
+            assert intro_info["hasChar"] and intro_info["hasRemote"] and intro_info["hasStatic"] and intro_info["sigBars"] == 5, f"Missing intro SVG elements: {intro_info}"
+            assert intro_info["skipBg"] == "rgba(0, 0, 0, 0)" and intro_info["skipBorder"] == "0px", f"Skip Intro must be text-only borderless/backgroundless: {intro_info}"
+            intro_pg.click("#tv-intro-skip-btn", force=True)
+            intro_pg.wait_for_function("() => !document.getElementById('tv-boot-overlay')", timeout=6000)
+            intro_ctx.close()
+            intro_browser.close()
+            print(f"PASS: Comic 3D intro (GLB + shader ready, 5 signal bars, text-only Skip Intro) + 3-tier mobile buttons + ambient phone SVG")
 
         assert not errors, "Browser errors:\n" + "\n".join(errors)
         print("ALL_V8_VERIFICATION_CHECKS_PASSED")

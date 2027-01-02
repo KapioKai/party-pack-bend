@@ -97,14 +97,126 @@ def link_obj(obj: bpy.types.Object, col: bpy.types.Collection | None = None) -> 
     return obj
 
 
-def make_box(name: str, size: tuple[float, float, float], loc: tuple[float, float, float], mat: bpy.types.Material, bevel: float = 0.0, segs: int = 2, rot: tuple[float, float, float] = (0, 0, 0), parent: bpy.types.Object | None = None) -> bpy.types.Object:
+def _wrap_face_u(face, uv_layer) -> None:
+    us = [loop[uv_layer].uv.x for loop in face.loops]
+    if max(us) - min(us) > 0.5:
+        for loop in face.loops:
+            if loop[uv_layer].uv.x < 0.5:
+                loop[uv_layer].uv.x += 1.0
+
+
+def apply_box_uvs(bm: bmesh.types.BMesh, scale_size: tuple[float, float, float] | None = None, fit_uv: bool = False) -> None:
+    uv_layer = bm.loops.layers.uv.verify()
+    sx, sy, sz = (scale_size if scale_size else (1.0, 1.0, 1.0))
+    sx = max(sx, 1e-4)
+    sy = max(sy, 1e-4)
+    sz = max(sz, 1e-4)
+    for face in bm.faces:
+        n = face.normal
+        ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+        for loop in face.loops:
+            co = loop.vert.co
+            if ay >= ax and ay >= az:
+                if fit_uv:
+                    u = (co.x / sx) + 0.5
+                    v = (co.z / sz) + 0.5
+                    if n.y < 0:
+                        u = u
+                    else:
+                        u = 1.0 - u
+                else:
+                    u = co.x * 0.55
+                    v = co.z * 0.55
+            elif az >= ax:
+                if fit_uv:
+                    u = (co.x / sx) + 0.5
+                    v = (co.y / sy) + 0.5
+                else:
+                    u = co.x * 0.55
+                    v = co.y * 0.55
+            else:
+                if fit_uv:
+                    u = (co.y / sy) + 0.5
+                    v = (co.z / sz) + 0.5
+                else:
+                    u = co.y * 0.55
+                    v = co.z * 0.55
+            loop[uv_layer].uv = (u, v)
+
+
+def apply_sphere_uvs(bm: bmesh.types.BMesh, radius: float = 1.0) -> None:
+    uv_layer = bm.loops.layers.uv.verify()
+    r = max(radius, 1e-4)
+    for face in bm.faces:
+        for loop in face.loops:
+            co = loop.vert.co
+            ln = max(co.length, 1e-5)
+            u = math.atan2(co.y, co.x) / (2.0 * math.pi) + 0.5
+            v = math.asin(max(-1.0, min(1.0, co.z / ln))) / math.pi + 0.5
+            loop[uv_layer].uv = (u, v)
+        _wrap_face_u(face, uv_layer)
+
+
+def apply_cyl_uvs(bm: bmesh.types.BMesh, r: float, depth: float) -> None:
+    uv_layer = bm.loops.layers.uv.verify()
+    rr = max(r, 1e-4)
+    dd = max(depth, 1e-4)
+    for face in bm.faces:
+        if abs(face.normal.z) > 0.72:
+            for loop in face.loops:
+                co = loop.vert.co
+                loop[uv_layer].uv = (co.x / (2.0 * rr) + 0.5, co.y / (2.0 * rr) + 0.5)
+        else:
+            for loop in face.loops:
+                co = loop.vert.co
+                u = math.atan2(co.y, co.x) / (2.0 * math.pi) + 0.5
+                v = (co.z + dd * 0.5) / dd
+                loop[uv_layer].uv = (u, v)
+            _wrap_face_u(face, uv_layer)
+
+
+def make_uv_quad(name: str, w: float, h: float, loc: tuple[float, float, float], mat: bpy.types.Material, face_neg_y: bool = True, rot: tuple[float, float, float] = (0, 0, 0), parent: bpy.types.Object | None = None) -> bpy.types.Object:
+    """Single upright quad with exact [0..1]x[0..1] UVs facing -Y (or +Y for back wall)."""
+    mesh = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    hw, hh = w * 0.5, h * 0.5
+    if face_neg_y:
+        v0 = bm.verts.new((-hw, 0.0, -hh))
+        v1 = bm.verts.new((hw, 0.0, -hh))
+        v2 = bm.verts.new((hw, 0.0, hh))
+        v3 = bm.verts.new((-hw, 0.0, hh))
+    else:
+        v0 = bm.verts.new((hw, 0.0, -hh))
+        v1 = bm.verts.new((-hw, 0.0, -hh))
+        v2 = bm.verts.new((-hw, 0.0, hh))
+        v3 = bm.verts.new((hw, 0.0, hh))
+    face = bm.faces.new((v0, v1, v2, v3))
+    for loop, uv in zip(face.loops, ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))):
+        loop[uv_layer].uv = uv
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = loc
+    obj.rotation_euler = rot
+    obj.data.materials.append(mat)
+    set_smooth(obj, False)
+    link_obj(obj)
+    if parent:
+        obj.parent = parent
+    return obj
+
+
+def make_box(name: str, size: tuple[float, float, float], loc: tuple[float, float, float], mat: bpy.types.Material, bevel: float = 0.0, segs: int = 2, rot: tuple[float, float, float] = (0, 0, 0), parent: bpy.types.Object | None = None, fit_uv: bool = False) -> bpy.types.Object:
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
     bmesh.ops.scale(bm, vec=size, verts=bm.verts)
     if bevel > 0:
         safe_bev = min(bevel, min(size) * 0.25)
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=safe_bev, segments=segs, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=safe_bev, offset_type="OFFSET", segments=segs, profile=0.5, affect="EDGES", clamp_overlap=True)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    apply_box_uvs(bm, scale_size=size, fit_uv=fit_uv)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
@@ -118,8 +230,8 @@ def make_box(name: str, size: tuple[float, float, float], loc: tuple[float, floa
     return obj
 
 
-def make_pillow_mesh(name: str, size: tuple[float, float, float], loc: tuple[float, float, float], mat: bpy.types.Material, power: float = 0.58, segs: int = 24, rings: int = 16, rot: tuple[float, float, float] = (0, 0, 0), parent: bpy.types.Object | None = None) -> bpy.types.Object:
-    """Velvety-smooth rounded superellipsoid cushion/pocket (zero blocky bevel corners!)."""
+def make_pillow_mesh(name: str, size: tuple[float, float, float], loc: tuple[float, float, float], mat: bpy.types.Material, power: float = 0.42, segs: int = 28, rings: int = 18, rot: tuple[float, float, float] = (0, 0, 0), parent: bpy.types.Object | None = None, planar_uv: bool = False) -> bpy.types.Object:
+    """Velvety-smooth rounded superellipsoid cushion/pocket with clean UVs."""
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=rings, radius=1.0)
@@ -129,6 +241,19 @@ def make_pillow_mesh(name: str, size: tuple[float, float, float], loc: tuple[flo
         v.co.x = math.copysign(abs(x) ** power, x) * sx
         v.co.y = math.copysign(abs(y) ** power, y) * sy
         v.co.z = math.copysign(abs(z) ** power, z) * sz
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if planar_uv:
+        uv_layer = bm.loops.layers.uv.verify()
+        for face in bm.faces:
+            for loop in face.loops:
+                co = loop.vert.co
+                u = (co.x / max(sx * 2.0, 1e-4)) + 0.5
+                v_c = (co.z / max(sz * 2.0, 1e-4)) + 0.5
+                if face.normal.y < 0:
+                    u = 1.0 - u
+                loop[uv_layer].uv = (u, v_c)
+    else:
+        apply_box_uvs(bm, scale_size=size, fit_uv=False)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
@@ -146,6 +271,8 @@ def make_cyl(name: str, r1: float, r2: float, depth: float, loc: tuple[float, fl
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
     bmesh.ops.create_cone(bm, cap_ends=cap, cap_tris=False, segments=segs, radius1=r1, radius2=r2, depth=depth)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    apply_cyl_uvs(bm, max(r1, r2), depth)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
@@ -163,7 +290,9 @@ def make_sphere(name: str, radius: float, loc: tuple[float, float, float], mat: 
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=rings, radius=radius)
+    apply_sphere_uvs(bm, radius)
     bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
@@ -177,12 +306,18 @@ def make_sphere(name: str, radius: float, loc: tuple[float, float, float], mat: 
     return obj
 
 
-def make_tube_from_points(name: str, pts: list[tuple[float, float, float]], radii: list[float], mat: bpy.types.Material, segs: int = 12, closed_caps: bool = True, parent: bpy.types.Object | None = None) -> bpy.types.Object:
-    """Builds a smooth lofted tube mesh along 3D spine points with per-ring radius."""
+def make_tube_from_points(name: str, pts: list[tuple[float, float, float]], radii: list[float] | list[tuple[float, float]], mat: bpy.types.Material, segs: int = 12, closed_caps: bool = True, parent: bpy.types.Object | None = None) -> bpy.types.Object:
+    """Builds a smooth lofted tube mesh with arc-length UVs (supports elliptical radii!)."""
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.verify()
     rings = []
+    arc_s = [0.0]
     n = len(pts)
+    for i in range(1, n):
+        arc_s.append(arc_s[-1] + (Vector(pts[i]) - Vector(pts[i - 1])).length)
+    total_len = max(arc_s[-1], 1e-4)
+
     prev_up = Vector((0, 0, 1))
     for i, p in enumerate(pts):
         pv = Vector(p)
@@ -197,23 +332,38 @@ def make_tube_from_points(name: str, pts: list[tuple[float, float, float]], radi
         side = tan.cross(prev_up).normalized()
         up = side.cross(tan).normalized()
         prev_up = up
-        r = radii[i]
+        r_spec = radii[i]
+        if isinstance(r_spec, (tuple, list)):
+            rx, ry = float(r_spec[0]), float(r_spec[1])
+        else:
+            rx = ry = float(r_spec)
         ring = []
         for s in range(segs):
             ang = 2.0 * math.pi * s / segs
-            v = bm.verts.new(pv + (side * math.cos(ang) + up * math.sin(ang)) * r)
+            v = bm.verts.new(pv + side * (math.cos(ang) * rx) + up * (math.sin(ang) * ry))
             ring.append(v)
         rings.append(ring)
 
     for i in range(n - 1):
         r0, r1 = rings[i], rings[i + 1]
+        v0, v1 = arc_s[i] / total_len, arc_s[i + 1] / total_len
         for s in range(segs):
             sn = (s + 1) % segs
-            bm.faces.new((r0[s], r0[sn], r1[sn], r1[s]))
+            u0 = s / segs
+            u1 = (s + 1) / segs
+            face = bm.faces.new((r0[s], r0[sn], r1[sn], r1[s]))
+            for loop, uv in zip(face.loops, ((u0, v0), (u1, v0), (u1, v1), (u0, v1))):
+                loop[uv_layer].uv = uv
 
     if closed_caps:
-        bm.faces.new(list(reversed(rings[0])))
-        bm.faces.new(rings[-1])
+        f0 = bm.faces.new(list(reversed(rings[0])))
+        for s, loop in enumerate(f0.loops):
+            ang = 2.0 * math.pi * s / segs
+            loop[uv_layer].uv = (0.5 + 0.45 * math.cos(ang), 0.5 + 0.45 * math.sin(ang))
+        f1 = bm.faces.new(rings[-1])
+        for s, loop in enumerate(f1.loops):
+            ang = 2.0 * math.pi * s / segs
+            loop[uv_layer].uv = (0.5 + 0.45 * math.cos(ang), 0.5 + 0.45 * math.sin(ang))
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(mesh)
@@ -241,14 +391,15 @@ def set_key_interp(action: bpy.types.Action, data_path_substr: str, frame: float
 def build_room_and_tv() -> dict[str, bpy.types.Object]:
     refs: dict[str, bpy.types.Object] = {}
 
-    m_wall = make_mat("Mat_RoomWall", "#232542", 0.9)
-    m_wall_side = make_mat("Mat_RoomWallSide", "#1e2038", 0.9)
-    m_floor = make_mat("Mat_Floor", "#4c3224", 0.85)
+    m_wall = make_mat("Mat_RoomWall", "#393662", 0.9)
+    m_wall_side = make_mat("Mat_RoomWallSide", "#33325a", 0.9)
+    m_floor = make_mat("Mat_Floor", "#5d3d2b", 0.85)
     m_plank = make_mat("Mat_FloorTrim", "#382319", 0.85)
-    m_trim = make_mat("Mat_Baseboard", "#1a1728", 0.8)
-    m_rug = make_mat("Mat_Rug", "#4a2c5a", 0.95)
+    m_trim = make_mat("Mat_Baseboard", "#241f38", 0.8)
+    m_dado = make_mat("Mat_DadoRail", "#4a3c63", 0.78)
+    m_rug = make_mat("Mat_Rug", "#5c3470", 0.95)
     m_rug_gold = make_mat("Mat_RugGold", "#d9a23b", 0.9)
-    m_ceil = make_mat("Mat_Ceiling", "#181930", 0.95)
+    m_ceil = make_mat("Mat_Ceiling", "#23223f", 0.95)
 
     # Room shell (X in [-3.1, 3.1], Y in [-2.8, 2.3], Z in [0, 3.25])
     make_box("FloorBase", (6.6, 5.4, 0.08), (0, -0.2, -0.04), m_floor)
@@ -263,26 +414,29 @@ def build_room_and_tv() -> dict[str, bpy.types.Object]:
     make_box("RoomWallRight", (0.12, 5.4, 3.3), (3.16, -0.2, 1.65), m_wall_side)
     make_box("CeilingPlane", (6.6, 5.4, 0.1), (0, -0.2, 3.28), m_ceil)
 
-    # Baseboards & ceiling beams
+    # Baseboards, dado rails & ceiling beams
     make_box("RoomBaseBack", (6.4, 0.05, 0.14), (0, 2.28, 0.07), m_trim)
+    make_box("RoomBaseFront", (6.4, 0.05, 0.14), (0, -2.78, 0.07), m_trim)
+    make_box("RoomDadoFront", (6.4, 0.04, 0.055), (0, -2.78, 1.02), m_dado)
     make_box("RoomBaseLeft", (0.05, 5.2, 0.14), (-3.08, -0.2, 0.07), m_trim)
+    make_box("RoomDadoLeft", (0.04, 5.2, 0.055), (-3.08, -0.2, 1.02), m_dado)
     make_box("RoomBaseRight", (0.05, 5.2, 0.14), (3.08, -0.2, 0.07), m_trim)
     for yb in (-1.2, 0.6, 2.1):
         make_box(f"CeilingBeam_{yb}", (6.3, 0.16, 0.14), (0, yb, 3.16), m_trim)
 
-    # Woven Rug
-    make_box("RugMain", (3.2, 2.25, 0.016), (0.0, 0.05, 0.008), m_rug, bevel=0.008, segs=1)
+    # Woven Rug (exact upright UVs for comic diamond rug texture)
+    make_box("RugMain", (3.2, 2.25, 0.016), (0.0, 0.05, 0.008), m_rug, bevel=0.008, segs=1, fit_uv=True)
     make_box("RugTrimF", (2.82, 0.055, 0.018), (0.0, -0.92, 0.010), m_rug_gold)
     make_box("RugTrimB", (2.82, 0.055, 0.018), (0.0, 1.02, 0.010), m_rug_gold)
     make_box("RugTrimL", (0.055, 1.98, 0.018), (-1.40, 0.05, 0.010), m_rug_gold)
     make_box("RugTrimR", (0.055, 1.98, 0.018), (1.40, 0.05, 0.010), m_rug_gold)
 
     # Plush Mid-Century Sofa at Y = -1.62 facing +Y (toward TV)
-    m_couch = make_mat("Mat_Couch", "#7b3957", 0.88)
-    m_couch_dk = make_mat("Mat_CouchDark", "#5d2841", 0.9)
+    m_couch = make_mat("Mat_Couch", "#8e4166", 0.88)
+    m_couch_dk = make_mat("Mat_CouchDark", "#632b47", 0.9)
     m_wood_dk = make_mat("Mat_WoodDark", "#3f2419", 0.72)
-    m_pillow = make_mat("Mat_Pillow", "#e69f28", 0.85)
-    m_pillow2 = make_mat("Mat_PillowTeal", "#2f9f9d", 0.85)
+    m_pillow = make_mat("Mat_Pillow", "#efb030", 0.85)
+    m_pillow2 = make_mat("Mat_PillowTeal", "#2da8a4", 0.85)
 
     couch = bpy.data.objects.new("CouchGroup", None)
     couch.location = (0.0, -1.62, 0.0)
@@ -293,18 +447,18 @@ def build_room_and_tv() -> dict[str, bpy.types.Object]:
         for ly in (-0.34, 0.34):
             make_cyl(f"CouchLeg_{lx}_{ly}", 0.04, 0.025, 0.14, (lx, ly, 0.07), m_wood_dk, segs=12, parent=couch)
     # 2 plush seat cushions
-    make_pillow_mesh("CouchSeatL", (1.04, 0.88, 0.18), (-0.52, 0.04, 0.37), m_couch, power=0.55, parent=couch)
-    make_pillow_mesh("CouchSeatR", (1.04, 0.88, 0.18), (0.52, 0.04, 0.37), m_couch, power=0.55, parent=couch)
+    make_pillow_mesh("CouchSeatL", (1.04, 0.88, 0.18), (-0.52, 0.04, 0.37), m_couch, power=0.45, parent=couch)
+    make_pillow_mesh("CouchSeatR", (1.04, 0.88, 0.18), (0.52, 0.04, 0.37), m_couch, power=0.45, parent=couch)
     # Backrest & back cushions
-    make_pillow_mesh("CouchBack", (2.36, 0.24, 0.68), (0, -0.36, 0.60), m_couch_dk, power=0.45, parent=couch)
-    make_pillow_mesh("CouchBackCushL", (1.02, 0.22, 0.52), (-0.52, -0.22, 0.65), m_couch, power=0.58, rot=(-0.14, 0, 0), parent=couch)
-    make_pillow_mesh("CouchBackCushR", (1.02, 0.22, 0.52), (0.52, -0.22, 0.65), m_couch, power=0.58, rot=(-0.14, 0, 0), parent=couch)
+    make_pillow_mesh("CouchBack", (2.36, 0.24, 0.68), (0, -0.36, 0.60), m_couch_dk, power=0.42, parent=couch)
+    make_pillow_mesh("CouchBackCushL", (1.02, 0.22, 0.52), (-0.52, -0.22, 0.65), m_couch, power=0.45, rot=(-0.14, 0, 0), parent=couch)
+    make_pillow_mesh("CouchBackCushR", (1.02, 0.22, 0.52), (0.52, -0.22, 0.65), m_couch, power=0.45, rot=(-0.14, 0, 0), parent=couch)
     # Rounded arms
-    make_pillow_mesh("CouchArmL", (0.26, 0.92, 0.46), (-1.12, 0.0, 0.50), m_couch, power=0.52, parent=couch)
-    make_pillow_mesh("CouchArmR", (0.26, 0.92, 0.46), (1.12, 0.0, 0.50), m_couch, power=0.52, parent=couch)
-    # Accent throw pillows (flanking hero cleanly!)
-    make_pillow_mesh("PillowMustard", (0.38, 0.16, 0.38), (-0.98, -0.05, 0.62), m_pillow, power=0.68, rot=(-0.22, 0.28, -0.35), parent=couch)
-    make_pillow_mesh("PillowTeal", (0.36, 0.15, 0.36), (0.88, -0.07, 0.61), m_pillow2, power=0.68, rot=(-0.25, -0.26, 0.28), parent=couch)
+    make_pillow_mesh("CouchArmL", (0.26, 0.92, 0.46), (-1.12, 0.0, 0.50), m_couch, power=0.44, parent=couch)
+    make_pillow_mesh("CouchArmR", (0.26, 0.92, 0.46), (1.12, 0.0, 0.50), m_couch, power=0.44, parent=couch)
+    # Plump rounded-square throw pillows clear of arms & backrest!
+    make_pillow_mesh("PillowMustard", (0.36, 0.14, 0.36), (-0.76, -0.02, 0.62), m_pillow, power=0.38, rot=(-0.18, 0.12, -0.24), parent=couch, planar_uv=True)
+    make_pillow_mesh("PillowTeal", (0.36, 0.14, 0.36), (0.76, -0.02, 0.62), m_pillow2, power=0.38, rot=(-0.18, -0.12, 0.24), parent=couch, planar_uv=True)
 
     # Walnut Credenza at Y = 1.72 facing -Y
     m_cred = make_mat("Mat_Credenza", "#7d4a2c", 0.65)
@@ -351,12 +505,12 @@ def build_room_and_tv() -> dict[str, bpy.types.Object]:
     refs["SlopTronTV"] = tv
 
     # Cabinet shell (width 1.48, height 1.00, depth 0.62)
-    make_box("TvCabMain", (1.48, 0.60, 0.98), (0, 0, 0.50), m_tv_cab, bevel=0.055, segs=3, parent=tv)
+    make_box("TvCabMain", (1.48, 0.60, 0.98), (0, 0, 0.50), m_tv_cab, bevel=0.055, segs=4, parent=tv)
     # Recessed back hump for classic CRT depth
     make_box("TvCabRear", (1.06, 0.32, 0.72), (0, 0.34, 0.48), m_tv_bezel, bevel=0.08, segs=2, parent=tv)
     # Front face surround & recessed screen bezel (facing -Y)
     make_box("TvFaceFrame", (1.36, 0.06, 0.86), (0, -0.295, 0.50), m_tv_bezel, bevel=0.025, segs=2, parent=tv)
-    make_box("TvSidePanel", (0.24, 0.05, 0.78), (0.52, -0.315, 0.50), m_tv_trim, bevel=0.015, segs=2, parent=tv)
+    make_box("TvSidePanel", (0.24, 0.05, 0.78), (0.52, -0.315, 0.50), m_tv_trim, bevel=0.012, segs=2, parent=tv, fit_uv=True)
 
     # Curved 4:3 CRTScreen mesh with exact upright [0..1]x[0..1] UVs facing -Y
     crt_mesh = bpy.data.meshes.new("CRTScreen")
@@ -465,32 +619,55 @@ def build_room_and_tv() -> dict[str, bpy.types.Object]:
     make_cyl("WinPot", 0.055, 0.07, 0.11, (-0.18, -0.06, -0.49), make_mat("Mat_Pot", "#c2410c", 0.7), segs=12, parent=win)
     make_sphere("WinPlant", 0.075, (-0.18, -0.06, -0.40), make_mat("Mat_Plant", "#22c55e", 0.7), segs=10, rings=8, scale=(1, 1, 0.8), parent=win)
 
-    # Back-wall crooked comic poster + pennant (clear of window curtain!)
-    make_box("PosterBack", (0.54, 0.02, 0.70), (-1.04, 2.27, 2.02), make_mat("Mat_Poster", "#f5ebd6", 0.85), rot=(0, -0.06, 0))
-    make_sphere("PosterSun", 0.15, (-1.04, 2.255, 2.08), make_mat("Mat_PosterSun", "#f97316", 0.8), segs=16, rings=10, scale=(1, 0.1, 1))
-    make_box("PosterStripe", (0.34, 0.015, 0.05), (-1.04, 2.25, 1.82), m_ink_or_dark(), rot=(0, -0.06, 0))
+    # Back-wall framed comic poster ("CAPTAIN SLOP!") clear of window curtain
+    make_box("PosterFrame", (0.60, 0.03, 0.76), (-1.04, 2.28, 2.02), m_trim, bevel=0.008, segs=1, rot=(0, -0.05, 0))
+    make_uv_quad("PosterArt", 0.54, 0.70, (-1.04, 2.255, 2.02), make_mat("Mat_PosterArt", "#fcf2d8", 0.85), face_neg_y=True, rot=(0, -0.05, 0))
+
+    # --- Back-wall dressing (behind couch, visible in Reverse Shots 2 & 5!) ---
+    make_box("BackPosterFrame", (0.86, 0.035, 0.66), (-0.42, -2.77, 1.56), m_trim, bevel=0.008, segs=1)
+    make_uv_quad("BackPosterArt", 0.78, 0.58, (-0.42, -2.742, 1.56), make_mat("Mat_BackPosterArt", "#fcf2d8", 0.85), face_neg_y=False)
+
+    # Cozy warm floor lamp (back-wall corner, hero's left side in Shots 2 & 5)
+    m_floor_lamp = make_mat("Mat_LampShade", "#eab308", 0.55)
+    m_bulb_warm = make_mat("Mat_LampBulb", "#fef9c3", 0.2, "#fde68a", 2.8)
+    make_cyl("FloorLampBase", 0.19, 0.15, 0.05, (-1.52, -2.25, 0.025), m_wood_dk, segs=16)
+    make_cyl("FloorLampPole", 0.020, 0.018, 1.62, (-1.52, -2.25, 0.84), m_brass, segs=12)
+    make_cyl("FloorLampShade", 0.24, 0.15, 0.28, (-1.52, -2.25, 1.68), m_floor_lamp, segs=22, cap=False)
+    make_sphere("FloorLampBulb", 0.060, (-1.52, -2.25, 1.62), m_bulb_warm, segs=12, rings=8)
+
+    # Tall potted leaf plant on other back-wall side (balances Shot 2/5 silhouette!)
+    make_cyl("BackPlantPot", 0.14, 0.19, 0.28, (1.28, -2.35, 0.14), make_mat("Mat_Pot", "#c2410c", 0.7), segs=16)
+    make_cyl("BackPlantStem", 0.022, 0.016, 0.65, (1.28, -2.35, 0.56), make_mat("Mat_PlantStem", "#15803d", 0.7), segs=10)
+    for bi, (bx, by, bz, br) in enumerate((
+        (1.16, -2.30, 0.78, 0.18), (1.38, -2.30, 0.84, 0.17),
+        (1.26, -2.24, 0.96, 0.16), (1.20, -2.42, 0.92, 0.15),
+        (1.36, -2.42, 0.72, 0.15),
+    )):
+        make_sphere(f"BackPlantLeaf_{bi}", br, (bx, by, bz), make_mat("Mat_Plant", "#22c55e", 0.7), segs=12, rings=8, scale=(1.1, 0.8, 0.65))
 
     # Floating shelf on back-right wall with books & trailing plant
     make_box("ShelfBoard", (0.98, 0.24, 0.05), (1.62, 2.16, 1.92), m_cred, bevel=0.01, segs=1)
     book_cols = ["#ef4444", "#eab308", "#38bdf8", "#a855f7"]
     for bi, bc in enumerate(book_cols):
-        make_box(f"Book_{bi}", (0.07, 0.18, 0.24 + (bi % 2) * 0.05), (1.28 + bi * 0.085, 2.15, 2.07 + (bi % 2) * 0.025), make_mat(f"Mat_Book_{bi}", bc, 0.75), rot=(0, -0.05 if bi == 3 else 0, 0))
+        make_box(f"Book_{bi}", (0.07, 0.18, 0.24 + (bi % 2) * 0.05), (1.28 + bi * 0.085, 2.15, 2.07 + (bi % 2) * 0.025), make_mat(f"Mat_Book_{bi}", bc, 0.75), rot=(0, -0.05 if bi == 3 else 0, 0), fit_uv=True)
     make_cyl("ShelfPot", 0.065, 0.08, 0.13, (1.92, 2.15, 2.01), make_mat("Mat_Pot", "#c2410c", 0.7), segs=12)
-    for li, (lx, lz) in enumerate(((1.88, 2.11), (1.96, 2.10), (1.92, 2.15), (1.98, 1.92), (1.95, 1.82))):
-        make_sphere(f"PlantLeaf_{li}", 0.065, (lx, 2.11, lz), make_mat("Mat_Plant", "#22c55e", 0.7), segs=10, rings=8, scale=(1.1, 0.6, 0.8))
+    for li, (lx, ly, lz) in enumerate(((1.88, 2.11, 2.11), (1.96, 2.10, 2.10), (1.92, 2.11, 2.15), (1.98, 2.02, 1.95), (1.95, 2.01, 1.85))):
+        make_sphere(f"PlantLeaf_{li}", 0.065, (lx, ly, lz), make_mat("Mat_Plant", "#22c55e", 0.7), segs=10, rings=8, scale=(1.1, 0.6, 0.8))
 
-    # Side table next to couch (+X side) with steaming mug & popcorn bucket
-    tbl = bpy.data.objects.new("SideTableGroup", None)
-    tbl.location = (1.62, -1.35, 0.0)
-    link_obj(tbl)
-    make_box("TableTop", (0.58, 0.58, 0.045), (0, 0, 0.52), m_cred, bevel=0.015, segs=2, parent=tbl)
-    for lx in (-0.21, 0.21):
-        for ly in (-0.21, 0.21):
-            make_cyl(f"TableLeg_{lx}_{ly}", 0.024, 0.016, 0.50, (lx, ly, 0.25), m_wood_dk, segs=10, parent=tbl)
-    make_cyl("MugBody", 0.052, 0.054, 0.10, (-0.11, 0.05, 0.59), make_mat("Mat_Mug", "#f5ebd6", 0.5), segs=16, parent=tbl)
-    make_cyl("PopcornBucket", 0.068, 0.095, 0.14, (0.11, -0.06, 0.61), make_mat("Mat_Popcorn", "#dc2626", 0.65), segs=16, parent=tbl)
-    for pi, (px, py, pz) in enumerate(((0.08, -0.04, 0.69), (0.14, -0.05, 0.70), (0.11, -0.09, 0.69), (0.11, -0.03, 0.71))):
-        make_sphere(f"PopcornCorn_{pi}", 0.035, (px, py, pz), make_mat("Mat_Corn", "#fef08a", 0.9), segs=8, rings=6, parent=tbl)
+    # Low mid-century coffee table clearly visible in Shot 1 with striped popcorn bucket & mug!
+    ctbl = bpy.data.objects.new("CoffeeTableGroup", None)
+    ctbl.location = (-0.52, -0.35, 0.0)
+    link_obj(ctbl)
+    make_box("CoffeeTableTop", (0.96, 0.52, 0.045), (0, 0, 0.34), m_cred, bevel=0.016, segs=2, parent=ctbl)
+    for lx in (-0.38, 0.38):
+        for ly in (-0.18, 0.18):
+            make_cyl(f"CTableLeg_{lx}_{ly}", 0.024, 0.016, 0.32, (lx, ly, 0.16), m_wood_dk, segs=10, parent=ctbl)
+    make_cyl("MugBody", 0.056, 0.058, 0.11, (0.24, 0.06, 0.415), make_mat("Mat_Mug", "#f5ebd6", 0.5), segs=16, parent=ctbl)
+    make_cyl("MugCoffee", 0.047, 0.047, 0.008, (0.24, 0.06, 0.468), make_mat("Mat_Coffee", "#3b1f14", 0.3), segs=14, parent=ctbl)
+    make_tube_from_points("MugHandle", [(0.292, 0.06, 0.445), (0.318, 0.06, 0.435), (0.320, 0.06, 0.405), (0.292, 0.06, 0.392)], [0.009, 0.009, 0.009, 0.009], make_mat("Mat_Mug", "#f5ebd6", 0.5), segs=10, parent=ctbl)
+    make_cyl("PopcornBucket", 0.074, 0.105, 0.16, (-0.20, -0.02, 0.44), make_mat("Mat_Popcorn", "#dc2626", 0.65), segs=18, parent=ctbl)
+    for pi, (px, py, pz) in enumerate(((-0.24, -0.01, 0.53), (-0.16, -0.02, 0.54), (-0.20, -0.06, 0.53), (-0.20, 0.02, 0.545), (-0.20, -0.02, 0.56))):
+        make_sphere(f"PopcornCorn_{pi}", 0.038, (px, py, pz), make_mat("Mat_Corn", "#fef08a", 0.9), segs=8, rings=6, parent=ctbl)
 
     # Overhead warm mustard pendant lamp
     m_lamp = make_mat("Mat_LampShade", "#eab308", 0.55)
@@ -593,26 +770,29 @@ def build_stylized_head(parent_anchor: bpy.types.Object, mats: dict[str, bpy.typ
     m_teeth = mats["teeth"]
     m_tongue = mats["tongue"]
 
-    # Sculpted Head base — tapered jawline, soft plump cheeks, rounded cranium
+    # Sculpted C1-smooth Head (48x32 — zero jaw step cliff, zero abs(x) nose-bridge crease!)
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=28, radius=0.165)
+    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=32, radius=0.165)
     for v in bm.verts:
         x, y, z = v.co.x, v.co.y, v.co.z
-        z_norm = z / 0.165
-        if z_norm < 0:
-            taper = 1.0 + 0.12 * (1.0 - abs(z_norm)) - 0.24 * (abs(z_norm) ** 1.7)
-            v.co.x *= taper * 1.03
-            if y > 0:
-                v.co.y += 0.018 * (abs(z_norm) ** 1.4) * (1.0 - min(1.0, abs(x) / 0.14))
-            v.co.z *= 0.96
-        else:
-            v.co.x *= 1.04
-            v.co.z *= 1.08
-            v.co.y *= 1.02
-        cheek_band = math.exp(-((z_norm + 0.18) ** 2) * 8.0)
-        if y > -0.02:
-            v.co.x *= 1.0 + 0.075 * cheek_band
-            v.co.y += 0.014 * cheek_band * (1.0 - min(1.0, abs(x) / 0.18))
+        zn = max(-1.0, min(1.0, z / 0.165))
+        t = max(0.0, min(1.0, -zn))
+        s = t * t * (3.0 - 2.0 * t)
+        cheek = math.exp(-((zn + 0.16) / 0.34) ** 2)
+        v.co.x *= 1.04 + 0.045 * cheek - 0.18 * (s ** 1.35)
+        front_g = math.exp(-(x / 0.12) ** 2) * (1.0 if y > -0.02 else math.exp(-((y + 0.02) / 0.08) ** 2))
+        v.co.y *= 1.02
+        v.co.y += 0.012 * cheek * front_g
+        v.co.z *= 1.06 - 0.04 * s
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    uv_layer = bm.loops.layers.uv.verify()
+    for face in bm.faces:
+        for loop in face.loops:
+            co = loop.vert.co
+            u = math.atan2(co.x, co.y) / (2.0 * math.pi) + 0.5
+            v_c = max(0.0, min(1.0, (co.z + 0.17) / 0.35))
+            loop[uv_layer].uv = (u, v_c)
+        _wrap_face_u(face, uv_layer)
     head_mesh = bpy.data.meshes.new("HeroHead")
     bm.to_mesh(head_mesh)
     bm.free()
@@ -624,19 +804,30 @@ def build_stylized_head(parent_anchor: bpy.types.Object, mats: dict[str, bpy.typ
     head_obj.parent = parent_anchor
     frefs["HeroHead"] = head_obj
 
-    # Ears with inner shade recess
+    # Ears nestled cleanly beside temples with inner shade recess
     for side_lbl, sx in (("L", -1.0), ("R", 1.0)):
-        make_sphere(f"HeroEar{side_lbl}", 0.036, (sx * 0.168, -0.01, -0.005), m_skin, segs=14, rings=10, scale=(0.52, 0.86, 1.05), rot=(0.0, 0.0, sx * -0.18), parent=head_obj)
-        make_sphere(f"HeroEarIn{side_lbl}", 0.020, (sx * 0.175, 0.002, -0.006), mats["skin_shade"], segs=10, rings=8, scale=(0.35, 0.65, 0.82), rot=(0.0, 0.0, sx * -0.18), parent=head_obj)
+        make_sphere(f"HeroEar{side_lbl}", 0.036, (sx * 0.172, -0.01, -0.005), m_skin, segs=14, rings=10, scale=(0.50, 0.86, 1.04), rot=(0.0, 0.0, sx * -0.16), parent=head_obj)
+        make_sphere(f"HeroEarIn{side_lbl}", 0.020, (sx * 0.179, 0.002, -0.006), mats["skin_shade"], segs=10, rings=8, scale=(0.35, 0.65, 0.82), rot=(0.0, 0.0, sx * -0.16), parent=head_obj)
 
     # Charming rounded button nose
-    make_sphere("HeroNose", 0.025, (0.0, 0.178, -0.018), mats["skin_nose"], segs=14, rings=10, scale=(1.08, 0.88, 0.82), parent=head_obj)
+    make_sphere("HeroNose", 0.024, (0.0, 0.178, -0.018), mats["skin_nose"], segs=16, rings=12, scale=(1.06, 0.86, 0.80), parent=head_obj)
 
-    # Soft cheek blush discs flush on cheekbones
+    # Comic cheek blush: 3 crisp tilted coral hatch strokes (///) per cheek!
     for side_lbl, sx in (("L", -1.0), ("R", 1.0)):
-        make_sphere(f"Blush{side_lbl}", 0.030, (sx * 0.098, 0.146, -0.036), m_blush, segs=14, rings=8, scale=(1.28, 0.22, 0.68), rot=(0.15, 0.0, sx * -0.45), parent=head_obj)
+        for hi, hx in enumerate((-0.016, 0.0, 0.016)):
+            ang_x = sx * 0.34
+            make_box(
+                f"Blush{side_lbl}_{hi}",
+                (0.0075, 0.0075, 0.024),
+                (sx * 0.098 + hx, 0.148 - abs(hx) * 0.15, -0.034 - hi * 0.001),
+                m_blush,
+                bevel=0.003,
+                segs=1,
+                rot=(0.14, 0.32, sx * -0.45 + ang_x * 0.2),
+                parent=head_obj,
+            )
 
-    # Rotatable stylized 3D eyes + dark espresso iris + dual catchlights + hinged curved eyelids
+    # Rotatable stylized 3D eyes + dark espresso iris + dual catchlights + upper lash rim + hinged curved eyelids
     for side_lbl, sx in (("L", -1.0), ("R", 1.0)):
         eye_piv = bpy.data.objects.new(f"EyePivot{side_lbl}", None)
         eye_piv.location = (sx * 0.056, 0.144, 0.024)
@@ -648,6 +839,10 @@ def build_stylized_head(parent_anchor: bpy.types.Object, mats: dict[str, bpy.typ
         make_sphere(f"EyeIris{side_lbl}", 0.023, (0, 0.026, 0.0), m_iris, segs=16, rings=10, scale=(0.94, 0.42, 1.08), parent=eye_piv)
         make_sphere(f"EyeCatchA{side_lbl}", 0.0090, (0.007, 0.034, 0.009), m_catch, segs=10, rings=8, parent=eye_piv)
         make_sphere(f"EyeCatchB{side_lbl}", 0.0046, (-0.006, 0.034, -0.007), m_catch, segs=8, rings=6, parent=eye_piv)
+        lash_pts = [(sx * -0.032, 0.024, 0.020), (0.0, 0.035, 0.032), (sx * 0.033, 0.022, 0.017)]
+        if sx < 0:
+            lash_pts = list(reversed(lash_pts))
+        make_tube_from_points(f"EyeLash{side_lbl}", lash_pts, [0.004, 0.006, 0.0045], m_ink, segs=8, parent=eye_piv)
 
         # Curved hemisphere upper eyelid (pivots around eyeball center!)
         lid_top = bpy.data.objects.new(f"LidTop{side_lbl}", None)
@@ -724,6 +919,8 @@ def build_stylized_head(parent_anchor: bpy.types.Object, mats: dict[str, bpy.typ
         v.co.x *= 1.05
         v.co.z *= 1.07
         v.co.y *= 1.04
+    bmesh.ops.recalc_face_normals(bm_h, faces=bm_h.faces)
+    apply_sphere_uvs(bm_h, 0.185)
     cap_mesh = bpy.data.meshes.new("HeroHairCap")
     bm_h.to_mesh(cap_mesh)
     bm_h.free()
@@ -820,9 +1017,9 @@ def build_hero_rig_and_meshes() -> tuple[bpy.types.Object, dict[str, bpy.types.O
     add_bone("ForearmR", (0.39, 0.02, 0.90), (0.59, 0.04, 0.90), "UpperArmR", True)
     add_bone("HandR", (0.59, 0.04, 0.90), (0.69, 0.04, 0.90), "ForearmR", True)
 
-    # Articulated 2-bone right thumb rooted inside HandR palm!
-    add_bone("Thumb1", (0.628, 0.072, 0.922), (0.656, 0.095, 0.935), "HandR")
-    add_bone("Thumb2", (0.656, 0.095, 0.935), (0.684, 0.112, 0.925), "Thumb1", True)
+    # Articulated 2-bone right thumb rooted inside HandR palm/thenar mound!
+    add_bone("Thumb1", (0.614, 0.112, 0.944), (0.634, 0.142, 0.976), "HandR")
+    add_bone("Thumb2", (0.634, 0.142, 0.976), (0.652, 0.166, 0.968), "Thumb1", True)
 
     bpy.ops.object.mode_set(mode="OBJECT")
 
@@ -892,6 +1089,7 @@ def build_hero_rig_and_meshes() -> tuple[bpy.types.Object, dict[str, bpy.types.O
     add_arm_tube(-1.0)
     add_arm_tube(1.0)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    apply_box_uvs(bm, scale_size=(1.2, 0.4, 0.6), fit_uv=False)
     body_mesh = bpy.data.meshes.new("HeroBody")
     bm.to_mesh(body_mesh)
     bm.free()
@@ -941,23 +1139,33 @@ def build_hero_rig_and_meshes() -> tuple[bpy.types.Object, dict[str, bpy.types.O
         make_box(f"HeroShoes_{side_lbl}", (0.115, 0.20, 0.09), (sx * 0.140, 0.54, 0.05), mats["shoe"], bevel=0.032, segs=2, parent=leg_grp)
         make_box(f"HeroSole_{side_lbl}", (0.120, 0.205, 0.026), (sx * 0.140, 0.54, 0.014), mats["cream"], bevel=0.008, segs=1, parent=leg_grp)
 
-    # Left Hand (upright anchor at HandL wrist!)
+    # Left Hand (upright anchor at HandL wrist — sculpted palm + 4 curled fingers + thumb!)
     hand_l_anc = make_upright_bone_anchor("HandLAnchor", arm_obj, "HandL", (-0.59, 0.04, 0.90))
     make_cyl("HeroCuffL", 0.052, 0.048, 0.038, (0.0, 0.0, 0.0), mats["hoodie_cuff"], segs=14, rot=(0, math.pi / 2, 0), parent=hand_l_anc)
-    make_sphere("HeroHandL", 0.052, (-0.045, 0.0, 0.0), mats["skin"], segs=14, rings=10, scale=(1.05, 0.90, 0.72), parent=hand_l_anc)
-    make_sphere("HeroHandLThumb", 0.026, (-0.022, 0.030, 0.022), mats["skin"], segs=10, rings=8, scale=(1.15, 0.78, 0.75), parent=hand_l_anc)
+    make_box("HeroHandL", (0.088, 0.080, 0.054), (-0.048, 0.004, 0.0), mats["skin"], bevel=0.018, segs=3, parent=hand_l_anc)
+    for fi, fy in enumerate((-0.024, -0.008, 0.008, 0.024)):
+        make_sphere(f"HeroHandLFinger{fi}", 0.015, (-0.088, fy, 0.010), mats["skin"], segs=10, rings=8, scale=(1.15, 0.80, 0.90), parent=hand_l_anc)
+    make_sphere("HeroHandLThumb", 0.022, (-0.028, 0.042, 0.018), mats["skin"], segs=10, rings=8, scale=(1.15, 0.78, 0.78), rot=(0.0, 0.0, -0.45), parent=hand_l_anc)
 
-    # Right Hand + Chunky Retro Remote + Smooth-Skinned 2-Bone Thumb!
+    # Right Hand + Chunky Retro Remote + Anatomical 2-Bone Thumb + Thumbnail!
     hand_r_anc = make_upright_bone_anchor("HandRAnchor", arm_obj, "HandR", (0.59, 0.04, 0.90))
     refs["HandRAnchor"] = hand_r_anc
 
     make_cyl("HeroCuffR", 0.052, 0.048, 0.038, (0.0, 0.0, 0.0), mats["hoodie_cuff"], segs=14, rot=(0, math.pi / 2, 0), parent=hand_r_anc)
-    make_box("HeroHandRPalm", (0.088, 0.082, 0.056), (0.048, 0.008, 0.002), mats["skin"], bevel=0.024, segs=3, parent=hand_r_anc)
-    # 4 smooth curled fingers hugging the far edge of the remote
-    for fi, fx in enumerate((0.032, 0.056, 0.078, 0.098)):
-        make_sphere(f"HeroHandRFinger{fi}", 0.016, (fx, 0.046, 0.038), mats["skin"], segs=10, rings=8, scale=(0.82, 1.10, 0.85), parent=hand_r_anc)
+    make_sphere("HeroHandRWrist", 0.034, (0.020, 0.012, 0.012), mats["skin"], segs=14, rings=10, scale=(1.05, 0.95, 0.88), parent=hand_r_anc)
+    make_box("HeroHandRPalm", (0.096, 0.106, 0.034), (0.062, 0.052, 0.004), mats["skin"], bevel=0.014, segs=3, parent=hand_r_anc)
+    make_sphere("HeroHandRThenar", 0.026, (0.024, 0.072, 0.034), mats["skin"], segs=14, rings=10, scale=(0.78, 1.45, 0.95), rot=(0.08, 0.22, -0.18), parent=hand_r_anc)
+    # 4 continuous wrapped tube fingers curling from back palm around +X rim onto upper right bevel
+    for fi, fy in enumerate((0.022, 0.046, 0.070, 0.094)):
+        f_pts = [
+            (0.088, fy, 0.006),
+            (0.114, fy, 0.022),
+            (0.111, fy + 0.002, 0.043),
+            (0.101, fy + 0.003, 0.049),
+        ]
+        make_tube_from_points(f"HeroHandRFinger{fi}", f_pts, [0.0125, 0.013, 0.012, 0.0095], mats["skin"], segs=12, parent=hand_r_anc)
 
-    # Chunky Retro TV Remote sitting solidly in HandR palm facing UP (+Z) and slightly forward (+Y)!
+    # Chunky Retro TV Remote (convex profile=0.5 bevel, upright decal UV!)
     rem = bpy.data.objects.new("RemoteGroup", None)
     rem.location = (0.068, 0.036, 0.036)
     rem.rotation_euler = (0.0, 0.0, 0.0)
@@ -965,34 +1173,60 @@ def build_hero_rig_and_meshes() -> tuple[bpy.types.Object, dict[str, bpy.types.O
     rem.parent = hand_r_anc
     refs["RemoteGroup"] = rem
 
-    make_box("RemoteBody", (0.076, 0.195, 0.034), (0, 0.04, 0), mats["remote"], bevel=0.012, segs=2, parent=rem)
-    pbtn = make_cyl("PowerBtn", 0.022, 0.020, 0.018, (0, 0.095, 0.022), mats["btn_red"], segs=18, parent=rem)
+    make_box("RemoteBody", (0.078, 0.198, 0.036), (0, 0.04, 0), mats["remote"], bevel=0.010, segs=3, parent=rem, fit_uv=True)
+    pbtn = make_cyl("PowerBtn", 0.025, 0.023, 0.020, (0, 0.098, 0.024), mats["btn_red"], segs=20, parent=rem)
     refs["PowerBtn"] = pbtn
-    make_box("RemoteBtn1", (0.022, 0.018, 0.012), (-0.016, 0.050, 0.020), mats["btn_white"], bevel=0.004, segs=1, parent=rem)
-    make_box("RemoteBtn2", (0.022, 0.018, 0.012), (0.016, 0.050, 0.020), mats["btn_yel"], bevel=0.004, segs=1, parent=rem)
-    make_box("RemoteBtn3", (0.022, 0.018, 0.012), (-0.016, 0.016, 0.020), mats["btn_cyan"], bevel=0.004, segs=1, parent=rem)
-    make_box("RemoteBtn4", (0.022, 0.018, 0.012), (0.016, 0.016, 0.020), mats["btn_white"], bevel=0.004, segs=1, parent=rem)
-    make_box("RemoteBtn5", (0.046, 0.018, 0.012), (0.0, -0.020, 0.020), mats["btn_white"], bevel=0.004, segs=1, parent=rem)
-    refs["RemoteIr"] = make_sphere("RemoteIr", 0.014, (0, 0.142, 0.0), mats["ir"], segs=12, rings=8, parent=rem)
+    make_box("RemoteBtn1", (0.022, 0.018, 0.012), (-0.016, 0.050, 0.020), mats["btn_white"], bevel=0.004, segs=2, parent=rem)
+    make_box("RemoteBtn2", (0.022, 0.018, 0.012), (0.016, 0.050, 0.020), mats["btn_yel"], bevel=0.004, segs=2, parent=rem)
+    make_box("RemoteBtn3", (0.022, 0.018, 0.012), (-0.016, 0.016, 0.020), mats["btn_cyan"], bevel=0.004, segs=2, parent=rem)
+    make_box("RemoteBtn4", (0.022, 0.018, 0.012), (0.016, 0.016, 0.020), mats["btn_white"], bevel=0.004, segs=2, parent=rem)
+    make_box("RemoteBtn5", (0.046, 0.018, 0.012), (0.0, -0.020, 0.020), mats["btn_white"], bevel=0.004, segs=2, parent=rem)
+    refs["RemoteIr"] = make_sphere("RemoteIr", 0.012, (0, 0.142, 0.0), mats["ir"], segs=12, rings=8, parent=rem)
 
-    # Continuous Smooth-Skinned 2-Bone Right Thumb (arches cleanly ABOVE buttons onto PowerBtn!)
+    # Compact knuckle-bent diagonal right thumb aligned to Thumb1/Thumb2 bones + dorsal thumbnail!
     thumb_pts = [
-        (0.620, 0.050, 0.940),
-        (0.630, 0.082, 0.968),
-        (0.642, 0.114, 0.988),
-        (0.652, 0.144, 0.992),
-        (0.658, 0.168, 0.984),
+        (0.611, 0.104, 0.938),
+        (0.617, 0.116, 0.952),
+        (0.625, 0.129, 0.966),
+        (0.633, 0.141, 0.976),  # distinct bent IP knuckle peak
+        (0.640, 0.150, 0.976),  # dorsal crease pinch
+        (0.646, 0.158, 0.973),  # distal pad
+        (0.652, 0.165, 0.969),  # dome tip touching lower-left of PowerBtn
+        (0.655, 0.169, 0.966),
     ]
-    thumb_obj = make_tube_from_points("HeroHandRThumb", thumb_pts, [0.021, 0.019, 0.018, 0.016, 0.014], mats["skin"], segs=14)
+    thumb_radii = [
+        (0.022, 0.018),
+        (0.019, 0.016),
+        (0.017, 0.0145),
+        (0.0185, 0.0155),
+        (0.016, 0.013),
+        (0.0155, 0.0115),
+        (0.013, 0.0095),
+        (0.008, 0.006),
+    ]
+    thumb_obj = make_tube_from_points("HeroHandRThumb", thumb_pts, thumb_radii, mats["skin"], segs=16)
     assign_smooth_weights_local(thumb_obj, arm_obj, [
         ("HandR", 0.04, 0.75),
-        ("Thumb1", 0.045, 1.3),
-        ("Thumb2", 0.042, 1.35),
+        ("Thumb1", 0.048, 1.3),
+        ("Thumb2", 0.045, 1.35),
     ])
 
-    # Sanity-check upright anchors inside Blender!
+    nail_mat = make_mat("Mat_Thumbnail", "#fff2e6", 0.25)
+    nail_obj = make_pillow_mesh(
+        "HeroHandRThumbNail",
+        (0.015, 0.017, 0.004),
+        (0.647, 0.158, 0.984),
+        nail_mat,
+        power=0.45,
+        segs=14,
+        rings=10,
+        rot=(0.24, 0.18, -0.58),
+    )
+    assign_smooth_weights_local(nail_obj, arm_obj, [("Thumb2", 0.12, 1.0)])
+
+    # Sanity-check ALL upright anchors inside Blender!
     bpy.context.view_layer.update()
-    for aname in ("ChestAnchor", "HeadAnchor", "HandRAnchor"):
+    for aname in ("ChestAnchor", "HeadAnchor", "HandLAnchor", "HandRAnchor"):
         a = bpy.data.objects[aname]
         up_vec = a.matrix_world.to_3x3() @ Vector((0, 0, 1))
         fwd_vec = a.matrix_world.to_3x3() @ Vector((0, 1, 0))
@@ -1078,21 +1312,26 @@ def build_animation(arm_obj: bpy.types.Object, refs: dict[str, bpy.types.Object]
     shot_cam(162, (0.48, -0.02, 1.24), (-0.26, -1.50, 1.04),
              196, (0.42, -0.16, 1.22), (-0.26, -1.50, 1.08))
 
-    # Shot 6 (f196..f228): Over-the-Shoulder Zoom-Through into glowing TV SLOP CRT!
-    shot_cam(196, (0.28, -2.36, 1.46), (-0.08, 1.42, 1.15),
-             TOTAL_FRAMES + 1, (-0.10, 1.02, 1.16), (-0.11, 1.48, 1.16))
+    # Shot 6 (f196..f228): TRUE Over-the-Shoulder (hero silhouette frames lower-left 60% of shot, ease-in push into TV SLOP!)
+    key_obj_loc(cam_pos, (0.04, -2.22, 1.36), 196, "BEZIER")
+    key_obj_loc(cam_tgt, (-0.11, 1.42, 1.15), 196, "BEZIER")
+    key_obj_loc(cam_pos, (-0.02, -1.86, 1.31), 214, "BEZIER")
+    key_obj_loc(cam_tgt, (-0.11, 1.44, 1.15), 214, "BEZIER")
+    key_obj_loc(cam_pos, (-0.10, 0.98, 1.16), TOTAL_FRAMES, "BEZIER")
+    key_obj_loc(cam_tgt, (-0.11, 1.48, 1.16), TOTAL_FRAMES, "BEZIER")
 
+    # Shot 1 (f0..f42): Relaxed bent-elbow couch slouch (ZERO T-pose!)
     for f, breathe in ((0, 0.0), (22, -2.0), (42, -0.8)):
         set_bone_loc(pb["Pelvis"], (0, 0, -0.02), f)
         set_bone_rot(pb["Spine"], (-12 + breathe, 0, -2), f)
         set_bone_rot(pb["Chest"], (-8, 0, -2), f)
         set_bone_rot(pb["Neck"], (-4, 0, 0), f)
         set_bone_rot(pb["Head"], (12, 4, -5), f)
-        set_bone_rot(pb["UpperArmL"], (0, -24, -64), f)
-        set_bone_rot(pb["ForearmL"], (0, -32, 0), f)
+        set_bone_rot(pb["UpperArmL"], (-52, 0, -24), f)
+        set_bone_rot(pb["ForearmL"], (14, 0, -52), f)
         set_bone_rot(pb["HandL"], (0, 0, 0), f)
-        set_bone_rot(pb["UpperArmR"], (0, 28, 60), f)
-        set_bone_rot(pb["ForearmR"], (0, 48, -12), f)
+        set_bone_rot(pb["UpperArmR"], (-44, 0, 36), f)
+        set_bone_rot(pb["ForearmR"], (32, -18, 42), f)
         set_bone_rot(pb["HandR"], (0, 0, 0), f)
         set_bone_rot(pb["Thumb1"], (0, 0, 0), f)
         set_bone_rot(pb["Thumb2"], (0, 0, 0), f)
@@ -1126,40 +1365,40 @@ def build_animation(arm_obj: bpy.types.Object, refs: dict[str, bpy.types.Object]
         key_obj_rot(refs["EyePivotL"], erot, f)
         key_obj_rot(refs["EyePivotR"], erot, f)
 
-    # Shot 2B -> Shot 3 (f56..f94): Left arm stays relaxed down on lap; right arm lifts remote cleanly forward!
+    # Shot 2B -> Shot 3 (f56..f94): Left arm calm down on lap; right arm lifts remote cleanly forward!
     set_bone_rot(pb["Spine"], (-4, 0, 2), 64)
     set_bone_rot(pb["Chest"], (-2, 0, 4), 64)
     set_bone_rot(pb["Head"], (2, -4, -6), 64)
-    set_bone_rot(pb["UpperArmL"], (0, -24, -64), 68)
-    set_bone_rot(pb["ForearmL"], (0, -34, 0), 68)
-    set_bone_rot(pb["UpperArmR"], (0, 58, 36), 68)
-    set_bone_rot(pb["ForearmR"], (0, 44, -22), 68)
+    set_bone_rot(pb["UpperArmL"], (-58, 0, -18), 68)
+    set_bone_rot(pb["ForearmL"], (18, 0, -56), 68)
+    set_bone_rot(pb["UpperArmR"], (-46, 0, 42), 68)
+    set_bone_rot(pb["ForearmR"], (38, -16, 48), 68)
     set_bone_rot(pb["HandR"], (0, 0, 0), 68)
 
-    set_bone_rot(pb["UpperArmL"], (0, -24, -64), 94)
-    set_bone_rot(pb["ForearmL"], (0, -34, 0), 94)
-    set_bone_rot(pb["UpperArmR"], (0, 58, 36), 94)
-    set_bone_rot(pb["ForearmR"], (0, 44, -22), 94)
+    set_bone_rot(pb["UpperArmL"], (-58, 0, -18), 94)
+    set_bone_rot(pb["ForearmL"], (18, 0, -56), 94)
+    set_bone_rot(pb["UpperArmR"], (-46, 0, 42), 94)
+    set_bone_rot(pb["ForearmR"], (38, -16, 48), 94)
     set_bone_rot(pb["HandR"], (0, 0, 0), 94)
 
-    # Thumb press animation: lift -> SMASH red PowerBtn at f76 -> release!
-    set_bone_rot(pb["Thumb1"], (10, 0, 0), 70)
-    set_bone_rot(pb["Thumb2"], (8, 0, 0), 70)
-    set_bone_rot(pb["Thumb1"], (18, 0, 0), 74)
-    set_bone_rot(pb["Thumb2"], (12, 0, 0), 74)
-    set_bone_rot(pb["Thumb1"], (-14, 0, 0), 76)
-    set_bone_rot(pb["Thumb2"], (-16, 0, 0), 76)
-    set_bone_rot(pb["Thumb1"], (-10, 0, 0), 82)
-    set_bone_rot(pb["Thumb2"], (-10, 0, 0), 82)
-    set_bone_rot(pb["Thumb1"], (4, 0, 0), 92)
-    set_bone_rot(pb["Thumb2"], (4, 0, 0), 92)
+    # Natural compact knuckle press animation: lift -> tap lower-left of red PowerBtn at f76 -> release!
+    set_bone_rot(pb["Thumb1"], (6, 0, 0), 70)
+    set_bone_rot(pb["Thumb2"], (4, 0, 0), 70)
+    set_bone_rot(pb["Thumb1"], (12, 0, 0), 74)
+    set_bone_rot(pb["Thumb2"], (8, 0, 0), 74)
+    set_bone_rot(pb["Thumb1"], (-8, 0, 0), 76)
+    set_bone_rot(pb["Thumb2"], (-12, 0, 0), 76)
+    set_bone_rot(pb["Thumb1"], (-5, 0, 0), 82)
+    set_bone_rot(pb["Thumb2"], (-8, 0, 0), 82)
+    set_bone_rot(pb["Thumb1"], (2, 0, 0), 92)
+    set_bone_rot(pb["Thumb2"], (2, 0, 0), 92)
 
-    key_obj_loc(refs["PowerBtn"], (0, 0.095, 0.022), 74, "LINEAR")
-    key_obj_loc(refs["PowerBtn"], (0, 0.095, 0.012), 76, "LINEAR")
-    key_obj_loc(refs["PowerBtn"], (0, 0.095, 0.022), 84, "LINEAR")
-    key_obj_loc(refs["PowerBtn"], (0, 0.095, 0.022), TOTAL_FRAMES, "LINEAR")
+    key_obj_loc(refs["PowerBtn"], (0, 0.098, 0.024), 74, "LINEAR")
+    key_obj_loc(refs["PowerBtn"], (0, 0.098, 0.015), 76, "LINEAR")
+    key_obj_loc(refs["PowerBtn"], (0, 0.098, 0.024), 84, "LINEAR")
+    key_obj_loc(refs["PowerBtn"], (0, 0.098, 0.024), TOTAL_FRAMES, "LINEAR")
 
-    # Shot 5 & Shot 6 (f162..f228): Spring upright off cushion with HUGE grin & natural bent-elbow cheer!
+    # Shot 5 & Shot 6 (f162..f228): Spring upright off cushion with HUGE grin & BOTH hands raised boldly clear of face!
     set_bone_loc(pb["Pelvis"], (0, 0, 0.00), 158)
     set_bone_loc(pb["Pelvis"], (0, 0.05, 0.080), 170)
     set_bone_loc(pb["Pelvis"], (0, 0.04, 0.038), 182)
@@ -1170,16 +1409,39 @@ def build_animation(arm_obj: bpy.types.Object, refs: dict[str, bpy.types.Object]
     set_bone_rot(pb["Head"], (4, -3, 5), 170)
     set_bone_rot(pb["Head"], (2, 3, -2), 205)
 
-    # Positive/negative local Z bends arms FORWARD/UP relative to body; elbows tuck forward!
-    set_bone_rot(pb["UpperArmL"], (24, -46, -24), 170)
-    set_bone_rot(pb["ForearmL"], (18, -24, 28), 170)
-    set_bone_rot(pb["UpperArmR"], (-24, 48, 22), 170)
-    set_bone_rot(pb["ForearmR"], (-16, 28, -24), 170)
+    # Verified Euler XYZ: Z<0 swings left arm FORWARD (+Y), Z>0 swings right arm FORWARD (+Y); keep right Z modest so remote clears chin!
+    set_bone_rot(pb["UpperArmL"], (28, 0, -42), 170)
+    set_bone_rot(pb["ForearmL"], (52, 0, -34), 170)
+    set_bone_rot(pb["UpperArmR"], (14, 0, 22), 170)
+    set_bone_rot(pb["ForearmR"], (38, -8, 12), 170)
 
-    set_bone_rot(pb["UpperArmL"], (28, -50, -18), 192)
-    set_bone_rot(pb["UpperArmR"], (-28, 52, 16), 192)
-    set_bone_rot(pb["UpperArmL"], (24, -46, -24), TOTAL_FRAMES)
-    set_bone_rot(pb["UpperArmR"], (-24, 48, 22), TOTAL_FRAMES)
+    set_bone_rot(pb["UpperArmL"], (32, 0, -38), 192)
+    set_bone_rot(pb["ForearmL"], (56, 0, -32), 192)
+    set_bone_rot(pb["UpperArmR"], (16, 0, 20), 192)
+    set_bone_rot(pb["ForearmR"], (40, -8, 10), 192)
+
+    set_bone_rot(pb["UpperArmL"], (28, 0, -42), TOTAL_FRAMES)
+    set_bone_rot(pb["ForearmL"], (52, 0, -34), TOTAL_FRAMES)
+    set_bone_rot(pb["UpperArmR"], (14, 0, 22), TOTAL_FRAMES)
+    set_bone_rot(pb["ForearmR"], (38, -8, 12), TOTAL_FRAMES)
+
+    # Verify pose anatomy across key shots inside Blender!
+    for check_f, check_lbl in ((0, "S1"), (68, "S2"), (170, "S5_peak"), (192, "S5_hold")):
+        bpy.context.scene.frame_set(check_f)
+        bpy.context.view_layer.update()
+        hl_t = arm_obj.matrix_world @ pb["HandL"].tail
+        fl_h = arm_obj.matrix_world @ pb["ForearmL"].head
+        hr_t = arm_obj.matrix_world @ pb["HandR"].tail
+        sr_h = arm_obj.matrix_world @ pb["UpperArmR"].head
+        sl_h = arm_obj.matrix_world @ pb["UpperArmL"].head
+        print(f"POSE {check_lbl} f{check_f}: HandL={tuple(round(x,2) for x in hl_t)} ForeL={tuple(round(x,2) for x in fl_h)} HandR={tuple(round(x,2) for x in hr_t)}")
+        assert hl_t.y > fl_h.y, f"{check_lbl} left forearm bent backward into couch! HandL.y={hl_t.y} <= ForeL.y={fl_h.y}"
+        if check_f in (0, 68):
+            assert fl_h.z < sl_h.z - 0.10, f"{check_lbl} left arm T-posed! ForeL.z={fl_h.z} vs ShldL.z={sl_h.z}"
+        if check_f in (170, 192):
+            assert hr_t.z > sr_h.z, f"{check_lbl} right hand dropped on cheer! HandR.z={hr_t.z} <= ShldR.z={sr_h.z}"
+            assert hl_t.z > sl_h.z, f"{check_lbl} left hand dropped on cheer! HandL.z={hl_t.z} <= ShldL.z={sl_h.z}"
+    bpy.context.scene.frame_set(0)
 
     # --- TV Hardware Animations ---
     ch_frames = [122, 128, 135, 141, 148, 154, 161]

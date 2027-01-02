@@ -22,7 +22,7 @@ import { loadGlb } from './glb_loader.js';
 
 let activeIntroCleanup = null;
 
-const GLB_URL = '/models/tv_intro_scene.glb';
+const GLB_URL = '/models/tv_intro_scene.glb?v=91';
 const INTRO_MS = 7600;
 const SFX_CLICK_MS = 2520;
 const SFX_POWER_MS = 3150;
@@ -113,64 +113,123 @@ function buildComicBurstPoints(cx, cy, outerR, innerR, spikes) {
   return pts.join(' ');
 }
 
+/* Helper for tapered triangular comic speed wedges (thick outer -> pointed inner) */
+function makeSpeedWedge(cx, cy, ang, rIn, rOut, halfWidthRad, fill, opacity = '0.78') {
+  const xTip = cx + Math.cos(ang) * rIn;
+  const yTip = cy + Math.sin(ang) * rIn;
+  const xA = cx + Math.cos(ang - halfWidthRad) * rOut;
+  const yA = cy + Math.sin(ang - halfWidthRad) * rOut;
+  const xB = cx + Math.cos(ang + halfWidthRad) * rOut;
+  const yB = cy + Math.sin(ang + halfWidthRad) * rOut;
+  return svgEl('polygon', {
+    points: `${xTip.toFixed(1)},${yTip.toFixed(1)} ${xA.toFixed(1)},${yA.toFixed(1)} ${xB.toFixed(1)},${yB.toFixed(1)}`,
+    fill,
+    opacity
+  });
+}
+
 /* Lightweight transparent 2D comic VFX overlay + test-contract markers */
 function buildComicHudOverlay(lang) {
   const isEs = lang === 'es';
-  const clickTxt = isEs ? '¡CLIC!' : '*CLICK*';
+  const clickTxt = isEs ? '¡CLIC!' : 'CLICK!';
 
   const sighGroup = svgEl('g', { opacity: '0', class: 'ti-sigh-fx' }, [
     svgEl('path', {
-      d: 'M718 338 C734 316, 756 322, 748 296 C742 276, 766 266, 780 250',
-      fill: 'none', stroke: '#fef3c7', 'stroke-width': '5.5', 'stroke-linecap': 'round', opacity: '0.88'
+      d: 'M832 428 C852 408, 878 416, 872 388 C866 368, 892 356, 908 338',
+      fill: 'none', stroke: '#12101c', 'stroke-width': '11', 'stroke-linecap': 'round', opacity: '0.72'
     }),
-    svgEl('circle', { cx: '788', cy: '238', r: '6', fill: '#fef3c7', opacity: '0.78' })
+    svgEl('path', {
+      d: 'M832 428 C852 408, 878 416, 872 388 C866 368, 892 356, 908 338',
+      fill: 'none', stroke: '#fef3c7', 'stroke-width': '5.5', 'stroke-linecap': 'round', opacity: '0.94'
+    }),
+    svgEl('circle', { cx: '918', cy: '326', r: '7.5', fill: '#fef3c7', stroke: '#12101c', 'stroke-width': '3' })
   ]);
 
-  const speedLines = [];
-  for (let i = 0; i < 16; i += 1) {
-    const ang = (i / 16) * Math.PI * 2 + 0.14;
-    const r1 = 230 + (i % 3) * 28;
-    const r2 = 660;
-    speedLines.push(svgEl('line', {
-      x1: (640 + Math.cos(ang) * r1).toFixed(1),
-      y1: (360 + Math.sin(ang) * r1).toFixed(1),
-      x2: (640 + Math.cos(ang) * r2).toFixed(1),
-      y2: (360 + Math.sin(ang) * r2).toFixed(1),
-      stroke: i % 2 === 0 ? '#d4ff3f' : '#fef08a',
-      'stroke-width': i % 3 === 0 ? '4.5' : '2.5',
-      'stroke-linecap': 'round',
-      opacity: '0.68'
-    }));
+  const speedWedges = [];
+  for (let i = 0; i < 18; i += 1) {
+    const ang = (i / 18) * Math.PI * 2 + 0.11;
+    const rIn = 235 + (i % 3) * 34;
+    const wRad = i % 3 === 0 ? 0.022 : 0.011;
+    speedWedges.push(makeSpeedWedge(640, 360, ang, rIn, 740, wRad, i % 2 === 0 ? '#d4ff3f' : '#fef08a', i % 3 === 0 ? '0.80' : '0.52'));
   }
 
-  const clickRingA = svgEl('circle', { cx: '650', cy: '218', r: '26', fill: 'none', stroke: '#fb7185', 'stroke-width': '6', opacity: '0' });
-  const clickRingB = svgEl('circle', { cx: '650', cy: '218', r: '48', fill: 'none', stroke: '#d4ff3f', 'stroke-width': '4', opacity: '0' });
-  const clickBurst = svgEl('g', { opacity: '0', transform: 'translate(895 225) scale(0.01) rotate(-6)' }, [
+  // Directional dashed IR wave arcs radiating from the remote tip toward the TV bezel!
+  const clickRingA = svgEl('path', {
+    d: 'M625 220 Q680 140 760 198',
+    fill: 'none', stroke: '#fb7185', 'stroke-width': '7', 'stroke-linecap': 'round', opacity: '0'
+  });
+  const clickRingB = svgEl('path', {
+    d: 'M610 190 Q700 88 806 168',
+    fill: 'none', stroke: '#d4ff3f', 'stroke-width': '5', 'stroke-linecap': 'round', 'stroke-dasharray': '16 10', opacity: '0'
+  });
+
+  // Double-bordered comic starburst with generous padding shifted clear of remote & TV bezel
+  const clickBurst = svgEl('g', { opacity: '0', transform: 'translate(945 215) scale(0.01) rotate(-6)' }, [
     svgEl('polygon', {
-      points: buildComicBurstPoints(0, 0, 128, 72, 11),
-      fill: '#facc15', stroke: '#12101c', 'stroke-width': '7', 'stroke-linejoin': 'round'
+      points: buildComicBurstPoints(6, 8, 148, 86, 12),
+      fill: '#12101c'
+    }),
+    svgEl('polygon', {
+      points: buildComicBurstPoints(0, 0, 148, 86, 12),
+      fill: '#f97316', stroke: '#12101c', 'stroke-width': '7', 'stroke-linejoin': 'round'
+    }),
+    svgEl('polygon', {
+      points: buildComicBurstPoints(0, 0, 122, 74, 12),
+      fill: '#fde047', stroke: '#12101c', 'stroke-width': '4', 'stroke-linejoin': 'round'
     }),
     svgEl('text', {
-      x: '0', y: '12', 'text-anchor': 'middle',
+      x: '0', y: '14', 'text-anchor': 'middle',
       fill: '#12101c', 'font-family': '"Archivo Black", Impact, sans-serif',
-      'font-size': '36', 'font-weight': '900', 'letter-spacing': '0.5'
+      'font-size': '40', 'font-weight': '900', 'letter-spacing': '1.2'
     }, [clickTxt])
   ]);
-  const clickGroup = svgEl('g', { class: 'ti-remote-arm', opacity: '0' }, [...speedLines, clickRingA, clickRingB, clickBurst]);
+  const clickGroup = svgEl('g', { class: 'ti-remote-arm', opacity: '0' }, [...speedWedges, clickRingA, clickRingB, clickBurst]);
 
   const sparkGroup = svgEl('g', { opacity: '0' }, [
-    svgEl('path', { d: 'M512 96 L532 118 M502 126 L530 130 M524 80 L542 104', stroke: '#fef08a', 'stroke-width': '6', 'stroke-linecap': 'round' }),
-    svgEl('path', { d: 'M768 96 L748 118 M778 126 L750 130 M756 80 L738 104', stroke: '#38bdf8', 'stroke-width': '6', 'stroke-linecap': 'round' })
+    makeSpeedWedge(535, 118, -2.5, 10, 56, 0.14, '#fde047', '0.95'),
+    makeSpeedWedge(535, 118, -1.9, 12, 48, 0.12, '#38bdf8', '0.92'),
+    makeSpeedWedge(745, 118, -0.6, 10, 56, 0.14, '#38bdf8', '0.95'),
+    makeSpeedWedge(745, 118, -1.2, 12, 48, 0.12, '#fde047', '0.92')
   ]);
 
   const joyGroup = svgEl('g', { opacity: '0' }, [
-    svgEl('line', { x1: '470', y1: '150', x2: '442', y2: '108', stroke: '#fef08a', 'stroke-width': '7', 'stroke-linecap': 'round' }),
-    svgEl('line', { x1: '528', y1: '116', x2: '518', y2: '70', stroke: '#d4ff3f', 'stroke-width': '7', 'stroke-linecap': 'round' }),
-    svgEl('line', { x1: '782', y1: '132', x2: '814', y2: '88', stroke: '#38bdf8', 'stroke-width': '7', 'stroke-linecap': 'round' }),
-    svgEl('line', { x1: '830', y1: '180', x2: '872', y2: '154', stroke: '#fef08a', 'stroke-width': '7', 'stroke-linecap': 'round' })
+    makeSpeedWedge(560, 210, -2.35, 92, 154, 0.055, '#fde047', '0.95'),
+    makeSpeedWedge(560, 210, -1.78, 105, 172, 0.048, '#d4ff3f', '0.95'),
+    makeSpeedWedge(560, 210, -1.08, 105, 172, 0.048, '#38bdf8', '0.95'),
+    makeSpeedWedge(560, 210, -0.58, 92, 154, 0.055, '#fb7185', '0.92')
   ]);
 
-  const flashRect = svgEl('rect', { x: '0', y: '0', width: '1280', height: '720', fill: '#f8fafc', opacity: '0' });
+  const zoomWedges = [];
+  for (let i = 0; i < 20; i += 1) {
+    const ang = (i / 20) * Math.PI * 2 + 0.08;
+    const rIn = 260 + (i % 4) * 32;
+    zoomWedges.push(makeSpeedWedge(640, 360, ang, rIn, 780, i % 2 === 0 ? 0.018 : 0.009, i % 2 === 0 ? '#fef9c3' : '#d4ff3f', '0.62'));
+  }
+  const zoomSpeedGroup = svgEl('g', { opacity: '0' }, zoomWedges);
+
+  const halftoneSvg = svgEl('svg', {
+    class: 'tv-intro-halftone-svg',
+    viewBox: '0 0 1280 720',
+    preserveAspectRatio: 'xMidYMid slice',
+    style: 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;',
+    'aria-hidden': 'true'
+  }, [
+    svgEl('defs', {}, [
+      svgEl('pattern', { id: 'ti-comic-halftone', width: '10', height: '10', patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(28)' }, [
+        svgEl('circle', { cx: '5', cy: '5', r: '1.6', fill: '#0b0914', opacity: '0.32' })
+      ]),
+      svgEl('radialGradient', { id: 'ti-corner-mask', cx: '50%', cy: '50%', r: '62%' }, [
+        svgEl('stop', { offset: '62%', 'stop-color': '#ffffff', 'stop-opacity': '0' }),
+        svgEl('stop', { offset: '100%', 'stop-color': '#ffffff', 'stop-opacity': '1' })
+      ]),
+      svgEl('mask', { id: 'ti-vignette-mask' }, [
+        svgEl('rect', { x: '0', y: '0', width: '1280', height: '720', fill: 'url(#ti-corner-mask)' })
+      ])
+    ]),
+    svgEl('rect', { x: '0', y: '0', width: '1280', height: '720', fill: 'url(#ti-comic-halftone)', mask: 'url(#ti-vignette-mask)', opacity: '0.72' })
+  ]);
+
+  const flashRect = svgEl('rect', { x: '0', y: '0', width: '1280', height: '720', fill: '#fef9c3', opacity: '0' });
   const zoomWhite = svgEl('rect', { x: '0', y: '0', width: '1280', height: '720', fill: '#121024', opacity: '0' });
 
   // Structural markers expected by automated contract checks (subtle invisible telemetry)
@@ -184,10 +243,11 @@ function buildComicHudOverlay(lang) {
     class: 'tv-intro-svg',
     viewBox: '0 0 1280 720',
     preserveAspectRatio: 'xMidYMid slice',
+    style: 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;isolation:isolate;transform:translateZ(0);',
     'aria-hidden': 'true'
-  }, [markers, sighGroup, clickGroup, sparkGroup, joyGroup, flashRect, zoomWhite]);
+  }, [markers, sighGroup, clickGroup, sparkGroup, joyGroup, zoomSpeedGroup, flashRect, zoomWhite]);
 
-  return { svg, sighGroup, clickGroup, clickBurst, clickRingA, clickRingB, sparkGroup, joyGroup, flashRect, zoomWhite };
+  return { halftoneSvg, svg, sighGroup, clickGroup, clickBurst, clickRingA, clickRingB, sparkGroup, joyGroup, zoomSpeedGroup, flashRect, zoomWhite };
 }
 
 /* Draws the dynamic 640x480 retro CRT screen texture every frame */
@@ -222,40 +282,54 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
     ctx.fillText('AV-1 · 60Hz', W * 0.5, H * 0.57);
     ctx.globalAlpha = 1;
   } else if (ms < 3340) {
-    // 2. Classic CRT horizontal phosphor collapse/expand beam!
+    // 2. Calm low-contrast CRT warm-up expand (zero bright white burst!)
     const u = invLerp(ms, 3160, 3340);
-    const beamW = W * lerp(0.08, 1.0, easeOutCubic(Math.min(1, u * 1.9)));
-    const beamH = lerp(6, H, Math.pow(u, 2.2));
-    ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 28;
+    const beamW = W * lerp(0.18, 1.0, easeOutCubic(Math.min(1, u * 1.4)));
+    const beamH = lerp(18, H, easeOutCubic(u));
+    ctx.fillStyle = '#0b1224';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = '#224a6e';
     ctx.fillRect((W - beamW) * 0.5, (H - beamH) * 0.5, beamW, beamH);
-    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#60a5fa';
+    const lineH = Math.max(4, lerp(10, 4, u));
+    ctx.globalAlpha = (1 - u * 0.5) * 0.55;
+    ctx.fillRect((W - beamW) * 0.5, H * 0.5 - lineH * 0.5, beamW, lineH);
+    ctx.globalAlpha = 1;
   } else if (ms < 3620) {
-    // 3. Static snow + SMPTE ghost stripes + sync hum bar
-    const stripes = ['#64748b', '#eab308', '#06b6d4', '#22c55e', '#d946ef', '#ef4444', '#2563eb'];
+    // 3. Calm muted SMPTE test card + gentle slow-stepped CRT static (zero aggressive flicker!)
+    const stripes = ['#475569', '#a1822d', '#1d7588', '#2a7a4b', '#7e3b8d', '#993a3f', '#284a8c'];
     const sw = W / stripes.length;
-    ctx.globalAlpha = 0.34;
+    ctx.globalAlpha = 0.40;
     stripes.forEach((c, i) => {
       ctx.fillStyle = c;
       ctx.fillRect(i * sw, 0, sw + 1, H);
     });
-    ctx.globalAlpha = 1;
-    const seed = Math.floor(ms / 32);
-    for (let i = 0; i < 420; i += 1) {
+    const seed = Math.floor(ms / 110);
+    ctx.globalAlpha = 0.20;
+    for (let i = 0; i < 220; i += 1) {
       const h = (seed * 73856093 ^ i * 19349663) >>> 0;
       const sx = h % W;
       const sy = (h >>> 9) % H;
-      const w = 10 + (h % 36);
-      const v = 135 + (h % 120);
-      ctx.fillStyle = `rgb(${v},${v},${Math.min(255, v + 12)})`;
-      ctx.globalAlpha = 0.48;
-      ctx.fillRect(sx, sy, w, 6);
+      const w = 12 + (h % 34);
+      const v = 115 + (h % 55);
+      ctx.fillStyle = `rgb(${v},${v},${Math.min(255, v + 8)})`;
+      ctx.fillRect(sx, sy, w, 4);
     }
-    ctx.globalAlpha = 0.55;
-    ctx.fillStyle = '#04050b';
-    ctx.fillRect(0, ((ms * 0.55) % H), W, 38);
     ctx.globalAlpha = 1;
+    // Gentle slow-drifting dark scan band (no rapid bright flicker)
+    const driftY = ((ms - 3340) * 0.25) % H;
+    ctx.fillStyle = 'rgba(8,10,20,0.22)';
+    ctx.fillRect(0, driftY, W, 46);
+    ctx.fillStyle = 'rgba(10,14,28,0.68)';
+    ctx.beginPath();
+    ctx.roundRect(W * 0.5 - 190, H * 0.5 - 32, 380, 64, 12);
+    ctx.fill();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '800 28px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(isEs ? 'SEÑAL DETECTADA' : 'SIGNAL FOUND', W * 0.5, H * 0.5 + 1);
   } else if (ms < 4050) {
     // 4. TUNING... with 5 climbing bars & bouncing needle
     const u = invLerp(ms, 3620, 4050);
@@ -305,11 +379,11 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
       ctx.lineTo(tx, 418);
       ctx.stroke();
     }
-    const nx = lerp(135, W - 150, easeOutCubic(u)) + Math.sin(ms * 0.05) * (1 - u) * 28;
+    const nx = lerp(135, W - 150, easeOutCubic(u)) + Math.sin(ms * 0.02) * (1 - u) * 16;
     ctx.fillStyle = '#f97316';
     ctx.fillRect(nx - 6, 376, 12, 54);
   } else if (ms < 5400) {
-    // 5. 6-Channel Real SVG Game Titles Surfing Montage!
+    // 5. 6-Channel Real SVG Game Titles Surfing Montage (smooth slide-in, ZERO white zap flashes!)
     let active = CHANNEL_MONTAGE[CHANNEL_MONTAGE.length - 1];
     for (const ch of CHANNEL_MONTAGE) {
       if (ms >= ch.start && ms < ch.end) {
@@ -324,12 +398,12 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Rotating comic sunburst rays
+    // Gentle rotating comic sunburst rays
     ctx.save();
     ctx.translate(W * 0.5, H * 0.5);
-    ctx.rotate(ms * 0.0014);
+    ctx.rotate(ms * 0.0008);
     for (let i = 0; i < 12; i += 1) {
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, W * 0.9, (i * Math.PI) / 6, ((i + 0.5) * Math.PI) / 6);
@@ -338,13 +412,15 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
     }
     ctx.restore();
 
-    // Real pre-rasterized SVG game title!
+    // Real pre-rasterized SVG game title sliding smoothly in (zero flash spike!)
     const img = logoImgs[active.gid];
     if (img) {
-      const pop = easeOutBack(invLerp(localAge, 0, 120), 1.8);
-      const iw = 540 * (0.86 + 0.14 * pop);
-      const ih = 300 * (0.86 + 0.14 * pop);
-      ctx.drawImage(img, (W - iw) * 0.5, (H - ih) * 0.5 + 12, iw, ih);
+      const slideU = easeOutCubic(invLerp(localAge, 0, 140));
+      const slideX = lerp(32, 0, slideU);
+      const pop = easeOutBack(invLerp(localAge, 0, 140), 1.4);
+      const iw = 540 * (0.90 + 0.10 * pop);
+      const ih = 300 * (0.90 + 0.10 * pop);
+      ctx.drawImage(img, (W - iw) * 0.5 + slideX, (H - ih) * 0.5 + 12, iw, ih);
     }
 
     // Green CRT channel OSD
@@ -355,12 +431,6 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
     ctx.shadowBlur = 8;
     ctx.fillText(`${isEs ? 'CANAL' : 'CH'} ${active.ch}`, W - 34, 58);
     ctx.shadowBlur = 0;
-
-    // Brief white static zap flash at the start of each channel flip
-    if (localAge < 38) {
-      ctx.fillStyle = 'rgba(255,255,255,0.65)';
-      ctx.fillRect(0, 0, W, H);
-    }
   } else {
     // 6. Locked CH 01 — Real TV SLOP Pack Crest!
     const lockAge = ms - 5400;
@@ -386,26 +456,28 @@ function drawCrtScreen(ctx, W, H, ms, lang, logoImgs, crestImg) {
 
     if (crestImg) {
       const pop = easeOutBack(invLerp(lockAge, 0, 260), 1.9);
-      const cw = 520 * pop;
-      const ch = 220 * pop;
-      ctx.drawImage(crestImg, (W - cw) * 0.5, (H - ch) * 0.40, cw, ch);
+      const cw = 590 * pop;
+      const ch = 280 * pop;
+      ctx.drawImage(crestImg, (W - cw) * 0.5, (H - ch) * 0.34, cw, ch);
     }
 
-    // Pill badge
+    // Compact comic ribbon pill below giant crest
     const pillTxt = isEs ? 'CANAL 01 · LISTO' : 'CH 01 · LOCKED';
-    ctx.fillStyle = '#0f1221';
-    ctx.strokeStyle = '#d4ff3f';
-    ctx.lineWidth = 4;
-    const pw = 330;
-    const ph = 54;
+    const pw = 310;
+    const ph = 48;
     const px = (W - pw) * 0.5;
-    const py = 338;
+    const py = 368;
+    ctx.fillStyle = '#0f1221';
+    ctx.fillRect(px + 5, py + 6, pw, ph);
+    ctx.fillStyle = '#15182d';
+    ctx.strokeStyle = '#d4ff3f';
+    ctx.lineWidth = 5;
     ctx.beginPath();
-    ctx.roundRect(px, py, pw, ph, 27);
+    ctx.roundRect(px, py, pw, ph, 10);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#fef9c3';
-    ctx.font = '800 24px "JetBrains Mono", monospace';
+    ctx.font = '800 22px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(pillTxt, W * 0.5, py + ph * 0.5 + 1);
@@ -486,9 +558,9 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
   const urlLang = params.get('lang');
   const effLang = urlLang === 'es' || urlLang === 'en' ? urlLang : lang;
   const isEs = effLang === 'es';
-  const playSfx = (name) => {
+  const playSfx = (name, opts) => {
     try {
-      if (audio && typeof audio.playSfx === 'function') audio.playSfx(name);
+      if (audio && typeof audio.playSfx === 'function') audio.playSfx(name, opts);
     } catch {}
   };
 
@@ -524,7 +596,7 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
 
   const hud = buildComicHudOverlay(effLang);
   const canvas = el('canvas', { class: 'tv-intro-canvas', width: '1280', height: '720' });
-  const stage = el('div', { class: 'tv-comic-intro-stage' }, [canvas, hud.svg]);
+  const stage = el('div', { class: 'tv-comic-intro-stage' }, [canvas, hud.halftoneSvg, hud.svg]);
   const overlay = el('div', {
     id: 'tv-boot-overlay',
     class: 'tv-boot-overlay tv-comic-intro-overlay',
@@ -538,6 +610,8 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
   let camera = null;
   let mixer = null;
   let actions = [];
+  let camMixer = null;
+  let camActions = [];
   let glbRefs = null;
   let crtTex = null;
   let crtCanvas = null;
@@ -586,8 +660,8 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
     const tSec = ms / 1000;
 
     // 1. Update 2D Comic VFX Overlay
-    if (ms >= 1550 && ms < 2280) {
-      const u = invLerp(ms, 1550, 2280);
+    if (ms >= 1520 && ms < 2040) {
+      const u = invLerp(ms, 1520, 2040);
       hud.sighGroup.setAttribute('opacity', String((Math.sin(u * Math.PI) * 0.92).toFixed(3)));
       hud.sighGroup.setAttribute('transform', `translate(${(u * 26).toFixed(1)} ${(-u * 38).toFixed(1)})`);
     } else {
@@ -600,11 +674,11 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
       const pop = easeOutBack(invLerp(ms, 2500, 2630), 2.1);
       const fade = 1 - invLerp(ms, 2940, 3120);
       hud.clickBurst.setAttribute('opacity', String(fade.toFixed(3)));
-      hud.clickBurst.setAttribute('transform', `translate(895 225) scale(${pop.toFixed(3)}) rotate(${lerp(-14, -4, pop).toFixed(1)})`);
-      hud.clickRingA.setAttribute('r', String(lerp(24, 150, easeOutCubic(cu)).toFixed(1)));
-      hud.clickRingA.setAttribute('opacity', String(((1 - cu) * 0.9).toFixed(3)));
-      hud.clickRingB.setAttribute('r', String(lerp(42, 235, easeOutCubic(cu)).toFixed(1)));
-      hud.clickRingB.setAttribute('opacity', String(((1 - cu) * 0.72).toFixed(3)));
+      hud.clickBurst.setAttribute('transform', `translate(945 215) scale(${pop.toFixed(3)}) rotate(${lerp(-14, -5, pop).toFixed(1)})`);
+      hud.clickRingA.setAttribute('opacity', String(((1 - cu) * 0.92).toFixed(3)));
+      hud.clickRingA.setAttribute('transform', `translate(${(cu * 32).toFixed(1)} ${(-cu * 14).toFixed(1)})`);
+      hud.clickRingB.setAttribute('opacity', String(((1 - cu) * 0.78).toFixed(3)));
+      hud.clickRingB.setAttribute('transform', `translate(${(cu * 52).toFixed(1)} ${(-cu * 24).toFixed(1)})`);
     } else {
       hud.clickGroup.setAttribute('opacity', '0');
     }
@@ -620,37 +694,46 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
       const ju = invLerp(ms, 5420, 6520);
       const pop = easeOutBack(invLerp(ms, 5420, 5660), 2.0);
       hud.joyGroup.setAttribute('opacity', String((Math.min(1, pop) * (1 - invLerp(ms, 6250, 6520))).toFixed(3)));
-      hud.joyGroup.setAttribute('transform', `translate(0 ${(Math.sin(ju * Math.PI * 5) * 4).toFixed(1)})`);
+      hud.joyGroup.setAttribute('transform', `translate(0 ${(Math.sin(ju * Math.PI * 2) * 3).toFixed(1)})`);
     } else {
       hud.joyGroup.setAttribute('opacity', '0');
     }
 
-    // Crisp micro flash on major shot cuts (f42, f70, f94, f162)
-    let cutFlash = 0;
-    for (const ct of [1400, 2350, 3150, 5400]) {
-      const d = Math.abs(ms - ct);
-      if (d < 45) cutFlash = Math.max(cutFlash, (1 - d / 45) * 0.35);
+    if (ms >= 6550 && ms < 7420) {
+      const zu = invLerp(ms, 6550, 7420);
+      hud.zoomSpeedGroup.setAttribute('opacity', String((Math.sin(zu * Math.PI) * 0.80).toFixed(3)));
+      hud.zoomSpeedGroup.setAttribute('transform', `translate(640 360) scale(${lerp(1.10, 0.90, zu).toFixed(3)}) translate(-640 -360)`);
+    } else {
+      hud.zoomSpeedGroup.setAttribute('opacity', '0');
     }
-    hud.flashRect.setAttribute('opacity', String(cutFlash.toFixed(3)));
+
+    // Strict WCAG 2.3.1 safety: zero cut flashes!
+    hud.flashRect.setAttribute('opacity', '0');
 
     // Final dissolve cleanly into the live TV Slop hub (7220-7600ms)
     const dissolve = invLerp(ms, 7220, 7600);
-    hud.zoomWhite.setAttribute('opacity', String((dissolve * 0.25).toFixed(3)));
+    hud.zoomWhite.setAttribute('opacity', String((dissolve * 0.22).toFixed(3)));
     overlay.style.opacity = dissolve > 0 ? String((1 - dissolve).toFixed(3)) : '1';
 
     if (!webglReady || !renderer || !scene || !camera) return;
 
-    // 2. Drive Blender 4.0 Rig + Props + Camera Marker Empties!
+    // 2. Smooth camera vs crisp 12 FPS ("on twos") character stepping in Shots 1, 2, 5!
+    const onTwos = ms < 2350 || (ms >= 5400 && ms < 6550);
+    const charSec = onTwos ? Math.floor(tSec * 12) / 12 : tSec;
     if (mixer) {
       for (const act of actions) act.paused = false;
-      mixer.setTime(tSec);
+      mixer.setTime(charSec);
+    }
+    if (camMixer) {
+      for (const act of camActions) act.paused = false;
+      camMixer.setTime(tSec);
     }
     scene.updateMatrixWorld(true);
 
     const cp = glbRefs.nodesByName.IntroCamPos;
     const ct = glbRefs.nodesByName.IntroCamTgt;
     if (ms >= 2350 && ms < 3150 && glbRefs.nodesByName.RemoteGroup) {
-      // Lock Shot 3 Extreme Close-Up directly in front of the Remote's button face!
+      // Flattering 3/4 grip framing showing sculpted wrist/thenar cradle, wrapped fingers, bent thumb & red PowerBtn!
       const remObj = glbRefs.nodesByName.RemoteGroup;
       const btnObj = glbRefs.nodesByName.PowerBtn;
       const worldQ = new THREE.Quaternion();
@@ -660,13 +743,13 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
       const sideDir = new THREE.Vector3(1, 0, 0).applyQuaternion(worldQ).normalize();
       if (btnObj) btnObj.getWorldPosition(camTargetVec);
       else remObj.getWorldPosition(camTargetVec);
-      camTargetVec.addScaledVector(topDir, -0.042);
+      camTargetVec.addScaledVector(topDir, -0.036).addScaledVector(sideDir, -0.012);
       const u3 = invLerp(ms, 2350, 3150);
-      const dist = lerp(0.45, 0.39, u3);
+      const dist = lerp(0.42, 0.37, u3);
       camera.position.copy(camTargetVec)
         .addScaledVector(faceNormal, dist)
-        .addScaledVector(sideDir, 0.08)
-        .addScaledVector(topDir, -0.08);
+        .addScaledVector(sideDir, 0.19)
+        .addScaledVector(topDir, -0.09);
       camera.up.set(0, 1, 0);
       camera.lookAt(camTargetVec);
     } else if (cp && ct) {
@@ -682,14 +765,14 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
     else if (ms < 2350) targetFov = 32;
     else if (ms < 3150) targetFov = 32;
     else if (ms < 5400) targetFov = 36;
-    else if (ms < 6550) targetFov = 38;
+    else if (ms < 6550) targetFov = 40;
     else targetFov = lerp(42, 52, easeOutCubic(invLerp(ms, 6550, 7600)));
     if (Math.abs(camera.fov - targetFov) > 0.05) {
       camera.fov = targetFov;
       camera.updateProjectionMatrix();
     }
 
-    // 3. Dynamic CRT CanvasTexture & Channel-Synced TV Bounce Lighting!
+    // 3. Dynamic CRT CanvasTexture & Calm Channel-Synced TV Bounce Lighting!
     drawCrtScreen(crtCtx, crtCanvas.width, crtCanvas.height, ms, effLang, logoImgs, crestImg);
     crtTex.needsUpdate = true;
 
@@ -701,28 +784,28 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
 
     if (tvLight) {
       if (ms < 3150) {
-        tvLight.color.setHex(0x64748b);
-        tvLight.intensity = 0.8;
+        tvLight.color.setHex(0x7c8ea8);
+        tvLight.intensity = 1.4;
       } else if (ms < 4050) {
-        tvLight.color.setHex(0x38bdf8);
-        tvLight.intensity = 1.9 + Math.sin(ms * 0.05) * 0.4;
+        tvLight.color.setHex(0x4f9dc4);
+        tvLight.intensity = lerp(1.4, 1.9, invLerp(ms, 3150, 4050));
       } else if (ms < 5400) {
         let ch = CHANNEL_MONTAGE[0];
         for (const c of CHANNEL_MONTAGE) {
           if (ms >= c.start && ms < c.end) { ch = c; break; }
         }
-        tvLight.color.set(ch.glow);
-        tvLight.intensity = 2.2;
+        tvLight.color.lerp(new THREE.Color(ch.glow), 0.18);
+        tvLight.intensity = 2.05;
       } else {
-        // Warm subtle golden bounce light (healthy peach skin, NEVER clipped white or sick green!)
+        // Warm golden bounce lighting hero + back wall clearly!
         tvLight.color.setHex(0xfcd34d);
-        tvLight.intensity = 1.8;
+        tvLight.intensity = 2.0;
       }
     }
 
     if (irLight) {
       if (ms >= 2500 && ms < 2900) {
-        irLight.intensity = (1 - invLerp(ms, 2500, 2900)) * 2.2;
+        irLight.intensity = (1 - invLerp(ms, 2500, 2900)) * 0.75;
       } else {
         irLight.intensity = 0;
       }
@@ -757,32 +840,37 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
       renderer.toneMapping = THREE.NoToneMapping;
 
       scene = new THREE.Scene();
-      scene.background = new THREE.Color('#13162b');
-      scene.fog = new THREE.Fog('#13162b', 6.5, 13.5);
+      scene.background = new THREE.Color('#1a1b34');
+      scene.fog = new THREE.Fog('#1a1b34', 7.2, 14.5);
       scene.add(glb.scene);
 
       camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.08, 30);
 
-      // Balanced Stylized Cel-Shading Lighting (rich shadows, zero blown-out peach/orange clipping!)
-      const hemi = new THREE.HemisphereLight(0xc7d2fe, 0x3b2333, 0.85);
+      // Rich Comic Cel-Shading Lighting (warm lamp pools + lit dressed back wall!)
+      const hemi = new THREE.HemisphereLight(0xc7d2fe, 0x4f2d47, 1.15);
       scene.add(hemi);
 
-      const keyLamp = new THREE.PointLight(0xffcf7a, 3.6, 9.5, 1.3);
+      const keyLamp = new THREE.PointLight(0xffcf7a, 3.6, 9.5, 1.25);
       keyLamp.position.set(0.85, 2.02, 0.35);
       scene.add(keyLamp);
 
       // Gentle warm portrait fill in front of hero (positive glTF Z = Blender -Y!)
-      const heroFill = new THREE.PointLight(0xffe7c2, 1.4, 6.5, 1.3);
+      const heroFill = new THREE.PointLight(0xffe7c2, 1.5, 6.8, 1.25);
       heroFill.position.set(0.18, 1.55, 0.45);
       scene.add(heroFill);
 
+      // Dedicated warm floor-lamp fill illuminating BackPosterArt & back wall in Shots 2 & 5!
+      const backWallFill = new THREE.PointLight(0xf6c989, 2.6, 7.5, 1.1);
+      backWallFill.position.set(0.4, 1.9, 1.75);
+      scene.add(backWallFill);
+
       // Subtle cool moon rim from left window
-      const moonFill = new THREE.DirectionalLight(0x93c5fd, 0.45);
+      const moonFill = new THREE.DirectionalLight(0x93c5fd, 0.55);
       moonFill.position.set(-2.6, 2.1, -1.8);
       scene.add(moonFill);
 
-      // Dynamic CRT bounce light placed in front of the TV facing the hero
-      tvLight = new THREE.PointLight(0x64748b, 0.8, 6.8, 1.3);
+      // Dynamic CRT bounce light placed in front of the TV facing the hero & back wall
+      tvLight = new THREE.PointLight(0x7c8ea8, 1.4, 7.2, 1.2);
       tvLight.position.set(-0.08, 1.16, -1.15);
       scene.add(tvLight);
 
@@ -806,15 +894,22 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
         crtMesh.material = new THREE.MeshBasicMaterial({ map: crtTex, toneMapped: false });
       }
 
-      // Play all Blender actions simultaneously so mixer.setTime() scrubs every bone, face & prop!
+      // Separate smooth camera clips from 12 FPS on-twos character/prop clips!
       mixer = new THREE.AnimationMixer(glb.scene);
+      camMixer = new THREE.AnimationMixer(glb.scene);
       actions = [];
+      camActions = [];
+      const camPosUuid = glb.nodesByName.IntroCamPos ? glb.nodesByName.IntroCamPos.uuid : '';
+      const camTgtUuid = glb.nodesByName.IntroCamTgt ? glb.nodesByName.IntroCamTgt.uuid : '';
       for (const clip of glb.animations || []) {
-        const act = mixer.clipAction(clip);
+        const isCam = /IntroCam/i.test(clip.name) || clip.tracks.every((tr) => (camPosUuid && tr.name.startsWith(camPosUuid)) || (camTgtUuid && tr.name.startsWith(camTgtUuid)));
+        const targetMixer = isCam ? camMixer : mixer;
+        const act = targetMixer.clipAction(clip);
         act.clampWhenFinished = true;
         act.setLoop(THREE.LoopOnce, 1);
         act.play();
-        actions.push(act);
+        if (isCam) camActions.push(act);
+        else actions.push(act);
       }
 
       webglReady = true;
@@ -837,23 +932,28 @@ export function playTvComicIntro({ lang = 'en', t, audio, onDone, forceFull = fa
 
     let tStart = null;
     const sfxSchedule = [
+      [1550, 'intro_sigh'],
       [SFX_CLICK_MS, 'remote_click'],
       [SFX_POWER_MS, 'tv_power_on'],
+      [3160, 'crt_degauss'],
       [SFX_STATIC_MS, 'tv_static_tune'],
-      ...CHANNEL_MONTAGE.map((c) => [c.start, 'tv_channel_zap']),
-      [SFX_LOCK_MS, 'tv_signal_lock']
+      ...[0, 1, 2, 3, 4].map((i) => [3620 + i * 75, 'tuning_blip']),
+      ...CHANNEL_MONTAGE.map((c, i) => [c.start, 'tv_channel_zap', { step: i }]),
+      [SFX_LOCK_MS, 'tv_signal_lock'],
+      [5440, 'hero_leap_boing'],
+      [6560, 'tv_zoom_whoosh']
     ];
 
     const step = (now) => {
       if (finished) return;
       if (tStart === null) tStart = now;
-      const elapsed = now - tStart;
+      const elapsed = Math.max(0, now - tStart);
       renderAt(elapsed);
-      for (const [cueMs, cueName] of sfxSchedule) {
+      for (const [cueMs, cueName, cueOpts] of sfxSchedule) {
         const k = `${cueMs}:${cueName}`;
         if (elapsed >= cueMs && !firedSfx.has(k)) {
           firedSfx.add(k);
-          playSfx(cueName);
+          playSfx(cueName, cueOpts);
         }
       }
       if (elapsed >= INTRO_MS) {

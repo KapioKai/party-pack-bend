@@ -9,6 +9,7 @@
  *     comic ink outlines (supports BOTH static Mesh and SkinnedMesh!)
  */
 import * as THREE from '../vendor/three.module.min.js';
+import { createComicTexturePack, upgradeToComicToonMaterial } from './comic_textures.js';
 
 const COMP_TYPE_INFO = {
   5120: { Ctor: Int8Array, size: 1, normScale: 127 },
@@ -30,7 +31,7 @@ const TYPE_COUNT = {
 };
 
 /* Crisp 4-band cel-shading gradient map (NearestFilter -> sharp anime/comic steps) */
-export function makeToonGradientMap(steps = [110, 168, 224, 255]) {
+export function makeToonGradientMap(steps = [116, 174, 224, 255]) {
   const data = new Uint8Array(steps.length * 4);
   for (let i = 0; i < steps.length; i += 1) {
     const v = Math.max(0, Math.min(255, steps[i]));
@@ -109,25 +110,41 @@ function readAccessor(json, binBuf, binOffset, accessorIndex) {
 
 function shouldBeUnlit(matName, meshName) {
   const s = `${matName || ''} ${meshName || ''}`;
-  return /CRTScreen|Emissive|Led|IrSensor|RemoteIr|EyeWhite|EyeIris|EyeCatch|WindowMoon|WindowSky|WindowLit|LampBulb|Teeth|Tongue|VcrDigits|Blush/i.test(s);
+  return /CRTScreen|Emissive|Led|IrSensor|RemoteIr|EyeWhite|EyeIris|EyeCatch|WindowMoon|WindowSky|WindowLit|LampBulb|Teeth|Tongue|VcrDigits|Blush|PosterArt|BackPosterArt/i.test(s);
+}
+
+function edgeLineThresholdFor(meshName) {
+  const s = `${meshName || ''}`;
+  if (/RemoteBody/i.test(s)) return 28;
+  if (/RemoteBtn/i.test(s)) return 35;
+  if (/TvCabMain|TvCabRear|TvFaceFrame|TvSidePanel|TvIrSensor|CredenzaBody|CredenzaTop|CredDoor|VcrBox|VhsTape|CoffeeTableTop|TableTop|ShelfBoard|Book_|WinFrame|WinMullion|PosterFrame|BackPosterFrame|CouchBase|HeroShoes|HeroSole/i.test(s)) {
+    return 32;
+  }
+  return 0;
 }
 
 function outlineConfigFor(meshName, matName) {
   const s = `${meshName || ''}`;
-  if (/RoomWall|Floor|Ceiling|Rug|Window|Curtain|Skyline|Star|Moon|Sunbeam|Poster|CRTScreen|Eye|Lid|Blush|Brow|Mouth|Teeth|Tongue|Emissive|LampBulb|Led|Ir|Steam|PopcornCorn|VcrDigits|Line|Beam|Dust|KnobBar|Couch|Pillow|HoodiePocket|Teeth|RemoteBtn|Vhs|Book|CredDoor|Credenza|TableTop|TvFaceFrame|TvSidePanel|TvCabRear|TvSpeaker/i.test(s)) {
+  if (/RoomWall|Floor|Ceiling|Rug|Window|Curtain|Skyline|Star|Moon|Sunbeam|Poster|CRTScreen|Eye|Lid|Blush|Brow|Mouth|Teeth|Tongue|Emissive|LampBulb|Led|Ir|Steam|PopcornCorn|VcrDigits|Line|Beam|Dust|KnobBar|Couch|HoodiePocket|RemoteBtn|Vhs|Book|CredDoor|Credenza|TableTop|TvFaceFrame|TvSidePanel|TvCabRear|TvSpeaker|ThumbNail|HeroSole|HeroShoes|Dado/i.test(s)) {
     return null;
   }
-  if (/HeroHandRThumb|HeroHandRPalm|RemoteBody|PowerBtn/i.test(s)) {
-    return { thickness: 0.0030, color: 0x12101c };
+  if (/HeroHandRThumb/i.test(s)) {
+    return { thickness: 0.0020, color: 0x12101c };
   }
-  if (/HeroHead|HeroBody|HeroPants|HeroNeck|HeroEar|HeroNose|HeroHandL/i.test(s)) {
-    return { thickness: 0.0055, color: 0x12101c };
+  if (/HeroHandRPalm|PowerBtn|RemoteBody/i.test(s)) {
+    return { thickness: /RemoteBody/i.test(s) ? 0.0016 : 0.0022, color: 0x12101c };
+  }
+  if (/HeroNose/i.test(s)) {
+    return { thickness: 0.0016, color: 0x181322 };
+  }
+  if (/HeroHead|HeroBody|HeroPants|HeroNeck|HeroEar|HeroHandL/i.test(s)) {
+    return { thickness: /HeroEar|HeroHandL/i.test(s) ? 0.0036 : 0.0048, color: 0x12101c };
   }
   if (/Hair|HoodieHood/i.test(s)) {
-    return { thickness: 0.0045, color: 0x0f0d18 };
+    return { thickness: 0.0040, color: 0x0f0d18 };
   }
-  if (/TvCabMain|VhfDial|UhfDial|Ant|Mug|Pot|LampShade/i.test(s)) {
-    return { thickness: 0.0042, color: 0x110f1a };
+  if (/Pillow|VhfDial|UhfDial|Ant|Mug|PopcornBucket|Pot|LampShade|FloorLampShade|BackPlantLeaf/i.test(s)) {
+    return { thickness: 0.0034, color: 0x110f1a };
   }
   if (/Mat_Ink|Ink/i.test(matName || '')) return null;
   return null;
@@ -329,6 +346,8 @@ export async function loadGlb(url, opts = {}) {
   if (!json) throw new Error('GLB missing JSON chunk');
 
   const gradientMap = opts.gradientMap || makeToonGradientMap([116, 174, 224, 255]);
+  const texPack = opts.comicTextures === false ? null : createComicTexturePack();
+  const edgeLineMat = new THREE.LineBasicMaterial({ color: 0x110e1b, transparent: true, opacity: 0.88 });
   const outlineMatCache = new Map();
   const getOutlineMat = (colorHex) => {
     let m = outlineMatCache.get(colorHex);
@@ -378,6 +397,19 @@ export async function loadGlb(url, opts = {}) {
         const geo = buildPrimitiveGeometry(json, ab, binOffset, prim);
         const gmat = prim.material !== undefined ? gmats[prim.material] : null;
         const mat = buildMaterial(gmat, gradientMap, meshLabel);
+        if (texPack) {
+          if (/PosterArt/i.test(meshLabel) && !/BackPoster/i.test(meshLabel) && texPack.posterMain) {
+            mat.map = texPack.posterMain;
+            mat.color.setHex(0xffffff);
+            mat.needsUpdate = true;
+          } else if (/BackPosterArt/i.test(meshLabel) && texPack.posterBack) {
+            mat.map = texPack.posterBack;
+            mat.color.setHex(0xffffff);
+            mat.needsUpdate = true;
+          } else if (mat.isMeshToonMaterial) {
+            upgradeToComicToonMaterial(mat, meshLabel, texPack, Boolean(isSkinned));
+          }
+        }
         if (mat.name && !materialsByName[mat.name]) materialsByName[mat.name] = mat;
 
         let mesh;
@@ -393,6 +425,16 @@ export async function loadGlb(url, opts = {}) {
         mesh.castShadow = false;
         mesh.receiveShadow = false;
         if (!meshesByName[meshLabel]) meshesByName[meshLabel] = mesh;
+
+        if (!isSkinned && opts.outlines !== false) {
+          const edgeThresh = edgeLineThresholdFor(meshLabel);
+          if (edgeThresh > 0) {
+            const edgesGeo = new THREE.EdgesGeometry(geo, edgeThresh);
+            const lines = new THREE.LineSegments(edgesGeo, edgeLineMat);
+            lines.name = `${mesh.name}_edges`;
+            mesh.add(lines);
+          }
+        }
 
         const outCfg = opts.outlines === false ? null : outlineConfigFor(meshLabel, mat.name);
         if (outCfg) {
