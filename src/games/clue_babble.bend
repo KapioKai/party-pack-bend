@@ -63,7 +63,10 @@ def setup_round_kv(kv: List<&2, T.KV>, players: List<&2, T.Player>, +round: U32)
   k4 = U.kv_set_u32(k3, "refreshes", 0)
   k5 = U.kv_set(k4, "last_guesser_id", "")
   k6 = U.kv_set(k5, "last_guesser_name", "")
-  U.kv_set(k6, "assist_name", "")
+  k7 = U.kv_set_u32(k6, "speed_bonus", 0)
+  k8 = U.kv_set(k7, "temp_cue", "")
+  k9 = U.kv_set_u32(k8, "temp_seq", 0)
+  U.kv_set(k9, "assist_name", "")
 
 def fresh_word_pool_go(+m: U32, lang: T.Lang) -> List<&2, String>:
   match lang:
@@ -111,9 +114,10 @@ def collect_guesses_rev(entries: List<&2, T.Entry>, +slot: U32) -> List<&2, Stri
   match entries:
     case Nil{}:
       Nil{}
-    case Con{T.EntryRec{_, _, s, txt, pname, _, is_clue}, t}:
+    case Con{T.EntryRec{_, pid, s, txt, pname, _, is_clue}, t}:
       hit = Bool.and(U32.is_eq(s, slot), U.bool_not(is_clue))
       item = J.obj([
+        J.field_str("player_id", pid),
         J.field_str("player_name", pname),
         J.field_str("text", txt)
       ])
@@ -121,6 +125,28 @@ def collect_guesses_rev(entries: List<&2, T.Entry>, +slot: U32) -> List<&2, Stri
 
 def collect_guesses(entries: List<&2, T.Entry>, +slot: U32) -> List<&2, String>:
   List.reverse(&2, String, collect_guesses_rev(entries, slot))
+
+def clue_contains_secret(+clue_txt: String, +secret_txt: String) -> Bool:
+  +ns = U.norm_text(U.strip_article(secret_txt))
+  +nc = U.norm_text(clue_txt)
+  +long_sec = U32.is_ge(U.str_len_u32(ns), 3)
+  U.bool_or_lazy(U.text_eq_norm(U.strip_article(clue_txt), U.strip_article(secret_txt)),
+    _ => U.bool_and_lazy(long_sec, _ => U.str_contains_norm(nc, ns)))
+
+def plural_pair_eq(+a: String, +b: String) -> Bool:
+  U.bool_or_lazy(String.eq(a, b ++ "s"),
+    _ => String.eq(a, b ++ "es"))
+
+def guess_matches_secret(+guess_txt: String, +secret_txt: String) -> Bool:
+  +ng = U.norm_text(U.strip_article(guess_txt))
+  +ns = U.norm_text(U.strip_article(secret_txt))
+  +min_ok = Bool.and(U32.is_ge(U.str_len_u32(ng), 3), U32.is_ge(U.str_len_u32(ns), 3))
+  U.bool_or_lazy(U.text_eq_norm(U.strip_article(guess_txt), U.strip_article(secret_txt)),
+    _ => U.bool_and_lazy(min_ok, _ =>
+      U.bool_or_lazy(plural_pair_eq(ng, ns), _ => plural_pair_eq(ns, ng))))
+
+def is_valid_temp_cue(+tp: String) -> Bool:
+  Bool.or(String.eq(tp, "hot"), Bool.or(String.eq(tp, "close"), String.eq(tp, "cold")))
 
 # --- Init ---
 def init_finish(+players: List<&2, T.Player>, res: U32 & List<&2, T.PromptItem>) -> T.GameInit:
@@ -182,7 +208,7 @@ def handle_add_clue(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>
   +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
   +txt = String.take(String.trim(J.get_str(payload, "text", "")), 140n)
   +secret = U.prompt_text(get_prompt_at(prompts, cursor), lang)
-  +is_secret = U.text_eq_norm(U.strip_article(txt), U.strip_article(secret))
+  +is_secret = clue_contains_secret(txt, secret)
   U.if_lazy(T.GameStep, U.bool_not(String.eq(pid, pres_id)),
     _ => U.err_step("NOT_PRESENTER", "Only the presenter can send clues.", "Solo quien presenta puede enviar pistas.", T.GS_ClueBabble{prompts, entries, votes, cursor, kv}, players, "describe", round, total_rounds, timer_ms, timer_total_ms, seed),
     _ => U.if_lazy(T.GameStep, String.is_empty(txt),
@@ -200,10 +226,11 @@ def finish_guess(is_match: Bool, prompts: List<&2, T.PromptRef>, entries2: List<
       +lg_id = U.kv_get(kv2, "last_guesser_id", "")
       +lg_nm = U.kv_get(kv2, "last_guesser_name", "")
       +has_assist = Bool.and(U.bool_not(String.is_empty(lg_id)), U.bool_not(String.eq(lg_id, pid)))
-      +p1 = U.add_score(players, pid, pts_guesser())
+      +spd = U.u32_min(400, U32.div(U32.mul(timer_ms, 400), t_describe()))
+      +p1 = U.add_score(players, pid, U32.add(pts_guesser(), spd))
       +p2 = U.add_score(p1, pres_id, pts_presenter())
       +p3 = U.if_lazy(List<&2, T.Player>, has_assist, _ => U.add_score(p2, lg_id, 250), _ => p2)
-      +kv3 = U.kv_set(kv2, "assist_name", U.pick_str(has_assist, lg_nm, ""))
+      +kv3 = U.kv_set_u32(U.kv_set(kv2, "assist_name", U.pick_str(has_assist, lg_nm, "")), "speed_bonus", spd)
       to_reveal(prompts, entries2, votes, cursor, kv3, p3, round, total_rounds, seed, lang, pname)
     case False{}:
       +kv3 = U.kv_set(U.kv_set(kv2, "last_guesser_id", pid), "last_guesser_name", pname)
@@ -211,7 +238,7 @@ def finish_guess(is_match: Bool, prompts: List<&2, T.PromptRef>, entries2: List<
 
 def commit_guess(+prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +pres_id: String, +txt: String) -> T.GameStep:
   +secret = U.prompt_text(get_prompt_at(prompts, cursor), lang)
-  +is_match = U.text_eq_norm(U.strip_article(txt), U.strip_article(secret))
+  +is_match = guess_matches_secret(txt, secret)
   +seq = U32.add(U.kv_get_u32(kv, "seq", 0), 1)
   +kv2 = U.kv_set_u32(kv, "seq", seq)
   +pname = U.player_name(players, pid)
@@ -228,6 +255,17 @@ def handle_guess(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +
       _ => commit_guess(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, pres_id, txt)
     )
   )
+
+def handle_temp_cue(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
+  +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
+  +tp = String.to_lower(String.trim(J.get_str(payload, "temp", "")))
+  +next_seq = U32.add(U.kv_get_u32(kv, "temp_seq", 0), 1)
+  +kv2 = U.kv_set_u32(U.kv_set(kv, "temp_cue", tp), "temp_seq", next_seq)
+  U.if_lazy(T.GameStep, U.bool_not(String.eq(pid, pres_id)),
+    _ => U.err_step("NOT_PRESENTER", "Only the presenter can send temperature hints.", "Solo quien presenta puede enviar pistas de cercanía.", T.GS_ClueBabble{prompts, entries, votes, cursor, kv}, players, "describe", round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => U.if_lazy(T.GameStep, U.bool_not(is_valid_temp_cue(tp)),
+      _ => U.err_step("BAD_TEMP", "Choose hot, close, or cold.", "Elige caliente, tibio o frío.", T.GS_ClueBabble{prompts, entries, votes, cursor, kv}, players, "describe", round, total_rounds, timer_ms, timer_total_ms, seed),
+      _ => U.ok_step(T.GS_ClueBabble{prompts, entries, votes, cursor, kv2}, players, "describe", round, total_rounds, timer_ms, timer_total_ms, seed)))
 
 def handle_refresh_bank(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String) -> T.GameStep:
   +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
@@ -248,9 +286,12 @@ def dispatch_action(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>
       _ => handle_add_clue(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
       _ => U.if_lazy(T.GameStep, Bool.and(String.eq(phase, "describe"), String.eq(kind, "guess")),
         _ => handle_guess(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, payload),
-        _ => U.if_lazy(T.GameStep, Bool.and(String.eq(phase, "describe"), String.eq(kind, "refresh_bank")),
-          _ => handle_refresh_bank(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid),
-          _ => U.err_step("BAD_ACTION", "Action not allowed right now.", "Acción no permitida ahora.", T.GS_ClueBabble{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
+        _ => U.if_lazy(T.GameStep, Bool.and(String.eq(phase, "describe"), String.eq(kind, "temp_cue")),
+          _ => handle_temp_cue(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid, payload),
+          _ => U.if_lazy(T.GameStep, Bool.and(String.eq(phase, "describe"), String.eq(kind, "refresh_bank")),
+            _ => handle_refresh_bank(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid),
+            _ => U.err_step("BAD_ACTION", "Action not allowed right now.", "Acción no permitida ahora.", T.GS_ClueBabble{prompts, entries, votes, cursor, kv}, players, phase, round, total_rounds, timer_ms, timer_total_ms, seed)
+          )
         )
       )
     )
@@ -307,6 +348,8 @@ def render_describe(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>
     J.field_bool("is_presenter", is_pres),
     J.field_str("category", category),
     J.field_str("secret_word", secret_word),
+    J.field_str("temp_cue", U.kv_get(kv, "temp_cue", "")),
+    J.field_u32("temp_seq", U.kv_get_u32(kv, "temp_seq", 0)),
     J.field("templates", J.str_list(clue_templates(lang))),
     J.field("word_bank", J.str_list(wbank)),
     J.field_u32("refreshes_left", U.u32_sub_sat(3, refs)),
@@ -319,11 +362,13 @@ def render_reveal(+prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, +
   +secret = U.prompt_text(get_prompt_at(prompts, cursor), lang)
   +winner = U.kv_get(kv, "winner_name", "")
   +assist = U.kv_get(kv, "assist_name", "")
+  +spd = U.kv_get_u32(kv, "speed_bonus", 0)
   J.obj([
     J.field_str("presenter_name", U.player_name(players, pres_id)),
     J.field_str("secret_word", secret),
     J.field_str("winner_name", winner),
     J.field_str("assist_name", assist),
+    J.field_u32("speed_bonus", spd),
     J.field("clues", J.str_list(collect_clues(entries, round)))
   ])
 
@@ -344,4 +389,12 @@ def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, 
       U.render_scoreboard(players, U.lang_text(lang, "Clue Babble", "Clue Babble"), "")
 
 def has_submitted(state: T.GameState, phase: String, pid: String) -> Bool:
-  False{}
+  match state:
+    case T.GS_ClueBabble{_, entries, _, _, kv}:
+      +p = phase
+      +r = U.kv_get_u32(kv, "round", 1)
+      U.if_lazy(Bool, String.eq(p, "describe"),
+        _ => U.has_entry_owner_slot(entries, pid, r),
+        _ => False{})
+    case _:
+      False{}

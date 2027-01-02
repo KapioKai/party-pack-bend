@@ -610,3 +610,18 @@ def Laws.doodle_duel_duet_tie_not_underdog():
 
 def Laws.audio_doodle_underdog_won_cue():
   {==}
+
+# --- 24. v9.4 Original Pack Overhaul Proofs ---
+
+def Laws.slide_sabotage_cheer_cap_and_self_vote():
+  {==}
+
+def Laws.clue_babble_no_substring_leak_and_plural_match():
+  {==}
+
+def Laws.flea_market_reveal_emits_owner_and_formula():
+  {==}
+
+def Laws.housemate_bravo_single_per_episode():
+  {==}
+

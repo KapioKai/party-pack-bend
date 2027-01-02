@@ -1867,6 +1867,9 @@ export function renderClassicGame(ctx) {
 
   /* ---- 5. SLIDE SABOTAGE ---- */
   if (gid === 'slide_sabotage') {
+    const ssSfx = (name) => {
+      if (typeof ctx.playSfx === 'function') ctx.playSfx(name);
+    };
     if (ph === 'pick_title') {
       const titles = asArr(v.titles);
       if (isTv || !v.is_presenter) {
@@ -1884,7 +1887,7 @@ export function renderClassicGame(ctx) {
             type: 'button',
             class: 'btn btn-peri btn-xl btn-block',
             text: asStr(ttl),
-            onClick: (e) => sendAction('pick_title', { title_idx: i }, { btn: e.currentTarget })
+            onClick: (e) => { ssSfx('ui_tap'); sendAction('pick_title', { title_idx: i }, { btn: e.currentTarget }); }
           }))
         )
       );
@@ -1903,7 +1906,8 @@ export function renderClassicGame(ctx) {
         : (activeSlideCard ? (lang === 'es' ? asStr(activeSlideCard.caption_es) : asStr(activeSlideCard.caption_en)) : '');
       const cheersNum = asNum(v.cheers);
       const groansNum = asNum(v.groans);
-      const deckCard = el('div', { class: `slide-deck ss-projector ${hasSlideImg ? 'has-slide-art' : ''}` },
+      const tplKey = asStr(v.slide_template, 'keynote');
+      const deckCard = el('div', { class: `slide-deck ss-projector is-tpl-${tplKey} ${hasSlideImg ? 'has-slide-art' : ''}`.trim() },
         el('div', { id: 'ss-slide-motif', style: { position: 'absolute', inset: '0' } }, buildMotifSvg(cs.motif)),
         el('span', { class: 'ss-laser-dot', 'aria-hidden': 'true' }),
         el('div', { class: 'badge-row', style: { position: 'relative', zIndex: '1', justifyContent: 'space-between' } },
@@ -1927,7 +1931,7 @@ export function renderClassicGame(ctx) {
           ),
           el('div', { class: 'slide-caption', id: 'ss-slide-caption', text: asStr(cs.caption) })
         ),
-        el('div', { class: 'ss-slide-footer', style: { position: 'relative', zIndex: '1' } },
+        !isTv ? el('div', { class: 'ss-slide-footer', style: { position: 'relative', zIndex: '1' } },
           el('div', { class: 'reaction-strip' },
             el('span', { class: 'reaction-pill', id: 'ss-cheers', dataset: { count: String(cheersNum) } },
               iconLabel('cheer', String(cheersNum))
@@ -1936,7 +1940,7 @@ export function renderClassicGame(ctx) {
               iconLabel('groan', String(groansNum))
             )
           )
-        )
+        ) : null
       );
 
       if (isTv) {
@@ -1962,17 +1966,21 @@ export function renderClassicGame(ctx) {
             colWidget
           ),
           el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
-            el('span', { class: 'pill pill-teal' }, iconLabel('mic_on', asStr(v.presenter_name))),
-            el('span', { class: 'pill pill-coral' }, iconLabel('mask', asStr(v.assistant_name)))
+            el('span', { class: 'pill pill-teal' }, iconLabel('mic_on', `${t('ssPresenterTag')}: ${asStr(v.presenter_name)}`)),
+            el('span', { class: 'pill pill-coral' }, iconLabel('mask', `${t('ssAssistantTag')}: ${asStr(v.assistant_name)}`))
           ),
           ssQuip
         );
       }
 
       if (v.is_assistant) {
+        const nextPrev = asStr(v.next_slide_preview).trim();
         return el('section', { class: 'form-stack' },
           el('span', { class: 'pill pill-coral', text: t('ssAssistantRole') }),
           deckCard,
+          nextPrev ? el('div', { class: 'ss-next-preview-strip' },
+            iconLabel('next', t('ssUpNext', { text: nextPrev }))
+          ) : null,
           el('div', { class: 'card ss-booth-card' },
             el('h2', { class: 'section-title', text: t('ssNextSlideTitle') }),
             el('div', { class: 'options-stack' },
@@ -1980,7 +1988,7 @@ export function renderClassicGame(ctx) {
                 type: 'button',
                 class: 'btn btn-secondary btn-block',
                 text: asStr(sc.caption),
-                onClick: () => sendAction('pick_slide', { idx: sc.idx })
+                onClick: () => { ssSfx('projector_click'); sendAction('pick_slide', { idx: sc.idx }); }
               }))
             ),
             el('h2', { class: 'section-title', text: t('ssNextVisual') }),
@@ -1999,7 +2007,7 @@ export function renderClassicGame(ctx) {
                   class: `slide-choice-card as-press ${isSel ? 'is-selected' : ''}`,
                   dataset: { visualIdx: String(choiceIdx) },
                   'aria-pressed': isSel ? 'true' : 'false',
-                  onClick: () => sendAction('pick_visual', { idx: choiceIdx })
+                  onClick: () => { ssSfx('projector_click'); sendAction('pick_visual', { idx: choiceIdx }); }
                 },
                   thumbUrl
                     ? el('img', { class: 'slide-choice-thumb', src: thumbUrl, alt: '', decoding: 'sync' })
@@ -2010,7 +2018,7 @@ export function renderClassicGame(ctx) {
                 );
               })
             ),
-            el('button', { type: 'button', class: 'btn btn-amber btn-xl btn-block', text: t('ssNextSlideBtn'), onClick: (e) => sendAction('next_slide', {}, { btn: e.currentTarget }) })
+            el('button', { type: 'button', class: 'btn btn-amber btn-xl btn-block', text: t('ssNextSlideBtn'), onClick: (e) => { ssSfx('projector_click'); sendAction('next_slide', {}, { btn: e.currentTarget }); } })
           )
         );
       }
@@ -2024,7 +2032,7 @@ export function renderClassicGame(ctx) {
             el('button', {
               type: 'button',
               class: 'btn btn-amber btn-xl btn-block ss-clicker-btn',
-              onClick: (e) => sendAction('next_slide', {}, { btn: e.currentTarget })
+              onClick: (e) => { ssSfx('projector_click'); sendAction('next_slide', {}, { btn: e.currentTarget }); }
             }, iconLabel('next', tr('ssNextSlideBtn', 'Next Slide', 'Siguiente diapositiva')))
           )
         );
@@ -2034,10 +2042,10 @@ export function renderClassicGame(ctx) {
         el('span', { class: 'pill pill-peri', text: t('ssAudienceRole') }),
         deckCard,
         el('div', { class: 'btn-row ss-audience-paddles' },
-          el('button', { type: 'button', class: 'btn btn-teal btn-xl', onClick: () => sendAction('react', { kind: 'cheer' }) },
+          el('button', { type: 'button', class: 'btn btn-teal btn-xl', onClick: () => { ssSfx('ui_tap'); sendAction('react', { kind: 'cheer' }); } },
             iconLabel('cheer', t('ssCheer'))
           ),
-          el('button', { type: 'button', class: 'btn btn-coral btn-xl', onClick: () => sendAction('react', { kind: 'groan' }) },
+          el('button', { type: 'button', class: 'btn btn-coral btn-xl', onClick: () => { ssSfx('ui_tap'); sendAction('react', { kind: 'groan' }); } },
             iconLabel('groan', t('ssGroan'))
           )
         )
@@ -2060,9 +2068,9 @@ export function renderClassicGame(ctx) {
         }) : null,
         el('h2', { class: 'section-title as-enter-banner', text: t('ssAwardPrompt') }),
         !isTv && v.can_vote !== false ? el('div', { class: 'btn-row ss-audience-paddles', style: { inlineSize: '100%' } },
-          el('button', { type: 'button', class: 'btn btn-teal btn-xl', text: t('ssVotePresenter', { name: asStr(v.presenter_name, '?') }), onClick: (e) => sendAction('vote_award', { choice: 'presenter' }, { btn: e.currentTarget }) }),
-          el('button', { type: 'button', class: 'btn btn-coral btn-xl', text: t('ssVoteAssistant', { name: asStr(v.assistant_name, '?') }), onClick: (e) => sendAction('vote_award', { choice: 'assistant' }, { btn: e.currentTarget }) })
-        ) : null,
+          el('button', { type: 'button', class: 'btn btn-teal btn-xl', text: t('ssVotePresenter', { name: asStr(v.presenter_name, '?') }), onClick: (e) => { ssSfx('vote_pop'); sendAction('vote_award', { choice: 'presenter' }, { btn: e.currentTarget }); } }),
+          el('button', { type: 'button', class: 'btn btn-coral btn-xl', text: t('ssVoteAssistant', { name: asStr(v.assistant_name, '?') }), onClick: (e) => { ssSfx('vote_pop'); sendAction('vote_award', { choice: 'assistant' }, { btn: e.currentTarget }); } })
+        ) : (!isTv ? el('p', { class: 'small-note', text: t('watchTv') }) : null),
         ssAwardsQuip
       );
     }

@@ -15,13 +15,13 @@ def clue_spiral_slot_count() -> U32:
 def slot_x_pm(i: U32) -> U32:
   match i:
     case 0: 500
-    case 1: 740
+    case 1: 760
     case 2: 825
     case 3: 735
     case 4: 500
     case 5: 265
     case 6: 175
-    case 7: 260
+    case 7: 240
     case 8: 865
     case 9: 880
     case 10: 665
@@ -36,14 +36,14 @@ def slot_x_pm(i: U32) -> U32:
 
 def slot_y_pm(i: U32) -> U32:
   match i:
-    case 0: 130
-    case 1: 215
+    case 0: 120
+    case 1: 230
     case 2: 385
     case 3: 565
     case 4: 625
     case 5: 565
     case 6: 385
-    case 7: 215
+    case 7: 230
     case 8: 245
     case 9: 525
     case 10: 725
