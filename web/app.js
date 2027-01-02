@@ -3610,6 +3610,18 @@ void createDrawingWidget;
       lobbyMusicBtn.setAttribute('aria-pressed', musicMuted ? 'false' : 'true');
       lobbyMusicBtn.setAttribute('aria-label', musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'));
     }
+    const packLabel = musicPackLabel(AudioEngine.getMusicPack());
+    const packTitle = tf('musicPackSwitch', 'Switch soundtrack pack', 'Cambiar banda sonora');
+    const musicPackBtn = document.getElementById('tv-music-pack-btn');
+    if (musicPackBtn) {
+      musicPackBtn.textContent = packLabel;
+      musicPackBtn.setAttribute('aria-label', packTitle);
+    }
+    const lobbyMusicPackBtn = document.getElementById('tv-lobby-music-pack-btn');
+    if (lobbyMusicPackBtn) {
+      lobbyMusicPackBtn.textContent = packLabel;
+      lobbyMusicPackBtn.setAttribute('aria-label', packTitle);
+    }
     const phoneAudioBtn = document.getElementById('phone-audio-btn');
     if (phoneAudioBtn) {
       replaceChildrenSafe(phoneAudioBtn, iconSvg(muted ? 'sound_off' : 'sound_on', { size: 18 }));
@@ -3622,6 +3634,12 @@ void createDrawingWidget;
       fsAudioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
       fsAudioBtn.setAttribute('aria-label', muted ? t('audioOff') : t('audioOn'));
     }
+  }
+
+  function musicPackLabel(pack) {
+    if (pack === 'lyria') return tf('musicPackLyria', 'OST: Lyria', 'OST: Lyria');
+    if (pack === 'synth') return tf('musicPackSynth', 'OST: Synth', 'OST: Synth');
+    return tf('musicPackStudio', 'OST: Studio', 'OST: Estudio');
   }
 
   function updateTvTopbarControls() {
@@ -3662,6 +3680,13 @@ void createDrawingWidget;
   function toggleMusicMute() {
     AudioEngine.unlock();
     AudioEngine.toggleMusicMuted();
+    updateTvTopbarControls();
+  }
+
+  function cycleMusicPack() {
+    AudioEngine.unlock();
+    AudioEngine.cycleMusicPack();
+    AudioEngine.playSfx('ui_tap');
     updateTvTopbarControls();
   }
 
@@ -5102,6 +5127,7 @@ void createDrawingWidget;
         const langBtn = el('button', { type: 'button', id: 'tv-lobby-lang-btn', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel('globe', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
         const audioBtn = el('button', { type: 'button', id: 'tv-lobby-audio-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': muted ? 'false' : 'true', onClick: toggleAudioMute }, iconLabel(muted ? 'sound_off' : 'sound_on', muted ? t('audioOff') : t('audioOn'), { size: 16 }));
         const musicBtn = el('button', { type: 'button', id: 'tv-lobby-music-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': musicMuted ? 'false' : 'true', 'aria-label': musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'), onClick: toggleMusicMute }, iconSvg(musicMuted ? 'music_off' : 'music_on', { size: 18 }));
+        const musicPackBtn = el('button', { type: 'button', id: 'tv-lobby-music-pack-btn', class: 'btn btn-chip btn-secondary', 'aria-label': tf('musicPackSwitch', 'Switch soundtrack pack', 'Cambiar banda sonora'), onClick: cycleMusicPack }, musicPackLabel(AudioEngine.getMusicPack()));
         const voiceBtn = el('button', { type: 'button', id: 'tv-lobby-voice-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': VOICE.enabled ? 'true' : 'false', onClick: toggleTvVoice }, iconLabel(VOICE.enabled ? 'mic_on' : 'mic_off', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'), { size: 16 }));
         const introBtn = el('button', { type: 'button', id: 'tv-lobby-intro-btn', class: 'btn btn-chip btn-ghost tv-intro-replay-btn', onClick: () => playTvBootTransition(true) }, iconLabel('tv_play', t('replayIntro'), { size: 15 }));
         const studioBtn = el('button', { type: 'button', id: 'tv-lobby-studio-btn', class: 'btn btn-chip mode-chip-studio', onClick: () => CustomStudio.open(asStr(app.state && app.state.selected_game, 'quip_clash')) }, iconLabel('sliders', tf('studioShort', 'Studio', 'Estudio'), { size: 16 }));
@@ -5124,7 +5150,7 @@ void createDrawingWidget;
               el('div', { class: 'hub-pack-crest' }, buildPackCrestSvg(app.lang)),
               el('span', { class: 'on-air-badge' }, el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }), t('onAir'))
             ),
-            el('div', { class: 'tv-lobby-actions' }, introBtn, studioBtn, langBtn, audioBtn, musicBtn, voiceBtn)
+            el('div', { class: 'tv-lobby-actions' }, introBtn, studioBtn, langBtn, audioBtn, musicBtn, musicPackBtn, voiceBtn)
           ),
           voteBanner,
           mainHubView,
@@ -5555,7 +5581,10 @@ void createDrawingWidget;
   async function initPartyAssets() {
     if (!window.PartyAssets || typeof window.PartyAssets.init !== 'function') return;
     try {
-      await window.PartyAssets.init(apiUrl('/assets'));
+      const manifest = await window.PartyAssets.init(apiUrl('/assets'));
+      if (AudioEngine && typeof AudioEngine.setAssetManifest === 'function') {
+        AudioEngine.setAssetManifest(manifest, apiUrl('/assets'));
+      }
       app.assetsReady = true;
       if (ROLE === 'tv') {
         try { window.PartyAssets.setMuted(AudioEngine.isMuted()); } catch {}
@@ -5584,6 +5613,7 @@ void createDrawingWidget;
     const langBtn = document.getElementById('tv-lang-btn'); if (langBtn) langBtn.addEventListener('click', () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }));
     const audioBtn = document.getElementById('tv-audio-btn'); if (audioBtn) audioBtn.addEventListener('click', toggleAudioMute);
     const musicBtn = document.getElementById('tv-music-btn'); if (musicBtn) musicBtn.addEventListener('click', toggleMusicMute);
+    const musicPackBtn = document.getElementById('tv-music-pack-btn'); if (musicPackBtn) musicPackBtn.addEventListener('click', cycleMusicPack);
     const voiceBtn = document.getElementById('tv-voice-btn'); if (voiceBtn) voiceBtn.addEventListener('click', toggleTvVoice);
     const pauseBtn = document.getElementById('tv-pause-btn'); if (pauseBtn) pauseBtn.addEventListener('click', () => sendAction('toggle_pause', {}));
     const skipBtn = document.getElementById('tv-skip-btn'); if (skipBtn) skipBtn.addEventListener('click', () => sendAction('skip_timer', {}));
@@ -5600,6 +5630,7 @@ void createDrawingWidget;
     void buildShelfIconSvg;
     void cancelTvComicIntro;
     ensureRevealChompStyles();
+    window.__partyAudio = AudioEngine;
     window.__replayTvIntro = () => playTvBootTransition(true);
     updateTvTopbarControls();
     CustomStudio.refreshPacks();

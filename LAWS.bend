@@ -1490,3 +1490,20 @@ law model_route_safe_glb_only:
       )
     )
   ) == True{} : Bool}
+
+# --- 22. v9.2 Studio OST Music Route Safety Law ---
+
+law music_route_safe_mp3_only:
+  {Bool.and(
+    asset_route_is_bin(AP.resolve_asset_route("/music/lobby.mp3"), "web/music/lobby.mp3", "audio/mpeg"),
+    Bool.and(
+      asset_route_is_bin(AP.resolve_asset_route("/music/stings/quip_slam.mp3"), "web/music/stings/quip_slam.mp3", "audio/mpeg"),
+      Bool.and(
+        asset_route_is_none(AP.resolve_asset_route("/music/../src/main.bend")),
+        Bool.and(
+          asset_route_is_none(AP.resolve_asset_route("/music/.hidden.mp3")),
+          asset_route_is_none(AP.resolve_asset_route("/music/evil.js"))
+        )
+      )
+    )
+  ) == True{} : Bool}

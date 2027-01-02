@@ -150,6 +150,14 @@ def resolve_model_rel(+rel: String) -> AssetRoute:
     _ => AR_Bin{"web/models/" ++ rel, "model/gltf-binary"},
     _ => AR_None{})
 
+def resolve_music_rel(+rel: String) -> AssetRoute:
+  ok = U.if_lazy(Bool, is_safe_asset_rel(rel),
+    _ => str_ends_with(String.to_lower(rel), ".mp3"),
+    _ => False{})
+  U.if_lazy(AssetRoute, ok,
+    _ => AR_Bin{"web/music/" ++ rel, "audio/mpeg"},
+    _ => AR_None{})
+
 def resolve_asset_route(+path: String) -> AssetRoute:
   U.if_lazy(AssetRoute, String.starts_with(path, "/assets/"),
     _ => resolve_asset_rel(String.drop(path, 8n)),
@@ -165,4 +173,6 @@ def resolve_asset_route(+path: String) -> AssetRoute:
               _ => resolve_custom_media_rel(String.drop(path, 14n)),
               _ => U.if_lazy(AssetRoute, String.starts_with(path, "/models/"),
                 _ => resolve_model_rel(String.drop(path, 8n)),
-                _ => AR_None{})))))))
+                _ => U.if_lazy(AssetRoute, String.starts_with(path, "/music/"),
+                  _ => resolve_music_rel(String.drop(path, 7n)),
+                  _ => AR_None{}))))))))
