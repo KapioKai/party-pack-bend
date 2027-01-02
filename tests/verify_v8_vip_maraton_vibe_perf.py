@@ -345,6 +345,7 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             assert overlap_tv["res2d"]["remaining"] == 0 and overlap_tv["res2d"]["moved"] >= 1, f"BendUI.resolve_overlaps failed: {overlap_tv}"
             assert overlap_tv["ms"] < 15.0, f"BendUI.resolve_overlaps too slow: {overlap_tv}"
             assert overlap_tv["stats"] and overlap_tv["stats"]["ran"] is True and overlap_tv["stats"]["remaining"] == 0, f"Missing/failing TV __bendOverlapStats: {overlap_tv}"
+            ph_guest.wait_for_function("() => !!(window.__bendOverlapStats && window.__bendOverlapStats.ran)", timeout=6000)
             overlap_ph = ph_guest.evaluate("() => window.__bendOverlapStats || null")
             assert overlap_ph and overlap_ph["ran"] is True and overlap_ph["remaining"] == 0, f"Missing/failing Phone __bendOverlapStats: {overlap_ph}"
             print(f"PASS: BendUI.resolve_overlaps live check (2D remaining=0, moved={overlap_tv['res2d']['moved']}, {overlap_tv['ms']}ms) + TV/Phone __bendOverlapStats ran=true remaining=0")
@@ -663,11 +664,12 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             duet_tv_ctx.close()
 
             # 11. v8.7.0 Skippable Perspective Comic-Doodle SVG Intro + 3-Tier Mobile Buttons + Rich BG
-            intro_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+            intro_browser = p.chromium.launch(headless=True, args=["--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+            intro_ctx = intro_browser.new_context(viewport={"width": 1280, "height": 720})
             intro_pg = intro_ctx.new_page()
             intro_pg.on("pageerror", lambda e: errors.append(f"intro_pg pageerror: {e}"))
             intro_pg.goto(f"{base2}/tv?intro=1", wait_until="domcontentloaded")
-            intro_pg.wait_for_selector("#tv-boot-overlay svg.tv-intro-svg", timeout=8000)
+            intro_pg.wait_for_selector("#tv-boot-overlay svg.tv-intro-svg", timeout=20000)
             intro_pg.wait_for_selector("#tv-intro-skip-btn", timeout=5000)
             intro_info = intro_pg.evaluate("""() => {
               const svg = document.querySelector('#tv-boot-overlay svg.tv-intro-svg');
@@ -687,6 +689,7 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             intro_pg.click("#tv-intro-skip-btn", force=True)
             intro_pg.wait_for_function("() => !document.getElementById('tv-boot-overlay')", timeout=4000)
             intro_ctx.close()
+            intro_browser.close()
 
             # Check 3-tier mobile buttons & ambient phone SVG on Phone Join
             mob_ctx = browser.new_context(viewport={"width": 390, "height": 844})

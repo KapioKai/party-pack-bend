@@ -2100,6 +2100,39 @@ def verify_maraton_art(base_url: str) -> None:
     log(f"Maraton SVG security OK ({len(bad_paths)} invalid/traversal routes returned 404)")
 
 
+def verify_models(base_url: str) -> None:
+    model_path = ROOT_DIR / "web" / "models" / "tv_intro_scene.glb"
+    if not model_path.is_file():
+        raise VerificationError(f"Missing 3D model file: {model_path}")
+    expected = model_path.read_bytes()
+    if expected[:4] != b"glTF":
+        raise VerificationError(f"Local model {model_path} has invalid glTF magic: {expected[:4]!r}")
+
+    status, headers, body = _fetch_http_raw(base_url, "/models/tv_intro_scene.glb")
+    if status != 200:
+        raise VerificationError(f"/models/tv_intro_scene.glb returned HTTP {status}")
+    ct = str(headers.get("Content-Type", ""))
+    if "model/gltf-binary" not in ct.lower():
+        raise VerificationError(f"/models/tv_intro_scene.glb unexpected Content-Type {ct!r}")
+    if len(body) != len(expected) or body != expected:
+        raise VerificationError(f"/models/tv_intro_scene.glb byte mismatch ({len(body)} != {len(expected)})")
+    if body[:4] != b"glTF":
+        raise VerificationError(f"/models/tv_intro_scene.glb invalid magic header: {body[:4]!r}")
+    log(f"3D model OK (/models/tv_intro_scene.glb {len(body)} bytes, model/gltf-binary, magic=glTF)")
+
+    bad_paths = (
+        "/models/../src/main.bend",
+        "/models/.hidden.glb",
+        "/models/evil.js",
+        "/models/",
+    )
+    for bp in bad_paths:
+        status, _, _ = _fetch_http_raw(base_url, bp)
+        if status != 404:
+            raise VerificationError(f"Invalid model route {bp!r} returned HTTP {status} (expected 404)")
+    log(f"3D model security OK ({len(bad_paths)} invalid/traversal routes returned 404)")
+
+
 def verify_32_player_scaling(api: ApiClient) -> str:
     log("Testing 32-player room scaling (join 32, reject 33rd, start maraton/dream_deck/quip_clash)...")
     room = api.create_room("es")
@@ -2740,6 +2773,7 @@ def main() -> int:
         verify_party_assets(base_url)
         verify_dream_cards(base_url)
         verify_maraton_art(base_url)
+        verify_models(base_url)
 
         for game_id in games:
             run_game_match(api, game_id, decks)

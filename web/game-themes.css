@@ -13003,17 +13003,31 @@ body.role-tv[data-game]:not([data-game="lobby"]) .pill {
 }
 
 .tv-comic-intro-stage {
+  position: relative;
   inline-size: 100%;
   block-size: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #0c0e18;
 }
 
-.tv-intro-svg {
+.tv-intro-canvas {
+  position: absolute;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
   display: block;
+  object-fit: cover;
+}
+
+.tv-intro-svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+  pointer-events: none;
   will-change: opacity;
 }
 

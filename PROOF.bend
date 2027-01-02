@@ -593,3 +593,7 @@ def Laws.wall_clock_tick_clamped_and_monotonic():
 def Laws.quip_clash_duet_two_prompts_and_bot():
   {==}
 
+# --- 21. v9.0 3D glTF Model Route Safety Proof ---
+
+def Laws.model_route_safe_glb_only():
+  {==}

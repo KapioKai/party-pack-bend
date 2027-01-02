@@ -261,7 +261,8 @@ def handle_req_route(sock: Socket, state: T.ServerState, cache: List<&2, T.KV>, 
       ap_1 = Bool.or(String.starts_with(path, "/assets/"), String.starts_with(path, "/dream_cards/"))
       ap_2 = Bool.or(String.starts_with(path, "/maraton_art/"), String.starts_with(path, "/fonts/"))
       ap_3 = Bool.or(String.starts_with(path, "/js/"), String.starts_with(path, "/custom_media/"))
-      is_ap = Bool.and(is_get, Bool.or(Bool.or(ap_1, ap_2), ap_3))
+      ap_4 = Bool.or(ap_3, String.starts_with(path, "/models/"))
+      is_ap = Bool.and(is_get, Bool.or(Bool.or(ap_1, ap_2), ap_4))
       match_static_or_api(sock, state, cache, H.Req{method, path, qs, body, ok}, m_static, is_apk, ar, is_ap)
 
 def handle_conn_pair(pair: Socket & H.HttpReq, state: T.ServerState, cache: List<&2, T.KV>) -> IO(T.ServerState):

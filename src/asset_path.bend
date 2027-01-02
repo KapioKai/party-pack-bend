@@ -142,6 +142,14 @@ def resolve_custom_media_rel(+rel: String) -> AssetRoute:
     _ => classify_custom_media(rel),
     _ => AR_None{})
 
+def resolve_model_rel(+rel: String) -> AssetRoute:
+  ok = U.if_lazy(Bool, is_safe_asset_rel(rel),
+    _ => str_ends_with(String.to_lower(rel), ".glb"),
+    _ => False{})
+  U.if_lazy(AssetRoute, ok,
+    _ => AR_Bin{"web/models/" ++ rel, "model/gltf-binary"},
+    _ => AR_None{})
+
 def resolve_asset_route(+path: String) -> AssetRoute:
   U.if_lazy(AssetRoute, String.starts_with(path, "/assets/"),
     _ => resolve_asset_rel(String.drop(path, 8n)),
@@ -155,4 +163,6 @@ def resolve_asset_route(+path: String) -> AssetRoute:
             _ => resolve_js_rel(String.drop(path, 4n)),
             _ => U.if_lazy(AssetRoute, String.starts_with(path, "/custom_media/"),
               _ => resolve_custom_media_rel(String.drop(path, 14n)),
-              _ => AR_None{}))))))
+              _ => U.if_lazy(AssetRoute, String.starts_with(path, "/models/"),
+                _ => resolve_model_rel(String.drop(path, 8n)),
+                _ => AR_None{})))))))
