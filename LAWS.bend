@@ -1477,3 +1477,16 @@ def quip_clash_duet_flow_ok() -> Bool:
 law quip_clash_duet_two_prompts_and_bot:
   {quip_clash_duet_flow_ok() == True{} : Bool}
 
+# --- 21. v9.0 3D glTF Model Route Safety Law ---
+
+law model_route_safe_glb_only:
+  {Bool.and(
+    asset_route_is_bin(AP.resolve_asset_route("/models/tv_intro_scene.glb"), "web/models/tv_intro_scene.glb", "model/gltf-binary"),
+    Bool.and(
+      asset_route_is_none(AP.resolve_asset_route("/models/../src/main.bend")),
+      Bool.and(
+        asset_route_is_none(AP.resolve_asset_route("/models/.hidden.glb")),
+        asset_route_is_none(AP.resolve_asset_route("/models/evil.js"))
+      )
+    )
+  ) == True{} : Bool}
