@@ -277,6 +277,21 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             ph_vip.wait_for_selector(".phone-tv-remote", timeout=8000)
             assert ph_vip.locator("#remote-view-btn").count() == 0, "Manual #remote-view-btn must be removed"
             assert ph_vip.locator(".phone-remote-btn").count() == 3, "Expected 3 borderless VIP remote buttons"
+            vip_borders = ph_vip.evaluate("""() => {
+              const sels = ['#phone-topbar', '.phone-top-actions button', '.vip-live-vote-card', '.vip-disclosure', '.phone-remote-btn', '#phone-start-btn', '.vip-channel-strip', '.player-chip', '.hub-player-chip', '.card'];
+              const bad = [];
+              for (const sel of sels) {
+                for (const el of document.querySelectorAll(sel)) {
+                  const cs = getComputedStyle(el);
+                  if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+                  for (const k of ['borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth']) {
+                    if (cs[k] !== '0px') bad.push(`${sel}.${k}=${cs[k]}`);
+                  }
+                }
+              }
+              return bad;
+            }""")
+            assert not vip_borders, f"Found visible borders on VIP phone UI: {vip_borders}"
             ph_vip.wait_for_selector("#vip-channel-strip", timeout=8000)
             slide_cnt = ph_vip.locator("#vip-channel-strip .vip-channel-slide").count()
             assert slide_cnt == 12, f"Expected 12 VIP channel slides, got {slide_cnt}"
@@ -289,16 +304,31 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
               s.dispatchEvent(new Event('scrollend'));
             }""")
             tv.wait_for_selector(".game-card.is-selected[data-game-id='slide_sabotage']", timeout=6000)
-            print("PASS: VIP Phone 3-button remote + slidable channel carousel (12 slides, #vip-chan-next + swipe scrollend -> TV live sync)")
+            print("PASS: VIP Phone borderless UI + 3-button remote + slidable channel carousel (12 slides, #vip-chan-next + swipe scrollend -> TV live sync)")
             ph_guest = ph_ctx.new_page()
             ph_guest.add_init_script(f"sessionStorage.setItem('partyPackBend.session', {json.dumps(json.dumps({'room':r_lob,'player_id':ps[1]['id'],'token':ps[1]['token'],'name':ps[1]['name']}))});")
             ph_guest.goto(f"{base}/", wait_until="domcontentloaded")
             ph_guest.wait_for_selector(".phone-vote-games-grid", timeout=8000)
+            guest_borders = ph_guest.evaluate("""() => {
+              const sels = ['#phone-topbar', '.phone-top-actions button', '.phone-vote-tile', '.phone-wait-card', '.card'];
+              const bad = [];
+              for (const sel of sels) {
+                for (const el of document.querySelectorAll(sel)) {
+                  const cs = getComputedStyle(el);
+                  if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+                  for (const k of ['borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth']) {
+                    if (cs[k] !== '0px') bad.push(`${sel}.${k}=${cs[k]}`);
+                  }
+                }
+              }
+              return bad;
+            }""")
+            assert not guest_borders, f"Found visible borders on Guest phone UI: {guest_borders}"
             act(base, r_lob, ps[0]["id"], ps[0]["token"], "toggle_game_vote", {"open": False})
             st_closed = get_state(base, r_lob)
             assert st_closed["lobby_ctrl"]["vote_open"] is False and st_closed["lobby_ctrl"]["view"] == "shelf", f"Vote close should auto-return to shelf: {st_closed['lobby_ctrl']}"
             tv.wait_for_selector(".shelf-rail", timeout=6000)
-            print("PASS: VIP-activated Game Vote & borderless Vote Board (shelf -> wii on open, preview cleared, live tallies & leader glow, wii -> shelf on close)")
+            print("PASS: VIP-activated Game Vote & borderless TV/Guest Vote Boards (shelf -> wii on open, preview cleared, live tallies & leader glow, wii -> shelf on close)")
             tv_ctx.close()
             ph_ctx.close()
 
