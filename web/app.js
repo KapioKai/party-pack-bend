@@ -1715,6 +1715,16 @@ void createDrawingWidget;
     );
   }
 
+  function buildLobbyTitleLogo(gid, titleText, extraCls = '') {
+    const svg = buildGameLogoSvg(gid, app.lang, true);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.removeAttribute('role');
+    return el('div', { class: `game-card-title game-card-title-logo${extraCls ? ' ' + extraCls : ''}` },
+      svg,
+      el('span', { class: 'visually-hidden', text: titleText })
+    );
+  }
+
   function buildGameCards(games, selectedGame, onSelect, compactPhone = false, lobbyCtrl = null) {
     const serverList = asArr(games);
     const seen = new Set(serverList.map((g) => asStr(g.id)));
@@ -1768,7 +1778,7 @@ void createDrawingWidget;
               voteBadge
             ),
             el('div', { class: 'game-card-body' },
-              el('div', { class: 'game-card-title', text: title }),
+              buildLobbyTitleLogo(id, title, compactPhone ? 'is-phone-row' : ''),
               compactPhone ? el('div', { class: 'game-card-desc', text: descText }) : null
             )
           );
@@ -1787,7 +1797,7 @@ void createDrawingWidget;
             voteBadge
           ),
           el('div', { class: 'game-card-body' },
-            el('div', { class: 'game-card-title', text: title }),
+            buildLobbyTitleLogo(id, title, compactPhone ? 'is-phone-row' : ''),
             compactPhone ? el('div', { class: 'game-card-desc', text: descText }) : null
           )
         );
@@ -4234,7 +4244,7 @@ void createDrawingWidget;
         id === 'maraton' ? el('span', { class: 'game-card-badge is-new', text: t('newBadge') }) : null
       ),
       el('div', { class: 'game-card-body wii-channel-plaque' },
-        el('div', { class: 'game-card-title', text: title })
+        buildLobbyTitleLogo(id, title)
       )
     );
   }
@@ -4817,8 +4827,7 @@ void createDrawingWidget;
                 'aria-pressed': isMine ? 'true' : 'false',
                 onClick: (e) => sendAction('vote_game', { game: id }, { btn: e.currentTarget })
               },
-                el('span', { class: 'phone-vote-icon', 'aria-hidden': 'true' }, gameIconSvg(id)),
-                el('span', { class: 'phone-vote-label', text: gameTitle(id, g) }),
+                buildLobbyTitleLogo(id, gameTitle(id, g), 'phone-vote-logo'),
                 el('span', { class: 'tile-vote-badge', hidden: count <= 0, text: count > 0 ? String(count) : '' }),
                 el('span', { class: 'phone-vote-status', hidden: !statusTxt, text: statusTxt })
               );
