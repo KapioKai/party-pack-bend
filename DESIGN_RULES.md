@@ -2,10 +2,11 @@
 
 These rules are the single source of truth for TV Slop's visual design across TV (`1280x720`+) and Mobile Phone (`390x844`+) screens. Follow them for every new game, component, modal, or polish pass.
 
-## 1. Zero Unicode Emojis (Hard Rule)
-- **Never** use Unicode emojis anywhere in `src/`, `web/`, `web/prompts/`, or UI copy.
-- Always use crisp inline SVGs from `web/js/icons.js` (`iconSvg`, `iconLabel`) or bespoke vector art in `web/js/svg_art.js`.
-- Verify before shipping: scan `src/` and `web/` for emoji ranges (`U+1F300–U+1FAFF`, `U+2600–U+27BF`, `U+2300–U+23FF`) and require **0 hits**.
+## 1. Zero Emojis & Monochrome Vector Icons Only (Hard Rule)
+- **Never** use Unicode emojis OR multi-color Twemoji-style cartoon SVGs (no colored mini flags, no yellow smiley/frowning faces, no party poppers, no multi-color AI sparkle trios) anywhere in `src/`, `web/`, `web/prompts/`, `LAWS.bend`, or UI copy.
+- Every UI icon uses the unified **monochrome 24×24 `currentColor` outline vector set** in `web/js/icons.js` (`fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"` — matching the crisp feel of a free icon font like Lucide/Phosphor). Apply single-color semantic tinting in CSS only where meaningful (e.g., gold/silver/bronze medals).
+- Use `globe` for language switchers, `tv_play` for Intro replay, `sliders` for Studio/Options, and thumbs-up/down outlines for `cheer`/`groan`.
+- Verify before shipping: scan `src/`, `web/`, and `LAWS.bend` for emoji ranges (`U+1F300–U+1FAFF`, `U+2600–U+27BF`, `U+2300–U+23FF`, `U+2B00–U+2BFF`, `U+FE0F`) and require **0 hits**.
 
 ## 2. Three-Tier Button Hierarchy
 Never use generic rectangular boxed web buttons. Every interactive control belongs strictly to one of three tiers:

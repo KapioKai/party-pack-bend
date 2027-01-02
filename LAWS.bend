@@ -153,7 +153,7 @@ law utf8_len_singleton_pos:
   {U32.is_gt(U.utf8_byte_len(SCon{c, SNil{}}), 0) == True{} : Bool}
 
 law utf8_len_bilingual_samples:
-  {Bool.and(U32.is_eq(U.utf8_byte_len("¡Hola!"), 7), U32.is_eq(U.utf8_byte_len("ñ🎉"), 6)) == True{} : Bool}
+  {Bool.and(U32.is_eq(U.utf8_byte_len("¡Hola!"), 7), U32.is_eq(U.utf8_byte_len("ñ𝐀"), 6)) == True{} : Bool}
 
 law norm_text_bilingual_eq:
   {U.text_eq_norm("¡El Gato!", "el gato") == True{} : Bool}
@@ -165,8 +165,8 @@ law strip_article_es_en:
 
 def sample_players_2() -> List<&2, T.Player>:
   [
-    T.PlayerRec{"p1", "Ana", "tok1", "🦊", "#ff5e7e", 0, True{}},
-    T.PlayerRec{"p2", "Leo", "tok2", "🐸", "#00d9c0", 0, False{}}
+    T.PlayerRec{"p1", "Ana", "tok1", "fox", "#ff5e7e", 0, True{}},
+    T.PlayerRec{"p2", "Leo", "tok2", "frog", "#00d9c0", 0, False{}}
   ]
 
 def sample_bluffalo_state() -> T.GameState:

@@ -1390,6 +1390,64 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
         playTone(out, 659.25, now + 0.08, 0.14, 'triangle', 0.15, { attack: 0.008, release: 0.12 });
         playTone(out, 783.99, now + 0.16, 0.24, 'sine', 0.16, { attack: 0.01, release: 0.22 });
         break;
+      case 'om_nom_happy':
+        // 3 rapid bouncy formant-swept munch bites + playful gulp + bright chime!
+        [0, 0.17, 0.34].forEach((dt, i) => {
+          const st = now + dt;
+          const base = 320 + i * 38;
+          playTone(out, base, st, 0.075, 'triangle', 0.24, {
+            attack: 0.006,
+            release: 0.06,
+            slideTo: base + 420,
+            slideDur: 0.045,
+            filterHz: 1150,
+            filterEnd: 460,
+            filterQ: 2.2
+          });
+          playNoiseBurst(out, st + 0.018, 0.055, 0.16, {
+            pink: true,
+            filterType: 'bandpass',
+            freq: 1450 + i * 160,
+            freqEnd: 720,
+            q: 2.0,
+            attack: 0.004
+          });
+        });
+        playTone(out, 360, now + 0.48, 0.09, 'sine', 0.22, { attack: 0.008, release: 0.08, slideTo: 760, slideDur: 0.07 });
+        playLead(out, now + 0.56, 84, 0.26, 0.42, 'celesta');
+        break;
+      case 'om_nom_sad':
+        // 2 slow deflated muffled nibbles + descending "bleh / wah" trombone sigh
+        [0, 0.24].forEach((dt, i) => {
+          const st = now + dt;
+          playTone(out, 240 - i * 24, st, 0.11, 'triangle', 0.2, {
+            attack: 0.01,
+            release: 0.09,
+            slideTo: 150 - i * 16,
+            slideDur: 0.085,
+            filterHz: 620,
+            filterEnd: 310,
+            filterQ: 1.8
+          });
+          playNoiseBurst(out, st + 0.03, 0.045, 0.09, {
+            pink: true,
+            filterType: 'bandpass',
+            freq: 760,
+            freqEnd: 420,
+            q: 1.6,
+            attack: 0.005
+          });
+        });
+        playTone(out, 232, now + 0.48, 0.42, 'sawtooth', 0.14, {
+          attack: 0.03,
+          release: 0.36,
+          slideTo: 118,
+          slideDur: 0.34,
+          filterHz: 680,
+          filterEnd: 260,
+          filterQ: 2.1
+        });
+        break;
       case 'tick':
         playWoodblock(out, now, 88, 0.42);
         break;

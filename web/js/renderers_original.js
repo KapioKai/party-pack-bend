@@ -270,14 +270,52 @@ function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
   }, ...children);
 }
 
+function findPlayerMatch(players, id, name) {
+  const list = asArr(players);
+  const pid = asStr(id).trim();
+  const pname = asStr(name).trim().toLowerCase();
+  if (pid) {
+    const byId = list.find((p) => asStr(p.id) === pid);
+    if (byId) return byId;
+  }
+  if (pname && pname !== '?' && pname !== 'house') {
+    const byName = list.find((p) => asStr(p.name).trim().toLowerCase() === pname);
+    if (byName) return byName;
+  }
+  return null;
+}
+
+function makeChompRow(opts, ctx) {
+  const { buildRevealChompWidget, buildAvatarDot } = ctx;
+  if (typeof buildRevealChompWidget !== 'function') return null;
+  const player = opts.player || null;
+  const avatarEl = player && typeof buildAvatarDot === 'function' ? buildAvatarDot(player, 'chomp-avatar') : null;
+  const row = buildRevealChompWidget({
+    player,
+    name: opts.name,
+    points: opts.points,
+    votes: opts.votes,
+    isWinner: opts.isWinner,
+    isJinx: opts.isJinx,
+    lang: opts.lang,
+    avatarEl
+  });
+  if (row && opts.delaySec > 0 && row.style) {
+    row.style.setProperty('--chomp-delay', `${opts.delaySec.toFixed(2)}s`);
+  }
+  return row;
+}
+
 export function renderOriginalGame(ctx) {
   const {
     st, isTv, gid, ph, v, me, app, t, gameTitle, assetUrl, sendAction,
     capCrowdGrid, buildAvatarDot, buildWaitingProgress, buildHostQuipBubble,
     buildPhoneSubmittedCard, buildPlayerChips, buildSplashBanner, animateScoreTick,
     buildFleaItemArt, getHousemateMeta, buildHousematePortrait, buildChoreArt,
-    buildDreamCardImg, buildDreamZoomBtn
+    buildDreamCardImg, buildDreamZoomBtn,
+    buildRevealChompWidget, playRevealChompOnce
   } = ctx;
+  void buildRevealChompWidget;
   const lang = app.lang;
   const tr = (key, en, es, vars) => tf(t, lang, key, en, es, vars);
 
@@ -565,6 +603,10 @@ export function renderOriginalGame(ctx) {
       const fmRevCap = capCrowdGrid(asArr(v.items), isTv, 12);
       const fmRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
       if (fmRevQuip && fmRevQuip.classList) fmRevQuip.classList.add('as-enter-quip');
+      const fmAnyHappy = fmRevCap.visible.some((it) => asNum(it.profit) > 0);
+      if (isTv && typeof playRevealChompOnce === 'function') {
+        playRevealChompOnce(`fm:${st.round}:${fmRevCap.visible.length}`, fmAnyHappy ? 'happy' : 'sad', 240);
+      }
       return el('section', { class: 'card card-amber fm-auction' },
         el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
           el('span', { class: 'pill pill-amber fm-gavel-tag as-enter-stamp' },
@@ -581,6 +623,18 @@ export function renderOriginalGame(ctx) {
             const multVal = asNum(it.mult, votes >= 3 ? 3 : (votes >= 1 ? 2 : 1));
             const twistKey = asStr(it.twist_tag).toLowerCase();
             const twist = TWIST_META[twistKey] || null;
+            const fmChomp = isTv
+              ? makeChompRow({
+                player: findPlayerMatch(st.players, it.owner_id, it.owner_name),
+                name: asStr(it.owner_name, '?'),
+                points: asNum(it.profit),
+                votes,
+                isWinner: asNum(it.profit) > 0,
+                isJinx: false,
+                lang,
+                delaySec: i * 0.18
+              }, ctx)
+              : null;
             return el('div', { class: 'market-card fm-lot-card is-sold as-enter-placard', style: { '--sibling-index': String(i) } },
               el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
               el('span', { class: `fm-multiplier-badge fm-mult-ribbon is-x${Math.min(3, Math.max(1, multVal))}`, text: `×${multVal}` }),
@@ -588,10 +642,10 @@ export function renderOriginalGame(ctx) {
               twist ? el('span', { class: `fm-twist-ribbon is-${twistKey}` }, iconLabel(twist.icon, lang === 'es' ? twist.es : twist.en)) : null,
               renderFleaArtWithCustom(it),
               el('h2', { class: 'section-title', text: asStr(it.name) }),
-              el('span', { class: 'pill pill-teal', text: asStr(it.owner_name, '?') }),
               el('p', { class: 'small-note', text: `${t('fmBasePrice', { n: asNum(it.base_price) })} → ${t('fmValue', { n: asNum(it.final_value) })}` }),
-              el('span', { class: `price-tag fm-tag ${it.haggled || v.haggled ? 'is-haggled' : ''}`, text: t('fmProfit', { n: `${asNum(it.profit) >= 0 ? '+' : ''}${asNum(it.profit)}` }) }),
-              el('span', { class: 'pill pill-ghost', text: votes === 1 ? t('voteSingle') : t('votesCount', { n: votes }) })
+              fmChomp || el('span', { class: 'pill pill-teal', text: asStr(it.owner_name, '?') }),
+              fmChomp ? null : el('span', { class: `price-tag fm-tag ${it.haggled || v.haggled ? 'is-haggled' : ''}`, text: t('fmProfit', { n: `${asNum(it.profit) >= 0 ? '+' : ''}${asNum(it.profit)}` }) }),
+              fmChomp ? null : el('span', { class: 'pill pill-ghost', text: votes === 1 ? t('voteSingle') : t('votesCount', { n: votes }) })
             );
           }),
           fmRevCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${fmRevCap.overflow}` }) : null
@@ -1286,10 +1340,25 @@ export function renderOriginalGame(ctx) {
         revCap.overflow > 0 ? el('span', { class: 'crowd-more-pill', text: `+${revCap.overflow}` }) : null
       );
       const deltasCap = capCrowdGrid(deltas, isTv, 12);
+      const useDreamChomp = isTv && deltasCap.visible.length > 0 && deltasCap.visible.length <= 6 && typeof buildRevealChompWidget === 'function';
+      if (isTv && typeof playRevealChompOnce === 'function') {
+        playRevealChompOnce(`ddk:${st.round}:${asStr(v.clue).slice(0, 20)}`, deltas.some((d) => asNum(d.delta) > 0) ? 'happy' : 'sad', 260);
+      }
       const deltasRow = deltas.length
-        ? el('div', { class: `dream-deltas-row ${deltasCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: deltasCap.isCrowd ? 'true' : undefined }, 'aria-label': t('drmRoundPts') },
+        ? el('div', { class: `dream-deltas-row ${useDreamChomp ? 'dream-chomp-grid' : ''} ${deltasCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: deltasCap.isCrowd ? 'true' : undefined }, 'aria-label': t('drmRoundPts') },
           deltasCap.visible.map((d, idx) => {
             const dv = asNum(d.delta);
+            if (useDreamChomp) {
+              return makeChompRow({
+                player: findPlayerMatch(st.players, d.id, d.name) || d,
+                name: asStr(d.name),
+                points: dv,
+                isWinner: dv >= 3,
+                isJinx: false,
+                lang,
+                delaySec: idx * 0.14
+              }, ctx);
+            }
             const valNode = el('strong', { class: 'dream-delta-val', text: dv > 0 ? `+${dv}` : String(dv) });
             if (isTv && dv > 0) animateScoreTick(valNode, dv, '+');
             return el('div', { class: `dream-delta-pill as-enter-placard ${dv > 0 ? 'is-plus' : ''}`, style: { '--sibling-index': String(idx) } },
@@ -1560,6 +1629,25 @@ export function renderOriginalGame(ctx) {
         const outMeta = resolveMaratonOutcome(outcome, winnerName, pts);
         const ansText = maratonText(v.answer_en, v.answer_es, lang) || (opts[asNum(v.correct_idx, -1)] ? asStr(opts[asNum(v.correct_idx)]) : '');
         const citRaw = maratonText(v.citation_en, v.citation_es, lang);
+        const mrHappy = !outMeta.isIgno && Boolean(winnerName) && pts > 0;
+        if (typeof playRevealChompOnce === 'function') {
+          playRevealChompOnce(`mr:${asNum(v.turn)}:${outcome}`, mrHappy ? 'happy' : 'sad', 240);
+        }
+        const mrChompPlayer = mrHappy
+          ? findPlayerMatch(st.players, '', winnerName)
+          : findPlayerMatch(st.players, activePid, '');
+        const mrChompName = mrHappy
+          ? winnerName
+          : (outMeta.isIgno ? (lang === 'es' ? 'Ignorancia' : 'Ignorance') : (mrChompPlayer ? asStr(mrChompPlayer.name, '?') : '?'));
+        const mrChomp = makeChompRow({
+          player: mrChompPlayer,
+          name: mrChompName,
+          points: mrHappy ? pts : 0,
+          isWinner: mrHappy,
+          isJinx: false,
+          lang,
+          delaySec: 0.16
+        }, ctx);
         return el('section', { class: 'card maraton-stage maraton-reveal-stage mr-garland-strip' },
           el('div', { class: 'maraton-head-bar as-enter-banner' },
             el('div', { class: 'badge-row' }, goalPill, ignoPill, autosavePill),
@@ -1570,6 +1658,7 @@ export function renderOriginalGame(ctx) {
             !outMeta.isIgno && outMeta.iconName ? iconSvg(outMeta.iconName, { size: 22 }) : null,
             el('span', { class: 'maraton-outcome-text', text: outMeta.title })
           ),
+          mrChomp ? el('div', { class: 'maraton-chomp-wrap' }, mrChomp) : null,
           el('div', { class: 'maraton-reveal-body as-enter-placard' },
             el('p', { class: 'maraton-reveal-q', text: qText }),
             el('div', { class: 'maraton-answer-card as-enter-stamp' }, el('span', { class: 'pill pill-lime', text: t('maratonCorrectAnswer') }), el('strong', { class: 'maraton-answer-text', text: ansText })),

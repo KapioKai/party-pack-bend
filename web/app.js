@@ -56,6 +56,11 @@ import { renderTutorialStage, updateTutorialBeat } from './js/tutorial_stage.js'
 import { showMaratonAdvanceOverlay, openMaratonMapManual } from './js/maraton_map.js';
 import { scheduleBendOverlapGuard } from './js/bend_overlap_guard.js';
 import { playTvComicIntro, cancelTvComicIntro } from './js/tv_intro.js';
+import {
+  buildRevealChompWidget,
+  ensureRevealChompStyles,
+  triggerRevealChompSfx
+} from './js/reveal_chomp.js';
 
 void appendChildSafe;
 void MARATON_CATS;
@@ -3519,6 +3524,15 @@ void createDrawingWidget;
       preloadSlideChoices, resolveSlideVisualIdx, getSlideCardForChoice,
       buildFleaItemArt, getHousemateMeta, buildHousematePortrait, buildChoreArt,
       buildDreamCardImg, buildDreamZoomBtn,
+      buildRevealChompWidget,
+      triggerRevealChompSfx: (mood = 'happy') => triggerRevealChompSfx(AudioEngine, mood),
+      playRevealChompOnce: (key, mood = 'happy', delayMs = 220) => {
+        if (!isTv || !key || app.lastChompSfxKey === key) return;
+        app.lastChompSfxKey = key;
+        window.setTimeout(() => {
+          triggerRevealChompSfx(AudioEngine, mood);
+        }, Math.max(0, Number(delayMs) || 0));
+      },
       getScalingMode, getTeamCount, buildTeamBadge, buildTeamStandingsGrid, buildAudienceBlocChip
     };
   }
@@ -3526,6 +3540,7 @@ void createDrawingWidget;
   function renderGameView(st, isTv) {
     const gid = asStr(st.game_id);
     const ph = asStr(st.phase);
+    if (isTv) ensureRevealChompStyles();
     if (st && st.tutorial_active === true) {
       const tutNode = renderTutorialStage(st, buildRendererCtx(st, isTv));
       if (tutNode) return tutNode;
@@ -3611,7 +3626,7 @@ void createDrawingWidget;
 
   function updateTvTopbarControls() {
     const langBtn = document.getElementById('tv-lang-btn');
-    if (langBtn) { setButtonIconLabel(langBtn, app.lang === 'es' ? 'flag_en' : 'flag_es', t('switchLang')); }
+    if (langBtn) { setButtonIconLabel(langBtn, 'globe', t('switchLang')); }
     const voiceBtn = document.getElementById('tv-voice-btn');
     if (voiceBtn) {
       replaceChildrenSafe(voiceBtn, iconSvg(VOICE.enabled ? 'mic_on' : 'mic_off', { size: 18 }));
@@ -3623,8 +3638,15 @@ void createDrawingWidget;
       setButtonIconLabel(lobbyVoiceBtn, VOICE.enabled ? 'mic_on' : 'mic_off', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'));
       lobbyVoiceBtn.setAttribute('aria-pressed', VOICE.enabled ? 'true' : 'false');
     }
-    const skipBtn = document.getElementById('tv-skip-btn'); if (skipBtn) { skipBtn.textContent = t('skip'); skipBtn.hidden = Boolean(app.state && app.state.phase === 'gameover'); }
-    const lobbyBtn = document.getElementById('tv-lobby-btn'); if (lobbyBtn) lobbyBtn.textContent = t('lobby');
+    const skipBtn = document.getElementById('tv-skip-btn');
+    if (skipBtn) {
+      setButtonIconLabel(skipBtn, 'next', t('skip'), { size: 15 });
+      skipBtn.hidden = Boolean(app.state && app.state.phase === 'gameover');
+    }
+    const lobbyBtn = document.getElementById('tv-lobby-btn');
+    if (lobbyBtn) {
+      setButtonIconLabel(lobbyBtn, 'back', t('lobby'), { size: 15 });
+    }
     updatePauseButtons(app.state);
     updateAudioControlButtons();
   }
@@ -4218,15 +4240,21 @@ void createDrawingWidget;
     shown.forEach((p, idx) => {
       const pid = asStr(p.id || p.name);
       const isAct = Boolean(activePid && (pid === activePid || asStr(p.id) === activePid));
-      const podStyle = mode === 'teams' && !p.is_audience
-        ? { borderColor: TEAM_META[resolvePlayerTeamIdx(p, idx, teamCount) % TEAM_META.length].color }
-        : null;
-      nodes.push(el('div', { class: `cast-pod ${p.submitted ? 'is-done' : ''} ${isAct ? 'is-active' : ''}`.trim(), style: podStyle },
-        buildAvatarDot(p, 'cast-avatar'),
-        el('span', { class: 'cast-name', text: density === 'crowd' ? shortName(p.name, 9) : asStr(p.name) }),
-        p.is_bot ? el('span', { class: 'bot-badge', 'aria-label': 'Bot' }, iconSvg('bot', { size: 12 })) : null,
-        el('span', { class: 'cast-score', text: String(asNum(p.score)) }),
-        p.submitted ? el('span', { class: 'cast-check', 'aria-label': t('submitted') }, iconSvg('check', { size: 12 })) : null
+      const tiltDeg = idx % 2 === 0 ? '-2.4deg' : '2.1deg';
+      const plateStyle = { '--plate-tilt': tiltDeg };
+      if (mode === 'teams' && !p.is_audience) {
+        plateStyle['--team-bar'] = TEAM_META[resolvePlayerTeamIdx(p, idx, teamCount) % TEAM_META.length].color;
+      }
+      nodes.push(el('div', { class: `cast-pod ${p.submitted ? 'is-done' : ''} ${isAct ? 'is-active' : ''}`.trim() },
+        el('div', { class: 'cast-avatar-wrap' },
+          buildAvatarDot(p, 'cast-avatar'),
+          p.is_bot ? el('span', { class: 'bot-badge', 'aria-label': 'Bot' }, iconSvg('bot', { size: 11 })) : null,
+          p.submitted ? el('span', { class: 'cast-check', 'aria-label': t('submitted') }, iconSvg('check', { size: 11 })) : null
+        ),
+        el('div', { class: `cast-plate ${mode === 'teams' && !p.is_audience ? 'has-team-bar' : ''}`.trim(), style: plateStyle },
+          el('span', { class: 'cast-name', text: density === 'crowd' ? shortName(p.name, 9) : asStr(p.name) }),
+          el('span', { class: 'cast-score', text: String(asNum(p.score)) })
+        )
       ));
     });
     if (overflow > 0) nodes.push(el('span', { class: 'cast-more-pill', text: `+${overflow}` }));
@@ -4601,7 +4629,7 @@ void createDrawingWidget;
               id: 'wii-modal-studio-btn',
               class: 'btn btn-chip mode-chip-studio wii-modal-studio-btn',
               onClick: () => { dialog.close(); CustomStudio.open(gid); }
-            }, iconLabel('sparkle', tf('studioShort', 'Studio', 'Estudio'), { size: 16 }))
+            }, iconLabel('sliders', tf('studioShort', 'Studio', 'Estudio'), { size: 16 }))
           )
         )
       )
@@ -5071,12 +5099,12 @@ void createDrawingWidget;
         const muted = AudioEngine.isMuted();
         const musicMuted = AudioEngine.isMusicMuted();
         const isShelf = app.hubViewMode === 'shelf';
-        const langBtn = el('button', { type: 'button', id: 'tv-lobby-lang-btn', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
+        const langBtn = el('button', { type: 'button', id: 'tv-lobby-lang-btn', class: 'btn btn-chip btn-secondary', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel('globe', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
         const audioBtn = el('button', { type: 'button', id: 'tv-lobby-audio-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': muted ? 'false' : 'true', onClick: toggleAudioMute }, iconLabel(muted ? 'sound_off' : 'sound_on', muted ? t('audioOff') : t('audioOn'), { size: 16 }));
         const musicBtn = el('button', { type: 'button', id: 'tv-lobby-music-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': musicMuted ? 'false' : 'true', 'aria-label': musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'), onClick: toggleMusicMute }, iconSvg(musicMuted ? 'music_off' : 'music_on', { size: 18 }));
         const voiceBtn = el('button', { type: 'button', id: 'tv-lobby-voice-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': VOICE.enabled ? 'true' : 'false', onClick: toggleTvVoice }, iconLabel(VOICE.enabled ? 'mic_on' : 'mic_off', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'), { size: 16 }));
-        const introBtn = el('button', { type: 'button', id: 'tv-lobby-intro-btn', class: 'btn btn-chip btn-ghost tv-intro-replay-btn', onClick: () => playTvBootTransition(true) }, iconLabel('sparkle', t('replayIntro'), { size: 15 }));
-        const studioBtn = el('button', { type: 'button', id: 'tv-lobby-studio-btn', class: 'btn btn-chip mode-chip-studio', onClick: () => CustomStudio.open(asStr(app.state && app.state.selected_game, 'quip_clash')) }, iconLabel('sparkle', tf('studioShort', 'Studio', 'Estudio'), { size: 16 }));
+        const introBtn = el('button', { type: 'button', id: 'tv-lobby-intro-btn', class: 'btn btn-chip btn-ghost tv-intro-replay-btn', onClick: () => playTvBootTransition(true) }, iconLabel('tv_play', t('replayIntro'), { size: 15 }));
+        const studioBtn = el('button', { type: 'button', id: 'tv-lobby-studio-btn', class: 'btn btn-chip mode-chip-studio', onClick: () => CustomStudio.open(asStr(app.state && app.state.selected_game, 'quip_clash')) }, iconLabel('sliders', tf('studioShort', 'Studio', 'Estudio'), { size: 16 }));
         const players = asArr(liveSt.players);
         const density = playerDensity(players.length);
         const showLgBanner = players.length >= 9 && getScalingMode(liveSt) === 'brackets' && typeof renderLargeGroupBanner === 'function';
@@ -5289,7 +5317,7 @@ void createDrawingWidget;
         )
       );
     }
-    const langToggle = el('button', { type: 'button', class: 'btn btn-ghost btn-chip', style: { alignSelf: 'center' }, onClick: () => { app.lang = app.lang === 'es' ? 'en' : 'es'; document.documentElement.lang = app.lang === 'es' ? 'es-MX' : 'en'; renderPhoneJoin(); } }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
+    const langToggle = el('button', { type: 'button', class: 'btn btn-ghost btn-chip', style: { alignSelf: 'center' }, onClick: () => { app.lang = app.lang === 'es' ? 'en' : 'es'; document.documentElement.lang = app.lang === 'es' ? 'es-MX' : 'en'; renderPhoneJoin(); } }, iconLabel('globe', app.lang === 'es' ? 'EN' : 'ES', { size: 15 }));
     replaceChildrenSafe(main, form, serverBox, langToggle);
   }
 
@@ -5381,14 +5409,14 @@ void createDrawingWidget;
         const timerSummary = asStr(cfg.timer_mode || 'normal');
         const optionsSheet = el('details', { class: 'vip-disclosure vip-options-sheet' },
           el('summary', { class: 'vip-disclosure-summary' },
-            el('span', { class: 'vip-disclosure-title' }, iconSvg('sparkle', { size: 16 }), el('span', { text: t('vipOptionsTitle') })),
+            el('span', { class: 'vip-disclosure-title' }, iconSvg('sliders', { size: 16 }), el('span', { text: t('vipOptionsTitle') })),
             el('span', { class: 'vip-disclosure-meta', text: timerSummary })
           ),
           el('div', { class: 'vip-disclosure-body' },
             CustomStudio.buildLobbyControls(st, selGid, true, false),
             lgBanner,
             el('div', { class: 'vip-lang-row' },
-              el('button', { type: 'button', class: 'vip-ghost-btn', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel(app.lang === 'es' ? 'flag_en' : 'flag_es', app.lang === 'es' ? 'English' : 'Español', { size: 15 }))
+              el('button', { type: 'button', class: 'vip-ghost-btn', onClick: () => sendAction('set_lang', { lang: app.lang === 'es' ? 'en' : 'es' }) }, iconLabel('globe', app.lang === 'es' ? 'English' : 'Español', { size: 15 }))
             )
           )
         );
@@ -5571,6 +5599,7 @@ void createDrawingWidget;
     });
     void buildShelfIconSvg;
     void cancelTvComicIntro;
+    ensureRevealChompStyles();
     window.__replayTvIntro = () => playTvBootTransition(true);
     updateTvTopbarControls();
     CustomStudio.refreshPacks();

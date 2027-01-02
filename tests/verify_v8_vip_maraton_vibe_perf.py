@@ -628,6 +628,36 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             act(base2, r_duet, p_duet[0]["id"], p_duet[0]["token"], "vote", {"choice": "bot_0"})
             act(base2, r_duet, p_duet[1]["id"], p_duet[1]["token"], "vote", {"choice": "bot_0"})
             duet_tv.wait_for_function("() => document.body.dataset.phase === 'reveal'", timeout=8000)
+            duet_tv.wait_for_selector(".reveal-chomp-row", timeout=6000)
+            v88_chrome = duet_tv.evaluate("""() => {
+              const brand = document.querySelector('#tv-topbar .topbar-brand');
+              const ctrls = document.querySelector('#tv-topbar .topbar-controls');
+              const lobbyBtn = document.getElementById('tv-lobby-btn');
+              const pod = document.querySelector('#tv-cast-bar .cast-pod');
+              const av = document.querySelector('#tv-cast-bar .cast-pod .cast-avatar');
+              const plate = document.querySelector('#tv-cast-bar .cast-pod .cast-plate');
+              const chomps = [...document.querySelectorAll('.reveal-chomp-row')].map(el => el.dataset.mood);
+              const avRect = av ? av.getBoundingClientRect() : null;
+              return {
+                brandBg: brand ? getComputedStyle(brand).backgroundColor : '',
+                ctrlsBg: ctrls ? getComputedStyle(ctrls).backgroundColor : '',
+                lobbyBg: lobbyBtn ? getComputedStyle(lobbyBtn).backgroundColor : '',
+                podBg: pod ? getComputedStyle(pod).backgroundColor : '',
+                podBorder: pod ? getComputedStyle(pod).borderTopWidth : '',
+                avW: avRect ? avRect.width : 0,
+                plateBg: plate ? getComputedStyle(plate).backgroundColor : '',
+                plateTransform: plate ? getComputedStyle(plate).transform : '',
+                chomps,
+                overflowY: document.documentElement.scrollHeight > window.innerHeight + 2
+              };
+            }""")
+            assert v88_chrome["brandBg"] == "rgba(0, 0, 0, 0)" and v88_chrome["ctrlsBg"] == "rgba(0, 0, 0, 0)" and v88_chrome["lobbyBg"] == "rgba(0, 0, 0, 0)", f"Topbar not backgroundless: {v88_chrome}"
+            assert v88_chrome["podBg"] == "rgba(0, 0, 0, 0)" and v88_chrome["podBorder"] == "0px", f"Cast pod not buttonless: {v88_chrome}"
+            assert v88_chrome["avW"] >= 42, f"Cast avatar too small (<42px): {v88_chrome}"
+            assert v88_chrome["plateBg"] == "rgb(13, 12, 16)" and v88_chrome["plateTransform"] not in ("", "none"), f"Cast plate not tilted black rect: {v88_chrome}"
+            assert "happy" in v88_chrome["chomps"] and "sad" in v88_chrome["chomps"], f"Expected both happy and sad reveal-chomp-row moods: {v88_chrome}"
+            assert not v88_chrome["overflowY"], f"Quip Clash reveal overflowed 1280x720: {v88_chrome}"
+            print(f"PASS: v8.8.0 backgroundless topbar + buttonless cast bar (avatar={v88_chrome['avW']}px, tilted black plate) + Quip Clash chomps={v88_chrome['chomps']}")
             print("PASS: 2-Player Duet Quip Clash (Prompt 1/2 -> auto-retry -> sent chip -> Prompt 2/2 -> House Bot vote -> reveal) + borderless TV stage")
             duet_p1_ctx.close()
             duet_tv_ctx.close()

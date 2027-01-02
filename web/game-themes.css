@@ -12959,7 +12959,11 @@ body.role-tv[data-game]:not([data-game="lobby"]) .pill {
 }
 
 /* ================================================================== */
-/* v8.7.0: Signal-Tuning Loader + Perspective Comic SVG Intro         */
+/* v8.8.0: Opus Intro — Signal-Tuning Loader + 4-Beat Perspective Comic  */
+/* Master clock 5800ms. Beat 1 0-1.55s | Beat 2 1.55-2.35s |              */
+/* Beat 3 2.35-3.85s | Beat 4 3.85-5.80s. 1% of the clock = 58ms.         */
+/* JS SFX: remote_click 1620 (27.9%), tv_power_on 2350 (40.5%),           */
+/* tv_static_tune 2450 (42.2%), tv_signal_lock 3850 (66.4%), end 5800.   */
 /* ================================================================== */
 
 .tuner-boot {
@@ -12987,6 +12991,7 @@ body.role-tv[data-game]:not([data-game="lobby"]) .pill {
 }
 
 .tv-comic-intro-overlay {
+  --ti-clock: 5800ms;
   position: fixed;
   inset: 0;
   z-index: 9990;
@@ -13012,6 +13017,38 @@ body.role-tv[data-game]:not([data-game="lobby"]) .pill {
   inline-size: 100%;
   block-size: 100%;
   display: block;
+}
+
+/* Static fallbacks: layers that only exist mid-animation start hidden */
+.tv-intro-svg .ti-static-layer,
+.tv-intro-svg .ti-signal-ui,
+.tv-intro-svg .ti-crt-beam,
+.tv-intro-svg .ti-click-burst,
+.tv-intro-svg .ti-ir,
+.tv-intro-svg .ti-ir-beam,
+.tv-intro-svg .ti-eyes-awake,
+.tv-intro-svg .ti-spark,
+.tv-intro-svg .ti-standby-led-on,
+.tv-intro-svg .ti-led-ring,
+.tv-intro-svg .ti-face-tint,
+.tv-intro-svg .ti-rim,
+.tv-intro-svg .ti-excite,
+.tv-intro-svg .ti-room-cool,
+.tv-intro-svg .ti-room-screen-flood,
+.tv-intro-svg .ti-fg-flood,
+.tv-intro-svg .ti-lock-flash,
+.tv-intro-svg .ti-sigh,
+.tv-intro-svg .ti-shimmer {
+  opacity: 0;
+}
+
+.tv-intro-svg .ti-smpte-ghost {
+  opacity: 0.14;
+}
+
+.tv-intro-svg .ti-sigh {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 
 /* Text-only borderless, backgroundless Skip Intro button */
@@ -13067,7 +13104,7 @@ body.role-tv .hub-header .tv-lobby-actions #tv-lobby-intro-btn.tv-intro-replay-b
   background: rgba(255, 255, 255, 0.08);
 }
 
-/* Keyframes for Signal Tuner & 4-Beat Perspective Comic SVG Intro */
+/* Keyframes for Signal Tuner + 4-Beat Opus Comic Intro */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes ti-tuner-scan {
     0% { transform: translateY(-8px); opacity: 0.18; }
@@ -13095,199 +13132,670 @@ body.role-tv .hub-header .tv-lobby-actions #tv-lobby-intro-btn.tv-intro-replay-b
   .tb-4 { animation-delay: 0.36s; }
   .tb-5 { animation-delay: 0.48s; }
 
-  @keyframes ti-camera-zoom {
-    0%, 72% { transform: scale(1); }
-    100% { transform: scale(2.9); }
+  /* ---------- Camera + parallax (whole-shot) ---------- */
+  @keyframes ti-camera {
+    0% { transform: scale(1.06) translate(10px, 6px); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+    24% { transform: scale(1.01) translate(0px, 0px); }
+    27% { transform: scale(1.025) translate(-4px, 0px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+    34% { transform: scale(1.012) translate(0px, 2px); }
+    36% { transform: scale(1.016) translate(0px, 0px); }
+    66.4% { transform: scale(1.05) translate(0px, 0px); animation-timing-function: cubic-bezier(0.2, 1.5, 0.4, 1); }
+    69% { transform: scale(1.08) translate(0px, 0px); }
+    77.6% { transform: scale(1.09) translate(0px, 0px); animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+    100% { transform: scale(4.3) translate(0px, 0px); }
   }
 
-  @keyframes ti-overlay-fade {
-    0%, 88% { opacity: 1; }
+  @keyframes ti-fg-parallax {
+    0% { transform: translate(-36px, 26px) scale(1.03); animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+    22% { transform: translate(0px, 0px) scale(1); }
+    77.6% { transform: translate(0px, 0px) scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); }
+    100% { transform: translate(-520px, 460px) scale(1.6); }
+  }
+
+  @keyframes ti-overlay-out {
+    0%, 94.8% { opacity: 1; }
     100% { opacity: 0; }
   }
 
-  @keyframes ti-char-slump {
-    0% { transform: translateY(0px) rotate(0deg); }
-    24% { transform: translateY(9px) rotate(-1.6deg); }
-    64% { transform: translateY(6px) rotate(-0.8deg); }
-    76%, 100% { transform: translateY(-10px) rotate(1.2deg); }
+  @keyframes ti-skip-in {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0px); }
   }
 
-  @keyframes ti-sigh-float {
-    0%, 6% { opacity: 0; transform: translateY(8px) scale(0.8); }
-    18% { opacity: 0.95; transform: translateY(-10px) scale(1); }
-    30%, 100% { opacity: 0; transform: translateY(-32px) scale(1.1); }
+  /* ---------- Beat 1: bored hero ---------- */
+  @keyframes ti-char {
+    0% { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+    8% { transform: translate(0px, 6px) rotate(-1.5deg) scale(1.01, 0.99); }
+    16%, 19.8% { transform: translate(0px, 8px) rotate(-2deg) scale(1.01, 0.985); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+    24% { transform: translate(-6px, 16px) rotate(-3.5deg) scale(1.04, 0.94); animation-timing-function: cubic-bezier(0.2, 1, 0.4, 1); }
+    27% { transform: translate(10px, -6px) rotate(2.5deg) scale(0.97, 1.05); }
+    30% { transform: translate(6px, 2px) rotate(1deg) scale(1, 1); }
+    40.5% { transform: translate(4px, 4px) rotate(0.5deg) scale(1, 1); }
+    62% { transform: translate(9px, 2px) rotate(1.6deg) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+    66.4% { transform: translate(2px, 12px) rotate(0.5deg) scale(1.05, 0.93); animation-timing-function: cubic-bezier(0.2, 1, 0.4, 1); }
+    69.5% { transform: translate(0px, -36px) rotate(-1deg) scale(0.95, 1.08); animation-timing-function: ease-in-out; }
+    72.5% { transform: translate(0px, -14px) rotate(0.4deg) scale(1.03, 0.97); }
+    75.5% { transform: translate(0px, -25px) rotate(0deg) scale(1, 1); }
+    100% { transform: translate(0px, -22px) rotate(0deg) scale(1, 1); }
   }
 
-  @keyframes ti-arm-click {
-    0%, 22% { transform: translate(0px, 16px) rotate(12deg); }
-    28% { transform: translate(8px, -6px) rotate(-4deg); }
-    34% { transform: translate(11px, 0px) rotate(-1deg); }
-    44%, 100% { transform: translate(4px, 6px) rotate(4deg); }
+  @keyframes ti-breath {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.006, 1.02); }
   }
 
-  @keyframes ti-click-pop {
-    0%, 27% { opacity: 0; transform: translate(356px, 474px) scale(0.2); }
-    30% { opacity: 1; transform: translate(356px, 474px) scale(1.18); }
-    36% { opacity: 1; transform: translate(356px, 474px) scale(1); }
-    42%, 100% { opacity: 0; transform: translate(356px, 474px) scale(1.25); }
+  @keyframes ti-head {
+    0% { transform: rotate(-4deg) translateY(0px); }
+    10% { transform: rotate(-9deg) translateY(4px); }
+    18% { transform: rotate(-6deg) translateY(2px); }
+    24% { transform: rotate(-2deg) translateY(4px); }
+    27% { transform: rotate(5deg) translateY(-2px); }
+    30% { transform: rotate(2deg) translateY(0px); }
+    56% { transform: rotate(6deg) translateY(0px); }
+    66.4% { transform: rotate(3deg) translateY(2px); }
+    69.5% { transform: rotate(-7deg) translateY(-3px); }
+    73% { transform: rotate(3deg) translateY(0px); }
+    77% { transform: rotate(-1deg) translateY(0px); }
+    100% { transform: rotate(0deg) translateY(0px); }
   }
 
-  @keyframes ti-ir-pulse {
-    0%, 28% { opacity: 0; transform: scale(0.8); }
-    34% { opacity: 0.95; transform: scale(1.06); }
-    46%, 100% { opacity: 0; transform: scale(1.24); }
+  @keyframes ti-hair {
+    0%, 26% { transform: scale(1, 1); }
+    28% { transform: scale(0.97, 1.08); }
+    31%, 66.4% { transform: scale(1, 1); }
+    68.5% { transform: scale(0.94, 1.2) translateY(-4px); }
+    70.5% { transform: scale(1.04, 0.92); }
+    72.5% { transform: scale(0.98, 1.06); }
+    75%, 100% { transform: scale(1, 1); }
   }
 
-  @keyframes ti-beam-flash {
-    0%, 38% { opacity: 0; transform: scaleX(0.05) scaleY(1); }
-    41% { opacity: 1; transform: scaleX(1) scaleY(1.8); }
-    45% { opacity: 0.95; transform: scaleX(1) scaleY(28); }
-    49%, 100% { opacity: 0; transform: scaleX(1) scaleY(28); }
+  @keyframes ti-blink {
+    0%, 6% { transform: scaleY(1); }
+    7% { transform: scaleY(0.08); }
+    8% { transform: scaleY(1); }
+    9.5% { transform: scaleY(0.08); }
+    10.5%, 17.6% { transform: scaleY(1); }
+    18.6% { transform: scaleY(0.1); }
+    19.8%, 100% { transform: scaleY(1); }
   }
 
-  @keyframes ti-static-show {
-    0%, 40% { opacity: 0; }
-    43%, 55% { opacity: 0.96; }
-    62%, 100% { opacity: 0; }
+  @keyframes ti-eyes-off {
+    0%, 66.4% { opacity: 1; }
+    67.2%, 100% { opacity: 0; }
   }
 
-  @keyframes ti-static-jitter {
+  @keyframes ti-eyes-on {
+    0%, 66.4% { opacity: 0; transform: scale(0.6); }
+    67.2% { opacity: 1; transform: scale(0.8); }
+    69.5% { opacity: 1; transform: scale(1.16); }
+    72% { opacity: 1; transform: scale(0.97); }
+    74.5%, 100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes ti-sigh {
+    0%, 2% { opacity: 0; stroke-dashoffset: 1; transform: translateY(6px); }
+    5% { opacity: 1; }
+    12% { opacity: 0.9; stroke-dashoffset: 0; transform: translateY(-8px); }
+    18%, 100% { opacity: 0; stroke-dashoffset: 0; transform: translateY(-28px); }
+  }
+
+  @keyframes ti-finger {
+    0%, 3% { transform: rotate(0deg); }
+    4.5% { transform: rotate(-22deg); }
+    6% { transform: rotate(0deg); }
+    7.5% { transform: rotate(-22deg); }
+    9% { transform: rotate(0deg); }
+    12% { transform: rotate(0deg); }
+    13.5% { transform: rotate(-22deg); }
+    15% { transform: rotate(0deg); }
+    16.5% { transform: rotate(-22deg); }
+    18%, 100% { transform: rotate(0deg); }
+  }
+
+  @keyframes ti-left-arm {
+    0%, 66.4% { transform: rotate(0deg) translateY(0px); }
+    69.5% { transform: rotate(-16deg) translateY(-5px); }
+    73% { transform: rotate(-8deg) translateY(0px); }
+    77%, 100% { transform: rotate(-11deg) translateY(-2px); }
+  }
+
+  @keyframes ti-pillow {
+    0%, 20% { transform: scale(1, 1); }
+    24% { transform: scale(1.06, 0.9); }
+    28%, 66% { transform: scale(1, 1); }
+    68% { transform: scale(1.08, 0.88); }
+    71% { transform: scale(0.97, 1.04); }
+    74%, 100% { transform: scale(1, 1); }
+  }
+
+  /* ---------- Beat 2: snap click ---------- */
+  @keyframes ti-remote-arm {
+    0% { transform: rotate(14deg) translate(0px, 14px); }
+    8% { transform: rotate(15.5deg) translate(0px, 16px); }
+    19.8% { transform: rotate(14deg) translate(0px, 14px); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+    24% { transform: rotate(23deg) translate(-2px, 20px); animation-timing-function: cubic-bezier(0.2, 1.6, 0.4, 1); }
+    26.7% { transform: rotate(-11deg) translate(5px, -9px); }
+    28.5% { transform: rotate(-3deg) translate(2px, -3px); }
+    31% { transform: rotate(-6deg) translate(2px, -5px); }
+    40.5% { transform: rotate(-5deg) translate(2px, -4px); }
+    60% { transform: rotate(2deg) translate(0px, 4px); }
+    66.4% { transform: rotate(5deg) translate(0px, 7px); animation-timing-function: cubic-bezier(0.2, 1.4, 0.4, 1); }
+    69.5% { transform: rotate(-13deg) translate(0px, -9px); }
+    73% { transform: rotate(-4deg) translate(0px, -2px); }
+    77%, 100% { transform: rotate(-7deg) translate(0px, -4px); }
+  }
+
+  @keyframes ti-thumb {
+    0%, 26.9% { transform: translate(0px, 0px) scale(1); }
+    27.9% { transform: translate(-3px, -9px) scale(0.92, 1.06); }
+    30%, 100% { transform: translate(0px, 0px) scale(1); }
+  }
+
+  @keyframes ti-power-btn {
+    0%, 27.2% { transform: scale(1, 1); }
+    27.9% { transform: scale(1.28, 0.55); }
+    29% { transform: scale(0.88, 1.14); }
+    30.5%, 100% { transform: scale(1, 1); }
+  }
+
+  @keyframes ti-burst {
+    0%, 27.5% { opacity: 0; transform: scale(0) rotate(-24deg); }
+    28.6% { opacity: 1; transform: scale(1.32) rotate(7deg); }
+    30.5% { opacity: 1; transform: scale(0.9) rotate(-3deg); }
+    32.5% { opacity: 1; transform: scale(1.05) rotate(1deg); }
+    35%, 37.5% { opacity: 1; transform: scale(1) rotate(0deg); }
+    40.5%, 100% { opacity: 0; transform: scale(1.4) rotate(4deg); }
+  }
+
+  @keyframes ti-ir-arc {
+    0%, 28% { opacity: 0; transform: scale(0.5); }
+    29.5% { opacity: 1; transform: scale(1.15); }
+    31.8%, 100% { opacity: 0; transform: scale(1.5); }
+  }
+
+  @keyframes ti-ir-beam {
+    0%, 28% { opacity: 0; stroke-dashoffset: 0.6; }
+    29% { opacity: 0.9; }
+    32% { opacity: 0.6; stroke-dashoffset: 0; }
+    33.5%, 100% { opacity: 0; stroke-dashoffset: 0; }
+  }
+
+  @keyframes ti-ir-sensor {
+    0%, 31% { fill: #7f1d1d; }
+    32% { fill: #fca5a5; }
+    35%, 100% { fill: #7f1d1d; }
+  }
+
+  @keyframes ti-led-off {
+    0%, 32.6% { opacity: 1; }
+    33%, 100% { opacity: 0; }
+  }
+
+  @keyframes ti-led-on {
+    0%, 32.6% { opacity: 0; }
+    33%, 100% { opacity: 1; }
+  }
+
+  @keyframes ti-led-ring {
+    0%, 32.6% { opacity: 0; transform: scale(0.4); }
+    33.5% { opacity: 1; transform: scale(1); }
+    37%, 100% { opacity: 0; transform: scale(2.6); }
+  }
+
+  @keyframes ti-tv-thump {
+    0%, 33.2% { transform: translateY(0px) scale(1, 1); }
+    34% { transform: translateY(3px) scale(1.016, 0.974); }
+    35.5% { transform: translateY(-3px) scale(0.99, 1.02); }
+    37% { transform: translateY(1px) scale(1.004, 0.996); }
+    38.5%, 40.5% { transform: translateY(0px) scale(1, 1); }
+    41.5% { transform: translateY(1px) scale(1.01, 0.99); }
+    43%, 66.2% { transform: translateY(0px) scale(1, 1); }
+    67.2% { transform: translateY(2px) scale(1.02, 0.975); }
+    69% { transform: translateY(-2px) scale(0.99, 1.015); }
+    71%, 100% { transform: translateY(0px) scale(1, 1); }
+  }
+
+  @keyframes ti-ear-l {
+    0%, 33.6% { transform: rotate(0deg); }
+    34.6% { transform: rotate(-13deg); }
+    35.6% { transform: rotate(10deg); }
+    36.6% { transform: rotate(-6deg); }
+    37.6% { transform: rotate(4deg); }
+    38.6% { transform: rotate(-2deg); }
+    40% { transform: rotate(0deg); }
+    46% { transform: rotate(3deg); }
+    52% { transform: rotate(-3deg); }
+    58% { transform: rotate(2deg); }
+    66.4% { transform: rotate(0deg); }
+    67.5% { transform: rotate(-7deg); }
+    69% { transform: rotate(4deg); }
+    71%, 100% { transform: rotate(0deg); }
+  }
+
+  @keyframes ti-ear-r {
+    0%, 33.6% { transform: rotate(0deg); }
+    34.6% { transform: rotate(12deg); }
+    35.6% { transform: rotate(-9deg); }
+    36.6% { transform: rotate(6deg); }
+    37.6% { transform: rotate(-4deg); }
+    38.6% { transform: rotate(2deg); }
+    40% { transform: rotate(0deg); }
+    46% { transform: rotate(-3deg); }
+    52% { transform: rotate(3deg); }
+    58% { transform: rotate(-2deg); }
+    66.4% { transform: rotate(0deg); }
+    67.5% { transform: rotate(7deg); }
+    69% { transform: rotate(-4deg); }
+    71%, 100% { transform: rotate(0deg); }
+  }
+
+  @keyframes ti-spark {
+    0%, 33.6% { opacity: 0; }
+    34.5% { opacity: 1; }
+    35.5% { opacity: 0.2; }
+    36.5% { opacity: 1; }
+    38%, 44% { opacity: 0; }
+    45% { opacity: 0.9; }
+    46%, 66.4% { opacity: 0; }
+    67.5% { opacity: 1; }
+    69%, 100% { opacity: 0; }
+  }
+
+  @keyframes ti-poster {
+    0%, 33.6% { transform: rotate(0deg); }
+    35% { transform: rotate(3.5deg); }
+    37% { transform: rotate(-2.2deg); }
+    39% { transform: rotate(1.2deg); }
+    41.5% { transform: rotate(-0.6deg); }
+    44%, 66.4% { transform: rotate(0deg); }
+    68% { transform: rotate(2.4deg); }
+    70.5% { transform: rotate(-1.2deg); }
+    73%, 100% { transform: rotate(0deg); }
+  }
+
+  /* ---------- Beat 3: CRT snap-on, static, gathering signal ---------- */
+  @keyframes ti-beam {
+    0%, 40.5% { opacity: 0; transform: scale(0.02, 0.5); }
+    41.5% { opacity: 1; transform: scale(1, 0.6); animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); }
+    43% { opacity: 1; transform: scale(1, 30); }
+    45.5%, 100% { opacity: 0; transform: scale(1, 30); }
+  }
+
+  @keyframes ti-static {
+    0%, 42% { opacity: 0; }
+    43%, 66.4% { opacity: 1; }
+    66.6%, 100% { opacity: 0; }
+  }
+
+  @keyframes ti-jitter-a {
     0% { transform: translate(0px, 0px); }
-    25% { transform: translate(-4px, 3px); }
-    50% { transform: translate(5px, -2px); }
-    75% { transform: translate(-3px, -4px); }
+    33% { transform: translate(-5px, 3px); }
+    66% { transform: translate(4px, -3px); }
     100% { transform: translate(0px, 0px); }
   }
 
-  @keyframes ti-signal-show {
-    0%, 52% { opacity: 0; }
-    56%, 68% { opacity: 1; }
-    73%, 100% { opacity: 0; }
+  @keyframes ti-jitter-b {
+    0% { transform: translate(3px, -2px); }
+    50% { transform: translate(-4px, 4px); }
+    100% { transform: translate(3px, -2px); }
   }
 
-  @keyframes ti-sb-fill {
-    0%, 100% { opacity: 0.25; }
-    20%, 90% { opacity: 1; }
+  @keyframes ti-scan-roll {
+    0% { transform: translateY(-40px); }
+    100% { transform: translateY(230px); }
   }
 
-  @keyframes ti-needle-sweep {
+  @keyframes ti-smpte-flicker {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.22; }
+  }
+
+  @keyframes ti-signal-ui {
+    0%, 51.7% { opacity: 0; }
+    52.5% { opacity: 0.6; }
+    53% { opacity: 0.15; }
+    54%, 65.8% { opacity: 0.92; }
+    66.4%, 100% { opacity: 0; }
+  }
+
+  @keyframes ti-sig-bar {
+    0%, 53.4% { opacity: 0.2; transform: scaleY(0.3); }
+    54.6% { opacity: 1; transform: scaleY(1.22); }
+    55.8%, 100% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes ti-needle {
     0%, 52% { transform: translateX(0px); }
-    62% { transform: translateX(132px); }
-    68% { transform: translateX(96px); }
-    73%, 100% { transform: translateX(104px); }
+    54% { transform: translateX(62px); }
+    55.5% { transform: translateX(30px); }
+    57.5% { transform: translateX(112px); }
+    59% { transform: translateX(82px); }
+    61% { transform: translateX(150px); }
+    62.5% { transform: translateX(122px); }
+    64.5% { transform: translateX(198px); }
+    65.5% { transform: translateX(184px); }
+    66.4%, 100% { transform: translateX(190px); }
   }
 
-  @keyframes ti-locked-show {
-    0%, 68% { opacity: 0; transform: scale(0.92); }
-    74%, 100% { opacity: 1; transform: scale(1); }
+  @keyframes ti-room-cool {
+    0%, 40.5% { opacity: 0; }
+    44% { opacity: 0.34; }
+    66.4% { opacity: 0.3; }
+    100% { opacity: 0.22; }
   }
 
-  @keyframes ti-eyes-swap-off {
-    0%, 68% { opacity: 1; }
-    71%, 100% { opacity: 0; }
+  @keyframes ti-flood {
+    0%, 40.5% { opacity: 0; }
+    41.8% { opacity: 0.95; }
+    44% { opacity: 0.45; }
+    47% { opacity: 0.62; }
+    50% { opacity: 0.38; }
+    53% { opacity: 0.66; }
+    58% { opacity: 0.5; }
+    62% { opacity: 0.72; }
+    66.4% { opacity: 0.7; }
+    67.5%, 100% { opacity: 1; }
   }
 
-  @keyframes ti-eyes-swap-on {
-    0%, 68% { opacity: 0; }
-    71%, 100% { opacity: 1; }
+  @keyframes ti-lamp-dim {
+    0%, 40.5% { opacity: 1; }
+    46%, 100% { opacity: 0.3; }
   }
 
-  @keyframes ti-flood-glow {
-    0%, 39% { opacity: 0; }
-    46%, 65% { opacity: 0.6; }
-    72%, 100% { opacity: 1; }
+  @keyframes ti-face-tint {
+    0%, 40.5% { opacity: 0; }
+    44% { opacity: 0.08; }
+    50% { opacity: 0.05; }
+    66.4% { opacity: 0.09; }
+    68%, 100% { opacity: 0.13; }
   }
 
-  @keyframes ti-antenna-zap {
+  @keyframes ti-rim {
+    0%, 40.5% { opacity: 0; }
+    43% { opacity: 0.9; }
+    48% { opacity: 0.5; }
+    53% { opacity: 0.85; }
+    66.4%, 100% { opacity: 1; }
+  }
+
+  /* ---------- Beat 4: signal lock + push-in ---------- */
+  @keyframes ti-locked {
+    0%, 66.4% { opacity: 0; transform: scale(1.1, 0.15); }
+    66.6% { opacity: 1; transform: scale(1.1, 0.15); animation-timing-function: cubic-bezier(0.2, 1.5, 0.4, 1); }
+    68% { opacity: 1; transform: scale(1, 1.05); }
+    69.5%, 100% { opacity: 1; transform: scale(1, 1); }
+  }
+
+  @keyframes ti-lock-flash {
     0%, 41% { opacity: 0; }
-    46%, 54% { opacity: 0.95; }
-    58%, 64% { opacity: 0.35; }
-    68%, 100% { opacity: 0; }
+    41.6% { opacity: 0.1; }
+    43%, 66.3% { opacity: 0; }
+    66.7% { opacity: 0.32; }
+    69.5%, 100% { opacity: 0; }
   }
 
-  @keyframes ti-steam-rise {
-    0%, 100% { transform: translateY(0px); opacity: 0.35; }
-    50% { transform: translateY(-8px); opacity: 0.72; }
+  @keyframes ti-excite {
+    0%, 67% { opacity: 0; transform: scale(0.3); }
+    69% { opacity: 1; transform: scale(1.18); }
+    72% { opacity: 1; transform: scale(1); }
+    76% { opacity: 1; transform: scale(1.05); }
+    80%, 100% { opacity: 0; transform: scale(1.2); }
   }
 
-  @keyframes ti-led-blink {
-    0%, 38% { fill: #ef4444; opacity: 0.9; }
-    42%, 100% { fill: #d4ff3f; opacity: 1; }
+  @keyframes ti-shimmer {
+    0%, 70% { opacity: 0; transform: translateX(0px); }
+    71% { opacity: 1; }
+    86% { opacity: 1; transform: translateX(380px); }
+    87%, 100% { opacity: 0; transform: translateX(380px); }
   }
 
+  @keyframes ti-glow-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.08); opacity: 1; }
+  }
+
+  /* ---------- Ambient secondary-motion loops ---------- */
+  @keyframes ti-pendant-swing {
+    0%, 100% { transform: rotate(2.6deg); }
+    50% { transform: rotate(-2.6deg); }
+  }
+
+  @keyframes ti-steam {
+    0% { opacity: 0; transform: translateY(6px) scaleX(0.9); }
+    35% { opacity: 0.7; }
+    100% { opacity: 0; transform: translateY(-16px) scaleX(1.15); }
+  }
+
+  @keyframes ti-twinkle {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes ti-cloud {
+    0% { transform: translateX(-10px); }
+    100% { transform: translateX(70px); }
+  }
+
+  @keyframes ti-mote {
+    0%, 100% { transform: translate(0px, 0px); opacity: 0.15; }
+    50% { transform: translate(14px, -22px); opacity: 0.75; }
+  }
+
+  /* ---------- Bindings ---------- */
   .tv-comic-intro-overlay {
-    animation: ti-overlay-fade 5400ms linear forwards;
+    animation: ti-overlay-out var(--ti-clock) linear both;
+  }
+
+  .tv-comic-intro-overlay .tv-intro-skip-btn {
+    animation: ti-skip-in 420ms 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .tv-intro-svg g,
+  .tv-intro-svg path,
+  .tv-intro-svg rect,
+  .tv-intro-svg circle,
+  .tv-intro-svg ellipse,
+  .tv-intro-svg polygon {
+    transform-box: view-box;
   }
 
   .ti-camera {
     transform-origin: 657px 312px;
-    animation: ti-camera-zoom 5400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform;
+    animation: ti-camera var(--ti-clock) linear both;
+  }
+
+  .ti-fg {
+    transform-origin: 160px 720px;
+    will-change: transform;
+    animation: ti-fg-parallax var(--ti-clock) linear both;
   }
 
   .ti-character {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-    animation: ti-char-slump 5400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform-origin: 160px 726px;
+    animation: ti-char var(--ti-clock) cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+
+  .ti-breath {
+    transform-origin: 160px 726px;
+    animation: ti-breath 1.7s ease-in-out infinite;
+  }
+
+  .ti-head {
+    transform-origin: 192px 542px;
+    animation: ti-head var(--ti-clock) cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+
+  .ti-hair {
+    transform-origin: 200px 450px;
+    animation: ti-hair var(--ti-clock) ease-out both;
+  }
+
+  .ti-blink {
+    transform-origin: 208px 478px;
+    animation: ti-blink var(--ti-clock) linear both;
+  }
+
+  .ti-eyes-bored { animation: ti-eyes-off var(--ti-clock) linear both; }
+
+  .ti-eyes-awake {
+    transform-origin: 210px 490px;
+    animation: ti-eyes-on var(--ti-clock) ease-out both;
   }
 
   .ti-sigh {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ti-sigh-float 5400ms ease-out forwards;
+    transform-origin: 270px 410px;
+    animation: ti-sigh var(--ti-clock) ease-out both;
+  }
+
+  .ti-finger {
+    transform-origin: 176px 530px;
+    animation: ti-finger var(--ti-clock) ease-in-out both;
+  }
+
+  .ti-left-arm {
+    transform-origin: 112px 592px;
+    animation: ti-left-arm var(--ti-clock) cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+
+  .ti-pillow {
+    transform-origin: 66px 604px;
+    animation: ti-pillow var(--ti-clock) ease-out both;
   }
 
   .ti-remote-arm {
-    transform-box: fill-box;
-    transform-origin: 20% 80%;
-    animation: ti-arm-click 5400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform-origin: 236px 606px;
+    animation: ti-remote-arm var(--ti-clock) cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+
+  .ti-thumb {
+    transform-origin: 334px 512px;
+    animation: ti-thumb var(--ti-clock) ease-out both;
+  }
+
+  .ti-power-btn {
+    transform-origin: 17px 15px;
+    animation: ti-power-btn var(--ti-clock) ease-out both;
   }
 
   .ti-click-burst {
-    animation: ti-click-pop 5400ms ease-out forwards;
+    transform-origin: 0px 0px;
+    animation: ti-burst var(--ti-clock) ease-out both;
   }
 
-  .ti-ir-1, .ti-ir-2, .ti-ir-3 {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ti-ir-pulse 5400ms ease-out forwards;
+  .ti-ir {
+    transform-origin: 0px 0px;
+    animation: ti-ir-arc var(--ti-clock) ease-out both;
   }
-  .ti-ir-2 { animation-delay: 80ms; }
-  .ti-ir-3 { animation-delay: 160ms; }
+  .ti-ir-2 { animation-delay: 60ms; }
+  .ti-ir-3 { animation-delay: 120ms; }
+  .ti-ir-4 { animation-delay: 180ms; }
+
+  .ti-ir-beam { animation: ti-ir-beam var(--ti-clock) linear both; }
+  .ti-ir-sensor { animation: ti-ir-sensor var(--ti-clock) linear both; }
+  .ti-standby-led { animation: ti-led-off var(--ti-clock) linear both; }
+  .ti-standby-led-on { animation: ti-led-on var(--ti-clock) linear both; }
+
+  .ti-led-ring {
+    transform-origin: 830px 394px;
+    animation: ti-led-ring var(--ti-clock) ease-out both;
+  }
+
+  .ti-tv-body {
+    transform-origin: 660px 430px;
+    animation: ti-tv-thump var(--ti-clock) ease-out both;
+  }
+
+  .ti-ear-l {
+    transform-origin: 648px 182px;
+    animation: ti-ear-l var(--ti-clock) ease-in-out both;
+  }
+
+  .ti-ear-r {
+    transform-origin: 668px 182px;
+    animation: ti-ear-r var(--ti-clock) ease-in-out both;
+  }
+
+  .ti-spark { animation: ti-spark var(--ti-clock) steps(1, end) both; }
+
+  .ti-poster {
+    transform-origin: 44px 0px;
+    animation: ti-poster var(--ti-clock) ease-in-out both;
+  }
 
   .ti-crt-beam {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ti-beam-flash 5400ms ease-out forwards;
+    transform-origin: 658px 313px;
+    animation: ti-beam var(--ti-clock) linear both;
   }
 
-  .ti-static-layer {
-    animation: ti-static-show 5400ms linear forwards;
-  }
+  .ti-static-layer { animation: ti-static var(--ti-clock) steps(1, end) both; }
+  .ti-static-specks-a { animation: ti-jitter-a 120ms steps(3, end) infinite; }
+  .ti-static-specks-b { animation: ti-jitter-b 90ms steps(2, end) infinite; }
+  .ti-scan-bar { animation: ti-scan-roll 700ms linear infinite; }
+  .ti-smpte-ghost { animation: ti-smpte-flicker 240ms steps(2, end) infinite; }
+  .ti-signal-ui { animation: ti-signal-ui var(--ti-clock) linear both; }
 
-  .ti-static-specks-a {
-    animation: ti-static-jitter 160ms steps(4, end) infinite;
+  .ti-sig-bar {
+    transform-origin: 0px 340px;
+    animation: ti-sig-bar var(--ti-clock) cubic-bezier(0.2, 1.4, 0.4, 1) both;
   }
+  .ti-sb-2 { animation-delay: 150ms; }
+  .ti-sb-3 { animation-delay: 300ms; }
+  .ti-sb-4 { animation-delay: 450ms; }
+  .ti-sb-5 { animation-delay: 600ms; }
 
-  .ti-signal-ui {
-    animation: ti-signal-show 5400ms ease-out forwards;
-  }
-
-  .ti-tune-needle {
-    animation: ti-needle-sweep 5400ms ease-in-out forwards;
-  }
+  .ti-tune-needle { animation: ti-needle var(--ti-clock) cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .ti-room-cool { animation: ti-room-cool var(--ti-clock) ease-out both; }
+  .ti-room-screen-flood { animation: ti-flood var(--ti-clock) ease-out both; }
+  .ti-fg-flood { animation: ti-flood var(--ti-clock) ease-out both; }
+  .ti-lamp-cone, .ti-lamp-halo { animation: ti-lamp-dim var(--ti-clock) ease-out both; }
+  .ti-face-tint { animation: ti-face-tint var(--ti-clock) ease-out both; }
+  .ti-rim { animation: ti-rim var(--ti-clock) ease-out both; }
 
   .ti-locked-ui {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ti-locked-show 5400ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    transform-origin: 657px 312px;
+    animation: ti-locked var(--ti-clock) linear both;
   }
 
-  .ti-eyes-bored { animation: ti-eyes-swap-off 5400ms linear forwards; }
-  .ti-eyes-awake { animation: ti-eyes-swap-on 5400ms linear forwards; }
-  .ti-room-screen-flood { animation: ti-flood-glow 5400ms ease-out forwards; }
-  .ti-antenna-spark { animation: ti-antenna-zap 5400ms ease-out forwards; }
-  .ti-steam { animation: ti-steam-rise 2.4s ease-in-out infinite; }
-  .ti-standby-led { animation: ti-led-blink 5400ms linear forwards; }
+  .ti-lock-glow {
+    transform-origin: 657px 306px;
+    animation: ti-glow-pulse 1.2s ease-in-out infinite;
+  }
+
+  .ti-lock-flash { animation: ti-lock-flash var(--ti-clock) ease-out both; }
+
+  .ti-excite {
+    transform-origin: 150px 410px;
+    animation: ti-excite var(--ti-clock) ease-out both;
+  }
+
+  .ti-shimmer { animation: ti-shimmer var(--ti-clock) ease-in-out both; }
+
+  .ti-pendant {
+    transform-origin: 1060px 0px;
+    animation: ti-pendant-swing 3.2s ease-in-out infinite;
+  }
+
+  .ti-steam {
+    transform-origin: 1014px 360px;
+    animation: ti-steam 2.2s ease-out infinite;
+  }
+  .ti-steam-b { animation-delay: 1.1s; }
+
+  .ti-star { animation: ti-twinkle 1.4s ease-in-out infinite; }
+  .ti-star-2 { animation-delay: 0.3s; }
+  .ti-star-3 { animation-delay: 0.7s; }
+  .ti-star-4 { animation-delay: 1.0s; }
+  .ti-star-5 { animation-delay: 0.5s; }
+
+  .ti-cloud { animation: ti-cloud 5.8s linear both; }
+
+  .ti-mote { animation: ti-mote 3.6s ease-in-out infinite; }
+  .ti-mote-2 { animation-duration: 4.4s; animation-delay: -1.2s; }
+  .ti-mote-3 { animation-duration: 3.1s; animation-delay: -0.6s; }
+  .ti-mote-4 { animation-duration: 4.9s; animation-delay: -2.1s; }
+  .ti-mote-5 { animation-duration: 3.9s; animation-delay: -1.7s; }
+  .ti-mote-6 { animation-duration: 4.2s; animation-delay: -0.3s; }
 }
 
 /* ================================================================== */
@@ -13532,4 +14040,460 @@ body.role-player #app :is(input:not([type="range"]):not([type="checkbox"]):not([
   body.role-tv[data-game]:not([data-game="lobby"]) .dream-table-slot:nth-child(n+4) { animation-delay: 165ms; }
 }
 
+/* =====================================================================
+ * TV Slop v8.8.0 — Backgroundless TV Topbar, Buttonless Bottom Cast Bar,
+ * Reveal Chomp Grids & Monochrome Semantic Icon Accents
+ * (Zero !important, zero static backdrop-filter blur)
+ * ===================================================================== */
 
+/* 1. Backgroundless top-left & top-right in-game TV topbar */
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-topbar,
+body.role-tv #tv-topbar {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 100%);
+  border: 0;
+  box-shadow: none;
+  padding: 8px 22px 4px;
+}
+
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-topbar .topbar-brand,
+body.role-tv #tv-topbar .topbar-brand,
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-topbar .topbar-controls,
+body.role-tv #tv-topbar .topbar-controls,
+body.role-tv .topbar-controls,
+body.role-tv .topbar-actions,
+body.role-tv .topbar-right,
+body.role-tv .tv-topbar-right,
+body.role-tv .tv-host-dock {
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  transform: none;
+  gap: 8px;
+}
+
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-topbar .topbar-brand .pill,
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-topbar .game-brand-pill,
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-brand-badge,
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-round-badge,
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-room-mini,
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) .topbar-controls .room-mini-chip {
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 4px;
+  color: rgba(248, 250, 252, 0.94);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.88), 0 1px 2px rgba(0, 0, 0, 0.96);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.52));
+}
+
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-room-mini {
+  color: #ffd23f;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  padding-inline-end: 8px;
+}
+
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-topbar .topbar-title {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.96);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+}
+
+body.role-tv[data-game] #tv-topbar .topbar-controls .btn,
+body.role-tv[data-game] #tv-topbar .topbar-controls .btn-chip,
+body.role-tv[data-game] #tv-topbar .topbar-controls .btn-ghost,
+body.role-tv[data-game] #tv-topbar .topbar-controls .btn-secondary,
+body.role-tv[data-game] #tv-topbar .topbar-controls .btn-amber,
+body.role-tv[data-game] #tv-topbar .topbar-controls button,
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]) #tv-topbar .topbar-controls .btn-chip,
+body.role-tv[data-game] #tv-topbar .topbar-controls .btn-chip[aria-pressed="true"],
+body.role-tv[data-game] #tv-topbar .topbar-controls .btn-chip[aria-pressed="false"],
+body.role-tv #tv-lobby-btn,
+body.role-tv #tv-skip-btn,
+body.role-tv #tv-pause-btn,
+body.role-tv #tv-lang-btn,
+body.role-tv #tv-audio-btn,
+body.role-tv #tv-music-btn,
+body.role-tv #tv-voice-btn {
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  min-block-size: 30px;
+  padding: 4px 7px;
+  color: rgba(248, 250, 252, 0.94);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.88), 0 1px 2px rgba(0, 0, 0, 0.96);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+body.role-tv[data-game] #tv-topbar .topbar-controls .btn-chip[aria-pressed="true"] {
+  color: #d4ff3f;
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 #d4ff3f;
+}
+
+body.role-tv[data-game] #tv-topbar .topbar-controls .btn-chip[aria-pressed="false"] {
+  color: rgba(248, 250, 252, 0.58);
+}
+
+body.role-tv #tv-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+body.role-tv #tv-skip-btn {
+  color: #ffd23f;
+}
+
+body.role-tv #tv-lobby-btn {
+  color: #f8fafc;
+}
+
+body.role-tv #tv-topbar .topbar-controls .btn:hover:not(:disabled),
+body.role-tv #tv-topbar .topbar-controls button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+body.role-tv #tv-topbar .topbar-controls .btn:focus-visible,
+body.role-tv #tv-topbar .topbar-controls button:focus-visible {
+  outline: 2px solid #d4ff3f;
+  outline-offset: 2px;
+}
+
+body.role-tv #tv-topbar .ui-icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Backgroundless Hub top actions & room pill */
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn.btn-chip,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .mode-chip-studio,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn[aria-pressed="true"],
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions button,
+body.role-tv[data-game="lobby"] .hub-header .room-drawer-pill,
+body.role-tv[data-game="lobby"] .room-drawer-pill,
+body.role-tv[data-game="lobby"] .tv-room-pill {
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.58));
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.96);
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn[aria-pressed="true"] {
+  color: #d4ff3f;
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 #d4ff3f;
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn:hover,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions button:hover,
+body.role-tv[data-game="lobby"] .room-drawer-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 2. Buttonless bottom #tv-cast-bar with bigger avatars & tilted black plates */
+body.role-tv:not([data-game="lobby"]):not([data-phase="lobby"]):not([data-phase="gameover"]):not([data-phase="scoreboard"]) #tv-cast-bar,
+body.role-tv #tv-cast-bar {
+  block-size: auto;
+  min-block-size: 64px;
+  padding: 2px 24px 7px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+body.role-tv #tv-cast-bar .cast-pod,
+body.role-tv #tv-cast-bar .cast-pod.is-done,
+body.role-tv #tv-cast-bar .cast-pod.is-active {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.role-tv #tv-cast-bar .cast-avatar-wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+body.role-tv #tv-cast-bar .cast-pod .cast-avatar {
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  border: 2.5px solid #0d0c10;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.52);
+  transition: transform 180ms cubic-bezier(0.22, 1.32, 0.36, 1), border-color 180ms ease;
+}
+
+body.role-tv #tv-cast-bar[data-density="medium"] .cast-pod .cast-avatar {
+  inline-size: 36px;
+  block-size: 36px;
+}
+
+body.role-tv #tv-cast-bar[data-density="crowd"] .cast-pod .cast-avatar {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+body.role-tv #tv-cast-bar .cast-pod.is-active .cast-avatar {
+  border-color: #d4ff3f;
+  transform: translateY(-3px) scale(1.08);
+}
+
+body.role-tv #tv-cast-bar .cast-pod.is-done .cast-avatar {
+  border-color: #4ade80;
+}
+
+body.role-tv #tv-cast-bar .cast-check {
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-end: -5px;
+  z-index: 3;
+  inline-size: 18px;
+  block-size: 18px;
+  background: #16a34a;
+  color: #f8fafc;
+  border: 1.5px solid #0d0c10;
+}
+
+body.role-tv #tv-cast-bar .bot-badge {
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-start: -5px;
+  z-index: 3;
+  inline-size: 17px;
+  block-size: 17px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0d0c10;
+  color: #38bdf8;
+  border: 1.5px solid #f8fafc;
+}
+
+body.role-tv #tv-cast-bar .cast-plate {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: -9px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: #0d0c10;
+  color: #f8fafc;
+  transform: rotate(var(--plate-tilt, -2.2deg));
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.56);
+}
+
+body.role-tv #tv-cast-bar .cast-plate.has-team-bar {
+  border-inline-start: 4px solid var(--team-bar);
+  padding-inline-start: 7px;
+}
+
+body.role-tv #tv-cast-bar .cast-plate .cast-name {
+  font-family: var(--font-clay);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #f8fafc;
+  max-inline-size: 88px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.role-tv #tv-cast-bar .cast-plate .cast-score {
+  font-family: var(--font-clock);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #d4ff3f;
+  font-variant-numeric: tabular-nums;
+}
+
+body.role-tv #tv-cast-bar[data-density="crowd"] {
+  gap: 10px;
+}
+
+body.role-tv #tv-cast-bar[data-density="crowd"] .cast-plate {
+  padding: 2px 6px;
+  gap: 5px;
+  margin-block-start: -6px;
+}
+
+body.role-tv #tv-cast-bar[data-density="crowd"] .cast-plate .cast-name,
+body.role-tv #tv-cast-bar[data-density="crowd"] .cast-plate .cast-score {
+  font-size: 0.64rem;
+}
+
+/* 3. Reveal Chomp widget integration & compact 1280x720 fit */
+.reveal-chomp-row .chomp-avatar-body .avatar-dot {
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 2px solid #0d0c10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+
+.bf-chomp-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: 100%;
+}
+
+.bf-chomp-block .badge-row {
+  margin: 0;
+  gap: 4px;
+}
+
+.vs-chomp-grid,
+.dream-chomp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  inline-size: 100%;
+  max-inline-size: 760px;
+  margin-inline: auto;
+  align-items: center;
+}
+
+.vs-chomp-grid .reveal-chomp-row,
+.dream-chomp-grid .reveal-chomp-row {
+  height: 48px;
+  max-height: 50px;
+}
+
+.vs-chomp-grid .chomp-avatar-stage,
+.dream-chomp-grid .chomp-avatar-stage {
+  transform: scale(0.86);
+  transform-origin: left center;
+}
+
+.maraton-chomp-wrap {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+  max-inline-size: 360px;
+  margin-inline: auto;
+  margin-block: 2px;
+}
+
+/* Slightly tighten reveal card spacing so bottom cast bar + chomp row fit 1280x720 cleanly */
+body.role-tv[data-game="quip_clash"] .qc-placard .reveal-chomp-row {
+  margin-block-start: 4px;
+}
+
+/* Narrow Bluffalo & Flea Market cards: compact lane & hide vote sub-label so names never truncate */
+body.role-tv[data-game="bluffalo"] .bf-tile .reveal-chomp-row,
+body.role-tv[data-game="flea_market"] .fm-lot-card .reveal-chomp-row {
+  height: 46px;
+  max-height: 50px;
+  gap: 3px;
+  padding: 2px 0;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .chomp-avatar-stage,
+body.role-tv[data-game="flea_market"] .fm-lot-card .chomp-avatar-stage {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  transform: scale(0.8);
+  transform-origin: left center;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .chomp-morsel-lane,
+body.role-tv[data-game="flea_market"] .fm-lot-card .chomp-morsel-lane {
+  flex: 0 0 18px;
+  width: 18px;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .chomp-votes,
+body.role-tv[data-game="flea_market"] .fm-lot-card .chomp-votes {
+  display: none;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .chomp-nameplate,
+body.role-tv[data-game="flea_market"] .fm-lot-card .chomp-nameplate {
+  padding: 4px 7px;
+  gap: 6px;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .chomp-name,
+body.role-tv[data-game="flea_market"] .fm-lot-card .chomp-name {
+  font-size: 0.78rem;
+}
+
+body.role-tv[data-game="bluffalo"] .bf-tile .chomp-points-value,
+body.role-tv[data-game="flea_market"] .fm-lot-card .chomp-points-value {
+  font-size: 0.85rem;
+}
+
+/* Doodle Duel reveal: keep fighter stage compact so both chomp rows sit crisply on screen */
+body.role-tv[data-game="doodle_duel"] .dd-ring {
+  gap: 0.3rem;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ .dd-fighter-stage,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger .dd-fighter-stage {
+  max-block-size: 225px;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ .reveal-chomp-row,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger .reveal-chomp-row {
+  position: relative;
+  z-index: 6;
+  margin-block-start: 2px;
+  max-inline-size: 380px;
+  inline-size: 100%;
+  height: 50px;
+  max-height: 54px;
+}
+
+/* 4. Single-color semantic icon accents */
+.ui-icon-medal_gold {
+  color: #facc15;
+}
+
+.ui-icon-medal_silver {
+  color: #e2e8f0;
+}
+
+.ui-icon-medal_bronze {
+  color: #f59e0b;
+}
+
+.maraton-stars .ui-icon-star.is-filled polygon {
+  fill: currentColor;
+}
