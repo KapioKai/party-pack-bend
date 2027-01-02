@@ -1252,5 +1252,31 @@
     "victory_party": "music/victory_party.mp3",
     "voting_tension": "music/voting_tension.mp3"
   },
-  "asset_version": "w6"
+  "asset_version": "w7",
+  "music_lyria": {
+    "lobby": "music_lyria/lobby.mp3",
+    "quip_clash": "music_lyria/quip_clash.mp3",
+    "bluffalo": "music_lyria/bluffalo.mp3",
+    "doodle_duel": "music_lyria/doodle_duel.mp3",
+    "vibe_scale": "music_lyria/vibe_scale.mp3",
+    "slide_sabotage": "music_lyria/slide_sabotage.mp3",
+    "clue_babble": "music_lyria/clue_babble.mp3",
+    "flea_market": "music_lyria/flea_market.mp3",
+    "housemate_chaos": "music_lyria/housemate_chaos.mp3",
+    "sort_sprint": "music_lyria/sort_sprint.mp3",
+    "chores_from_hell": "music_lyria/chores_from_hell.mp3",
+    "dream_deck": "music_lyria/dream_deck.mp3",
+    "maraton": "music_lyria/maraton.mp3",
+    "podium": "music_lyria/podium.mp3"
+  },
+  "music_lyria_stings": {
+    "quip_slam": "music_lyria/stings/quip_slam.mp3",
+    "truth_choir": "music_lyria/stings/truth_choir.mp3",
+    "ko_bell": "music_lyria/stings/ko_bell.mp3",
+    "podium_fanfare": "music_lyria/stings/podium_fanfare.mp3",
+    "ignorancia_trombone": "music_lyria/stings/ignorancia_trombone.mp3",
+    "tv_signal_lock": "music_lyria/stings/tv_signal_lock.mp3",
+    "gavel_sold": "music_lyria/stings/gavel_sold.mp3",
+    "boomerang_twist": "music_lyria/stings/boomerang_twist.mp3"
+  }
 }
