@@ -5229,7 +5229,7 @@ dialog.studio-dialog[open]::backdrop {
 
 /* Transparent cutout canvas studio & TV sprite display */
 .draw-canvas-wrap.is-transparent-studio {
-  background: repeating-conic-gradient(#f1f5f9 0% 25%, #e2e8f0 0% 50%) 50% / 18px 18px;
+  background: #fdfbf7;
 }
 
 .draw-canvas-wrap.is-transparent-studio canvas.draw-canvas {
@@ -5462,10 +5462,10 @@ body.is-draw-fullscreen #phone-main {
 .draw-fs-top-right .draw-clear-all-btn,
 .draw-fs-top-right .draw-fs-icon-btn,
 .draw-fs-top-right .draw-fs-hud-toggle {
-  min-inline-size: 34px;
-  inline-size: 34px;
-  block-size: 34px;
-  min-block-size: 34px;
+  min-inline-size: 32px;
+  inline-size: 32px;
+  block-size: 32px;
+  min-block-size: 32px;
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -5491,31 +5491,27 @@ body.is-draw-fullscreen #phone-main {
 .draw-fs-role-pill {
   flex: 0 1 auto;
   min-inline-size: 0;
-  max-inline-size: 98px;
+  max-inline-size: 118px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding-inline: 0.48rem;
-  padding-block: 0.26rem;
-  font-size: 0.66rem;
+  padding-inline: 0.5rem;
+  padding-block: 0.28rem;
+  font-size: 0.7rem;
   font-weight: 900;
   border-radius: 999px;
   border: 2.5px solid #070606;
   box-shadow: 2px 2px 0 #070606;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .draw-fs-prompt-btn {
   appearance: none;
   min-height: 36px;
-  max-width: 100%;
+  max-width: 140px;
   padding: 5px 11px;
   border-radius: 999px;
   border: 2.5px solid #fde047;
-  background: rgba(15, 13, 24, 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 13, 24, 0.94);
   color: #f8fafc;
   font: inherit;
   font-size: 0.76rem;
@@ -5546,8 +5542,6 @@ body.is-draw-fullscreen #phone-main {
   z-index: 45;
   pointer-events: auto;
   background: rgba(20, 16, 36, 0.96);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   color: #fff8ea;
   border: 3px solid #fde047;
   border-radius: 12px;
@@ -5572,9 +5566,7 @@ body.is-draw-fullscreen #phone-main {
   min-inline-size: 3.2ch;
   text-align: center;
   padding: 8px 7px;
-  background: rgba(15, 13, 24, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 13, 24, 0.94);
   color: #fde047;
   border: 2.5px solid #070606;
   border-radius: 999px;
@@ -5583,7 +5575,7 @@ body.is-draw-fullscreen #phone-main {
 }
 
 #draw-fs-timer.is-urgent {
-  background: rgba(127, 29, 29, 0.94);
+  background: rgba(127, 29, 29, 0.96);
   color: #fef08a;
   border-color: #fde047;
 }
@@ -5592,21 +5584,19 @@ body.is-draw-fullscreen #phone-main {
 #draw-fs-audio-btn,
 #draw-fs-leave-btn,
 .draw-fs-hud-toggle {
-  min-height: 38px;
-  min-width: 38px;
-  width: 38px;
-  height: 38px;
+  min-height: 36px;
+  min-width: 36px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border-radius: 999px;
   border: 2.5px solid #070606;
   box-shadow: 2px 2px 0 #070606;
-  background: rgba(15, 13, 24, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 13, 24, 0.94);
   color: #f8fafc;
   display: inline-grid;
   place-items: center;
-  flex: 0 0 38px;
+  flex: 0 0 36px;
   cursor: pointer;
   pointer-events: auto;
   transition: transform 140ms ease, background-color 140ms ease, opacity 140ms ease;
@@ -5759,9 +5749,7 @@ body.is-draw-fullscreen #phone-main {
 .draw-fs-dock-card,
 .draw-fs-dock-inner {
   pointer-events: auto;
-  background: rgba(15, 13, 24, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 13, 24, 0.94);
   border: 2.5px solid #fde047;
   border-radius: 10px;
   padding: 6px 8px;
@@ -5774,9 +5762,7 @@ body.is-draw-fullscreen #phone-main {
 .draw-fs-dock:not(:has(> .draw-fs-dock-card, > .draw-fs-dock-inner)) > .swatch-row,
 .draw-fs-dock:not(:has(> .draw-fs-dock-card, > .draw-fs-dock-inner)) > .draw-fs-tools {
   pointer-events: auto;
-  background: rgba(15, 13, 24, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 13, 24, 0.94);
   border: 2.5px solid #fde047;
   border-radius: 10px;
   padding: 6px 8px;
@@ -6342,9 +6328,7 @@ body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid .game-card.wii-chan
 }
 
 .wii-channel-modal::backdrop {
-  background: rgba(8, 7, 10, 0.74);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(8, 7, 10, 0.86);
 }
 
 .wii-modal-card {
@@ -6580,9 +6564,7 @@ body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions button {
   max-block-size: calc(100vh - 134px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: linear-gradient(180deg, rgba(255, 253, 245, 0.97) 0%, rgba(245, 235, 209, 0.97) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(255, 253, 245, 0.98) 0%, rgba(245, 235, 209, 0.98) 100%);
   transition: opacity 160ms var(--ease-out, ease-out), transform 180ms var(--ease-out, ease-out);
   transform-origin: top right;
 }
@@ -6680,9 +6662,7 @@ body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions button {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgba(10, 9, 12, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(10, 9, 12, 0.88);
 }
 
 .pause-card {
@@ -7256,5 +7236,893 @@ body.role-player .game-card-media .tile-vote-badge {
 .wii-modal-nav.is-next {
   inset-inline-end: 16px;
 }
+
+/* ========================================================================= */
+/* v8.1.0 — Opus Taste Overhaul: Border Crop, Unified Bezel, Glow, Modern VIP */
+/* ========================================================================= */
+
+/* 1. Crop baked-in 15-25px cream JPG borders cleanly in CSS (assets untouched) */
+.game-card-art,
+.hub-spot-art,
+.wii-modal-art,
+.vip-channel-art,
+.phone-vote-art {
+  object-fit: cover;
+  object-position: 50% 50%;
+  object-view-box: inset(4.8% 2.8%);
+}
+
+.hub-spot-art {
+  object-position: 50% 38%;
+}
+
+@supports not (object-view-box: inset(0)) {
+  .game-card-art,
+  .hub-spot-art,
+  .wii-modal-art,
+  .vip-channel-art,
+  .phone-vote-art {
+    scale: 1.12;
+    transform-origin: 50% 50%;
+  }
+}
+
+/* 2. Soften 3D stage bleed-through behind TV lobby & give header an opaque bar */
+body.role-tv[data-game="lobby"] #tv-3d-stage {
+  opacity: 0.22;
+}
+
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-wii,
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf {
+  padding-block-end: 12px;
+}
+
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-wii > .hub-header,
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf > .hub-header {
+  background: rgba(14, 13, 12, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 6px 276px 6px 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+body.role-tv[data-game="lobby"] .hub-brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+body.role-tv[data-game="lobby"] .hub-brand-cluster .on-air-badge {
+  margin: 0;
+  align-self: center;
+}
+
+/* 3. Kill double-stacked TV tile scrims & replace 92deg hero/modal washes with targeted vignette */
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile::after,
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile::after {
+  content: none;
+}
+
+body.role-tv[data-game="lobby"] .wii-channel-tile .wii-channel-plaque,
+body.role-tv[data-game="lobby"] .shelf-tile .wii-channel-plaque {
+  padding: 0.65rem 0.42rem 0.34rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 11, 14, 0.5) 44%, rgba(12, 11, 14, 0.84) 100%);
+}
+
+.hub-spot-scrim,
+.wii-modal-scrim {
+  background:
+    radial-gradient(110% 95% at 0% 100%, rgba(10, 9, 12, 0.86) 0%, rgba(10, 9, 12, 0.42) 42%, transparent 68%),
+    linear-gradient(180deg, transparent 58%, rgba(10, 9, 12, 0.56) 100%);
+}
+
+/* 4. Unified Console Bezel for all 12 TV lobby tiles (accent token only, no stray stripes) */
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile,
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile {
+  --tile-accent: rgba(255, 255, 255, 0.16);
+  border: 0;
+  border-radius: 18px;
+  outline: none;
+  background: #151311;
+  box-shadow: 0 0 0 2px #070606, 0 6px 0 #070606, 0 12px 22px rgba(0, 0, 0, 0.45);
+}
+
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="comic"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="comic"] { --tile-accent: rgba(255, 51, 85, 0.58); }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="retro70"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="retro70"] { --tile-accent: rgba(245, 158, 11, 0.58); }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="cartoon"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="cartoon"] { --tile-accent: rgba(56, 189, 248, 0.58); }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="clay"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="clay"] { --tile-accent: rgba(45, 212, 191, 0.56); }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="broadcast"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="broadcast"] { --tile-accent: rgba(96, 165, 250, 0.56); }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="circus"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="circus"] { --tile-accent: rgba(251, 191, 36, 0.6); }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="neon"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="neon"] { --tile-accent: rgba(232, 121, 249, 0.58); }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="arcade"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="arcade"] { --tile-accent: rgba(34, 211, 238, 0.58); }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="sitcom"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="sitcom"] { --tile-accent: rgba(248, 113, 113, 0.58); }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="ornate"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="ornate"] { --tile-accent: rgba(232, 185, 84, 0.62); outline: none; }
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile[data-style="fiesta"],
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile[data-style="fiesta"] { --tile-accent: rgba(250, 204, 21, 0.62); }
+
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile::before,
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  block-size: auto;
+  border: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, transparent 26%);
+  box-shadow: inset 0 0 0 2px var(--tile-accent), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* 5. High-specificity TV selected & vote emphasis glow (ZERO dimming of unvoted tiles) */
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile.is-selected,
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile.selected,
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile.is-selected,
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile.selected {
+  box-shadow:
+    0 0 0 3px #fffaf0,
+    0 0 0 5px #070606,
+    0 0 22px rgba(255, 250, 240, 0.42),
+    0 8px 0 #070606;
+  transform: translateY(-2px);
+  z-index: 5;
+}
+
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile.has-votes:not(.is-vote-leader),
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile.has-votes:not(.is-vote-leader) {
+  box-shadow:
+    0 0 0 2.5px rgba(212, 255, 63, 0.85),
+    0 0 18px rgba(212, 255, 63, 0.34),
+    0 6px 0 #070606;
+  z-index: 4;
+}
+
+body.role-tv[data-game="lobby"] .game-grid .game-card.wii-channel-tile.is-vote-leader,
+body.role-tv[data-game="lobby"] .game-grid .game-card.shelf-tile.is-vote-leader {
+  box-shadow:
+    0 0 0 3.5px #d4ff3f,
+    0 0 0 6px #070606,
+    0 0 34px 6px rgba(212, 255, 63, 0.58),
+    0 8px 0 #070606;
+  transform: translateY(-4px) scale(1.03);
+  z-index: 7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes v81-leader-breathe {
+    0%, 100% {
+      box-shadow:
+        0 0 0 3.5px #d4ff3f,
+        0 0 0 6px #070606,
+        0 0 28px 4px rgba(212, 255, 63, 0.5),
+        0 8px 0 #070606;
+    }
+    50% {
+      box-shadow:
+        0 0 0 3.5px #d4ff3f,
+        0 0 0 6px #070606,
+        0 0 46px 10px rgba(212, 255, 63, 0.72),
+        0 8px 0 #070606;
+    }
+  }
+
+  body.role-tv[data-game="lobby"] .game-grid .game-card.is-vote-leader {
+    animation: v81-leader-breathe 1.6s ease-in-out infinite;
+  }
+}
+
+/* Larger readable TV vote badges & solid NUEVO badge */
+body.role-tv[data-game="lobby"] .tile-vote-badge {
+  min-inline-size: 34px;
+  block-size: 34px;
+  padding-inline: 0.5rem;
+  gap: 0.22rem;
+  font-size: 0.96rem;
+  border-width: 2.5px;
+  box-shadow: 0 3px 0 #070606;
+}
+
+.tile-vote-badge.is-leader-badge {
+  background: #d4ff3f;
+  color: #11100f;
+}
+
+body.role-tv[data-game="lobby"] .game-card-badge.is-new,
+.game-card-badge.is-new {
+  background: #d4ff3f;
+  color: #11100f;
+  border: 2px solid #070606;
+  font-weight: 900;
+}
+
+/* Structured TV vote banner chips */
+.lobby-vote-banner {
+  gap: 0.5rem;
+  padding: 0.34rem 0.65rem;
+  background: rgba(14, 13, 12, 0.94);
+  border: 1.5px solid rgba(212, 255, 63, 0.6);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.vote-banner-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.vote-banner-chip.is-live {
+  background: rgba(212, 255, 63, 0.16);
+  color: #d4ff3f;
+  border: 1px solid rgba(212, 255, 63, 0.45);
+}
+
+.vote-banner-chip.is-count {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fffaf0;
+}
+
+.vote-banner-chip.is-leader {
+  background: #d4ff3f;
+  color: #11100f;
+}
+
+.vote-banner-text {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: rgba(246, 241, 231, 0.9);
+}
+
+/* Stage Shelf polish: glow headroom, circular arrows, non-button CTA chip */
+.game-grid.shelf-rail,
+body.role-tv[data-game="lobby"] .game-grid.shelf-rail {
+  padding-block: 14px 16px;
+}
+
+.shelf-nav-btn {
+  inline-size: 44px;
+  block-size: 44px;
+  flex: 0 0 44px;
+  border-radius: 999px;
+  background: rgba(24, 22, 20, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+body.role-tv[data-game="lobby"] .hub-spot-cta,
+body.role-tv[data-game="lobby"] .wii-modal-cta {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fffaf0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 0.4rem 0.9rem;
+  inline-size: fit-content;
+}
+
+/* 6. Clean Phone Topbar (single-line meta, zero lobby score clutter) */
+.phone-meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 200px;
+}
+
+#phone-score-badge[hidden] {
+  display: none;
+}
+
+/* 7. Modern Console-Companion VIP Phone Lobby (tonal surfaces, no nested outlines) */
+.vote-banner-chip.is-live {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.vip-companion-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-block-end: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+.vip-surface-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.88rem;
+  border-radius: 16px;
+  background: #181614;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+body.role-player .vip-surface-card.hub-player-dock {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.65rem;
+  max-block-size: none;
+  overflow: visible;
+}
+
+body.role-player .vip-surface-card.hub-player-dock .hub-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  inline-size: 100%;
+}
+
+body.role-player .vip-surface-card.hub-player-dock .players-grid,
+body.role-player .vip-surface-card.hub-player-dock .hub-player-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  inline-size: 100%;
+}
+
+body.role-player .vip-surface-card.hub-player-dock .player-chip,
+body.role-player .vip-surface-card.hub-player-dock .hub-player-chip {
+  min-inline-size: 0;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.vip-section-title {
+  margin: 0;
+  font-family: var(--font-display, 'Fredoka', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fffaf0;
+}
+
+.vip-channel-slider {
+  margin: 0;
+  gap: 0.5rem;
+}
+
+.vip-channel-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 231, 0.7);
+}
+
+.vip-channel-counter {
+  font-family: var(--font-clock, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(246, 241, 231, 0.68);
+  font-variant-numeric: tabular-nums;
+}
+
+.vip-channel-strip {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52);
+}
+
+.vip-channel-slide.is-vote-leader {
+  box-shadow: inset 0 0 0 3px #d4ff3f;
+}
+
+.vip-channel-overlay {
+  align-items: flex-start;
+  padding: 0.5rem 2.2rem 0.6rem 0.85rem;
+  gap: 0.25rem;
+}
+
+.vip-channel-overlay .game-card-title-logo.is-vip-slide {
+  justify-content: flex-start;
+}
+
+.vip-channel-overlay .game-card-title-logo.is-vip-slide .game-logo-svg {
+  inline-size: auto;
+  max-inline-size: 86%;
+  max-block-size: 46px;
+}
+
+.vip-channel-meta {
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+
+.vip-channel-genre {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f6f1e7;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vip-channel-players {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(246, 241, 231, 0.76);
+  white-space: nowrap;
+}
+
+.vip-chan-nav {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(14, 13, 12, 0.72);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.vip-channel-segments {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  inline-size: 100%;
+  padding-block: 4px;
+}
+
+.vip-channel-seg {
+  appearance: none;
+  block-size: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(246, 241, 231, 0.22);
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+.vip-channel-seg.is-active {
+  background: #fffaf0;
+}
+
+/* VIP Live Vote Top-3 Horizontal Bar Card */
+.vip-live-vote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.8rem 0.88rem;
+  border-radius: 16px;
+  background: #181614;
+  border: 1px solid rgba(212, 255, 63, 0.28);
+}
+
+.vip-live-vote-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.vip-live-vote-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+
+.vip-live-vote-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fffaf0;
+  white-space: nowrap;
+}
+
+.vip-live-vote-total {
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(246, 241, 231, 0.8);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vip-ghost-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.55rem;
+  min-block-size: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: rgba(246, 241, 231, 0.88);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vip-live-vote-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.vip-vote-bar-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 118px) minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: rgba(246, 241, 231, 0.82);
+}
+
+.vip-vote-bar-row.is-leading {
+  color: #fffaf0;
+  font-weight: 800;
+}
+
+.vip-vote-bar-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vip-vote-bar-track {
+  block-size: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: clip;
+}
+
+.vip-vote-bar-fill {
+  block-size: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.vip-vote-bar-row.is-leading .vip-vote-bar-fill {
+  background: #d4ff3f;
+}
+
+.vip-vote-bar-num {
+  text-align: end;
+  font-family: var(--font-clock, monospace);
+  font-weight: 800;
+}
+
+.vip-live-vote-empty {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(246, 241, 231, 0.7);
+}
+
+/* Tonal single-surface TV Remote row (no nested black outlines) */
+.phone-tv-remote {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.phone-remote-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.phone-remote-btn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  min-block-size: 56px;
+  padding: 0.42rem 0.25rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #f6f1e7;
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.phone-remote-btn.is-active,
+.phone-remote-vote-btn.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #fffaf0;
+}
+
+/* Collapsible Match Options & All 12 Games disclosure sheets */
+.vip-disclosure {
+  border-radius: 16px;
+  background: #181614;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  overflow: clip;
+}
+
+.vip-disclosure-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-block-size: 50px;
+  padding: 0.72rem 0.88rem;
+  cursor: pointer;
+  color: #fffaf0;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.vip-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.vip-disclosure-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vip-disclosure-meta {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(246, 241, 231, 0.62);
+  text-transform: capitalize;
+}
+
+.vip-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0 0.88rem 0.88rem;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vip-lang-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 2-Column Clean Art Grid inside VIP "Ver los 12 juegos" */
+body.role-player .games-grid-phone {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding-block-start: 0.5rem;
+}
+
+body.role-player .games-grid-phone .game-card.has-art {
+  position: relative;
+  display: block;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  outline: none;
+  border-radius: 14px;
+  overflow: clip;
+  background: #141210;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+body.role-player .games-grid-phone .game-card.has-art::before,
+body.role-player .games-grid-phone .game-card.has-art::after {
+  content: none;
+}
+
+body.role-player .games-grid-phone .game-card-media {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: inherit;
+  overflow: clip;
+}
+
+body.role-player .games-grid-phone .game-card-art-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 20%, rgba(10, 9, 12, 0.82) 100%);
+  pointer-events: none;
+}
+
+body.role-player .games-grid-phone .game-card-title-logo.is-phone-grid-logo {
+  position: absolute;
+  inset-inline: 6px;
+  inset-block-end: 6px;
+  z-index: 3;
+  justify-content: center;
+  padding: 0;
+}
+
+body.role-player .games-grid-phone .game-card-title-logo.is-phone-grid-logo .game-logo-svg {
+  inline-size: 92%;
+  max-block-size: 32px;
+  display: block;
+}
+
+body.role-player .games-grid-phone .game-card.is-selected {
+  box-shadow: 0 0 0 2.5px #fffaf0;
+}
+
+body.role-player .games-grid-phone .game-card.is-vote-leader {
+  box-shadow: 0 0 0 2.5px #d4ff3f, 0 0 16px rgba(212, 255, 63, 0.4);
+}
+
+/* Sticky Bottom Lime Primary CTA (ONLY lime element on VIP screen) */
+.vip-sticky-cta-wrap {
+  position: sticky;
+  inset-block-end: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 12;
+  background: linear-gradient(180deg, rgba(14, 13, 12, 0) 0%, rgba(14, 13, 12, 0.94) 24%, #0e0d0c 100%);
+  padding-block: 10px 6px;
+  margin-inline: -4px;
+  padding-inline: 4px;
+}
+
+.vip-primary-cta,
+#phone-start-btn.vip-primary-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-block-size: 56px;
+  padding: 0.65rem 1rem;
+  border-radius: 16px;
+  background: #d4ff3f;
+  color: #11100f;
+  border: 2.5px solid #070606;
+  box-shadow: 0 5px 0 #070606, 0 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+#phone-start-btn.vip-primary-cta.is-vote-leader {
+  background: #d4ff3f;
+  color: #11100f;
+  border-color: #070606;
+  box-shadow: 0 5px 0 #070606, 0 0 24px rgba(212, 255, 63, 0.36);
+}
+
+.vip-cta-main {
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.vip-cta-sub {
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+/* 8. Upgraded Guest Phone Lobby & 16:9 Art Vote Grid */
+.phone-wait-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #181614;
+}
+
+.phone-vote-games-grid {
+  gap: 0.55rem;
+}
+
+.phone-vote-tile {
+  position: relative;
+  display: block;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  min-block-size: 0;
+  border-radius: 14px;
+  border: 0;
+  overflow: clip;
+  background: #151311;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.phone-vote-art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.phone-vote-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 9, 12, 0.08) 0%, rgba(10, 9, 12, 0.35) 52%, rgba(10, 9, 12, 0.86) 100%);
+  pointer-events: none;
+}
+
+.phone-vote-tile .tile-vote-badge {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  min-inline-size: 24px;
+  block-size: 24px;
+  padding-inline: 0.34rem;
+  font-size: 0.76rem;
+  gap: 0.16rem;
+  z-index: 4;
+}
+
+.phone-vote-tile .phone-vote-status {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 6px;
+  z-index: 4;
+  gap: 0.2rem;
+  padding: 0.14rem 0.42rem;
+  font-size: 0.6rem;
+  background: #fffaf0;
+  color: #11100f;
+  white-space: nowrap;
+}
+
+.phone-vote-tile.is-vote-leader .phone-vote-status {
+  background: #d4ff3f;
+  color: #11100f;
+}
+
+.phone-vote-tile .game-card-title-logo.phone-vote-logo {
+  position: absolute;
+  inset-inline: 6px;
+  inset-block-end: 6px;
+  z-index: 3;
+  justify-content: center;
+  padding: 0;
+}
+
+.phone-vote-tile .game-card-title-logo.phone-vote-logo .game-logo-svg {
+  inline-size: 92%;
+  max-inline-size: 148px;
+  max-block-size: 34px;
+}
+
+.phone-vote-tile.has-votes:not(.is-vote-leader):not(.is-my-vote) {
+  box-shadow: 0 0 0 2px rgba(212, 255, 63, 0.65);
+}
+
+.phone-vote-tile.is-my-vote {
+  background: #151311;
+  border: 0;
+  box-shadow: 0 0 0 2.5px #fffaf0, 0 4px 14px rgba(0, 0, 0, 0.48);
+}
+
+.phone-vote-tile.is-vote-leader {
+  box-shadow: 0 0 0 2.5px #d4ff3f, 0 0 18px rgba(212, 255, 63, 0.45);
+}
+
+.phone-vote-tile.is-my-vote.is-vote-leader {
+  box-shadow: 0 0 0 2px #fffaf0, 0 0 0 5px #d4ff3f, 0 0 22px rgba(212, 255, 63, 0.55);
+}
+
 
 

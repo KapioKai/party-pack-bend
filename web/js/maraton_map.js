@@ -33,7 +33,7 @@ function persp(u) {
 function computeCurvePoint(u, safeGoal) {
   const c = Math.max(0, Math.min(1, u));
   const scale = persp(c);
-  const yBottom = 482;
+  const yBottom = 472;
   const yTop = 104;
   const y = yBottom - (yBottom - yTop) * Math.pow(c, 0.72);
   // 4.5 half-waves: starts bottom-left (-cos(0) = -1), ends top-center (-cos(4.5*pi) = 0)
@@ -47,7 +47,7 @@ function computeCurvePoint(u, safeGoal) {
 
 function computeFanOffset(index, total, scale) {
   if (total <= 1) return { dx: 0, dy: 0 };
-  const spacing = Math.max(10, 17 * scale);
+  const spacing = Math.max(13, 23 * scale);
   const dx = (index - (total - 1) / 2) * spacing;
   const dy = (index % 2 === 0 ? -1 : 1) * Math.max(2, 4 * scale);
   return { dx, dy };
@@ -149,25 +149,13 @@ function buildBackdropNodes(uid, safeGoal, lang) {
     })
   );
 
-  // Checkered subtle banner corners text for context
-  const cornerLabel = svgEl('text', {
-    x: 942,
-    y: 526,
-    fill: 'rgba(254, 243, 199, 0.5)',
-    'font-size': 11,
-    'font-weight': 800,
-    'text-anchor': 'end',
-    'font-family': 'Space Mono, monospace'
-  }, lang === 'es' ? `META ${safeGoal} KM` : `GOAL ${safeGoal} KM`);
-
   return [
     defs,
     svgEl('rect', { x: 0, y: 0, width: MAP_W, height: MAP_H, rx: 22, fill: `url(#${uid}-sky)` }),
     ...rays,
     svgEl('rect', { x: 0, y: 0, width: MAP_W, height: MAP_H, rx: 22, fill: `url(#${uid}-glow)` }),
     horizonDecor,
-    ...garlands,
-    cornerLabel
+    ...garlands
   ];
 }
 
@@ -238,7 +226,7 @@ function buildPlayerTokenGroup(p, isActive, scale) {
   }
   items.push(
     svgEl('circle', { cx: 0, cy: 0, r: r.toFixed(1), fill: col, stroke: INK, 'stroke-width': 3.2 }),
-    svgEl('circle', { cx: 0, cy: 0, r: Math.max(5.5, r - 2.3).toFixed(1), fill: col, stroke: '#ffffff', 'stroke-width': 1.8 }),
+    ...(isActive ? [] : [svgEl('circle', { cx: 0, cy: 0, r: Math.max(5.5, r - 2.3).toFixed(1), fill: col, stroke: '#ffffff', 'stroke-width': 1.8 })]),
     svgEl('text', {
       x: 0,
       y: (r * 0.34).toFixed(1),
@@ -317,8 +305,8 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
     const p0 = computeCurvePoint(u0, safeGoal);
     const p1 = computeCurvePoint(u1, safeGoal);
     const pm = computeCurvePoint(um, safeGoal);
-    const wOut = Math.max(14, 34 * pm.scale);
-    const wFill = Math.max(9, 24 * pm.scale);
+    const wOut = Math.max(11, 42 * pm.scale);
+    const wFill = Math.max(7, 30 * pm.scale);
     const dSeg = `M${p0.x.toFixed(1)},${p0.y.toFixed(1)} L${p1.x.toFixed(1)},${p1.y.toFixed(1)}`;
     trackOutlineSegs.push(svgEl('path', {
       d: dSeg,
@@ -407,9 +395,9 @@ export function buildMaratonPerspectiveMapSvg(players, ignorancia, goal, opts = 
     spaces.push(svgEl('g', { class: `maraton-map-space ${isMilestone ? 'is-milestone' : ''}`.trim(), 'data-km': String(km) }, ...nodeChildren));
   }
 
-  // Start flag ribbon anchored at 0 km bottom-left
+  // Start flag ribbon anchored cleanly below the fanned start tokens
   const startPt = getPoint(0);
-  const startRibbon = svgEl('g', { transform: `translate(${(startPt.x - 4).toFixed(1)} ${(startPt.y + 34).toFixed(1)})` },
+  const startRibbon = svgEl('g', { transform: `translate(${(startPt.x - 4).toFixed(1)} ${Math.min(MAP_H - 18, startPt.y + 45).toFixed(1)})` },
     svgEl('rect', { x: -44, y: -12, width: 88, height: 22, rx: 11, fill: '#fef08a', stroke: INK, 'stroke-width': 2.6 }),
     svgEl('text', {
       x: 0,

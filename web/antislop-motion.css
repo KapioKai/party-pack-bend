@@ -2135,9 +2135,7 @@
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: rgba(14, 18, 34, 0.56);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(14, 18, 34, 0.88);
   overflow: hidden;
 }
 
@@ -2431,10 +2429,6 @@
 
   .lobby-vote-dot {
     animation: v8-vote-dot-pulse 1.4s ease-in-out infinite;
-  }
-
-  .game-card.is-vote-leader {
-    animation: v8-leader-bob 1.8s ease-in-out infinite;
   }
 
   .maraton-map-overlay[open] .maraton-map-card,
