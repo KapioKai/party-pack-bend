@@ -25,6 +25,7 @@ import ./src/ui_spiral.bend as SP
 import ./src/ui_palette.bend as PAL
 import ./src/ui_scaling.bend as SC
 import ./src/games/slide_sabotage.bend as GSSab
+import ./src/games/flea_market.bend as GFM
 
 # --- 1. Viewport & Non-Overlapping UI (src/ui_layout.bend) ---
 
@@ -1558,3 +1559,61 @@ law audio_doodle_underdog_won_cue:
       )
     )
   ) == True{} : Bool}
+
+# --- 24. v9.4 Original Pack Overhaul Laws ---
+
+def slide_sab_cap_and_self_vote_check(otc_pts: U32 & U32) -> Bool:
+  (+p_pts, _) = otc_pts
+  L.bool_and_lazy(U32.is_eq(p_pts, 800), _ =>
+  L.bool_and_lazy(Bool.not(GSSab.is_awards_voter("p1", "p1", "p2", 4)), _ =>
+  L.bool_and_lazy(Bool.not(GSSab.is_awards_voter("p2", "p1", "p2", 4)), _ =>
+  L.bool_and_lazy(GSSab.is_awards_voter("p3", "p1", "p2", 4), _ =>
+  L.bool_and_lazy(GSSab.is_awards_voter("p1", "p1", "p2", 2), _ =>
+  U32.is_eq(GSSab.eligible_awards_voters(4), 2))))))
+
+def slide_sab_cap_and_self_vote_ok() -> Bool:
+  slide_sab_cap_and_self_vote_check(GSSab.calc_award_pts(Nil{}, [T.KVPair{"cheers", "25"}, T.KVPair{"customized", "0"}], 1))
+
+law slide_sabotage_cheer_cap_and_self_vote:
+  {slide_sab_cap_and_self_vote_ok() == True{} : Bool}
+
+law clue_babble_no_substring_leak_and_plural_match:
+  {L.bool_and_lazy(GC.clue_contains_secret("toaster oven", "Toaster"), _ =>
+   L.bool_and_lazy(Bool.not(GC.clue_contains_secret("hot bread", "Toaster")), _ =>
+   L.bool_and_lazy(GC.guess_matches_secret("Toasters", "Toaster"), _ =>
+   L.bool_and_lazy(GC.guess_matches_secret("Tostadores", "Tostador"), _ =>
+   Bool.not(GC.guess_matches_secret("Banana", "Toaster")))))) == True{} : Bool}
+
+def flea_market_reveal_ok() -> Bool:
+  +es = {[T.EntryRec{"fm_p1", "p1", 1, "Glow Owl", "Rare", 180, False{}}] : List<&2, T.Entry>}
+  +vs = {[T.VoteItem{"p2", 1, "fm_p1", 0}] : List<&2, T.VoteRec>}
+  +kv = {[T.KVPair{"cash_p1", "320"}, T.KVPair{"haggled_p1", "1"}, T.KVPair{"twist_seed", "5"}] : List<&2, T.KV>}
+  +st = {T.GS_FleaMarket{Nil{}, es, vs, 0, kv} : T.GameState}
+  +rv = GFM.render_view(st, sample_players_2(), "reveal", 1, 1, T.LangEN{}, True{}, "")
+  L.bool_and_lazy(String.contains(rv, "\"owner_id\":\"p1\""), _ =>
+  L.bool_and_lazy(String.contains(rv, "\"bid_bonus\":350"), _ =>
+  L.bool_and_lazy(String.contains(rv, "\"cash_left\":320"), _ =>
+  String.contains(rv, "\"haggled\":true"))))
+
+law flea_market_reveal_emits_owner_and_formula:
+  {flea_market_reveal_ok() == True{} : Bool}
+
+def step_err_code_eq(st: T.GameStep, +want: String) -> Bool:
+  match st:
+    case T.GStep{ok, code, _, _, _, _, _, _, _, _, _, _, _}:
+      Bool.and(Bool.not(ok), String.eq(code, want))
+
+def housemate_bravo_single_ok() -> Bool:
+  +vs = {[T.VoteItem{"p1", 901, "p2", 0}] : List<&2, T.VoteRec>}
+  +ps = {[
+    T.PlayerRec{"p1", "Ana", "t1", "owl", "#111111", 0, True{}},
+    T.PlayerRec{"p2", "Leo", "t2", "fox", "#222222", 0, False{}},
+    T.PlayerRec{"p3", "Sol", "t3", "cat", "#333333", 0, False{}}
+  ] : List<&2, T.Player>}
+  step_err_code_eq(
+    GH.handle_bravo(Nil{}, Nil{}, vs, 0, Nil{}, ps, "vote", 1, 2, 10000, 30000, 7, "p1", J.parse("{\"choice\":\"p3\"}")),
+    "ALREADY_BRAVOED")
+
+law housemate_bravo_single_per_episode:
+  {housemate_bravo_single_ok() == True{} : Bool}
+

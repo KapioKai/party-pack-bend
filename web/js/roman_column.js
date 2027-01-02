@@ -432,10 +432,12 @@ export function buildRomanColumnWidget(v, t, opts = {}) {
       svgEl('ellipse', { cx: 90, cy: 84, rx: 5.5, ry: 7, fill: '#fef3c7', stroke: '#92400e', 'stroke-width': 1.4 }),
       svgEl('ellipse', { cx: 106, cy: 84, rx: 5, ry: 6.5, fill: '#fef3c7', stroke: '#92400e', 'stroke-width': 1.4 })
     ),
-    // Tier 2+ Laurel wreath
+    // Tier 2+ Laurel wreath (inner group absorbs CSS scale without wiping translate(90 80))
     svgEl('g', { class: 'ss-col-laurel', transform: 'translate(90 80)', 'aria-hidden': 'true' },
-      buildLaurelBranch(false),
-      buildLaurelBranch(true)
+      svgEl('g', { class: 'ss-col-laurel-inner' },
+        buildLaurelBranch(false),
+        buildLaurelBranch(true)
+      )
     ),
     // Funny Presenter Avatar Bust atop the capital
     buildPresenterBustSvg(presenterName)
@@ -485,7 +487,7 @@ export function buildRomanColumnWidget(v, t, opts = {}) {
           }),
           isCeiling ? svgEl('text', {
             x: 170, y: (y - 4).toFixed(1), 'text-anchor': 'end',
-            fill: '#fde047', 'font-size': 8.5, 'font-weight': 900,
+            fill: '#fde047', 'font-size': 10, 'font-weight': 900,
             'font-family': 'Space Mono, monospace'
           }, '100%') : null
         );
@@ -583,6 +585,7 @@ export function updateRomanColumnWidget(rootEl, v, t, opts = {}) {
   const prevCheers = asNum(rootEl.dataset.cheers, 0);
   const prevGroans = asNum(rootEl.dataset.groans, 0);
   const prevSeq = asNum(rootEl.dataset.lastReactSeq, 0);
+  const prevTier = asNum(rootEl.dataset.tier, 0);
 
   const height = deriveColumnHeight(v);
   const tier = deriveColumnTier(height, v && v.column_tier);
@@ -627,6 +630,9 @@ export function updateRomanColumnWidget(rootEl, v, t, opts = {}) {
   }
 
   syncTierVisuals(rootEl, tier);
+  if (tier === 5 && prevTier < 5 && opts && typeof opts.onTier5 === 'function') {
+    try { opts.onTier5(); } catch {}
+  }
 
   // Named voter bubble when last_react.seq increments
   if (lr && nextSeq > prevSeq) {
@@ -650,7 +656,7 @@ function buildSmoothCurvePath(pts) {
   return d;
 }
 
-function trimCaption(raw, maxLen = 22) {
+function trimCaption(raw, maxLen = 20) {
   const s = asStr(raw && typeof raw === 'object' ? (raw.caption || raw.text) : raw, '').trim();
   if (!s) return '';
   return s.length > maxLen ? `${s.slice(0, maxLen - 1)}…` : s;
@@ -680,11 +686,11 @@ export function buildReactionGraphCard(v, t, opts = {}) {
   const groans = asNum(v && v.groans, 0);
 
   const W = 580;
-  const H = 224;
-  const padL = 42;
+  const H = 240;
+  const padL = 48;
   const padR = 22;
-  const padT = 26;
-  const padB = 42;
+  const padT = 28;
+  const padB = 50;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
 
@@ -720,10 +726,10 @@ export function buildReactionGraphCard(v, t, opts = {}) {
         'stroke-dasharray': isCeil ? '8 5' : '5 5'
       }),
       svgEl('text', {
-        x: padL - 7, y: (y + 3.5).toFixed(1),
+        x: padL - 7, y: (y + 4).toFixed(1),
         'text-anchor': 'end',
-        fill: isCeil ? '#fde047' : (isOver ? '#fdba74' : 'rgba(226,232,240,0.68)'),
-        'font-size': isCeil ? 10.5 : 9.5,
+        fill: isCeil ? '#fde047' : (isOver ? '#fdba74' : 'rgba(226,232,240,0.78)'),
+        'font-size': isCeil ? 13 : 12,
         'font-weight': isCeil ? 900 : 700,
         'font-family': 'Space Mono, monospace'
       }, `${lvl}`)
@@ -744,8 +750,8 @@ export function buildReactionGraphCard(v, t, opts = {}) {
   const markNodes = slideMarks.map((idx, mNum) => {
     const mx = toX(idx);
     const shortTag = `S${mNum + 1}`;
-    const cap = trimCaption(slideCaps[mNum], 18);
-    const anchor = mx > W - 105 ? 'end' : (mx < padL + 55 ? 'start' : 'middle');
+    const cap = trimCaption(slideCaps[mNum], 16);
+    const anchor = mx > W - 115 ? 'end' : (mx < padL + 65 ? 'start' : 'middle');
     return svgEl('g', { class: 'ss-slide-callout' },
       svgEl('line', {
         x1: mx.toFixed(1), y1: padT, x2: mx.toFixed(1), y2: (padT + plotH).toFixed(1),
@@ -754,15 +760,15 @@ export function buildReactionGraphCard(v, t, opts = {}) {
         'stroke-dasharray': '4 4'
       }),
       svgEl('rect', {
-        x: (mx - 12).toFixed(1), y: (padT + plotH + 4).toFixed(1),
-        width: 24, height: 14, rx: 4,
+        x: (mx - 15).toFixed(1), y: (padT + plotH + 4).toFixed(1),
+        width: 30, height: 18, rx: 4,
         fill: '#0284c7', stroke: '#0f172a', 'stroke-width': 1.4
       }),
       svgEl('text', {
-        x: mx.toFixed(1), y: (padT + plotH + 14.5).toFixed(1),
+        x: mx.toFixed(1), y: (padT + plotH + 17).toFixed(1),
         'text-anchor': 'middle',
         fill: '#f8fafc',
-        'font-size': 9.5,
+        'font-size': 12,
         'font-weight': 900,
         'font-family': 'Space Mono, monospace'
       }, shortTag),
@@ -770,7 +776,7 @@ export function buildReactionGraphCard(v, t, opts = {}) {
         x: mx.toFixed(1), y: (H - 8).toFixed(1),
         'text-anchor': anchor,
         fill: '#bae6fd',
-        'font-size': 9,
+        'font-size': 12.5,
         'font-weight': 700,
         'font-family': 'Fredoka, sans-serif'
       }, cap) : null
@@ -780,9 +786,9 @@ export function buildReactionGraphCard(v, t, opts = {}) {
   const peakLabel = isOffCharts
     ? `${tf(t, 'ssOffChartsShort', 'OVER 100!', '¡+100!')} ${Math.round(peakVal)}%`
     : tf(t, 'ssPeakBadge', `PEAK ${Math.round(peakVal)}%`, `PICO ${Math.round(peakVal)}%`, { n: Math.round(peakVal) });
-  const badgeAnchor = pkX > W - 140 ? 'end' : (pkX < padL + 85 ? 'start' : 'middle');
-  const badgeX = pkX > W - 140 ? pkX + 8 : (pkX < padL + 85 ? pkX - 8 : pkX);
-  const badgeY = Math.max(15, pkY - 14);
+  const badgeAnchor = pkX > W - 155 ? 'end' : (pkX < padL + 95 ? 'start' : 'middle');
+  const badgeX = pkX > W - 155 ? pkX + 8 : (pkX < padL + 95 ? pkX - 8 : pkX);
+  const badgeY = Math.max(17, pkY - 14);
 
   // Golden star burst when curve breaks above the 100% ceiling
   const starBurst = isOffCharts
@@ -825,12 +831,12 @@ export function buildReactionGraphCard(v, t, opts = {}) {
     // Shaded OFF THE CHARTS zone (100..140)
     svgEl('rect', { x: padL, y: padT, width: plotW, height: Math.max(0, ceilingY - padT).toFixed(1), rx: 6, fill: `url(#${hatchId})` }),
     svgEl('text', {
-      x: (W - padR - 8).toFixed(1), y: (padT + 14).toFixed(1),
+      x: (W - padR - 8).toFixed(1), y: (padT + 16).toFixed(1),
       'text-anchor': 'end',
-      fill: 'rgba(253,224,71,0.88)',
-      'font-size': 9.5,
+      fill: 'rgba(253,224,71,0.92)',
+      'font-size': 12,
       'font-weight': 900,
-      'letter-spacing': '0.08em',
+      'letter-spacing': '0.07em',
       'font-family': 'Space Mono, monospace'
     }, overZoneLabel),
     ...thresholds,
@@ -846,7 +852,7 @@ export function buildReactionGraphCard(v, t, opts = {}) {
       stroke: '#0f172a',
       'stroke-width': 3,
       'paint-order': 'stroke',
-      'font-size': 11.5,
+      'font-size': 14,
       'font-weight': 900,
       'font-family': 'Space Mono, monospace'
     }, peakLabel)

@@ -7,7 +7,7 @@ import ../ui_scaling.bend as SC
 
 # --- Constants ---
 def t_pick_title() -> U32: 25000
-def t_present() -> U32: 45000
+def t_present() -> U32: 30000
 def t_awards() -> U32: 20000
 def t_scoreboard() -> U32: 6000
 def total_slides_const() -> U32: 3
@@ -114,7 +114,7 @@ def calc_award_pts(+votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +round: U32
   +custom = U.kv_get_u32(kv, "customized", 0)
   +p_votes = U.count_votes_choice(votes, round, "presenter", 0)
   +a_votes = U.count_votes_choice(votes, round, "assistant", 0)
-  +p_pts = U32.add(U32.mul(cheers, 100), U32.mul(p_votes, 400))
+  +p_pts = U32.add(U32.mul(U.u32_min(cheers, 8), 100), U32.mul(p_votes, 400))
   +a_bonus = U.pick_u32(U32.is_eq(custom, 1), 200, 0)
   +a_pts = U32.add(U32.mul(a_votes, 400), a_bonus)
   (p_pts, a_pts)
@@ -466,13 +466,35 @@ def apply_groan(prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, vote
   +k5 = record_last_react(k4, players, pid, "groan")
   U.ok_step(T.GS_SlideSabotage{prompts, entries, votes, cursor, k5}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed)
 
+def is_awards_voter(+pid: String, +pres_id: String, +asst_id: String, +n: U32) -> Bool:
+  U.pick_a(Bool, U32.is_le(n, 2), True{},
+    Bool.and(U.bool_not(String.eq(pid, pres_id)), U.bool_not(String.eq(pid, asst_id))))
+
+def eligible_awards_voters(+n: U32) -> U32:
+  U.pick_u32(U32.is_le(n, 2), n, U.u32_sub_sat(n, 2))
+
+def slide_template_go(m: U32) -> String:
+  match m:
+    case 0: "keynote"
+    case 1: "retro"
+    case 2: "grid"
+    case _: "chalk"
+
+def slide_template_for(+round: U32, +s_num: U32) -> String:
+  slide_template_go(U32.mod(U32.add(round, s_num), 4))
+
 def handle_react(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +pid: String, +payload: J.JVal) -> T.GameStep:
   +rkind = String.to_lower(String.trim(J.get_str(payload, "kind", "")))
-  U.if_lazy(T.GameStep, String.eq(rkind, "cheer"),
-    _ => apply_cheer(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid),
-    _ => U.if_lazy(T.GameStep, String.eq(rkind, "groan"),
-      _ => apply_groan(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid),
-      _ => U.err_step("BAD_REACTION", "Choose cheer or groan.", "Elige aplauso o abucheo.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed)
+  +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
+  +is_pres_block = Bool.and(U32.is_gt(U.players_count(players), 2), String.eq(pid, pres_id))
+  U.if_lazy(T.GameStep, is_pres_block,
+    _ => U.err_step("PRESENTER_CANNOT_REACT", "The presenter cannot react to their own talk.", "Quien presenta no puede reaccionar a su propia charla.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => U.if_lazy(T.GameStep, String.eq(rkind, "cheer"),
+      _ => apply_cheer(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid),
+      _ => U.if_lazy(T.GameStep, String.eq(rkind, "groan"),
+        _ => apply_groan(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, pid),
+        _ => U.err_step("BAD_REACTION", "Choose cheer or groan.", "Elige aplauso o abucheo.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "present", round, total_rounds, timer_ms, timer_total_ms, seed)
+      )
     )
   )
 
@@ -485,18 +507,24 @@ def finish_vote_award(all_in: Bool, prompts: List<&2, T.PromptRef>, entries: Lis
 
 def commit_vote_award(prompts: List<&2, T.PromptRef>, entries: List<&2, T.Entry>, votes: List<&2, T.VoteRec>, +cursor: U32, kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +choice: String) -> T.GameStep:
   +votes2 = {Con{T.VoteItem{pid, round, choice, 1}, votes} : List<&2, T.VoteRec>}
-  +all_in = U32.is_ge(U.count_votes_slot(votes2, round, 0), U.players_count(players))
+  +all_in = U32.is_ge(U.count_votes_slot(votes2, round, 0), eligible_awards_voters(U.players_count(players)))
   finish_vote_award(all_in, prompts, entries, votes2, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang)
 
 def handle_vote_award(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +timer_ms: U32, +timer_total_ms: U32, +seed: U32, +lang: T.Lang, +pid: String, +payload: J.JVal) -> T.GameStep:
+  +pres_id = U.kv_get(kv, "presenter_id", player_id_at_mod(players, U.u32_sub_sat(round, 1)))
+  +asst_id = U.kv_get(kv, "assistant_id", player_id_at_mod(players, round))
+  +can_v = is_awards_voter(pid, pres_id, asst_id, U.players_count(players))
   +choice = String.to_lower(String.trim(J.get_str(payload, "choice", "")))
   +valid = Bool.or(String.eq(choice, "presenter"), String.eq(choice, "assistant"))
   +already = U.has_voted_slot(votes, pid, round)
-  U.if_lazy(T.GameStep, already,
-    _ => U.err_step("ALREADY_VOTED", "You already voted this round.", "Ya votaste en esta ronda.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "awards", round, total_rounds, timer_ms, timer_total_ms, seed),
-    _ => U.if_lazy(T.GameStep, U.bool_not(valid),
-      _ => U.err_step("BAD_CHOICE", "Vote for presenter or assistant.", "Vota por presentador o asistente.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "awards", round, total_rounds, timer_ms, timer_total_ms, seed),
-      _ => commit_vote_award(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, choice)
+  U.if_lazy(T.GameStep, U.bool_not(can_v),
+    _ => U.err_step("SELF_VOTE", "Presenters and assistants cannot vote in their own awards.", "Quien presenta y su asistente no pueden votar en sus premios.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "awards", round, total_rounds, timer_ms, timer_total_ms, seed),
+    _ => U.if_lazy(T.GameStep, already,
+      _ => U.err_step("ALREADY_VOTED", "You already voted this round.", "Ya votaste en esta ronda.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "awards", round, total_rounds, timer_ms, timer_total_ms, seed),
+      _ => U.if_lazy(T.GameStep, U.bool_not(valid),
+        _ => U.err_step("BAD_CHOICE", "Vote for presenter or assistant.", "Vota por presentador o asistente.", T.GS_SlideSabotage{prompts, entries, votes, cursor, kv}, players, "awards", round, total_rounds, timer_ms, timer_total_ms, seed),
+        _ => commit_vote_award(prompts, entries, votes, cursor, kv, players, round, total_rounds, timer_ms, timer_total_ms, seed, lang, pid, choice)
+      )
     )
   )
 
@@ -695,7 +723,7 @@ def slide_captions_json(+kv: List<&2, T.KV>) -> String:
     U.kv_get(kv, "slide_cap_2", "")
   ])
 
-def render_present_finish(+pres_id: String, +asst_id: String, is_pres: Bool, is_asst: Bool, talk_title: String, s_num: U32, cur_slide: String, s_choices: String, v_choices: String, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, pts: U32 & U32) -> String:
+def render_present_finish(+pres_id: String, +asst_id: String, is_pres: Bool, is_asst: Bool, talk_title: String, s_num: U32, cur_slide: String, s_choices: String, v_choices: String, +slide_tpl: String, +next_preview: String, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, pts: U32 & U32) -> String:
   (p_pts, a_pts) = pts
   +col_h = SC.clamp_column_height(U.kv_get_u32(kv, "col_h", col_start()))
   +peak_h = SC.clamp_column_height(U.kv_get_u32(kv, "peak_h", col_h))
@@ -709,6 +737,8 @@ def render_present_finish(+pres_id: String, +asst_id: String, is_pres: Bool, is_
     J.field_bool("is_presenter", is_pres),
     J.field_bool("is_assistant", is_asst),
     J.field_str("talk_title", talk_title),
+    J.field_str("slide_template", slide_tpl),
+    J.field_str("next_slide_preview", next_preview),
     J.field_u32("slide_num", s_num),
     J.field_u32("total_slides", total_slides_const()),
     J.field("current_slide", cur_slide),
@@ -741,6 +771,9 @@ def render_present(+prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>,
   +t_idx = U32.mod(U.kv_get_u32(kv, "talk_title_idx", 0), 3)
   +talk_title = title_str_at(prompts, U32.add(title_base(round), t_idx), lang)
   +s_num = U.u32_clamp(cursor, 1, total_slides_const())
+  +slide_tpl = slide_template_for(round, s_num)
+  +show_next = Bool.and(is_asst, U32.is_lt(s_num, total_slides_const()))
+  +next_preview = U.if_lazy(String, show_next, _ => slide_cap_text(prompts, round, U32.add(s_num, 1), 0, lang), _ => "")
   +sb = slide_base(round, s_num)
   +vb = visual_base(round, s_num)
   +cs_idx = U32.mod(U.kv_get_u32(kv, "cur_slide_idx", 0), slide_choices_count())
@@ -771,7 +804,7 @@ def render_present(+prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>,
     visual_choice_json(prompts, vb, 2, lang),
     visual_choice_json(prompts, vb, 3, lang)
   ])
-  render_present_finish(pres_id, asst_id, is_pres, is_asst, talk_title, s_num, cur_slide, s_choices, v_choices, kv, players, calc_award_pts(votes, kv, round))
+  render_present_finish(pres_id, asst_id, is_pres, is_asst, talk_title, s_num, cur_slide, s_choices, v_choices, slide_tpl, next_preview, kv, players, calc_award_pts(votes, kv, round))
 
 def render_awards_finish(+pres_id: String, +asst_id: String, talk_title: String, can_vote: Bool, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, pts: U32 & U32) -> String:
   (p_pts, a_pts) = pts
@@ -807,7 +840,8 @@ def render_awards(+prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>, 
   +asst_id = U.kv_get(kv, "assistant_id", player_id_at_mod(players, round))
   +t_idx = U32.mod(U.kv_get_u32(kv, "talk_title_idx", 0), 3)
   +talk_title = title_str_at(prompts, U32.add(title_base(round), t_idx), lang)
-  +can_vote = Bool.and(U.bool_not(is_tv), U.bool_not(U.has_voted_slot(votes, viewer_id, round)))
+  +elig = is_awards_voter(viewer_id, pres_id, asst_id, U.players_count(players))
+  +can_vote = Bool.and(U.bool_not(is_tv), Bool.and(elig, U.bool_not(U.has_voted_slot(votes, viewer_id, round))))
   render_awards_finish(pres_id, asst_id, talk_title, can_vote, kv, players, calc_award_pts(votes, kv, round))
 
 def render_view_go(+prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:

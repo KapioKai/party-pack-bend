@@ -25,6 +25,8 @@ function buildBoomerangCrestSvg(lang = 'en') {
   const label = lang === 'es' ? '¡BUMERÁN!' : 'BOOMERANG!';
   return svgEl('svg', {
     viewBox: '0 0 148 44',
+    width: 148,
+    height: 44,
     class: 'hc-boomerang-crest-svg',
     role: 'img',
     'aria-label': label
@@ -313,9 +315,14 @@ export function renderOriginalGame(ctx) {
     buildPhoneSubmittedCard, buildPlayerChips, buildSplashBanner, animateScoreTick,
     buildFleaItemArt, getHousemateMeta, buildHousematePortrait, buildChoreArt,
     buildDreamCardImg, buildDreamZoomBtn,
-    buildRevealChompWidget, playRevealChompOnce
+    buildRevealChompWidget, playRevealChompOnce, playSfx
   } = ctx;
   void buildRevealChompWidget;
+  const origSfx = (name) => {
+    if (typeof playSfx === 'function') {
+      try { playSfx(name); } catch {}
+    }
+  };
   const lang = app.lang;
   const tr = (key, en, es, vars) => tf(t, lang, key, en, es, vars);
 
@@ -354,7 +361,7 @@ export function renderOriginalGame(ctx) {
     return img;
   };
 
-  const renderFleaArtWithCustom = (item, sizeClass = '') => {
+  const renderFleaArtWithCustom = (item, sizeClass = '', slotIdx = null) => {
     const customUrl = asStr(item && item.image).trim() ? assetUrl(item.image) : '';
     if (customUrl) {
       return el('div', { class: `market-art-frame ${sizeClass}`.trim() },
@@ -362,7 +369,7 @@ export function renderOriginalGame(ctx) {
         el('span', { class: 'market-art-badge', 'aria-hidden': 'true' }, iconSvg('curio', { size: 16 }))
       );
     }
-    return buildFleaItemArt(item, sizeClass);
+    return buildFleaItemArt(item, sizeClass, slotIdx);
   };
 
   /* ---- 6. CLUE BABBLE ---- */
@@ -390,6 +397,7 @@ export function renderOriginalGame(ctx) {
         const preview = el('div', { class: 'secret-code-box', style: { fontSize: '1.1rem', letterSpacing: '0.02em' }, text: app.cbDraft || '…' });
         const updateDraft = (val) => { app.cbDraft = val.trim(); preview.textContent = app.cbDraft || '…'; };
         const insertPiece = (piece, isTpl) => {
+          origSfx('ui_tick');
           if (isTpl) updateDraft(app.cbDraft ? `${app.cbDraft} ${piece}` : piece);
           else if (/_{2,}/.test(app.cbDraft)) updateDraft(app.cbDraft.replace(/_{2,}/, piece));
           else updateDraft(app.cbDraft ? `${app.cbDraft} ${piece}` : piece);
@@ -400,13 +408,19 @@ export function renderOriginalGame(ctx) {
           id: 'cb-refresh-bank-btn',
           class: 'btn btn-amber btn-chip',
           disabled: refreshesLeft <= 0,
-          onClick: (e) => sendAction('refresh_bank', {}, { btn: e.currentTarget })
+          onClick: (e) => { origSfx('ui_tap'); sendAction('refresh_bank', {}, { btn: e.currentTarget }); }
         }, iconLabel('refresh', tr('cbRefreshBank', 'New Words ({n})', 'Nuevas palabras ({n})', { n: refreshesLeft })));
+        const tempBar = el('div', { class: 'btn-row cb-temp-controls' },
+          el('button', { type: 'button', class: `btn btn-coral btn-chip${v.temp_cue === 'hot' ? ' is-active' : ''}`, text: t('cbHot'), onClick: (e) => { origSfx('clue_chime'); sendAction('temp_cue', { temp: 'hot' }, { btn: e.currentTarget }); } }),
+          el('button', { type: 'button', class: `btn btn-amber btn-chip${v.temp_cue === 'close' ? ' is-active' : ''}`, text: t('cbClose'), onClick: (e) => { origSfx('clue_chime'); sendAction('temp_cue', { temp: 'close' }, { btn: e.currentTarget }); } }),
+          el('button', { type: 'button', class: `btn btn-teal btn-chip${v.temp_cue === 'cold' ? ' is-active' : ''}`, text: t('cbCold'), onClick: (e) => { origSfx('bluff_boing'); sendAction('temp_cue', { temp: 'cold' }, { btn: e.currentTarget }); } })
+        );
         return el('section', { class: 'form-stack cb-board' },
           el('div', { class: 'card card-amber center-stage cb-secret-card' },
             el('span', { class: 'pill pill-amber', text: t('cbSecretWord') }),
             el('h1', { class: 'stage-title', text: asStr(v.secret_word) }),
-            el('p', { class: 'small-note', text: t('cbPresenterNote') })
+            el('p', { class: 'small-note', text: t('cbPresenterNote') }),
+            tempBar
           ),
           el('div', { class: 'card' },
             el('span', { class: 'field-label', text: t('cbPreview') }),
@@ -418,10 +432,11 @@ export function renderOriginalGame(ctx) {
                 text: t('cbSendClue'),
                 onClick: (e) => {
                   if (!app.cbDraft) return;
+                  origSfx('clue_chime');
                   sendAction('add_clue', { text: app.cbDraft }, { btn: e.currentTarget, onSuccess: () => updateDraft('') });
                 }
               }),
-              el('button', { type: 'button', class: 'btn btn-ghost', text: t('cbClearDraft'), onClick: () => updateDraft('') }),
+              el('button', { type: 'button', class: 'btn btn-ghost', text: t('cbClearDraft'), onClick: () => { origSfx('ui_tick'); updateDraft(''); } }),
               refreshBtn
             ),
             el('span', { class: 'field-label', text: t('cbTemplates') }),
@@ -437,7 +452,7 @@ export function renderOriginalGame(ctx) {
       const guessIn = el('input', {
         type: 'text',
         id: 'cb-guess-in',
-        maxlength: 60,
+        maxlength: 80,
         autocomplete: 'off',
         value: app.drafts[dk] || '',
         placeholder: t('cbGuessLabel'),
@@ -447,6 +462,7 @@ export function renderOriginalGame(ctx) {
       const submit = () => {
         const val = guessIn.value.trim();
         if (!val) return;
+        origSfx('vote_pop');
         sendAction('guess', { text: val }, { btn, onSuccess: () => { app.drafts[dk] = ''; guessIn.value = ''; } });
       };
       bindImeEnter(guessIn, submit);
@@ -468,14 +484,18 @@ export function renderOriginalGame(ctx) {
     if (ph === 'reveal') {
       const cbRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
       if (cbRevQuip && cbRevQuip.classList) cbRevQuip.classList.add('as-enter-quip');
+      const spdBonus = asNum(v.speed_bonus, 0);
       return el('section', { class: 'card card-amber center-stage cb-board' },
         el('span', { class: 'pill pill-amber as-enter-banner', text: t('cbSecretWord') }),
         el('h1', { class: 'brand-display as-enter-stamp', text: asStr(v.secret_word) }),
         el('p', { class: 'prompt-headline as-enter-banner', text: v.winner_name ? t('cbWinnerIs', { name: asStr(v.winner_name) }) : t('cbNoWinner') }),
-        v.assist_name ? el('div', { class: 'cb-assist-callout as-enter-stamp' },
-          el('span', { class: 'pill pill-lime' },
+        (v.assist_name || spdBonus > 0) ? el('div', { class: 'badge-row cb-assist-callout as-enter-stamp', style: { justifyContent: 'center' } },
+          spdBonus > 0 ? el('span', { class: 'pill pill-amber' },
+            iconLabel('bolt', t('cbSpeedBonus', { n: spdBonus }))
+          ) : null,
+          v.assist_name ? el('span', { class: 'pill pill-lime' },
             iconLabel('handshake', tr('cbAssistBonus', 'Assist Bonus: {name}', 'Bono de asistencia: {name}', { name: asStr(v.assist_name) }))
-          )
+          ) : null
         ) : null,
         el('ul', { class: 'clue-feed', style: { inlineSize: '100%', maxInlineSize: '540px' } }, asArr(v.clues).map((c, idx) => el('li', { class: 'feed-item cb-magnet-clue as-enter-placard', style: { '--sibling-index': String(idx) }, text: asStr(c) }))),
         cbRevQuip
@@ -510,12 +530,12 @@ export function renderOriginalGame(ctx) {
         el('div', { class: 'market-grid' },
           asArr(v.items).map((it, i) => el('div', { class: 'market-card fm-lot-card' },
             el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
-            renderFleaArtWithCustom(it),
+            renderFleaArtWithCustom(it, '', i),
             el('p', { class: 'phone-prompt', text: asStr(it.desc) }),
             el('span', { class: `price-tag fm-tag ${v.haggled ? 'is-haggled' : ''}`, text: `$${asNum(it.price)}` }),
             el('div', { class: 'btn-row' },
-              !v.haggled ? el('button', { type: 'button', class: 'btn btn-amber', text: t('fmHaggle'), onClick: (e) => sendAction('haggle', { idx: it.idx }, { btn: e.currentTarget }) }) : null,
-              el('button', { type: 'button', class: 'btn btn-teal', text: t('fmBuy'), onClick: (e) => sendAction('buy', { idx: it.idx }, { btn: e.currentTarget }) })
+              !v.haggled ? el('button', { type: 'button', class: 'btn btn-amber', text: t('fmHaggle'), onClick: (e) => { origSfx('ui_tap'); sendAction('haggle', { idx: it.idx }, { btn: e.currentTarget }); } }) : null,
+              el('button', { type: 'button', class: 'btn btn-teal', text: t('fmBuy'), onClick: (e) => { origSfx('ui_tap'); sendAction('buy', { idx: it.idx }, { btn: e.currentTarget }); } })
             )
           ))
         )
@@ -539,6 +559,7 @@ export function renderOriginalGame(ctx) {
         class: 'card form-stack fm-auction',
         onSubmit: (e) => {
           e.preventDefault();
+          origSfx('ui_tap');
           sendAction('submit', { name: inN.value.trim(), fact1: in1.value.trim(), fact2: in2.value.trim() }, {
             btn, onSuccess: () => { delete app.drafts[dkN]; delete app.drafts[dk1]; delete app.drafts[dk2]; }
           });
@@ -546,7 +567,7 @@ export function renderOriginalGame(ctx) {
       },
         el('div', { class: 'market-card market-card-inline fm-lot-card' },
           el('span', { class: 'fm-lot-badge', text: lotLabel(0) }),
-          renderFleaArtWithCustom(mi, 'market-art-sm'),
+          renderFleaArtWithCustom(mi, 'market-art-sm', 0),
           el('div', { class: 'market-card-meta' },
             el('p', { class: 'phone-prompt', text: asStr(mi.desc) }),
             el('span', { class: `price-tag fm-tag ${v.haggled ? 'is-haggled' : ''}`, text: `$${asNum(mi.price)}` })
@@ -578,18 +599,18 @@ export function renderOriginalGame(ctx) {
             const isMine = v.my_entry_id && it.id === v.my_entry_id;
             return el('div', { class: 'market-card fm-lot-card as-enter-placard', style: { '--sibling-index': String(i) } },
               el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
-              renderFleaArtWithCustom(it),
+              renderFleaArtWithCustom(it, '', i),
               el('h2', { class: 'section-title', text: asStr(it.name) }),
               el('p', { class: 'small-note', text: asStr(it.desc) }),
               it.fact1 ? el('p', { class: 'feed-item', text: asStr(it.fact1) }) : null,
               it.fact2 ? el('p', { class: 'feed-item', text: asStr(it.fact2) }) : null,
-              el('span', { class: `price-tag fm-tag ${it.haggled || v.haggled ? 'is-haggled' : ''}`, text: `$${asNum(it.price)}` }),
+              el('span', { class: `price-tag fm-tag ${it.haggled ? 'is-haggled' : ''}`, text: `$${asNum(it.price)}` }),
               !isTv ? el('button', {
                 type: 'button',
                 class: 'btn btn-teal btn-block',
                 disabled: Boolean(isMine || v.can_vote === false),
                 text: t('voteBtn'),
-                onClick: (e) => sendAction('vote', { choice: it.id }, { btn: e.currentTarget })
+                onClick: (e) => { origSfx('vote_pop'); sendAction('vote', { choice: it.id }, { btn: e.currentTarget }); }
               }) : null
             );
           }),
@@ -604,6 +625,11 @@ export function renderOriginalGame(ctx) {
       const fmRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
       if (fmRevQuip && fmRevQuip.classList) fmRevQuip.classList.add('as-enter-quip');
       const fmAnyHappy = fmRevCap.visible.some((it) => asNum(it.profit) > 0);
+      const fmGavelKey = `${app.room}|fm|${st.round}|${fmRevCap.visible.length}`;
+      if (isTv && app.fmGavelKey !== fmGavelKey) {
+        app.fmGavelKey = fmGavelKey;
+        setTimeout(() => origSfx('gavel_bang'), 180);
+      }
       if (isTv && typeof playRevealChompOnce === 'function') {
         playRevealChompOnce(`fm:${st.round}:${fmRevCap.visible.length}`, fmAnyHappy ? 'happy' : 'sad', 240);
       }
@@ -620,9 +646,18 @@ export function renderOriginalGame(ctx) {
         el('div', { class: `market-grid ${fmRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: fmRevCap.isCrowd ? 'true' : undefined } },
           fmRevCap.visible.map((it, i) => {
             const votes = asNum(it.votes);
-            const multVal = asNum(it.mult, votes >= 3 ? 3 : (votes >= 1 ? 2 : 1));
+            const basePrice = asNum(it.base_price);
+            const bidBonus = asNum(it.bid_bonus, votes * 350);
+            const twistBonus = asNum(it.twist_bonus, 0);
+            const cashLeft = asNum(it.cash_left, 0);
             const twistKey = asStr(it.twist_tag).toLowerCase();
             const twist = TWIST_META[twistKey] || null;
+            const formulaText = t('fmFormulaBreakdown', {
+              base: basePrice,
+              bids: bidBonus,
+              twist: twistBonus,
+              cash: cashLeft
+            });
             const fmChomp = isTv
               ? makeChompRow({
                 player: findPlayerMatch(st.players, it.owner_id, it.owner_name),
@@ -632,19 +667,22 @@ export function renderOriginalGame(ctx) {
                 isWinner: asNum(it.profit) > 0,
                 isJinx: false,
                 lang,
-                delaySec: i * 0.18
+                delaySec: i * 0.22
               }, ctx)
               : null;
-            return el('div', { class: 'market-card fm-lot-card is-sold as-enter-placard', style: { '--sibling-index': String(i) } },
+            return el('div', {
+              class: 'market-card fm-lot-card is-sold fm-spotlight-lot as-enter-placard',
+              style: { '--sibling-index': String(i), '--spotlight-delay': `${(i * 0.35).toFixed(2)}s` }
+            },
               el('span', { class: 'fm-lot-badge', text: lotLabel(i) }),
-              el('span', { class: `fm-multiplier-badge fm-mult-ribbon is-x${Math.min(3, Math.max(1, multVal))}`, text: `×${multVal}` }),
+              el('span', { class: `fm-multiplier-badge fm-mult-ribbon ${votes > 0 ? 'is-x2' : 'is-x1'}`, text: votes > 0 ? t('fmBidsTag', { n: votes }) : t('fmBaseTag') }),
               el('span', { class: 'fm-sold-stamp as-enter-stamp', text: lang === 'es' ? '¡VENDIDO!' : 'SOLD!' }),
               twist ? el('span', { class: `fm-twist-ribbon is-${twistKey}` }, iconLabel(twist.icon, lang === 'es' ? twist.es : twist.en)) : null,
-              renderFleaArtWithCustom(it),
+              renderFleaArtWithCustom(it, '', i),
               el('h2', { class: 'section-title', text: asStr(it.name) }),
-              el('p', { class: 'small-note', text: `${t('fmBasePrice', { n: asNum(it.base_price) })} → ${t('fmValue', { n: asNum(it.final_value) })}` }),
+              el('p', { class: 'small-note fm-formula-note', text: formulaText }),
               fmChomp || el('span', { class: 'pill pill-teal', text: asStr(it.owner_name, '?') }),
-              fmChomp ? null : el('span', { class: `price-tag fm-tag ${it.haggled || v.haggled ? 'is-haggled' : ''}`, text: t('fmProfit', { n: `${asNum(it.profit) >= 0 ? '+' : ''}${asNum(it.profit)}` }) }),
+              fmChomp ? null : el('span', { class: `price-tag fm-tag ${it.haggled ? 'is-haggled' : ''}`, text: t('fmProfit', { n: `${asNum(it.profit) >= 0 ? '+' : ''}${asNum(it.profit)}` }) }),
               fmChomp ? null : el('span', { class: 'pill pill-ghost', text: votes === 1 ? t('voteSingle') : t('votesCount', { n: votes }) })
             );
           }),
@@ -684,6 +722,7 @@ export function renderOriginalGame(ctx) {
       const submit = () => {
         const val = ta.value.trim();
         if (!val) return;
+        origSfx('ui_tap');
         sendAction('submit', { text: val }, { btn, onSuccess: () => { delete app.drafts[dk]; } });
       };
       bindImeEnter(ta, submit);
@@ -719,6 +758,8 @@ export function renderOriginalGame(ctx) {
       const hcCap = capCrowdGrid(asArr(v.entries), isTv, 12);
       const hcVoteQuip = isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null;
       if (hcVoteQuip && hcVoteQuip.classList) hcVoteQuip.classList.add('as-enter-quip');
+      const bravoUsed = Boolean(v.my_bravo_used);
+      const bravoChoice = asStr(v.my_bravo_choice);
       return el('section', { class: 'card card-coral hc-cam' },
         buildHcRecBar(v.episode),
         el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
@@ -731,6 +772,7 @@ export function renderOriginalGame(ctx) {
         el('div', { class: `options-grid ${hcCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: hcCap.isCrowd ? 'true' : undefined } },
           hcCap.visible.map((e, idx) => {
             const isSelf = app.session && e.player_id === app.session.player_id;
+            const isBravoPicked = bravoUsed && bravoChoice === e.player_id;
             const entryPortrait = buildHousematePortrait(e.player_id || e.player_name, 'housemate-art-sm');
             return el('div', { class: 'option-card hc-confessional as-enter-placard', style: { '--sibling-index': String(idx) } },
               el('div', { class: 'housemate-entry-head' },
@@ -740,8 +782,14 @@ export function renderOriginalGame(ctx) {
               el('p', { class: 'option-text', text: asStr(e.text) }),
               e.comeback ? el('p', { class: 'small-note', text: `“${asStr(e.comeback)}”` }) : null,
               !isTv && !isSelf ? el('div', { class: 'btn-row' },
-                el('button', { type: 'button', class: 'btn btn-coral hc-voteout-btn', disabled: v.can_vote === false, text: t('hcVoteOut'), onClick: (ev) => sendAction('vote', { choice: e.player_id }, { btn: ev.currentTarget }) }),
-                el('button', { type: 'button', class: 'btn btn-amber hc-bravo-btn', text: t('hcBravo'), onClick: (ev) => sendAction('bravo', { choice: e.player_id }, { btn: ev.currentTarget }) })
+                el('button', { type: 'button', class: 'btn btn-coral hc-voteout-btn', disabled: v.can_vote === false, text: t('hcVoteOut'), onClick: (ev) => { origSfx('vote_pop'); sendAction('vote', { choice: e.player_id }, { btn: ev.currentTarget }); } }),
+                el('button', {
+                  type: 'button',
+                  class: `btn btn-amber hc-bravo-btn${isBravoPicked ? ' is-bravo-picked' : ''}`,
+                  disabled: bravoUsed,
+                  text: isBravoPicked ? t('hcBravoUsed') : t('hcBravo'),
+                  onClick: (ev) => { origSfx('clue_chime'); sendAction('bravo', { choice: e.player_id }, { btn: ev.currentTarget }); }
+                })
               ) : null
             );
           }),
@@ -753,7 +801,7 @@ export function renderOriginalGame(ctx) {
 
     if (ph === 'boomerang') {
       const elimName = asStr(v.eliminated_name, '?');
-      const elimPlayer = asArr(st.players).find((p) => asStr(p.name) === elimName);
+      const elimPlayer = findPlayerMatch(st.players, v.eliminated_id, elimName);
       const elimPortrait = elimName && elimName !== '—' && elimName !== '?'
         ? buildHousematePortrait(elimPlayer || elimName, 'housemate-art-lg')
         : null;
@@ -763,16 +811,21 @@ export function renderOriginalGame(ctx) {
       const hcRevCap = capCrowdGrid(asArr(v.entries), isTv, 12);
       const hcRevQuip = isTv ? buildHostQuipBubble(gid, ph, v.episode ?? st.round) : null;
       if (hcRevQuip && hcRevQuip.classList) hcRevQuip.classList.add('as-enter-quip');
+      const revTraits = asArr(v.revealed_traits);
+      const subParts = [];
+      if (asStr(v.eliminated_trait).trim()) subParts.push(asStr(v.eliminated_trait));
+      if (asStr(v.comeback_title).trim()) subParts.push(`${t('hcReturnsAs')}: ${asStr(v.comeback_title)}`);
       return el('section', { class: 'card card-coral center-stage hc-cam hc-boomerang-card as-boomerang' },
         buildHcRecBar(v.episode),
         isTv ? buildSplashBanner('splash_03_plot_twist') : null,
         el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
           el('span', { class: 'hc-rang-badge as-enter-stamp' }, buildBoomerangCrestSvg(lang)),
-          el('span', { class: 'pill pill-amber', text: t('hcEpisode', { e: asNum(v.episode, 1) }) })
+          el('span', { class: 'pill pill-amber', text: t('hcEpisode', { e: asNum(v.episode, 1) }) }),
+          v.was_tie ? el('span', { class: 'pill pill-peri', text: t('hcTieBreak') }) : null
         ),
         elimPortrait ? el('div', { class: 'housemate-spotlight as-stamp as-enter-stamp' }, elimPortrait) : null,
         el('h1', { class: 'prompt-headline as-enter-banner', text: t('hcEliminated', { name: elimName }) }),
-        el('p', { class: 'subtitle as-enter-banner', text: `${asStr(v.eliminated_trait)} · ${asStr(v.comeback_title)}` }),
+        el('p', { class: 'subtitle as-enter-banner', text: subParts.join(' · ') }),
         allianceLabel ? el('div', { class: 'hc-alliance-banner as-enter-stamp' },
           el('span', { class: 'pill pill-teal' },
             iconLabel('handshake', tr('hcAllianceBonus', 'Mutual Alliance Bonus: {names}', 'Bono de Alianza Mutua: {names}', { names: allianceLabel }))
@@ -784,11 +837,20 @@ export function renderOriginalGame(ctx) {
         el('ol', { class: `${isTv ? 'standings-strip' : 'standings-list'} ${hcRevCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: hcRevCap.isCrowd ? 'true' : undefined } },
           hcRevCap.visible.map((e, idx) => el('li', { class: 'standing-row as-enter-placard', style: { '--sibling-index': String(idx) } },
             el('span', { class: 'standing-name', text: asStr(e.player_name) }),
-            el('span', { class: 'pill pill-coral', text: asNum(e.votes) === 1 ? t('voteSingle') : t('hcVotesOut', { n: asNum(e.votes) }) }),
+            el('span', { class: 'pill pill-coral', text: asNum(e.votes) === 1 ? t('hcVotesOutSingle') : t('hcVotesOut', { n: asNum(e.votes) }) }),
             el('span', { class: 'pill pill-amber' }, iconLabel('star', String(asNum(e.bravos))))
           )),
           hcRevCap.overflow > 0 ? el('li', { class: 'crowd-more-pill', text: `+${hcRevCap.overflow}` }) : null
         ),
+        revTraits.length > 0 ? el('div', { class: 'hc-unmask-panel as-enter-placard' },
+          el('h2', { class: 'section-title', text: t('hcFinaleUnmask') }),
+          el('div', { class: 'hc-unmask-grid' },
+            revTraits.map((rt) => el('span', { class: 'hc-unmask-chip' },
+              el('strong', { text: asStr(rt.player_name) }),
+              el('span', { text: ` — ${asStr(rt.trait)}` })
+            ))
+          )
+        ) : null,
         hcRevQuip
       );
     }

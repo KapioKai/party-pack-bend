@@ -480,6 +480,7 @@ def render_vote_items(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, +k
       +emo = U.if_lazy(String, is_house, _ => house_item_emoji(id), _ => U.prompt_sub(p, lang))
       +f2 = U.if_lazy(String, is_house, _ => house_item_fact2(id, lang), _ => U.kv_get(kv, k_fact2(owner), ""))
       +img = U.if_lazy(String, is_house, _ => "", _ => item_image_of(p, lang))
+      +hag = U.if_lazy(Bool, is_house, _ => False{}, _ => String.eq(U.kv_get(kv, k_haggled(owner), "0"), "1"))
       item = J.obj(with_opt_image(img, [
         J.field_str("id", id),
         J.field_str("name", name),
@@ -488,6 +489,7 @@ def render_vote_items(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, +k
         J.field_str("fact1", fact1),
         J.field_str("fact2", f2),
         J.field_u32("price", price),
+        J.field_bool("haggled", hag),
         J.field_bool("is_house", is_house)
       ]))
       Con{item, render_vote_items(t, prompts, kv, lang)}
@@ -502,7 +504,9 @@ def render_reveal_items(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, 
       +emo = U.if_lazy(String, is_house, _ => house_item_emoji(id), _ => U.prompt_sub(p, lang))
       +oname = U.if_lazy(String, is_house, _ => U.lang_text(lang, "House Antique", "Antigüedad de la Casa"), _ => U.player_name(players, owner))
       +img = U.if_lazy(String, is_house, _ => "", _ => item_image_of(p, lang))
+      +hag = U.if_lazy(Bool, is_house, _ => False{}, _ => String.eq(U.kv_get(kv, k_haggled(owner), "0"), "1"))
       +vc = U.count_votes_choice(votes, 1, id, 0)
+      +bid_bonus = U32.mul(vc, 350)
       +tw = twist_tag_for(id, tseed)
       +tb = twist_bonus(tw)
       +fval = U32.add(calc_final_value(base_price, vc), tb)
@@ -510,11 +514,15 @@ def render_reveal_items(es: List<&2, T.Entry>, +prompts: List<&2, T.PromptRef>, 
       +profit = U.if_lazy(U32, is_house, _ => 0, _ => U.u32_sub_sat(U32.add(fval, cash_left), start_cash()))
       item = J.obj(with_opt_image(img, [
         J.field_str("id", id),
+        J.field_str("owner_id", owner),
         J.field_str("name", name),
         J.field_str("desc", desc),
         J.field_str("owner_name", oname),
         J.field_str("emoji", emo),
         J.field_u32("base_price", base_price),
+        J.field_u32("bid_bonus", bid_bonus),
+        J.field_u32("cash_left", cash_left),
+        J.field_bool("haggled", hag),
         J.field_u32("final_value", fval),
         J.field_u32("votes", vc),
         J.field_u32("profit", profit),
@@ -544,6 +552,7 @@ def render_pitch_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entr
   +is_duet = U32.is_eq(U.players_count(players), 2)
   +p = bought_item_of(prompts, kv, viewer_id)
   +bp = U.kv_get_u32(kv, k_bprice(viewer_id), 200)
+  +hag = String.eq(U.kv_get(kv, k_haggled(viewer_id), "0"), "1")
   U.if_lazy(String, is_tv,
     _ => J.obj([
       J.field_str("stage", "pitch"),
@@ -553,6 +562,7 @@ def render_pitch_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entr
     ]),
     _ => J.obj([
       J.field_bool("is_duet", is_duet),
+      J.field_bool("haggled", hag),
       J.field("my_item", J.obj(with_opt_image(item_image_of(p, lang), [
         J.field_str("desc", U.prompt_text(p, lang)),
         J.field_str("emoji", U.prompt_sub(p, lang)),

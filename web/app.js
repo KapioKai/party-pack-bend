@@ -328,16 +328,54 @@ void createDrawingWidget;
     return 0;
   }
 
+  const shuffledSlideCache = new Map();
+  const shuffledFleaCache = new Map();
+
+  function seededShuffleArray(arr, seedKey) {
+    const out = arr.slice();
+    let s = (stableHash(seedKey) ^ 0x9e3779b9) >>> 0;
+    for (let i = out.length - 1; i > 0; i--) {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      const j = s % (i + 1);
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  function getShuffledSlideDeck(cards) {
+    const key = `${asStr(app.room, 'ROOM')}|${cards.length}`;
+    let deck = shuffledSlideCache.get(key);
+    if (!deck) {
+      if (shuffledSlideCache.size > 16) shuffledSlideCache.clear();
+      deck = seededShuffleArray(cards, `ss|${key}`);
+      shuffledSlideCache.set(key, deck);
+    }
+    return deck;
+  }
+
+  function getShuffledFleaDeck(items) {
+    const key = `${asStr(app.room, 'ROOM')}|${items.length}`;
+    let deck = shuffledFleaCache.get(key);
+    if (!deck) {
+      if (shuffledFleaCache.size > 16) shuffledFleaCache.clear();
+      deck = seededShuffleArray(items, `fm|${key}`);
+      shuffledFleaCache.set(key, deck);
+    }
+    return deck;
+  }
+
   function getSlideCardForChoice(st, v, choiceIdx) {
     if (!hasPartyAssets()) return null;
     const cards = window.PartyAssets.slideCards();
     if (!cards || !cards.length) return null;
-    const n = cards.length;
-    const round = asNum(st && st.round, 1);
-    const slideNum = asNum(v && v.slide_num, 1);
-    const roomSeed = stableHash(`${asStr(app.room, 'ROOM')}|r${round}|s${slideNum}`);
-    const stride = n >= 4 && (n % 13 !== 0) ? 13 : 1;
-    return cards[(roomSeed + (Math.max(0, choiceIdx | 0) * stride)) % n] || null;
+    const deck = getShuffledSlideDeck(cards);
+    const n = deck.length;
+    const round = Math.max(1, asNum(st && st.round, 1));
+    const slideNum = Math.max(1, asNum(v && v.slide_num, 1));
+    const pos = ((round - 1) * 12 + (slideNum - 1) * 4 + Math.max(0, choiceIdx | 0)) % n;
+    return deck[pos] || null;
   }
 
   const preloadedSlideUrls = new Set();
@@ -357,15 +395,18 @@ void createDrawingWidget;
     }
   }
 
-  function buildFleaItemArt(item, sizeClass = '') {
+  function buildFleaItemArt(item, sizeClass = '', slotIdx = null) {
     const fallbackBox = () => el('div', { class: 'market-emoji', 'aria-hidden': 'true' },
       iconSvg('box', { size: 42, className: 'big-svg-icon' })
     );
     if (!hasPartyAssets()) return fallbackBox();
     const items = window.PartyAssets.fleaItems();
     if (!items || !items.length) return fallbackBox();
-    const key = asStr((item && (item.desc || item.name || item.emoji)) || 'item');
-    const chosen = items[stableHash(key) % items.length];
+    const deck = getShuffledFleaDeck(items);
+    const idx = (slotIdx !== null && Number.isFinite(Number(slotIdx)))
+      ? (Math.max(0, Number(slotIdx) | 0) % deck.length)
+      : (stableHash(asStr((item && (item.id || item.desc || item.name || item.emoji)) || 'item')) % deck.length);
+    const chosen = deck[idx];
     if (!chosen || !chosen.url) return fallbackBox();
     const alt = app.lang === 'es' ? asStr(chosen.hint_es) : asStr(chosen.hint_en);
     return el('div', { class: `market-art-frame ${sizeClass}`.trim() },
@@ -3415,11 +3456,17 @@ void createDrawingWidget;
     }
 
     if (gid === 'slide_sabotage' && ph === 'present') {
+      preloadSlideChoices(st, v);
       const cs = v.current_slide || {};
       const activeVisualIdx = resolveSlideVisualIdx(v);
       const slideCard = getSlideCardForChoice(st, v, activeVisualIdx);
       const customImg = asStr(cs.image).trim() ? assetUrl(cs.image) : '';
       const nextUrl = customImg || (slideCard && slideCard.url ? slideCard.url : '');
+      const deckEl = document.querySelector('.slide-deck.ss-projector');
+      if (deckEl && v.slide_template) {
+        deckEl.classList.remove('is-tpl-keynote', 'is-tpl-retro', 'is-tpl-grid', 'is-tpl-chalk');
+        deckEl.classList.add(`is-tpl-${asStr(v.slide_template, 'keynote')}`);
+      }
       const artFrame = document.getElementById('ss-slide-art-frame');
       const artImg = document.getElementById('ss-slide-art');
       const emo = document.getElementById('ss-slide-emoji');
@@ -3446,24 +3493,37 @@ void createDrawingWidget;
         });
       }
       const fxTarget = ROLE === 'tv' ? 'tv-fx-layer' : 'phone-fx-layer';
+      let burstedCheer = false;
+      let burstedGroan = false;
       const ch = document.getElementById('ss-cheers');
       if (ch) {
         const nextCheers = asNum(v.cheers); const prevCheers = ch.dataset.count !== undefined ? asNum(ch.dataset.count) : nextCheers;
         replaceChildrenSafe(ch, iconSvg('cheer', { size: 18 }), el('span', { class: 'reaction-count', text: String(nextCheers) }));
         ch.dataset.count = String(nextCheers);
-        if (nextCheers > prevCheers) spawnBurstParticles('cheer', fxTarget);
+        if (nextCheers > prevCheers) { spawnBurstParticles('cheer', fxTarget); burstedCheer = true; }
       }
       const gr = document.getElementById('ss-groans');
       if (gr) {
         const nextGroans = asNum(v.groans); const prevGroans = gr.dataset.count !== undefined ? asNum(gr.dataset.count) : nextGroans;
         replaceChildrenSafe(gr, iconSvg('groan', { size: 18 }), el('span', { class: 'reaction-count', text: String(nextGroans) }));
         gr.dataset.count = String(nextGroans);
-        if (nextGroans > prevGroans) spawnBurstParticles('groan', fxTarget);
+        if (nextGroans > prevGroans) { spawnBurstParticles('groan', fxTarget); burstedGroan = true; }
       }
       const colHost = document.getElementById('ss-live-column-host');
       if (colHost && typeof updateRomanColumnWidget === 'function') {
+        const prevColCheers = asNum(colHost.dataset.cheers, 0);
+        const prevColGroans = asNum(colHost.dataset.groans, 0);
         const presenterName = asStr(v.presenter_name || v.presenter || '');
-        updateRomanColumnWidget(colHost, v, t, { presenterName });
+        updateRomanColumnWidget(colHost, v, t, {
+          presenterName,
+          onTier5: () => {
+            if (typeof AudioEngine !== 'undefined' && typeof AudioEngine.playSfx === 'function') {
+              AudioEngine.playSfx('medal_gold');
+            }
+          }
+        });
+        if (!burstedCheer && asNum(v.cheers) > prevColCheers) spawnBurstParticles('cheer', fxTarget);
+        if (!burstedGroan && asNum(v.groans) > prevColGroans) spawnBurstParticles('groan', fxTarget);
       }
     }
 

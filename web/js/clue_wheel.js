@@ -5,17 +5,17 @@ import { iconSvg, buildAvatarFallbackSvg } from './icons.js';
 const SVG_W = 1160;
 const SVG_H = 500;
 const HUB_CX = 580; // 50%
-const HUB_CY = 195; // 39%
+const HUB_CY = 236; // centered cleanly inside 0..500
 
 const FALLBACK_SPIRAL_SLOTS = [
-  { slot: 0, x_pm: 500, y_pm: 130, rot: 0, scale: 100, ring: 0 },
-  { slot: 1, x_pm: 740, y_pm: 215, rot: 4, scale: 98, ring: 1 },
+  { slot: 0, x_pm: 500, y_pm: 120, rot: 0, scale: 100, ring: 0 },
+  { slot: 1, x_pm: 760, y_pm: 230, rot: 4, scale: 98, ring: 1 },
   { slot: 2, x_pm: 825, y_pm: 385, rot: 6, scale: 96, ring: 1 },
   { slot: 3, x_pm: 735, y_pm: 565, rot: -4, scale: 95, ring: 1 },
   { slot: 4, x_pm: 500, y_pm: 625, rot: 2, scale: 95, ring: 1 },
   { slot: 5, x_pm: 265, y_pm: 565, rot: 4, scale: 95, ring: 1 },
   { slot: 6, x_pm: 175, y_pm: 385, rot: -6, scale: 96, ring: 1 },
-  { slot: 7, x_pm: 260, y_pm: 215, rot: -4, scale: 96, ring: 2 },
+  { slot: 7, x_pm: 240, y_pm: 230, rot: -4, scale: 96, ring: 2 },
   { slot: 8, x_pm: 865, y_pm: 245, rot: 5, scale: 90, ring: 2 },
   { slot: 9, x_pm: 880, y_pm: 525, rot: -5, scale: 90, ring: 2 },
   { slot: 10, x_pm: 665, y_pm: 725, rot: 3, scale: 88, ring: 2 },
@@ -89,16 +89,16 @@ function hashColor(name) {
 function buildSpiralBackdropSvg() {
   const wedgeGroup = svgEl('g', { class: 'cb-wheel-wedges', opacity: '0.28' });
   const wedgeCount = 16;
-  const rxOuter = 610;
-  const ryOuter = 320;
+  const rxOuter = 540;
+  const ryOuter = 218;
   for (let i = 0; i < wedgeCount; i++) {
     if (i % 2 !== 0) continue;
     const a0 = (i / wedgeCount) * Math.PI * 2 - Math.PI / 2;
     const a1 = ((i + 1) / wedgeCount) * Math.PI * 2 - Math.PI / 2;
     const x0 = HUB_CX + Math.cos(a0) * rxOuter;
-    const y0 = HUB_CY + Math.sin(a0) * ryOuter;
+    const y0 = Math.max(20, Math.min(480, HUB_CY + Math.sin(a0) * ryOuter));
     const x1 = HUB_CX + Math.cos(a1) * rxOuter;
-    const y1 = HUB_CY + Math.sin(a1) * ryOuter;
+    const y1 = Math.max(20, Math.min(480, HUB_CY + Math.sin(a1) * ryOuter));
     wedgeGroup.appendChild(svgEl('path', {
       d: `M${HUB_CX},${HUB_CY} L${x0.toFixed(1)},${y0.toFixed(1)} A${rxOuter},${ryOuter} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z`,
       fill: i % 4 === 0 ? 'url(#cb-wedge-teal)' : 'url(#cb-wedge-gold)'
@@ -107,33 +107,33 @@ function buildSpiralBackdropSvg() {
 
   const ringGroup = svgEl('g', { class: 'cb-wheel-rings', fill: 'none' },
     svgEl('ellipse', {
-      cx: HUB_CX, cy: HUB_CY, rx: 162, ry: 96,
+      cx: HUB_CX, cy: HUB_CY, rx: 160, ry: 76,
       stroke: 'rgba(251, 191, 36, 0.38)', 'stroke-width': 2.2, 'stroke-dasharray': '8 7'
     }),
     svgEl('ellipse', {
-      cx: HUB_CX, cy: HUB_CY, rx: 325, ry: 175,
+      cx: HUB_CX, cy: HUB_CY, rx: 320, ry: 132,
       stroke: 'rgba(45, 212, 191, 0.34)', 'stroke-width': 2.2, 'stroke-dasharray': '12 9'
     }),
     svgEl('ellipse', {
-      cx: HUB_CX, cy: HUB_CY, rx: 488, ry: 252,
+      cx: HUB_CX, cy: HUB_CY, rx: 472, ry: 184,
       stroke: 'rgba(253, 224, 71, 0.25)', 'stroke-width': 2, 'stroke-dasharray': '16 12'
     }),
     svgEl('ellipse', {
-      cx: HUB_CX, cy: HUB_CY, rx: 562, ry: 286,
+      cx: HUB_CX, cy: HUB_CY, rx: 536, ry: 212,
       stroke: 'rgba(251, 191, 36, 0.22)', 'stroke-width': 3
     })
   );
 
-  // Outer turntable radial tick marks
+  // Outer turntable radial tick marks (strictly inside viewBox)
   const tickGroup = svgEl('g', { class: 'cb-wheel-ticks' });
   const tickCount = 60;
   for (let i = 0; i < tickCount; i++) {
     const a = (i / tickCount) * Math.PI * 2;
     const isMajor = i % 5 === 0;
-    const rxIn = isMajor ? 520 : 532;
-    const ryIn = isMajor ? 256 : 262;
-    const rxOut = 548;
-    const ryOut = 272;
+    const rxIn = isMajor ? 506 : 518;
+    const ryIn = isMajor ? 196 : 202;
+    const rxOut = 532;
+    const ryOut = 210;
     tickGroup.appendChild(svgEl('line', {
       x1: (HUB_CX + Math.cos(a) * rxIn).toFixed(1),
       y1: (HUB_CY + Math.sin(a) * ryIn).toFixed(1),
@@ -145,8 +145,7 @@ function buildSpiralBackdropSvg() {
     }));
   }
 
-  // Continuous golden-teal descending Archimedean spiral ribbon
-  // Starts at top-center hero (580, 65) and winds clockwise outward & downward
+  // Continuous golden-teal descending Archimedean spiral ribbon (clamped to [28, 472])
   const spiralPts = [];
   const totalSteps = 128;
   const startAngle = -Math.PI / 2;
@@ -154,11 +153,11 @@ function buildSpiralBackdropSvg() {
   for (let i = 0; i <= totalSteps; i++) {
     const u = i / totalSteps;
     const ang = startAngle + u * Math.PI * 2 * totalTurns;
-    const rx = 148 + u * 405;
-    const ry = 130 + u * 165;
-    const cyDrift = u * 72; // gently descends toward the bottom edge
+    const rx = 148 + u * 380;
+    const ry = 85 + u * 112;
+    const cyDrift = u * 26;
     const px = HUB_CX + Math.cos(ang) * rx;
-    const py = HUB_CY + cyDrift + Math.sin(ang) * ry;
+    const py = Math.max(28, Math.min(472, HUB_CY + cyDrift + Math.sin(ang) * ry));
     spiralPts.push({ x: px, y: py, u });
   }
   const spiralD = spiralPts
@@ -275,10 +274,26 @@ function buildHubEl(v, st, ctx) {
   const clueVal = el('span', { class: 'cb-count-val', text: String(cluesCount) });
   const guessVal = el('span', { class: 'cb-count-val', text: String(guessesCount) });
 
-  return el('div', { class: 'cb-wheel-hub', dataset: { pname: presenterName } },
+  const tempCue = asStr(v && v.temp_cue).toLowerCase();
+  const tempSeq = asNum(v && v.temp_seq, 0);
+  const tempLabel = tempCue === 'hot'
+    ? translate(ctx, 'cbHot', 'Hot', 'Caliente')
+    : tempCue === 'close'
+      ? translate(ctx, 'cbClose', 'Close', 'Tibio')
+      : tempCue === 'cold'
+        ? translate(ctx, 'cbCold', 'Cold', 'Frío')
+        : '';
+  const tempEl = el('span', {
+    class: `cb-temp-pill${tempCue ? ` is-${tempCue}` : ''}`,
+    hidden: !tempLabel,
+    text: tempLabel
+  });
+
+  return el('div', { class: 'cb-wheel-hub', dataset: { pname: presenterName, tempSeq: String(tempSeq) } },
     avatarSlot,
     nameEl,
     catEl,
+    tempEl,
     el('div', { class: 'cb-hub-counts', role: 'status', 'aria-live': 'polite' },
       el('span', {
         class: 'cb-hub-count is-clues',
@@ -303,6 +318,7 @@ function composeSpiralEntries(v, st, ctx) {
       slot: 0,
       kind: 'empty',
       isHero: true,
+      clueNum: 0,
       text: waiting,
       name: '',
       color: ''
@@ -313,6 +329,7 @@ function composeSpiralEntries(v, st, ctx) {
       slot: 0,
       kind: 'clue',
       isHero: true,
+      clueNum: rawClues.length,
       text: asStr(rawClues[rawClues.length - 1]),
       name: asStr(v && v.presenter_name),
       color: '#fbbf24'
@@ -320,7 +337,11 @@ function composeSpiralEntries(v, st, ctx) {
   }
 
   // Up to 5 remaining recent clues (newest first) + up to 12 newest guesses
-  const remClues = rawClues.slice(0, Math.max(0, rawClues.length - 1)).reverse().slice(0, 5);
+  const remClues = rawClues
+    .slice(0, Math.max(0, rawClues.length - 1))
+    .map((txt, idx) => ({ txt, num: idx + 1 }))
+    .reverse()
+    .slice(0, 5);
   const recentGuesses = rawGuesses.slice().reverse().slice(0, 12);
 
   const mixed = [];
@@ -332,7 +353,8 @@ function composeSpiralEntries(v, st, ctx) {
       mixed.push({
         kind: 'clue',
         isHero: false,
-        text: asStr(remClues[ci]),
+        clueNum: remClues[ci].num,
+        text: asStr(remClues[ci].txt),
         name: asStr(v && v.presenter_name),
         color: '#fbbf24'
       });
@@ -346,6 +368,7 @@ function composeSpiralEntries(v, st, ctx) {
       mixed.push({
         kind: 'guess',
         isHero: false,
+        clueNum: 0,
         text: asStr(g && g.text),
         name: pName,
         color: pColor
@@ -371,7 +394,7 @@ function composeSpiralEntries(v, st, ctx) {
     const scale = asNum(pos.scale, 100);
     const ring = asNum(pos.ring, 1);
     const sig = [
-      entry.slot, entry.kind, entry.isHero ? 'H' : 'n',
+      entry.slot, entry.kind, entry.isHero ? 'H' : 'n', entry.clueNum || 0,
       entry.name, entry.color, entry.text,
       xPm, yPm, rot, scale
     ].join('\u001f');
@@ -416,6 +439,7 @@ function buildSpiralNode(item) {
   }
 
   return el('div', attrs,
+    item.clueNum > 0 ? el('span', { class: 'cb-clue-num', text: `#${item.clueNum}` }) : null,
     el('span', { class: 'cb-clue-ico', 'aria-hidden': 'true' },
       iconSvg('megaphone', { size: item.isHero ? 20 : 14 })
     ),
@@ -470,6 +494,29 @@ export function updateClueSpiralWheel(rootEl, v, st, ctx) {
     const catEl = hub.querySelector('.cb-hub-cat');
     const catText = asStr(v && v.category, '—');
     if (catEl && catEl.textContent !== catText) catEl.textContent = catText;
+
+    const prevTempSeq = asNum(hub.dataset.tempSeq, 0);
+    const nextTempSeq = asNum(v && v.temp_seq, 0);
+    const tempCue = asStr(v && v.temp_cue).toLowerCase();
+    const tempEl = hub.querySelector('.cb-temp-pill');
+    if (tempEl) {
+      const tempLabel = tempCue === 'hot'
+        ? translate(ctx, 'cbHot', 'Hot', 'Caliente')
+        : tempCue === 'close'
+          ? translate(ctx, 'cbClose', 'Close', 'Tibio')
+          : tempCue === 'cold'
+            ? translate(ctx, 'cbCold', 'Cold', 'Frío')
+            : '';
+      tempEl.className = `cb-temp-pill${tempCue ? ` is-${tempCue}` : ''}`;
+      tempEl.textContent = tempLabel;
+      tempEl.hidden = !tempLabel;
+    }
+    if (nextTempSeq > prevTempSeq) {
+      hub.dataset.tempSeq = String(nextTempSeq);
+      if (ctx && typeof ctx.playSfx === 'function') {
+        try { ctx.playSfx(tempCue === 'cold' ? 'bluff_boing' : 'clue_chime'); } catch {}
+      }
+    }
 
     const clueVal = hub.querySelector('.cb-hub-count.is-clues .cb-count-val');
     const cCount = String(asArr(v && v.clues).length);
