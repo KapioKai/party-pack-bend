@@ -55,6 +55,7 @@ import { updateRomanColumnWidget } from './js/roman_column.js';
 import { renderTutorialStage, updateTutorialBeat } from './js/tutorial_stage.js';
 import { showMaratonAdvanceOverlay, openMaratonMapManual } from './js/maraton_map.js';
 import { scheduleBendOverlapGuard } from './js/bend_overlap_guard.js';
+import { playTvComicIntro, cancelTvComicIntro } from './js/tv_intro.js';
 
 void appendChildSafe;
 void MARATON_CATS;
@@ -89,9 +90,9 @@ void createDrawingWidget;
     window.location.hostname === 'tauri.localhost'
   );
   const DEFAULT_TUNNEL_URL = 'https://pablo-party.nimblr.me';
-  const POLL_MS = 400;
-  const POLL_MS_ACTIVE = 400;
-  const POLL_MS_LOBBY = 650;
+  const POLL_MS = 550;
+  const POLL_MS_ACTIVE = 550;
+  const POLL_MS_LOBBY = 700;
   const POLL_MS_PAUSED = 1100;
   let tvStage3D = null;
   let resizeRaf = 0;
@@ -177,6 +178,7 @@ void createDrawingWidget;
     pollEpoch: 0,
     pollAbortCtrl: null,
     pollFailCount: 0,
+    zeroTimerStaleCount: 0,
     autoRejoinAttempted: '',
     ddLastVotes: { c: 0, r: 0 },
     audioEnabled: true
@@ -693,6 +695,31 @@ void createDrawingWidget;
     return { status: resp.status, ok: resp.ok && data.ok !== false, data };
   }
 
+  function syncConnectionStatus(reconnecting) {
+    if (typeof document === 'undefined' || !document.body) return;
+    let pill = document.getElementById('conn-status-pill');
+    if (!reconnecting) {
+      if (pill) pill.hidden = true;
+      return;
+    }
+    if (!pill) {
+      pill = el('div', {
+        id: 'conn-status-pill',
+        class: 'conn-status-pill',
+        role: 'status',
+        'aria-live': 'polite'
+      },
+        el('span', { class: 'conn-status-dot', 'aria-hidden': 'true' }),
+        el('span', { class: 'conn-status-label', text: t('reconnecting') })
+      );
+      document.body.appendChild(pill);
+    } else {
+      const lbl = pill.querySelector('.conn-status-label');
+      if (lbl) lbl.textContent = t('reconnecting');
+      pill.hidden = false;
+    }
+  }
+
   async function sendAction(kind, payload = {}, opts = {}) {
     if (!app.room) return null;
     const isTv = ROLE === 'tv';
@@ -703,9 +730,28 @@ void createDrawingWidget;
       kind,
       payload
     };
+    const canRetry = !opts.noRetry && kind !== 'leave_room';
     if (opts.btn) opts.btn.disabled = true;
     try {
-      const res = await postJson(apiUrl('/api/action'), body, opts.timeoutMs || 8000);
+      let res = null;
+      let lastErr = null;
+      const maxAttempts = canRetry ? 2 : 1;
+      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+        try {
+          res = await postJson(apiUrl('/api/action'), body, opts.timeoutMs || 8000);
+          lastErr = null;
+          break;
+        } catch (err) {
+          lastErr = err;
+          if (attempt + 1 < maxAttempts) {
+            await new Promise((r) => setTimeout(r, 350));
+          }
+        }
+      }
+      if (lastErr !== null || !res) {
+        throw lastErr || new Error('network_error');
+      }
+      syncConnectionStatus(false);
       if (!opts.silent) AudioEngine.playAction(kind, res.ok);
       if (!res.ok) {
         const msg = res.data.message || res.data.error || 'Action failed';
@@ -731,6 +777,10 @@ void createDrawingWidget;
       if (!opts.silent) {
         AudioEngine.playAction(kind, false);
         showToast(t('connectionLost'), 'error');
+      }
+      if (kind !== 'leave_room') {
+        app.version = 0;
+        schedulePoll(80);
       }
       return null;
     } finally {
@@ -962,10 +1012,11 @@ void createDrawingWidget;
     let nextDelay = getAdaptivePollDelay(app.state);
     let shouldReschedule = true;
     try {
-      const resp = await fetchWithTimeout(apiUrl(`/api/state?${qs.toString()}`), { cache: 'no-store' }, 5000, ctrl);
+      const resp = await fetchWithTimeout(apiUrl(`/api/state?${qs.toString()}`), { cache: 'no-store' }, 8000, ctrl);
       if (epoch !== app.pollEpoch) { shouldReschedule = false; return; }
       if (resp.status === 404) {
         shouldReschedule = false;
+        syncConnectionStatus(false);
         if (ROLE === 'tv') { saveTvRoom(''); app.room = ''; app.state = null; createTvRoom(); return; }
         saveSession(null); app.room = ''; app.state = null; app.version = 0; app.lastScreenKey = '';
         app.joinError = t('roomExpired');
@@ -974,6 +1025,7 @@ void createDrawingWidget;
       }
       if (!resp.ok) {
         app.pollFailCount += 1;
+        if (app.pollFailCount >= 2) syncConnectionStatus(true);
         if (app.pollFailCount >= 3) app.version = 0;
         nextDelay = Math.min(2000, 900 + app.pollFailCount * 200);
         return;
@@ -984,12 +1036,26 @@ void createDrawingWidget;
       try { data = JSON.parse(rawText); } catch { nextDelay = 800; return; }
       if (!data || data.ok === false) { nextDelay = 800; return; }
       app.pollFailCount = 0;
+      syncConnectionStatus(false);
       if (data.unchanged) {
         if (app.state) {
           app.state.timer_ms = asNum(data.timer_ms, app.state.timer_ms);
           app.state.timer_total_ms = asNum(data.timer_total_ms, app.state.timer_total_ms);
           if (data.tutorial_ms !== undefined) app.state.tutorial_ms = asNum(data.tutorial_ms, app.state.tutorial_ms);
           if (data.paused !== undefined) app.state.paused = Boolean(data.paused);
+          const staleZero = !app.state.paused && isTimedInteractivePhase(asStr(app.state.phase)) &&
+            asNum(data.timer_total_ms) > 0 && asNum(data.timer_ms) === 0;
+          if (staleZero) {
+            app.zeroTimerStaleCount = (app.zeroTimerStaleCount || 0) + 1;
+            if (app.zeroTimerStaleCount >= 2) {
+              app.zeroTimerStaleCount = 0;
+              app.version = 0;
+              nextDelay = 120;
+              return;
+            }
+          } else {
+            app.zeroTimerStaleCount = 0;
+          }
           updateTimerInPlace(app.state);
           updatePauseButtons(app.state);
           syncPauseOverlay(app.state);
@@ -1003,6 +1069,7 @@ void createDrawingWidget;
         }
         return;
       }
+      app.zeroTimerStaleCount = 0;
       if (ROLE === 'player' && app.session && !asArr(data.players).some((p) => p.id === app.session.player_id)) {
         const guardKey = `${app.room}|${app.session.player_id}`;
         if (app.autoRejoinAttempted !== guardKey) {
@@ -1057,11 +1124,14 @@ void createDrawingWidget;
     } catch {
       if (epoch !== app.pollEpoch) { shouldReschedule = false; return; }
       app.pollFailCount += 1;
+      if (app.pollFailCount >= 2) syncConnectionStatus(true);
       if (app.pollFailCount >= 3) app.version = 0;
       nextDelay = Math.min(2000, 900 + app.pollFailCount * 200);
     } finally {
-      if (app.pollAbortCtrl === ctrl) app.pollAbortCtrl = null;
-      app.pollInFlight = false;
+      if (app.pollAbortCtrl === ctrl) {
+        app.pollAbortCtrl = null;
+        app.pollInFlight = false;
+      }
       if (shouldReschedule && epoch === app.pollEpoch) {
         const urgent = Boolean(app.pollUrgent);
         app.pollUrgent = false;
@@ -1521,7 +1591,7 @@ void createDrawingWidget;
       if (v.finale_mode !== undefined) parts.push(`fm:${v.finale_mode}`);
       if (v.refreshes_left !== undefined) parts.push(`rlf:${v.refreshes_left}`);
       if (gid === 'quip_clash' && ph === 'write') {
-        parts.push(`slots:${asArr(v.prompts).map((p) => `${p.slot}:${p.is_triple ? 3 : 1}`).join(',')}`);
+        parts.push(`slots:${asArr(v.prompts).map((p) => `${p.slot}:${p.is_triple ? 3 : 1}:${p.submitted ? 1 : 0}`).join(',')}`);
       }
       if (gid === 'sort_sprint' && ph === 'place') parts.push(`cur:${asStr(v.current_item)}:${asArr(v.placed).length}`);
       if (gid === 'dream_deck') {
@@ -4610,36 +4680,45 @@ void createDrawingWidget;
     return String(num).padStart(2, '0');
   }
 
-  function playTvBootTransition() {
-    if (ROLE !== 'tv' || app.tvBootPlayed) return;
+  function playTvBootTransition(forceFull = false) {
+    if (ROLE !== 'tv') return;
+    if (!forceFull && app.tvBootPlayed) return;
     app.tvBootPlayed = true;
     document.body.dataset.tvBooted = '1';
-    if (prefersReducedMotion()) return;
-    const existing = document.getElementById('tv-boot-overlay');
-    if (existing) existing.remove();
-    const overlay = el('div', { id: 'tv-boot-overlay', class: 'tv-boot-overlay', 'aria-hidden': 'true' },
-      el('div', { class: 'tv-boot-scanlines' }),
-      el('div', { class: 'tv-boot-beam' }),
-      el('div', { class: 'tv-boot-brand' },
-        buildPackCrestSvg(app.lang),
-        el('div', { class: 'tv-boot-meta' },
-          el('span', { class: 'tv-boot-ch', text: `${t('channelPrefix')} ${channelNumberStr(asStr(app.state && app.state.selected_game, 'quip_clash'))}` }),
-          el('span', { class: 'tv-boot-live', text: t('onAir') })
-        )
+    let urlForce = false;
+    try {
+      urlForce = new URLSearchParams(window.location.search).get('intro') === '1';
+    } catch {}
+    playTvComicIntro({
+      lang: app.lang,
+      t,
+      audio: AudioEngine,
+      forceFull: Boolean(forceFull || urlForce)
+    });
+  }
+
+  function ensurePhoneAmbientScenery() {
+    if (ROLE !== 'player' || typeof document === 'undefined') return;
+    const host = document.getElementById('phone-world-scenery');
+    if (!host || host.querySelector('svg.phone-ambient-svg')) return;
+    const ambSvg = svgEl('svg', {
+      viewBox: '0 0 390 844',
+      preserveAspectRatio: 'xMidYMid slice',
+      class: 'phone-ambient-svg',
+      'aria-hidden': 'true'
+    },
+      svgEl('g', { class: 'pa-drift-a' },
+        svgEl('circle', { cx: 340, cy: 118, r: 96, fill: 'none', stroke: 'var(--world-accent, #d4ff3f)', 'stroke-width': 1.8, opacity: '0.32', 'stroke-dasharray': '10 12' }),
+        svgEl('circle', { cx: 340, cy: 118, r: 58, fill: 'none', stroke: '#f6f1e7', 'stroke-width': 1.2, opacity: '0.22' })
+      ),
+      svgEl('g', { class: 'pa-drift-b' },
+        svgEl('circle', { cx: 48, cy: 716, r: 112, fill: 'none', stroke: 'var(--world-accent-2, #38bdf8)', 'stroke-width': 1.8, opacity: '0.28', 'stroke-dasharray': '6 14' }),
+        svgEl('path', { d: 'M304 652 L310 666 L324 670 L310 676 L304 690 L298 676 L284 670 L298 666 Z', fill: '#facc15', opacity: '0.34' }),
+        svgEl('path', { d: 'M72 198 L76 208 L86 211 L76 215 L72 225 L68 215 L58 211 L68 208 Z', fill: '#f6f1e7', opacity: '0.28' }),
+        svgEl('path', { d: 'M326 420 L330 428 L338 431 L330 434 L326 442 L322 434 L314 431 L322 428 Z', fill: 'var(--world-accent, #d4ff3f)', opacity: '0.32' })
       )
     );
-    document.body.appendChild(overlay);
-    AudioEngine.playSfx('tv_power_on');
-    let removed = false;
-    const cleanup = () => {
-      if (removed) return;
-      removed = true;
-      overlay.remove();
-    };
-    overlay.addEventListener('animationend', (ev) => {
-      if (ev.target === overlay) cleanup();
-    });
-    window.setTimeout(cleanup, 1080);
+    host.appendChild(ambSvg);
   }
 
   function playGuideWipeTransition(toVoteBoard) {
@@ -4976,6 +5055,7 @@ void createDrawingWidget;
     const mountNow = () => {
       if (mounted || myGen !== app.tvMountGen) return;
       mounted = true;
+      const liveSt = (app.state && computeScreenKey(app.state) === key) ? app.state : st;
       app.transitionActive = false;
       if (app.transitionResetTimer) {
         clearTimeout(app.transitionResetTimer);
@@ -4995,19 +5075,20 @@ void createDrawingWidget;
         const audioBtn = el('button', { type: 'button', id: 'tv-lobby-audio-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': muted ? 'false' : 'true', onClick: toggleAudioMute }, iconLabel(muted ? 'sound_off' : 'sound_on', muted ? t('audioOff') : t('audioOn'), { size: 16 }));
         const musicBtn = el('button', { type: 'button', id: 'tv-lobby-music-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': musicMuted ? 'false' : 'true', 'aria-label': musicMuted ? tf('musicOff', 'Music Off', 'Música Off') : tf('musicOn', 'Music On', 'Música On'), onClick: toggleMusicMute }, iconSvg(musicMuted ? 'music_off' : 'music_on', { size: 18 }));
         const voiceBtn = el('button', { type: 'button', id: 'tv-lobby-voice-btn', class: 'btn btn-chip btn-secondary', 'aria-pressed': VOICE.enabled ? 'true' : 'false', onClick: toggleTvVoice }, iconLabel(VOICE.enabled ? 'mic_on' : 'mic_off', VOICE.enabled ? t('hostVoiceOn') : t('hostVoiceOff'), { size: 16 }));
+        const introBtn = el('button', { type: 'button', id: 'tv-lobby-intro-btn', class: 'btn btn-chip btn-ghost tv-intro-replay-btn', onClick: () => playTvBootTransition(true) }, iconLabel('sparkle', t('replayIntro'), { size: 15 }));
         const studioBtn = el('button', { type: 'button', id: 'tv-lobby-studio-btn', class: 'btn btn-chip mode-chip-studio', onClick: () => CustomStudio.open(asStr(app.state && app.state.selected_game, 'quip_clash')) }, iconLabel('sparkle', tf('studioShort', 'Studio', 'Estudio'), { size: 16 }));
-        const players = asArr(st.players);
+        const players = asArr(liveSt.players);
         const density = playerDensity(players.length);
-        const showLgBanner = players.length >= 9 && getScalingMode(st) === 'brackets' && typeof renderLargeGroupBanner === 'function';
+        const showLgBanner = players.length >= 9 && getScalingMode(liveSt) === 'brackets' && typeof renderLargeGroupBanner === 'function';
         const lgBanner = showLgBanner
-          ? renderLargeGroupBanner(st, { isTv: true, isVip: false, sendAction, t, iconSvg })
+          ? renderLargeGroupBanner(liveSt, { isTv: true, isVip: false, sendAction, t, iconSvg })
           : null;
-        const dockBadges = [partyModeBadge(st), buildScalingModePill(st)].filter(Boolean);
-        const drawer = buildRoomFloatDrawer(st, qr, joinUrlDisplay, players, density, lgBanner, dockBadges);
-        const voteBanner = buildTvVoteBanner(st);
+        const dockBadges = [partyModeBadge(liveSt), buildScalingModePill(liveSt)].filter(Boolean);
+        const drawer = buildRoomFloatDrawer(liveSt, qr, joinUrlDisplay, players, density, lgBanner, dockBadges);
+        const voteBanner = buildTvVoteBanner(liveSt);
         const mainHubView = isShelf
-          ? buildShelfView(st.view && st.view.games, selGid, st)
-          : buildWiiChannelsGrid(st.view && st.view.games, selGid, st);
+          ? buildShelfView(liveSt.view && liveSt.view.games, selGid, liveSt)
+          : buildWiiChannelsGrid(liveSt.view && liveSt.view.games, selGid, liveSt);
 
         replaceChildrenSafe(main, el('div', { class: `hub-shell has-header hub-view-${app.hubViewMode}` },
           el('div', { class: 'hub-header' },
@@ -5015,7 +5096,7 @@ void createDrawingWidget;
               el('div', { class: 'hub-pack-crest' }, buildPackCrestSvg(app.lang)),
               el('span', { class: 'on-air-badge' }, el('span', { class: 'as-live-dot', 'aria-hidden': 'true' }), t('onAir'))
             ),
-            el('div', { class: 'tv-lobby-actions' }, studioBtn, langBtn, audioBtn, musicBtn, voiceBtn)
+            el('div', { class: 'tv-lobby-actions' }, introBtn, studioBtn, langBtn, audioBtn, musicBtn, voiceBtn)
           ),
           voteBanner,
           mainHubView,
@@ -5027,19 +5108,19 @@ void createDrawingWidget;
           const rail = document.getElementById('live-games-grid');
           if (rail) syncInfiniteReel(rail, selGid, '');
         }
-        syncTvLobbyFromCtrl(st);
+        syncTvLobbyFromCtrl(liveSt);
         playTvBootTransition();
         scheduleBendOverlapGuard(() => BendUI, { role: 'tv' });
         return;
       }
 
-      const stageNode = renderGameView(st, true);
+      const stageNode = renderGameView(liveSt, true);
       if (stageNode && stageNode.classList && !stageNode.classList.contains('as-stamp') && !stageNode.classList.contains('as-card-rise')) {
         stageNode.classList.add('as-stage-enter');
       }
       replaceChildrenSafe(main, stageNode);
       syncActiveTvGrids();
-      if (gid === 'maraton' && ph === 'reveal') maybeTriggerMaratonMapOverlay(st);
+      if (gid === 'maraton' && ph === 'reveal') maybeTriggerMaratonMapOverlay(liveSt);
       scheduleBendOverlapGuard(() => BendUI, { role: 'tv' });
     };
 
@@ -5119,9 +5200,18 @@ void createDrawingWidget;
     }
     const sc = document.getElementById('phone-score-badge');
     if (sc && me) {
+      const nextScore = asNum(me.score);
+      const prevScore = Number(sc.dataset.lastScore || '0');
       sc.hidden = isLobbyPhase;
-      sc.textContent = String(asNum(me.score));
+      sc.textContent = String(nextScore);
+      sc.dataset.lastScore = String(nextScore);
+      if (!isLobbyPhase && nextScore > prevScore) {
+        sc.classList.remove('is-score-pop');
+        void sc.offsetWidth;
+        sc.classList.add('is-score-pop');
+      }
     }
+    ensurePhoneAmbientScenery();
     const leaveBtn = document.getElementById('phone-leave-btn');
     if (leaveBtn && !leaveBtn.querySelector('svg')) replaceChildrenSafe(leaveBtn, iconSvg('close', { size: 18 }));
     updatePauseButtons(st);
@@ -5134,6 +5224,7 @@ void createDrawingWidget;
     document.body.dataset.game = 'join';
     document.body.dataset.phase = 'join';
     applyBendWorldPalette('hub');
+    ensurePhoneAmbientScenery();
     const topbar = document.getElementById('phone-topbar');
     if (topbar) topbar.hidden = true;
     const main = document.getElementById('phone-main');
@@ -5479,6 +5570,8 @@ void createDrawingWidget;
       stepShelfChannel(e.key === 'ArrowRight' ? 1 : -1);
     });
     void buildShelfIconSvg;
+    void cancelTvComicIntro;
+    window.__replayTvIntro = () => playTvBootTransition(true);
     updateTvTopbarControls();
     CustomStudio.refreshPacks();
 
@@ -5549,10 +5642,12 @@ void createDrawingWidget;
 
   const triggerInstantResync = () => {
     if (!app.room || (ROLE === 'player' && !app.session)) return;
+    app.pollEpoch += 1;
     if (app.pollAbortCtrl) { try { app.pollAbortCtrl.abort(); } catch {} app.pollAbortCtrl = null; }
     app.pollInFlight = false;
     app.version = 0;
     app.pollFailCount = 0;
+    app.zeroTimerStaleCount = 0;
     schedulePoll(20);
   };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) triggerInstantResync(); });

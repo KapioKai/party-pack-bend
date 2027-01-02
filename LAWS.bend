@@ -1,6 +1,7 @@
 # LAWS.bend — Formal correctness, safety, privacy, and geometry laws for Party Pack Bend
 import Base
 import ./src/types.bend as T
+import ./src/json.bend as J
 import ./src/util.bend as U
 import ./src/ui_layout.bend as L
 import ./src/ui_scene3d.bend as S3
@@ -1411,3 +1412,68 @@ def runtime_2d_multi_ok() -> Bool:
 
 law runtime_overlap_2d_multi_pass_zero_remaining:
   {runtime_2d_multi_ok() == True{} : Bool}
+
+# --- 20. v8.7 Wall-Clock Tick & 2-Player Quip Clash Duet Laws ---
+
+def wall_clock_tick_ok() -> Bool:
+  L.bool_and_lazy(U32.is_eq(U.elapsed_ms_clamped(1000n, 1000n), 0), _ =>
+  L.bool_and_lazy(U32.is_eq(U.elapsed_ms_clamped(1000n, 950n), 0), _ =>
+  L.bool_and_lazy(U32.is_eq(U.elapsed_ms_clamped(1000n, 1125n), 125), _ =>
+    U32.is_eq(U.elapsed_ms_clamped(1000n, 5000n), 1000))))
+
+law wall_clock_tick_clamped_and_monotonic:
+  {wall_clock_tick_ok() == True{} : Bool}
+
+def qc_duet_step_phase(st: T.GameStep) -> String:
+  match st:
+    case T.GStep{_, _, _, _, _, _, nph, _, _, _, _, _, _}: nph
+
+def qc_duet_step_state(st: T.GameStep) -> T.GameState:
+  match st:
+    case T.GStep{_, _, _, _, ngs, _, _, _, _, _, _, _, _}: ngs
+
+def qc_duet_prompt_count(gs: T.GameState, +rtag: String) -> U32:
+  match gs:
+    case T.GS_QuipClash{prompts, _, _, _, _}:
+      U.list_len_u32(T.PromptRef, GQC.prompts_for_round(prompts, rtag))
+    case _: 0
+
+def qc_duet_vote_entry_count(gs: T.GameState, +slot: U32) -> U32:
+  match gs:
+    case T.GS_QuipClash{_, entries, _, _, _}:
+      U.count_entries_slot(entries, slot, 0)
+    case _: 0
+
+def qc_duet_all_sub_ok(gi: T.GameInit) -> Bool:
+  match gi:
+    case T.GInit{+gs0, +ph0, +rd0, +tr0, +tm0, +tt0, +sd0}:
+      +ps = sample_players_2()
+      +pcnt = qc_duet_prompt_count(gs0, "r1")
+      +s1 = GQC.on_action(gs0, ps, ph0, rd0, tr0, tm0, tt0, sd0, T.LangEN{}, "p1", "submit", J.parse("{\"slot\":0,\"text\":\"A\"}"))
+      +s2 = GQC.on_action(qc_duet_step_state(s1), ps, qc_duet_step_phase(s1), rd0, tr0, tm0, tt0, sd0, T.LangEN{}, "p2", "submit", J.parse("{\"slot\":0,\"text\":\"B\"}"))
+      +s3 = GQC.on_action(qc_duet_step_state(s2), ps, qc_duet_step_phase(s2), rd0, tr0, tm0, tt0, sd0, T.LangEN{}, "p1", "submit", J.parse("{\"slot\":1,\"text\":\"C\"}"))
+      +s4 = GQC.on_action(qc_duet_step_state(s3), ps, qc_duet_step_phase(s3), rd0, tr0, tm0, tt0, sd0, T.LangEN{}, "p2", "submit", J.parse("{\"slot\":1,\"text\":\"D\"}"))
+      +gs4 = qc_duet_step_state(s4)
+      +ph4 = qc_duet_step_phase(s4)
+      +ec4 = qc_duet_vote_entry_count(gs4, 0)
+      +vv = GQC.render_view(gs4, ps, ph4, rd0, tr0, T.LangEN{}, False{}, "p1")
+      +v1 = GQC.on_action(gs4, ps, ph4, rd0, tr0, tm0, tt0, sd0, T.LangEN{}, "p1", "vote", J.parse("{\"choice\":\"bot_0\"}"))
+      +v2 = GQC.on_action(qc_duet_step_state(v1), ps, qc_duet_step_phase(v1), rd0, tr0, tm0, tt0, sd0, T.LangEN{}, "p2", "vote", J.parse("{\"choice\":\"bot_0\"}"))
+      L.bool_and_lazy(U32.is_eq(pcnt, 2), _ =>
+      L.bool_and_lazy(String.eq(ph4, "vote"), _ =>
+      L.bool_and_lazy(U32.is_eq(ec4, 3), _ =>
+      L.bool_and_lazy(String.contains(vv, "\"can_vote\":true"), _ =>
+        String.eq(qc_duet_step_phase(v2), "reveal")))))
+
+def quip_clash_duet_flow_ok() -> Bool:
+  +ps = sample_players_2()
+  +pitems = {([
+    T.PItem{"d1", "Prompt one", "Pregunta uno", "", "", "", "", "normal"},
+    T.PItem{"d2", "Prompt two", "Pregunta dos", "", "", "", "", "normal"},
+    T.PItem{"d3", "Finale one", "Final uno", "", "", "", "", "finale"}
+  ]) : List<&2, T.PromptItem>}
+  qc_duet_all_sub_ok(GQC.init(ps, pitems, 42))
+
+law quip_clash_duet_two_prompts_and_bot:
+  {quip_clash_duet_flow_ok() == True{} : Bool}
+

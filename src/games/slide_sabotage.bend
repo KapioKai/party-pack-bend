@@ -181,13 +181,13 @@ def fallback_slide_ref(idx: U32) -> T.PromptRef:
 def fallback_visual_ref_go(m: U32) -> T.PromptRef:
   match m:
     case 0:
-      T.PRef{0, "", "", "Suspicious Flamingo", "Flamenco sospechoso", "🦩", "🦩", "spotlight", "spotlight", "visual"}
+      T.PRef{0, "", "", "Suspicious Flamingo", "Flamenco sospechoso", "flamingo", "flamingo", "spotlight", "spotlight", "visual"}
     case 1:
-      T.PRef{1, "", "", "Runaway Taco", "Taco fugitivo", "🌮", "🌮", "burst", "burst", "visual"}
+      T.PRef{1, "", "", "Runaway Taco", "Taco fugitivo", "taco", "taco", "burst", "burst", "visual"}
     case 2:
-      T.PRef{2, "", "", "Executive Broccoli", "Brócoli ejecutivo", "🥦", "🥦", "chart", "chart", "visual"}
+      T.PRef{2, "", "", "Executive Broccoli", "Brócoli ejecutivo", "broccoli", "broccoli", "chart", "chart", "visual"}
     case _:
-      T.PRef{3, "", "", "Sleepy Octopus", "Pulpo con sueño", "🐙", "🐙", "wave", "wave", "visual"}
+      T.PRef{3, "", "", "Sleepy Octopus", "Pulpo con sueño", "octopus", "octopus", "wave", "wave", "visual"}
 
 def fallback_visual_ref(idx: U32) -> T.PromptRef:
   fallback_visual_ref_go(U32.mod(idx, 4))

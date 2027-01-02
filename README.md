@@ -2,6 +2,8 @@
 
 A self-hosted, bilingual (**English** / **Español `es-MX`**) living-room party game pack powered by [Bend 2](https://bend-lang.com/) on **both** the native HTTP game server and the shared browser UI/3D stage logic, paired with an offline Three.js 3D TV stage, bundled artwork/audio assets, and an optional Tauri v2 mobile controller app. Put `/tv` on a big screen and have 2–8 players join from their phones over your home Wi-Fi or HTTPS tunnel—no accounts and no frontend bundler required.
 
+> See [`DESIGN_RULES.md`](DESIGN_RULES.md) for the permanent TV Slop visual style guide (zero emojis, 3-tier button system, borderless surfaces, mobile atmospheric backgrounds, perspective comic SVG intro, motion, and Bend anti-overlap rules).
+
 ---
 
 ## Ubuntu Quick Install (From GitHub)

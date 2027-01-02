@@ -363,7 +363,13 @@ export function renderClassicGame(ctx) {
         );
       }
       const prompts = asArr(v.prompts);
-      if ((me && me.submitted) || !prompts.length) return buildPhoneSubmittedCard();
+      const pendingPrompts = prompts.filter((p) => !p.submitted);
+      if ((me && me.submitted) || !pendingPrompts.length) return buildPhoneSubmittedCard();
+      const doneIndices = prompts
+        .map((p, idx) => (p.submitted ? idx + 1 : 0))
+        .filter((n) => n > 0);
+      const activeIdx = prompts.findIndex((p) => !p.submitted);
+      const activePrompts = [pendingPrompts[0]];
       let lastQuillAt = 0;
       const playQuill = () => {
         const now = (typeof performance !== 'undefined' && typeof performance.now === 'function')
@@ -378,12 +384,22 @@ export function renderClassicGame(ctx) {
           isLastLash
             ? el('span', { class: 'pill pill-amber' }, iconLabel('medal_gold', 'LAST LASH'))
             : el('span', { class: 'pill pill-amber', text: t('qcMultBadge', { m: mult }) }),
+          prompts.length > 1
+            ? el('span', { class: 'pill pill-teal qc-prompt-step', text: tr('qcPromptStep', 'Prompt {cur} / {total}', 'Pregunta {cur} / {total}', { cur: activeIdx + 1, total: prompts.length }) })
+            : null,
           isDuet ? el('span', { class: 'pill pill-peri party-mode-badge is-duet' },
             iconLabel('bot', tr('qcDuetBotNote', 'Duet 1v1 vs Bot', 'Dúo 1v1 vs Bot'))
           ) : null
         ),
+        doneIndices.length
+          ? el('div', { class: 'badge-row qc-sent-row', role: 'status' },
+              ...doneIndices.map((n) => el('span', { class: 'pill pill-teal qc-sent-chip' },
+                iconLabel('check', tr('qcPromptDone', 'Prompt #{n} sent!', '¡Pregunta #{n} enviada!', { n }))
+              ))
+            )
+          : null,
         el('h1', { class: 'stage-title', text: t('qcWriteTitle') }),
-        ...prompts.map((p) => {
+        ...activePrompts.map((p) => {
           const isTriple = Boolean(p.is_triple || (!isLastLash && mult >= 3));
           const err = el('p', { class: 'field-error', hidden: true });
           const btn = el('button', { type: 'submit', class: 'btn btn-primary btn-block', text: t('submit') });
