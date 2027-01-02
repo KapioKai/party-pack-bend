@@ -71,7 +71,7 @@ function getPhaseLabel(nextPhase, lang, t) {
 function getGameLabel(gid, lang) {
   const meta = GAME_META && GAME_META[gid];
   if (meta) return lang === 'es' ? asStr(meta.es || meta.en) : asStr(meta.en || meta.es);
-  return tr(lang, 'PARTY PACK BEND', 'FIESTA PACK BEND');
+  return 'TV SLOP';
 }
 
 function prefersReducedMotion() {

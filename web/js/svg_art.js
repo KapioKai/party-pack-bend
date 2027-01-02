@@ -5,47 +5,60 @@ let logoSvgUid = 0;
 
 export function buildPackCrestSvg(lang = 'en') {
   const uid = ++logoSvgUid;
-  const isEs = lang === 'es';
-  const label = isEs ? 'FIESTA PACK BEND' : 'PARTY PACK BEND';
+  const label = 'TV SLOP';
   const gradId = `crest-grad-${uid}`;
+  const tvScreenId = `crest-scr-${uid}`;
+  void lang;
   return svgEl('svg', {
-    viewBox: '0 0 280 56',
-    width: 280,
-    height: 56,
+    viewBox: '0 0 210 52',
+    width: 210,
+    height: 52,
     class: 'pack-crest-svg',
     role: 'img',
     'aria-label': label
   },
     svgEl('defs', null,
       svgEl('linearGradient', { id: gradId, x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
-        svgEl('stop', { offset: '0%', 'stop-color': '#fef08a' }),
-        svgEl('stop', { offset: '55%', 'stop-color': '#f59e0b' }),
+        svgEl('stop', { offset: '0%', 'stop-color': '#fffaf0' }),
+        svgEl('stop', { offset: '48%', 'stop-color': '#fde047' }),
         svgEl('stop', { offset: '100%', 'stop-color': '#f04e23' })
+      ),
+      svgEl('linearGradient', { id: tvScreenId, x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
+        svgEl('stop', { offset: '0%', 'stop-color': '#d4ff3f' }),
+        svgEl('stop', { offset: '100%', 'stop-color': '#65a30d' })
       )
     ),
-    svgEl('path', { d: 'M12,12 L268,8 L272,44 L8,48 Z', fill: '#1b0f2e', stroke: '#fde047', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }),
-    svgEl('polygon', { points: '18,28 24,22 30,28 24,34', fill: '#d4ff3f' }),
-    svgEl('polygon', { points: '250,26 256,20 262,26 256,32', fill: '#ec4899' }),
+    svgEl('g', { transform: 'translate(4 6)' },
+      svgEl('line', { x1: 16, y1: 11, x2: 8, y2: 2, stroke: '#fde047', 'stroke-width': 2.6, 'stroke-linecap': 'round' }),
+      svgEl('line', { x1: 20, y1: 11, x2: 29, y2: 2, stroke: '#fde047', 'stroke-width': 2.6, 'stroke-linecap': 'round' }),
+      svgEl('circle', { cx: 8, cy: 2, r: 2.2, fill: '#d4ff3f' }),
+      svgEl('circle', { cx: 29, cy: 2, r: 2.2, fill: '#f04e23' }),
+      svgEl('rect', { x: 2, y: 11, width: 34, height: 26, rx: 6, fill: '#181614', stroke: '#070606', 'stroke-width': 2.4 }),
+      svgEl('rect', { x: 6, y: 15, width: 20, height: 18, rx: 3, fill: `url(#${tvScreenId})`, stroke: '#070606', 'stroke-width': 1.4 }),
+      svgEl('line', { x1: 8, y1: 19, x2: 24, y2: 19, stroke: 'rgba(255,255,255,0.45)', 'stroke-width': 1.6, 'stroke-linecap': 'round' }),
+      svgEl('circle', { cx: 31, cy: 19.5, r: 2, fill: '#f04e23' }),
+      svgEl('circle', { cx: 31, cy: 27, r: 2, fill: '#fde047' }),
+      svgEl('line', { x1: 10, y1: 37, x2: 7, y2: 41, stroke: '#070606', 'stroke-width': 2.6, 'stroke-linecap': 'round' }),
+      svgEl('line', { x1: 28, y1: 37, x2: 31, y2: 41, stroke: '#070606', 'stroke-width': 2.6, 'stroke-linecap': 'round' })
+    ),
     svgEl('text', {
-      x: 140,
-      y: 35,
-      'text-anchor': 'middle',
+      x: 50,
+      y: 37,
       'font-family': "'Luckiest Guy', 'Fredoka', sans-serif",
-      'font-size': isEs ? 22 : 23,
-      'letter-spacing': 1.2,
+      'font-size': 33,
+      'letter-spacing': 1.4,
       fill: '#070606',
-      transform: 'translate(2.5 2.5)'
+      transform: 'translate(2.4 2.4)'
     }, label),
     svgEl('text', {
-      x: 140,
-      y: 35,
-      'text-anchor': 'middle',
+      x: 50,
+      y: 37,
       'font-family': "'Luckiest Guy', 'Fredoka', sans-serif",
-      'font-size': isEs ? 22 : 23,
-      'letter-spacing': 1.2,
+      'font-size': 33,
+      'letter-spacing': 1.4,
       fill: `url(#${gradId})`,
       stroke: '#070606',
-      'stroke-width': 3.5,
+      'stroke-width': 4.2,
       'paint-order': 'stroke',
       'stroke-linejoin': 'round'
     }, label)

@@ -963,9 +963,7 @@ def action_select_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32,
 
 def apply_lobby_remote(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, msaves: List<&2, T.MaratonSave>, +code: String, +ver: U32, lang: T.Lang, +sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta, +payload: J.JVal) -> T.ServerState & String:
   +nver = U32.add(ver, 1)
-  nview = U.if_lazy(String, J.has(payload, "view"),
-    _ => MS.normalize_hub_view(J.get_str(payload, "view", "shelf")),
-    _ => meta_tv_hub_view(meta))
+  nview = MS.vote_hub_view_for_open(meta_game_vote_open(meta))
   ndrawer = U.if_lazy(String, J.has(payload, "drawer"),
     _ => MS.normalize_drawer_mode(J.get_str(payload, "drawer", "auto")),
     _ => meta_tv_drawer_mode(meta))

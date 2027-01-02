@@ -196,7 +196,7 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--disable-dev-shm-usage"])
 
-            # 2. All 12 new matte cards + English titles in ES mode + Carousel default + VIP Remote + Auto Vote Board
+            # 2. TV Slop brand + boot + full-screen Carousel + infinite reel + borderless controls + vote-only Wii board
             r_lob, ps = make_room(base, 4, "es")
             tv_ctx = browser.new_context(viewport={"width": 1280, "height": 720})
             tv = tv_ctx.new_page()
@@ -204,9 +204,14 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             tv.on("console", lambda m: errors.append(f"tv console: {m.text}") if m.type == "error" else None)
             tv.goto(f"{base}/tv?room={r_lob}", wait_until="domcontentloaded")
             tv.wait_for_selector(".shelf-rail", timeout=10000)
+            tv.wait_for_function("() => document.body.dataset.tvBooted === '1'", timeout=6000)
+            tv.wait_for_timeout(1150)
             init_lc = get_state(base, r_lob)["lobby_ctrl"]
             assert init_lc["view"] == "shelf", f"Expected default lobby view 'shelf', got {init_lc}"
             tv.wait_for_function("() => { const imgs = [...document.querySelectorAll('img.game-card-art')]; return imgs.length === 12 && imgs.every(i => i.complete && i.naturalWidth > 0); }", timeout=10000)
+            brand_label = tv.locator(".hub-pack-crest svg").first.get_attribute("aria-label") or ""
+            assert brand_label == "TV SLOP", f"Expected TV SLOP crest, got {brand_label!r}"
+            assert tv.locator("#tv-hub-view-btn").count() == 0, "Manual #tv-hub-view-btn must be removed"
             txt_es = tv.locator("#live-games-grid").text_content() or ""
             for eng_title in ("Quip Clash", "Bluffalo", "Doodle Duel", "Vibe Scale", "Slide Sabotage", "Clue Babble", "Flea Market", "Housemate Chaos", "Sort Sprint", "Chores from Hell", "Dream Deck", "Maratón"):
                 assert eng_title.lower() in txt_es.lower(), f"Missing English game title '{eng_title}' in ES mode: {txt_es}"
@@ -214,20 +219,38 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             assert "EN VIVO" in tv.locator("body").inner_text(), "Spanish UI chrome missing"
             clean_counts = tv.evaluate("() => ({ idx: document.querySelectorAll('.game-index-tag').length, tag: document.querySelectorAll('.hub-tagline').length })")
             assert clean_counts == {"idx": 0, "tag": 0}, f"Expected zero card numbers and zero hub tagline: {clean_counts}"
-            print("PASS: Default Carousel (shelf) + 12 matte cards loaded + English game names in ES-MX + zero card numbers/tagline")
+            # Borderless checks on Carousel lobby
+            b_shelf = tv.evaluate("""() => {
+              const hdr = [...document.querySelectorAll('.hub-header .tv-lobby-actions button')].map(el => getComputedStyle(el).borderTopWidth);
+              const nav = [...document.querySelectorAll('.shelf-nav-btn')].map(el => getComputedStyle(el).borderTopWidth);
+              const tile = [...document.querySelectorAll('.shelf-tile')].map(el => getComputedStyle(el).borderTopWidth);
+              const rail = document.querySelector('#live-games-grid.shelf-rail');
+              const gap = rail ? getComputedStyle(rail).columnGap : '';
+              return { hdr, nav, tile, gap };
+            }""")
+            assert all(w == "0px" for w in b_shelf["hdr"]) and all(w == "0px" for w in b_shelf["nav"]) and all(w == "0px" for w in b_shelf["tile"]), f"Expected borderless Carousel controls: {b_shelf}"
+            assert b_shelf["gap"] in ("0px", "normal"), f"Expected stitched 0px gap on reel, got {b_shelf['gap']}"
+            # Infinite-loop wrap check: Quip Clash -> prev -> Maratón -> next -> Quip Clash
+            tv.click("#shelf-prev-btn")
+            tv.wait_for_function("() => document.body.dataset.hubFocus === 'maraton'", timeout=5000)
+            osd_text = tv.locator(".tv-channel-osd").text_content() or ""
+            assert "Maratón" in osd_text or "12" in osd_text, f"Expected channel OSD on zap, got {osd_text!r}"
+            tv.click("#shelf-next-btn")
+            tv.wait_for_function("() => document.body.dataset.hubFocus === 'quip_clash'", timeout=5000)
+            print("PASS: TV Slop crest + boot + borderless stitched infinite-loop reel + channel OSD")
 
-            # VIP remote controls TV lobby
+            # Vote-only Wii enforcement: manual view='wii' ignored while voting closed
             act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"view": "wii", "drawer": "open"})
-            tv.wait_for_selector(".wii-channels-grid", timeout=6000)
+            st_forced = get_state(base, r_lob)
+            assert st_forced["lobby_ctrl"]["view"] == "shelf", f"Expected Wii view rejected while voting closed: {st_forced['lobby_ctrl']}"
             tv.wait_for_function("() => !document.querySelector('.room-float-drawer').classList.contains('is-collapsed')", timeout=6000)
             act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"preview_game": "vibe_scale"})
             tv.wait_for_selector("#wii-channel-modal[open]", timeout=6000)
-            act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"preview_game": "", "drawer": "closed", "view": "shelf"})
-            tv.wait_for_selector(".shelf-rail", timeout=6000)
+            act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"preview_game": "", "drawer": "closed"})
             tv.wait_for_function("() => !document.querySelector('#wii-channel-modal')?.open && document.querySelector('.room-float-drawer').classList.contains('is-collapsed')", timeout=6000)
-            print("PASS: VIP Phone TV Remote controls view (shelf/wii), QR drawer, and TV preview modal")
+            print("PASS: Vote-only Wii enforced on backend + VIP Phone Remote controls QR drawer & preview modal")
 
-            # Game Vote gate + Auto Vote Board (shelf -> wii on open, clears preview modal -> shelf on close)
+            # Game Vote gate + Auto Vote Board (borderless 4x3 Wii view ONLY during voting)
             st_code, _ = act(base, r_lob, ps[1]["id"], ps[1]["token"], "vote_game", {"game": "doodle_duel"}, allow_err=True)
             assert st_code == 400, f"Expected HTTP 400 when voting closed, got {st_code}"
             act(base, r_lob, ps[0]["id"], ps[0]["token"], "lobby_remote", {"preview_game": "vibe_scale"})
@@ -236,6 +259,8 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             assert st_open["lobby_ctrl"]["view"] == "wii" and st_open["lobby_ctrl"]["preview_game"] == "", f"Vote open should auto-switch to wii and clear preview: {st_open['lobby_ctrl']}"
             tv.wait_for_selector(".wii-channels-grid", timeout=6000)
             tv.wait_for_function("() => !document.querySelector('#wii-channel-modal')?.open", timeout=6000)
+            b_wii = tv.evaluate("() => [...document.querySelectorAll('.wii-channel-tile')].map(el => getComputedStyle(el).borderTopWidth)")
+            assert len(b_wii) == 12 and all(w == "0px" for w in b_wii), f"Expected 12 borderless Wii tiles: {b_wii}"
             act(base, r_lob, ps[1]["id"], ps[1]["token"], "vote_game", {"game": "doodle_duel"})
             act(base, r_lob, ps[2]["id"], ps[2]["token"], "vote_game", {"game": "doodle_duel"})
             act(base, r_lob, ps[3]["id"], ps[3]["token"], "vote_game", {"game": "flea_market"})
@@ -250,6 +275,8 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             ph_vip.add_init_script(f"sessionStorage.setItem('partyPackBend.session', {json.dumps(json.dumps({'room':r_lob,'player_id':ps[0]['id'],'token':ps[0]['token'],'name':ps[0]['name']}))});")
             ph_vip.goto(f"{base}/", wait_until="domcontentloaded")
             ph_vip.wait_for_selector(".phone-tv-remote", timeout=8000)
+            assert ph_vip.locator("#remote-view-btn").count() == 0, "Manual #remote-view-btn must be removed"
+            assert ph_vip.locator(".phone-remote-btn").count() == 3, "Expected 3 borderless VIP remote buttons"
             ph_vip.wait_for_selector("#vip-channel-strip", timeout=8000)
             slide_cnt = ph_vip.locator("#vip-channel-strip .vip-channel-slide").count()
             assert slide_cnt == 12, f"Expected 12 VIP channel slides, got {slide_cnt}"
@@ -262,7 +289,7 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
               s.dispatchEvent(new Event('scrollend'));
             }""")
             tv.wait_for_selector(".game-card.is-selected[data-game-id='slide_sabotage']", timeout=6000)
-            print("PASS: VIP Phone slidable channel carousel (12 slides, #vip-chan-next + swipe scrollend -> TV live sync)")
+            print("PASS: VIP Phone 3-button remote + slidable channel carousel (12 slides, #vip-chan-next + swipe scrollend -> TV live sync)")
             ph_guest = ph_ctx.new_page()
             ph_guest.add_init_script(f"sessionStorage.setItem('partyPackBend.session', {json.dumps(json.dumps({'room':r_lob,'player_id':ps[1]['id'],'token':ps[1]['token'],'name':ps[1]['name']}))});")
             ph_guest.goto(f"{base}/", wait_until="domcontentloaded")
@@ -271,7 +298,7 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
             st_closed = get_state(base, r_lob)
             assert st_closed["lobby_ctrl"]["vote_open"] is False and st_closed["lobby_ctrl"]["view"] == "shelf", f"Vote close should auto-return to shelf: {st_closed['lobby_ctrl']}"
             tv.wait_for_selector(".shelf-rail", timeout=6000)
-            print("PASS: VIP-activated Game Vote & Auto Vote Board (shelf -> wii on open, preview cleared, live tallies & leader glow, wii -> shelf on close)")
+            print("PASS: VIP-activated Game Vote & borderless Vote Board (shelf -> wii on open, preview cleared, live tallies & leader glow, wii -> shelf on close)")
             tv_ctx.close()
             ph_ctx.close()
 
