@@ -1660,7 +1660,6 @@ void createDrawingWidget;
       if (v.stage !== undefined) parts.push(`st:${v.stage}`);
       if (v.slide_num !== undefined) parts.push(`sl:${v.slide_num}`);
       if (v.finale_mode !== undefined) parts.push(`fm:${v.finale_mode}`);
-      if (gid === 'sort_sprint' && ph === 'place') parts.push(`cur:${asStr(v.current_item)}:${asArr(v.placed).length}`);
       if (gid === 'dream_deck' && ph === 'vote') parts.push(`tc:${asArr(v.table_cards).length}`);
       if (gid === 'maraton') parts.push(`tn:${v.turn ?? 0}`, `os:${v.options_shown ? 1 : 0}`, `el:${v.elim_idx ?? -1}`, `out:${asStr(v.outcome)}`, `g:${v.goal ?? 42}`);
     }
@@ -3527,14 +3526,44 @@ void createDrawingWidget;
       }
     }
 
+    if (gid === 'sort_sprint' && ph === 'place' && ROLE === 'tv') {
+      const teamEl = document.getElementById('sp-active-team');
+      if (teamEl) teamEl.textContent = t('ssActiveTeam', { team: asStr(v.active_team_name, '?') });
+      const remEl = document.getElementById('sp-remaining-pill');
+      if (remEl) remEl.textContent = t('ssRemaining', { n: asNum(v.remaining_count) });
+      const curEl = document.getElementById('sp-crane-item');
+      if (curEl) {
+        const nextCur = asStr(v.current_item);
+        if (curEl.textContent !== nextCur) {
+          curEl.textContent = nextCur;
+          curEl.classList.remove('sp-live-pop');
+          void curEl.offsetWidth;
+          curEl.classList.add('sp-live-pop');
+        }
+      }
+      const beltEl = document.getElementById('sp-belt-list');
+      if (beltEl) {
+        const placed = asArr(v.placed);
+        const prevCount = beltEl.children.length;
+        if (prevCount !== placed.length || [...beltEl.children].some((c, idx) => c.dataset.text !== asStr(placed[idx] && placed[idx].text))) {
+          replaceChildrenSafe(beltEl, placed.map((it, idx) => el('div', {
+            class: `sort-item sp-crate so-conveyor-rail${idx >= prevCount ? ' sp-live-pop' : ''}`,
+            dataset: { text: asStr(it.text) }
+          }, el('span', { text: `${idx + 1}. ${asStr(it.text)}` }))));
+        }
+      }
+    }
+
     if (gid === 'chores_from_hell' && ph === 'day') {
       const fScore = asNum(v.family_score); const fGoal = Math.max(1, asNum(v.family_goal, 100));
       const pct = Math.max(0, Math.min(100, (fScore / fGoal) * 100));
       const meter = document.getElementById('ch-family-meter'); if (meter) { meter.value = fScore; meter.max = fGoal; }
       const bar = document.getElementById('ch-family-fill'); if (bar) { bar.style.inlineSize = `${pct}%`; bar.classList.toggle('is-success', pct >= 100); }
       const txt = document.getElementById('ch-family-text'); if (txt) txt.textContent = `${fScore} / ${fGoal}`;
-      const sc = document.getElementById('ch-selfish-count'); if (sc) sc.textContent = t('cfSelfishCount', { n: asNum(v.selfish_count) });
+      const scNum = asNum(v.selfish_count);
+      const sc = document.getElementById('ch-selfish-count'); if (sc) sc.textContent = t('cfSelfishCount', { n: scNum });
       const banner = document.getElementById('ch-selfish-banner'); if (banner) banner.hidden = !Boolean(v.selfish_alert);
+      const warnOne = document.getElementById('ch-selfish-warn'); if (warnOne) warnOne.hidden = scNum !== 1;
       const thermo = document.getElementById('ch-thermo-wrap'); if (thermo) thermo.classList.toggle('ch-alarm-active', Boolean(v.selfish_alert));
       const clueBox = document.getElementById('ch-partner-clue-box');
       if (clueBox && v.partner_clue && v.partner_clue.code) {
@@ -3575,7 +3604,24 @@ void createDrawingWidget;
         btn.classList.toggle('is-selected', match); btn.classList.toggle('btn-teal', match); btn.classList.toggle('btn-secondary', !match);
         btn.setAttribute('aria-pressed', match ? 'true' : 'false');
       });
-      const tc = document.getElementById('maraton-thieves-count'); if (tc) tc.textContent = t('maratonThievesCount', { n: asArr(v.thieves_tried).length });
+      const thieves = asArr(v.thieves_tried);
+      const tc = document.getElementById('maraton-thieves-count'); if (tc) tc.textContent = t('mrStealAttempts', { n: thieves.length, max: Math.max(1, asArr(st.players).length - 1) });
+      const ta = document.getElementById('maraton-thieves-avatars');
+      if (ta) {
+        const sig = thieves.map(String).join(',');
+        if (ta.dataset.sig !== sig) {
+          ta.dataset.sig = sig;
+          ta.hidden = thieves.length === 0;
+          const pArr = asArr(st.players);
+          replaceChildrenSafe(ta, [
+            ...thieves.slice(0, 6).map((tid) => {
+              const tp = pArr.find((p) => asStr(p.id) === asStr(tid));
+              return buildAvatarDot(tp || { id: asStr(tid), name: '?' }, 'mr-thief-dot');
+            }),
+            thieves.length > 6 ? el('span', { class: 'crowd-more-pill is-mini', text: `+${thieves.length - 6}` }) : null
+          ]);
+        }
+      }
       if (ROLE === 'tv' && ph === 'reveal') maybeTriggerMaratonMapOverlay(st);
     }
     if (ROLE === 'tv') updateTvCastBar(st);
@@ -4836,9 +4882,13 @@ void createDrawingWidget;
     app.tvBootPlayed = true;
     document.body.dataset.tvBooted = '1';
     let urlForce = false;
+    let urlSkip = false;
     try {
-      urlForce = new URLSearchParams(window.location.search).get('intro') === '1';
+      const qs = new URLSearchParams(window.location.search);
+      urlForce = qs.get('intro') === '1';
+      urlSkip = qs.get('skip_intro') === '1';
     } catch {}
+    if (!forceFull && urlSkip) return;
     playTvComicIntro({
       lang: app.lang,
       t,
@@ -5347,7 +5397,7 @@ void createDrawingWidget;
     if (mt) {
       mt.textContent = isLobbyPhase
         ? `${app.room}${me && me.is_vip ? ' · ' + t('vipBadge') : ''}`
-        : `${app.room} · ${gameTitle(st.game_id)}`;
+        : `${app.room}`;
     }
     const sc = document.getElementById('phone-score-badge');
     if (sc && me) {

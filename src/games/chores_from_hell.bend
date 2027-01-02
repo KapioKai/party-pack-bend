@@ -69,7 +69,7 @@ def pick_seq_for_seed(seed: U32) -> U32 & String:
   pick_from_table(U.rand_range(seed, 6), seq_table(), "1,3,2,4")
 
 def family_goal_for(players: List<&2, T.Player>) -> U32:
-  U.u32_max(U32.mul(U.players_count(players), 300), 300)
+  U.u32_min(U.u32_max(U32.mul(U.players_count(players), 300), 300), 3000)
 
 # --- Deck Lookup ---
 def count_range(prompts: List<&2, T.PromptRef>, +lo: U32, +hi: U32, +acc: U32) -> U32:
@@ -532,10 +532,7 @@ def handle_complete_check(
     case None{}:
       U.err_step("NO_TASK", "No active chore assigned.", "No tienes tarea activa.", T.GS_ChoresFromHell{prompts, entries, votes, 0, kv}, players, "day", round, total_rounds, timer_ms, timer_total_ms, seed)
     case Some{T.EntryRec{_, _, +slot, +kind, expected, _, _}}:
-      code_ok = U.bool_or_lazy(
-        String.eq(kind, "tap_seq"),
-        _ => String.eq(String.to_upper(String.trim(raw_code)), String.to_upper(String.trim(expected)))
-      )
+      code_ok = String.eq(String.to_upper(String.trim(raw_code)), String.to_upper(String.trim(expected)))
       +c_coop = U.kv_get_u32(kv, "c_coop", 1)
       +nc = U.kv_get_u32(kv, "next_coop", 0)
       +sq = U.kv_get_u32(kv, "seq_id", 1)
@@ -872,5 +869,11 @@ def render_view(
       render_board_view(players, round, total_rounds, lang, True{})
 
 # --- Required export 5: has_submitted ---
-def has_submitted(_state: T.GameState, _phase: String, _pid: String) -> Bool:
-  False{}
+def has_submitted(state: T.GameState, phase: String, pid: String) -> Bool:
+  match state:
+    case T.GS_ChoresFromHell{_, _, _, _, kv}:
+      U.if_lazy(Bool, String.eq(phase, "day"),
+        _ => U32.is_gt(U.kv_get_u32(kv, "cp_" ++ pid, 0), 0),
+        _ => False{})
+    case _:
+      False{}

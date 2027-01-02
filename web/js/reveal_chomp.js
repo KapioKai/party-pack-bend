@@ -597,11 +597,13 @@ export function buildRevealChompWidget({
   isWinner = false,
   isJinx = false,
   lang = 'en',
-  avatarEl = null
+  avatarEl = null,
+  theme = 'default'
 } = {}) {
   const pts = Math.round(asNum(points, 0));
   const jinx = Boolean(isJinx);
   const winner = Boolean(isWinner);
+  const isDream = asStr(theme, 'default') === 'dream';
   const mood = pts > 0 && !jinx ? 'happy' : 'sad';
   const isEs = asStr(lang, 'en').toLowerCase().startsWith('es');
 
@@ -617,22 +619,34 @@ export function buildRevealChompWidget({
     hasAvatar ? avatarEl : buildFallbackAvatar(player, displayName)
   );
 
-  const rig = svgEl('svg', {
-    class: 'chomp-fx-svg',
-    viewBox: '0 0 48 48',
-    width: 48,
-    height: 48,
-    overflow: 'visible',
-    'aria-hidden': 'true',
-    focusable: 'false'
-  }, mood === 'happy' ? buildHappyRig(isEs) : buildSadRig(isEs));
+  const rig = isDream
+    ? svgEl('svg', {
+      class: 'chomp-fx-svg chomp-dream-stars',
+      viewBox: '0 0 48 48',
+      width: 48,
+      height: 48,
+      overflow: 'visible',
+      'aria-hidden': 'true',
+      focusable: 'false'
+    }, pts > 0 ? svgEl('path', { class: 'chomp-dream-spark', d: SPARKLE_PATH, transform: 'translate(38 10) scale(1.4)' }) : null)
+    : svgEl('svg', {
+      class: 'chomp-fx-svg',
+      viewBox: '0 0 48 48',
+      width: 48,
+      height: 48,
+      overflow: 'visible',
+      'aria-hidden': 'true',
+      focusable: 'false'
+    }, mood === 'happy' ? buildHappyRig(isEs) : buildSadRig(isEs));
 
   const stage = el('div', { class: 'chomp-avatar-stage' }, body, rig);
 
-  // Flying score morsel
-  const morsel = el('div', { class: 'chomp-morsel-lane', 'aria-hidden': 'true' },
-    el('span', { class: 'chomp-morsel', text: formatMorsel(pts, mood, jinx) })
-  );
+  // Flying score morsel (calm starlight pill for Dream Deck)
+  const morsel = isDream
+    ? el('div', { class: 'chomp-dream-delta', 'aria-hidden': 'true', text: pts > 0 ? `+${pts}` : '+0' })
+    : el('div', { class: 'chomp-morsel-lane', 'aria-hidden': 'true' },
+      el('span', { class: 'chomp-morsel', text: formatMorsel(pts, mood, jinx) })
+    );
 
   // Nameplate
   const plateKids = [el('span', { class: 'chomp-name', text: displayName, title: displayName })];
@@ -652,9 +666,9 @@ export function buildRevealChompWidget({
     : `${displayName}: ${pts} points${jinx ? ' (jinx)' : ''}`;
 
   return el('div', {
-    class: `reveal-chomp-row${winner ? ' is-winner' : ''}${jinx ? ' is-jinx' : ''}`,
+    class: `reveal-chomp-row${winner ? ' is-winner' : ''}${jinx ? ' is-jinx' : ''}${isDream ? ' is-dream' : ''}`,
     role: 'group',
     'aria-label': ariaLabel,
-    dataset: { mood, winner: winner ? '1' : null, jinx: jinx ? '1' : null }
+    dataset: { mood, theme: isDream ? 'dream' : 'default', winner: winner ? '1' : null, jinx: jinx ? '1' : null }
   }, stage, morsel, plate);
 }

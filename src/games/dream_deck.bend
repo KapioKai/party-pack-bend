@@ -691,31 +691,58 @@ def render_clue_view(+prompts: List<&2, T.PromptRef>, +kv: List<&2, T.KV>, +play
       J.field("hand", hand_json(prompts, kv, viewer_id, lang))
     ]))
 
+def render_decoy_phone_fields(+st_id: String, +st_name: String, +clue: String, +sub_cnt: U32, +need_cnt: U32, +has_sub: Bool, +is_decoy: Bool, +is_st: Bool, +queue_note: String, +hand_str: String) -> String:
+  U.if_lazy(String, is_decoy,
+    _ => J.obj([
+      J.field_bool("is_storyteller", is_st),
+      J.field_bool("is_decoy_submitter", is_decoy),
+      J.field_str("storyteller_id", st_id),
+      J.field_str("storyteller_name", st_name),
+      J.field_str("clue", clue),
+      J.field_u32("submitted_count", sub_cnt),
+      J.field_u32("needed_count", need_cnt),
+      J.field_u32("active_decoy_count", need_cnt),
+      J.field_str("storyteller_queue_note", queue_note),
+      J.field_bool("has_submitted", has_sub),
+      J.field("hand", hand_str)
+    ]),
+    _ => J.obj([
+      J.field_bool("is_storyteller", is_st),
+      J.field_bool("is_decoy_submitter", is_decoy),
+      J.field_str("storyteller_id", st_id),
+      J.field_str("storyteller_name", st_name),
+      J.field_str("clue", clue),
+      J.field_u32("submitted_count", sub_cnt),
+      J.field_u32("needed_count", need_cnt),
+      J.field_u32("active_decoy_count", need_cnt),
+      J.field_str("storyteller_queue_note", queue_note),
+      J.field_bool("has_submitted", has_sub)
+    ]))
+
 def render_decoy_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +st_id = U.kv_get(kv, "storyteller_id", player_id_at_mod(players, 0))
   +st_name = U.player_name(players, st_id)
   +clue = U.kv_get(kv, "clue", "")
   +sub_cnt = count_non_st_submitted(players, st_id, entries, round, 0)
   +need_cnt = count_decoy_expected(players, st_id)
+  +pc = U.players_count(players)
+  +q_note = U.if_lazy(String, U32.is_gt(pc, 8),
+    _ => U.lang_text(lang, "Rotating decoy window: " ++ U32.show(need_cnt) ++ " submit, everyone votes!", "Ventana rotativa: " ++ U32.show(need_cnt) ++ " envían señuelo, ¡todos votan!"),
+    _ => "")
+  +is_decoy = is_decoy_submitter(players, st_id, viewer_id)
+  +is_st = String.eq(viewer_id, st_id)
+  +has_sub = U.has_entry_owner_slot(entries, viewer_id, round)
   U.if_lazy(String, is_tv,
     _ => J.obj([
       J.field_str("storyteller_id", st_id),
       J.field_str("storyteller_name", st_name),
       J.field_str("clue", clue),
       J.field_u32("submitted_count", sub_cnt),
-      J.field_u32("needed_count", need_cnt)
-    ]),
-    _ => J.obj([
-      J.field_bool("is_storyteller", String.eq(viewer_id, st_id)),
-      J.field_bool("is_decoy_submitter", is_decoy_submitter(players, st_id, viewer_id)),
-      J.field_str("storyteller_id", st_id),
-      J.field_str("storyteller_name", st_name),
-      J.field_str("clue", clue),
-      J.field_u32("submitted_count", sub_cnt),
       J.field_u32("needed_count", need_cnt),
-      J.field_bool("has_submitted", U.has_entry_owner_slot(entries, viewer_id, round)),
-      J.field("hand", hand_json(prompts, kv, viewer_id, lang))
-    ]))
+      J.field_u32("active_decoy_count", need_cnt),
+      J.field_str("storyteller_queue_note", q_note)
+    ]),
+    _ => render_decoy_phone_fields(st_id, st_name, clue, sub_cnt, need_cnt, has_sub, is_decoy, is_st, q_note, U.if_lazy(String, is_decoy, _ => hand_json(prompts, kv, viewer_id, lang), _ => "[]")))
 
 def render_vote_view(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +lang: T.Lang, +is_tv: Bool, +viewer_id: String) -> String:
   +st_id = U.kv_get(kv, "storyteller_id", player_id_at_mod(players, 0))

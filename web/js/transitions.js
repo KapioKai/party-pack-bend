@@ -440,9 +440,22 @@ function buildSortSprintScene(phaseLabel, gameLabel) {
       )
     ),
     svgEl('rect', { width: 1280, height: 380, fill: '#334155' }),
-    svgEl('rect', { x: 0, y: topDoor ? 0 : 120, width: 1280, height: 260, fill: '#1e293b', opacity: '0.55' }),
+    svgEl('rect', { x: 0, y: topDoor ? 0 : 120, width: 1280, height: 260, fill: '#1e293b', opacity: '0.62' }),
+    svgEl('g', { stroke: '#0f172a', 'stroke-width': 3, opacity: '0.55' },
+      svgEl('line', { x1: 220, y1: topDoor ? 20 : 64, x2: 220, y2: topDoor ? 316 : 360 }),
+      svgEl('line', { x1: 640, y1: topDoor ? 20 : 64, x2: 640, y2: topDoor ? 316 : 360 }),
+      svgEl('line', { x1: 1060, y1: topDoor ? 20 : 64, x2: 1060, y2: topDoor ? 316 : 360 }),
+      svgEl('rect', { x: 250, y: topDoor ? 80 : 118, width: 150, height: 96, rx: 8, fill: '#0f172a', opacity: '0.26' }),
+      svgEl('rect', { x: 880, y: topDoor ? 140 : 118, width: 150, height: 96, rx: 8, fill: '#0f172a', opacity: '0.26' })
+    ),
+    topDoor ? svgEl('g', { transform: 'translate(1100 130)' },
+      svgEl('circle', { cx: 0, cy: 0, r: 34, fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': 4 }),
+      svgEl('path', { d: 'M-22,8 A24,24 0 0,1 22,8', fill: 'none', stroke: '#facc15', 'stroke-width': 5 }),
+      svgEl('line', { x1: 0, y1: 6, x2: 15, y2: -14, stroke: '#f87171', 'stroke-width': 3.5, 'stroke-linecap': 'round' })
+    ) : null,
     svgEl('rect', { x: 0, y: topDoor ? 326 : 0, width: 1280, height: 54, fill: `url(#${patId})` }),
     svgEl('line', { x1: 0, y1: topDoor ? 326 : 54, x2: 1280, y2: topDoor ? 326 : 54, stroke: '#09090b', 'stroke-width': 6 }),
+    ...[64, 340, 640, 940, 1216].map((rx) => svgEl('circle', { cx: rx, cy: topDoor ? 36 : 344, r: 7, fill: '#94a3b8', stroke: '#0f172a', 'stroke-width': 2.5 })),
     svgEl('circle', { cx: 64, cy: topDoor ? 64 : 316, r: 10, fill: '#64748b', stroke: '#0f172a', 'stroke-width': 3 }),
     svgEl('circle', { cx: 1216, cy: topDoor ? 64 : 316, r: 10, fill: '#64748b', stroke: '#0f172a', 'stroke-width': 3 })
   );
@@ -533,7 +546,10 @@ function buildMaratonScene(phaseLabel, gameLabel) {
           d: `M${x},${y} L${x + w},${y} L${x + w},${y + 78} L${x + w * 0.75},${y + 64} L${x + w * 0.5},${y + 82} L${x + w * 0.25},${y + 64} L${x},${y + 78} Z`,
           fill: col, stroke: '#11100f', 'stroke-width': 2.5
         }),
-        svgEl('circle', { cx: x + w * 0.5, cy: y + 32, r: 9, fill: '#fef3c7', opacity: '0.85' })
+        svgEl('polygon', {
+          points: `${x + w * 0.5},${y + 18} ${x + w * 0.5 + 11},${y + 32} ${x + w * 0.5},${y + 46} ${x + w * 0.5 - 11},${y + 32}`,
+          fill: '#fef3c7', opacity: '0.9'
+        })
       );
     }
     return out;
@@ -552,13 +568,16 @@ function buildMaratonScene(phaseLabel, gameLabel) {
   return [
     el('div', { class: 'tr-mr-garlands', 'aria-hidden': 'true' },
       svgEl('svg', { viewBox: '0 0 1280 280', preserveAspectRatio: 'xMidYMin slice', class: 'tr-garlands-svg' },
+        svgEl('rect', { x: 26, y: 0, width: 18, height: 280, fill: '#f59e0b', stroke: '#11100f', 'stroke-width': 3 }),
+        svgEl('rect', { x: 1236, y: 0, width: 18, height: 280, fill: '#f59e0b', stroke: '#11100f', 'stroke-width': 3 }),
         ...buildGarlandRow(20, 12),
         ...buildGarlandRow(132, 10)
       )
     ),
     el('div', { class: 'tr-mr-flag', 'aria-hidden': 'true' },
       svgEl('svg', { viewBox: '0 0 1280 216', preserveAspectRatio: 'none', class: 'tr-flag-svg' },
-        ...checks
+        ...checks,
+        svgEl('line', { x1: 0, y1: 0, x2: 1280, y2: 0, stroke: '#facc15', 'stroke-width': 8 })
       )
     ),
     buildCrestBadge(phaseLabel, gameLabel, 'runner', 'tr-crest-maraton')

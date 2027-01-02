@@ -11,6 +11,8 @@ def steal_ms() -> U32: 18000
 def fuzzy_vote_ms() -> U32: 15000
 def reveal_ms() -> U32: 10000
 def max_turns() -> U32: 80
+def max_turns_for(+n: U32) -> U32:
+  U.u32_min(U.u32_max(80, U32.mul(n, 6)), 200)
 
 def maraton_solo_points() -> U32: 2
 def maraton_options_points() -> U32: 1
@@ -581,7 +583,7 @@ def advance_from_reveal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: L
   +max_sc = max_player_score(players, 0)
   +p_won = U32.is_ge(max_sc, goal)
   +ig_ge = U32.is_ge(ig, goal)
-  +t_cap = U32.is_ge(turn, max_turns())
+  +t_cap = U32.is_ge(turn, max_turns_for(U.players_count(players)))
   +done = Bool.or(Bool.or(p_won, ig_ge), t_cap)
   +ig_won = Bool.and(ig_ge, U.bool_not(p_won))
   +kv_end = U.kv_set(kv, "ignorancia_won", U.pick_str(ig_won, "1", "0"))
