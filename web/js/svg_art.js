@@ -86,7 +86,7 @@ export function buildGameLogoSvg(gid, lang = 'en', compact = false) {
       c1: '#fef08a', c2: '#facc15', c3: '#f97316', ink: '#0a0a0a', shadow: '#0284c7',
       bg: () => [
         svgEl('polygon', { points: '14,48 52,20 74,34 114,8 148,26 196,4 236,24 294,6 322,28 372,10 384,36 410,50 372,72 350,86 298,74 256,92 204,76 150,90 108,74 58,86 42,64', fill: '#22d3ee', stroke: '#0a0a0a', 'stroke-width': 4, 'stroke-linejoin': 'miter' }),
-        svgEl('path', { d: 'M30,82 L106,14 M314,82 L390,14', stroke: '#f43f5e', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.72 })
+        svgEl('path', { d: 'M14,72 L46,34 M374,72 L406,34', stroke: '#f43f5e', 'stroke-width': 4.5, 'stroke-linecap': 'round', opacity: 0.78 })
       ]
     },
     vibe_scale: {
@@ -94,7 +94,7 @@ export function buildGameLogoSvg(gid, lang = 'en', compact = false) {
       font: "'Boogaloo', sans-serif", szEn: 56, szEs: 42, tilt: 0,
       c1: '#a7f3d0', c2: '#2dd4bf', c3: '#d4ff3f', ink: '#0f172a', shadow: '#042f2e',
       bg: () => [
-        svgEl('path', { d: 'M46,78 A164,62 0 0 1 374,78', fill: '#0f2f36', stroke: '#0f172a', 'stroke-width': 5 }),
+        svgEl('path', { d: 'M46,78 A164,62 0 0 1 374,78', fill: '#134e4a', stroke: '#f4f7f2', 'stroke-width': 2.6 }),
         svgEl('path', { d: 'M72,72 A138,48 0 0 1 178,28', fill: 'none', stroke: '#f04e23', 'stroke-width': 9 }),
         svgEl('path', { d: 'M182,27 A138,48 0 0 1 242,27', fill: 'none', stroke: '#facc15', 'stroke-width': 9 }),
         svgEl('path', { d: 'M246,28 A138,48 0 0 1 348,72', fill: 'none', stroke: '#22c55e', 'stroke-width': 9 })
@@ -104,27 +104,34 @@ export function buildGameLogoSvg(gid, lang = 'en', compact = false) {
       en: 'SLIDE SABOTAGE', es: 'SABOTAJE DIAPOS',
       font: "'Archivo Black', sans-serif", szEn: 36, szEs: 36, tilt: -1,
       c1: '#ffffff', c2: '#bae6fd', c3: '#38bdf8', ink: '#0f172a', shadow: '#1e293b',
-      bg: () => [
-        svgEl('polygon', { points: '24,18 398,10 388,82 14,88', fill: '#0f172a', stroke: '#38bdf8', 'stroke-width': 3.5 }),
-        svgEl('rect', { x: 30, y: 12, width: 66, height: 18, rx: 4, fill: '#ef4444' }),
-        svgEl('text', { x: 63, y: 25, 'text-anchor': 'middle', 'font-family': "'Space Mono', monospace", 'font-size': 10, 'font-weight': 700, fill: '#fff' }, isEs ? 'EN VIVO' : 'ON AIR'),
-        svgEl('polygon', { points: '356,14 374,14 362,40 378,40 344,76 352,48 338,48', fill: '#facc15', opacity: 0.9 })
-      ]
+      bg: () => {
+        const elems = [
+          svgEl('polygon', { points: '24,18 398,10 388,82 14,88', fill: '#0f172a', stroke: '#38bdf8', 'stroke-width': 3.5 }),
+          svgEl('polygon', { points: '356,14 374,14 362,40 378,40 344,76 352,48 338,48', fill: '#facc15', opacity: 0.9 })
+        ];
+        if (!compact) {
+          elems.push(
+            svgEl('rect', { x: 28, y: 8, width: 78, height: 22, rx: 5, fill: '#ef4444' }),
+            svgEl('text', { x: 67, y: 23, 'text-anchor': 'middle', 'font-family': "'Space Mono', monospace", 'font-size': 12, 'font-weight': 700, fill: '#fff' }, isEs ? 'EN VIVO' : 'ON AIR')
+          );
+        }
+        return elems;
+      }
     },
     clue_babble: {
       en: 'CLUE BABBLE', es: 'CHARLA DE PISTAS',
       font: "'Patrick Hand', cursive", szEn: 52, szEs: 40, tilt: 1.5,
       c1: '#fffbeb', c2: '#fde68a', c3: '#fb923c', ink: '#292524', shadow: '#78350f',
       bg: () => [
-        svgEl('rect', { x: 24, y: 16, width: 170, height: 64, rx: 8, fill: '#fef3c7', stroke: '#292524', 'stroke-width': 3.5, transform: 'rotate(-2 109 48)' }),
-        svgEl('rect', { x: 198, y: 14, width: 196, height: 64, rx: 8, fill: '#ccfbf1', stroke: '#292524', 'stroke-width': 3.5, transform: 'rotate(1.8 296 46)' }),
+        svgEl('rect', { x: 24, y: 16, width: 170, height: 64, rx: 8, fill: '#fde68a', stroke: '#292524', 'stroke-width': 3.5, transform: 'rotate(-2 109 48)' }),
+        svgEl('rect', { x: 198, y: 14, width: 196, height: 64, rx: 8, fill: '#99f6e4', stroke: '#292524', 'stroke-width': 3.5, transform: 'rotate(1.8 296 46)' }),
         svgEl('circle', { cx: 44, cy: 26, r: 6, fill: '#ef4444', stroke: '#292524', 'stroke-width': 2 }),
         svgEl('circle', { cx: 374, cy: 24, r: 6, fill: '#f59e0b', stroke: '#292524', 'stroke-width': 2 })
       ]
     },
     flea_market: {
       en: 'FLEA MARKET', es: 'MERCADO LOCO',
-      font: "'Rye', serif", szEn: 36, szEs: 36, tilt: 0,
+      font: "'Rye', serif", szEn: 38, szEs: 36, tilt: 0, sw: 6.2,
       c1: '#fffbeb', c2: '#fcd34d', c3: '#f59e0b', ink: '#450a0a', shadow: '#2d0606',
       bg: () => [
         svgEl('polygon', { points: '8,28 38,48 8,70 42,70 42,28', fill: '#991b1b', stroke: '#fde047', 'stroke-width': 2 }),
@@ -155,7 +162,7 @@ export function buildGameLogoSvg(gid, lang = 'en', compact = false) {
     },
     chores_from_hell: {
       en: 'CHORES FROM HELL', es: 'TAREAS DEL CAOS',
-      font: "'Emilys Candy', serif", szEn: 33, szEs: 36, tilt: -1,
+      font: "'Emilys Candy', serif", szEn: 36, szEs: 36, tilt: -1, sw: 6.2,
       c1: '#fef08a', c2: '#fb923c', c3: '#ef4444', ink: '#290d0a', shadow: '#1c0605',
       bg: () => [
         svgEl('path', { d: 'M140,26 L124,4 L162,18 Z M280,26 L296,4 L258,18 Z', fill: '#dc2626', stroke: '#290d0a', 'stroke-width': 3 }),
@@ -166,7 +173,7 @@ export function buildGameLogoSvg(gid, lang = 'en', compact = false) {
     },
     dream_deck: {
       en: 'DREAM DECK', es: 'BARAJA DE SUEÑOS',
-      font: "'Cinzel Decorative', serif", szEn: 38, szEs: 29, tilt: 0,
+      font: "'Cinzel Decorative', serif", szEn: 41, szEs: 29, tilt: 0, sw: 6.2,
       c1: '#fefce8', c2: '#f5d061', c3: '#d4a24c', ink: '#140b2e', shadow: '#090418',
       bg: () => [
         svgEl('ellipse', { cx: 210, cy: 48, rx: 188, ry: 36, fill: '#1e1042', stroke: '#e8b954', 'stroke-width': 3 }),
@@ -205,7 +212,8 @@ export function buildGameLogoSvg(gid, lang = 'en', compact = false) {
   const spec = SPECS[gid] || SPECS.quip_clash;
   const label = spec.en;
   const fontSize = spec.szEn;
-  const textY = gid === 'maraton' ? 51 : 63;
+  const textY = gid === 'maraton' ? 54 : 63;
+  const strokeW = spec.sw || 5.5;
   const transform = spec.tilt ? `rotate(${spec.tilt} 210 48)` : null;
   const nodes = [
     svgEl('defs', null,
@@ -236,7 +244,7 @@ export function buildGameLogoSvg(gid, lang = 'en', compact = false) {
         'letter-spacing': 1,
         fill: `url(#${g})`,
         stroke: spec.ink,
-        'stroke-width': 5.5,
+        'stroke-width': strokeW,
         'paint-order': 'stroke',
         'stroke-linejoin': 'round'
       }, label)

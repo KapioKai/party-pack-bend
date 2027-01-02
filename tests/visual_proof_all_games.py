@@ -507,7 +507,8 @@ def main() -> int:
                     val = int(mx * (0.25 + 0.25 * (idx % 3)))
                     api.action(room1, pl, "guess", {"value": val})
             wait_phase(tv1, "vibe_scale", "reveal")
-            tv1.wait_for_timeout(1400)
+            tv1.wait_for_function("() => !document.getElementById('tv-stage-transition')?.children.length && document.querySelector('#stage-main > *') && getComputedStyle(document.querySelector('#stage-main > *')).opacity === '1'", timeout=6000)
+            tv1.wait_for_timeout(900)
             h4 = ART / "ui_hero_vibe.png"
             tv1.screenshot(path=str(h4))
             classic_tiles.append(("04 Vibe Scale — Reveal", h4))
@@ -701,7 +702,8 @@ def main() -> int:
             sv = api.state(room2, "player", ana2["player_id"])["view"]
             if sv.get("selfish_task"):
                 api.action(room2, ana2, "do_selfish", {"task_id": sv["selfish_task"]["id"]})
-            tv2.wait_for_timeout(1100)
+            tv2.wait_for_function("() => !document.getElementById('tv-stage-transition')?.children.length && !!document.getElementById('ch-thermo-wrap') && getComputedStyle(document.querySelector('#stage-main > *')).opacity === '1'", timeout=6000)
+            tv2.wait_for_timeout(500)
             h10 = ART / "ui_hero_chores.png"
             tv2.screenshot(path=str(h10))
             orig_tiles.append(("10 Chores — Chaos Alarm", h10))

@@ -711,6 +711,11 @@ export const I18N = {
     vipSwipeChannels: 'Swipe channels',
     prevChannel: 'Previous game',
     nextChannel: 'Next game',
+    vipOptionsTitle: 'Match options',
+    vipAllGamesBtn: 'All 12 games',
+    vipOnTvLabel: 'On TV',
+    vipVoteWinSub: 'Vote leader · {n} votes',
+    vipVoteLiveChip: 'Live Vote',
     maratonClearSaveBtn: 'Discard Save',
     maratonStepBurst: '+{n} KM',
     maratonIgnoBurst: 'La Ignorancia +{n} KM'
@@ -1295,7 +1300,12 @@ export const I18N = {
     maratonIgnoBurst: 'La Ignorancia +{n} KM',
     vipSwipeChannels: 'Desliza canales',
     prevChannel: 'Juego anterior',
-    nextChannel: 'Siguiente juego'
+    nextChannel: 'Siguiente juego',
+    vipOptionsTitle: 'Opciones de partida',
+    vipAllGamesBtn: 'Ver los 12 juegos',
+    vipOnTvLabel: 'En la TV',
+    vipVoteWinSub: 'Ganó la votación · {n} votos',
+    vipVoteLiveChip: 'Votación abierta'
   }
 };
 
