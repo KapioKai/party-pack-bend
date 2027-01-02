@@ -1671,3 +1671,80 @@ def dream_deck_spectator_ok() -> Bool:
 
 law dream_deck_spectator_omits_hand:
   {dream_deck_spectator_ok() == True{} : Bool}
+
+# --- 26. v9.6 Party Atmosphere, Avatar Picker & Live Emotes Laws ---
+
+def set_avatar_pair_ok(p1: T.Player, p2: T.Player) -> Bool:
+  match p1 p2:
+    case T.PlayerRec{id1, _, _, av1, col1, _, vip1} T.PlayerRec{id2, _, _, av2, col2, _, vip2}:
+      L.bool_and_lazy(String.eq(id1, "p1"), _ =>
+      L.bool_and_lazy(String.eq(av1, "fox"), _ =>
+      L.bool_and_lazy(String.eq(col1, "#ff5e7e"), _ =>
+      L.bool_and_lazy(vip1, _ =>
+      L.bool_and_lazy(String.eq(id2, "p2"), _ =>
+      L.bool_and_lazy(String.eq(av2, Eng.avatar_for(5)), _ =>
+      L.bool_and_lazy(String.eq(col2, Eng.color_for(7)), _ =>
+      Bool.not(vip2))))))))
+
+def set_avatar_only_caller_ok() -> Bool:
+  +ps = sample_players_2()
+  +ps1 = Eng.update_player_avatar(ps, "p2", 5, 7, True{}, True{})
+  p1 = U.list_get_u32(T.Player, ps1, 0, T.PlayerRec{"", "", "", "", "", 0, False{}})
+  p2 = U.list_get_u32(T.Player, ps1, 1, T.PlayerRec{"", "", "", "", "", 0, False{}})
+  set_avatar_pair_ok(p1, p2)
+
+law set_avatar_updates_only_caller_in_lobby:
+  {set_avatar_only_caller_ok() == True{} : Bool}
+
+def lobby_emote_caps_ok() -> Bool:
+  +e0 = {Nil{} : List<&2, T.VoteRec>}
+  +e1 = Eng.push_lobby_emote(e0, "p1", 1, "honk")
+  +e2 = Eng.push_lobby_emote(e1, "p2", 2, "popcorn")
+  +e3 = Eng.push_lobby_emote(e2, "p1", 3, "applause")
+  +e4 = Eng.push_lobby_emote(e3, "p2", 4, "confetti")
+  +e5 = Eng.push_lobby_emote(e4, "p1", 5, "honk")
+  +e6 = Eng.push_lobby_emote(e5, "p2", 6, "popcorn")
+  +e7 = Eng.push_lobby_emote(e6, "p1", 7, "applause")
+  +e8 = Eng.push_lobby_emote(e7, "p2", 8, "confetti")
+  +e9 = Eng.push_lobby_emote(e8, "p1", 9, "honk")
+  L.bool_and_lazy(String.eq(Eng.normalize_emote_kind("  HONK "), "honk"), _ =>
+  L.bool_and_lazy(String.eq(Eng.normalize_emote_kind("popcorn"), "popcorn"), _ =>
+  L.bool_and_lazy(String.eq(Eng.normalize_emote_kind("applause"), "applause"), _ =>
+  L.bool_and_lazy(String.eq(Eng.normalize_emote_kind("confetti"), "confetti"), _ =>
+  L.bool_and_lazy(String.eq(Eng.normalize_emote_kind("airhorn_bad"), ""), _ =>
+  L.bool_and_lazy(U32.is_eq(U.list_len_u32(T.VoteRec, e9), 8), _ =>
+  U32.is_eq(U.list_len_u32(T.VoteRec, e4), 4)))))))
+
+law lobby_emote_caps_at_eight_and_validates:
+  {lobby_emote_caps_ok() == True{} : Bool}
+
+def lobby_emote_phase_ok() -> Bool:
+  L.bool_and_lazy(Eng.emote_allowed_phase("lobby"), _ =>
+  L.bool_and_lazy(Eng.emote_allowed_phase("gameover"), _ =>
+  L.bool_and_lazy(Bool.not(Eng.emote_allowed_phase("write")), _ =>
+  L.bool_and_lazy(Bool.not(Eng.emote_allowed_phase("vote")), _ =>
+  Bool.not(Eng.emote_allowed_phase("reveal"))))))
+
+law lobby_emote_allowed_lobby_and_gameover_only:
+  {lobby_emote_phase_ok() == True{} : Bool}
+
+def head_is_promoted_p2(+cnt: U32, head: T.Player) -> Bool:
+  match head:
+    case T.PlayerRec{id, _, _, _, _, _, vip}:
+      L.bool_and_lazy(U32.is_eq(cnt, 2), _ =>
+      L.bool_and_lazy(String.eq(id, "p2"), _ =>
+      vip))
+
+def leave_lobby_repromotes_3p_ok() -> Bool:
+  +ps3 = {[
+    T.PlayerRec{"p1", "Ana", "t1", "fox", "#111111", 0, True{}},
+    T.PlayerRec{"p2", "Leo", "t2", "owl", "#222222", 0, False{}},
+    T.PlayerRec{"p3", "Mia", "t3", "cat", "#333333", 0, False{}}
+  ] : List<&2, T.Player>}
+  +res = Eng.leave_player_from_lobby(ps3, "p1")
+  head = U.list_get_u32(T.Player, res, 0, T.PlayerRec{"", "", "", "", "", 0, False{}})
+  head_is_promoted_p2(U.players_count(res), head)
+
+law leave_lobby_repromotes_vip_deterministically:
+  {leave_lobby_repromotes_3p_ok() == True{} : Bool}
+

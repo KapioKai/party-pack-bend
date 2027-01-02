@@ -2820,6 +2820,99 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def verify_lobby_avatar_and_emotes(api: ApiClient) -> None:
+    log("Testing v9.6 set_avatar & lobby_emote endpoints...")
+    room = api.create_room("en")
+    j1 = api.join_player(room, "Ava")
+    j2 = api.join_player(room, "Ben")
+    j3 = api.join_player(room, "Cid")
+    j4 = api.join_player(room, "Dia")
+    p1 = SimPlayer(name="Ava", player_id=str(j1["player_id"]), token=str(j1["token"]), is_vip=bool(j1["is_vip"]))
+    p2 = SimPlayer(name="Ben", player_id=str(j2["player_id"]), token=str(j2["token"]), is_vip=bool(j2["is_vip"]))
+    p3 = SimPlayer(name="Cid", player_id=str(j3["player_id"]), token=str(j3["token"]), is_vip=bool(j3["is_vip"]))
+    p4 = SimPlayer(name="Dia", player_id=str(j4["player_id"]), token=str(j4["token"]), is_vip=bool(j4["is_vip"]))
+
+    before, _ = api.get_state(room, role="tv")
+    p1_before = next(p for p in before["players"] if p["id"] == p1.player_id)
+    api.action(room, p2.player_id, p2.token, "set_avatar", {"avatar": 5, "color": 7})
+    after_av, _ = api.get_state(room, role="tv")
+    p1_after = next(p for p in after_av["players"] if p["id"] == p1.player_id)
+    p2_after = next(p for p in after_av["players"] if p["id"] == p2.player_id)
+    if p2_after.get("avatar") != "dino" or p2_after.get("color") != "#4ade80":
+        raise VerificationError(f"set_avatar failed to update p2: {p2_after}")
+    if p1_after.get("avatar") != p1_before.get("avatar") or p1_after.get("color") != p1_before.get("color"):
+        raise VerificationError(f"set_avatar modified non-caller p1: {p1_before} -> {p1_after}")
+
+    # Valid emotes: monotonic emote_seq + cap at 8 after 10 sends
+    kinds = ["honk", "popcorn", "applause", "confetti"]
+    prev_seq = int(after_av.get("emote_seq", 0))
+    for i in range(10):
+        api.action(room, p2.player_id if i % 2 else p1.player_id, p2.token if i % 2 else p1.token, "lobby_emote", {"kind": kinds[i % 4]})
+        st_e, _ = api.get_state(room, role="tv")
+        cur_seq = int(st_e.get("emote_seq", 0))
+        if cur_seq <= prev_seq:
+            raise VerificationError(f"Expected monotonic emote_seq > {prev_seq}, got {cur_seq}")
+        prev_seq = cur_seq
+    st_cap, _ = api.get_state(room, role="tv")
+    emotes_list = st_cap.get("emotes", [])
+    if len(emotes_list) != 8:
+        raise VerificationError(f"Expected emotes capped at 8, got {len(emotes_list)}")
+
+    # Invalid emote kind -> 400 INVALID_EMOTE
+    bad_code, bad_body, bad_raw = api.request(
+        "POST",
+        "/api/action",
+        {"room": room, "player_id": p1.player_id, "token": p1.token, "kind": "lobby_emote", "payload": {"kind": "laser_bad"}},
+    )
+    if bad_code != 400 or not isinstance(bad_body, dict) or bad_body.get("error") != "INVALID_EMOTE":
+        raise VerificationError(f"Expected 400 INVALID_EMOTE, got {bad_code}: {bad_raw}")
+
+    # Start quip_clash (write phase): set_avatar & lobby_emote rejected with 400
+    api.action(room, p1.player_id, p1.token, "select_game", {"game": "quip_clash"})
+    api.action(room, p1.player_id, p1.token, "start_game", {"game": "quip_clash"})
+    api.action(room, p1.player_id, p1.token, "skip_tutorial", {})
+    st_w, _ = api.get_state(room, role="tv")
+    if st_w.get("phase") != "write":
+        raise VerificationError(f"Expected write phase, got {st_w.get('phase')}")
+    av_code, av_body, av_raw = api.request(
+        "POST",
+        "/api/action",
+        {"room": room, "player_id": p2.player_id, "token": p2.token, "kind": "set_avatar", "payload": {"avatar": 1}},
+    )
+    if av_code != 400 or not isinstance(av_body, dict) or av_body.get("error") != "NOT_IN_LOBBY":
+        raise VerificationError(f"Expected 400 NOT_IN_LOBBY, got {av_code}: {av_raw}")
+    em_code, em_body, em_raw = api.request(
+        "POST",
+        "/api/action",
+        {"room": room, "player_id": p2.player_id, "token": p2.token, "kind": "lobby_emote", "payload": {"kind": "honk"}},
+    )
+    if em_code != 400 or not isinstance(em_body, dict) or em_body.get("error") != "EMOTE_PHASE_CLOSED":
+        raise VerificationError(f"Expected 400 EMOTE_PHASE_CLOSED, got {em_code}: {em_raw}")
+
+    # Fast-forward to gameover via skip_timer, then confirm lobby_emote succeeds
+    for _ in range(40):
+        st_cur, _ = api.get_state(room, role="tv")
+        if st_cur.get("phase") == "gameover":
+            break
+        api.action(room, p1.player_id, p1.token, "skip_timer", {})
+    st_go, _ = api.get_state(room, role="tv")
+    if st_go.get("phase") != "gameover":
+        raise VerificationError(f"Failed to reach gameover via skip_timer (stuck at {st_go.get('phase')})")
+    go_seq_before = int(st_go.get("emote_seq", 0))
+    go_code, go_body, go_raw = api.request(
+        "POST",
+        "/api/action",
+        {"room": room, "player_id": p3.player_id, "token": p3.token, "kind": "lobby_emote", "payload": {"kind": "confetti"}},
+    )
+    if go_code != 200 or not isinstance(go_body, dict) or not go_body.get("ok"):
+        raise VerificationError(f"Expected 200 lobby_emote on gameover, got {go_code}: {go_raw}")
+    st_go2, _ = api.get_state(room, role="tv")
+    if int(st_go2.get("emote_seq", 0)) <= go_seq_before:
+        raise VerificationError(f"Expected emote_seq increment on gameover: {go_seq_before} -> {st_go2.get('emote_seq')}")
+    _ = p4
+    log("PASS v9.6 set_avatar & lobby_emote (caller-only, NOT_IN_LOBBY, monotonic seq, cap 8, INVALID_EMOTE, EMOTE_PHASE_CLOSED, gameover allowed)")
+
+
 def main() -> int:
     args = parse_args()
     run_wave1 = args.wave1
@@ -2864,6 +2957,7 @@ def main() -> int:
 
         if run_all and not run_browser:
             verify_32_player_scaling(api)
+            verify_lobby_avatar_and_emotes(api)
 
         if run_browser:
             run_browser_tests(base_url, api)

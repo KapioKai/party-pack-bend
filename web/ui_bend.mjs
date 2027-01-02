@@ -4350,7 +4350,7 @@ function $types_default_room_config() {
 }
 
 function $types_default_room_meta() {
-  return {$: "RMeta", "played_mask": 0, "tutorial_active": false, "tutorial_ms": 0, "paused": false, "pause_votes": {$: "Nil"}, "tv_hub_view": "shelf", "tv_preview_game": "", "tv_drawer_mode": "auto", "game_vote_open": false, "game_votes": {$: "Nil"}};
+  return {$: "RMeta", "played_mask": 0, "tutorial_active": false, "tutorial_ms": 0, "paused": false, "pause_votes": {$: "Nil"}, "tv_hub_view": "shelf", "tv_preview_game": "", "tv_drawer_mode": "auto", "game_vote_open": false, "game_votes": {$: "Nil"}, "emote_seq": 0, "emotes": {$: "Nil"}};
 }
 
 function $types_lang_to_str(_lang_0) {

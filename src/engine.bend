@@ -92,43 +92,51 @@ def pause_majority_needed(+player_count: U32) -> U32:
 
 def meta_played_mask(m: T.RoomMeta) -> U32:
   match m:
-    case T.RMeta{pm, _, _, _, _, _, _, _, _, _}: pm
+    case T.RMeta{pm, _, _, _, _, _, _, _, _, _, _, _}: pm
 
 def meta_tutorial_active(m: T.RoomMeta) -> Bool:
   match m:
-    case T.RMeta{_, ta, _, _, _, _, _, _, _, _}: ta
+    case T.RMeta{_, ta, _, _, _, _, _, _, _, _, _, _}: ta
 
 def meta_tutorial_ms(m: T.RoomMeta) -> U32:
   match m:
-    case T.RMeta{_, _, tms, _, _, _, _, _, _, _}: tms
+    case T.RMeta{_, _, tms, _, _, _, _, _, _, _, _, _}: tms
 
 def meta_paused(m: T.RoomMeta) -> Bool:
   match m:
-    case T.RMeta{_, _, _, pz, _, _, _, _, _, _}: pz
+    case T.RMeta{_, _, _, pz, _, _, _, _, _, _, _, _}: pz
 
 def meta_pause_votes(m: T.RoomMeta) -> List<&2, String>:
   match m:
-    case T.RMeta{_, _, _, _, pv, _, _, _, _, _}: pv
+    case T.RMeta{_, _, _, _, pv, _, _, _, _, _, _, _}: pv
 
 def meta_tv_hub_view(m: T.RoomMeta) -> String:
   match m:
-    case T.RMeta{_, _, _, _, _, hv, _, _, _, _}: MS.normalize_hub_view(hv)
+    case T.RMeta{_, _, _, _, _, hv, _, _, _, _, _, _}: MS.normalize_hub_view(hv)
 
 def meta_tv_preview_game(m: T.RoomMeta) -> String:
   match m:
-    case T.RMeta{_, _, _, _, _, _, pg, _, _, _}: pg
+    case T.RMeta{_, _, _, _, _, _, pg, _, _, _, _, _}: pg
 
 def meta_tv_drawer_mode(m: T.RoomMeta) -> String:
   match m:
-    case T.RMeta{_, _, _, _, _, _, _, dm, _, _}: MS.normalize_drawer_mode(dm)
+    case T.RMeta{_, _, _, _, _, _, _, dm, _, _, _, _}: MS.normalize_drawer_mode(dm)
 
 def meta_game_vote_open(m: T.RoomMeta) -> Bool:
   match m:
-    case T.RMeta{_, _, _, _, _, _, _, _, vo, _}: vo
+    case T.RMeta{_, _, _, _, _, _, _, _, vo, _, _, _}: vo
 
 def meta_game_votes(m: T.RoomMeta) -> List<&2, T.VoteRec>:
   match m:
-    case T.RMeta{_, _, _, _, _, _, _, _, _, gv}: gv
+    case T.RMeta{_, _, _, _, _, _, _, _, _, gv, _, _}: gv
+
+def meta_emote_seq(m: T.RoomMeta) -> U32:
+  match m:
+    case T.RMeta{_, _, _, _, _, _, _, _, _, _, es, _}: es
+
+def meta_emotes(m: T.RoomMeta) -> List<&2, T.VoteRec>:
+  match m:
+    case T.RMeta{_, _, _, _, _, _, _, _, _, _, _, em}: em
 
 # --- Lobby game voting helpers (pure, exported for LAWS.bend) ---
 def all_game_id_strs() -> List<&2, String>:
@@ -563,6 +571,68 @@ def color_for_go(m: U32) -> String:
 def color_for(+idx: U32) -> String:
   color_for_go(U32.mod(idx, 32))
 
+# --- v9.6 Avatar picker & live lobby/gameover emote helpers (pure, exported for LAWS.bend) ---
+def player_color_of(mp: Maybe<&2, T.Player>) -> String:
+  match mp:
+    case None{}: "#f04e23"
+    case Some{T.PlayerRec{_, _, _, _, col, _, _}}: col
+
+def find_player_color(players: List<&2, T.Player>, pid: String) -> String:
+  player_color_of(U.find_player(players, pid))
+
+def normalize_emote_kind(raw: String) -> String:
+  +s = String.to_lower(String.trim(raw))
+  U.if_lazy(String, String.eq(s, "honk"),
+    _ => "honk",
+    _ => U.if_lazy(String, String.eq(s, "popcorn"),
+      _ => "popcorn",
+      _ => U.if_lazy(String, String.eq(s, "applause"),
+        _ => "applause",
+        _ => U.if_lazy(String, String.eq(s, "confetti"),
+          _ => "confetti",
+          _ => ""))))
+
+def push_lobby_emote(emotes: List<&2, T.VoteRec>, pid: String, seq: U32, kind: String) -> List<&2, T.VoteRec>:
+  U.list_take_u32(T.VoteRec, Con{T.VoteItem{pid, seq, kind, 0}, emotes}, 8)
+
+def emote_allowed_phase(+ph: String) -> Bool:
+  U.bool_or_lazy(String.eq(ph, "lobby"), _ => String.eq(ph, "gameover"))
+
+def emotes_json_go(emotes: List<&2, T.VoteRec>, +players: List<&2, T.Player>) -> List<&2, String>:
+  match emotes:
+    case Nil{}: Nil{}
+    case Con{T.VoteItem{+pid, seq, kind, _}, t}:
+      nm = U.player_name(players, pid)
+      col = find_player_color(players, pid)
+      item = J.obj([
+        J.field_u32("seq", seq),
+        J.field_str("player_id", pid),
+        J.field_str("name", nm),
+        J.field_str("color", col),
+        J.field_str("kind", kind)
+      ])
+      Con{item, emotes_json_go(t, players)}
+
+def emotes_json(emotes: List<&2, T.VoteRec>, players: List<&2, T.Player>) -> String:
+  J.arr(emotes_json_go(emotes, players))
+
+def update_one_player_avatar(p: T.Player, +av_idx: U32, +col_idx: U32, +has_av: Bool, +has_col: Bool, eq: Bool) -> T.Player:
+  match p eq:
+    case T.PlayerRec{id, nm, tok, av, col, sc, vip} True{}:
+      nav = U.pick_str(has_av, avatar_for(av_idx), av)
+      ncol = U.pick_str(has_col, color_for(col_idx), col)
+      T.PlayerRec{id, nm, tok, nav, ncol, sc, vip}
+    case pp False{}:
+      pp
+
+def update_player_avatar(players: List<&2, T.Player>, +pid: String, +av_idx: U32, +col_idx: U32, +has_av: Bool, +has_col: Bool) -> List<&2, T.Player>:
+  match players:
+    case Nil{}: Nil{}
+    case Con{T.PlayerRec{+id, nm, tok, av, col, sc, vip}, t}:
+      +p = {T.PlayerRec{id, nm, tok, av, col, sc, vip} : T.Player}
+      +updated = update_one_player_avatar(p, av_idx, col_idx, has_av, has_col, String.eq(id, pid))
+      Con{updated, update_player_avatar(t, pid, av_idx, col_idx, has_av, has_col)}
+
 # --- Room lookup & update helpers ---
 def find_room_if(r: T.Room, rest: Unit -> Maybe<&2, T.Room>, eq: Bool) -> Maybe<&2, T.Room>:
   match eq:
@@ -720,6 +790,8 @@ def state_full_json(r: T.Room, is_tv: Bool, +viewer_id: String, +cpacks: List<&2
         J.field("lobby_ctrl", lobby_ctrl_json(meta, sg, viewer_id)),
         J.field("maraton_save", MS.latest_save_summary_json(msaves)),
         J.field("room_config", room_config_json(cfg, cpacks, lang, pcnt)),
+        J.field_u32("emote_seq", meta_emote_seq(meta)),
+        J.field("emotes", emotes_json(meta_emotes(meta), ps)),
         J.field("players", J.arr(players_json_go(ps, ag, gs, ph, 0, mid, tc))),
         J.field("view", view)
       ])
@@ -944,7 +1016,7 @@ def finish_start_game(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpa
       +show_tut = should_show_tutorial(played_mask, target, cfg_skip_tutorials(cfg))
       +new_mask = U32.or(played_mask, game_bit(target))
       +tut_ms = U.pick_u32(show_tut, tutorial_total_ms_const(), 0)
-      +nmeta = {T.RMeta{new_mask, show_tut, tut_ms, False{}, Nil{}, meta_tv_hub_view(old_meta), "", meta_tv_drawer_mode(old_meta), False{}, Nil{}} : T.RoomMeta}
+      +nmeta = {T.RMeta{new_mask, show_tut, tut_ms, False{}, Nil{}, meta_tv_hub_view(old_meta), "", meta_tv_drawer_mode(old_meta), False{}, Nil{}, meta_emote_seq(old_meta), Nil{}} : T.RoomMeta}
       nr = {T.RoomRec{code, nver, lang, target, target, nph, nrd, ntr, ntm, ntt, reset_ps, ngs, nsd, np, cfg, nmeta} : T.Room}
       (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -980,7 +1052,7 @@ def apply_lobby_remote(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cp
   nsg = U.if_lazy(T.GameId, Bool.and(has_focus, not_lobby(fg_id)),
     _ => fg_id,
     _ => sg)
-  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), meta_paused(meta), meta_pause_votes(meta), nview, nprev, ndrawer, meta_game_vote_open(meta), meta_game_votes(meta)} : T.RoomMeta}
+  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), meta_paused(meta), meta_pause_votes(meta), nview, nprev, ndrawer, meta_game_vote_open(meta), meta_game_votes(meta), meta_emote_seq(meta), meta_emotes(meta)} : T.RoomMeta}
   nr = {T.RoomRec{code, nver, lang, nsg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -999,7 +1071,7 @@ def apply_toggle_game_vote(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32
     _ => U.bool_not(cur_open))
   +next_votes = U.pick_a(List<&2, T.VoteRec>, next_open, meta_game_votes(meta), Nil{})
   +next_view = MS.vote_hub_view_for_open(next_open)
-  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), meta_paused(meta), meta_pause_votes(meta), next_view, "", meta_tv_drawer_mode(meta), next_open, next_votes} : T.RoomMeta}
+  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), meta_paused(meta), meta_pause_votes(meta), next_view, "", meta_tv_drawer_mode(meta), next_open, next_votes, meta_emote_seq(meta), meta_emotes(meta)} : T.RoomMeta}
   nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -1016,7 +1088,7 @@ def apply_vote_game(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpack
   +lead_str = leading_game(nvotes, T.game_id_to_str(sg))
   +lead_gid = T.game_id_from_str(lead_str)
   +nsg = U.if_lazy(T.GameId, not_lobby(lead_gid), _ => lead_gid, _ => sg)
-  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), meta_paused(meta), meta_pause_votes(meta), meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), True{}, nvotes} : T.RoomMeta}
+  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), meta_paused(meta), meta_pause_votes(meta), meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), True{}, nvotes, meta_emote_seq(meta), meta_emotes(meta)} : T.RoomMeta}
   nr = {T.RoomRec{code, nver, lang, nsg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -1039,7 +1111,7 @@ def finish_resume_maraton(rooms: List<&2, T.Room>, bank: T.PromptBank, nseed: U3
     case T.GInit{ngs, nph, nrd, ntr, ntm, ntt, nsd}:
       +nver = U32.add(ver, 1)
       +new_mask = U32.or(meta_played_mask(old_meta), game_bit(T.G_Maraton{}))
-      +nmeta = {T.RMeta{new_mask, False{}, 0, False{}, Nil{}, meta_tv_hub_view(old_meta), "", meta_tv_drawer_mode(old_meta), False{}, Nil{}} : T.RoomMeta}
+      +nmeta = {T.RMeta{new_mask, False{}, 0, False{}, Nil{}, meta_tv_hub_view(old_meta), "", meta_tv_drawer_mode(old_meta), False{}, Nil{}, meta_emote_seq(old_meta), Nil{}} : T.RoomMeta}
       nr = {T.RoomRec{code, nver, lang, T.G_Maraton{}, T.G_Maraton{}, nph, nrd, ntr, ntm, ntt, nps, ngs, nsd, np, cfg, nmeta} : T.Room}
       (T.SState{replace_room(rooms, code, nr), bank, nseed, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -1154,7 +1226,7 @@ def action_start_game(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, 
 
 def apply_back_lobby(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, msaves: List<&2, T.MaratonSave>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ps: List<&2, T.Player>, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta) -> T.ServerState & String:
   +nver = U32.add(ver, 1)
-  +nmeta = {T.RMeta{meta_played_mask(meta), False{}, 0, False{}, Nil{}, "shelf", "", meta_tv_drawer_mode(meta), False{}, Nil{}} : T.RoomMeta}
+  +nmeta = {T.RMeta{meta_played_mask(meta), False{}, 0, False{}, Nil{}, "shelf", "", meta_tv_drawer_mode(meta), False{}, Nil{}, meta_emote_seq(meta), Nil{}} : T.RoomMeta}
   nr = {T.RoomRec{code, nver, lang, sg, T.G_Lobby{}, "lobby", 0, 0, 0, 0, ps, T.GS_Lobby{}, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -1171,7 +1243,7 @@ def run_game_action(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpack
 
 def apply_clear_tutorial(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, msaves: List<&2, T.MaratonSave>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta) -> T.ServerState & String:
   +nver = U32.add(ver, 1)
-  +nmeta = {T.RMeta{meta_played_mask(meta), False{}, 0, meta_paused(meta), meta_pause_votes(meta), meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), meta_game_vote_open(meta), meta_game_votes(meta)} : T.RoomMeta}
+  +nmeta = {T.RMeta{meta_played_mask(meta), False{}, 0, meta_paused(meta), meta_pause_votes(meta), meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), meta_game_vote_open(meta), meta_game_votes(meta), meta_emote_seq(meta), meta_emotes(meta)} : T.RoomMeta}
   nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -1187,7 +1259,7 @@ def action_skip_tutorial(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U3
 
 def apply_toggle_pause_immediate(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, msaves: List<&2, T.MaratonSave>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta) -> T.ServerState & String:
   +nver = U32.add(ver, 1)
-  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), U.bool_not(meta_paused(meta)), Nil{}, meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), meta_game_vote_open(meta), meta_game_votes(meta)} : T.RoomMeta}
+  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), U.bool_not(meta_paused(meta)), Nil{}, meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), meta_game_vote_open(meta), meta_game_votes(meta), meta_emote_seq(meta), meta_emotes(meta)} : T.RoomMeta}
   nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -1199,7 +1271,7 @@ def apply_toggle_pause_vote(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U3
   +cur_pz = meta_paused(meta)
   +next_pz = U.pick_a(Bool, reached, U.bool_not(cur_pz), cur_pz)
   +next_vs = U.pick_a(List<&2, String>, reached, Nil{}, votes_next)
-  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), next_pz, next_vs, meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), meta_game_vote_open(meta), meta_game_votes(meta)} : T.RoomMeta}
+  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), next_pz, next_vs, meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), meta_game_vote_open(meta), meta_game_votes(meta), meta_emote_seq(meta), meta_emotes(meta)} : T.RoomMeta}
   nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
   (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
 
@@ -1286,6 +1358,45 @@ def action_leave_room(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, 
           _ => apply_leave_lobby(rooms, bank, rng, cpacks, msaves, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, pid)),
         _ => (T.SState{rooms, bank, rng, cpacks, msaves}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Invalid player token.", "Token de jugador inválido.")))))
 
+def apply_set_avatar(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, msaves: List<&2, T.MaratonSave>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, meta: T.RoomMeta, pid: String, +payload: J.JVal) -> T.ServerState & String:
+  +has_av = J.has(payload, "avatar")
+  +has_col = J.has(payload, "color")
+  +av_idx = J.get_u32(payload, "avatar", 0)
+  +col_idx = J.get_u32(payload, "color", 0)
+  +nver = U32.add(ver, 1)
+  nps = update_player_avatar(ps, pid, av_idx, col_idx, has_av, has_col)
+  nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, nps, gs, sd, np, cfg, meta} : T.Room}
+  (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
+
+def action_set_avatar(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, +msaves: List<&2, T.MaratonSave>, r: T.Room, +pid: String, tok: String, payload: J.JVal) -> T.ServerState & String:
+  match r:
+    case T.RoomRec{code, ver, +lang, sg, ag, +ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, meta}:
+      U.if_lazy(T.ServerState & String, U.player_token_ok(ps, pid, tok),
+        _ => U.if_lazy(T.ServerState & String, String.eq(ph, "lobby"),
+          _ => apply_set_avatar(rooms, bank, rng, cpacks, msaves, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, pid, payload),
+          _ => (T.SState{rooms, bank, rng, cpacks, msaves}, H.resp_json("400 Bad Request", err_json("NOT_IN_LOBBY", U.lang_text(lang, "Avatar can only be changed in the lobby.", "Solo puedes cambiar tu estilo en la sala."))))),
+        _ => (T.SState{rooms, bank, rng, cpacks, msaves}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Invalid player token.", "Token de jugador inválido.")))))
+
+def apply_lobby_emote(rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, msaves: List<&2, T.MaratonSave>, +code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: T.GameId, ph: String, rd: U32, tr: U32, tm: U32, tt: U32, ps: List<&2, T.Player>, gs: T.GameState, sd: U32, np: U32, cfg: T.RoomConfig, +meta: T.RoomMeta, pid: String, kind: String) -> T.ServerState & String:
+  +nver = U32.add(ver, 1)
+  +nseq = U32.add(meta_emote_seq(meta), 1)
+  +nemotes = push_lobby_emote(meta_emotes(meta), pid, nseq, kind)
+  +nmeta = {T.RMeta{meta_played_mask(meta), meta_tutorial_active(meta), meta_tutorial_ms(meta), meta_paused(meta), meta_pause_votes(meta), meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), meta_game_vote_open(meta), meta_game_votes(meta), nseq, nemotes} : T.RoomMeta}
+  nr = {T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta} : T.Room}
+  (T.SState{replace_room(rooms, code, nr), bank, rng, cpacks, msaves}, H.resp_json(H.status_ok(), ok_ver_json(nver)))
+
+def action_lobby_emote(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, +msaves: List<&2, T.MaratonSave>, r: T.Room, +pid: String, tok: String, payload: J.JVal) -> T.ServerState & String:
+  match r:
+    case T.RoomRec{code, ver, +lang, sg, ag, +ph, rd, tr, tm, tt, +ps, gs, sd, np, cfg, meta}:
+      +ek = normalize_emote_kind(J.get_str(payload, "kind", ""))
+      U.if_lazy(T.ServerState & String, U.player_token_ok(ps, pid, tok),
+        _ => U.if_lazy(T.ServerState & String, emote_allowed_phase(ph),
+          _ => U.if_lazy(T.ServerState & String, U.bool_not(String.is_empty(ek)),
+            _ => apply_lobby_emote(rooms, bank, rng, cpacks, msaves, code, ver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, meta, pid, ek),
+            _ => (T.SState{rooms, bank, rng, cpacks, msaves}, H.resp_json("400 Bad Request", err_json("INVALID_EMOTE", U.lang_text(lang, "Unknown reaction.", "Reacción desconocida."))))),
+          _ => (T.SState{rooms, bank, rng, cpacks, msaves}, H.resp_json("400 Bad Request", err_json("EMOTE_PHASE_CLOSED", U.lang_text(lang, "Reactions open in the lobby and podium.", "Las reacciones se abren en la sala y el podio."))))),
+        _ => (T.SState{rooms, bank, rng, cpacks, msaves}, H.resp_json("403 Forbidden", err_json("unauthorized", U.lang_text(lang, "Invalid player token.", "Token de jugador inválido.")))))
+
 def action_dispatch(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +cpacks: List<&2, T.CustomPack>, +msaves: List<&2, T.MaratonSave>, mr: Maybe<&2, T.Room>, +pid: String, +tok: String, +kind: String, +payload: J.JVal, +entropy: U32) -> T.ServerState & String:
   match mr:
     case None{}:
@@ -1299,27 +1410,31 @@ def action_dispatch(+rooms: List<&2, T.Room>, +bank: T.PromptBank, +rng: U32, +c
             _ => action_toggle_game_vote(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
             _ => U.if_lazy(T.ServerState & String, String.eq(kind, "vote_game"),
               _ => action_vote_game(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
-              _ => U.if_lazy(T.ServerState & String, String.eq(kind, "resume_maraton"),
-                _ => action_resume_maraton(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload, entropy),
-                _ => U.if_lazy(T.ServerState & String, String.eq(kind, "clear_maraton_save"),
-                  _ => action_clear_maraton_save(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
-                  _ => U.if_lazy(T.ServerState & String, String.eq(kind, "set_lang"),
-                    _ => action_set_lang(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
-                    _ => U.if_lazy(T.ServerState & String, String.eq(kind, "set_room_config"),
-                      _ => action_set_room_config(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
-                      _ => U.if_lazy(T.ServerState & String, String.eq(kind, "start_game"),
-                        _ => action_start_game(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload, entropy),
-                        _ => U.if_lazy(T.ServerState & String, String.eq(kind, "back_to_lobby"),
-                          _ => action_back_lobby(rooms, bank, rng, cpacks, msaves, r, pid, tok),
-                          _ => U.if_lazy(T.ServerState & String, String.eq(kind, "leave_room"),
-                            _ => action_leave_room(rooms, bank, rng, cpacks, msaves, r, pid, tok),
-                            _ => U.if_lazy(T.ServerState & String, String.eq(kind, "skip_tutorial"),
-                              _ => action_skip_tutorial(rooms, bank, rng, cpacks, msaves, r, pid, tok),
-                              _ => U.if_lazy(T.ServerState & String, String.eq(kind, "toggle_pause"),
-                                _ => action_toggle_pause(rooms, bank, rng, cpacks, msaves, r, pid, tok),
-                                _ => U.if_lazy(T.ServerState & String, String.eq(kind, "skip_timer"),
-                                  _ => action_skip_timer(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
-                                  _ => action_game(rooms, bank, rng, cpacks, msaves, r, pid, tok, kind, payload)))))))))))))))
+              _ => U.if_lazy(T.ServerState & String, String.eq(kind, "set_avatar"),
+                _ => action_set_avatar(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
+                _ => U.if_lazy(T.ServerState & String, String.eq(kind, "lobby_emote"),
+                  _ => action_lobby_emote(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
+                  _ => U.if_lazy(T.ServerState & String, String.eq(kind, "resume_maraton"),
+                    _ => action_resume_maraton(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload, entropy),
+                    _ => U.if_lazy(T.ServerState & String, String.eq(kind, "clear_maraton_save"),
+                      _ => action_clear_maraton_save(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
+                      _ => U.if_lazy(T.ServerState & String, String.eq(kind, "set_lang"),
+                        _ => action_set_lang(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
+                        _ => U.if_lazy(T.ServerState & String, String.eq(kind, "set_room_config"),
+                          _ => action_set_room_config(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
+                          _ => U.if_lazy(T.ServerState & String, String.eq(kind, "start_game"),
+                            _ => action_start_game(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload, entropy),
+                            _ => U.if_lazy(T.ServerState & String, String.eq(kind, "back_to_lobby"),
+                              _ => action_back_lobby(rooms, bank, rng, cpacks, msaves, r, pid, tok),
+                              _ => U.if_lazy(T.ServerState & String, String.eq(kind, "leave_room"),
+                                _ => action_leave_room(rooms, bank, rng, cpacks, msaves, r, pid, tok),
+                                _ => U.if_lazy(T.ServerState & String, String.eq(kind, "skip_tutorial"),
+                                  _ => action_skip_tutorial(rooms, bank, rng, cpacks, msaves, r, pid, tok),
+                                  _ => U.if_lazy(T.ServerState & String, String.eq(kind, "toggle_pause"),
+                                    _ => action_toggle_pause(rooms, bank, rng, cpacks, msaves, r, pid, tok),
+                                    _ => U.if_lazy(T.ServerState & String, String.eq(kind, "skip_timer"),
+                                      _ => action_skip_timer(rooms, bank, rng, cpacks, msaves, r, pid, tok, payload),
+                                      _ => action_game(rooms, bank, rng, cpacks, msaves, r, pid, tok, kind, payload)))))))))))))))))
 
 def action_parsed_ok(+rooms: List<&2, T.Room>, bank: T.PromptBank, rng: U32, cpacks: List<&2, T.CustomPack>, msaves: List<&2, T.MaratonSave>, +j: J.JVal, entropy: U32) -> T.ServerState & String:
   code = json_room_code(j)
@@ -1400,7 +1515,7 @@ def tick_room_tutorial(code: String, +ver: U32, lang: T.Lang, sg: T.GameId, ag: 
   +ntms = U.u32_sub_sat(meta_tutorial_ms(meta), dt_ms)
   +done = U32.is_zero(ntms)
   +nver = U.pick_u32(done, U32.add(ver, 1), ver)
-  +nmeta = {T.RMeta{meta_played_mask(meta), U.bool_not(done), ntms, meta_paused(meta), meta_pause_votes(meta), meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), meta_game_vote_open(meta), meta_game_votes(meta)} : T.RoomMeta}
+  +nmeta = {T.RMeta{meta_played_mask(meta), U.bool_not(done), ntms, meta_paused(meta), meta_pause_votes(meta), meta_tv_hub_view(meta), meta_tv_preview_game(meta), meta_tv_drawer_mode(meta), meta_game_vote_open(meta), meta_game_votes(meta), meta_emote_seq(meta), meta_emotes(meta)} : T.RoomMeta}
   T.RoomRec{code, nver, lang, sg, ag, ph, rd, tr, tm, tt, ps, gs, sd, np, cfg, nmeta}
 
 def tick_room(r: T.Room, +dt_ms: U32, +msaves: List<&2, T.MaratonSave>) -> T.Room & List<&2, T.MaratonSave>:
