@@ -646,6 +646,7 @@ def core_static_routes() -> List<&2, String>:
 def core_js_files() -> List<&2, String>:
   [
     "audio_engine.js",
+    "bend_overlap_guard.js",
     "canvas_studio.js",
     "clue_wheel.js",
     "custom_studio.js",

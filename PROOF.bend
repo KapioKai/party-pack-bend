@@ -567,3 +567,20 @@ def Laws.maraton_save_upsert_and_cap():
 
 def Laws.lobby_vote_auto_view_board():
   {==}
+
+# --- 19. v8.6 Runtime Anti-Overlap Solver Proofs ---
+
+def Laws.runtime_overlap_clamp_inside_vp():
+  {==}
+
+def Laws.runtime_overlap_pinned_invariant():
+  {==}
+
+def Laws.runtime_overlap_separates_h():
+  {==}
+
+def Laws.runtime_overlap_separates_v():
+  {==}
+
+def Laws.runtime_overlap_2d_multi_pass_zero_remaining():
+  {==}

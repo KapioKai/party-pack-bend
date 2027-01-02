@@ -54,6 +54,7 @@ import { playStageTransition, cancelActiveTransition } from './js/transitions.js
 import { updateRomanColumnWidget } from './js/roman_column.js';
 import { renderTutorialStage, updateTutorialBeat } from './js/tutorial_stage.js';
 import { showMaratonAdvanceOverlay, openMaratonMapManual } from './js/maraton_map.js';
+import { scheduleBendOverlapGuard } from './js/bend_overlap_guard.js';
 
 void appendChildSafe;
 void MARATON_CATS;
@@ -867,6 +868,7 @@ void createDrawingWidget;
     } catch {}
     applyBendWorldPalette(document.body.dataset.game || 'hub');
     syncActiveTvGrids();
+    scheduleBendOverlapGuard(() => BendUI, { role: ROLE });
     if (tvStage3D) {
       try { tvStage3D.resize(window.innerWidth, window.innerHeight); } catch {}
     }
@@ -3416,6 +3418,7 @@ void createDrawingWidget;
       if (ROLE === 'tv' && ph === 'reveal') maybeTriggerMaratonMapOverlay(st);
     }
     if (ROLE === 'tv') updateTvCastBar(st);
+    scheduleBendOverlapGuard(() => BendUI, { role: ROLE });
   }
 
   /* ------------------------------------------------------------------ */
@@ -5026,6 +5029,7 @@ void createDrawingWidget;
         }
         syncTvLobbyFromCtrl(st);
         playTvBootTransition();
+        scheduleBendOverlapGuard(() => BendUI, { role: 'tv' });
         return;
       }
 
@@ -5036,6 +5040,7 @@ void createDrawingWidget;
       replaceChildrenSafe(main, stageNode);
       syncActiveTvGrids();
       if (gid === 'maraton' && ph === 'reveal') maybeTriggerMaratonMapOverlay(st);
+      scheduleBendOverlapGuard(() => BendUI, { role: 'tv' });
     };
 
     let playedTransition = false;
@@ -5408,6 +5413,7 @@ void createDrawingWidget;
           )
         );
       }
+      scheduleBendOverlapGuard(() => BendUI, { role: 'player' });
       return;
     }
 
@@ -5421,6 +5427,7 @@ void createDrawingWidget;
       replaceChildrenSafe(main, stageNode);
     }
     syncDrawFsTopControls(st);
+    scheduleBendOverlapGuard(() => BendUI, { role: 'player' });
   }
 
   /* ------------------------------------------------------------------ */

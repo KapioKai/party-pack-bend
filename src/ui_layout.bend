@@ -365,3 +365,269 @@ def tv_grid_layout_json(gs: GridSpec) -> String:
 
 def tv_grid_layout(vw: U32, vh: U32, item_count: U32) -> String:
   tv_grid_layout_json(compute_tv_grid(vw, vh, item_count))
+
+# --- Runtime Anti-Overlap Solver (pure, overflow-safe, provable) ---
+type BoxItem is Data:
+  BoxRec{id: U32, x: U32, y: U32, w: U32, h: U32, pinned: Bool}
+
+def box_is_pinned(b: BoxItem) -> Bool:
+  match b:
+    case BoxRec{_, _, _, _, _, p}: p
+
+def box_x(b: BoxItem) -> U32:
+  match b:
+    case BoxRec{_, x, _, _, _, _}: x
+
+def box_y(b: BoxItem) -> U32:
+  match b:
+    case BoxRec{_, _, y, _, _, _}: y
+
+def box_id(b: BoxItem) -> U32:
+  match b:
+    case BoxRec{id, _, _, _, _, _}: id
+
+def box_inside_vp(b: BoxItem, vw: U32, vh: U32) -> Bool:
+  match b:
+    case BoxRec{_, x, y, w, h, _}:
+      rect_inside_go(0, 0, vw, vh, x, y, w, h)
+
+def clamp_box_to_vp(b: BoxItem, +vw: U32, +vh: U32) -> BoxItem:
+  match b:
+    case BoxRec{id, x, y, +w, +h, p}:
+      +max_x = U.u32_sub_sat(vw, w)
+      +max_y = U.u32_sub_sat(vh, h)
+      nx = U.u32_min(x, max_x)
+      ny = U.u32_min(y, max_y)
+      BoxRec{id, nx, ny, w, h, p}
+
+def boxes_disjoint_gap(a: BoxItem, b: BoxItem, +gap: U32) -> Bool:
+  match a b:
+    case BoxRec{_, +ax, +ay, +aw, +ah, _} BoxRec{_, +bx, +by, +bw, +bh, _}:
+      a_empty = U.bool_or_lazy(U32.is_zero(aw), _ => U32.is_zero(ah))
+      b_empty = U.bool_or_lazy(U32.is_zero(bw), _ => U32.is_zero(bh))
+      any_empty = U.bool_or_lazy(a_empty, _ => b_empty)
+      # Overflow-safe check: ax + aw + gap <= bx
+      sep_left = bool_and_lazy(u32_add_le(ax, aw, bx), _ => u32_add_le(U32.add(ax, aw), gap, bx))
+      sep_right = bool_and_lazy(u32_add_le(bx, bw, ax), _ => u32_add_le(U32.add(bx, bw), gap, ax))
+      sep_above = bool_and_lazy(u32_add_le(ay, ah, by), _ => u32_add_le(U32.add(ay, ah), gap, by))
+      sep_below = bool_and_lazy(u32_add_le(by, bh, ay), _ => u32_add_le(U32.add(by, bh), gap, ay))
+      U.bool_or_lazy(any_empty, _ =>
+        U.bool_or_lazy(sep_left, _ =>
+          U.bool_or_lazy(sep_right, _ =>
+            U.bool_or_lazy(sep_above, _ => sep_below))))
+
+def pick_sep_h_coord(+ax: U32, +aw: U32, +bx: U32, +bw: U32, +vw: U32, +gap: U32) -> U32:
+  +can_right = bool_and_lazy(u32_add_le(ax, aw, vw), _ =>
+    bool_and_lazy(u32_add_le(U32.add(ax, aw), gap, vw), _ =>
+      u32_add_le(U32.add(U32.add(ax, aw), gap), bw, vw)))
+  +rx = U32.add(U32.add(ax, aw), gap)
+  +need_l = U32.add(bw, gap)
+  +can_left = bool_and_lazy(u32_add_le(bw, gap, ax), _ => U32.is_ge(ax, need_l))
+  +lx = U.u32_sub_sat(ax, need_l)
+  +ac2 = U32.add(U32.mul(ax, 2), aw)
+  +bc2 = U32.add(U32.mul(bx, 2), bw)
+  +prefer_left = U32.is_lt(bc2, ac2)
+  U.if_lazy(U32, bool_and_lazy(can_left, _ => can_right),
+    _ => U.pick_u32(prefer_left, lx, rx),
+    _ => U.if_lazy(U32, can_right,
+      _ => rx,
+      _ => U.if_lazy(U32, can_left,
+        _ => lx,
+        _ => U.u32_min(bx, U.u32_sub_sat(vw, bw)))))
+
+def separate_pair_h(a: BoxItem, b: BoxItem, +vw: U32, +vh: U32, +gap: U32) -> BoxItem:
+  match a b:
+    case BoxRec{+aid, +ax, +ay, +aw, +ah, +ap} BoxRec{+bid, +bx, +by, +bw, +bh, +bp}:
+      skip = U.bool_or_lazy(bp, _ => boxes_disjoint_gap(BoxRec{aid, ax, ay, aw, ah, ap}, BoxRec{bid, bx, by, bw, bh, bp}, gap))
+      U.if_lazy(BoxItem, skip,
+        _ => BoxRec{bid, bx, by, bw, bh, bp},
+        _ =>
+          nx = pick_sep_h_coord(ax, aw, bx, bw, vw, gap)
+          clamp_box_to_vp(BoxRec{bid, nx, by, bw, bh, bp}, vw, vh))
+
+def pick_sep_v_coord(+ay: U32, +ah: U32, +by: U32, +bh: U32, +vh: U32, +gap: U32) -> U32:
+  +can_down = bool_and_lazy(u32_add_le(ay, ah, vh), _ =>
+    bool_and_lazy(u32_add_le(U32.add(ay, ah), gap, vh), _ =>
+      u32_add_le(U32.add(U32.add(ay, ah), gap), bh, vh)))
+  +dy = U32.add(U32.add(ay, ah), gap)
+  +need_u = U32.add(bh, gap)
+  +can_up = bool_and_lazy(u32_add_le(bh, gap, ay), _ => U32.is_ge(ay, need_u))
+  +uy = U.u32_sub_sat(ay, need_u)
+  +ac2 = U32.add(U32.mul(ay, 2), ah)
+  +bc2 = U32.add(U32.mul(by, 2), bh)
+  +prefer_up = U32.is_le(bc2, ac2)
+  U.if_lazy(U32, bool_and_lazy(can_up, _ => can_down),
+    _ => U.pick_u32(prefer_up, uy, dy),
+    _ => U.if_lazy(U32, can_up,
+      _ => uy,
+      _ => U.if_lazy(U32, can_down,
+        _ => dy,
+        _ => U.u32_min(by, U.u32_sub_sat(vh, bh)))))
+
+def separate_pair_v(a: BoxItem, b: BoxItem, +vw: U32, +vh: U32, +gap: U32) -> BoxItem:
+  match a b:
+    case BoxRec{+aid, +ax, +ay, +aw, +ah, +ap} BoxRec{+bid, +bx, +by, +bw, +bh, +bp}:
+      skip = U.bool_or_lazy(bp, _ => boxes_disjoint_gap(BoxRec{aid, ax, ay, aw, ah, ap}, BoxRec{bid, bx, by, bw, bh, bp}, gap))
+      U.if_lazy(BoxItem, skip,
+        _ => BoxRec{bid, bx, by, bw, bh, bp},
+        _ =>
+          ny = pick_sep_v_coord(ay, ah, by, bh, vh, gap)
+          clamp_box_to_vp(BoxRec{bid, bx, ny, bw, bh, bp}, vw, vh))
+
+def pen_depth(+ap: U32, +asize: U32, +bp: U32, +bsize: U32, +gap: U32) -> U32:
+  +p_right = U.u32_sub_sat(U32.add(U32.add(ap, asize), gap), bp)
+  +p_left = U.u32_sub_sat(U32.add(U32.add(bp, bsize), gap), ap)
+  U.u32_min(p_right, p_left)
+
+def try_2d_fallback(+a: BoxItem, +b: BoxItem, +first: BoxItem, +vw: U32, +vh: U32, +gap: U32, +try_h_first: Bool) -> BoxItem:
+  U.if_lazy(BoxItem, boxes_disjoint_gap(a, first, gap),
+    _ => first,
+    _ =>
+      +second = U.if_lazy(BoxItem, try_h_first,
+        _ => separate_pair_v(a, b, vw, vh, gap),
+        _ => separate_pair_h(a, b, vw, vh, gap))
+      U.if_lazy(BoxItem, boxes_disjoint_gap(a, second, gap),
+        _ => second,
+        _ => first))
+
+def separate_pair_2d(a: BoxItem, b: BoxItem, +vw: U32, +vh: U32, +gap: U32) -> BoxItem:
+  match a b:
+    case BoxRec{+aid, +ax, +ay, +aw, +ah, +ap} BoxRec{+bid, +bx, +by, +bw, +bh, +bp}:
+      +aa = {BoxRec{aid, ax, ay, aw, ah, ap} : BoxItem}
+      +bb = {BoxRec{bid, bx, by, bw, bh, bp} : BoxItem}
+      skip = U.bool_or_lazy(bp, _ => boxes_disjoint_gap(aa, bb, gap))
+      U.if_lazy(BoxItem, skip,
+        _ => bb,
+        _ =>
+          +ox = pen_depth(ax, aw, bx, bw, gap)
+          +oy = pen_depth(ay, ah, by, bh, gap)
+          +try_h = U32.is_le(ox, oy)
+          +first = U.if_lazy(BoxItem, try_h,
+            _ => separate_pair_h(aa, bb, vw, vh, gap),
+            _ => separate_pair_v(aa, bb, vw, vh, gap))
+          try_2d_fallback(aa, bb, first, vw, vh, gap, try_h))
+
+def separate_pair_mode(+a: BoxItem, +b: BoxItem, +vw: U32, +vh: U32, +gap: U32, +mode: U32) -> BoxItem:
+  U.if_lazy(BoxItem, U32.is_eq(mode, 1),
+    _ => separate_pair_h(a, b, vw, vh, gap),
+    _ => U.if_lazy(BoxItem, U32.is_eq(mode, 2),
+      _ => separate_pair_v(a, b, vw, vh, gap),
+      _ => separate_pair_2d(a, b, vw, vh, gap)))
+
+def rev_boxes_go(xs: List<&2, BoxItem>, acc: List<&2, BoxItem>) -> List<&2, BoxItem>:
+  match xs:
+    case Nil{}: acc
+    case Con{h, t}: rev_boxes_go(t, Con{h, acc})
+
+def rev_boxes(xs: List<&2, BoxItem>) -> List<&2, BoxItem>:
+  rev_boxes_go(xs, Nil{})
+
+def clamp_all_boxes(xs: List<&2, BoxItem>, +vw: U32, +vh: U32) -> List<&2, BoxItem>:
+  match xs:
+    case Nil{}: Nil{}
+    case Con{+h, t}:
+      nb = U.if_lazy(BoxItem, box_is_pinned(h), _ => h, _ => clamp_box_to_vp(h, vw, vh))
+      Con{nb, clamp_all_boxes(t, vw, vh)}
+
+def resolve_against_prefix(prefix: List<&2, BoxItem>, b: BoxItem, +vw: U32, +vh: U32, +gap: U32, +mode: U32) -> BoxItem:
+  match prefix:
+    case Nil{}: b
+    case Con{a, t}:
+      resolve_against_prefix(t, separate_pair_mode(a, b, vw, vh, gap, mode), vw, vh, gap, mode)
+
+def resolve_pass(rem: List<&2, BoxItem>, +placed: List<&2, BoxItem>, +vw: U32, +vh: U32, +gap: U32, +mode: U32) -> List<&2, BoxItem>:
+  match rem:
+    case Nil{}: rev_boxes(placed)
+    case Con{+b, t}:
+      +nb = U.if_lazy(BoxItem, box_is_pinned(b), _ => b, _ => resolve_against_prefix(placed, clamp_box_to_vp(b, vw, vh), vw, vh, gap, mode))
+      resolve_pass(t, Con{nb, placed}, vw, vh, gap, mode)
+
+def resolve_passes(fuel: Nat, boxes: List<&2, BoxItem>, +vw: U32, +vh: U32, +gap: U32, +mode: U32) -> List<&2, BoxItem>:
+  match fuel:
+    case 0n: boxes
+    case 1n+p:
+      resolve_passes(p, resolve_pass(boxes, Nil{}, vw, vh, gap, mode), vw, vh, gap, mode)
+
+def resolve_box_list(boxes: List<&2, BoxItem>, +vw: U32, +vh: U32, +gap: U32, +mode: U32) -> List<&2, BoxItem>:
+  resolve_passes(4n, clamp_all_boxes(boxes, vw, vh), vw, vh, gap, mode)
+
+def count_overlaps_against(+a: BoxItem, rest: List<&2, BoxItem>, +gap: U32, +acc: U32) -> U32:
+  match rest:
+    case Nil{}: acc
+    case Con{+b, t}:
+      both_pinned = bool_and_lazy(box_is_pinned(a), _ => box_is_pinned(b))
+      ov = bool_and_lazy(Bool.not(both_pinned), _ => Bool.not(boxes_disjoint_gap(a, b, gap)))
+      count_overlaps_against(a, t, gap, U.pick_u32(ov, U32.add(acc, 1), acc))
+
+def count_box_overlaps_go(boxes: List<&2, BoxItem>, +gap: U32, +acc: U32) -> U32:
+  match boxes:
+    case Nil{}: acc
+    case Con{+h, +t}:
+      +nacc = count_overlaps_against(h, t, gap, acc)
+      count_box_overlaps_go(t, gap, nacc)
+
+def count_box_overlaps(boxes: List<&2, BoxItem>, gap: U32) -> U32:
+  count_box_overlaps_go(boxes, gap, 0)
+
+def signed_diff_str(+orig: U32, +cur: U32) -> String:
+  U.if_lazy(String, U32.is_ge(cur, orig),
+    _ => U32.show(U32.sub(cur, orig)),
+    _ => "-" ++ U32.show(U32.sub(orig, cur)))
+
+def build_shifts_go(origs: List<&2, BoxItem>, news: List<&2, BoxItem>, +acc: List<&2, String>) -> List<&2, String>:
+  match origs news:
+    case Nil{} _: acc
+    case _ Nil{}: acc
+    case Con{+o, ot} Con{+n, nt}:
+      +ox = box_x(o)
+      +oy = box_y(o)
+      +nx = box_x(n)
+      +ny = box_y(n)
+      +changed = U.bool_or_lazy(Bool.not(U32.is_eq(ox, nx)), _ => Bool.not(U32.is_eq(oy, ny)))
+      +nacc = U.if_lazy(List<&2, String>, changed,
+        _ =>
+          item = J.obj([
+            J.field_u32("id", box_id(n)),
+            J.field("dx", signed_diff_str(ox, nx)),
+            J.field("dy", signed_diff_str(oy, ny))
+          ])
+          Con{item, acc},
+        _ => acc)
+      build_shifts_go(ot, nt, nacc)
+
+def parse_box_list(items: List<&2, J.JVal>) -> List<&2, BoxItem>:
+  match items:
+    case Nil{}: Nil{}
+    case Con{+jv, t}:
+      b = {BoxRec{
+        J.get_u32(jv, "id", 0),
+        J.get_u32(jv, "x", 0),
+        J.get_u32(jv, "y", 0),
+        J.get_u32(jv, "w", 0),
+        J.get_u32(jv, "h", 0),
+        J.get_bool(jv, "pinned", False{})
+      } : BoxItem}
+      Con{b, parse_box_list(t)}
+
+def rev_strs_go(xs: List<&2, String>, acc: List<&2, String>) -> List<&2, String>:
+  match xs:
+    case Nil{}: acc
+    case Con{h, t}: rev_strs_go(t, Con{h, acc})
+
+def resolve_overlaps_json(raw: String) -> String:
+  +root = J.parse(raw)
+  +vw = U.u32_max(J.get_u32(root, "vw", 1280), 1)
+  +vh = U.u32_max(J.get_u32(root, "vh", 720), 1)
+  +gap = U.u32_clamp(J.get_u32(root, "gap", 6), 0, 64)
+  +mode = J.get_u32(root, "mode", 0)
+  +origs = parse_box_list(J.get_arr(root, "rects"))
+  +resolved = resolve_box_list(origs, vw, vh, gap, mode)
+  +shifts_rev = build_shifts_go(origs, resolved, Nil{})
+  +shifts = rev_strs_go(shifts_rev, Nil{})
+  +moved = U.list_len_u32(String, shifts)
+  +remaining = count_box_overlaps(resolved, gap)
+  J.obj([
+    J.field_u32("moved", moved),
+    J.field_u32("remaining", remaining),
+    J.field("shifts", J.arr(shifts))
+  ])

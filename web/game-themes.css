@@ -12695,3 +12695,80 @@ body.role-player > :is(div, dialog) :is(button, a, input, textarea, select):focu
   outline: 2px solid #d4ff3f;
   outline-offset: 2px;
 }
+
+/* ================================================================== */
+/* v8.6.0: Root CSS Anti-Overlap Polish (Paired w/ Bend Guard)        */
+/* ================================================================== */
+
+/* Dream Deck reveal outcome banner: keep level so it never clips Card #4 */
+body[data-game="dream_deck"] .dream-outcome-banner {
+  --stamp-rot: 0deg;
+  transform: none;
+  flex: 0 0 auto;
+  max-inline-size: min(46%, 440px);
+  white-space: normal;
+  line-height: 1.18;
+}
+
+/* Doodle Duel TV reveal badges: clean separation above fighter stage */
+body.role-tv[data-game="doodle_duel"] .dd-corner-champ,
+body.role-tv[data-game="doodle_duel"] .dd-corner-challenger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+body.role-tv[data-game="doodle_duel"] .dd-corner-tag,
+body.role-tv[data-game="doodle_duel"] .dd-underdog-stamp,
+body.role-tv[data-game="doodle_duel"] .dd-belt-badge {
+  --stamp-rot: 0deg;
+  position: relative;
+  z-index: 4;
+}
+
+/* Doodle Duel phone fullscreen topbar (390px): wrap cleanly into 2 readable rows
+   while keeping right-aligned clear/action icons on row 1 (bottom <= 48px) */
+body.is-draw-fullscreen .draw-fs-topbar {
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 6px;
+}
+
+body.is-draw-fullscreen .draw-fs-top-right {
+  order: 1;
+  margin-inline-start: auto;
+}
+
+body.is-draw-fullscreen .draw-fs-top-left {
+  order: 2;
+  flex: 1 0 100%;
+  justify-content: flex-start;
+  overflow: visible;
+  gap: 6px;
+}
+
+body.is-draw-fullscreen .draw-fs-top-left .draw-fs-role-pill {
+  max-inline-size: none;
+  flex: 0 0 auto;
+}
+
+body.is-draw-fullscreen .draw-fs-top-left .draw-prompt-btn {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: calc(100% - 104px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hub ES saved Maratón resume banner: clean spacing above VIP prompt chip */
+.shelf-hero-copy .maraton-resume-banner {
+  padding: 0.5rem 0.72rem;
+  margin-block: 0.2rem 0.5rem;
+  gap: 0.45rem;
+}
+
+.shelf-hero-copy .shelf-cta-chip {
+  margin-block-start: 0.15rem;
+}

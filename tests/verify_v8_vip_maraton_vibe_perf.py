@@ -324,6 +324,30 @@ console.log(((performance.now() - t0) / 20).toFixed(2));
               return bad;
             }""")
             assert not guest_borders, f"Found visible borders on Guest phone UI: {guest_borders}"
+            overlap_tv = tv.evaluate("""async () => {
+              const mod = await import('/ui_bend.mjs');
+              const BendUI = mod.default;
+              // Warm once, then time
+              BendUI.resolve_overlaps(JSON.stringify({ vw: 1280, vh: 720, gap: 6, mode: 0, rects: [{ id: 1, x: 10, y: 10, w: 50, h: 50, pinned: true }, { id: 2, x: 20, y: 20, w: 50, h: 50, pinned: false }] }));
+              const t0 = performance.now();
+              const res2d = JSON.parse(BendUI.resolve_overlaps(JSON.stringify({
+                vw: 1280, vh: 720, gap: 6, mode: 0,
+                rects: [
+                  { id: 1, x: 500, y: 240, w: 220, h: 140, pinned: true },
+                  { id: 2, x: 800, y: 240, w: 220, h: 140, pinned: true },
+                  { id: 3, x: 560, y: 260, w: 120, h: 40, pinned: false },
+                  { id: 4, x: 570, y: 265, w: 120, h: 40, pinned: false }
+                ]
+              })));
+              const ms = Number((performance.now() - t0).toFixed(2));
+              return { res2d, ms, stats: window.__bendOverlapStats || null };
+            }""")
+            assert overlap_tv["res2d"]["remaining"] == 0 and overlap_tv["res2d"]["moved"] >= 1, f"BendUI.resolve_overlaps failed: {overlap_tv}"
+            assert overlap_tv["ms"] < 15.0, f"BendUI.resolve_overlaps too slow: {overlap_tv}"
+            assert overlap_tv["stats"] and overlap_tv["stats"]["ran"] is True and overlap_tv["stats"]["remaining"] == 0, f"Missing/failing TV __bendOverlapStats: {overlap_tv}"
+            overlap_ph = ph_guest.evaluate("() => window.__bendOverlapStats || null")
+            assert overlap_ph and overlap_ph["ran"] is True and overlap_ph["remaining"] == 0, f"Missing/failing Phone __bendOverlapStats: {overlap_ph}"
+            print(f"PASS: BendUI.resolve_overlaps live check (2D remaining=0, moved={overlap_tv['res2d']['moved']}, {overlap_tv['ms']}ms) + TV/Phone __bendOverlapStats ran=true remaining=0")
             act(base, r_lob, ps[0]["id"], ps[0]["token"], "toggle_game_vote", {"open": False})
             st_closed = get_state(base, r_lob)
             assert st_closed["lobby_ctrl"]["vote_open"] is False and st_closed["lobby_ctrl"]["view"] == "shelf", f"Vote close should auto-return to shelf: {st_closed['lobby_ctrl']}"
