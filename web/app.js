@@ -102,11 +102,11 @@ void createDrawingWidget;
       const saved = sessionStorage.getItem(HUB_VIEW_KEY);
       if (saved === 'shelf' || saved === 'wii') return saved;
     } catch {}
-    return 'wii';
+    return 'shelf';
   }
 
   function saveHubViewMode(mode) {
-    const clean = mode === 'shelf' ? 'shelf' : 'wii';
+    const clean = mode === 'wii' ? 'wii' : 'shelf';
     try { sessionStorage.setItem(HUB_VIEW_KEY, clean); } catch {}
     return clean;
   }
@@ -3011,7 +3011,7 @@ void createDrawingWidget;
 
   function patchPhoneRemoteDeck(st, selGid) {
     const lc = getLobbyCtrl(st);
-    const curView = lc.view || app.hubViewMode || 'wii';
+    const curView = lc.view || app.hubViewMode || 'shelf';
     const curDrawer = lc.drawer || 'auto';
     const isDrawerShown = curDrawer === 'open' || (curDrawer === 'auto' && asArr(st.players).length === 0);
     const isPreviewOpen = Boolean(lc.preview_game);
@@ -5033,7 +5033,7 @@ void createDrawingWidget;
       const dockBadges = [partyModeBadge(st), buildScalingModePill(st)].filter(Boolean);
 
       if (isVip) {
-        const curView = lc.view || app.hubViewMode || 'wii';
+        const curView = lc.view || app.hubViewMode || 'shelf';
         const isDrawerShown = lc.drawer === 'open' || (lc.drawer === 'auto' && pCount === 0);
         const isPreviewOpen = Boolean(lc.preview_game);
         const isVoteOpen = Boolean(lc.vote_open);

@@ -564,3 +564,6 @@ def Laws.lobby_game_votes_count_and_lead():
 
 def Laws.maraton_save_upsert_and_cap():
   {==}
+
+def Laws.lobby_vote_auto_view_board():
+  {==}
