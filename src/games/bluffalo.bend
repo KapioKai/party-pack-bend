@@ -638,14 +638,14 @@ def render_view_bf(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>,
       _ => render_vote_view(p, entries, votes, round, lang, is_tv, viewer_id),
       _ => U.if_lazy(String, String.eq(phase, "reveal"),
         _ => render_reveal_view(p, entries, votes, players, round, lang),
-        _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Final Standings", "Posiciones Finales"), U.lang_text(lang, "Round " ++ U32.show(round) ++ " Standings", "Posiciones Ronda " ++ U32.show(round))), U.lang_text(lang, "Bluffalo", "Búfalo de Mentiras")))))
+        _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Final Standings", "Posiciones Finales"), U.lang_text(lang, "Round " ++ U32.show(round) ++ " Standings", "Posiciones Ronda " ++ U32.show(round))), U.lang_text(lang, "Bluffalo", "Bluffalo")))))
 
 def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, _total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String) -> String:
   match state:
     case T.GS_Bluffalo{prompts, entries, votes, _, _}:
       render_view_bf(prompts, entries, votes, players, phase, round, lang, is_tv, viewer_id)
     case _:
-      U.render_scoreboard(players, U.lang_text(lang, "Bluffalo", "Búfalo de Mentiras"), "")
+      U.render_scoreboard(players, U.lang_text(lang, "Bluffalo", "Bluffalo"), "")
 
 # --- Submission badge check ---
 def has_submitted_bf(+entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +phase: String, +pid: String) -> Bool:

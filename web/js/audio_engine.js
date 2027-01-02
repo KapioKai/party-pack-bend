@@ -1266,6 +1266,51 @@ export function createAudioEngine({ role = 'tv', getBendUI, getPartyAssets, getL
         playLead(out, now + 0.22, 76, 0.42, 0.4, 'trumpet');
         playKick(out, now + 0.22, 0.72, 'fiesta');
         break;
+      case 'maraton_hop':
+        // Bouncy rising marimba/spring pop (260Hz -> 580Hz)
+        playTone(out, 260, now, 0.14, 'sine', 0.3, {
+          attack: 0.003,
+          release: 0.13,
+          slideTo: 580,
+          slideDur: 0.095
+        });
+        playTone(out, 260, now, 0.1, 'triangle', 0.18, {
+          attack: 0.002,
+          release: 0.095,
+          slideTo: 580,
+          slideDur: 0.085,
+          filterHz: 2200
+        });
+        break;
+      case 'maraton_igno_step':
+        // Low ominous brass/timpani thud (115Hz -> 62Hz)
+        playTone(out, 115, now, 0.28, 'sine', 0.38, {
+          attack: 0.004,
+          release: 0.26,
+          slideTo: 62,
+          slideDur: 0.18
+        });
+        playTone(out, 115, now, 0.22, 'sawtooth', 0.15, {
+          attack: 0.008,
+          release: 0.2,
+          slideTo: 62,
+          slideDur: 0.16,
+          filterHz: 420,
+          filterEnd: 180,
+          filterQ: 1.5
+        });
+        break;
+      case 'lobby_vote':
+        // Snappy tactile two-note click-chime (520Hz -> 780Hz)
+        playTone(out, 520, now, 0.075, 'triangle', 0.22, {
+          attack: 0.002,
+          release: 0.07
+        });
+        playTone(out, 780, now + 0.055, 0.12, 'sine', 0.24, {
+          attack: 0.002,
+          release: 0.115
+        });
+        break;
       case 'steal_siren':
         [0, 0.14, 0.28].forEach((off, i) => {
           playTone(out, i % 2 === 0 ? 740 : 1040, now + off, 0.13, 'sawtooth', 0.18, {

@@ -499,14 +499,14 @@ def render_view_hc(+prompts: List<&2, T.PromptRef>, +entries: List<&2, T.Entry>,
       _ => render_vote_view(prompts, entries, votes, kv, players, ep, lang, is_tv, viewer_id),
       _ => U.if_lazy(String, String.eq(phase, "boomerang"),
         _ => render_boomerang_view(prompts, votes, kv, players, ep, lang),
-        _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Season Finale Standings", "Posiciones de Final de Temporada"), U.lang_text(lang, "Episode " ++ U32.show(ep) ++ " Standings", "Posiciones Episodio " ++ U32.show(ep))), U.lang_text(lang, "Housemate Chaos", "Caos de Roomies")))))
+        _ => U.render_scoreboard(players, U.pick_str(String.eq(phase, "gameover"), U.lang_text(lang, "Season Finale Standings", "Posiciones de Final de Temporada"), U.lang_text(lang, "Episode " ++ U32.show(ep) ++ " Standings", "Posiciones Episodio " ++ U32.show(ep))), U.lang_text(lang, "Housemate Chaos", "Housemate Chaos")))))
 
 def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, round: U32, _total_rounds: U32, lang: T.Lang, is_tv: Bool, viewer_id: String) -> String:
   match state:
     case T.GS_HousemateChaos{prompts, entries, votes, _, kv}:
       render_view_hc(prompts, entries, votes, kv, players, phase, round, lang, is_tv, viewer_id)
     case _:
-      U.render_scoreboard(players, U.lang_text(lang, "Housemate Chaos", "Caos de Roomies"), "")
+      U.render_scoreboard(players, U.lang_text(lang, "Housemate Chaos", "Housemate Chaos"), "")
 
 # --- Submission badge ---
 def has_submitted_hc(+entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +kv: List<&2, T.KV>, +phase: String, +pid: String) -> Bool:

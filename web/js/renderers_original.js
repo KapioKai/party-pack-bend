@@ -93,14 +93,16 @@ function maratonDifficultyStars(level) {
 function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
   const safeGoal = Math.max(1, asNum(goal, 42));
   const W = 920;
-  const H = 148;
-  const xStart = 58;
-  const xEnd = 862;
+  const H = 96;
+  const xStart = 48;
+  const xEnd = 858;
   const span = xEnd - xStart;
+  const ink = '#181330';
+  const fiesta = ['#f97316', '#f59e0b', '#0ea5e9', '#10b981', '#ec4899', '#a855f7'];
   const trackPoint = (ratio) => {
     const r = Math.max(0, Math.min(1, ratio));
     const x = xStart + r * span;
-    const y = 62 - Math.sin(r * Math.PI * 2) * 18;
+    const y = 36 - Math.sin(r * Math.PI * 2.5) * 10;
     return [x, y];
   };
   const pathPts = [];
@@ -109,39 +111,73 @@ function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
     const u = i / 48;
     const [px, py] = trackPoint(u);
     pathPts.push(`${i === 0 ? 'M' : 'L'}${px.toFixed(1)},${py.toFixed(1)}`);
-    igPts.push(`${i === 0 ? 'M' : 'L'}${px.toFixed(1)},${(py + 38).toFixed(1)}`);
+    igPts.push(`${i === 0 ? 'M' : 'L'}${px.toFixed(1)},${(py + 29).toFixed(1)}`);
   }
-  const checks = (cx, cy, h) => {
-    const items = [];
-    for (let row = 0; row < 4; row++) {
-      for (let col = 0; col < 2; col++) {
-        items.push(svgEl('rect', {
-          x: (cx - 5 + col * 5).toFixed(1),
-          y: (cy - h / 2 + row * (h / 4)).toFixed(1),
-          width: 5,
-          height: (h / 4).toFixed(1),
-          fill: (row + col) % 2 === 0 ? '#ffffff' : '#181330'
-        }));
-      }
-    }
-    return items;
-  };
+
+  // Alternating comic stepping-stone dots along the serpentine path
+  const stoneCount = Math.min(24, Math.max(10, Math.round(safeGoal <= 12 ? safeGoal : 18)));
+  const stones = [];
+  for (let i = 0; i <= stoneCount; i++) {
+    const u = i / stoneCount;
+    const [dx, dy] = trackPoint(u);
+    const isEnd = i === 0 || i === stoneCount;
+    stones.push(svgEl('circle', {
+      cx: dx.toFixed(1),
+      cy: dy.toFixed(1),
+      r: isEnd ? 8.5 : 5.6,
+      fill: i === stoneCount ? '#fde047' : i === 0 ? '#fef08a' : fiesta[i % fiesta.length],
+      stroke: ink,
+      'stroke-width': isEnd ? 2.6 : 2
+    }));
+  }
+
+  // Floating checkered META pennant at right end
   const [sx, sy] = trackPoint(0);
   const [mx, my] = trackPoint(0.5);
   const [fx, fy] = trackPoint(1);
+  const pennantChecks = [];
+  for (let row = 0; row < 2; row++) {
+    for (let col = 0; col < 4; col++) {
+      pennantChecks.push(svgEl('rect', {
+        x: (fx + 4 + col * 6.5).toFixed(1),
+        y: (fy - 27 + row * 6.5).toFixed(1),
+        width: 6.5,
+        height: 6.5,
+        fill: (row + col) % 2 === 0 ? '#ffffff' : ink
+      }));
+    }
+  }
+  const metaPennant = svgEl('g', { class: 'maraton-meta-pennant' },
+    svgEl('line', { x1: (fx + 2).toFixed(1), y1: (fy + 10).toFixed(1), x2: (fx + 2).toFixed(1), y2: (fy - 28).toFixed(1), stroke: ink, 'stroke-width': 4.5, 'stroke-linecap': 'round' }),
+    svgEl('line', { x1: (fx + 2).toFixed(1), y1: (fy + 10).toFixed(1), x2: (fx + 2).toFixed(1), y2: (fy - 28).toFixed(1), stroke: '#fde047', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+    svgEl('rect', { x: (fx + 3).toFixed(1), y: (fy - 28).toFixed(1), width: 28, height: 15, rx: 2, fill: ink, stroke: ink, 'stroke-width': 1.8 }),
+    ...pennantChecks,
+    svgEl('text', {
+      x: (fx + 17).toFixed(1),
+      y: (fy - 3).toFixed(1),
+      fill: '#fde047',
+      stroke: ink,
+      'stroke-width': 3,
+      'paint-order': 'stroke',
+      'font-size': 10.5,
+      'font-weight': 900,
+      'text-anchor': 'middle',
+      'font-family': 'Space Mono, monospace'
+    }, 'META')
+  );
+
   const children = [
-    svgEl('rect', { x: 8, y: 10, width: W - 16, height: H - 20, rx: 22, fill: 'rgba(24, 14, 48, 0.72)', stroke: 'rgba(253, 230, 138, 0.28)', 'stroke-width': 2 }),
-    svgEl('path', { d: pathPts.join(' '), fill: 'none', stroke: '#120b24', 'stroke-width': 32, 'stroke-linecap': 'round' }),
-    svgEl('path', { d: pathPts.join(' '), fill: 'none', stroke: '#f97316', 'stroke-width': 24, 'stroke-linecap': 'round', opacity: 0.92 }),
-    svgEl('path', { d: pathPts.join(' '), fill: 'none', stroke: '#fff8d6', 'stroke-width': 2, 'stroke-dasharray': '10 10', opacity: 0.65 }),
-    svgEl('path', { d: igPts.join(' '), fill: 'none', stroke: '#1a0a2e', 'stroke-width': 18, 'stroke-linecap': 'round' }),
-    svgEl('path', { d: igPts.join(' '), fill: 'none', stroke: '#7e22ce', 'stroke-width': 11, 'stroke-linecap': 'round', opacity: 0.68 }),
-    ...checks(sx, sy, 32),
-    ...checks(fx, fy, 36),
-    svgEl('text', { x: sx, y: 31, fill: '#fef3c7', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, '0'),
-    svgEl('circle', { cx: mx, cy: my, r: 4, fill: '#fff8d6' }),
-    svgEl('text', { x: mx, y: my - 20, fill: '#fef3c7', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, `${Math.round(safeGoal / 2)} km`),
-    svgEl('text', { x: fx, y: 30, fill: '#fde047', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, `${safeGoal} km`)
+    // Bold dark ink floating ribbon backing (no enclosing web-app rectangle box)
+    svgEl('path', { d: pathPts.join(' '), fill: 'none', stroke: ink, 'stroke-width': 16, 'stroke-linecap': 'round' }),
+    svgEl('path', { d: pathPts.join(' '), fill: 'none', stroke: '#fff8d6', 'stroke-width': 2.6, 'stroke-dasharray': '9 9', 'stroke-linecap': 'round', opacity: 0.92 }),
+    // Lower dashed purple cutting line for La Ignorancia
+    svgEl('path', { d: igPts.join(' '), fill: 'none', stroke: ink, 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.85 }),
+    svgEl('path', { d: igPts.join(' '), fill: 'none', stroke: '#a855f7', 'stroke-width': 3, 'stroke-dasharray': '7 7', 'stroke-linecap': 'round', opacity: 0.9 }),
+    ...stones,
+    metaPennant,
+    svgEl('text', { x: sx, y: Math.max(12, sy - 16), fill: '#fef3c7', stroke: ink, 'stroke-width': 3, 'paint-order': 'stroke', 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, '0'),
+    svgEl('text', { x: mx, y: Math.max(12, my - 14), fill: '#fef3c7', stroke: ink, 'stroke-width': 3, 'paint-order': 'stroke', 'font-size': 10.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, `${Math.round(safeGoal / 2)} km`),
+    svgEl('text', { x: fx, y: Math.max(12, fy - 33), fill: '#fde047', stroke: ink, 'stroke-width': 3, 'paint-order': 'stroke', 'font-size': 11.5, 'font-weight': 900, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace' }, `${safeGoal} km`)
   ];
 
   const pList = asArr(players);
@@ -160,27 +196,29 @@ function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
     if (isCrowd && entries.length >= 3) {
       const hasActive = entries.some(({ p }) => activePid && asStr(p.id) === activePid);
       children.push(svgEl('g', { transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)})` },
-        svgEl('circle', { cx: 0, cy: 0, r: 14, fill: hasActive ? '#f59e0b' : '#06b6d4', stroke: '#ffffff', 'stroke-width': 2.5 }),
-        svgEl('text', { x: 0, y: 4.5, fill: '#11100f', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, String(entries.length))
+        svgEl('circle', { cx: 0, cy: 0, r: 12.5, fill: hasActive ? '#f59e0b' : '#06b6d4', stroke: ink, 'stroke-width': 2.5 }),
+        svgEl('circle', { cx: 0, cy: 0, r: 10.2, fill: hasActive ? '#f59e0b' : '#06b6d4', stroke: '#ffffff', 'stroke-width': 1.5 }),
+        svgEl('text', { x: 0, y: 4, fill: '#11100f', 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, String(entries.length))
       ));
       entries.forEach(({ p }) => {
         if (activePid && asStr(p.id) === activePid) {
-          highlightPins.push({ x: bx, y: by - 18, p });
+          highlightPins.push({ x: bx, y: by - 14, p });
         }
       });
     } else {
       entries.forEach(({ p }, k) => {
-        const offset = (k - (entries.length - 1) / 2) * 12;
+        const offset = (k - (entries.length - 1) / 2) * 11;
         const isAct = Boolean(activePid && asStr(p.id) === activePid);
         const isLeader = asNum(p.score) === leaderScore && leaderScore > 0;
         if (isAct) {
-          highlightPins.push({ x: bx + offset, y: by - 6, p });
+          highlightPins.push({ x: bx + offset, y: by - 4, p });
         } else {
           const col = asStr(p.color, '#22d3ee');
           const initial = asStr(p.name, '?').trim().charAt(0).toUpperCase();
           children.push(svgEl('g', { transform: `translate(${(bx + offset).toFixed(1)} ${by.toFixed(1)})` },
-            svgEl('circle', { cx: 0, cy: 0, r: isLeader ? 10.5 : 8.5, fill: col, stroke: isLeader ? '#fde047' : '#ffffff', 'stroke-width': 2 }),
-            svgEl('text', { x: 0, y: 3.5, fill: '#11100f', 'font-size': 9.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial)
+            svgEl('circle', { cx: 0, cy: 0, r: isLeader ? 10 : 8.5, fill: col, stroke: ink, 'stroke-width': 2.4 }),
+            svgEl('circle', { cx: 0, cy: 0, r: isLeader ? 8 : 6.7, fill: col, stroke: isLeader ? '#fde047' : '#ffffff', 'stroke-width': 1.4 }),
+            svgEl('text', { x: 0, y: 3.3, fill: '#11100f', 'font-size': 9, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial)
           ));
         }
       });
@@ -191,28 +229,33 @@ function buildMaratonTrackSvg(players, ignorancia, goal, activePid, lang) {
     const col = asStr(p.color, '#f59e0b');
     const initial = asStr(p.name, '?').trim().charAt(0).toUpperCase();
     children.push(svgEl('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: 'maraton-active-pin' },
-      svgEl('circle', { cx: 0, cy: 0, r: 16, fill: 'none', stroke: '#fde047', 'stroke-width': 2.5, opacity: 0.85 }),
-      svgEl('circle', { cx: 0, cy: 0, r: 11.5, fill: col, stroke: '#ffffff', 'stroke-width': 2.8 }),
-      svgEl('text', { x: 0, y: 4, fill: '#11100f', 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial),
-      svgEl('polygon', { points: '-5,-16 5,-16 0,-23', fill: '#fde047', stroke: '#181330', 'stroke-width': 1.2 })
+      svgEl('circle', { cx: 0, cy: 0, r: 14, fill: 'none', stroke: '#fde047', 'stroke-width': 2.4, opacity: 0.9 }),
+      svgEl('circle', { cx: 0, cy: 0, r: 10.5, fill: col, stroke: ink, 'stroke-width': 2.5 }),
+      svgEl('circle', { cx: 0, cy: 0, r: 8.6, fill: col, stroke: '#ffffff', 'stroke-width': 1.5 }),
+      svgEl('text', { x: 0, y: 3.6, fill: '#11100f', 'font-size': 10, 'font-weight': 900, 'text-anchor': 'middle', 'font-family': 'Fredoka, sans-serif' }, initial),
+      svgEl('polygon', { points: '-5,-15 5,-15 0,-22', fill: '#fde047', stroke: ink, 'stroke-width': 1.4 })
     ));
   });
 
   const igKm = Math.max(0, Math.min(safeGoal, asNum(ignorancia)));
   const [ix, iyBase] = trackPoint(igKm / safeGoal);
-  const iy = iyBase + 38;
+  const iy = iyBase + 29;
   children.push(svgEl('g', { transform: `translate(${ix.toFixed(1)} ${iy.toFixed(1)})`, class: 'maraton-ignorancia-pin' },
-    svgEl('circle', { cx: 0, cy: 0, r: 19, fill: 'none', stroke: '#fbbf24', 'stroke-width': 2.2, opacity: 0.72, class: 'maraton-ignorancia-ring' }),
-    svgEl('circle', { cx: 0, cy: 0, r: 15, fill: '#581c87', stroke: '#fbbf24', 'stroke-width': 2.4 }),
-    svgEl('path', { d: 'M-8,-5 L-2,-2 L-8,0 Z M8,-5 L2,-2 L8,0 Z', fill: '#fbbf24' }),
-    svgEl('path', { d: 'M-5,5 Q0,9 5,5', fill: 'none', stroke: '#fbbf24', 'stroke-width': 2, 'stroke-linecap': 'round' })
+    svgEl('circle', { cx: 0, cy: 0, r: 15, fill: 'none', stroke: '#fbbf24', 'stroke-width': 2, opacity: 0.78, class: 'maraton-ignorancia-ring' }),
+    svgEl('circle', { cx: 0, cy: 0, r: 11.8, fill: '#581c87', stroke: ink, 'stroke-width': 2.4 }),
+    svgEl('circle', { cx: 0, cy: 0, r: 10, fill: '#581c87', stroke: '#fbbf24', 'stroke-width': 1.6 }),
+    svgEl('path', { d: 'M-5.5,-3.5 L-1.5,-1.2 L-5.5,0.2 Z M5.5,-3.5 L1.5,-1.2 L5.5,0.2 Z', fill: '#fbbf24' }),
+    svgEl('path', { d: 'M-3.5,3.8 Q0,6.8 3.5,3.8', fill: 'none', stroke: '#fbbf24', 'stroke-width': 1.7, 'stroke-linecap': 'round' })
   ));
   children.push(svgEl('text', {
-    x: 58,
-    y: 132,
+    x: 48,
+    y: 89,
     fill: '#e9d5ff',
-    'font-size': 11,
-    'font-weight': 700,
+    stroke: ink,
+    'stroke-width': 3,
+    'paint-order': 'stroke',
+    'font-size': 10.5,
+    'font-weight': 800,
     'font-family': 'Space Mono, monospace'
   }, `La Ignorancia: ${igKm} / ${safeGoal} km`));
 
@@ -1364,19 +1407,42 @@ export function renderOriginalGame(ctx) {
     const votesNeeded = Math.max(1, asNum(v.votes_needed, 1));
 
     if (isTv) {
-      const track = el('div', { class: 'maraton-track-wrap as-enter-dial' }, buildMaratonTrackSvg(st.players, igno, goal, activePid, lang));
+      const track = el('div', {
+        class: 'maraton-track-wrap as-enter-dial',
+        style: {
+          background: 'transparent',
+          border: 'none',
+          boxShadow: 'none',
+          padding: '0.05rem 0'
+        }
+      }, buildMaratonTrackSvg(st.players, igno, goal, activePid, lang));
       const goalPill = el('span', { id: 'maraton-goal-pill', class: 'pill pill-amber', text: `${goal} km` });
       const ignoPill = el('span', { class: 'pill pill-coral maraton-igno-pill' },
         iconLabel('skull', `${t('maratonIgnorancia')}: ${igno} km`)
       );
+      const isAutosaved = asNum(v.turn, 0) > 0 || asArr(st.players).some((p) => asNum(p.score) > 0);
+      const autosavePill = isAutosaved
+        ? el('span', { id: 'maraton-autosave-pill', class: 'pill pill-lime maraton-autosave-pill' },
+          iconLabel('check', tr('maratonAutosaved', 'Saved', 'Guardado'))
+        )
+        : null;
+      const mapBtn = el('button', {
+        type: 'button',
+        id: 'maraton-open-map-btn',
+        class: 'btn btn-chip btn-secondary maraton-map-btn',
+        onClick: () => {
+          if (typeof ctx.openMaratonMap === 'function') ctx.openMaratonMap(st);
+        }
+      }, iconLabel('chart_curve', tr('maratonOpenMap', 'Map', 'Mapa')));
       const thievesTried = asArr(v.thieves_tried);
 
       if (ph === 'pick_cat') {
         return el('section', { class: 'card maraton-stage maraton-pick-stage mr-garland-strip' },
           el('div', { class: 'maraton-head-bar as-enter-banner' },
-            el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-teal', text: t('maratonTurn', { n: turn + 1 }) }), goalPill, ignoPill),
-            el('div', { class: 'maraton-active-chip' },
-              el('span', { class: 'pill pill-amber' }, iconLabel('runner', t('maratonPickingCat', { name: activeName })))
+            el('div', { class: 'badge-row' }, el('span', { class: 'pill pill-teal', text: t('maratonTurn', { n: turn + 1 }) }), goalPill, ignoPill, autosavePill),
+            el('div', { class: 'badge-row maraton-active-chip' },
+              el('span', { class: 'pill pill-amber' }, iconLabel('runner', t('maratonPickingCat', { name: activeName }))),
+              mapBtn
             )
           ),
           el('div', { class: 'maraton-cat-grid' },
@@ -1409,10 +1475,14 @@ export function renderOriginalGame(ctx) {
               )
             ),
             el('div', { class: 'maraton-question-card maraton-q-col as-enter-banner' },
-              el('div', { class: 'badge-row' },
-                el('span', { class: 'pill pill-amber' }, iconLabel('runner', activeName)),
-                goalPill,
-                ignoPill
+              el('div', { class: 'maraton-head-bar' },
+                el('div', { class: 'badge-row' },
+                  el('span', { class: 'pill pill-amber' }, iconLabel('runner', activeName)),
+                  goalPill,
+                  ignoPill,
+                  autosavePill
+                ),
+                mapBtn
               ),
               el('h1', { class: 'maraton-question-text maraton-q-text', text: qText }),
               optsShown && opts.length
@@ -1432,11 +1502,15 @@ export function renderOriginalGame(ctx) {
       if (ph === 'fuzzy_vote') {
         return el('section', { class: 'card maraton-stage mr-garland-strip' },
           el('div', { class: 'mr-fuzzy-jury as-enter-banner' },
-            el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
-              el('span', { class: 'pill pill-amber' }, iconLabel('info', tr('mrFuzzyTitle', 'Close Call! Jury Votes!', '¡Casi! ¡Vota el Jurado!'))),
-              el('span', { class: 'pill pill-teal', text: maratonCatLabel(catId, lang) }),
-              goalPill,
-              ignoPill
+            el('div', { class: 'maraton-head-bar' },
+              el('div', { class: 'badge-row', style: { justifyContent: 'center' } },
+                el('span', { class: 'pill pill-amber' }, iconLabel('info', tr('mrFuzzyTitle', 'Close Call! Jury Votes!', '¡Casi! ¡Vota el Jurado!'))),
+                el('span', { class: 'pill pill-teal', text: maratonCatLabel(catId, lang) }),
+                goalPill,
+                ignoPill,
+                autosavePill
+              ),
+              mapBtn
             ),
             el('h1', { class: 'maraton-question-text mr-fuzzy-title', text: tr('mrFuzzyTitle', 'Close Call! You Decide!', '¡Casi! ¡Ustedes deciden!') }),
             el('p', { class: 'mr-fuzzy-question', text: qText }),
@@ -1451,7 +1525,11 @@ export function renderOriginalGame(ctx) {
         return el('section', { class: 'card maraton-stage maraton-steal-stage mr-garland-strip' },
           el('div', { class: 'maraton-steal-banner mr-steal-flash as-enter-stamp' },
             el('span', { class: 'maraton-steal-text', text: t('maratonStealOpen') }),
-            el('span', { id: 'maraton-thieves-count', class: 'pill pill-amber', text: t('maratonThievesCount', { n: thievesTried.length }) })
+            el('div', { class: 'badge-row' },
+              el('span', { id: 'maraton-thieves-count', class: 'pill pill-amber', text: t('maratonThievesCount', { n: thievesTried.length }) }),
+              autosavePill,
+              mapBtn
+            )
           ),
           el('div', { class: 'maraton-qa-split has-art' },
             el('div', { class: 'maraton-art-col as-enter-placard' },
@@ -1482,6 +1560,10 @@ export function renderOriginalGame(ctx) {
         const ansText = maratonText(v.answer_en, v.answer_es, lang) || (opts[asNum(v.correct_idx, -1)] ? asStr(opts[asNum(v.correct_idx)]) : '');
         const citRaw = maratonText(v.citation_en, v.citation_es, lang);
         return el('section', { class: 'card maraton-stage maraton-reveal-stage mr-garland-strip' },
+          el('div', { class: 'maraton-head-bar as-enter-banner' },
+            el('div', { class: 'badge-row' }, goalPill, ignoPill, autosavePill),
+            mapBtn
+          ),
           el('div', { class: `maraton-outcome-banner as-enter-stamp ${outMeta.cls}` },
             outMeta.isIgno ? el('img', { class: 'maraton-igno-mini', src: assetUrl('/maraton_art/ignorancia.svg'), alt: '', decoding: 'sync' }) : null,
             !outMeta.isIgno && outMeta.iconName ? iconSvg(outMeta.iconName, { size: 22 }) : null,

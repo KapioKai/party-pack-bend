@@ -817,7 +817,7 @@ def render_view_go(+prompts: List<&2, T.PromptRef>, +votes: List<&2, T.VoteRec>,
       _ => render_present(prompts, votes, cursor, kv, players, round, lang, is_tv, viewer_id),
       _ => U.if_lazy(String, String.eq(phase, "awards"),
         _ => render_awards(prompts, votes, kv, players, round, lang, is_tv, viewer_id),
-        _ => U.render_scoreboard(players, U.lang_text(lang, "Slide Sabotage", "Sabotaje de Diapositivas"), U.kv_get(kv, "last_note", ""))
+        _ => U.render_scoreboard(players, U.lang_text(lang, "Slide Sabotage", "Slide Sabotage"), U.kv_get(kv, "last_note", ""))
       )
     )
   )
@@ -827,7 +827,7 @@ def render_view(state: T.GameState, players: List<&2, T.Player>, phase: String, 
     case T.GS_SlideSabotage{prompts, _, votes, cursor, kv}:
       render_view_go(prompts, votes, cursor, kv, players, phase, round, lang, is_tv, viewer_id)
     case _:
-      U.render_scoreboard(players, U.lang_text(lang, "Slide Sabotage", "Sabotaje de Diapositivas"), "")
+      U.render_scoreboard(players, U.lang_text(lang, "Slide Sabotage", "Slide Sabotage"), "")
 
 def has_submitted(state: T.GameState, phase: String, pid: String) -> Bool:
   match state:

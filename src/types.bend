@@ -166,7 +166,32 @@ type RoomMeta is Data:
     tutorial_active: Bool,
     tutorial_ms: U32,
     paused: Bool,
-    pause_votes: List<&2, String>
+    pause_votes: List<&2, String>,
+    tv_hub_view: String,
+    tv_preview_game: String,
+    tv_drawer_mode: String,
+    game_vote_open: Bool,
+    game_votes: List<&2, VoteRec>
+  }
+
+type MaratonSavePlayer is Data:
+  MSPlayer{
+    name: String,
+    avatar: String,
+    color: String,
+    score: U32
+  }
+
+type MaratonSave is Data:
+  MSave{
+    id: String,
+    room_code: String,
+    goal: U32,
+    turn: U32,
+    ignorancia: U32,
+    used_ids: String,
+    lang: String,
+    players: List<&2, MaratonSavePlayer>
   }
 
 type CustomPack is Data:
@@ -209,14 +234,15 @@ type ServerState is Data:
     rooms: List<&2, Room>,
     prompts: PromptBank,
     rng: U32,
-    custom_packs: List<&2, CustomPack>
+    custom_packs: List<&2, CustomPack>,
+    maraton_saves: List<&2, MaratonSave>
   }
 
 def default_room_config() -> RoomConfig:
   RConfig{"", "normal", "thriplash", True{}, 42, "brackets", 2, False{}}
 
 def default_room_meta() -> RoomMeta:
-  RMeta{0, False{}, 0, False{}, Nil{}}
+  RMeta{0, False{}, 0, False{}, Nil{}, "wii", "", "auto", False{}, Nil{}}
 
 def lang_to_str(lang: Lang) -> String:
   match lang:
@@ -275,27 +301,27 @@ def game_id_from_str(s: String) -> GameId:
 def game_title(g: GameId, lang: Lang) -> String:
   match g lang:
     case G_QuipClash{} LangEN{}: "Quip Clash"
-    case G_QuipClash{} LangES{}: "Duelo de Ingenio"
+    case G_QuipClash{} LangES{}: "Quip Clash"
     case G_Bluffalo{} LangEN{}: "Bluffalo"
-    case G_Bluffalo{} LangES{}: "Búfalo de Mentiras"
+    case G_Bluffalo{} LangES{}: "Bluffalo"
     case G_DoodleDuel{} LangEN{}: "Doodle Duel"
-    case G_DoodleDuel{} LangES{}: "Duelo de Garabatos"
+    case G_DoodleDuel{} LangES{}: "Doodle Duel"
     case G_VibeScale{} LangEN{}: "Vibe Scale"
-    case G_VibeScale{} LangES{}: "Escala de Vibra"
+    case G_VibeScale{} LangES{}: "Vibe Scale"
     case G_SlideSabotage{} LangEN{}: "Slide Sabotage"
-    case G_SlideSabotage{} LangES{}: "Sabotaje de Diapositivas"
+    case G_SlideSabotage{} LangES{}: "Slide Sabotage"
     case G_ClueBabble{} LangEN{}: "Clue Babble"
-    case G_ClueBabble{} LangES{}: "Charla de Pistas"
+    case G_ClueBabble{} LangES{}: "Clue Babble"
     case G_FleaMarket{} LangEN{}: "Flea Market"
-    case G_FleaMarket{} LangES{}: "Mercado de Curiosidades"
+    case G_FleaMarket{} LangES{}: "Flea Market"
     case G_HousemateChaos{} LangEN{}: "Housemate Chaos"
-    case G_HousemateChaos{} LangES{}: "Caos de Roomies"
+    case G_HousemateChaos{} LangES{}: "Housemate Chaos"
     case G_SortSprint{} LangEN{}: "Sort Sprint"
-    case G_SortSprint{} LangES{}: "Carrera de Orden"
+    case G_SortSprint{} LangES{}: "Sort Sprint"
     case G_ChoresFromHell{} LangEN{}: "Chores from Hell"
-    case G_ChoresFromHell{} LangES{}: "Tareas del Caos"
+    case G_ChoresFromHell{} LangES{}: "Chores from Hell"
     case G_DreamDeck{} LangEN{}: "Dream Deck"
-    case G_DreamDeck{} LangES{}: "Baraja de Sueños"
+    case G_DreamDeck{} LangES{}: "Dream Deck"
     case G_Maraton{} LangEN{}: "Maratón"
     case G_Maraton{} LangES{}: "Maratón"
     case G_Lobby{} LangEN{}: "Party Lobby"

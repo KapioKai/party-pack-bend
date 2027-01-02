@@ -352,6 +352,12 @@ def max_player_score(players: List<&2, T.Player>, +acc: U32) -> U32:
     case Con{T.PlayerRec{_, _, _, _, _, sc, _}, t}:
       max_player_score(t, U.u32_max(acc, sc))
 
+def player_score_of(players: List<&2, T.Player>, +target_id: String) -> U32:
+  match players:
+    case Nil{}: 0
+    case Con{T.PlayerRec{id, _, _, _, _, sc, _}, t}:
+      U.if_lazy(U32, String.eq(id, target_id), _ => sc, _ => player_score_of(t, target_id))
+
 # --- Initialization ---
 def init_kv(+goal: U32) -> List<&2, T.KV>:
   +k1 = U.kv_set(Nil{}, "turn", "0")
@@ -368,7 +374,11 @@ def init_kv(+goal: U32) -> List<&2, T.KV>:
   +k12 = U.kv_set(k11, "outcome", "")
   +k13 = U.kv_set(k12, "winner_id", "")
   +k14 = U.kv_set(k13, "points_awarded", "0")
-  U.kv_set(k14, "fuzzy_text", "")
+  +k15 = U.kv_set(k14, "fuzzy_text", "")
+  +k16 = U.kv_set(k15, "prev_km", "0")
+  +k17 = U.kv_set(k16, "new_km", "0")
+  +k18 = U.kv_set(k17, "steps_moved", "0")
+  U.kv_set(k18, "mover_id", "")
 
 def init_cfg(players: List<&2, T.Player>, mbank: T.MaratonBank, seed: U32, goal: U32) -> T.GameInit:
   _ = players
@@ -378,22 +388,139 @@ def init_cfg(players: List<&2, T.Player>, mbank: T.MaratonBank, seed: U32, goal:
 def init(players: List<&2, T.Player>, mbank: T.MaratonBank, seed: U32) -> T.GameInit:
   init_cfg(players, mbank, seed, 42)
 
+# --- Save / Restore helpers (used_ids stores 18 comma-separated category×level counters) ---
+def encode_used_cat_lvl(kv: List<&2, T.KV>, +ci: U32, +lvl: U32) -> String:
+  U32.show(U.kv_get_u32(kv, k_used(cat_by_idx(ci), lvl), 0))
+
+def encode_used_ids(+kv: List<&2, T.KV>) -> String:
+  s0 = encode_used_cat_lvl(kv, 0, 1)
+  s1 = encode_used_cat_lvl(kv, 0, 2)
+  s2 = encode_used_cat_lvl(kv, 0, 3)
+  s3 = encode_used_cat_lvl(kv, 1, 1)
+  s4 = encode_used_cat_lvl(kv, 1, 2)
+  s5 = encode_used_cat_lvl(kv, 1, 3)
+  s6 = encode_used_cat_lvl(kv, 2, 1)
+  s7 = encode_used_cat_lvl(kv, 2, 2)
+  s8 = encode_used_cat_lvl(kv, 2, 3)
+  s9 = encode_used_cat_lvl(kv, 3, 1)
+  s10 = encode_used_cat_lvl(kv, 3, 2)
+  s11 = encode_used_cat_lvl(kv, 3, 3)
+  s12 = encode_used_cat_lvl(kv, 4, 1)
+  s13 = encode_used_cat_lvl(kv, 4, 2)
+  s14 = encode_used_cat_lvl(kv, 4, 3)
+  s15 = encode_used_cat_lvl(kv, 5, 1)
+  s16 = encode_used_cat_lvl(kv, 5, 2)
+  s17 = encode_used_cat_lvl(kv, 5, 3)
+  String.concat([
+    s0, ",", s1, ",", s2, ",",
+    s3, ",", s4, ",", s5, ",",
+    s6, ",", s7, ",", s8, ",",
+    s9, ",", s10, ",", s11, ",",
+    s12, ",", s13, ",", s14, ",",
+    s15, ",", s16, ",", s17
+  ])
+
+def parse_u32_opt(m: Maybe<&2, U32>) -> U32:
+  match m:
+    case None{}: 0
+    case Some{n}: n
+
+def restore_used_go(parts: List<&2, String>, +idx: U32, +kv: List<&2, T.KV>) -> List<&2, T.KV>:
+  match parts:
+    case Nil{}: kv
+    case Con{h, t}:
+      U.if_lazy(List<&2, T.KV>, U32.is_ge(idx, 18),
+        _ => kv,
+        _ =>
+          +ci = U32.div(idx, 3)
+          +lvl = U32.add(U32.mod(idx, 3), 1)
+          +v = parse_u32_opt(U32.read(String.trim(h)))
+          restore_used_go(t, U32.add(idx, 1), U.kv_set_u32(kv, k_used(cat_by_idx(ci), lvl), v)))
+
+def restore_used_ids(+used_s: String, +kv: List<&2, T.KV>) -> List<&2, T.KV>:
+  U.if_lazy(List<&2, T.KV>, String.is_empty(String.trim(used_s)),
+    _ => kv,
+    _ => restore_used_go(String.split(used_s, Chr{44}), 0, kv))
+
+def players_to_save_players(ps: List<&2, T.Player>) -> List<&2, T.MaratonSavePlayer>:
+  match ps:
+    case Nil{}: Nil{}
+    case Con{T.PlayerRec{_, nm, _, av, col, sc, _}, t}:
+      Con{T.MSPlayer{nm, av, col, sc}, players_to_save_players(t)}
+
+def lookup_saved_score(sps: List<&2, T.MaratonSavePlayer>, +norm_nm: String) -> U32:
+  match sps:
+    case Nil{}: 0
+    case Con{T.MSPlayer{snm, _, _, sc}, t}:
+      U.if_lazy(U32, String.eq(U.norm_text(snm), norm_nm),
+        _ => sc,
+        _ => lookup_saved_score(t, norm_nm))
+
+def apply_saved_scores(ps: List<&2, T.Player>, +sps: List<&2, T.MaratonSavePlayer>) -> List<&2, T.Player>:
+  match ps:
+    case Nil{}: Nil{}
+    case Con{T.PlayerRec{id, +nm, tok, av, col, _, vip}, t}:
+      sc = lookup_saved_score(sps, U.norm_text(nm))
+      Con{T.PlayerRec{id, nm, tok, av, col, sc, vip}, apply_saved_scores(t, sps)}
+
+def restore_from_save(mbank: T.MaratonBank, players: List<&2, T.Player>, save: T.MaratonSave, seed: U32) -> T.GameInit & List<&2, T.Player>:
+  match save:
+    case T.MSave{_, _, goal, turn, ig, used_ids, _, sps}:
+      +g = U.u32_clamp(goal, 10, 100)
+      +nps = apply_saved_scores(players, sps)
+      +max_sc = max_player_score(nps, 0)
+      +rd = U.u32_min(U32.add(max_sc, 1), g)
+      +k0 = init_kv(g)
+      +k1 = U.kv_set_u32(k0, "turn", turn)
+      +k2 = U.kv_set_u32(k1, "ignorancia", ig)
+      +k3 = restore_used_ids(used_ids, k2)
+      (T.GInit{T.GS_Maraton{mbank, U.empty_prompt(), Nil{}, Nil{}, 0, k3}, "pick_cat", rd, g, pick_cat_ms(), pick_cat_ms(), seed}, nps)
+
+def extract_save(+room_code: String, lang: T.Lang, +players: List<&2, T.Player>, gstate: T.GameState) -> Maybe<&2, T.MaratonSave>:
+  match gstate:
+    case T.GS_Maraton{_, _, _, _, _, +kv}:
+      +turn = U.kv_get_u32(kv, "turn", 0)
+      +goal = U.u32_clamp(U.kv_get_u32(kv, "goal", 42), 10, 100)
+      +ig = U.kv_get_u32(kv, "ignorancia", 0)
+      +max_sc = max_player_score(players, 0)
+      +has_progress = Bool.or(U32.is_gt(turn, 0), Bool.or(U32.is_gt(max_sc, 0), U32.is_gt(ig, 0)))
+      U.if_lazy(Maybe<&2, T.MaratonSave>, has_progress,
+        _ =>
+          +sid = "mr_" ++ String.to_upper(room_code)
+          +used = encode_used_ids(kv)
+          +lstr = T.lang_to_str(lang)
+          Some{T.MSave{sid, String.to_upper(room_code), goal, turn, ig, used, lstr, players_to_save_players(players)}},
+        _ => None{})
+    case _:
+      None{}
+
 # --- Shared transition helpers ---
 def enter_ignorancia_reveal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +ig = U.kv_get_u32(kv, "ignorancia", 0)
-  +ig2 = U32.add(ig, maraton_ignorancia_points())
+  +pts = maraton_ignorancia_points()
+  +ig2 = U32.add(ig, pts)
   +k1 = U.kv_set_u32(kv, "ignorancia", ig2)
   +k2 = U.kv_set(k1, "outcome", "ignorancia")
   +k3 = U.kv_set(k2, "winner_id", "")
-  +k4 = U.kv_set_u32(k3, "points_awarded", maraton_ignorancia_points())
-  U.ok_step(T.GS_Maraton{mbank, cur_q, entries, votes, cursor, k4}, players, "reveal", round, total_rounds, reveal_ms(), reveal_ms(), seed)
+  +k4 = U.kv_set_u32(k3, "points_awarded", pts)
+  +k5 = U.kv_set_u32(k4, "prev_km", ig)
+  +k6 = U.kv_set_u32(k5, "new_km", ig2)
+  +k7 = U.kv_set_u32(k6, "steps_moved", pts)
+  +k8 = U.kv_set(k7, "mover_id", "ignorancia")
+  U.ok_step(T.GS_Maraton{mbank, cur_q, entries, votes, cursor, k8}, players, "reveal", round, total_rounds, reveal_ms(), reveal_ms(), seed)
 
 def enter_player_win_reveal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32, +win_pid: String, +outcome: String, +pts: U32) -> T.GameStep:
+  +prev_km = player_score_of(players, win_pid)
+  +new_km = U32.add(prev_km, pts)
   +nps = U.add_score(players, win_pid, pts)
   +k1 = U.kv_set(kv, "outcome", outcome)
   +k2 = U.kv_set(k1, "winner_id", win_pid)
   +k3 = U.kv_set_u32(k2, "points_awarded", pts)
-  U.ok_step(T.GS_Maraton{mbank, cur_q, entries, votes, cursor, k3}, nps, "reveal", round, total_rounds, reveal_ms(), reveal_ms(), seed)
+  +k4 = U.kv_set_u32(k3, "prev_km", prev_km)
+  +k5 = U.kv_set_u32(k4, "new_km", new_km)
+  +k6 = U.kv_set_u32(k5, "steps_moved", pts)
+  +k7 = U.kv_set(k6, "mover_id", win_pid)
+  U.ok_step(T.GS_Maraton{mbank, cur_q, entries, votes, cursor, k7}, nps, "reveal", round, total_rounds, reveal_ms(), reveal_ms(), seed)
 
 def enter_fuzzy_vote(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32, +raw: String) -> T.GameStep:
   +k1 = U.kv_set(kv, "fuzzy_text", raw)
@@ -435,7 +562,11 @@ def enter_answer_for(+mbank: T.MaratonBank, +entries: List<&2, T.Entry>, +cursor
   +k10 = U.kv_set(k9, "winner_id", "")
   +k11 = U.kv_set(k10, "points_awarded", "0")
   +k12 = U.kv_set(k11, "fuzzy_text", "")
-  U.ok_step(T.GS_Maraton{mbank, q, entries, Nil{}, cursor, k12}, players, "answer", round, total_rounds, answer_ms(), answer_ms(), seed)
+  +k13 = U.kv_set(k12, "prev_km", "0")
+  +k14 = U.kv_set(k13, "new_km", "0")
+  +k15 = U.kv_set(k14, "steps_moved", "0")
+  +k16 = U.kv_set(k15, "mover_id", "")
+  U.ok_step(T.GS_Maraton{mbank, q, entries, Nil{}, cursor, k16}, players, "answer", round, total_rounds, answer_ms(), answer_ms(), seed)
 
 def auto_pick_cat(+mbank: T.MaratonBank, +entries: List<&2, T.Entry>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   +turn = U.kv_get_u32(kv, "turn", 0)
@@ -466,9 +597,13 @@ def advance_from_reveal(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: L
   +k8 = U.kv_set(k7, "winner_id", "")
   +k9 = U.kv_set(k8, "points_awarded", "0")
   +k10 = U.kv_set(k9, "fuzzy_text", "")
+  +k11 = U.kv_set(k10, "prev_km", "0")
+  +k12 = U.kv_set(k11, "new_km", "0")
+  +k13 = U.kv_set(k12, "steps_moved", "0")
+  +k14 = U.kv_set(k13, "mover_id", "")
   U.if_lazy(T.GameStep, done,
     _ => U.ok_step(T.GS_Maraton{mbank, cur_q, entries, votes, cursor, kv_end}, players, "gameover", U.u32_min(U.u32_max(max_sc, 1), goal), goal, 0, 0, seed),
-    _ => U.ok_step(T.GS_Maraton{mbank, U.empty_prompt(), entries, Nil{}, cursor, k10}, players, "pick_cat", next_rd, goal, pick_cat_ms(), pick_cat_ms(), seed))
+    _ => U.ok_step(T.GS_Maraton{mbank, U.empty_prompt(), entries, Nil{}, cursor, k14}, players, "pick_cat", next_rd, goal, pick_cat_ms(), pick_cat_ms(), seed))
 
 def advance_phase(+mbank: T.MaratonBank, +cur_q: T.PromptItem, +entries: List<&2, T.Entry>, +votes: List<&2, T.VoteRec>, +cursor: U32, +kv: List<&2, T.KV>, +players: List<&2, T.Player>, +phase: String, +round: U32, +total_rounds: U32, +seed: U32) -> T.GameStep:
   U.if_lazy(T.GameStep, String.eq(phase, "pick_cat"),
@@ -782,6 +917,10 @@ def reveal_fields(+cur_q: T.PromptItem, +kv: List<&2, T.KV>, +players: List<&2, 
   +outcome = U.kv_get(kv, "outcome", "")
   +win_id = U.kv_get(kv, "winner_id", "")
   +pts = U.kv_get_u32(kv, "points_awarded", 0)
+  +prev_km = U.kv_get_u32(kv, "prev_km", 0)
+  +new_km = U.kv_get_u32(kv, "new_km", 0)
+  +steps_moved = U.kv_get_u32(kv, "steps_moved", 0)
+  +mover_id = U.kv_get(kv, "mover_id", "")
   +sorted = U.sort_players_desc(players)
   +end_winner = U.pick_str(ig_won, "La Ignorancia", U.first_player_name(sorted))
   +rev_winner = U.player_name(players, win_id)
@@ -795,7 +934,11 @@ def reveal_fields(+cur_q: T.PromptItem, +kv: List<&2, T.KV>, +players: List<&2, 
     J.field_str("outcome", outcome),
     J.field_str("winner_id", win_id),
     J.field_str("winner_name", win_name),
-    J.field_u32("points_awarded", pts)
+    J.field_u32("points_awarded", pts),
+    J.field_u32("prev_km", prev_km),
+    J.field_u32("new_km", new_km),
+    J.field_u32("steps_moved", steps_moved),
+    J.field_str("mover_id", mover_id)
   ]) : List<&2, String>}
   +end_extra = U.if_lazy(List<&2, String>, is_end,
     _ => [

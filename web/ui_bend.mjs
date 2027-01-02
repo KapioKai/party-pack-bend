@@ -4350,7 +4350,7 @@ function $types_default_room_config() {
 }
 
 function $types_default_room_meta() {
-  return {$: "RMeta", "played_mask": 0, "tutorial_active": false, "tutorial_ms": 0, "paused": false, "pause_votes": {$: "Nil"}};
+  return {$: "RMeta", "played_mask": 0, "tutorial_active": false, "tutorial_ms": 0, "paused": false, "pause_votes": {$: "Nil"}, "tv_hub_view": "wii", "tv_preview_game": "", "tv_drawer_mode": "auto", "game_vote_open": false, "game_votes": {$: "Nil"}};
 }
 
 function $types_lang_to_str(_lang_0) {
@@ -4433,67 +4433,67 @@ function $types_game_title(_g_0, _lang_0) {
     if (_lang_0.$ === "LangEN") {
       return "Quip Clash";
     } else {
-      return "Duelo de Ingenio";
+      return "Quip Clash";
     }
   } else if (_g_0.$ === "G_Bluffalo") {
     if (_lang_0.$ === "LangEN") {
       return "Bluffalo";
     } else {
-      return "Búfalo de Mentiras";
+      return "Bluffalo";
     }
   } else if (_g_0.$ === "G_DoodleDuel") {
     if (_lang_0.$ === "LangEN") {
       return "Doodle Duel";
     } else {
-      return "Duelo de Garabatos";
+      return "Doodle Duel";
     }
   } else if (_g_0.$ === "G_VibeScale") {
     if (_lang_0.$ === "LangEN") {
       return "Vibe Scale";
     } else {
-      return "Escala de Vibra";
+      return "Vibe Scale";
     }
   } else if (_g_0.$ === "G_SlideSabotage") {
     if (_lang_0.$ === "LangEN") {
       return "Slide Sabotage";
     } else {
-      return "Sabotaje de Diapositivas";
+      return "Slide Sabotage";
     }
   } else if (_g_0.$ === "G_ClueBabble") {
     if (_lang_0.$ === "LangEN") {
       return "Clue Babble";
     } else {
-      return "Charla de Pistas";
+      return "Clue Babble";
     }
   } else if (_g_0.$ === "G_FleaMarket") {
     if (_lang_0.$ === "LangEN") {
       return "Flea Market";
     } else {
-      return "Mercado de Curiosidades";
+      return "Flea Market";
     }
   } else if (_g_0.$ === "G_HousemateChaos") {
     if (_lang_0.$ === "LangEN") {
       return "Housemate Chaos";
     } else {
-      return "Caos de Roomies";
+      return "Housemate Chaos";
     }
   } else if (_g_0.$ === "G_SortSprint") {
     if (_lang_0.$ === "LangEN") {
       return "Sort Sprint";
     } else {
-      return "Carrera de Orden";
+      return "Sort Sprint";
     }
   } else if (_g_0.$ === "G_ChoresFromHell") {
     if (_lang_0.$ === "LangEN") {
       return "Chores from Hell";
     } else {
-      return "Tareas del Caos";
+      return "Chores from Hell";
     }
   } else if (_g_0.$ === "G_DreamDeck") {
     if (_lang_0.$ === "LangEN") {
       return "Dream Deck";
     } else {
-      return "Baraja de Sueños";
+      return "Dream Deck";
     }
   } else if (_g_0.$ === "G_Maraton") {
     if (_lang_0.$ === "LangEN") {

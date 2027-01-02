@@ -3790,6 +3790,10 @@ body.role-tv[data-game="lobby"] .stage-scrim {
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
+.hub-shell:has(> .lobby-vote-banner) {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
 @supports not selector(:has(*)) {
   .hub-shell.has-header {
     grid-template-rows: auto minmax(0, 1fr) auto;
@@ -6166,6 +6170,11 @@ body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf {
   max-block-size: 100%;
 }
 
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-wii:has(> .lobby-vote-banner),
+body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf:has(> .lobby-vote-banner) {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
 /* View A: Nintendo Wii Channels 4x3 Big-Thumbnail Grid */
 .game-grid.wii-channels-grid,
 body.role-tv[data-game="lobby"] .game-grid.wii-channels-grid {
@@ -6440,7 +6449,21 @@ body.role-tv[data-game="lobby"] .game-grid.shelf-rail .game-card.shelf-tile {
 /* Shared Floating Collapsible Room Code & Players Drawer */
 body.role-tv[data-game="lobby"] .hub-shell.hub-view-wii > .hub-header,
 body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf > .hub-header {
-  padding-inline-end: 238px;
+  padding-inline-end: 276px;
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions {
+  gap: 0.32rem;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions .btn,
+body.role-tv[data-game="lobby"] .hub-header .tv-lobby-actions button {
+  padding-inline: 0.56rem;
+  padding-block: 0.34rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
 }
 
 .room-float-drawer {
@@ -6708,3 +6731,258 @@ body.role-tv[data-game="lobby"] .hub-shell.hub-view-shelf > .hub-header {
     inline-size: calc(100vw - 20px);
   }
 }
+
+/* ================================================================== */
+/* v8.0: VIP Phone TV Remote, Lobby Game Vote & Vote Badges           */
+/* ================================================================== */
+.phone-tv-remote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  inline-size: 100%;
+  padding: 0.7rem;
+  border-radius: 14px;
+  background: rgba(17, 16, 15, 0.88);
+  border: 2.5px solid #070606;
+  box-shadow: 0 4px 0 #070606;
+}
+
+.phone-remote-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #fde047;
+}
+
+.phone-remote-title {
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.phone-remote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+
+.phone-remote-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: 46px;
+  min-inline-size: 0;
+  padding-inline: 0.6rem;
+  padding-block: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: break-word;
+  border: 2.5px solid #070606;
+  box-shadow: 0 3px 0 #070606;
+  transition: transform 120ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+
+.phone-remote-btn[aria-pressed="true"],
+.phone-remote-vote-btn.is-active {
+  background: #d4ff3f;
+  color: #11100f;
+  border-color: #070606;
+}
+
+.phone-remote-btn:active {
+  transform: translateY(2px);
+}
+
+/* TV Lobby Vote Banner */
+.lobby-vote-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  align-self: center;
+  inline-size: fit-content;
+  max-inline-size: min(92vw, 760px);
+  margin-inline: auto;
+  margin-block: 0.1rem 0.35rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: #141118;
+  color: #fffaf0;
+  border: 2.5px solid #d4ff3f;
+  box-shadow: 0 0 0 2px #070606, 0 4px 0 #070606;
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: clamp(0.8rem, 1.3vw, 0.98rem);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.lobby-vote-dot {
+  inline-size: 10px;
+  block-size: 10px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #d4ff3f;
+  border: 2px solid #070606;
+}
+
+.lobby-vote-text {
+  text-wrap: balance;
+}
+
+/* Tile Vote Count Badge & Leader Highlight */
+.tile-vote-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 26px;
+  block-size: 26px;
+  padding-inline: 0.4rem;
+  border-radius: 999px;
+  background: #d4ff3f;
+  color: #11100f;
+  border: 2.5px solid #070606;
+  box-shadow: 0 2px 0 #070606;
+  font-family: var(--font-clock, monospace);
+  font-size: 0.82rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  z-index: 4;
+}
+
+.tile-vote-badge[hidden] {
+  display: none;
+}
+
+.game-card-media .tile-vote-badge {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+}
+
+body.role-player .game-card-media .tile-vote-badge {
+  min-inline-size: 20px;
+  block-size: 20px;
+  padding-inline: 0.28rem;
+  font-size: 0.72rem;
+  inset-block-start: 3px;
+  inset-inline-end: 3px;
+  border-width: 2px;
+}
+
+.game-card.is-vote-leader,
+.phone-vote-tile.is-vote-leader {
+  border-color: #d4ff3f;
+  box-shadow: 0 0 0 3px #d4ff3f, 0 0 0 5px #070606, 0 6px 0 #070606;
+}
+
+#phone-start-btn.is-vote-leader {
+  background: #d4ff3f;
+  color: #11100f;
+  border-color: #070606;
+  box-shadow: 0 0 0 3px #f7b731, 0 5px 0 #070606;
+}
+
+/* Non-VIP Phone Game Vote Grid */
+.phone-vote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.phone-vote-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.phone-vote-games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  inline-size: 100%;
+}
+
+.phone-vote-tile {
+  position: relative;
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-block-size: 74px;
+  min-inline-size: 0;
+  padding: 0.6rem 0.68rem;
+  border-radius: 14px;
+  background: #1b1917;
+  color: #f6f1e7;
+  border: 2.5px solid #070606;
+  box-shadow: 0 3px 0 #070606;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+.phone-vote-tile .tile-vote-badge {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+}
+
+.phone-vote-tile.is-my-vote {
+  background: #1d3557;
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 2px #2dd4bf, 0 4px 0 #070606;
+}
+
+.phone-vote-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: 26px;
+}
+
+.phone-vote-label {
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.15;
+  padding-inline-end: 1.35rem;
+  overflow-wrap: break-word;
+}
+
+.phone-vote-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: #d4ff3f;
+  color: #11100f;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1.5px solid #070606;
+}
+
+.phone-vote-status[hidden] {
+  display: none;
+}
+
+.phone-vote-closed-hint {
+  margin-block-start: 0.2rem;
+  text-align: center;
+  opacity: 0.82;
+}
+

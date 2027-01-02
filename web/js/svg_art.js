@@ -203,8 +203,8 @@ export function buildGameLogoSvg(gid, lang = 'en', compact = false) {
     }
   };
   const spec = SPECS[gid] || SPECS.quip_clash;
-  const label = isEs ? spec.es : spec.en;
-  const fontSize = isEs ? spec.szEs : spec.szEn;
+  const label = spec.en;
+  const fontSize = spec.szEn;
   const textY = gid === 'maraton' ? 51 : 63;
   const transform = spec.tilt ? `rotate(${spec.tilt} 210 48)` : null;
   const nodes = [

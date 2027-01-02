@@ -989,7 +989,7 @@ def render_reveal(
 
 def render_board_view(players: List<&2, T.Player>, +round: U32, total_rounds: U32, +lang: T.Lang, +is_final: Bool) -> String:
   title_mid = U.lang_text(lang, "Round " ++ U32.show(round) ++ " Standings", "Tabla de la Ronda " ++ U32.show(round))
-  title_fin = U.lang_text(lang, "Vibe Scale — Final Results", "Escala de Vibra — Resultados Finales")
+  title_fin = U.lang_text(lang, "Vibe Scale — Final Results", "Vibe Scale — Resultados Finales")
   note_mid = U.pick_str(
     U32.is_lt(round, total_rounds),
     U.pick_str(

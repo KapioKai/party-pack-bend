@@ -1,6 +1,15 @@
 # Changelog
 
-All notable changes to **Party Pack Bend** from `v1.0.0` through `v7.0.0`. Entries reflect actual repository history (`git log`).
+All notable changes to **Party Pack Bend** from `v1.0.0` through `v8.0.0`. Entries reflect actual repository history (`git log`).
+
+## [8.0.0] - 2027-01-02
+
+- **Matte Game Cards (`c6ab9b0`):** Shipped 12 approved zero-gloss matte game cards across the lobby and preview surfaces.
+- **VIP Phone TV Remote & Lobby Game Vote:** Added phone-based TV remote controls (`Channels`/`Shelf` view switch, QR drawer toggle, TV preview zoom) and a VIP-activated Lobby Game Vote flow (`vipOpenVote` / `vipCloseVote` / `vipLaunchWinner`).
+- **English Brand Titles in Both Locales:** Preserved English game titles across EN and ES (`Quip Clash` through `Dream Deck`, keeping `Maratón`) in `GAME_META`, `gameTitle()`, `I18N.es`, and `buildGameLogoSvg()`, while keeping UI chrome and descriptions in natural `es-MX`.
+- **Vibe Scale Needle Alignment:** Fixed the SVG dial pivot to exact `(0, 0)`, used exact floating midpoints on TV `guess` (`5.5` on `1..10`), clamped integer phone sliders after setting `min`/`max`/`step`, synced `input`/`change` and initial needle angle, and rendered player guess pins on the reveal arc.
+- **Maratón Map, Hop Animation & Autosave:** Added a winding perspective map (`0 km` large to horizon small), step-by-step parabolic hop animations with SFX, a de-boxed comic progress ribbon, and disk autosave/resume (`data/maraton_autosave.json`).
+- **Performance Pass:** Lowered empty-socket timeout to `75ms`, added RAM caching for manifests and helpers, enabled immutable binary caching, added the compact `buildMiniBendState` (~140 B) projection, memoized Bend palettes and layouts, and skipped idle `stage3d.js` updates.
 
 ## [v7.0.0] — Unreleased (`feat/v7-hub-tutorials-antislop-perf`)
 

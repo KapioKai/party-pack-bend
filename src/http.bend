@@ -285,13 +285,14 @@ def read_req_handle(r: Socket & Poll<&1, &1, Result<&1, &1, U32 & String, Maybe<
     case Ready{Done{Some{chunk}}}:
       recv_dispatch_next(sock2, recv_decide_chunk(acc ++ chunk, 0), k)
 
-def read_req_step(fuel: Nat, sock: Socket, acc: String, waits: U32) -> IO(Socket & HttpReq):
+def read_req_step(fuel: Nat, sock: Socket, +acc: String, waits: U32) -> IO(Socket & HttpReq):
   match fuel:
     case 0n:
       IO.pure(Socket & HttpReq, (sock, parse_request(acc)))
     case 1n+p:
+      +timeout_ms = U.pick_u32(String.is_empty(acc), 75, 200)
       do IO<Socket & HttpReq>:
-        r : Socket & Poll<&1, &1, Result<&1, &1, U32 & String, Maybe<&1, String>>, Unit> <- TCP.try_recv(sock, 65536, 500)
+        r : Socket & Poll<&1, &1, Result<&1, &1, U32 & String, Maybe<&1, String>>, Unit> <- TCP.try_recv(sock, 65536, timeout_ms)
         read_req_handle(r, acc, waits, s => a => w => read_req_step(p, s, a, w))
 
 def read_request(sock: Socket) -> IO(Socket & HttpReq):
@@ -320,6 +321,12 @@ def resp_json(status: String, body: String) -> String:
 
 def resp_static(+content_type: String, body: String) -> String:
   cc = U.pick_str(String.starts_with(content_type, "application/javascript"), "Cache-Control: no-cache\r\n", "Cache-Control: public, max-age=300\r\n")
+  build_resp(status_ok(), content_type, cc, body)
+
+def resp_static_for_path(+path: String, +content_type: String, body: String) -> String:
+  cc = U.if_lazy(String, String.starts_with(path, "/vendor/"),
+    _ => "Cache-Control: public, max-age=604800, immutable\r\n",
+    _ => U.pick_str(String.starts_with(content_type, "application/javascript"), "Cache-Control: no-cache\r\n", "Cache-Control: public, max-age=300\r\n"))
   build_resp(status_ok(), content_type, cc, body)
 
 def resp_asset_text(+content_type: String, body: String) -> String:
@@ -514,7 +521,7 @@ def stream_bin_open_hdr(sock: Socket, mime: String, extra_hdr: String, r: Result
 def send_file_binary(sock: Socket, fpath: String, mime: String) -> IO(Unit):
   do IO<Unit>:
     r : Result<&1, &1, U32 & String, File> <- File.open(fpath, "r")
-    stream_bin_open_hdr(sock, mime, "Cache-Control: public, max-age=86400\r\n", r)
+    stream_bin_open_hdr(sock, mime, "Cache-Control: public, max-age=604800, immutable\r\n", r)
 
 def send_file_download(sock: Socket, fpath: String, mime: String, filename: String) -> IO(Unit):
   do IO<Unit>:
@@ -590,11 +597,11 @@ def cache_lookup(cache: List<&2, T.KV>, +path: String) -> Maybe<&2, String>:
     case Con{T.KVPair{k, v}, t}:
       cache_lookup_if(v, _ => cache_lookup(t, path), String.eq(k, path))
 
-def prepend_cached_static(path: String, m: Maybe<&2, T.KV>, acc: List<&2, T.KV>) -> List<&2, T.KV>:
+def prepend_cached_static(+path: String, m: Maybe<&2, T.KV>, acc: List<&2, T.KV>) -> List<&2, T.KV>:
   match m:
     case None{}: acc
     case Some{T.KVPair{mime, content}}:
-      Con{T.KVPair{path, resp_static(mime, content)}, acc}
+      Con{T.KVPair{path, resp_static_for_path(path, mime, content)}, acc}
 
 def prepend_cached_asset(path: String, m: Maybe<&2, T.KV>, acc: List<&2, T.KV>) -> List<&2, T.KV>:
   match m:
@@ -645,15 +652,25 @@ def core_js_files() -> List<&2, String>:
     "dom.js",
     "i18n.js",
     "icons.js",
+    "maraton_map.js",
     "qr.js",
     "renderers_classic.js",
     "renderers_original.js",
     "roman_column.js",
     "svg_art.js",
-    "transitions.js"
+    "transitions.js",
+    "tutorial_stage.js"
   ]
+
+def preload_extra_assets(acc: List<&2, T.KV>) -> IO(List<&2, T.KV>):
+  do IO<List<&2, T.KV>>:
+    m_man : Maybe<&2, T.KV> <- load_text_file_mime("web/assets/assets_manifest.json", "application/json; charset=utf-8")
+    c2 : List<&2, T.KV> <- IO.pure(List<&2, T.KV>, prepend_cached_asset("/assets/assets_manifest.json", m_man, acc))
+    m_aud : Maybe<&2, T.KV> <- load_text_file_mime("web/assets/audio_helper.js", "application/javascript; charset=utf-8")
+    return prepend_cached_asset("/assets/audio_helper.js", m_aud, c2)
 
 def preload_static_cache() -> IO(List<&2, T.KV>):
   do IO<List<&2, T.KV>>:
     c1 : List<&2, T.KV> <- preload_static_paths(core_static_routes(), Nil{})
-    preload_js_files(core_js_files(), c1)
+    c2 : List<&2, T.KV> <- preload_js_files(core_js_files(), c1)
+    preload_extra_assets(c2)

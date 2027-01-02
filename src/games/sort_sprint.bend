@@ -630,7 +630,7 @@ def render_reveal(
 
 def render_board_view(players: List<&2, T.Player>, +round: U32, total_rounds: U32, +lang: T.Lang, +is_final: Bool) -> String:
   title_mid = U.lang_text(lang, "Round " ++ U32.show(round) ++ " Standings", "Tabla de la Ronda " ++ U32.show(round))
-  title_fin = U.lang_text(lang, "Sort Sprint — Final Results", "Carrera de Orden — Resultados Finales")
+  title_fin = U.lang_text(lang, "Sort Sprint — Final Results", "Sort Sprint — Resultados Finales")
   note_mid = U.pick_str(
     U32.is_lt(round, total_rounds),
     U.lang_text(lang, "Next turn: Team B steps up!", "¡Siguiente turno: entra el Equipo B!"),

@@ -8287,22 +8287,23 @@ body[data-game="maraton"] .section-title {
   padding: 0.15rem 0.25rem;
 }
 
-/* Stadium Race Track Ribbon */
+/* Stadium Race Track Ribbon (de-boxed floating stepping stones) */
 .maraton-track-wrap {
   position: relative;
   inline-size: 100%;
-  padding: 0.35rem 0.65rem;
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(11, 61, 46, 0.92) 0%, rgba(6, 36, 27, 0.96) 100%);
-  border: 2.5px solid var(--mar-gold);
-  box-shadow: 0 4px 0 #041711, inset 0 1px 0 rgba(255, 251, 235, 0.2);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .maraton-track-svg {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  max-block-size: 118px;
+  max-block-size: 88px;
+  overflow: visible;
 }
 
 .maraton-ignorancia-ring {
@@ -10782,6 +10783,11 @@ body.role-player[data-game="vibe_scale"] .vs-dial-svg {
   overflow: visible;
 }
 
+body[data-game="vibe_scale"] .vs-dial-pivot {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
 body[data-game="vibe_scale"] .vs-dial-needle {
   transform-box: view-box;
   transform-origin: 0 0;
@@ -10790,7 +10796,7 @@ body[data-game="vibe_scale"] .vs-dial-needle {
 
 body[data-game="vibe_scale"] .vs-dial-needle-body {
   transform-box: view-box;
-  transform-origin: 160px 152px;
+  transform-origin: 0 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -12016,3 +12022,184 @@ body[data-game="chores_from_hell"] .ch-sticky-chore .secret-code-box {
   color: #072215;
   border-color: #070606;
 }
+
+/* ================================================================== */
+/* v8.0: Maratón Save Resume, Animated Perspective Map & Dial Dots    */
+/* ================================================================== */
+.maraton-resume-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  inline-size: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(16, 48, 36, 0.96) 0%, rgba(10, 30, 22, 0.98) 100%);
+  color: #fffaf0;
+  border: 2.5px solid #f59e0b;
+  box-shadow: 0 0 0 2px #070606, 0 4px 0 #070606;
+}
+
+.maraton-resume-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.maraton-autosave-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #11100f;
+  border: 2px solid #070606;
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.maraton-resume-summary {
+  font-family: var(--font-clay, 'Fredoka', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #fef3c7;
+  overflow-wrap: break-word;
+}
+
+.maraton-resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.maraton-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: #0ea5e9;
+  color: #08121e;
+  border: 2.5px solid #070606;
+  box-shadow: 0 3px 0 #070606;
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background-color 140ms ease-out;
+}
+
+.maraton-map-btn:hover {
+  background: #38bdf8;
+}
+
+.maraton-map-btn:active {
+  transform: translateY(2px);
+}
+
+/* Maratón Animated Perspective Map Overlay (zero static backdrop-filter blur) */
+.maraton-map-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  inline-size: 100%;
+  max-inline-size: 100vw;
+  block-size: 100dvb;
+  max-block-size: 100dvb;
+  margin: 0;
+  border: none;
+  background: rgba(8, 12, 22, 0.84);
+}
+
+.maraton-map-overlay::backdrop {
+  background: rgba(8, 12, 22, 0.86);
+}
+
+.maraton-map-overlay:not([open]):not(.is-open) {
+  display: none;
+}
+
+.maraton-map-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  inline-size: min(100%, 1040px);
+  max-block-size: 92dvb;
+  overflow: auto;
+  padding: clamp(0.85rem, 1.8vw, 1.35rem);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #102a22 0%, #091713 100%);
+  color: #fffaf0;
+  border: 3.5px solid #f59e0b;
+  box-shadow: 0 0 0 3px #070606, 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.maraton-map-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 56dvb;
+  border-radius: 14px;
+  border: 2.5px solid #070606;
+  background: #0d211b;
+}
+
+.maraton-map-burst {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 0.35rem 1.05rem;
+  border-radius: 999px;
+  background: #d4ff3f;
+  color: #11100f;
+  border: 3px solid #070606;
+  box-shadow: 0 4px 0 #070606;
+  font-family: var(--font-broadcast, sans-serif);
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.maraton-map-standings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  inline-size: 100%;
+}
+
+.maraton-map-standings > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.1);
+  border: 2px solid #070606;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+/* Vibe Dial outer-arc guess dots on reveal */
+.vs-dial-guess-dot {
+  transition: transform 160ms ease-out;
+}
+

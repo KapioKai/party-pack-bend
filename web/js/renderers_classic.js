@@ -1469,7 +1469,8 @@ export function renderClassicGame(ctx) {
       const clueNode = v.mode === 'draw'
         ? el('div', { class: `vs-specimen${isTv ? ' as-enter-pin' : ''}` }, safeRenderDrawing(v.clue_drawing, asStr(v.prompt), ctx))
         : el('div', { class: `option-card card-teal vs-specimen${isTv ? ' as-enter-pin' : ''}`, style: { textAlign: 'center' } }, el('p', { class: 'prompt-headline', text: asStr(v.clue_text) }));
-      const mid = Math.round((minS + maxS) / 2);
+      const exactMid = (minS + maxS) / 2;
+      const mid = Math.round(exactMid);
       if (isTv) {
         const vsGuessQuip = buildHostQuipBubble(gid, ph, st.round);
         if (vsGuessQuip && vsGuessQuip.classList) vsGuessQuip.classList.add('as-enter-quip');
@@ -1477,7 +1478,7 @@ export function renderClassicGame(ctx) {
           el('span', { class: 'pill pill-teal as-enter-banner', text: t('vsAuthorBy', { name: asStr(v.author_name, '?') }) }),
           el('h1', { class: 'prompt-headline as-enter-chalk', text: asStr(v.prompt) }),
           clueNode,
-          el('div', { class: 'vs-dial-wrap vs-dial-floating as-enter-dial' }, buildVibeDialSvg(mid, minS, maxS, null, { floating: true, phase: ph })),
+          el('div', { class: 'vs-dial-wrap vs-dial-floating as-enter-dial' }, buildVibeDialSvg(exactMid, minS, maxS, null, { floating: true, phase: ph })),
           el('div', { class: 'vibe-ends as-enter-ends' },
             el('span', null, iconLabel('back', `${asStr(v.low_label)} (${minS})`)),
             el('span', null, el('span', { text: `${asStr(v.high_label)} (${maxS})` }), ' ', iconSvg('next', { size: 12 }))
@@ -1494,22 +1495,38 @@ export function renderClassicGame(ctx) {
         );
       }
       const sk = `vsg_${st.round}_${v.cursor ?? 0}`;
-      const initVal = app.drafts[sk] !== undefined ? Number(app.drafts[sk]) : mid;
+      const rawInit = app.drafts[sk] !== undefined ? Number(app.drafts[sk]) : mid;
+      const initVal = Number.isFinite(rawInit) ? Math.max(minS, Math.min(maxS, Math.round(rawInit))) : mid;
       const readout = el('div', { class: 'vibe-slider-readout', text: `${initVal}${maxS === 100 ? '%' : ''}` });
       const dialSvg = buildVibeDialSvg(initVal, minS, maxS);
+      const syncSlider = (raw) => {
+        const val = Number(raw);
+        app.drafts[sk] = String(val);
+        readout.textContent = `${val}${maxS === 100 ? '%' : ''}`;
+        if (typeof updateVibeDialNeedle === 'function') {
+          updateVibeDialNeedle(dialSvg, val, minS, maxS);
+        }
+      };
       const slider = el('input', {
         type: 'range',
         id: 'vs-slider',
         class: 'vibe-slider',
-        min: minS,
-        max: maxS,
-        value: initVal,
-        onInput: (e) => {
-          app.drafts[sk] = e.target.value;
-          readout.textContent = `${e.target.value}${maxS === 100 ? '%' : ''}`;
-          updateVibeDialNeedle(dialSvg, Number(e.target.value), minS, maxS);
-        }
+        min: String(minS),
+        max: String(maxS),
+        step: '1',
+        value: String(initVal),
+        onInput: (e) => syncSlider(e.target.value),
+        onChange: (e) => syncSlider(e.target.value)
       });
+      slider.min = String(minS);
+      slider.max = String(maxS);
+      slider.step = '1';
+      slider.value = String(initVal);
+      const clampedInit = Number(slider.value);
+      readout.textContent = `${clampedInit}${maxS === 100 ? '%' : ''}`;
+      if (typeof updateVibeDialNeedle === 'function') {
+        updateVibeDialNeedle(dialSvg, clampedInit, minS, maxS);
+      }
       return el('section', { class: 'card form-stack vs-lab vs-clipboard' },
         el('h1', { class: 'phone-prompt', text: asStr(v.prompt) }),
         clueNode,
@@ -1556,7 +1573,7 @@ export function renderClassicGame(ctx) {
           el('span', { class: 'pill pill-teal', text: t('vsAuthorBonus', { n: asNum(v.author_bonus) }) })
         ),
         el('h1', { class: `prompt-headline${isTv ? ' as-enter-chalk' : ''}`, text: asStr(v.prompt) }),
-        el('div', { class: `vs-dial-wrap${isTv ? ' vs-dial-floating as-enter-dial' : ''}` }, buildVibeDialSvg(targetVal, minS, maxS, targetVal, isTv ? { floating: true, phase: ph } : undefined)),
+        el('div', { class: `vs-dial-wrap${isTv ? ' vs-dial-floating as-enter-dial' : ''}` }, buildVibeDialSvg(targetVal, minS, maxS, targetVal, { floating: isTv, phase: ph, guesses })),
         el('div', { class: `vs-specimen${isTv ? ' as-enter-pin' : ''}` },
           v.mode === 'draw' ? safeRenderDrawing(v.clue_drawing, asStr(v.prompt), ctx) : el('p', { class: 'section-title', text: `“${asStr(v.clue_text)}”` })
         ),

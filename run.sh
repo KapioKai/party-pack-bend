@@ -233,7 +233,7 @@ if [ "$OPEN_BROWSER" -eq 1 ]; then
   fi
 fi
 
-mkdir -p "$SCRIPT_DIR/custom_packs/media"
+mkdir -p "$SCRIPT_DIR/custom_packs/media" "$SCRIPT_DIR/data"
 if [ ! -f "$SCRIPT_DIR/custom_packs/packs.json" ]; then
   printf '[]\n' > "$SCRIPT_DIR/custom_packs/packs.json"
 fi
