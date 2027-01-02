@@ -286,10 +286,12 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       widthDots[i].style.inlineSize = `${sz}px`;
       widthDots[i].style.blockSize = `${sz}px`;
       widthDots[i].style.backgroundColor = INK_COLORS[colorIdx];
-      widthDots[i].style.border = colorIdx === INK_COLORS.length - 1 ? '1.5px solid #181330' : 'none';
+      widthDots[i].style.border = '0';
+      widthDots[i].style.boxShadow = colorIdx === INK_COLORS.length - 1 ? '0 0 0 1.5px rgba(24, 19, 48, 0.4)' : 'none';
     }
     colorsDot.style.backgroundColor = INK_COLORS[colorIdx];
-    colorsDot.style.borderColor = colorIdx === INK_COLORS.length - 1 ? '#181330' : 'rgba(255,255,255,0.75)';
+    colorsDot.style.border = '0';
+    colorsDot.style.boxShadow = colorIdx === INK_COLORS.length - 1 ? '0 0 0 1.5px rgba(24, 19, 48, 0.4)' : '0 0 0 1px rgba(255, 255, 255, 0.45)';
   };
 
   const updateLayerUi = () => {
@@ -478,7 +480,7 @@ export function createDrawingWidget({ draftKey, draftsMap, t, getBendUI, onSfx, 
       'aria-pressed': i === colorIdx ? 'true' : 'false',
       style: {
         backgroundColor: hex,
-        borderColor: isWhite ? '#475569' : undefined
+        boxShadow: isWhite ? 'inset 0 0 0 1px rgba(71, 85, 105, 0.5)' : undefined
       },
       onClick: () => {
         colorIdx = i;

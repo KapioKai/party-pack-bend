@@ -1,6 +1,11 @@
 # Changelog
 
-All notable changes to **TV Slop** (formerly **Party Pack Bend**) from `v1.0.0` through `v8.4.0`. Entries reflect actual repository history (`git log`).
+All notable changes to **TV Slop** (formerly **Party Pack Bend**) from `v1.0.0` through `v8.5.0`. Entries reflect actual repository history (`git log`).
+
+## [8.5.0] - 2027-01-02
+
+- **All-Borderless Phone UI (`web/game-themes.css`, `web/js/canvas_studio.js`, `web/phone.html`):** Scoped a complete borderless reset (`border: 0`, `outline: 0`, zero `!important`) to `body.role-player` covering the phone topbar, header actions, VIP companion cards (`EN LA TV` carousel, live vote bars, disclosures, 3-button remote, player chips, sticky lime CTA), Guest Lobby & 12-tile vote grid, all 12 in-game phone cards, inputs/textareas/selects, Doodle Duel floating docks & swatch indicators, and modals/dialogs. Replaced hard borders with warm tonal elevation and ambient state glows (white + lime glow for `TU VOTO` / leader, warm golden glow for VIP chip, crisp recessed fills for light-card inputs in Quip Clash/Bluffalo/Vibe Scale/Flea Market, and warm cream `#fef3c7` Chores sequence buttons), while keeping `:focus-visible` `#d4ff3f` accessibility outlines. Cleared inline borders/borderColor on Doodle Duel width dots and white swatch in `web/js/canvas_studio.js` (using soft `boxShadow`). Updated `web/phone.html` boot text to `TV Slop` and bumped cache-bust queries (`game-themes.css?v=13`, `app.js?v=15`; `tv.html` `game-themes.css?v=13`).
+- **Verification & Installer:** Extended `tests/verify_v8_vip_maraton_vibe_perf.py` with 4-side `0px` border checks across visible VIP and Guest phone UI elements. Passed static checks (`node --check`, `antislop_text_guard.py --check-js`, balanced CSS braces, `0` blurs), all 7 automated suites (`visual_proof_all_games` `38/38` `overflows=0 errors=0`), refreshed Opus-muxed Video 1 (`8089 KB`, `20.6s`, `8` cues) + borderless VIP/Guest phone stills, visually verified all 12 phones (`ui_sheet_3_phones_all12.png`), and rebuilt `releases/party-pack-bend-linux-x64-installer.sh`.
 
 ## [8.4.0] - 2027-01-02
 

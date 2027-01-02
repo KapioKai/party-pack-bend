@@ -12523,3 +12523,175 @@ body.role-player[data-game="quip_clash"] .btn-safety-quip {
   outline: 2px solid #d4ff3f;
   outline-offset: 2px;
 }
+
+/* ================================================================== */
+/* v8.5.0: All-Borderless Phone UI (Tonal Depth, Glow & Focus Rings)  */
+/* ================================================================== */
+
+body.role-player #app :is(
+  header, main, section, article, aside, nav, footer, div, form, fieldset,
+  details, summary, dialog, ul, li, button, a, label, span,
+  input:not([type="range"]), textarea, select, img, canvas
+),
+body.role-player > :is(div, dialog, section) :is(
+  div, section, article, header, footer, button, input:not([type="range"]), textarea, select, span
+),
+body.role-player > :is(div, dialog, section) {
+  border: 0;
+  border-block-start: 0;
+  border-block-end: 0;
+  border-inline-start: 0;
+  border-inline-end: 0;
+  outline: 0;
+}
+
+/* Phone Topbar & Header Controls */
+body.role-player #app .phone-topbar {
+  border: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44);
+}
+
+body.role-player #app .phone-top-actions button {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  border-radius: 10px;
+}
+
+/* VIP Phone Companion & Guest Lobby Surfaces */
+body.role-player #app .vip-channel-strip {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
+}
+
+body.role-player #app .vip-channel-slide.is-vote-leader {
+  box-shadow: 0 0 22px rgba(212, 255, 63, 0.42);
+}
+
+body.role-player #app .vip-chan-nav {
+  background: rgba(14, 13, 12, 0.68);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+body.role-player #app .vip-live-vote-card,
+body.role-player #app .vip-disclosure,
+body.role-player #app .vip-surface-card,
+body.role-player #app .phone-wait-card,
+body.role-player #app .phone-vote-card,
+body.role-player #app .vip-roster-card {
+  background: #1a1816;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+body.role-player #app .vip-live-vote-card {
+  box-shadow: 0 0 18px rgba(212, 255, 63, 0.14), 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+body.role-player #app .vip-ghost-btn {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+body.role-player #app .phone-remote-btn {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+body.role-player #app .phone-remote-btn.is-active,
+body.role-player #app .phone-remote-vote-btn.is-active {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 14px rgba(255, 250, 240, 0.18);
+}
+
+body.role-player #app .player-chip,
+body.role-player #app .hub-player-chip,
+body.role-player #app .roster-chip {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+}
+
+body.role-player #app .player-chip.is-vip,
+body.role-player #app .hub-player-chip.is-vip,
+body.role-player #app .player-chip.vip {
+  background: rgba(250, 204, 21, 0.16);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.2), 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+body.role-player #app #phone-start-btn.vip-primary-cta {
+  box-shadow: 0 10px 26px rgba(212, 255, 63, 0.28), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+body.role-player #app #phone-start-btn.vip-primary-cta.is-vote-leader {
+  box-shadow: 0 0 28px rgba(212, 255, 63, 0.48), 0 8px 20px rgba(0, 0, 0, 0.52);
+}
+
+body.role-player #app .phone-vote-tile,
+body.role-player #app .games-grid-phone .game-card.has-art {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.44);
+}
+
+body.role-player #app .phone-vote-tile.has-votes:not(.is-vote-leader):not(.is-my-vote) {
+  box-shadow: 0 0 14px rgba(212, 255, 63, 0.36), 0 6px 16px rgba(0, 0, 0, 0.46);
+}
+
+body.role-player #app .phone-vote-tile.is-my-vote,
+body.role-player #app .games-grid-phone .game-card.is-selected {
+  filter: brightness(1.07);
+  box-shadow: 0 0 18px rgba(255, 250, 240, 0.48), 0 8px 20px rgba(0, 0, 0, 0.52);
+}
+
+body.role-player #app .phone-vote-tile.is-vote-leader,
+body.role-player #app .games-grid-phone .game-card.is-vote-leader {
+  filter: brightness(1.08);
+  box-shadow: 0 0 24px rgba(212, 255, 63, 0.62), 0 8px 20px rgba(0, 0, 0, 0.52);
+}
+
+body.role-player #app .phone-vote-tile.is-my-vote.is-vote-leader {
+  filter: brightness(1.1);
+  box-shadow: 0 0 14px rgba(255, 250, 240, 0.55), 0 0 28px rgba(212, 255, 63, 0.7), 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+
+/* Phone Game Cards, Inputs & High-Contrast Light-Card Elements */
+body.role-player #app .card {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+}
+
+body.role-player #app :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.24);
+}
+
+body.role-player[data-game="quip_clash"] #app :is(input, textarea),
+body.role-player[data-game="bluffalo"] #app :is(input, textarea),
+body.role-player[data-game="vibe_scale"] #app :is(input, textarea),
+body.role-player[data-game="flea_market"] #app :is(input, textarea) {
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.14);
+}
+
+body.role-player[data-game="chores_from_hell"] #app .seq-btn,
+body.role-player[data-game="chores_from_hell"] #app .chore-seq-btn,
+body.role-player[data-game="chores_from_hell"] #app .task-btn {
+  background: #fef3c7;
+  color: #1c1917;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Doodle Duel floating docks & swatches */
+body.role-player #app .dd-floating-dock,
+body.role-player #app .draw-toolbar,
+body.role-player #app .draw-palette-sheet,
+body.role-player #app .dd-name-sheet {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+body.role-player #app .swatch-btn[aria-pressed="true"],
+body.role-player #app .dd-tool-btn[aria-pressed="true"],
+body.role-player #app .width-btn[aria-pressed="true"] {
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.7), 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Preserve unmistakable focus rings for keyboard/switch accessibility */
+body.role-player #app :is(button, a, input, textarea, select, summary):focus-visible,
+body.role-player > :is(div, dialog) :is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid #d4ff3f;
+  outline-offset: 2px;
+}
