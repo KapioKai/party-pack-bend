@@ -324,14 +324,53 @@ function createFsHudController(tr, promptUi) {
   };
 }
 
+function findPlayerMatch(players, id, name) {
+  const list = asArr(players);
+  const pid = asStr(id).trim();
+  const pname = asStr(name).trim().toLowerCase();
+  if (pid) {
+    const byId = list.find((p) => asStr(p.id) === pid);
+    if (byId) return byId;
+  }
+  if (pname && pname !== '?' && pname !== 'house') {
+    const byName = list.find((p) => asStr(p.name).trim().toLowerCase() === pname);
+    if (byName) return byName;
+  }
+  return null;
+}
+
+function makeChompRow(opts, ctx) {
+  const { buildRevealChompWidget, buildAvatarDot } = ctx;
+  if (typeof buildRevealChompWidget !== 'function') return null;
+  const player = opts.player || null;
+  const avatarEl = player && typeof buildAvatarDot === 'function' ? buildAvatarDot(player, 'chomp-avatar') : null;
+  const row = buildRevealChompWidget({
+    player,
+    name: opts.name,
+    points: opts.points,
+    votes: opts.votes,
+    isWinner: opts.isWinner,
+    isJinx: opts.isJinx,
+    lang: opts.lang,
+    avatarEl
+  });
+  if (row && opts.delaySec > 0 && row.style) {
+    row.style.setProperty('--chomp-delay', `${opts.delaySec.toFixed(2)}s`);
+  }
+  return row;
+}
+
 export function renderClassicGame(ctx) {
   const {
     st, isTv, gid, ph, v, me, app, t, assetUrl, sendAction, getBendUI,
-    capCrowdGrid, buildWaitingProgress, buildHostQuipBubble, buildPhoneSubmittedCard,
+    capCrowdGrid, buildAvatarDot, buildWaitingProgress, buildHostQuipBubble, buildPhoneSubmittedCard,
     buildSplashBanner, animateScoreTick, formatBluffaloPromptNodes,
     isQuipClashTie, isDoodleDuelTie, buildVibeDialSvg, updateVibeDialNeedle,
-    preloadSlideChoices, resolveSlideVisualIdx, getSlideCardForChoice
+    preloadSlideChoices, resolveSlideVisualIdx, getSlideCardForChoice,
+    buildRevealChompWidget, playRevealChompOnce
   } = ctx;
+  void buildAvatarDot;
+  void buildRevealChompWidget;
   const lang = app.lang;
   const tr = (key, en, es, vars) => tf(t, lang, key, en, es, vars);
   const bend = typeof getBendUI === 'function' ? getBendUI() : null;
@@ -694,6 +733,11 @@ export function renderClassicGame(ctx) {
       const qcRevCap = capCrowdGrid(opts, isTv, 12, (o) => asNum(o.votes) === maxVotes && maxVotes > 0);
       const showMedals = isLastLash || opts.some((o) => asNum(o.gold_votes) + asNum(o.silver_votes) + asNum(o.bronze_votes) > 0);
 
+      const qcAnyHappy = opts.some((o) => asNum(o.points) > 0 && !v.is_jinx);
+      if (isTv && typeof playRevealChompOnce === 'function') {
+        playRevealChompOnce(`qc:${st.round}:${asStr(v.prompt).slice(0, 24)}:${opts.length}`, qcAnyHappy ? 'happy' : 'sad', 220);
+      }
+
       const cards = qcRevCap.visible.map((o, idx) => {
         const votes = asNum(o.votes);
         const isWin = votes === maxVotes && maxVotes > 0;
@@ -703,6 +747,18 @@ export function renderClassicGame(ctx) {
         const gV = asNum(o.gold_votes);
         const sV = asNum(o.silver_votes);
         const bV = asNum(o.bronze_votes);
+        const chompRow = isTv
+          ? makeChompRow({
+            player: findPlayerMatch(st.players, o.owner_id, o.owner_name),
+            name: asStr(o.owner_name, '?'),
+            points: asNum(o.points),
+            votes,
+            isWinner: isWin,
+            isJinx: Boolean(v.is_jinx),
+            lang,
+            delaySec: idx * 0.22
+          }, ctx)
+          : null;
         return el('div', {
           class: `option-card qc-placard ${isWin ? 'is-winner as-enter-stamp' : 'as-enter-placard'}`,
           style: { '--sibling-index': String(idx) }
@@ -726,7 +782,7 @@ export function renderClassicGame(ctx) {
             el('div', { class: `gs-meter-fill qc-vote-fill ${isWin ? 'is-win' : ''}`, style: { inlineSize: `${pct}%`, '--meter-pct': `${pct}%` } }),
             el('span', { class: 'gs-meter-label qc-vote-pct', text: `${pct}%` })
           ),
-          el('div', { class: 'badge-row' },
+          chompRow || el('div', { class: 'badge-row' },
             el('span', { class: 'pill pill-teal', text: t('qcBy', { name: asStr(o.owner_name, '?') }) }),
             el('span', { class: 'pill pill-ghost', text: votes === 1 ? t('voteSingle') : t('votesCount', { n: votes }) }),
             ptsPill
@@ -916,6 +972,10 @@ export function renderClassicGame(ctx) {
       const bfRevCap = capCrowdGrid(opts, isTv, 12, (o) => Boolean(o.is_truth) || asArr(o.fooled_names).length > 0);
       const bfRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
       if (bfRevQuip && bfRevQuip.classList) bfRevQuip.classList.add('as-enter-quip');
+      const bfAnyHappy = opts.some((o) => !o.is_truth && asNum(o.points) > 0);
+      if (isTv && typeof playRevealChompOnce === 'function') {
+        playRevealChompOnce(`bf:${st.round}:${asStr(v.truth_text)}`, bfAnyHappy ? 'happy' : 'sad', 240);
+      }
       return el('section', { class: 'card card-teal bf-studio' },
         photoFrame,
         el('div', { class: 'bf-monitor as-enter-banner' },
@@ -929,6 +989,18 @@ export function renderClassicGame(ctx) {
             const fooledCount = asArr(o.fooled_names).length;
             const ptsPill = el('span', { class: 'pill pill-amber', text: `+${asNum(o.points)}` });
             if (isTv && asNum(o.points) > 0) animateScoreTick(ptsPill, asNum(o.points), '+');
+            const bfChomp = isTv && !o.is_truth
+              ? makeChompRow({
+                player: findPlayerMatch(st.players, o.owner_id, o.owner_name),
+                name: asStr(o.owner_name, lang === 'es' ? 'Casa' : 'House'),
+                points: asNum(o.points),
+                votes: fooledCount,
+                isWinner: fooledCount > 0,
+                isJinx: false,
+                lang,
+                delaySec: idx * 0.16
+              }, ctx)
+              : null;
             return el('div', {
               class: `option-card bf-tile ${o.is_truth ? 'is-truth gs-tile-flip as-stamp as-enter-stamp' : 'as-card-rise as-enter-placard'}`,
               style: { '--sibling-index': String(idx) }
@@ -936,18 +1008,32 @@ export function renderClassicGame(ctx) {
               el('span', { class: 'bf-tile-letter', 'aria-hidden': 'true', text: String.fromCharCode(65 + (idx % 26)) }),
               !o.is_truth && fooledCount > 0 ? el('span', { class: 'bf-fooled-stamp as-enter-stamp', text: lang === 'es' ? '¡ENGAÑÓ!' : 'FOOLED!' }) : null,
               el('p', { class: 'option-text', text: asStr(o.text) + (o.text2 ? ` / ${asStr(o.text2)}` : '') }),
-              el('div', { class: 'badge-row' },
-                o.is_truth
-                  ? el('span', { class: 'pill pill-lime bf-truth-ribbon', text: t('bfTruthBadge') })
-                  : el('span', { class: 'pill pill-accent', text: asStr(o.owner_name, 'House') }),
-                o.is_house_assist ? el('span', { class: 'pill pill-ghost bf-assist-pill' },
-                  iconLabel('dice', tr('bfHouseAssist', 'House Lie', 'Mentira Casa'))
-                ) : null,
-                asNum(o.likes) > 0 ? el('span', { class: 'pill pill-ghost bf-heart-tag' },
-                  iconLabel('heart', String(asNum(o.likes)))
-                ) : null,
-                ptsPill
-              ),
+              bfChomp
+                ? el('div', { class: 'bf-chomp-block' },
+                  (o.is_house_assist || asNum(o.likes) > 0)
+                    ? el('div', { class: 'badge-row' },
+                      o.is_house_assist ? el('span', { class: 'pill pill-ghost bf-assist-pill' },
+                        iconLabel('dice', tr('bfHouseAssist', 'House Lie', 'Mentira Casa'))
+                      ) : null,
+                      asNum(o.likes) > 0 ? el('span', { class: 'pill pill-ghost bf-heart-tag' },
+                        iconLabel('heart', String(asNum(o.likes)))
+                      ) : null
+                    )
+                    : null,
+                  bfChomp
+                )
+                : el('div', { class: 'badge-row' },
+                  o.is_truth
+                    ? el('span', { class: 'pill pill-lime bf-truth-ribbon', text: t('bfTruthBadge') })
+                    : el('span', { class: 'pill pill-accent', text: asStr(o.owner_name, 'House') }),
+                  o.is_house_assist ? el('span', { class: 'pill pill-ghost bf-assist-pill' },
+                    iconLabel('dice', tr('bfHouseAssist', 'House Lie', 'Mentira Casa'))
+                  ) : null,
+                  asNum(o.likes) > 0 ? el('span', { class: 'pill pill-ghost bf-heart-tag' },
+                    iconLabel('heart', String(asNum(o.likes)))
+                  ) : null,
+                  ptsPill
+                ),
               fooledCount
                 ? el('p', { class: 'small-note bf-meta-note', text: t(o.is_truth ? 'bfFoundBy' : 'bfFooled', { names: asArr(o.fooled_names).join(', ') }) })
                 : null
@@ -1314,6 +1400,33 @@ export function renderClassicGame(ctx) {
       const rOutcome = isTie ? '' : (!cWin ? 'is-winner' : 'is-loser');
       const ddRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
       if (ddRevQuip && ddRevQuip.classList) ddRevQuip.classList.add('as-enter-quip');
+      if (isTv && typeof playRevealChompOnce === 'function') {
+        playRevealChompOnce(`dd:${st.round}:${asStr(v.title)}`, (asNum(ch.points) > 0 || asNum(cr.points) > 0) ? 'happy' : 'sad', 240);
+      }
+      const chChomp = isTv
+        ? makeChompRow({
+          player: findPlayerMatch(st.players, ch.artist_id, ch.artist),
+          name: asStr(ch.artist, '?'),
+          points: asNum(ch.points),
+          votes: cVotes,
+          isWinner: cWin && !isTie,
+          isJinx: false,
+          lang,
+          delaySec: 0.15
+        }, ctx)
+        : null;
+      const crChomp = isTv
+        ? makeChompRow({
+          player: findPlayerMatch(st.players, cr.artist_id, cr.artist),
+          name: asStr(cr.artist, '?'),
+          points: asNum(cr.points),
+          votes: crVotes,
+          isWinner: !cWin && !isTie,
+          isJinx: false,
+          lang,
+          delaySec: 0.45
+        }, ctx)
+        : null;
       return el('section', { class: 'card card-amber dd-ring' },
         ddSplash,
         el('div', { class: 'badge-row as-enter-banner', style: { justifyContent: 'center' } },
@@ -1335,7 +1448,7 @@ export function renderClassicGame(ctx) {
               el('div', { class: `gs-meter-fill dd-vote-fill ${cWin ? 'is-win' : ''}`, style: { inlineSize: `${cPct}%`, '--meter-pct': `${cPct}%` } }),
               el('span', { class: 'gs-meter-label qc-vote-pct', text: `${cPct}%` })
             ),
-            el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(ch.artist, '?') })} · ${cVotes === 1 ? t('voteSingle') : t('votesCount', { n: cVotes })}` })
+            chChomp || el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(ch.artist, '?') })} · ${cVotes === 1 ? t('voteSingle') : t('votesCount', { n: cVotes })}` })
           ),
           makeVsBolt('VS'),
           el('div', { class: `option-card dd-corner-challenger as-enter-fighter-r ${!cWin ? 'is-winner' : ''}` },
@@ -1347,7 +1460,7 @@ export function renderClassicGame(ctx) {
               el('div', { class: `gs-meter-fill dd-vote-fill ${!cWin ? 'is-win' : ''}`, style: { inlineSize: `${crPct}%`, '--meter-pct': `${crPct}%` } }),
               el('span', { class: 'gs-meter-label qc-vote-pct', text: `${crPct}%` })
             ),
-            el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(cr.artist, '?') })} · ${crVotes === 1 ? t('voteSingle') : t('votesCount', { n: crVotes })}` })
+            crChomp || el('p', { class: 'subtitle', text: `${t('ddArtist', { name: asStr(cr.artist, '?') })} · ${crVotes === 1 ? t('voteSingle') : t('votesCount', { n: crVotes })}` })
           )
         ),
         ddRevQuip
@@ -1583,6 +1696,10 @@ export function renderClassicGame(ctx) {
       const vsCap = capCrowdGrid(vsSorted, isTv, 12);
       const vsRevQuip = isTv ? buildHostQuipBubble(gid, ph, st.round) : null;
       if (vsRevQuip && vsRevQuip.classList) vsRevQuip.classList.add('as-enter-quip');
+      const useVsChomp = isTv && vsCap.visible.length > 0 && vsCap.visible.length <= 6 && typeof buildRevealChompWidget === 'function';
+      if (isTv && typeof playRevealChompOnce === 'function') {
+        playRevealChompOnce(`vs:${st.round}:${targetVal}`, guesses.some((g) => asNum(g.points) > 0) ? 'happy' : 'sad', 220);
+      }
       return el('section', { class: 'card card-amber vs-lab vs-clipboard' },
         el('div', { class: `badge-row${isTv ? ' as-enter-banner' : ''}` },
           el('span', { class: 'pill pill-amber', text: t('vsTargetWas', { n: `${targetVal}${maxS === 100 ? '%' : ''}` }) }),
@@ -1608,13 +1725,25 @@ export function renderClassicGame(ctx) {
           )
         ),
         el('div', { class: `vibe-ends${isTv ? ' as-enter-ends' : ''}` }, el('span', { text: asStr(v.low_label) }), el('span', { text: asStr(v.high_label) })),
-        el('ol', { class: `standings-list ${vsCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: vsCap.isCrowd ? 'true' : undefined } },
-          vsCap.visible.map((g, idx) => el('li', { class: 'standing-row as-enter-placard', style: { '--sibling-index': String(idx) } },
-            el('span', { class: 'standing-name', text: `${asStr(g.player_name)} → ${asNum(g.value)}` }),
-            el('span', { class: 'standing-score', text: `+${asNum(g.points)}` })
-          )),
-          vsCap.overflow > 0 ? el('li', { class: 'crowd-more-pill', text: `+${vsCap.overflow}` }) : null
-        ),
+        useVsChomp
+          ? el('div', { class: 'vs-chomp-grid' },
+            vsCap.visible.slice(0, 4).map((g, idx) => makeChompRow({
+              player: findPlayerMatch(st.players, g.player_id, g.player_name),
+              name: `${asStr(g.player_name)} · ${asNum(g.value)}`,
+              points: asNum(g.points),
+              isWinner: idx === 0 && asNum(g.points) > 0,
+              isJinx: false,
+              lang,
+              delaySec: idx * 0.16
+            }, ctx))
+          )
+          : el('ol', { class: `standings-list ${vsCap.isCrowd ? 'crowd-grid' : ''}`.trim(), dataset: { crowd: vsCap.isCrowd ? 'true' : undefined } },
+            vsCap.visible.map((g, idx) => el('li', { class: 'standing-row as-enter-placard', style: { '--sibling-index': String(idx) } },
+              el('span', { class: 'standing-name', text: `${asStr(g.player_name)} → ${asNum(g.value)}` }),
+              el('span', { class: 'standing-score', text: `+${asNum(g.points)}` })
+            )),
+            vsCap.overflow > 0 ? el('li', { class: 'crowd-more-pill', text: `+${vsCap.overflow}` }) : null
+          ),
         vsRevQuip
       );
     }
